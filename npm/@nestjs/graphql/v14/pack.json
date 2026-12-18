@@ -1,0 +1,120 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-graphql",
+  "dependency": "@nestjs/graphql",
+  "version": "14.2.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/type-factories/register-enum-type.factory.ts#L50-L66",
+    "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/type-factories/create-union-type.factory.ts#L58-L80",
+    "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73"
+  ],
+  "selectors": [
+    {
+      "feature": "graphqlResolver",
+      "kind": "decorator",
+      "names": [
+        "Resolver"
+      ],
+      "from": "@nestjs/graphql",
+      "targets": [
+        "class"
+      ],
+      "project": {
+        "argument": 0,
+        "result": true
+      }
+    },
+    {
+      "feature": "graphqlTypes",
+      "kind": "call",
+      "names": [
+        "registerEnumType"
+      ],
+      "from": "@nestjs/graphql",
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "name"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "NEST-GQL-001",
+            "source": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/type-factories/register-enum-type.factory.ts#L50-L66",
+            "test": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73",
+            "requirement": "registerEnumType requires a nonempty string name.",
+            "fix": "Supply a nonempty schema name in the options object."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "graphqlTypes",
+      "kind": "call",
+      "names": [
+        "createUnionType"
+      ],
+      "from": "@nestjs/graphql",
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "name"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "NEST-GQL-002",
+            "source": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/type-factories/create-union-type.factory.ts#L58-L80",
+            "test": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73",
+            "requirement": "createUnionType requires a nonempty string name.",
+            "fix": "Supply a nonempty schema name in the options object."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "types"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "NEST-GQL-003",
+            "source": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/type-factories/create-union-type.factory.ts#L58-L80",
+            "test": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73",
+            "requirement": "Union member types must be supplied as a function.",
+            "fix": "Use a function that returns the member classes."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "graphqlResolver",
+      "kind": "decorator",
+      "names": [
+        "ResolveField"
+      ],
+      "from": "@nestjs/graphql",
+      "targets": [
+        "method",
+        "accessor"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "decoratorTarget",
+          "reject": [
+            "accessor"
+          ]
+        },
+        "rule": {
+          "id": "NEST-GQL-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/graphql/blob/c26cc05030d12ea68877e0c2433dfaa76a6893de/packages/graphql/lib/decorators/resolve-field.decorator.ts#L100-L115",
+          "requirement": "ResolveField cannot attach resolver metadata to an accessor descriptor.",
+          "fix": "Declare the field resolver as a method."
+        }
+      }
+    }
+  ]
+}

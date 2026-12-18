@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-sequelize",
+  "dependency": "@nestjs/sequelize",
+  "version": "12.0.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/sequelize-core.module.ts#L163-L195",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/tests/unit/sequelize-core-retry.spec.ts#L32-L104",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/sequelize.module.ts",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/sequelize.providers.ts",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/common/sequelize.decorators.ts",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/common/sequelize.utils.ts",
+    "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/sequelize.constants.ts"
+  ],
+  "selectors": [
+    {
+      "feature": "sequelizeRegistration",
+      "kind": "call",
+      "names": [
+        "SequelizeModule.forRoot",
+        "SequelizeModule.forRootAsync"
+      ],
+      "from": "@nestjs/sequelize"
+    },
+    {
+      "kind": "decorator",
+      "names": [
+        "InjectModel"
+      ],
+      "feature": "sequelizeRegistration",
+      "from": "@nestjs/sequelize",
+      "targets": [
+        "parameter",
+        "property"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-SEQUELIZE-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/common/sequelize.utils.ts#L20-L28",
+          "requirement": "InjectModel requires a non-null model class.",
+          "fix": "Pass a defined model class."
+        }
+      },
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "getModelToken"
+      ],
+      "feature": "sequelizeRegistration",
+      "from": "@nestjs/sequelize",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-SEQUELIZE-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/sequelize/blob/01504788c1b6257d3feef4b788e9c978f6bba9c4/lib/common/sequelize.utils.ts#L20-L28",
+          "requirement": "getModelToken requires a non-null model class.",
+          "fix": "Pass a defined model class."
+        }
+      },
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "SequelizeModule.forFeature"
+      ],
+      "feature": "sequelizeRegistration",
+      "from": "@nestjs/sequelize",
+      "link": {
+        "role": "provide",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        },
+        "list": true
+      }
+    }
+  ]
+}

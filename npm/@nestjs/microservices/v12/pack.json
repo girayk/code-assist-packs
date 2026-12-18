@@ -1,0 +1,219 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-microservices",
+  "dependency": "@nestjs/microservices",
+  "version": "12.7.2",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/nest/tree/v12.7.2/packages/microservices"
+  ],
+  "selectors": [
+    {
+      "feature": "messageHandler",
+      "kind": "decorator",
+      "names": [
+        "MessagePattern",
+        "EventPattern"
+      ],
+      "from": "@nestjs/microservices",
+      "targets": [
+        "method"
+      ]
+    },
+    {
+      "feature": "grpc",
+      "kind": "decorator",
+      "names": [
+        "GrpcMethod",
+        "GrpcStreamMethod"
+      ],
+      "from": "@nestjs/microservices",
+      "targets": [
+        "method"
+      ],
+      "project": {
+        "argument": 0
+      }
+    },
+    {
+      "feature": "kafka",
+      "kind": "instance",
+      "names": [
+        "ClientKafka"
+      ],
+      "from": "@nestjs/microservices",
+      "members": [
+        "send",
+        "emit",
+        "subscribeToResponseOf"
+      ],
+      "correlation": {
+        "before": "subscribeToResponseOf",
+        "after": "send",
+        "argument": 0
+      },
+      "project": {
+        "argument": 0
+      }
+    },
+    {
+      "feature": "rpcFilter",
+      "kind": "implements",
+      "names": [
+        "RpcExceptionFilter"
+      ],
+      "members": [
+        "catch"
+      ],
+      "from": "@nestjs/common"
+    },
+    {
+      "feature": "kafka",
+      "kind": "new",
+      "names": [
+        "ClientKafka"
+      ],
+      "from": "@nestjs/microservices",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullFields",
+          "fields": [
+            "client",
+            "consumer"
+          ]
+        },
+        "rule": {
+          "id": "NEST-KAFKA-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/client/client-kafka.ts",
+          "requirement": "ClientKafka reads options from client and consumer objects during construction. Explicit null disables their defaults.",
+          "fix": "Omit the option or supply a configuration object."
+        }
+      }
+    },
+    {
+      "feature": "grpc",
+      "kind": "call",
+      "names": [
+        "getGrpcPackageDefinition"
+      ],
+      "from": "@nestjs/microservices",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exactlyOneTruthy",
+          "fields": [
+            "protoPath",
+            "packageDefinition"
+          ]
+        },
+        "rule": {
+          "id": "NEST-GRPC-001",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/test/helpers/grpc-helpers.spec.ts#L7-L48",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/helpers/grpc-helpers.ts",
+          "requirement": "gRPC definition loading requires exactly one of protoPath and packageDefinition.",
+          "fix": "Choose a proto path or a preloaded package definition."
+        }
+      }
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "createMicroservice"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "kind": "handlerOnly",
+        "marker": {
+          "from": "@nestjs/microservices",
+          "name": "MessagePattern"
+        },
+        "rule": {
+          "id": "NEST-MS-001",
+          "source": "https://docs.nestjs.com/microservices/basics",
+          "requirement": "Request handlers are only discovered on registered controllers.",
+          "fix": "Register this class as a controller or move the method to one."
+        }
+      },
+      {
+        "kind": "filterResult",
+        "marker": {
+          "from": "@nestjs/microservices",
+          "name": "MessagePattern"
+        },
+        "binding": {
+          "from": "@nestjs/common",
+          "name": "UseFilters"
+        },
+        "contract": {
+          "from": "@nestjs/common",
+          "name": "RpcExceptionFilter"
+        },
+        "member": "catch",
+        "rule": {
+          "id": "NEST-MS-002",
+          "advisory": true,
+          "source": "https://docs.nestjs.com/microservices/exception-filters",
+          "requirement": "The declared RPC filter interface returns an Observable. This release also accepts plain values and delegates unanswered exceptions.",
+          "fix": "Use an Observable for interface compatibility. Plain results are accepted by this release."
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    },
+    "activation": {
+      "automatic": [],
+      "calls": [
+        "listen"
+      ],
+      "skipOption": "preview"
+    },
+    "handlers": "controllers",
+    "transport": {
+      "field": "transport",
+      "enum": {
+        "from": "@nestjs/microservices",
+        "name": "Transport"
+      },
+      "markers": [
+        {
+          "from": "@nestjs/microservices",
+          "name": "MessagePattern"
+        },
+        {
+          "from": "@nestjs/microservices",
+          "name": "EventPattern"
+        },
+        {
+          "from": "@nestjs/microservices",
+          "name": "GrpcStreamMethod"
+        },
+        {
+          "from": "@nestjs/microservices",
+          "name": "GrpcMethod"
+        }
+      ]
+    }
+  }
+}

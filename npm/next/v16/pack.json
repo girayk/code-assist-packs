@@ -1,0 +1,1253 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nextjs",
+  "dependency": "next",
+  "version": "16.5.2",
+  "requires": {},
+  "ownership": {
+    "roots": [
+      "app",
+      "src/app"
+    ],
+    "extensions": [
+      "js",
+      "jsx",
+      "ts",
+      "tsx"
+    ],
+    "configs": [
+      "next.config.ts",
+      "next.config.js",
+      "next.config.mjs",
+      "next.config.mts"
+    ],
+    "unsupportedConfigs": [
+      "next.config.cjs",
+      "next.config.cts",
+      "next.config.jsx",
+      "next.config.tsx"
+    ],
+    "field": "pageExtensions",
+    "ignorePrefix": "_",
+    "primary": "route",
+    "exclusive": "page",
+    "rule": {
+      "id": "NEXT-APP-001",
+      "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/15-route-handlers.mdx#L140-L171",
+      "fix": "Move the route handler to a distinct endpoint or remove the unintended owner.",
+      "requirement": "An active page and route handler cannot own the same route segment. Check the active app root and page extensions first."
+    }
+  },
+  "options": {
+    "callee": "fetch",
+    "argument": 1,
+    "fields": [
+      [
+        "cache"
+      ],
+      [
+        "next",
+        "revalidate"
+      ]
+    ],
+    "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79"
+  },
+  "selectors": [
+    {
+      "feature": "clientBoundary",
+      "kind": "directive",
+      "names": [
+        "use client"
+      ],
+      "targets": [
+        "module"
+      ]
+    },
+    {
+      "feature": "serverAction",
+      "kind": "directive",
+      "names": [
+        "use server"
+      ],
+      "targets": [
+        "module",
+        "function"
+      ]
+    },
+    {
+      "feature": "cache",
+      "kind": "directive",
+      "names": [
+        "use cache"
+      ],
+      "targets": [
+        "module",
+        "function"
+      ]
+    },
+    {
+      "feature": "link",
+      "kind": "jsx",
+      "names": [
+        "default"
+      ],
+      "from": "next/link",
+      "checks": [
+        {
+          "fields": [
+            "href"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "NEXT-LINK-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81",
+            "requirement": "Link requires href.",
+            "fix": "Supply a string or URL object as href."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "image",
+      "kind": "jsx",
+      "names": [
+        "default"
+      ],
+      "from": "next/image",
+      "checks": [
+        {
+          "fields": [
+            "width",
+            "height"
+          ],
+          "expect": "present",
+          "when": {
+            "field": "src",
+            "startsWith": [
+              "https://",
+              "http://"
+            ]
+          },
+          "unlessTrue": "fill",
+          "unlessEquals": {
+            "field": "layout",
+            "value": "fill"
+          },
+          "rule": {
+            "id": "NEXT-IMAGE-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118",
+            "requirement": "A remote image needs both dimensions unless fill is enabled.",
+            "fix": "Supply the intrinsic width and height or use fill with an appropriate parent."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "script",
+      "kind": "jsx",
+      "names": [
+        "default"
+      ],
+      "from": "next/script"
+    },
+    {
+      "feature": "font",
+      "kind": "call",
+      "names": [
+        "default"
+      ],
+      "from": "next/font/local",
+      "checks": [
+        {
+          "fields": [
+            "src"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "NEXT-FONT-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/font.mdx#L99-L111",
+            "requirement": "A local font needs src.",
+            "fix": "Provide src as a relative path or an array of font descriptors."
+          },
+          "argument": 0
+        }
+      ]
+    },
+    {
+      "feature": "streaming",
+      "kind": "jsx",
+      "names": [
+        "Suspense"
+      ],
+      "from": "react"
+    },
+    {
+      "feature": "revalidation",
+      "kind": "call",
+      "names": [
+        "updateTag",
+        "revalidateTag"
+      ],
+      "from": "next/cache"
+    }
+  ],
+  "evidence": [
+    "https://github.com/vercel/next.js/tree/v16.5.2/docs/01-app/03-api-reference/01-directives",
+    "https://github.com/vercel/next.js/tree/v16.5.2/docs/01-app/03-api-reference/02-components",
+    "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/redirect-status.ts#L3",
+    "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105",
+    "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/testing/vitest.mdx",
+    "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/05-server-and-client-components.mdx#L12",
+    "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L1396-L1410",
+    "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L55-L80",
+    "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config-shared.ts",
+    "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/turbopack-warning.ts"
+  ],
+  "files": {
+    "trees": [
+      {
+        "roots": [
+          "app",
+          "src/app"
+        ],
+        "roles": {
+          "page": "page",
+          "route": "routeHandler",
+          "error": "errorBoundary",
+          "global-error": "errorBoundary",
+          "layout": "layout",
+          "loading": "loading",
+          "not-found": "not-found",
+          "default": "fallback",
+          "template": "template"
+        },
+        "group": [
+          "(",
+          ")"
+        ],
+        "slot": "@",
+        "hidden": "_",
+        "params": [
+          "[",
+          "]"
+        ],
+        "catchAll": "...",
+        "markers": [
+          "(..)(..)",
+          "(...)",
+          "(..)",
+          "(.)"
+        ],
+        "traversal": {
+          "roles": [
+            "page",
+            "routeHandler"
+          ],
+          "levels": {
+            "(..)": 1,
+            "(..)(..)": 2
+          },
+          "rule": {
+            "id": "NEXT-INTERCEPT-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/interception-routes.ts#L155-L210",
+            "requirement": "Interception cannot climb above the normalized route root.",
+            "fix": "Count public parent segments and choose a shallower marker.",
+            "test": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/interception-routes.test.ts#L67-L79"
+          }
+        },
+        "branches": {
+          "page": "page",
+          "layout": "layout",
+          "fallback": "fallback",
+          "reserved": "children",
+          "groupRule": {
+            "id": "NEXT-GROUP-001",
+            "source": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+            "requirement": "Different groups cannot publish the same static page URL.",
+            "fix": "Change one public path or keep a single page."
+          },
+          "slotRule": {
+            "id": "NEXT-SLOT-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/parallel-routes.mdx#L92-L114",
+            "requirement": "A named slot that can be unmatched requires a default file.",
+            "fix": "Add a fallback in this named slot or cover the unmatched child route."
+          }
+        }
+      },
+      {
+        "roots": [
+          "pages",
+          "src/pages"
+        ],
+        "roles": {
+          "_app": "shell",
+          "_error": "errorPage",
+          "_document": "document"
+        },
+        "subtrees": {
+          "api": "apiRoute"
+        },
+        "fallback": "pagesPage",
+        "params": [
+          "[",
+          "]"
+        ],
+        "catchAll": "...",
+        "fileSegment": {
+          "index": "index"
+        },
+        "constraints": {
+          "roles": [
+            "pagesPage"
+          ],
+          "terminal": {
+            "id": "NEXT-DYN-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202",
+            "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/unit/page-route-sorter.test.ts#L70-L123",
+            "requirement": "A catch-all must be the last segment.",
+            "fix": "Move the catch-all parameter to the end of the page route."
+          },
+          "unique": {
+            "id": "NEXT-DYN-002",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202",
+            "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/unit/page-route-sorter.test.ts#L70-L123",
+            "requirement": "Each dynamic parameter name must be unique along a route.",
+            "fix": "Give the repeated parameter a different name."
+          },
+          "consistent": {
+            "id": "NEXT-DYN-003",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L75-L202",
+            "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/unit/page-route-sorter.test.ts#L70-L123",
+            "requirement": "Dynamic segments sharing a node must use the same parameter name.",
+            "fix": "Align the parameter names at the shared dynamic node."
+          }
+        }
+      },
+      {
+        "roots": [
+          "."
+        ],
+        "rootOnly": true,
+        "roles": {
+          "proxy": "proxy",
+          "middleware": "middleware",
+          "instrumentation": "instrumentation"
+        }
+      },
+      {
+        "roots": [
+          "src"
+        ],
+        "rootOnly": true,
+        "roles": {
+          "proxy": "proxy",
+          "middleware": "middleware",
+          "instrumentation": "instrumentation"
+        }
+      }
+    ],
+    "fields": [
+      "pageExtensions",
+      "basePath",
+      "distDir",
+      "target",
+      "output",
+      "cacheComponents",
+      "redirects",
+      "rewrites",
+      "headers",
+      "webpack",
+      "turbopack",
+      "outputFileTracingRoot",
+      "outputFileTracingIncludes",
+      "outputFileTracingExcludes",
+      "transpilePackages",
+      "serverExternalPackages"
+    ],
+    "checks": [
+      {
+        "roles": [
+          "pagesPage"
+        ],
+        "when": "getStaticPaths",
+        "requires": "getStaticProps",
+        "excludes": "getServerSideProps",
+        "rule": {
+          "id": "NEXT-PAGES-001",
+          "requirement": "A page exporting getStaticPaths must export getStaticProps and cannot also export getServerSideProps.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103",
+          "fix": "Pair getStaticPaths with getStaticProps or remove getStaticPaths when rendering per request."
+        }
+      },
+      {
+        "roles": [
+          "page",
+          "layout"
+        ],
+        "when": "metadata",
+        "excludes": "generateMetadata",
+        "rule": {
+          "id": "NEXT-META-001",
+          "requirement": "A segment cannot export both static and generated metadata.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L111",
+          "fix": "Keep one metadata export in this entry and move the other implementation to a helper module if needed."
+        }
+      }
+    ],
+    "labels": [
+      {
+        "field": "output",
+        "equals": "export",
+        "feature": "staticExport"
+      },
+      {
+        "field": "output",
+        "equals": "standalone",
+        "feature": "deployment"
+      }
+    ],
+    "directives": [
+      "use client",
+      "use cache",
+      "use server"
+    ],
+    "collections": [
+      {
+        "field": "headers",
+        "feature": "header",
+        "requirements": [
+          {
+            "field": "headers",
+            "expect": "nonemptyList",
+            "strings": [
+              "key",
+              "value"
+            ]
+          }
+        ],
+        "rule": {
+          "id": "NEXT-HEADER-001",
+          "requirement": "Each route must have a nonempty list of string key and value pairs.",
+          "fix": "Provide one or more string key and value pairs or remove the route.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L111-L135",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L56-L72"
+        }
+      },
+      {
+        "field": "rewrites",
+        "feature": "rewrite",
+        "requirements": [
+          {
+            "field": "source",
+            "expect": "text",
+            "prefixes": [
+              "/"
+            ]
+          },
+          {
+            "field": "destination",
+            "expect": "text",
+            "prefixes": [
+              "/",
+              "http://",
+              "https://"
+            ]
+          }
+        ],
+        "rule": {
+          "id": "NEXT-REWRITE-001",
+          "requirement": "Every rewrite needs a path source and a valid destination prefix.",
+          "fix": "Use a source starting with / and a destination starting with /, http:// or https://.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L272-L293",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L211-L300"
+        },
+        "phases": [
+          "beforeFiles",
+          "afterFiles",
+          "fallback"
+        ]
+      },
+      {
+        "field": "redirects",
+        "feature": "redirect",
+        "requirements": [
+          {
+            "field": "statusCode",
+            "expect": "oneOf",
+            "values": [
+              301,
+              302,
+              303,
+              307,
+              308
+            ],
+            "fallbackBoolean": "permanent"
+          }
+        ],
+        "rule": {
+          "id": "NEXT-REDIRECT-001",
+          "requirement": "Each redirect needs a boolean permanent or a supported numeric statusCode.",
+          "fix": "Set permanent to true or false, or supply a numeric redirect status from the supported set.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L91-L108",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L101-L207"
+        }
+      }
+    ],
+    "defaults": [
+      {
+        "feature": "serverComponent",
+        "roles": [
+          "page",
+          "layout"
+        ],
+        "exclude": [
+          "use client",
+          "use server"
+        ]
+      }
+    ],
+    "objects": [
+      {
+        "feature": "locale",
+        "field": "i18n",
+        "keys": [
+          "defaultLocale",
+          "locales",
+          "localeDetection",
+          "domains"
+        ]
+      },
+      {
+        "feature": "workspace",
+        "field": "turbopack",
+        "keys": [
+          "root",
+          "resolveAlias",
+          "resolveExtensions",
+          "rules"
+        ]
+      }
+    ],
+    "boundaries": [
+      {
+        "mode": "requires",
+        "roles": [
+          "errorBoundary"
+        ],
+        "name": "default",
+        "directive": "use client",
+        "rule": {
+          "id": "NEXT-FILE-001",
+          "requirement": "An App Router error boundary must be a Client Component.",
+          "fix": "Place the client directive at the beginning of the boundary module or export a Client Component.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L21"
+        }
+      },
+      {
+        "mode": "excludes",
+        "roles": [
+          "page",
+          "layout"
+        ],
+        "names": [
+          "metadata",
+          "generateMetadata"
+        ],
+        "directive": "use client",
+        "rule": {
+          "id": "NEXT-CLIENT-001",
+          "requirement": "Metadata exports belong to Server Components.",
+          "fix": "Keep metadata in the server entry and move client behavior into a child component.",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L110-L120"
+        }
+      }
+    ],
+    "graph": {
+      "roles": [
+        "page",
+        "layout",
+        "errorBoundary",
+        "routeHandler",
+        "loading",
+        "fallback",
+        "template",
+        "not-found"
+      ],
+      "contracts": [
+        {
+          "directive": "use server",
+          "expect": "asyncExports",
+          "inline": false,
+          "rule": {
+            "id": "NEXT-ACTION-001",
+            "requirement": "Only async functions may be exported at runtime from a use server module.",
+            "fix": "Move non-action values out of the module and make action functions async.",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-server.mdx#L48",
+            "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/app-dir/actions/app-action.test.ts#L1005-L1030"
+          }
+        },
+        {
+          "directive": "use cache",
+          "expect": "asyncFunctions",
+          "inline": true,
+          "enabledBy": "cacheComponents",
+          "rule": {
+            "id": "NEXT-CACHE-001",
+            "requirement": "Cached functions and components must be async with Cache Components enabled.",
+            "fix": "Make the cached function async or remove the cache directive from its scope.",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L42-L62"
+          }
+        }
+      ]
+    },
+    "flows": [
+      {
+        "kind": "arrayReturn",
+        "roles": [
+          "page",
+          "layout"
+        ],
+        "names": [
+          "generateStaticParams"
+        ],
+        "nonemptyWhen": "cacheComponents",
+        "rule": {
+          "id": "NEXT-RENDER-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/generate-static-params.mdx#L303-L311",
+          "requirement": "Return an array of parameters for a dynamic route. Cache Components requires at least one parameter.",
+          "fix": "Return a parameter array with a valid example for the configured rendering mode."
+        }
+      },
+      {
+        "kind": "excludeCall",
+        "roles": [
+          "routeHandler"
+        ],
+        "names": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "target": {
+          "from": "next/cache",
+          "name": "updateTag"
+        },
+        "rule": {
+          "id": "NEXT-ISR-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/09-revalidating.mdx#L119-L165",
+          "requirement": "updateTag is restricted to Server Actions and cannot run in a Route Handler.",
+          "fix": "Move the update to a Server Action or use revalidateTag with an appropriate cache profile."
+        }
+      },
+      {
+        "kind": "rejectPlainResult",
+        "roles": [
+          "routeHandler"
+        ],
+        "names": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "constructors": [
+          "Response"
+        ],
+        "rule": {
+          "id": "NEXT-HANDLER-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/route-modules/app-route/module.ts#L504-L520",
+          "requirement": "A normally completed Route Handler must yield a Response.",
+          "fix": "Return a Response or NextResponse from the handler.",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/app-dir/app-routes/app-custom-routes.test.ts#L725-L758"
+        }
+      },
+      {
+        "kind": "excludeCall",
+        "roles": [
+          "routeHandler"
+        ],
+        "names": [
+          "GET",
+          "POST",
+          "PUT",
+          "PATCH",
+          "DELETE",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "target": {
+          "from": "node:fs",
+          "name": "readFile"
+        },
+        "alternatives": [
+          {
+            "from": "node:fs",
+            "name": "writeFile"
+          },
+          {
+            "from": "node:fs",
+            "name": "appendFile"
+          },
+          {
+            "from": "node:fs",
+            "name": "readdir"
+          },
+          {
+            "from": "node:fs",
+            "name": "readFileSync"
+          },
+          {
+            "from": "node:fs",
+            "name": "writeFileSync"
+          },
+          {
+            "from": "node:fs",
+            "name": "appendFileSync"
+          },
+          {
+            "from": "node:fs",
+            "name": "readdirSync"
+          },
+          {
+            "from": "node:fs/promises",
+            "name": "readFile"
+          },
+          {
+            "from": "node:fs/promises",
+            "name": "writeFile"
+          },
+          {
+            "from": "node:fs/promises",
+            "name": "appendFile"
+          },
+          {
+            "from": "node:fs/promises",
+            "name": "readdir"
+          },
+          {
+            "from": "fs",
+            "name": "readFile"
+          },
+          {
+            "from": "fs",
+            "name": "writeFile"
+          },
+          {
+            "from": "fs",
+            "name": "appendFile"
+          },
+          {
+            "from": "fs",
+            "name": "readdir"
+          },
+          {
+            "from": "fs",
+            "name": "readFileSync"
+          },
+          {
+            "from": "fs",
+            "name": "writeFileSync"
+          },
+          {
+            "from": "fs",
+            "name": "appendFileSync"
+          },
+          {
+            "from": "fs",
+            "name": "readdirSync"
+          },
+          {
+            "from": "fs/promises",
+            "name": "readFile"
+          },
+          {
+            "from": "fs/promises",
+            "name": "writeFile"
+          },
+          {
+            "from": "fs/promises",
+            "name": "appendFile"
+          },
+          {
+            "from": "fs/promises",
+            "name": "readdir"
+          }
+        ],
+        "whenExport": {
+          "name": "runtime",
+          "equals": "edge",
+          "unlessSetting": "cacheComponents"
+        },
+        "rule": {
+          "id": "NEXT-RUNTIME-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/07-edge.mdx#L146-L165",
+          "requirement": "Native filesystem operations cannot run in an Edge route.",
+          "fix": "Move filesystem work into a Node.js entry or use a supported storage service."
+        }
+      }
+    ],
+    "entryContracts": [
+      {
+        "roles": [
+          "instrumentation"
+        ],
+        "kind": "optionalCallable",
+        "name": "register",
+        "roots": [
+          "pages",
+          "src/pages",
+          "app",
+          "src/app"
+        ],
+        "skipWhen": {
+          "field": "output",
+          "equals": "export"
+        },
+        "override": "instrumentationInject",
+        "rule": {
+          "id": "NEXT-INSTRUMENT-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts",
+          "requirement": "The Node.js server calls a truthy register export during instrumentation startup.",
+          "fix": "Export a register function or omit the optional hook."
+        }
+      },
+      {
+        "roles": [
+          "proxy"
+        ],
+        "beside": [
+          "app",
+          "pages"
+        ],
+        "kind": "requireAny",
+        "names": [
+          "default",
+          "proxy"
+        ],
+        "rule": {
+          "id": "NEXT-PROXY-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L68",
+          "requirement": "A Proxy entry requires a default or named proxy function.",
+          "fix": "Export a default function or a named proxy handler."
+        }
+      },
+      {
+        "roles": [
+          "proxy"
+        ],
+        "beside": [
+          "app",
+          "pages"
+        ],
+        "kind": "forbid",
+        "names": [
+          "runtime"
+        ],
+        "rule": {
+          "id": "NEXT-PROXY-002",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L260",
+          "requirement": "Proxy does not support a runtime export.",
+          "fix": "Remove the runtime export from this Proxy file."
+        }
+      },
+      {
+        "roles": [
+          "apiRoute"
+        ],
+        "kind": "excludeRole",
+        "when": {
+          "field": "output",
+          "equals": "export"
+        },
+        "rule": {
+          "id": "NEXT-EXPORT-API",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334",
+          "requirement": "Static output cannot serve Pages API routes.",
+          "fix": "Use a server deployment or move the API to a separate service."
+        }
+      },
+      {
+        "roles": [
+          "pagesPage"
+        ],
+        "kind": "forbid",
+        "names": [
+          "getServerSideProps"
+        ],
+        "when": {
+          "field": "output",
+          "equals": "export"
+        },
+        "rule": {
+          "id": "NEXT-EXPORT-SSR",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334",
+          "requirement": "Static output cannot run getServerSideProps.",
+          "fix": "Choose static data generation or server deployment."
+        }
+      },
+      {
+        "kind": "forbid",
+        "roles": [
+          "routeHandler",
+          "page",
+          "layout"
+        ],
+        "names": [
+          "runtime"
+        ],
+        "when": {
+          "field": "cacheComponents",
+          "equals": true
+        },
+        "rule": {
+          "id": "NEXT-RUNTIME-002",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/02-route-segment-config/runtime.mdx#L6-L25",
+          "requirement": "Cache Components does not support a runtime route segment export.",
+          "fix": "Remove the runtime export to use the default runtime with Cache Components."
+        }
+      },
+      {
+        "roles": [
+          "loading"
+        ],
+        "kind": "component",
+        "name": "default",
+        "sibling": "page",
+        "rule": {
+          "id": "NEXT-LOADING-001",
+          "advisory": true,
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/app-render/create-component-tree.tsx",
+          "requirement": "A numeric default export cannot render as the active segment's loading component.",
+          "fix": "Export a React component from the loading entry."
+        }
+      }
+    ],
+    "settingContracts": [
+      {
+        "field": "transpilePackages",
+        "disjointWith": "serverExternalPackages",
+        "rule": {
+          "id": "NEXT-WORKSPACE-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29",
+          "requirement": "A package cannot be both transpiled and externalized by the same application.",
+          "fix": "Remove the shared package name from one of transpilePackages or serverExternalPackages."
+        }
+      },
+      {
+        "field": "pageExtensions",
+        "expect": "nonEmptyStringList",
+        "advisoryOnTypeMismatch": true,
+        "rule": {
+          "id": "NEXT-CONFIG-001",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/production/page-extensions/page-extensions.test.ts#L23-L47",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "requirement": "An explicit pageExtensions list must be a non-empty array of strings.",
+          "fix": "Supply a non-empty array of extension strings or remove pageExtensions."
+        }
+      },
+      {
+        "field": "distDir",
+        "expect": "nonBlankString",
+        "advisoryOnTypeMismatch": true,
+        "rule": {
+          "id": "NEXT-CONFIG-002",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/dist-dir/dist-dir.test.ts#L30-L47",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "requirement": "An explicit build output directory must be a non-blank string.",
+          "fix": "Use a non-blank directory name or remove distDir."
+        }
+      },
+      {
+        "field": "basePath",
+        "expect": "pathPrefix",
+        "rule": {
+          "id": "NEXT-CONFIG-003",
+          "advisory": true,
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "requirement": "A non-empty basePath must start with a slash and must not end with one.",
+          "fix": "Use an empty string or a path such as /shop."
+        }
+      },
+      {
+        "field": "target",
+        "truthyEquals": "server",
+        "rule": {
+          "id": "NEXT-TARGET-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "requirement": "A truthy legacy deployment target other than server is unsupported.",
+          "fix": "Remove target and select a supported output mode if needed."
+        }
+      },
+      {
+        "when": {
+          "field": "output",
+          "equals": "export"
+        },
+        "fields": [
+          "cacheComponents",
+          "partialPrefetching"
+        ],
+        "reject": "true",
+        "rule": {
+          "id": "NEXT-EXPORT-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334",
+          "requirement": "Static output does not support Cache Components or Partial Prefetching.",
+          "fix": "Disable these options or deploy with a server."
+        }
+      },
+      {
+        "when": {
+          "field": "output",
+          "equals": "export"
+        },
+        "fields": [
+          "i18n"
+        ],
+        "reject": "truthy",
+        "rule": {
+          "id": "NEXT-LOCALE-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334",
+          "requirement": "Built-in internationalized routing conflicts with static output.",
+          "fix": "Use explicit locale paths or a server deployment."
+        }
+      }
+    ],
+    "views": {
+      "name": "default",
+      "roles": [
+        "page",
+        "layout",
+        "pagesPage",
+        "shell"
+      ],
+      "roots": [
+        "layout"
+      ],
+      "exclude": [
+        "use client",
+        "use server"
+      ],
+      "serverRoles": [
+        "page",
+        "layout"
+      ],
+      "markup": {
+        "tags": [
+          "html",
+          "body"
+        ],
+        "rule": {
+          "id": "NEXT-LAYOUT-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147",
+          "requirement": "Each root layout must define html and body.",
+          "fix": "Render html and body in this root layout.",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/development/app-dir/missing-required-html-tags/index.test.ts#L10-L66"
+        }
+      },
+      "placement": {
+        "origin": {
+          "from": "next/script",
+          "name": "default"
+        },
+        "field": "strategy",
+        "equals": "beforeInteractive",
+        "rule": {
+          "id": "NEXT-SCRIPT-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83",
+          "requirement": "Early scripts belong in a root layout or the Pages document.",
+          "fix": "Move beforeInteractive to the root layout or Pages document, or choose an appropriate strategy."
+        }
+      },
+      "excludeCall": {
+        "origin": {
+          "from": "react",
+          "name": "useEffect"
+        },
+        "rule": {
+          "id": "NEXT-RSC-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23",
+          "requirement": "Client effects cannot run in Server Components.",
+          "fix": "Move the effect to a Client Component and mark its boundary with use client."
+        }
+      },
+      "conflict": {
+        "callee": "fetch",
+        "argument": 1,
+        "field": "cache",
+        "equals": "no-store",
+        "positive": [
+          "next",
+          "revalidate"
+        ],
+        "rule": {
+          "id": "NEXT-FETCH-001",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79",
+          "requirement": "A server fetch cannot combine no-store with a positive revalidation interval.",
+          "fix": "Choose the intended caching policy and remove the conflicting option."
+        }
+      },
+      "document": {
+        "stem": "global-error",
+        "tags": [
+          "html",
+          "body"
+        ],
+        "rule": {
+          "id": "NEXT-FILE-002",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167",
+          "requirement": "The global error entry replaces the root document and requires html and body.",
+          "fix": "Render html and body in the global error component."
+        }
+      },
+      "boundary": {
+        "origin": {
+          "from": "react",
+          "name": "Suspense"
+        },
+        "field": "fallback"
+      }
+    },
+    "hooks": [
+      {
+        "role": "instrumentation",
+        "names": [
+          "register",
+          "onRequestError"
+        ],
+        "guard": {
+          "path": [
+            "process",
+            "env",
+            "NEXT_RUNTIME"
+          ],
+          "values": [
+            "edge",
+            "nodejs"
+          ]
+        }
+      }
+    ],
+    "configFactory": "unusedParameters",
+    "configWrappers": [
+      {
+        "package": "next-intl",
+        "version": "4.14.5",
+        "factory": {
+          "from": "next-intl/plugin",
+          "name": "default"
+        },
+        "curried": true,
+        "argument": 0,
+        "modifies": [
+          "turbopack",
+          "experimental",
+          "webpack",
+          "env"
+        ],
+        "source": "https://github.com/amannn/next-intl/blob/v4.14.5/packages/next-intl/src/plugin/getNextConfig.tsx"
+      }
+    ]
+  },
+  "manifest": {
+    "packages": [
+      {
+        "feature": "runtimeCompatibility",
+        "dependency": "typescript",
+        "extensions": [
+          "ts",
+          "tsx",
+          "mts",
+          "cts"
+        ],
+        "minimum": {
+          "version": [
+            5,
+            1,
+            0
+          ],
+          "roles": [
+            "page",
+            "layout",
+            "routeHandler",
+            "pagesPage",
+            "apiRoute"
+          ],
+          "rule": {
+            "id": "NEXT-MIG-001",
+            "advisory": true,
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L93-L105",
+            "requirement": "The upgrade guide lists TypeScript 5.1.0 as the minimum. The installed checker warns about older versions.",
+            "fix": "Update the TypeScript dependency and lockfile."
+          }
+        }
+      },
+      {
+        "feature": "testing",
+        "dependency": "vitest"
+      }
+    ],
+    "commands": [
+      {
+        "feature": "build",
+        "tokens": [
+          "next",
+          "build"
+        ],
+        "flags": [
+          "--webpack",
+          "--turbopack",
+          "--turbo"
+        ],
+        "conflict": {
+          "field": "webpack",
+          "unless": "turbopack",
+          "rule": {
+            "id": "NEXT-BUILD-001",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/upgrading/version-16.mdx#L125-L140",
+            "requirement": "The default build fails with custom Webpack and no Turbopack configuration.",
+            "fix": "Choose an explicit bundler flag or migrate the custom configuration."
+          },
+          "immediate": true,
+          "alternate": {
+            "field": "experimental",
+            "prefix": "turbo"
+          }
+        }
+      },
+      {
+        "feature": "testing",
+        "tokens": [
+          "vitest"
+        ],
+        "flags": [
+          "run",
+          "--watch"
+        ]
+      },
+      {
+        "feature": "testing",
+        "tokens": [
+          "next",
+          "experimental-test",
+          "--test-runner",
+          "vitest"
+        ],
+        "rejectRule": {
+          "id": "NEXT-TEST-001",
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/next-test/next-test.test.ts#L112-L161",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/cli/next-test.ts",
+          "requirement": "This Next.js experimental-test command does not support Vitest as its runner.",
+          "fix": "Run Vitest directly or select a supported runner for experimental-test."
+        }
+      }
+    ]
+  }
+}

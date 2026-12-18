@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-websockets",
+  "dependency": "@nestjs/websockets",
+  "version": "12.7.2",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/socket-module.ts#L86-L121",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L23-L40",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/web-sockets-controller.ts#L116-L126",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/test/web-sockets-controller.spec.ts#L98-L152",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts#L526-L545"
+  ],
+  "selectors": [
+    {
+      "feature": "gateway",
+      "kind": "decorator",
+      "names": [
+        "WebSocketGateway"
+      ],
+      "from": "@nestjs/websockets",
+      "targets": [
+        "class"
+      ]
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "kind": "integerArgument",
+        "marker": {
+          "from": "@nestjs/websockets",
+          "name": "WebSocketGateway"
+        },
+        "argument": 0,
+        "rule": {
+          "id": "NEST-WS-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/web-sockets-controller.ts#L116-L126",
+          "requirement": "The effective socket port must be an integer. Omitted and options-only calls select the default.",
+          "fix": "Pass an integer port or supply the gateway options alone.",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/test/web-sockets-controller.spec.ts#L98-L152"
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    },
+    "activation": {
+      "automatic": [],
+      "calls": [
+        "init",
+        "listen"
+      ],
+      "skipOption": "preview"
+    }
+  }
+}

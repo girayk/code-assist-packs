@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-mongoose",
+  "dependency": "@nestjs/mongoose",
+  "version": "12.0.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose-core.module.ts#L71-L95",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose-core.module.ts#L130-L155",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/common/mongoose.utils.ts#L32-L62",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose.module.ts",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose.providers.ts",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/common/mongoose.decorators.ts",
+    "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/common/mongoose.utils.ts"
+  ],
+  "selectors": [
+    {
+      "feature": "mongooseRegistration",
+      "kind": "call",
+      "names": [
+        "MongooseModule.forRoot",
+        "MongooseModule.forRootAsync"
+      ],
+      "from": "@nestjs/mongoose"
+    },
+    {
+      "kind": "decorator",
+      "names": [
+        "InjectModel"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "targets": [
+        "parameter",
+        "property"
+      ],
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "getModelToken"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "MongooseModule.forFeature"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "NEST-MONGOOSE-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose.providers.ts#L78-L87",
+          "requirement": "MongooseModule.forFeature expects an array of model definitions.",
+          "fix": "Pass an array of model definitions."
+        }
+      },
+      "link": {
+        "role": "provide",
+        "argument": 0,
+        "channel": {
+          "argument": 1
+        },
+        "list": true,
+        "field": "name"
+      }
+    }
+  ]
+}

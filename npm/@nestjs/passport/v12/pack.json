@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-passport",
+  "dependency": "@nestjs/passport",
+  "version": "12.0.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/lib/passport/passport.strategy.ts#L75-L124",
+    "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/test/common/passport-strategy.e2e-spec.ts#L6-L51"
+  ],
+  "selectors": [
+    {
+      "feature": "passport",
+      "kind": "call",
+      "names": [
+        "PassportStrategy"
+      ],
+      "from": "@nestjs/passport",
+      "project": {
+        "argument": 2
+      },
+      "implementation": "validate",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "constructor"
+        },
+        "rule": {
+          "id": "NEST-PASSPORT-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/lib/passport/passport.strategy.ts#L64-L80",
+          "requirement": "PassportStrategy extends its strategy argument while creating the mixin.",
+          "fix": "Supply a strategy constructor as the first argument."
+        }
+      }
+    }
+  ]
+}

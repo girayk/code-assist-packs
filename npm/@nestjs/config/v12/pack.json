@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-config",
+  "dependency": "@nestjs/config",
+  "version": "12.1.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L256-L277",
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/tests/e2e/validate-function.spec.ts#L91-L105",
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L353-L380"
+  ],
+  "selectors": [
+    {
+      "feature": "configuration",
+      "kind": "call",
+      "names": [
+        "ConfigModule.forRoot"
+      ],
+      "from": "@nestjs/config",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exclusiveTruthy",
+          "fields": [
+            "validate",
+            "validationSchema"
+          ]
+        },
+        "rule": {
+          "id": "NEST-CONFIG-001",
+          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L256-L277",
+          "test": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/tests/e2e/validate-function.spec.ts#L91-L105",
+          "requirement": "ConfigModule.forRoot rejects simultaneous truthy validate and validationSchema options.",
+          "fix": "Choose either validate or validationSchema and remove the other option."
+        },
+        "within": {
+          "decorator": {
+            "from": "@nestjs/common",
+            "name": "Module"
+          },
+          "field": "imports"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "sveltekit",
+  "dependency": "@sveltejs/kit",
+  "version": "3.5.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/documentation/docs/20-core-concepts/10-routing.md#L397-L406",
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/test/apps/basics/test/playwright/client.test.js#L1412-L1425",
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/exports/vite/index.js#L165-L176",
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/config/index.js#L172-L195",
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/config/options.js#L115-L151",
+    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/sync/create_manifest_data/index.js#L174-L181"
+  ],
+  "files": {
+    "configs": [
+      "vite.config.js",
+      "vite.config.ts",
+      "vite.config.mjs",
+      "vite.config.mts",
+      "vite.config.cts",
+      "vite.config.cjs"
+    ],
+    "pathExtensions": [
+      "svelte"
+    ],
+    "trees": [
+      {
+        "roots": [
+          "src/routes"
+        ],
+        "roles": {
+          "+page": "page",
+          "+layout": "layout",
+          "+error": "error"
+        },
+        "extensions": [
+          "svelte"
+        ],
+        "group": [
+          "(",
+          ")"
+        ],
+        "params": [
+          "[",
+          "]"
+        ],
+        "catchAll": "...",
+        "matcher": "=",
+        "extensionSetting": "extensions"
+      },
+      {
+        "roots": [
+          "src/routes"
+        ],
+        "roles": {
+          "+server": "endpoint",
+          "+page": "pageLoad",
+          "+page.server": "pageServerLoad",
+          "+layout": "layoutLoad",
+          "+layout.server": "layoutServerLoad"
+        },
+        "extensions": [
+          "ts",
+          "js"
+        ],
+        "group": [
+          "(",
+          ")"
+        ],
+        "params": [
+          "[",
+          "]"
+        ],
+        "catchAll": "...",
+        "matcher": "=",
+        "extensionSetting": "moduleExtensions"
+      }
+    ],
+    "pluginLayout": {
+      "unsupported": [
+        "svelte.config.js",
+        "svelte.config.ts"
+      ],
+      "wrapper": {
+        "name": "defineConfig",
+        "from": "vite"
+      },
+      "plugin": {
+        "name": "sveltekit",
+        "from": "@sveltejs/kit/vite"
+      },
+      "list": "plugins",
+      "root": "root",
+      "paths": "files",
+      "base": "src",
+      "folder": "routes",
+      "baseDefault": "src",
+      "nested": "routes",
+      "reject": [
+        "kit",
+        "router"
+      ]
+    }
+  }
+}

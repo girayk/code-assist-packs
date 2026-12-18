@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-terminus",
+  "dependency": "@nestjs/terminus",
+  "version": "12.2.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/memory/memory.health.ts#L38-L72",
+    "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.ts#L57-L68"
+  ],
+  "selectors": [
+    {
+      "feature": "health",
+      "kind": "instance",
+      "from": "@nestjs/terminus",
+      "names": [
+        "MemoryHealthIndicator"
+      ],
+      "members": [
+        "checkHeap",
+        "checkRSS"
+      ],
+      "project": {
+        "argument": 1,
+        "units": [
+          "kb",
+          "mb",
+          "gb",
+          "tb"
+        ],
+        "unitRule": {
+          "id": "NEST-HEALTH-002",
+          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.ts#L57-L68",
+          "requirement": "A memory threshold string must use one of the supported byte units.",
+          "fix": "Use a numeric byte count or a supported size string.",
+          "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.spec.ts#L46-L71"
+        }
+      }
+    }
+  ]
+}

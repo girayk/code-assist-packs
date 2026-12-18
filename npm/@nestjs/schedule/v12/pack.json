@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-schedule",
+  "dependency": "@nestjs/schedule",
+  "version": "12.0.4",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/cron-jobs.spec.ts#L400-L425",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/interval.spec.ts#L214-L240",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/timeout.spec.ts#L174-L200",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/schedule.module.ts",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/schedule.explorer.ts",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/decorators/interval.decorator.ts",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/decorators/timeout.decorator.ts",
+    "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/decorators/cron.decorator.ts",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts#L526-L545"
+  ],
+  "selectors": [
+    {
+      "feature": "schedule",
+      "kind": "decorator",
+      "names": [
+        "Cron",
+        "Interval",
+        "Timeout"
+      ],
+      "from": "@nestjs/schedule",
+      "targets": [
+        "method"
+      ]
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create",
+      "createApplicationContext"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "kind": "uniqueName",
+        "marker": {
+          "from": "@nestjs/schedule",
+          "name": "Cron"
+        },
+        "activate": {
+          "from": "@nestjs/schedule",
+          "name": "ScheduleModule.forRoot"
+        },
+        "option": "cronJobs",
+        "participant": {
+          "from": "@nestjs/common",
+          "name": "Injectable"
+        },
+        "argument": 1,
+        "rule": {
+          "id": "NEST-SCHED-001",
+          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Explicit Cron names must be unique in the same active registry.",
+          "fix": "Rename one of the Cron jobs or register it only once.",
+          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/cron-jobs.spec.ts#L400-L425"
+        },
+        "field": "name"
+      },
+      {
+        "kind": "uniqueName",
+        "marker": {
+          "from": "@nestjs/schedule",
+          "name": "Interval"
+        },
+        "activate": {
+          "from": "@nestjs/schedule",
+          "name": "ScheduleModule.forRoot"
+        },
+        "option": "intervals",
+        "allowEmptyName": true,
+        "participant": {
+          "from": "@nestjs/common",
+          "name": "Injectable"
+        },
+        "argument": 0,
+        "rule": {
+          "id": "NEST-SCHED-002",
+          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Explicit Interval names must be unique in the same active registry.",
+          "fix": "Rename one of the Interval jobs or register it only once.",
+          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/interval.spec.ts#L214-L240"
+        }
+      },
+      {
+        "kind": "uniqueName",
+        "marker": {
+          "from": "@nestjs/schedule",
+          "name": "Timeout"
+        },
+        "activate": {
+          "from": "@nestjs/schedule",
+          "name": "ScheduleModule.forRoot"
+        },
+        "option": "timeouts",
+        "allowEmptyName": true,
+        "participant": {
+          "from": "@nestjs/common",
+          "name": "Injectable"
+        },
+        "argument": 0,
+        "rule": {
+          "id": "NEST-SCHED-003",
+          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Explicit Timeout names must be unique in the same active registry.",
+          "fix": "Rename one of the Timeout jobs or register it only once.",
+          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/timeout.spec.ts#L174-L200"
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    },
+    "activation": {
+      "automatic": [
+        "createApplicationContext"
+      ],
+      "calls": [
+        "init",
+        "listen"
+      ],
+      "skipOption": "preview"
+    }
+  }
+}

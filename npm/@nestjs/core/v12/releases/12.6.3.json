@@ -1,0 +1,148 @@
+{
+  "version": "12.6.3",
+  "requires": {
+    "@nestjs/common": "12.6.3"
+  },
+  "rules": {
+    "NEST-DI-006": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/injector.ts#L866-L929",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/injector/e2e/inherited-optional.spec.ts#L53-L70"
+    },
+    "NEST-DI-009": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/injector.ts#L875-L884",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/injector/e2e/injector.spec.ts#L237-L264"
+    },
+    "NEST-MOD-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L221-L231",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L513-L519"
+    },
+    "NEST-MOD-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L232-L238",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L520-L526"
+    },
+    "NEST-MOD-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L239-L241",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L527-L533"
+    },
+    "NEST-DI-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/abstract-instance-resolver.ts#L25-L38",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application-context.spec.ts#L760-L781"
+    },
+    "NEST-DI-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/abstract-instance-resolver.ts#L25-L38",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application-context.spec.ts#L783-L803"
+    },
+    "NEST-HTTP-004": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/helpers/cookies/cookie-signer.ts#L25-L36",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application.spec.ts#L42-L66"
+    },
+    "NEST-HTTP-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/nest-application.ts#L677-L699",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application.spec.ts#L625-L677"
+    },
+    "NEST-HTTP-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/nest-application.ts#L677-L699",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application.spec.ts#L767-L807"
+    },
+    "NEST-ROUTE-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/router/route-conflict-detector.ts#L287-L316",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/route-conflict/e2e/conflict-policy.spec.ts#L205-L264"
+    },
+    "NEST-ROUTE-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/nest-application.ts#L242-L342",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/route-conflict/e2e/conflict-policy.spec.ts#L64-L204"
+    },
+    "NEST-RESP-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/decorators/http/route-params.decorator.ts#L29-L41",
+      "contract": "https://docs.nestjs.com/controllers"
+    },
+    "NEST-RESP-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/router/router-response-controller.ts#L780-L786",
+      "contract": "https://docs.nestjs.com/http/server-sent-events"
+    },
+    "NEST-CTRL-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/router/router-explorer.ts#L128-L138",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/router/router-explorer.spec.ts#L480-L495"
+    },
+    "NEST-CTX-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/utils/validate-module-keys.util.ts#L8-L23",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-factory.spec.ts#L182-L235"
+    },
+    "NEST-GLOBAL-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/helpers/assert-enhancer.ts#L9-L31",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L846-L861"
+    },
+    "NEST-GLOBAL-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L798-L811",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L862-L869"
+    },
+    "NEST-GLOBAL-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L756-L786",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L751-L798"
+    },
+    "NEST-PRV-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/module.ts#L310-L354",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/injector/module.spec.ts#L185-L215"
+    },
+    "NEST-MOD-009": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/module.ts#L495-L511",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/injector/module.spec.ts#L581-L606"
+    },
+    "NEST-CIRC-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/injector.ts#L209-L218",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/injector/e2e/circular-custom-providers.spec.ts#L56-L66"
+    },
+    "NEST-CIRC-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/injector.ts#L209-L218",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/integration/injector/e2e/circular-custom-providers.spec.ts#L68-L79"
+    },
+    "NEST-MOD-006": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L283-L294",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L1127-L1147"
+    },
+    "NEST-MOD-007": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L308-L316",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L1127-L1147"
+    },
+    "NEST-MOD-008": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L338-L350",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L1127-L1147"
+    },
+    "NEST-DI-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/injector.ts#L625-L655",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/injector/injector.spec.ts#L2468-L2515"
+    },
+    "NEST-NODE-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/package.json",
+      "contract": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/package.json#L34-L36"
+    },
+    "NEST-GUARD-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/decorators/core/use-guards.decorator.ts#L35-L54",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/test/decorators/use-guards.decorator.spec.ts#L39-L61"
+    },
+    "NEST-PIPE-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/interfaces/features/pipe-transform.interface.ts#L36-L51",
+      "contract": "https://docs.nestjs.com/pipes#custom-pipes"
+    },
+    "NEST-INT-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/decorators/core/use-interceptors.decorator.ts#L35-L67",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/test/decorators/use-interceptors.decorator.spec.ts#L31-L53"
+    },
+    "NEST-FILTER-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/interfaces/exceptions/exception-filter.interface.ts#L9-L18",
+      "contract": "https://docs.nestjs.com/exception-filters#exception-filters"
+    },
+    "NEST-GUARD-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/application-config.ts#L114-L123",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/application-config.spec.ts#L106-L137"
+    },
+    "NEST-PIPE-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/application-config.ts#L69-L78",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/application-config.spec.ts#L106-L137"
+    },
+    "NEST-INT-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/application-config.ts#L100-L109",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/application-config.spec.ts#L106-L137"
+    }
+  }
+}

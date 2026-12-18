@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-testing",
+  "dependency": "@nestjs/testing",
+  "version": "12.7.2",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/testing/test/testing-module.spec.ts#L39-L53",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L22-L35",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/testing/testing-module.builder.ts#L92-L183",
+    "https://docs.nestjs.com/fundamentals/testing",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/instance-wrapper.ts"
+  ],
+  "selectors": [
+    {
+      "feature": "testingModule",
+      "kind": "call",
+      "names": [
+        "Test.createTestingModule"
+      ],
+      "from": "@nestjs/testing",
+      "compiled": {
+        "members": "providers",
+        "imports": "imports",
+        "finish": "compile",
+        "override": "overrideProvider",
+        "value": "useValue",
+        "method": "get",
+        "decorator": {
+          "name": "Injectable",
+          "from": "@nestjs/common"
+        },
+        "field": "scope",
+        "enum": {
+          "name": "Scope",
+          "from": "@nestjs/common"
+        },
+        "forbidden": [
+          "REQUEST",
+          "TRANSIENT"
+        ],
+        "rule": {
+          "id": "NEST-TEST-001",
+          "source": "https://docs.nestjs.com/fundamentals/testing",
+          "requirement": "A compiled test context can retrieve only static providers with get.",
+          "fix": "Use resolve for a scoped provider or supply a static test value before compilation."
+        },
+        "module": {
+          "name": "Module",
+          "from": "@nestjs/common"
+        },
+        "replacement": "useClass",
+        "factory": "useFactory",
+        "retainFactoryScope": {
+          "dependency": "@nestjs/core",
+          "version": "12.6.3",
+          "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/instance-wrapper.ts#L597-L626"
+        },
+        "callback": "factory"
+      }
+    }
+  ]
+}

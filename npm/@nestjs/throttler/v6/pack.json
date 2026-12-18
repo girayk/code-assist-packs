@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-throttler",
+  "dependency": "@nestjs/throttler",
+  "version": "6.8.0",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L128-L157",
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L328-L349",
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.spec.ts#L231-L247",
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.decorator.ts#L25-L59"
+  ],
+  "selectors": [
+    {
+      "feature": "rateLimit",
+      "kind": "decorator",
+      "names": [
+        "Throttle"
+      ],
+      "from": "@nestjs/throttler",
+      "targets": [
+        "class",
+        "method"
+      ]
+    },
+    {
+      "feature": "rateLimit",
+      "kind": "call",
+      "names": [
+        "ThrottlerModule.forRoot"
+      ],
+      "from": "@nestjs/throttler"
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "kind": "numericOptions",
+        "activate": {
+          "from": "@nestjs/throttler",
+          "name": "ThrottlerModule.forRoot"
+        },
+        "marker": {
+          "from": "@nestjs/throttler",
+          "name": "Throttle"
+        },
+        "binding": {
+          "from": "@nestjs/common",
+          "name": "UseGuards"
+        },
+        "guard": {
+          "from": "@nestjs/throttler",
+          "name": "ThrottlerGuard"
+        },
+        "owner": {
+          "from": "@nestjs/common",
+          "name": "Controller"
+        },
+        "routes": [
+          {
+            "name": "Get",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Post",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Put",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Delete",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Patch",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Options",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "Head",
+            "from": "@nestjs/common"
+          },
+          {
+            "name": "All",
+            "from": "@nestjs/common"
+          }
+        ],
+        "key": "name",
+        "fallback": "default",
+        "conditional": "skipIf",
+        "fields": [
+          "limit",
+          "ttl",
+          "blockDuration"
+        ],
+        "rule": {
+          "id": "NEST-THROTTLE-001",
+          "source": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L328-L349",
+          "requirement": "Effective guard parameters must be numeric or nonblank numeric strings.",
+          "fix": "Supply a number in the expected unit or a numeric string.",
+          "test": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.spec.ts#L231-L247"
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    },
+    "activation": {
+      "automatic": [],
+      "calls": [
+        "init",
+        "listen"
+      ],
+      "skipOption": "preview"
+    },
+    "handlers": "controllers"
+  }
+}

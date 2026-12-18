@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-jwt",
+  "dependency": "@nestjs/jwt",
+  "version": "12.0.5",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L66-L118",
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.spec.ts#L555-L654",
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L15-L23",
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L212-L231"
+  ],
+  "selectors": [
+    {
+      "feature": "jwtSigning",
+      "kind": "instance",
+      "names": [
+        "JwtService"
+      ],
+      "from": "@nestjs/jwt",
+      "members": [
+        "sign",
+        "signAsync"
+      ],
+      "payloadOptions": {
+        "payload": 0,
+        "options": 1,
+        "defaults": "signOptions",
+        "objectOnly": [
+          "expiresIn",
+          "notBefore",
+          "noTimestamp",
+          "audience",
+          "issuer",
+          "subject",
+          "jwtid"
+        ],
+        "rule": {
+          "id": "NEST-JWT-001",
+          "source": "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L66-L118",
+          "requirement": "A string payload cannot use object-only signing options.",
+          "fix": "Use an object payload or remove object-only options from both the call and the service defaults.",
+          "test": "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.spec.ts#L555-L654"
+        }
+      }
+    }
+  ]
+}

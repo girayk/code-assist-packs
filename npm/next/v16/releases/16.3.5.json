@@ -1,0 +1,173 @@
+{
+  "version": "16.3.5",
+  "requires": {},
+  "uncertainConfigs": {
+    "next.config.mts": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/constants.ts#L111-L118"
+  },
+  "rules": {
+    "NEXT-TEST-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/cli/next-test.ts#L69-L88",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/next-test/next-test.test.ts#L128-L161"
+    },
+    "NEXT-INSTRUMENT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts#L55-L61",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/instrumentation.mdx#L16-L21"
+    },
+    "NEXT-CONFIG-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/config.ts#L367-L386",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/production/page-extensions/page-extensions.test.ts#L23-L47"
+    },
+    "NEXT-CONFIG-002": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/config.ts#L343-L365",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/dist-dir/dist-dir.test.ts#L30-L47"
+    },
+    "NEXT-TARGET-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/config.ts#L2103-L2110",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/errors/deprecated-target-config.mdx#L5-L12"
+    },
+    "NEXT-HEADER-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/lib/load-custom-routes.ts#L117-L142",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L56-L443"
+    },
+    "NEXT-REWRITE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/lib/load-custom-routes.ts#L290-L314",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L279-L293"
+    },
+    "NEXT-REDIRECT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/lib/load-custom-routes.ts#L103-L109",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L173-L180"
+    },
+    "NEXT-EXPORT-API": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/export/index.ts#L293-L298",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/02-guides/static-exports.mdx#L305-L312"
+    },
+    "NEXT-EXPORT-SSR": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/export/routes/pages.ts#L48-L49",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/02-guides/static-exports.mdx#L315-L319"
+    },
+    "NEXT-LOCALE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/config.ts#L580-L584",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/02-guides/static-exports.mdx#L305-L312"
+    },
+    "NEXT-APP-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/01-getting-started/15-route-handlers.mdx#L37-L41",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/01-getting-started/15-route-handlers.mdx#L151-L160"
+    },
+    "NEXT-DYN-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L78-L200",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/unit/page-route-sorter.test.ts#L93-L107"
+    },
+    "NEXT-DYN-002": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L135-L143",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/unit/page-route-sorter.test.ts#L81-L91"
+    },
+    "NEXT-DYN-003": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/router/utils/sorted-routes.ts#L127-L134",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/unit/page-route-sorter.test.ts#L69-L79"
+    },
+    "NEXT-GROUP-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/webpack/loaders/next-app-loader/index.ts#L778-L784",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L28-L32"
+    },
+    "NEXT-INTERCEPT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/router/utils/interception-routes.ts#L60-L97",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/router/utils/interception-routes.test.ts#L67-L76"
+    },
+    "NEXT-PAGES-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/render.tsx#L596-L608",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/02-pages/03-building-your-application/03-data-fetching/02-get-static-paths.mdx#L97-L103"
+    },
+    "NEXT-HANDLER-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/route-modules/app-route/module.ts#L714-L730",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/app-dir/app-routes/app-custom-routes.test.ts#L693-L702"
+    },
+    "NEXT-LINK-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/client/app-dir/link.tsx#L48-L57",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/02-components/link.mdx#L58-L88"
+    },
+    "NEXT-IMAGE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/shared/lib/get-img-props.ts#L504-L523",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/02-components/image.mdx#L106-L113"
+    },
+    "NEXT-FONT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/font/src/local/validate-local-font-function-call.ts#L60-L64",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/02-components/font.mdx#L98-L110"
+    },
+    "NEXT-SCRIPT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/client/script.tsx#L305-L328",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83"
+    },
+    "NEXT-FILE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/react_server_components.rs#L850-L866",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L17-L24"
+    },
+    "NEXT-FILE-002": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L177-L185",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167"
+    },
+    "NEXT-LAYOUT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/stream-utils/node-web-streams-helper.ts#L843-L888",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L137-L143"
+    },
+    "NEXT-CLIENT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/react_server_components.rs#L1035-L1048",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L109-L112"
+    },
+    "NEXT-META-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/react_server_components.rs#L1048-L1067",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L109-L112"
+    },
+    "NEXT-FETCH-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/lib/patch-fetch.ts#L495-L508",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/04-functions/fetch.mdx#L73-L78"
+    },
+    "NEXT-ACTION-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/server_actions.rs#L3860-L3880",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/errors/invalid-use-server-value.mdx#L5-L23"
+    },
+    "NEXT-RENDER-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/static-paths/app.ts#L638-L658",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/04-functions/generate-static-params.mdx#L301-L312"
+    },
+    "NEXT-RSC-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/react_server_components.rs#L651-L664",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/errors/react-client-hook-in-server-component.mdx#L5-L24"
+    },
+    "NEXT-RUNTIME-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/07-edge.mdx#L146-L152",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/07-edge.mdx#L148-L150"
+    },
+    "NEXT-BUILD-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/lib/turbopack-warning.ts#L117-L165",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/02-guides/upgrading/version-16.mdx#L154-L162"
+    },
+    "NEXT-WORKSPACE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/webpack-config.ts#L892-L901",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/05-config/01-next-config-js/transpilePackages.mdx#L29"
+    },
+    "NEXT-SLOT-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/webpack/loaders/next-app-loader/index.ts#L593-L620",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/default.mdx#L26-L36"
+    },
+    "NEXT-PROXY-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/analysis/get-page-static-info.ts#L407-L439",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L55-L60"
+    },
+    "NEXT-PROXY-002": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/build/analysis/get-page-static-info.ts#L828-L843",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/03-file-conventions/proxy.mdx#L253-L258"
+    },
+    "NEXT-RUNTIME-002": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/react_server_components.rs#L903-L944",
+      "test": "https://github.com/vercel/next.js/blob/v16.3.5/test/e2e/app-dir/cache-components-segment-configs/cache-components-segment-configs.test.ts#L68-L146"
+    },
+    "NEXT-CACHE-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/crates/next-custom-transforms/src/transforms/server_actions.rs#L3860-L3880",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/01-directives/use-cache.mdx#L48-L68"
+    },
+    "NEXT-ISR-001": {
+      "source": "https://github.com/vercel/next.js/blob/v16.3.5/packages/next/src/server/web/spec-extension/revalidate.ts#L52-L65",
+      "contract": "https://github.com/vercel/next.js/blob/v16.3.5/docs/01-app/03-api-reference/04-functions/updateTag.mdx#L10-L14"
+    }
+  }
+}

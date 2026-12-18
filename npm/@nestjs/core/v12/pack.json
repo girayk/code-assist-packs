@@ -1,0 +1,1512 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nestjs",
+  "dependency": "@nestjs/core",
+  "version": "12.7.2",
+  "requires": {
+    "@nestjs/common": "12.7.2"
+  },
+  "scope": {
+    "decorator": {
+      "name": "Module",
+      "from": "@nestjs/common"
+    },
+    "global": {
+      "name": "Global",
+      "from": "@nestjs/common"
+    },
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create",
+      "createApplicationContext",
+      "createMicroservice"
+    ],
+    "dynamic": {
+      "target": "module",
+      "global": "global"
+    },
+    "awaitImports": true,
+    "registerModuleClass": true,
+    "inheritModuleMetadata": true,
+    "inheritance": {
+      "methods": true,
+      "properties": true,
+      "parameters": true
+    },
+    "deferred": {
+      "from": "@nestjs/common",
+      "name": "forwardRef"
+    },
+    "participantMethods": [
+      "onModuleInit",
+      "onApplicationBootstrap",
+      "onModuleDestroy",
+      "beforeApplicationShutdown",
+      "onApplicationShutdown"
+    ],
+    "imports": "imports",
+    "exports": "exports",
+    "members": "providers",
+    "handlers": "controllers",
+    "registration": {
+      "key": "provide",
+      "alias": "useExisting",
+      "implementation": "useClass",
+      "value": "useValue",
+      "factory": "useFactory",
+      "priority": [
+        "implementation",
+        "value",
+        "factory",
+        "alias"
+      ]
+    },
+    "lookup": {
+      "decorator": {
+        "name": "Inject",
+        "from": "@nestjs/common"
+      },
+      "optional": {
+        "name": "Optional",
+        "from": "@nestjs/common"
+      },
+      "missing": {
+        "id": "NEST-DI-006",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L892-L955",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/optional-factory-provider-dep.spec.ts#L79-L96",
+        "fix": "Register the requested token locally or import a module that exports it.",
+        "requirement": "A required constructor token must resolve in the module context. Inherited explicit tokens survive unless overridden at the same position. Optional flags follow the constructor metadata owner."
+      },
+      "self": {
+        "id": "NEST-DI-009",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L901-L910",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/injector.spec.ts#L237-L246",
+        "fix": "Remove the direct self-dependency or inject a different registered token.",
+        "requirement": "A provider cannot directly require its own registration token. An explicit injection key takes precedence over a matching type annotation."
+      },
+      "parameterTypes": true,
+      "classDependencies": {
+        "from": "@nestjs/common",
+        "name": "Dependencies"
+      },
+      "multiTokens": [
+        {
+          "from": "@nestjs/core",
+          "name": "APP_GUARD"
+        },
+        {
+          "from": "@nestjs/core",
+          "name": "APP_PIPE"
+        },
+        {
+          "from": "@nestjs/core",
+          "name": "APP_FILTER"
+        },
+        {
+          "from": "@nestjs/core",
+          "name": "APP_INTERCEPTOR"
+        }
+      ],
+      "firstImportMatch": true,
+      "aliasDependencies": true,
+      "implicitKeys": [
+        "REQUEST",
+        "INQUIRER"
+      ]
+    },
+    "prohibited": [
+      {
+        "decorator": {
+          "name": "Injectable",
+          "from": "@nestjs/common"
+        },
+        "rule": {
+          "id": "NEST-MOD-001",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L225-L235",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L530-L536",
+          "fix": "Register the provider in providers or import its module.",
+          "requirement": "An injectable class cannot be listed as an imported module."
+        }
+      },
+      {
+        "decorator": {
+          "name": "Controller",
+          "from": "@nestjs/common"
+        },
+        "rule": {
+          "id": "NEST-MOD-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L236-L242",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L537-L543",
+          "fix": "Move the controller to controllers.",
+          "requirement": "A controller cannot be listed as an imported module."
+        }
+      },
+      {
+        "decorator": {
+          "name": "Catch",
+          "from": "@nestjs/common"
+        },
+        "rule": {
+          "id": "NEST-MOD-003",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L243-L245",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L544-L550",
+          "fix": "Remove the filter from imports and bind it in its intended context.",
+          "requirement": "An exception filter class cannot be listed as an imported module."
+        }
+      }
+    ],
+    "routes": {
+      "owner": {
+        "name": "Controller",
+        "from": "@nestjs/common"
+      },
+      "methods": [
+        {
+          "name": "Get",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Post",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Put",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Delete",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Patch",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Options",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "Head",
+          "from": "@nestjs/common"
+        },
+        {
+          "name": "All",
+          "from": "@nestjs/common"
+        }
+      ]
+    },
+    "entries": [
+      {
+        "field": "imports",
+        "reject": "undefined",
+        "rule": {
+          "id": "NEST-MOD-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L177-L182",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1123-L1132",
+          "requirement": "An active module cannot contain undefined in imports.",
+          "fix": "Remove the entry from imports or supply its intended runtime value."
+        }
+      },
+      {
+        "field": "imports",
+        "reject": "null",
+        "rule": {
+          "id": "NEST-MOD-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L183-L190",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1133-L1142",
+          "requirement": "An active module cannot contain null in imports.",
+          "fix": "Remove the entry from imports or supply its intended runtime value."
+        }
+      },
+      {
+        "field": "providers",
+        "reject": "undefined",
+        "rule": {
+          "id": "NEST-MOD-006",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L287-L298",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1144-L1164",
+          "requirement": "An active module cannot contain undefined in providers.",
+          "fix": "Remove the entry from providers or supply its intended runtime value."
+        }
+      },
+      {
+        "field": "controllers",
+        "reject": "undefined",
+        "rule": {
+          "id": "NEST-MOD-007",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L312-L320",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1144-L1164",
+          "requirement": "An active module cannot contain undefined in controllers.",
+          "fix": "Remove the entry from controllers or supply its intended runtime value."
+        }
+      },
+      {
+        "field": "exports",
+        "reject": "undefined",
+        "rule": {
+          "id": "NEST-MOD-008",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L342-L354",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1144-L1164",
+          "requirement": "An active module cannot contain undefined in exports.",
+          "fix": "Remove the entry from exports or supply its intended runtime value."
+        }
+      }
+    ],
+    "factoryInputs": {
+      "list": "inject",
+      "key": "token",
+      "optional": "optional",
+      "invalid": {
+        "id": "NEST-DI-001",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L650-L680",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/injector/injector.spec.ts#L2563-L2610",
+        "requirement": "Each factory injection position needs a non-null token. Sparse slots also fail.",
+        "fix": "Provide the intended token or remove the slot and adjust the factory parameters."
+      }
+    },
+    "bindingRule": {
+      "id": "NEST-PRV-001",
+      "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L310-L351",
+      "requirement": "A token registration needs an accepted binding.",
+      "fix": "Supply useClass, useFactory, useExisting or an explicit useValue.",
+      "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/injector/module.spec.ts#L185-L215"
+    },
+    "exportRule": {
+      "id": "NEST-MOD-009",
+      "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L492-L508",
+      "requirement": "Exported tokens must identify local providers or imported modules.",
+      "fix": "Export a local provider or re-export its imported module.",
+      "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/injector/module.spec.ts#L581-L606"
+    },
+    "factoryCycles": {
+      "lifetime": "scope",
+      "sizes": [
+        {
+          "size": 2,
+          "rule": {
+            "id": "NEST-CIRC-002",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235",
+            "requirement": "Required factory inputs cannot depend on one another in a closed cycle.",
+            "fix": "Break the factory dependency ring by extracting a shared input.",
+            "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/circular-custom-providers.spec.ts#L56-L66"
+          }
+        },
+        {
+          "size": 3,
+          "rule": {
+            "id": "NEST-CIRC-003",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235",
+            "requirement": "Required factory inputs cannot depend on one another in a closed cycle.",
+            "fix": "Break the factory dependency ring by extracting a shared input.",
+            "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/circular-custom-providers.spec.ts#L68-L79"
+          }
+        }
+      ]
+    },
+    "applicationCalls": [
+      {
+        "methods": [
+          "enableShutdownHooks"
+        ],
+        "argument": {
+          "kind": "optionalList",
+          "map": "map"
+        },
+        "rule": {
+          "id": "NEST-LIFE-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts",
+          "requirement": "Shutdown hook registration maps an explicit signal list and stringifies each supplied entry.",
+          "fix": "Pass an array of signal names without null entries or omit the argument."
+        }
+      },
+      {
+        "methods": [
+          "getProviders",
+          "getControllers"
+        ],
+        "service": {
+          "lookup": "get",
+          "replacementOption": "instrument",
+          "token": {
+            "from": "@nestjs/core",
+            "name": "DiscoveryService"
+          },
+          "providedBy": {
+            "from": "@nestjs/core",
+            "name": "DiscoveryModule"
+          }
+        },
+        "argument": {
+          "kind": "filter",
+          "bypass": "metadataKey",
+          "list": "include",
+          "method": "some"
+        },
+        "rule": {
+          "id": "NEST-DISCOVERY-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/discovery/discovery-service.ts#L85-L158",
+          "requirement": "Discovery queries require an options object and a usable inclusion filter when filtering by module.",
+          "fix": "Supply an options object with an array of module classes or omit the filter."
+        }
+      },
+      {
+        "methods": [
+          "load"
+        ],
+        "service": {
+          "lookup": "get",
+          "replacementOption": "instrument",
+          "token": {
+            "from": "@nestjs/core",
+            "name": "LazyModuleLoader"
+          }
+        },
+        "argument": {
+          "kind": "loader",
+          "module": "module"
+        },
+        "rule": {
+          "id": "NEST-LAZY-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/lazy-module-loader/lazy-module-loader.ts",
+          "requirement": "The lazy loader invokes its callback and scans the returned module definition.",
+          "fix": "Pass a callback returning a module class or a dynamic module definition."
+        }
+      }
+    ],
+    "access": {
+      "method": "get",
+      "decorator": {
+        "name": "Injectable",
+        "from": "@nestjs/common"
+      },
+      "field": "scope",
+      "enum": {
+        "name": "Scope",
+        "from": "@nestjs/common"
+      },
+      "forbidden": [
+        {
+          "member": "REQUEST",
+          "rule": {
+            "id": "NEST-DI-002",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L22-L35",
+            "requirement": "Static access cannot retrieve a request provider.",
+            "fix": "Use resolve() with the intended context.",
+            "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application-context.spec.ts#L762-L783"
+          }
+        },
+        {
+          "member": "TRANSIENT",
+          "rule": {
+            "id": "NEST-DI-003",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L22-L35",
+            "requirement": "Static access cannot retrieve a transient provider.",
+            "fix": "Use resolve() with the intended context.",
+            "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application-context.spec.ts#L785-L805"
+          }
+        }
+      ]
+    },
+    "handlerChecks": {
+      "entries": [
+        "create"
+      ],
+      "required": {
+        "id": "NEST-CTRL-002",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/router-explorer.ts#L129-L139",
+        "requirement": "Registered HTTP controllers require path metadata.",
+        "fix": "Add @Controller() to the intended controller or remove it from controllers.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/router/router-explorer.spec.ts#L482-L497"
+      },
+      "hostField": "host",
+      "hostRule": {
+        "id": "NEST-CTRL-003",
+        "evidenceVersion": "12.7.2",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/router-explorer.ts#L360-L391",
+        "requirement": "Host array entries must be strings or regular expressions.",
+        "fix": "Use a host string or regular expression for each controller host.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/router/router-explorer.spec.ts#L695-L720"
+      },
+      "builder": {
+        "method": "configure",
+        "receiver": {
+          "name": "MiddlewareConsumer",
+          "from": "@nestjs/common"
+        },
+        "apply": "apply",
+        "finish": "forRoutes",
+        "rule": {
+          "id": "NEST-MW-001",
+          "evidenceVersion": "12.7.2",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/middleware/utils.ts#L283-L293",
+          "requirement": "Truthy middleware entries must be functions or classes.",
+          "fix": "Pass a middleware class or function to apply().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/middleware/builder.spec.ts#L87-L106"
+        }
+      }
+    },
+    "inline": {
+      "exclude": [
+        "module",
+        "forwardRef"
+      ],
+      "rule": {
+        "id": "NEST-CTX-001",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/utils/validate-module-keys.util.ts#L8-L23",
+        "requirement": "Plain application metadata accepts only imports, exports, controllers and providers.",
+        "fix": "Correct the metadata property name or move application options to the options argument.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-factory.spec.ts#L182-L235"
+      }
+    },
+    "sharedBindings": [
+      {
+        "token": {
+          "name": "APP_GUARD",
+          "from": "@nestjs/core"
+        },
+        "member": "canActivate",
+        "lifetime": "scope",
+        "request": "REQUEST",
+        "valueRule": {
+          "id": "NEST-GLOBAL-001",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/assert-enhancer.ts#L9-L31",
+          "requirement": "A guard class registered as a value must itself expose callable canActivate.",
+          "fix": "Use useClass to construct the guard, or supply an instance.",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L863-L878"
+        },
+        "factoryRule": {
+          "id": "NEST-GLOBAL-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L809-L822",
+          "requirement": "A non-null guard factory result must provide callable canActivate.",
+          "fix": "Return a guard instance implementing canActivate.",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L879-L886"
+        },
+        "static": "DEFAULT",
+        "lifetimeRule": {
+          "id": "NEST-GLOBAL-003",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L767-L797",
+          "requirement": "A static global guard cannot depend on a request-scoped provider.",
+          "fix": "Let a direct class alias inherit its scope or give the factory request scope.",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L768-L815"
+        },
+        "inherit": [
+          "implementation",
+          "alias"
+        ]
+      }
+    ],
+    "http": {
+      "adapterMarker": "patch",
+      "cookies": "cookies",
+      "secret": "secret",
+      "start": [
+        "init",
+        "listen"
+      ],
+      "once": [
+        "useSecurityHeaders",
+        "enableCsrfProtection"
+      ],
+      "prefix": "setGlobalPrefix",
+      "versioning": "enableVersioning",
+      "type": "type",
+      "enum": {
+        "from": "@nestjs/common",
+        "name": "VersioningType"
+      },
+      "uri": "URI",
+      "versionPrefix": "prefix",
+      "defaultPrefix": "v",
+      "defaultVersion": "defaultVersion",
+      "version": "version",
+      "neutral": {
+        "from": "@nestjs/common",
+        "name": "VERSION_NEUTRAL"
+      },
+      "override": {
+        "from": "@nestjs/common",
+        "name": "Version"
+      },
+      "path": "path",
+      "policy": "routeConflictPolicy",
+      "duplicate": "duplicate",
+      "reject": "error",
+      "param": {
+        "from": "@nestjs/common",
+        "name": "Param"
+      },
+      "responses": [
+        {
+          "from": "@nestjs/common",
+          "name": "Res"
+        },
+        {
+          "from": "@nestjs/common",
+          "name": "Response"
+        }
+      ],
+      "passthrough": "passthrough",
+      "stream": {
+        "from": "@nestjs/common",
+        "name": "Sse"
+      },
+      "interceptors": "useGlobalInterceptors",
+      "interceptorToken": {
+        "from": "@nestjs/core",
+        "name": "APP_INTERCEPTOR"
+      },
+      "secretRule": {
+        "id": "NEST-HTTP-004",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/cookies/cookie-signer.ts#L25-L36",
+        "requirement": "Each signing secret must be a non-empty string.",
+        "fix": "Supply a non-empty signing key or list of keys.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application.spec.ts#L42-L66"
+      },
+      "lateRule": {
+        "id": "NEST-HTTP-002",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L692-L714",
+        "requirement": "Security hooks must precede initialization.",
+        "fix": "Register this hook before init or listen.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application.spec.ts#L655-L707"
+      },
+      "repeatRule": {
+        "id": "NEST-HTTP-003",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L692-L714",
+        "requirement": "Each security hook is enabled at most once.",
+        "fix": "Combine settings in one registration.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application.spec.ts#L797-L837"
+      },
+      "conflictRule": {
+        "id": "NEST-ROUTE-001",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/route-conflict-detector.ts#L287-L316",
+        "requirement": "Duplicate routes abort initialization under the error policy.",
+        "fix": "Change the conflicting verb or path.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/route-conflict/e2e/conflict-policy.spec.ts#L205-L264"
+      },
+      "responseRule": {
+        "id": "NEST-RESP-001",
+        "source": "https://docs.nestjs.com/controllers",
+        "requirement": "Native response mode requires sending a response.",
+        "fix": "Send the response or enable passthrough and return the body."
+      },
+      "streamRule": {
+        "id": "NEST-RESP-002",
+        "source": "https://docs.nestjs.com/http/server-sent-events",
+        "requirement": "A server-sent events handler must produce an Observable after awaiting its result.",
+        "fix": "Return an Observable of events or a promise that resolves to one.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/router/router-response-controller.spec.ts#L849-L869"
+      },
+      "shadow": "shadow",
+      "strategy": "routeResolutionStrategy",
+      "declaration": "declaration",
+      "shadowRule": {
+        "id": "NEST-ROUTE-002",
+        "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L244-L351",
+        "requirement": "An earlier parameter route shadows a literal sibling under declaration order and an explicit shadow error policy.",
+        "fix": "Separate the matching domains or register the literal path first.",
+        "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/route-conflict/e2e/conflict-policy.spec.ts#L64-L204"
+      }
+    }
+  },
+  "evidence": [
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L683-L723",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/decorators/core/inject.decorator.ts#L52-L65",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/metadata-scanner.ts#L80-L121",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/compiler.ts#L24-L26",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L265-L353",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/container.ts#L233-L245",
+    "https://docs.nestjs.com/fundamentals/circular-dependency",
+    "https://github.com/nestjs/nest/tree/v12.7.2/packages/common/decorators",
+    "https://github.com/nestjs/nest/tree/v12.7.2/packages/core",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/interfaces/exceptions/rpc-exception-filter.interface.ts#L10-L19",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-factory.ts#L289-L306",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/constants.ts#L1-L6"
+  ],
+  "selectors": [
+    {
+      "feature": "module",
+      "kind": "decorator",
+      "names": [
+        "Module"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class"
+      ]
+    },
+    {
+      "feature": "globalModule",
+      "kind": "decorator",
+      "names": [
+        "Global"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class"
+      ]
+    },
+    {
+      "feature": "injectable",
+      "kind": "decorator",
+      "names": [
+        "Injectable"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class"
+      ]
+    },
+    {
+      "feature": "controller",
+      "kind": "decorator",
+      "names": [
+        "Controller"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class"
+      ]
+    },
+    {
+      "feature": "requestParameter",
+      "kind": "new",
+      "names": [
+        "ParseEnumPipe"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "requiredTruthy"
+        },
+        "rule": {
+          "id": "NEST-PIPE-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/parse-enum.pipe.ts#L43-L51",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/pipes/parse-enum.pipe.spec.ts#L58-L66",
+          "requirement": "ParseEnumPipe throws during construction if its enum argument is missing or falsy.",
+          "fix": "Pass the enum object as the first argument to ParseEnumPipe."
+        }
+      }
+    },
+    {
+      "feature": "requestParameter",
+      "kind": "decorator",
+      "names": [
+        "Param",
+        "Query",
+        "Body",
+        "SignedCookies",
+        "Req",
+        "Request"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "parameter"
+      ],
+      "project": {
+        "argument": 0
+      }
+    },
+    {
+      "feature": "response",
+      "kind": "decorator",
+      "names": [
+        "Res",
+        "Response",
+        "Next"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "parameter"
+      ]
+    },
+    {
+      "feature": "responseStream",
+      "kind": "decorator",
+      "names": [
+        "Sse"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "method"
+      ]
+    },
+    {
+      "feature": "guard",
+      "kind": "decorator",
+      "names": [
+        "UseGuards"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "items": {
+        "member": "canActivate",
+        "acceptFunction": true,
+        "skipNullish": false,
+        "rule": {
+          "id": "NEST-GUARD-001",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/decorators/core/use-guards.decorator.ts#L35-L54",
+          "requirement": "Each decorator item must be a function or expose callable canActivate.",
+          "fix": "Pass a class, function or object with canActivate().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/use-guards.decorator.spec.ts#L39-L61"
+        }
+      }
+    },
+    {
+      "feature": "pipe",
+      "kind": "decorator",
+      "names": [
+        "UsePipes"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "items": {
+        "member": "transform",
+        "acceptFunction": true,
+        "skipNullish": false,
+        "requireDirectEvidence": true,
+        "rule": {
+          "id": "NEST-PIPE-001",
+          "source": "https://docs.nestjs.com/pipes",
+          "requirement": "UsePipes accepts a function or an object with callable transform. Only nullish items or explicit noncallable members on a stable target can block. A missing member alone is advisory.",
+          "fix": "Pass a class, function or object with transform().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/use-pipes.decorator.spec.ts#L30-L43"
+        }
+      }
+    },
+    {
+      "feature": "interceptor",
+      "kind": "decorator",
+      "names": [
+        "UseInterceptors"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "items": {
+        "member": "intercept",
+        "acceptFunction": true,
+        "skipNullish": false,
+        "rule": {
+          "id": "NEST-INT-001",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/decorators/core/use-interceptors.decorator.ts#L35-L67",
+          "requirement": "Each decorator item must be a function or expose callable intercept.",
+          "fix": "Pass a class, function or object with intercept().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/use-interceptors.decorator.spec.ts#L31-L53"
+        }
+      }
+    },
+    {
+      "feature": "filter",
+      "kind": "decorator",
+      "names": [
+        "UseFilters"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "items": {
+        "member": "catch",
+        "acceptFunction": true,
+        "skipNullish": false,
+        "requireDirectEvidence": true,
+        "rule": {
+          "id": "NEST-FILTER-001",
+          "source": "https://docs.nestjs.com/exception-filters",
+          "requirement": "UseFilters accepts a function or an object with callable catch. Only nullish items or explicit noncallable members on a stable target can block. A missing member alone is advisory.",
+          "fix": "Pass a class, function or object with catch().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/exception-filters.decorator.spec.ts#L33-L40"
+        }
+      }
+    },
+    {
+      "feature": "filter",
+      "kind": "decorator",
+      "names": [
+        "Catch"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class"
+      ]
+    },
+    {
+      "feature": "authorizationMetadata",
+      "kind": "decorator",
+      "names": [
+        "SetMetadata"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "project": {
+        "argument": 0
+      },
+      "link": {
+        "role": "provide",
+        "argument": 0
+      }
+    },
+    {
+      "feature": "serialization",
+      "kind": "decorator",
+      "names": [
+        "SerializeOptions"
+      ],
+      "from": "@nestjs/common",
+      "targets": [
+        "class",
+        "method"
+      ],
+      "project": {
+        "argument": 0,
+        "fields": [
+          "schema",
+          "type",
+          "groups",
+          "excludePrefixes",
+          "excludeExtraneousValues",
+          "strategy"
+        ]
+      }
+    },
+    {
+      "feature": "logging",
+      "kind": "new",
+      "names": [
+        "Logger",
+        "ConsoleLogger"
+      ],
+      "from": "@nestjs/common",
+      "project": {
+        "argument": 0,
+        "fields": [
+          "json",
+          "timestamp",
+          "colors",
+          "logLevels"
+        ]
+      }
+    },
+    {
+      "feature": "validation",
+      "kind": "new",
+      "names": [
+        "StandardSchemaValidationPipe"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": [
+            "exceptionFactory"
+          ],
+          "whenTruthy": [
+            "exceptionFactory"
+          ]
+        },
+        "rule": {
+          "id": "NEST-VALIDATE-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/standard-schema-validation.pipe.ts",
+          "requirement": "A truthy StandardSchemaValidationPipe exceptionFactory option must be callable when validation produces issues.",
+          "fix": "Provide an exception factory function or omit the option to use the built-in factory."
+        }
+      },
+      "project": {
+        "argument": 0,
+        "fields": [
+          "transform",
+          "validateCustomDecorators",
+          "errorHttpStatusCode"
+        ]
+      }
+    },
+    {
+      "feature": "serialization",
+      "kind": "new",
+      "names": [
+        "StandardSchemaSerializerInterceptor"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "function",
+          "path": [
+            "schema",
+            "~standard",
+            "validate"
+          ],
+          "whenTruthy": [
+            "schema"
+          ]
+        },
+        "rule": {
+          "id": "NEST-SERIALIZE-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/serializer/standard-schema-serializer.interceptor.ts",
+          "requirement": "A truthy default schema must expose a callable ~standard.validate when the interceptor serializes a response with that schema.",
+          "fix": "Provide a Standard Schema with a callable ~standard.validate."
+        }
+      },
+      "project": {
+        "argument": 1,
+        "fields": [
+          "schema",
+          "validateOptions"
+        ]
+      }
+    },
+    {
+      "feature": "validation",
+      "kind": "new",
+      "names": [
+        "ValidationPipe"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": [
+            "exceptionFactory"
+          ],
+          "whenTruthy": [
+            "exceptionFactory"
+          ]
+        },
+        "rule": {
+          "id": "NEST-VALIDATE-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/validation.pipe.ts",
+          "requirement": "A truthy ValidationPipe exceptionFactory option must be callable when validation produces errors.",
+          "fix": "Provide an exception factory function or omit the option to use the built-in factory."
+        }
+      },
+      "project": {
+        "argument": 0,
+        "fields": [
+          "transform",
+          "whitelist",
+          "validateCustomDecorators",
+          "forbidNonWhitelisted"
+        ],
+        "nested": {
+          "transformOptions": [
+            "enableImplicitConversion",
+            "excludeExtraneousValues"
+          ]
+        }
+      }
+    },
+    {
+      "feature": "serialization",
+      "kind": "new",
+      "names": [
+        "ClassSerializerInterceptor"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-SERIALIZE-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/serializer/class-serializer.interceptor.ts",
+          "requirement": "An explicitly constructed ClassSerializerInterceptor needs a reflector to retrieve handler and controller options.",
+          "fix": "Pass a Reflector instance as the first argument."
+        }
+      },
+      "project": {
+        "argument": 1,
+        "fields": [
+          "type",
+          "groups",
+          "excludePrefixes",
+          "excludeExtraneousValues",
+          "strategy"
+        ]
+      }
+    },
+    {
+      "feature": "globalEnhancer",
+      "kind": "reference",
+      "names": [
+        "APP_GUARD",
+        "APP_PIPE",
+        "APP_INTERCEPTOR",
+        "APP_FILTER"
+      ],
+      "from": "@nestjs/core"
+    },
+    {
+      "feature": "applicationContext",
+      "kind": "call",
+      "names": [
+        "NestFactory.createApplicationContext"
+      ],
+      "from": "@nestjs/core"
+    },
+    {
+      "feature": "httpAdapter",
+      "kind": "call",
+      "names": [
+        "NestFactory.create",
+        "NestFactory.createMicroservice"
+      ],
+      "from": "@nestjs/core"
+    },
+    {
+      "feature": "authorizationMetadata",
+      "kind": "call",
+      "names": [
+        "Reflector.createDecorator"
+      ],
+      "from": "@nestjs/core"
+    },
+    {
+      "feature": "providerLookup",
+      "kind": "instance",
+      "names": [
+        "ModuleRef",
+        "NestFactory.create",
+        "NestFactory.createApplicationContext"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "get",
+        "resolve",
+        "create"
+      ]
+    },
+    {
+      "feature": "executionContext",
+      "kind": "new",
+      "names": [
+        "ExecutionContextHost"
+      ],
+      "from": "@nestjs/core/internal",
+      "argumentContract": {
+        "argument": 0,
+        "chain": [
+          "switchToHttp",
+          "getRequest"
+        ],
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-CONTEXT-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/execution-context-host.ts",
+          "requirement": "ExecutionContextHost.switchToHttp().getRequest() throws if the host was constructed with nullish arguments.",
+          "fix": "Pass the handler argument array as the first constructor argument."
+        }
+      }
+    },
+    {
+      "feature": "executionContext",
+      "kind": "instance",
+      "names": [
+        "ExecutionContext"
+      ],
+      "from": "@nestjs/common",
+      "members": [
+        "switchToHttp",
+        "switchToRpc",
+        "switchToWs",
+        "getHandler",
+        "getClass"
+      ],
+      "project": {
+        "argument": 0
+      },
+      "chain": [
+        "getRequest",
+        "getResponse",
+        "getNext",
+        "getData",
+        "getContext",
+        "getClient",
+        "getPattern"
+      ]
+    },
+    {
+      "feature": "middleware",
+      "kind": "instance",
+      "names": [
+        "MiddlewareConsumer"
+      ],
+      "from": "@nestjs/common",
+      "members": [
+        "apply"
+      ]
+    },
+    {
+      "feature": "authorizationMetadata",
+      "kind": "instance",
+      "names": [
+        "Reflector"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "getAllAndOverride",
+        "getAllAndMerge"
+      ],
+      "argumentContract": {
+        "member": "getAllAndOverride",
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-REFLECTOR-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts",
+          "requirement": "Reflector.getAllAndOverride iterates its targets argument, which cannot be null or undefined.",
+          "fix": "Pass an array of metadata targets, such as the handler and controller."
+        }
+      },
+      "project": {
+        "argument": 0
+      },
+      "link": {
+        "role": "read",
+        "argument": 0
+      }
+    },
+    {
+      "feature": "authorizationMetadata",
+      "kind": "instance",
+      "names": [
+        "Reflector"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "get"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-REFLECTOR-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts",
+          "requirement": "Reflector.get reads KEY from its first argument, which cannot be null or undefined.",
+          "fix": "Pass a metadata key or a decorator created by Reflector.createDecorator."
+        }
+      },
+      "project": {
+        "argument": 0
+      },
+      "link": {
+        "role": "read",
+        "argument": 0
+      }
+    },
+    {
+      "feature": "asyncContext",
+      "kind": "instance",
+      "names": [
+        "AsyncLocalStorage"
+      ],
+      "from": "node:async_hooks",
+      "members": [
+        "run",
+        "getStore"
+      ],
+      "argumentContract": {
+        "member": "run",
+        "argument": 1,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "NEST-ASYNC-CONTEXT-001",
+          "advisory": true,
+          "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args",
+          "requirement": "AsyncLocalStorage.run requires a callable callback as its second argument.",
+          "fix": "Pass the function that should run with the specified store."
+        }
+      },
+      "project": {
+        "argument": 0
+      },
+      "enclosing": {
+        "method": "run",
+        "read": "getStore",
+        "argument": 1
+      }
+    },
+    {
+      "feature": "asyncContext",
+      "kind": "instance",
+      "names": [
+        "AsyncLocalStorage"
+      ],
+      "from": "node:async_hooks",
+      "members": [
+        "exit"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "NEST-ASYNC-CONTEXT-002",
+          "advisory": true,
+          "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstorageexitcallback-args",
+          "requirement": "AsyncLocalStorage.exit requires a callable callback as its first argument.",
+          "fix": "Pass the function that should run outside the current store."
+        }
+      }
+    },
+    {
+      "feature": "discovery",
+      "kind": "instance",
+      "names": [
+        "DiscoveryService"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "getProviders",
+        "getControllers"
+      ],
+      "project": {
+        "argument": 0,
+        "fields": [
+          "metadataKey",
+          "include"
+        ]
+      }
+    },
+    {
+      "feature": "lazyModule",
+      "kind": "instance",
+      "names": [
+        "LazyModuleLoader"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "load"
+      ],
+      "project": {
+        "argument": 0,
+        "result": true
+      }
+    },
+    {
+      "feature": "versioning",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "enableVersioning"
+      ],
+      "project": {
+        "argument": 0
+      }
+    },
+    {
+      "feature": "httpAdapter",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "enableCsrfProtection",
+        "useSecurityHeaders",
+        "init",
+        "listen"
+      ]
+    },
+    {
+      "feature": "guard",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "useGlobalGuards"
+      ],
+      "items": {
+        "member": "canActivate",
+        "acceptFunction": false,
+        "skipNullish": true,
+        "rule": {
+          "id": "NEST-GUARD-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L114-L123",
+          "requirement": "Each non-null global value must expose callable canActivate.",
+          "fix": "Pass an instance with canActivate().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137"
+        }
+      }
+    },
+    {
+      "feature": "pipe",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "useGlobalPipes"
+      ],
+      "items": {
+        "member": "transform",
+        "acceptFunction": false,
+        "skipNullish": true,
+        "rule": {
+          "id": "NEST-PIPE-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78",
+          "requirement": "Each non-null global value must expose callable transform.",
+          "fix": "Pass an instance with transform().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137"
+        }
+      }
+    },
+    {
+      "feature": "filter",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "useGlobalFilters"
+      ]
+    },
+    {
+      "feature": "interceptor",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "useGlobalInterceptors"
+      ],
+      "items": {
+        "member": "intercept",
+        "acceptFunction": false,
+        "skipNullish": true,
+        "rule": {
+          "id": "NEST-INT-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L100-L109",
+          "requirement": "Each non-null global value must expose callable intercept.",
+          "fix": "Pass an instance with intercept().",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137"
+        }
+      }
+    },
+    {
+      "feature": "logging",
+      "kind": "instance",
+      "names": [
+        "NestFactory.create"
+      ],
+      "from": "@nestjs/core",
+      "members": [
+        "useLogger"
+      ],
+      "project": {
+        "argument": 0
+      }
+    },
+    {
+      "feature": "rpcFilter",
+      "kind": "implements",
+      "names": [
+        "RpcExceptionFilter"
+      ],
+      "members": [
+        "catch"
+      ],
+      "from": "@nestjs/common"
+    },
+    {
+      "feature": "logging",
+      "kind": "call",
+      "names": [
+        "Logger.overrideLogger"
+      ],
+      "from": "@nestjs/common",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "rejectDerived",
+          "base": {
+            "from": "@nestjs/common",
+            "name": "Logger"
+          }
+        },
+        "rule": {
+          "id": "NEST-LOG-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts",
+          "requirement": "Logger.overrideLogger rejects instances of subclasses of Logger.",
+          "fix": "Extend ConsoleLogger or supply a logger implementation."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "runtimeCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20",
+          "rule": {
+            "id": "NEST-NODE-001",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json",
+            "requirement": "The declared Node.js range has no overlap with this release of @nestjs/core.",
+            "fix": "Allow a compatible Node.js release or select a compatible version of NestJS."
+          }
+        }
+      },
+      {
+        "feature": "runtimeCompatibility",
+        "field": "type",
+        "labels": [
+          "module",
+          "commonjs"
+        ]
+      }
+    ]
+  }
+}

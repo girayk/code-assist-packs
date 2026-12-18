@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-event-emitter",
+  "dependency": "@nestjs/event-emitter",
+  "version": "12.0.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/event-emitter/blob/0da6eeabe239abfdf2724034b543857ad4027ff2/lib/event-subscribers.loader.ts#L65-L124",
+    "https://github.com/nestjs/event-emitter/blob/0da6eeabe239abfdf2724034b543857ad4027ff2/lib/event-subscribers.loader.ts#L195-L234",
+    "https://github.com/nestjs/event-emitter/blob/0da6eeabe239abfdf2724034b543857ad4027ff2/lib/event-subscribers.loader.ts#L139-L188"
+  ],
+  "selectors": [
+    {
+      "feature": "eventListener",
+      "kind": "decorator",
+      "names": [
+        "OnEvent"
+      ],
+      "from": "@nestjs/event-emitter",
+      "targets": [
+        "method",
+        "class",
+        "property",
+        "parameter",
+        "accessor"
+      ],
+      "project": {
+        "argument": 1,
+        "fields": [
+          "priority",
+          "async",
+          "suppressErrors",
+          "prependListener"
+        ]
+      },
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "decoratorTarget",
+          "reject": [
+            "class",
+            "property",
+            "parameter",
+            "accessor"
+          ]
+        },
+        "rule": {
+          "id": "NEST-EVENT-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/event-emitter/blob/0da6eeabe239abfdf2724034b543857ad4027ff2/lib/decorators/on-event.decorator.ts#L38-L51",
+          "requirement": "OnEvent requires the value of a method descriptor as its metadata target.",
+          "fix": "Move OnEvent to the listener method."
+        }
+      }
+    }
+  ]
+}

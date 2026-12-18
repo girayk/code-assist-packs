@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-cqrs",
+  "dependency": "@nestjs/cqrs",
+  "version": "12.1.3",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/src/command-bus.ts#L107-L142",
+    "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/test/e2e/basic-flows.spec.ts#L51-L102",
+    "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/src/query-bus.ts#L106-L145",
+    "https://docs.nestjs.com/recipes/cqrs"
+  ],
+  "selectors": [
+    {
+      "feature": "cqrs",
+      "kind": "decorator",
+      "names": [
+        "CommandHandler",
+        "QueryHandler"
+      ],
+      "from": "@nestjs/cqrs",
+      "targets": [
+        "class"
+      ]
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create",
+      "createApplicationContext",
+      "createMicroservice"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "marker": {
+          "from": "@nestjs/cqrs",
+          "name": "CommandHandler"
+        },
+        "kind": "instanceMethod",
+        "method": "execute",
+        "rule": {
+          "id": "NEST-CQRS-001",
+          "source": "https://docs.nestjs.com/recipes/cqrs",
+          "requirement": "CommandHandler providers must provide an execute method.",
+          "fix": "Implement execute on the registered handler instance."
+        }
+      },
+      {
+        "marker": {
+          "from": "@nestjs/cqrs",
+          "name": "QueryHandler"
+        },
+        "kind": "instanceMethod",
+        "method": "execute",
+        "rule": {
+          "id": "NEST-CQRS-002",
+          "source": "https://docs.nestjs.com/recipes/cqrs",
+          "requirement": "QueryHandler providers must provide an execute method.",
+          "fix": "Implement execute on the registered handler instance."
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    }
+  }
+}

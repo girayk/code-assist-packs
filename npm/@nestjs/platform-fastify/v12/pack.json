@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-fastify",
+  "dependency": "@nestjs/platform-fastify",
+  "version": "12.7.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L554-L560",
+    "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L1224-L1248"
+  ],
+  "selectors": [
+    {
+      "feature": "multipart",
+      "kind": "new",
+      "names": [
+        "FastifyAdapter"
+      ],
+      "from": "@nestjs/platform-fastify",
+      "project": {
+        "argument": 0,
+        "field": "multipart",
+        "fields": [
+          "limits",
+          "attachFieldsToBody"
+        ],
+        "nested": {
+          "limits": [
+            "fileSize",
+            "files",
+            "fields",
+            "parts"
+          ]
+        }
+      }
+    },
+    {
+      "feature": "multipart",
+      "kind": "instance",
+      "names": [
+        "FastifyAdapter"
+      ],
+      "from": "@nestjs/platform-fastify",
+      "members": [
+        "useMultipart"
+      ],
+      "project": {
+        "argument": 0,
+        "fields": [
+          "limits",
+          "attachFieldsToBody"
+        ],
+        "nested": {
+          "limits": [
+            "fileSize",
+            "files",
+            "fields",
+            "parts"
+          ]
+        }
+      }
+    },
+    {
+      "feature": "multipart",
+      "kind": "call",
+      "names": [
+        "MultipartModule.registerAsync"
+      ],
+      "from": "@nestjs/platform-fastify/multipart",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-UPLOAD-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/multipart/multipart.module.ts",
+          "requirement": "MultipartModule.registerAsync reads options.imports immediately.",
+          "fix": "Pass an async registration options object with a provider."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
+    }
+  ]
+}

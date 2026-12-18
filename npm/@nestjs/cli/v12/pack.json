@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-cli",
+  "dependency": "@nestjs/cli",
+  "version": "12.0.15",
+  "requires": {},
+  "manifest": {
+    "document": {
+      "file": "nest-cli.json",
+      "feature": "cliProject",
+      "group": "projects",
+      "fields": [
+        "type",
+        "root",
+        "sourceRoot",
+        "entryFile",
+        "compilerOptions",
+        "generateOptions",
+        "monorepo"
+      ],
+      "nested": {
+        "generateOptions": [
+          "spec",
+          "flat"
+        ],
+        "compilerOptions": [
+          "webpack",
+          "builder",
+          "deleteOutDir",
+          "assets"
+        ]
+      },
+      "jsonRule": {
+        "id": "NEST-CLI-001",
+        "advisory": true,
+        "source": "https://github.com/nestjs/nest-cli/blob/05f04311b3bf7ad5e0f5eb497eaf39d2bbeecf7c/lib/configuration/nest-configuration.loader.ts#L24-L56",
+        "requirement": "When the Nest CLI loads the default nest-cli.json, it parses nonempty content as strict JSON and reads properties from the result.",
+        "fix": "Fix the JSON syntax and use an object to represent the configuration, or leave the file empty to use defaults."
+      }
+    }
+  },
+  "evidence": [
+    "https://github.com/nestjs/nest-cli/blob/05f04311b3bf7ad5e0f5eb497eaf39d2bbeecf7c/lib/utils/project-utils.ts#L9-L58",
+    "https://github.com/nestjs/nest-cli/blob/05f04311b3bf7ad5e0f5eb497eaf39d2bbeecf7c/test/lib/utils/project-utils.spec.ts#L92-L168"
+  ]
+}

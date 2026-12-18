@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-axios",
+  "dependency": "@nestjs/axios",
+  "version": "12.0.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.service.ts#L134-L179",
+    "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/tests/http.service.spec.ts#L86-L166",
+    "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.service.ts#L181-L205"
+  ],
+  "selectors": [
+    {
+      "feature": "httpClient",
+      "kind": "member",
+      "names": [
+        "HttpService.axiosRef"
+      ],
+      "from": "@nestjs/axios"
+    },
+    {
+      "feature": "httpClient",
+      "kind": "instance",
+      "names": [
+        "HttpService"
+      ],
+      "from": "@nestjs/axios",
+      "members": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "request"
+      ],
+      "project": {
+        "argument": 1,
+        "fields": [
+          "responseType",
+          "signal",
+          "cancelToken",
+          "timeout"
+        ],
+        "positions": {
+          "request": 0,
+          "post": 2,
+          "put": 2,
+          "patch": 2
+        }
+      }
+    },
+    {
+      "feature": "httpClient",
+      "kind": "call",
+      "names": [
+        "HttpModule.register"
+      ],
+      "from": "@nestjs/axios",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-AXIOS-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L33-L41",
+          "requirement": "HttpModule.register reads its options immediately and requires a non-nullish argument.",
+          "fix": "Pass a configuration object. If synchronous registration uses the defaults, pass an empty object."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
+    },
+    {
+      "feature": "httpClient",
+      "kind": "call",
+      "names": [
+        "HttpModule.registerAsync"
+      ],
+      "from": "@nestjs/axios",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-AXIOS-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L50-L55",
+          "requirement": "HttpModule.registerAsync reads its options immediately and requires a non-nullish argument.",
+          "fix": "Pass asynchronous module options such as a useFactory configuration."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
+    }
+  ]
+}

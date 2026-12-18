@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-cache-manager",
+  "dependency": "@nestjs/cache-manager",
+  "version": "12.0.5",
+  "requires": {
+    "@nestjs/core": "12.7.2",
+    "@nestjs/common": "12.7.2"
+  },
+  "evidence": [
+    "https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/lib/interceptors/cache.interceptor.ts#L48-L59",
+    "https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/lib/interceptors/cache.interceptor.ts#L114-L141",
+    "https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/tests/e2e/custom-ttl.spec.ts#L21-L38"
+  ],
+  "selectors": [
+    {
+      "feature": "cache",
+      "kind": "decorator",
+      "names": [
+        "CacheKey"
+      ],
+      "from": "@nestjs/cache-manager",
+      "targets": [
+        "method",
+        "class"
+      ]
+    },
+    {
+      "feature": "cache",
+      "kind": "new",
+      "names": [
+        "CacheInterceptor"
+      ],
+      "from": "@nestjs/cache-manager"
+    }
+  ],
+  "participants": {
+    "entry": {
+      "from": "@nestjs/core",
+      "name": "NestFactory"
+    },
+    "methods": [
+      "create"
+    ],
+    "decorator": {
+      "from": "@nestjs/common",
+      "name": "Module"
+    },
+    "imports": "imports",
+    "members": "providers",
+    "contracts": [
+      {
+        "kind": "nativeConflict",
+        "marker": {
+          "from": "@nestjs/common",
+          "name": "Get"
+        },
+        "binding": {
+          "from": "@nestjs/common",
+          "name": "UseInterceptors"
+        },
+        "interceptor": {
+          "from": "@nestjs/cache-manager",
+          "name": "CacheInterceptor"
+        },
+        "parameters": [
+          {
+            "from": "@nestjs/common",
+            "name": "Res"
+          },
+          {
+            "from": "@nestjs/common",
+            "name": "Response"
+          }
+        ],
+        "passthrough": "passthrough",
+        "rule": {
+          "id": "NEST-CACHE-001",
+          "source": "https://docs.nestjs.com/techniques/caching",
+          "requirement": "Response caching cannot use a manually managed native response.",
+          "fix": "Use the standard return path or remove the cache interceptor."
+        }
+      }
+    ],
+    "dynamic": {
+      "target": "module",
+      "await": true,
+      "inline": true,
+      "exclude": [
+        "forwardRef"
+      ]
+    },
+    "activation": {
+      "automatic": [],
+      "calls": [
+        "init",
+        "listen"
+      ],
+      "skipOption": "preview"
+    },
+    "handlers": "controllers"
+  }
+}

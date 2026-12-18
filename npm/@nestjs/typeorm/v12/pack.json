@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-typeorm",
+  "dependency": "@nestjs/typeorm",
+  "version": "12.0.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L42-L76",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/tests/unit/typeorm-utils.spec.ts#L5-L33",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/typeorm.module.ts",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/typeorm.providers.ts",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.decorators.ts",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts",
+    "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/typeorm.constants.ts"
+  ],
+  "selectors": [
+    {
+      "feature": "repositoryToken",
+      "kind": "call",
+      "names": [
+        "getRepositoryToken"
+      ],
+      "from": "@nestjs/typeorm",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-TYPEORM-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50",
+          "requirement": "getRepositoryToken requires a non-null entity or repository class.",
+          "fix": "Pass a defined entity or repository class."
+        }
+      },
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      }
+    },
+    {
+      "feature": "repositoryToken",
+      "kind": "decorator",
+      "names": [
+        "InjectRepository"
+      ],
+      "from": "@nestjs/typeorm",
+      "targets": [
+        "parameter",
+        "property"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-TYPEORM-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50",
+          "requirement": "InjectRepository requires a non-null entity or repository class.",
+          "fix": "Pass a defined entity or repository class."
+        }
+      },
+      "link": {
+        "role": "read",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "TypeOrmModule.forFeature"
+      ],
+      "feature": "repositoryToken",
+      "from": "@nestjs/typeorm",
+      "link": {
+        "role": "provide",
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        },
+        "list": true
+      }
+    }
+  ]
+}

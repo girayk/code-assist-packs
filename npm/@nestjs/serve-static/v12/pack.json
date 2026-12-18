@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "nest-serve-static",
+  "dependency": "@nestjs/serve-static",
+  "version": "12.1.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/loaders/express.loader.ts#L30-L58",
+    "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/loaders/express.loader.ts#L109-L137",
+    "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/tests/e2e/express-adapter.e2e-spec.ts#L203-L251"
+  ],
+  "selectors": [
+    {
+      "feature": "staticAssets",
+      "kind": "call",
+      "names": [
+        "ServeStaticModule.forRoot"
+      ],
+      "from": "@nestjs/serve-static",
+      "project": {
+        "argument": 0,
+        "fields": [
+          "rootPath",
+          "serveRoot",
+          "renderPath",
+          "exclude",
+          "useGlobalPrefix",
+          "serveStaticOptions"
+        ],
+        "nested": {
+          "serveStaticOptions": [
+            "index",
+            "redirect",
+            "fallthrough",
+            "maxAge"
+          ]
+        }
+      }
+    },
+    {
+      "feature": "staticAssets",
+      "kind": "call",
+      "names": [
+        "ServeStaticModule.forRootAsync"
+      ],
+      "from": "@nestjs/serve-static",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-STATIC-001",
+          "advisory": true,
+          "source": "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/serve-static.module.ts#L45-L55",
+          "requirement": "ServeStaticModule.forRootAsync reads its options immediately and requires a non-nullish argument.",
+          "fix": "Pass asynchronous module options such as a useFactory configuration."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
+    }
+  ]
+}
