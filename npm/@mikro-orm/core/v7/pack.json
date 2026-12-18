@@ -84,5 +84,29 @@
         }
       }
     }
+  ],
+  "entities": [
+    {
+      "call": { "from": "@mikro-orm/core", "name": "defineEntity" },
+      "nameField": "name",
+      "fieldsField": "properties"
+    },
+    {
+      "call": { "from": "@mikro-orm/core", "name": "EntitySchema" },
+      "nameField": "name",
+      "fieldsField": "properties"
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "@mikro-orm/core",
+      "receivers": ["EntityManager", "SqlEntityManager", "Connection", "AbstractSqlConnection"],
+      "repositoryBases": ["EntityRepository", "SqlEntityRepository"],
+      "repositoryProps": ["em"],
+      "chains": ["getConnection", "getKnex", "fork", "transactional"],
+      "methods": ["execute", "raw"],
+      "calls": ["raw"],
+      "templates": ["raw"]
+    }
   ]
 }

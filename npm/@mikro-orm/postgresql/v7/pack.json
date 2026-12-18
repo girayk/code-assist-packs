@@ -29,5 +29,17 @@
         }
       }
     }
+  ],
+  "rawSql": [
+    {
+      "from": "@mikro-orm/postgresql",
+      "receivers": ["EntityManager", "PostgreSqlEntityManager", "SqlEntityManager", "PostgreSqlConnection", "Connection"],
+      "repositoryBases": ["EntityRepository", "SqlEntityRepository"],
+      "repositoryProps": ["em"],
+      "chains": ["getConnection", "getKnex", "fork"],
+      "methods": ["execute", "raw"],
+      "calls": ["raw", "sql.raw"],
+      "templates": ["raw", "sql"]
+    }
   ]
 }
