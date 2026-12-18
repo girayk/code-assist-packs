@@ -27,5 +27,42 @@
         }
       }
     }
+  ],
+  "features": [
+    {
+      "container": { "from": "@nestjs/common", "name": "Module" },
+      "global": { "from": "@nestjs/common", "name": "Global" },
+      "deferred": { "from": "@nestjs/common", "name": "forwardRef" },
+      "imports": "imports",
+      "exports": "exports",
+      "memberLists": ["providers", "controllers"],
+      "register": {
+        "call": { "from": "@mikro-orm/nestjs", "name": "MikroOrmModule.forFeature" },
+        "module": { "from": "@mikro-orm/nestjs", "name": "MikroOrmModule" },
+        "argument": 0,
+        "list": true,
+        "entitiesField": "entities",
+        "channel": {
+          "argument": 1,
+          "field": "contextName",
+          "fallback": "default"
+        }
+      },
+      "inject": {
+        "decorator": { "from": "@mikro-orm/nestjs", "name": "InjectRepository" },
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      },
+      "rule": {
+        "id": "NEST-MIKRO-002",
+        "source": "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/README.md#L83-L119",
+        "test": "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/tests/mikro-orm.module.test.ts#L612-L627",
+        "requirement": "Every entity injected with @InjectRepository() must be registered with MikroOrmModule.forFeature() for the matching context in the owning module scope.",
+        "fix": "Import MikroOrmModule.forFeature([Entity], contextName) in the owning module, or import a module that exports MikroOrmModule."
+      }
+    }
   ]
 }
