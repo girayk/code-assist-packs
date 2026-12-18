@@ -5,12 +5,70 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  index-check:
+    name: Zero-dependency layout & index check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: node scripts/index.mjs --check
+
+  schema-validation:
+    name: Full Zod parsePack & unique rule ID validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code-assist-packs
+        uses: actions/checkout@v7
+        with:
+          path: packs
+
+      - name: Checkout code-assist engine
+        uses: actions/checkout@v7
+        with:
+          repository: girayk/code-assist
+          path: engine
+          token: ${{ secrets.ENGINE_TOKEN || github.token }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - name: Install engine dependencies (no lifecycle scripts)
+        working-directory: engine
+        run: npm ci --ignore-scripts
+
+      - name: Compile pack validator
+        working-directory: engine
+        run: npx tsc --outDir .build
+
+      - name: Validate every pack with Zod parsePack and check unique rule IDs
+        run: |
+          node -e '
+            const { loadPacks, rules } = require("./engine/.build/pack");
+            const ps = loadPacks("packs");
+            const ids = ps.flatMap((p) => rules(p).map((r) => r.id));
+            const seen = new Set();
+            const dupes = [];
+            for (const id of ids) {
+              if (seen.has(id)) dupes.push(id);
+              seen.add(id);
+            }
+            console.log(`Zod parsePack validated ${ps.length} packs and ${ids.length} rules (${seen.size} unique).`);
+            if (dupes.length) {
+              console.error("Duplicate rule IDs:", dupes);
+              process.exit(1);
+            }
+          '
