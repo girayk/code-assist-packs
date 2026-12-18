@@ -32,10 +32,14 @@
       "feature": "initOptions",
       "kind": "call",
       "from": "@mikro-orm/core",
-      "names": ["MikroORM.init"],
+      "names": [
+        "MikroORM.init"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "requiredTruthy" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "MIKRO-001",
           "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L263-L272",
@@ -49,11 +53,15 @@
       "feature": "entityProperties",
       "kind": "call",
       "from": "@mikro-orm/core",
-      "names": ["defineEntity"],
+      "names": [
+        "defineEntity"
+      ],
       "checks": [
         {
           "argument": 0,
-          "fields": ["properties"],
+          "fields": [
+            "properties"
+          ],
           "expect": "present",
           "rule": {
             "id": "MIKRO-003",
@@ -70,10 +78,14 @@
       "feature": "requestContextCallback",
       "kind": "call",
       "from": "@mikro-orm/core",
-      "names": ["RequestContext.create"],
+      "names": [
+        "RequestContext.create"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "function" },
+        "test": {
+          "kind": "function"
+        },
         "rule": {
           "id": "MIKRO-004",
           "advisory": true,
@@ -83,16 +95,74 @@
           "fix": "Pass the work as a synchronous or asynchronous callback to RequestContext.create()."
         }
       }
+    },
+    {
+      "feature": "removedInitSync",
+      "kind": "call",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.initSync"
+      ],
+      "prohibit": {
+        "id": "MIKRO-005",
+        "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L254-L261",
+        "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L34-L43",
+        "requirement": "MikroORM.initSync was removed in MikroORM 7.",
+        "fix": "Use new MikroORM(options) for synchronous construction or await MikroORM.init(options) to initialize asynchronously."
+      }
+    },
+    {
+      "feature": "entitySchemaMetadata",
+      "kind": "new",
+      "from": "@mikro-orm/core",
+      "names": [
+        "EntitySchema"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "MIKRO-006",
+          "advisory": true,
+          "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/metadata/EntitySchema.ts#L97-L116",
+          "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/EntitySchema.test.ts#L7-L34",
+          "requirement": "EntitySchema expects an entity metadata argument.",
+          "fix": "Pass an entity metadata object with the entity name or class."
+        }
+      }
+    },
+    {
+      "feature": "removedArrayCollection",
+      "kind": "new",
+      "from": "@mikro-orm/core",
+      "names": [
+        "ArrayCollection"
+      ],
+      "prohibit": {
+        "id": "MIKRO-007",
+        "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L487-L489",
+        "requirement": "ArrayCollection was removed in MikroORM 7.",
+        "fix": "Construct a Collection instead.",
+        "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/collection/wrapper-detection.test.ts#L20-L43"
+      }
     }
   ],
   "entities": [
     {
-      "call": { "from": "@mikro-orm/core", "name": "defineEntity" },
+      "call": {
+        "from": "@mikro-orm/core",
+        "name": "defineEntity"
+      },
       "nameField": "name",
       "fieldsField": "properties"
     },
     {
-      "call": { "from": "@mikro-orm/core", "name": "EntitySchema" },
+      "call": {
+        "from": "@mikro-orm/core",
+        "name": "EntitySchema"
+      },
       "nameField": "name",
       "fieldsField": "properties"
     }
@@ -100,13 +170,35 @@
   "rawSql": [
     {
       "from": "@mikro-orm/core",
-      "receivers": ["EntityManager", "SqlEntityManager", "Connection", "AbstractSqlConnection"],
-      "repositoryBases": ["EntityRepository", "SqlEntityRepository"],
-      "repositoryProps": ["em"],
-      "chains": ["getConnection", "getKnex", "fork", "transactional"],
-      "methods": ["execute", "raw"],
-      "calls": ["raw"],
-      "templates": ["raw"]
+      "receivers": [
+        "EntityManager",
+        "SqlEntityManager",
+        "Connection",
+        "AbstractSqlConnection"
+      ],
+      "repositoryBases": [
+        "EntityRepository",
+        "SqlEntityRepository"
+      ],
+      "repositoryProps": [
+        "em"
+      ],
+      "chains": [
+        "getConnection",
+        "getKnex",
+        "fork",
+        "transactional"
+      ],
+      "methods": [
+        "execute",
+        "raw"
+      ],
+      "calls": [
+        "raw"
+      ],
+      "templates": [
+        "raw"
+      ]
     }
   ]
 }
