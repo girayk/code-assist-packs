@@ -19,13 +19,14 @@ The snippets import from `@testing-library/react`. `condition` stands for an unk
 | render | `render()` | `render(<App />)` | `render(condition ? <App /> : undefined)` |
 | renderHook | `renderHook()` | `renderHook(() => useCounter())` | `renderHook(condition ? () => useCounter() : undefined)` |
 | configure | `configure()` | `configure({ reactStrictMode: true })` | `configure(condition ? {} : undefined)` |
+| render legacyRoot (React 19) | `render(<App />, { legacyRoot: true })` | `render(<App />, { legacyRoot: false })` | `render(<App />, { legacyRoot: dyn })` |
+| renderHook legacyRoot (React 19) | `renderHook(() => {}, { legacyRoot: true })` | `renderHook(() => {}, { legacyRoot: false })` | `renderHook(() => {}, { legacyRoot: dyn })` |
 | Node range | `16.x` | `>=18` | `team-runtime` |
 
 ## Deferred (needs engine support)
 
 | Candidate | Remaining work |
 | --- | --- |
-| `render(ui, { legacyRoot: true })` with React 19 | The rejection depends on the installed React version and on an option value, neither of which is visible to the selector contract. |
 | Non-element `container` or `baseElement` | The DOM append fails at runtime, but the contract would need to check a nested option field's type. |
 
 ## Upstream contract audit (pinned SHA)
@@ -37,12 +38,13 @@ Full-source scan at `20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800` covered every `th
 | Rule | Status | Evidence |
 | --- | --- | --- |
 | TLR-006 | Paired | `renderHook()` forwards its options to `render()`, which throws when `onUncaughtError` is supplied; the upstream test asserts the thrown message. The `absent` field check catches the option while allowing it to be omitted or explicitly undefined. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257). [Upstream test](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50). |
+| TLR-007 | Paired | `render()` throws for a truthy `legacyRoot` when the installed `react-dom` is 19+ (`ReactDOM.render` was removed). Gated by `when.dependencyRanges{react-dom: '>=19.0.0'}` — the companion that actually owns `ReactDOM.render` (`import ReactDOM from 'react-dom'`, pure.js L2), so a React-18 companion keeps the rule inactive. The `falsy` expect passes `legacyRoot: false`/omitted and flags only a guaranteed-truthy value (a dynamic value stays unknown). The upstream React-19 test asserts the throw. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L267). [Upstream test](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239). |
+| TLR-008 | Advisory | `renderHook()` has the same truthy-`legacyRoot` React-19 throw and the same `react-dom` gate; the renderHook test file does not exercise `legacyRoot`, so no paired rejection test and the rule is advisory. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341). |
 
 ## Engine gap audit (Bucket B)
 
 | Missing primitive | Real failure (pinned source) | Impact | Minimal engine change |
 | --- | --- | --- | --- |
-| Installed-companion version conditional | `render`/`renderHook` throw for `legacyRoot: true` when `ReactDOM.render` is absent (React 19). [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L259-L267). [renderHook](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L334-L342). | high | The `when` filter in `src/pack.ts` matches dependency presence, not the installed companion version; add a version-aware `when` so the rule applies only when the bound React release lacks `ReactDOM.render`. |
 | Component-shape test for option fields | A non-component `wrapper` crashes when React creates the element. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L96-L101). | medium | A `function` test would reject valid `memo`/`forwardRef` component objects (false positive); add a component-shape test and a nested-field path for non-function option contracts. |
 | Nested option field type (element) | A non-element `container`/`baseElement` fails the DOM append. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L274). | medium | Add a path-aware element/presence check on option fields with `allowMissing`, so an omitted option passes but a supplied non-element fails. |
 | Undefined-only absence (null allowed) | `rerender(undefined)` silently renders nothing, but `rerender(null)` is a valid React node; a `present` contract would reject null. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L360). | low | Add a `notUndefined` argument test (distinct from `present`/`nonNullish`, which also reject null). |

@@ -14,7 +14,16 @@
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.engine.js#L32-L37",
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214",
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.use.js#L259-L262",
-    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L289-L289"
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L289-L289",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.status.js#L120-L203",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L281-L283",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L288-L288",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L130-L152",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L162-L184",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L364-L369",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/config.js#L42-L45",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.query.js#L85-L90"
   ],
   "selectors": [
     {
@@ -122,6 +131,123 @@
         "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L289-L289",
         "requirement": "Express 5 removed the express.query() middleware export.",
         "fix": "Read req.query, which the app's query parser setting populates, instead of calling the removed express.query() middleware."
+      }
+    },
+    {
+      "feature": "responseStatus",
+      "kind": "instance",
+      "from": "express",
+      "names": ["default", "default.Router", "Router"],
+      "callback": {
+        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use", "status"],
+      "members": ["status"],
+      "argumentContract": {
+        "member": "status",
+        "argument": 0,
+        "test": { "kind": "number", "integer": true, "min": 100, "max": 999 },
+        "rule": {
+          "id": "EXPRESS-007",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.status.js#L120-L203",
+          "requirement": "res.status() requires an integer HTTP status code between 100 and 999; Express 5 throws a TypeError for non-integers and a RangeError outside the range.",
+          "fix": "Pass a numeric status code such as res.status(200) or res.status(404)."
+        }
+      }
+    },
+    {
+      "feature": "removedResponseSendfile",
+      "kind": "instance",
+      "from": "express",
+      "names": ["default", "default.Router", "Router"],
+      "callback": {
+        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use", "status", "send", "json"],
+      "members": ["sendfile"],
+      "prohibit": {
+        "id": "EXPRESS-008",
+        "advisory": true,
+        "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L288-L288",
+        "requirement": "Express 5 removed the lowercase res.sendfile() alias; the response object no longer defines it.",
+        "fix": "Call res.sendFile(path, options) with the capital F instead."
+      }
+    },
+    {
+      "feature": "removedRequestAccepts",
+      "kind": "instance",
+      "from": "express",
+      "names": ["default", "default.Router", "Router"],
+      "callback": {
+        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "param": 0,
+        "maxParams": 3
+      },
+      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+      "members": ["acceptsCharset", "acceptsEncoding", "acceptsLanguage"],
+      "prohibit": {
+        "id": "EXPRESS-009",
+        "advisory": true,
+        "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L281-L283",
+        "requirement": "Express 5 removed req.acceptsCharset(), req.acceptsEncoding() and req.acceptsLanguage(); only the plural forms remain.",
+        "fix": "Call req.acceptsCharsets(), req.acceptsEncodings() or req.acceptsLanguages() instead."
+      }
+    },
+    {
+      "feature": "etagSetting",
+      "kind": "instance",
+      "from": "express",
+      "names": ["default"],
+      "members": ["set"],
+      "argumentContract": {
+        "member": "set",
+        "argument": 1,
+        "whenArg": { "argument": 0, "equals": "etag" },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "oneOf", "values": ["weak", "strong", true, false], "allowMissing": true },
+            { "kind": "function", "allowMissing": true }
+          ]
+        },
+        "rule": {
+          "id": "EXPRESS-010",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L130-L152",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/config.js#L42-L45",
+          "requirement": "app.set('etag', value) accepts only 'weak', 'strong', a boolean or a custom function; compileETag throws for any other value.",
+          "fix": "Use app.set('etag', 'weak'), 'strong', true, false, or a custom ETag function."
+        }
+      }
+    },
+    {
+      "feature": "queryParserSetting",
+      "kind": "instance",
+      "from": "express",
+      "names": ["default"],
+      "members": ["set"],
+      "argumentContract": {
+        "member": "set",
+        "argument": 1,
+        "whenArg": { "argument": 0, "equals": "query parser" },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "oneOf", "values": ["simple", "extended", true, false], "allowMissing": true },
+            { "kind": "function", "allowMissing": true }
+          ]
+        },
+        "rule": {
+          "id": "EXPRESS-011",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L162-L184",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.query.js#L85-L90",
+          "requirement": "app.set('query parser', value) accepts only 'simple', 'extended', a boolean or a custom function; compileQueryParser throws for any other value.",
+          "fix": "Use app.set('query parser', 'simple'), 'extended', true, false, or a custom parser function."
+        }
       }
     }
   ],

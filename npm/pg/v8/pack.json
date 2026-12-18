@@ -15,7 +15,14 @@
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L40-L50",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181",
-    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/index.js#L31"
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/index.js#L31",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L162",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L154-L168",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/connection-parameters/creation-tests.js#L376-L378",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L54",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L52-L77"
   ],
   "selectors": [
     {
@@ -103,7 +110,7 @@
       "argumentContract": {
         "member": "query",
         "argument": 0,
-        "test": { "kind": "noInterpolatedString" },
+        "test": { "kind": "noInterpolatedString", "allowObject": true },
         "rule": {
           "id": "PG-006",
           "advisory": true,
@@ -127,6 +134,114 @@
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181",
           "requirement": "escapeIdentifier() requires a string; null or undefined throws a TypeError.",
           "fix": "Pass the identifier string, for example escapeIdentifier('users')."
+        }
+      }
+    },
+    {
+      "feature": "queryConfigText",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client", "Pool"],
+      "members": ["query"],
+      "checks": [
+        {
+          "member": "query",
+          "argument": 0,
+          "fields": ["text"],
+          "expect": "present",
+          "unlessTrue": "name",
+          "objectOnly": true,
+          "rule": {
+            "id": "PG-008",
+            "advisory": true,
+            "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155",
+            "requirement": "A query config object must supply text or a prepared-statement name; supplying neither rejects with \"A query must have either text or a name\".",
+            "fix": "Pass the SQL text, for example client.query({ text: 'SELECT 1' }), or a prepared name with values."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "queryAwait",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client", "Pool"],
+      "members": ["query"],
+      "requireAwait": {
+        "id": "PG-009",
+        "advisory": true,
+        "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698",
+        "requirement": "query() returns a promise when no callback is passed; a bare statement leaves rejections unhandled.",
+        "fix": "Await the query, return or assign its promise, or pass a completion callback, for example await pool.query('SELECT $1', [id])."
+      },
+      "requireAwaitUnlessCallback": true
+    },
+    {
+      "feature": "queryValuesUnion",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client", "Pool"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 1,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "array", "allowMissing": true, "allowNull": true },
+            { "kind": "function", "allowMissing": true, "allowNull": true },
+            { "kind": "oneOf", "values": ["", 0, false], "allowMissing": true, "allowNull": true }
+          ]
+        },
+        "rule": {
+          "id": "PG-010",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L154-L168",
+          "requirement": "The second query argument must be a values array, a callback function or a falsy placeholder; a truthy non-array values rejects with \"Query values must be an array\".",
+          "fix": "Pass an array of bound values, for example client.query('SELECT $1', [id]), or a callback."
+        }
+      }
+    },
+    {
+      "feature": "clientSslNegotiation",
+      "kind": "new",
+      "from": "pg",
+      "names": ["Client"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["sslnegotiation"],
+          "expect": "oneOf",
+          "values": ["postgres", "direct"],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "PG-011",
+            "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113",
+            "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/connection-parameters/creation-tests.js#L376-L378",
+            "requirement": "sslnegotiation must be \"postgres\" or \"direct\"; any other value throws at client construction.",
+            "fix": "Set sslnegotiation to 'postgres' or 'direct', or omit it to use the default."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "poolClientRelease",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Pool"],
+      "members": ["connect"],
+      "requireChain": {
+        "after": ["connect"],
+        "mustCall": ["release"],
+        "awaitedResult": true,
+        "rule": {
+          "id": "PG-012",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L52-L77",
+          "requirement": "A client acquired with await pool.connect() must be released with client.release(); a leaked handle exhausts the pool and a second release throws.",
+          "fix": "Call client.release() when done, ideally in a finally block: const client = await pool.connect(); try { ... } finally { client.release(); }."
         }
       }
     }

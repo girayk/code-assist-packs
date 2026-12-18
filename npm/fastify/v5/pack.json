@@ -25,7 +25,15 @@
     "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L228-L230",
     "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.4.test.js#L79-L96",
     "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L115-L129",
-    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/decorator.test.js#L78-L97"
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/decorator.test.js#L78-L97",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L909-L913",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/throw.test.js#L6-L15",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L372-L374",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L686-L691",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L232-L233",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/handler-timeout.test.js#L26-L54",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/body-limit.test.js#L7-L22"
   ],
   "selectors": [
     {
@@ -304,6 +312,133 @@
           "fix": "Pass dependencies as an array of decorator names, or omit the third argument."
         }
       }
+    },
+    {
+      "feature": "factoryOptionsObject",
+      "kind": "call",
+      "from": "fastify",
+      "names": ["default", "fastify"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "plainObject", "allowMissing": true, "allowNull": true },
+            { "kind": "array" },
+            { "kind": "oneOf", "values": [false, 0, ""] }
+          ]
+        },
+        "rule": {
+          "id": "FASTIFY-011",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L909-L913",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/throw.test.js#L6-L15",
+          "requirement": "fastify() rejects a truthy non-object options argument with FST_ERR_OPTIONS_NOT_OBJ; null, arrays and falsy placeholders are accepted.",
+          "fix": "Pass an options object, for example fastify({ logger: true }), or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "replyGetResponseTime",
+      "kind": "instance",
+      "from": "fastify",
+      "names": ["default", "fastify"],
+      "callback": {
+        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all"],
+        "param": 1
+      },
+      "fluent": ["code", "status", "type", "header", "headers"],
+      "members": ["getResponseTime"],
+      "prohibit": {
+        "id": "FASTIFY-012",
+        "advisory": true,
+        "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L372-L374",
+        "requirement": "Fastify 5 removed reply.getResponseTime(); the reply object no longer defines it.",
+        "fix": "Read reply.elapsedTime instead of calling reply.getResponseTime()."
+      }
+    },
+    {
+      "feature": "routeHandlerTimeout",
+      "kind": "instance",
+      "from": "fastify",
+      "names": ["default", "fastify"],
+      "members": ["route", "get", "post", "put", "delete", "patch", "head", "options", "all"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["handlerTimeout"],
+          "expect": "number",
+          "integer": true,
+          "min": 1,
+          "max": 2147483647,
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "FASTIFY-013",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/handler-timeout.test.js#L26-L54",
+            "requirement": "Route options handlerTimeout must be an integer between 1 and 2147483647; any other value throws FST_ERR_ROUTE_HANDLER_TIMEOUT_OPTION_NOT_INT.",
+            "fix": "Set handlerTimeout to a positive integer of milliseconds within the Node.js timer limit, or omit it."
+          }
+        },
+        {
+          "argument": 1,
+          "fields": ["handlerTimeout"],
+          "expect": "number",
+          "integer": true,
+          "min": 1,
+          "max": 2147483647,
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "FASTIFY-014",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/handler-timeout.test.js#L26-L54",
+            "requirement": "Shorthand route options handlerTimeout must be an integer between 1 and 2147483647; any other value throws FST_ERR_ROUTE_HANDLER_TIMEOUT_OPTION_NOT_INT.",
+            "fix": "Set handlerTimeout to a positive integer of milliseconds within the Node.js timer limit, or omit it."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routeBodyLimit",
+      "kind": "instance",
+      "from": "fastify",
+      "names": ["default", "fastify"],
+      "members": ["route", "get", "post", "put", "delete", "patch", "head", "options", "all"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["bodyLimit"],
+          "expect": "number",
+          "integer": true,
+          "min": 1,
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "FASTIFY-015",
+            "advisory": true,
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L686-L691",
+            "requirement": "Route options bodyLimit must be a positive integer; any other value throws FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT.",
+            "fix": "Set bodyLimit to a positive integer of bytes, or omit it to inherit the server limit."
+          }
+        },
+        {
+          "argument": 1,
+          "fields": ["bodyLimit"],
+          "expect": "number",
+          "integer": true,
+          "min": 1,
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "FASTIFY-016",
+            "advisory": true,
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L686-L691",
+            "requirement": "Shorthand route options bodyLimit must be a positive integer; any other value throws FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT.",
+            "fix": "Set bodyLimit to a positive integer of bytes, or omit it to inherit the server limit."
+          }
+        }
+      ]
     }
   ]
 }

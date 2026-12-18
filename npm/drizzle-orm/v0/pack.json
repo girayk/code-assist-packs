@@ -23,7 +23,21 @@
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/columns/enum.ts#L73-L84",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/update.ts#L62-L64",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488",
-    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/postgres-js/driver.ts#L70-L72"
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/postgres-js/driver.ts#L70-L72",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L70-L77",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L55-L62",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/query-builders/insert.ts#L62-L69",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/gel-core/query-builders/insert.ts#L80-L87",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L174-L210",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/query-builders/insert.ts#L246-L252",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/db.ts#L589-L594",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/gel-core/db.ts#L618-L622",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/db.ts#L482-L490"
   ],
   "selectors": [
     {
@@ -114,7 +128,36 @@
     {
       "feature": "updateSetValues",
       "kind": "instance",
-      "from": "drizzle-orm/node-postgres",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg",
+        "drizzle-orm/prisma/mysql",
+        "drizzle-orm/prisma/sqlite"
+      ],
       "names": ["drizzle"],
       "members": ["set"],
       "fluent": ["update", "set"],
@@ -134,7 +177,28 @@
     {
       "feature": "transactionCallback",
       "kind": "instance",
-      "from": "drizzle-orm/node-postgres",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/aws-data-api/pg"
+      ],
       "names": ["drizzle"],
       "members": ["transaction"],
       "fluent": ["transaction"],
@@ -171,7 +235,20 @@
     {
       "feature": "onConflictDoUpdateFields",
       "kind": "instance",
-      "from": "drizzle-orm/node-postgres",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg"
+      ],
       "names": ["drizzle"],
       "members": ["onConflictDoUpdate"],
       "fluent": ["insert", "values", "onConflictDoUpdate"],
@@ -187,6 +264,44 @@
             "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
             "requirement": "onConflictDoUpdate() requires both a conflict target and a set map; a missing target or set throws while building the upsert.",
             "fix": "Pass target and set, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "pgUpsertSetValues",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg"
+      ],
+      "names": ["drizzle"],
+      "members": ["onConflictDoUpdate"],
+      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "checks": [
+        {
+          "member": "onConflictDoUpdate",
+          "argument": 0,
+          "fields": ["set"],
+          "expect": "plainObject",
+          "nonEmpty": true,
+          "allowMissing": true,
+          "rule": {
+            "id": "DRIZZLE-020",
+            "advisory": true,
+            "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
+            "requirement": "onConflictDoUpdate() requires a non-empty set map; an empty object throws \"No values to set\" while building the upsert.",
+            "fix": "Pass the columns to update, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
           }
         }
       ]
@@ -232,10 +347,41 @@
     {
       "feature": "lazyBuilderAwait",
       "kind": "instance",
-      "from": "drizzle-orm/node-postgres",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/mysql2",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg",
+        "drizzle-orm/prisma/mysql",
+        "drizzle-orm/prisma/sqlite"
+      ],
       "names": ["drizzle"],
-      "members": ["values", "set", "from", "delete", "execute"],
-      "fluent": ["insert", "values", "update", "set", "select", "from", "delete", "execute"],
+      "members": ["values", "set", "from", "delete", "execute", "where", "returning", "limit", "offset", "orderBy", "onConflictDoNothing", "onConflictDoUpdate", "onDuplicateKeyUpdate"],
+      "fluent": ["insert", "values", "update", "set", "select", "from", "delete", "execute", "where", "returning", "limit", "offset", "orderBy", "onConflictDoNothing", "onConflictDoUpdate", "onDuplicateKeyUpdate"],
       "requireAwait": {
         "id": "DRIZZLE-012",
         "advisory": true,
@@ -338,6 +484,227 @@
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488",
           "requirement": "transaction() requires a callback that receives the transaction handle.",
           "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
+        }
+      }
+    },
+    {
+      "feature": "insertValuesUnion",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/mysql2",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg",
+        "drizzle-orm/prisma/mysql",
+        "drizzle-orm/prisma/sqlite"
+      ],
+      "names": ["drizzle"],
+      "members": ["values"],
+      "fluent": ["insert", "values"],
+      "argumentContract": {
+        "member": "values",
+        "argument": 0,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "plainObject", "nonEmpty": true },
+            { "kind": "array", "nonEmpty": true }
+          ]
+        },
+        "rule": {
+          "id": "DRIZZLE-018",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90",
+          "requirement": "insert().values() requires a non-empty row object or a non-empty array of rows; an empty array throws \"values() must be called with at least one value\".",
+          "fix": "Pass at least one row, for example .values({ name: 'x' }) or .values([{ name: 'x' }])."
+        }
+      }
+    },
+    {
+      "feature": "mutationWhereGuard",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/mysql2",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg",
+        "drizzle-orm/prisma/mysql",
+        "drizzle-orm/prisma/sqlite"
+      ],
+      "names": ["drizzle"],
+      "members": ["update", "delete"],
+      "requireChain": {
+        "after": ["update", "delete"],
+        "mustCall": ["where"],
+        "rule": {
+          "id": "DRIZZLE-019",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L140-L149",
+          "requirement": "update() and delete() without a .where() clause mutate every row in the table.",
+          "fix": "Chain .where(...) to scope the mutation, for example db.delete(users).where(eq(users.id, id))."
+        }
+      }
+    },
+    {
+      "feature": "mysqlUpsertSetValues",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/mysql2",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/prisma/mysql"
+      ],
+      "names": ["drizzle"],
+      "members": ["onDuplicateKeyUpdate"],
+      "fluent": ["insert", "values", "onDuplicateKeyUpdate"],
+      "checks": [
+        {
+          "member": "onDuplicateKeyUpdate",
+          "argument": 0,
+          "fields": ["set"],
+          "expect": "plainObject",
+          "nonEmpty": true,
+          "rule": {
+            "id": "DRIZZLE-021",
+            "advisory": true,
+            "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279",
+            "requirement": "onDuplicateKeyUpdate() requires a non-empty set map; an empty or missing set throws \"No values to set\" while building the upsert.",
+            "fix": "Pass the columns to update, for example .onDuplicateKeyUpdate({ set: { name: 'x' } })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sqliteUpsertSetValues",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/libsql",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/prisma/sqlite"
+      ],
+      "names": ["drizzle"],
+      "members": ["onConflictDoUpdate"],
+      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "checks": [
+        {
+          "member": "onConflictDoUpdate",
+          "argument": 0,
+          "fields": ["set"],
+          "expect": "plainObject",
+          "nonEmpty": true,
+          "rule": {
+            "id": "DRIZZLE-022",
+            "advisory": true,
+            "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366",
+            "requirement": "onConflictDoUpdate() requires a non-empty set map; an empty or missing set throws \"No values to set\" while building the upsert.",
+            "fix": "Pass the columns to update, for example .onConflictDoUpdate({ set: { name: 'x' } })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "mysqlEnumFirstArgument",
+      "kind": "call",
+      "from": "drizzle-orm/mysql-core",
+      "names": ["mysqlEnum"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "nonEmptyString", "allowMissing": true },
+            { "kind": "oneOf", "values": [""], "allowMissing": true },
+            { "kind": "array", "nonEmpty": true, "allowMissing": true },
+            { "kind": "plainObject", "nonEmpty": true, "allowMissing": true }
+          ]
+        },
+        "rule": {
+          "id": "DRIZZLE-023",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135",
+          "requirement": "mysqlEnum() accepts a name string or a non-empty values array/enum object; an empty array or empty enum object throws.",
+          "fix": "Pass a name followed by non-empty values, or a non-empty values array/enum object, for example mysqlEnum('status', ['active', 'inactive'])."
+        }
+      }
+    },
+    {
+      "feature": "mysqlEnumValuesArgument",
+      "kind": "call",
+      "from": "drizzle-orm/mysql-core",
+      "names": ["mysqlEnum"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "array", "nonEmpty": true, "allowMissing": true },
+            { "kind": "plainObject", "nonEmpty": true, "allowMissing": true }
+          ]
+        },
+        "rule": {
+          "id": "DRIZZLE-024",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135",
+          "requirement": "mysqlEnum(name, values) requires a non-empty values array or enum object; an empty array or empty enum object throws.",
+          "fix": "Pass at least one enum value, for example mysqlEnum('status', ['active', 'inactive']) or mysqlEnum('status', StatusEnum)."
         }
       }
     }

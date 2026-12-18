@@ -15,7 +15,20 @@
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L567-L574",
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L67-L75",
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L81",
-    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Script.ts#L15"
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Script.ts#L15",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Pipeline.ts#L255-L274",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Pipeline.ts#L473-L493",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/functional/reply_mapping.ts#L12-L16",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/RedisOptions.ts#L387-L388",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L239-L245",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L134-L142",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L187-L197",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L41-L46",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/functional/cluster/node_reconnect.ts#L214-L214",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L208-L225",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/ClusterOptions.ts#L333-L347"
   ],
   "selectors": [
     {
@@ -132,6 +145,150 @@
             "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L81",
             "requirement": "defineCommand() requires a lua source; a definition without lua crashes when the script hash is computed.",
             "fix": "Include the lua source, for example redis.defineCommand('myget', { numberOfKeys: 1, lua: 'return 1' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "pipelineExecCompletion",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "members": ["multi", "pipeline"],
+      "requireChain": {
+        "after": ["multi", "pipeline"],
+        "mustCall": ["exec"],
+        "rule": {
+          "id": "IOREDIS-008",
+          "advisory": true,
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Pipeline.ts#L255-L274",
+          "requirement": "multi() and pipeline() only queue commands; without a final .exec() the batch is never sent.",
+          "fix": "End the chain with .exec(), for example await redis.multi().set('a', '1').exec()."
+        }
+      }
+    },
+    {
+      "feature": "replyMappingProtocol",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["protocol"],
+          "expect": "oneOf",
+          "values": [3],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": { "field": "replyMapping", "startsWith": ["resp3"] },
+          "rule": {
+            "id": "IOREDIS-009",
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Redis.ts#L1486-L1490",
+            "test": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/functional/reply_mapping.ts#L12-L16",
+            "requirement": "replyMapping 'resp3' requires protocol 3; any other explicit protocol throws at construction.",
+            "fix": "Set protocol: 3 alongside replyMapping: 'resp3', or omit protocol to use the default (3)."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sentinelNodes",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["sentinels"],
+          "expect": "array",
+          "nonEmpty": true,
+          "allowMissing": true,
+          "objectOnly": true,
+          "unlessTrue": "Connector",
+          "rule": {
+            "id": "IOREDIS-010",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97",
+            "requirement": "A sentinels list must contain at least one sentinel; an empty array throws \"Requires at least one sentinel to connect to.\".",
+            "fix": "Provide at least one sentinel, for example new Redis({ sentinels: [{ host: '127.0.0.1', port: 26379 }], name: 'mymaster' })."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": ["name"],
+          "expect": "nonEmptyString",
+          "objectOnly": true,
+          "unlessTrue": "Connector",
+          "when": { "field": "sentinels", "present": true },
+          "rule": {
+            "id": "IOREDIS-011",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/connectors/SentinelConnector/index.ts#L92-L97",
+            "requirement": "Sentinel mode requires the master name; a missing or empty name throws \"Requires the name of master.\".",
+            "fix": "Pass the master name, for example new Redis({ sentinels: [...], name: 'mymaster' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "mutatingCommandAwait",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "members": ["set", "del", "hset", "lpush", "rpush", "sadd", "zadd", "expire"],
+      "requireAwait": {
+        "id": "IOREDIS-012",
+        "advisory": true,
+        "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L134-L142",
+        "requirement": "Mutating Redis commands return a promise; a bare statement without await or a completion callback leaves rejections unhandled.",
+        "fix": "Await the command, return or assign its promise, or pass a completion callback, for example await redis.set('a', '1')."
+      },
+      "requireAwaitUnlessCallback": true
+    },
+    {
+      "feature": "clusterScaleReads",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Cluster"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["scaleReads"],
+          "expect": "anyOf",
+          "anyOf": ["oneOf", "function"],
+          "values": ["master", "slave", "all"],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-013",
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L187-L197",
+            "test": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L41-L46",
+            "requirement": "new Cluster() scaleReads must be 'master', 'slave', 'all' or a custom selector function; any other value throws.",
+            "fix": "Set scaleReads to 'master', 'slave', 'all' or a function, or omit it to use the default ('master')."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterHealthCheckInterval",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Cluster"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["shardedSubscriberHealthCheckInterval"],
+          "expect": "number",
+          "min": 1000,
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-014",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L208-L225",
+            "requirement": "new Cluster() shardedSubscriberHealthCheckInterval must be null or a finite number of at least 1000 milliseconds.",
+            "fix": "Set shardedSubscriberHealthCheckInterval to a number >= 1000, or null to disable, or omit it to use the default."
           }
         }
       ]

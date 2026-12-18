@@ -9,7 +9,10 @@
     "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251",
     "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331",
     "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24",
-    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10"
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L267",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341"
   ],
   "selectors": [
     {
@@ -99,6 +102,50 @@
             "test": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50",
             "requirement": "renderHook() forwards its options to render(), which rejects onUncaughtError because the call already throws on uncaught errors.",
             "fix": "Remove onUncaughtError from the renderHook options and handle the thrown error around the call."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renderLegacyRootReact19",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["render"],
+      "when": { "dependencyRanges": { "react-dom": ">=19.0.0" } },
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["legacyRoot"],
+          "expect": "falsy",
+          "objectOnly": true,
+          "rule": {
+            "id": "TLR-007",
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L267",
+            "test": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239",
+            "requirement": "render() throws for a truthy legacyRoot option when the installed react-dom is 19 or later, because ReactDOM.render was removed.",
+            "fix": "Remove legacyRoot (or set it to false) and use the default createRoot rendering on React 19."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renderHookLegacyRootReact19",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["renderHook"],
+      "when": { "dependencyRanges": { "react-dom": ">=19.0.0" } },
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["legacyRoot"],
+          "expect": "falsy",
+          "objectOnly": true,
+          "rule": {
+            "id": "TLR-008",
+            "advisory": true,
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341",
+            "requirement": "renderHook() throws for a truthy legacyRoot option when the installed react-dom is 19 or later, because ReactDOM.render was removed.",
+            "fix": "Remove legacyRoot (or set it to false) from the renderHook options on React 19."
           }
         }
       ]

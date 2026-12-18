@@ -24,7 +24,12 @@
     "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L153-L153",
     "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L154-L154",
     "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L156-L164",
-    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/ssg/ssg.ts#L190-L195"
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/ssg/ssg.ts#L190-L195",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L128-L130",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1718-L1733",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L196-L198",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.test.ts#L458-L464"
   ],
   "selectors": [
     {
@@ -307,6 +312,68 @@
             "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L156-L164",
             "requirement": "Hono 5 moved the toSSG hook options into plugins; the flat hook keys are silently ignored.",
             "fix": "Pass hooks as a plugin, for example toSSG(app, fs, { plugins: [{ beforeRequestHook }, defaultPlugin()] })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jwtVerifyOptionsAlg",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": ["verify"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["alg"],
+          "expect": "present",
+          "objectOnly": true,
+          "rule": {
+            "id": "HONO-014",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L128-L130",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1718-L1733",
+            "requirement": "verify() options object requires an explicit alg; a missing or undefined alg throws JwtAlgorithmRequired.",
+            "fix": "Pass the expected algorithm, for example verify(token, secret, { alg: 'HS256' }), or use the string form verify(token, secret, 'HS256')."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedContextMethods",
+      "kind": "instance",
+      "from": "hono",
+      "names": ["Hono"],
+      "callback": {
+        "methods": ["get", "post", "put", "delete", "patch", "options", "all", "on", "use"],
+        "param": 0
+      },
+      "fluent": ["get", "post", "put", "delete", "patch", "options", "query", "all", "on", "use", "route", "basePath", "notFound", "onError"],
+      "members": ["jsonT", "stream", "streamText"],
+      "prohibit": {
+        "id": "HONO-015",
+        "advisory": true,
+        "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L196-L198",
+        "requirement": "c.jsonT(), c.stream() and c.streamText() were removed from Context (v4 removal list); they are absent from the v5 Context.",
+        "fix": "Use c.json() for JSON, and stream()/streamText() from hono/streaming for streaming responses."
+      }
+    },
+    {
+      "feature": "serializePartitionedSecure",
+      "kind": "call",
+      "from": "hono/cookie",
+      "names": ["serialize"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["partitioned"],
+          "expect": "falsy",
+          "unlessTrue": "secure",
+          "objectOnly": true,
+          "rule": {
+            "id": "HONO-016",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.test.ts#L458-L464",
+            "requirement": "serialize() throws when a truthy partitioned option is supplied without a truthy secure option.",
+            "fix": "Set secure: true alongside partitioned: true, or omit partitioned."
           }
         }
       ]

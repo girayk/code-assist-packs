@@ -33,7 +33,13 @@
       "argumentContract": {
         "member": "$transaction",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            { "kind": "function" },
+            { "kind": "array" }
+          ]
+        },
         "rule": {
           "id": "PRISMA-001",
           "advisory": true,

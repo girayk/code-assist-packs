@@ -12,7 +12,8 @@
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom-bindings/src/client/ReactDOMContainer.js#L19-L29",
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L444-L447",
-    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L395-L401"
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L395-L401",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L280-L285"
   ],
   "selectors": [
     {
@@ -244,7 +245,17 @@
         "Simulate.focus",
         "Simulate.blur",
         "Simulate.mouseDown",
-        "Simulate.mouseUp"
+        "Simulate.mouseUp",
+        "default.Simulate.click",
+        "default.Simulate.change",
+        "default.Simulate.input",
+        "default.Simulate.submit",
+        "default.Simulate.keyDown",
+        "default.Simulate.keyUp",
+        "default.Simulate.focus",
+        "default.Simulate.blur",
+        "default.Simulate.mouseDown",
+        "default.Simulate.mouseUp"
       ],
       "prohibit": {
         "id": "REACT-DOM-012",
@@ -555,6 +566,29 @@
         "requirement": "useFormState is deprecated in React 19; useActionState replaces it.",
         "fix": "Import useActionState from react instead of useFormState from react-dom."
       }
+    },
+    {
+      "feature": "preinitModuleAs",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preinitModule", "default.preinitModule"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["as"],
+          "expect": "oneOf",
+          "values": ["script"],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "REACT-DOM-028",
+            "advisory": true,
+            "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L280-L285",
+            "requirement": "preinitModule options.as must be 'script' when supplied; other values are reported in development builds.",
+            "fix": "Pass an options object with as: 'script', or omit the as option."
+          }
+        }
+      ]
     }
   ]
 }

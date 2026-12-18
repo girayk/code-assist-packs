@@ -26,7 +26,13 @@
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/option-nonce.test.js#L29-L56",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L90-L96",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L22-L22",
-    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L65-L81"
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L65-L81",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L29-L29",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L31-L33",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L53-L58",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L45-L47",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L240-L248",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L53-L55"
   ],
   "selectors": [
     {
@@ -61,12 +67,12 @@
       ],
       "argumentContract": {
         "argument": 1,
+        "whenArg": { "argument": 2, "field": "algorithm", "notEquals": "none" },
         "test": {
           "kind": "requiredTruthy"
         },
         "rule": {
           "id": "JWT-002",
-          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112",
           "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L148",
           "requirement": "jsonwebtoken sign() requires a non-empty secret or private key unless the algorithm is none.",
@@ -107,15 +113,15 @@
       ],
       "argumentContract": {
         "argument": 1,
+        "whenArg": { "argument": 2, "field": "algorithms", "notEquals": "none" },
         "test": {
           "kind": "present"
         },
         "rule": {
           "id": "JWT-004",
-          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L106-L114",
           "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/undefined_secretOrPublickey.tests.js#L7-L19",
-          "requirement": "jsonwebtoken verify() requires a secret or public key for a signed token.",
+          "requirement": "jsonwebtoken verify() requires a secret or public key unless the algorithms option includes 'none'.",
           "fix": "Pass the verification secret or public key as the second argument."
         }
       }
@@ -270,6 +276,97 @@
             "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/option-nonce.test.js#L29-L56",
             "requirement": "jsonwebtoken verify() requires a non-empty string nonce when the nonce option is provided.",
             "fix": "Pass a non-empty nonce string, or omit the nonce option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "signNoTimestamp",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": ["sign", "default.sign"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["noTimestamp"],
+          "expect": "boolean",
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "JWT-011",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L29-L29",
+            "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L53-L58",
+            "requirement": "jsonwebtoken sign() requires noTimestamp to be a boolean when the option is provided.",
+            "fix": "Set noTimestamp to true or false, or omit it."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "signBooleanOptions",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": ["sign", "default.sign"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["mutatePayload", "allowInsecureKeySizes", "allowInvalidAsymmetricKeyTypes"],
+          "expect": "boolean",
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "JWT-012",
+            "advisory": true,
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L31-L33",
+            "requirement": "jsonwebtoken sign() requires mutatePayload, allowInsecureKeySizes and allowInvalidAsymmetricKeyTypes to be booleans when provided.",
+            "fix": "Set these options to true or false, or omit them."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "verifyClockTimestamp",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": ["verify", "default.verify"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["clockTimestamp"],
+          "expect": "anyOf",
+          "anyOf": ["number", "oneOf"],
+          "values": [false, ""],
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "JWT-013",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L45-L47",
+            "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L240-L248",
+            "requirement": "jsonwebtoken verify() rejects a truthy non-number clockTimestamp; numbers and falsy placeholders are accepted.",
+            "fix": "Pass clockTimestamp as a number of seconds, or omit it."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "verifyAllowInvalidAsymmetricKeyTypes",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": ["verify", "default.verify"],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": ["allowInvalidAsymmetricKeyTypes"],
+          "expect": "boolean",
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "JWT-014",
+            "advisory": true,
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L53-L55",
+            "requirement": "jsonwebtoken verify() requires allowInvalidAsymmetricKeyTypes to be a boolean when provided; null is rejected.",
+            "fix": "Set allowInvalidAsymmetricKeyTypes to true or false, or omit it."
           }
         }
       ]

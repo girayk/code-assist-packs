@@ -87,7 +87,4 @@ Real runtime failures that the current engine cannot express. Each row cites the
 - `Children.count` and `Children.toArray` accept nullish children and never reject an argument.
 - `useRef` has no missing-initial-value runtime or development check in this release.
 - `useId`, `useDebugValue`, `useOptimistic`, `useDeferredValue` and `cacheSignal` perform no argument rejection.
-
-| Nested default-member call origin | `React.Children.only` / `React.Children.map` through the default import do not resolve a call origin, so the `default.Children.*` names never match; named (`Children.only`) and namespace (`ReactNS.Children.only`) imports resolve. | medium | Resolve nested default-member call origins (`default.Children.only`) in `lang.origin` / `src/sites.ts`, the same gap noted for nested Simulate aliases in react-dom. |
-
-Smoke-test note: REACT-019 and REACT-020 examples use the named `Children` import and the namespace form because the default-nested form is unresolved (row above). The violating, valid and unresolved outcomes were verified for every rule in all four packs (selector contracts, prohibit rules, requireAwait handling and manifest Node-range declarations).
+Smoke-test note: REACT-019 and REACT-020 now resolve through the default import (`React.Children.only` / `React.Children.map` / `React.Children.forEach`) as well as the named `Children` and namespace forms, following the engine's recursive nested default-member call-origin support. The violating, valid and unresolved outcomes were verified for every rule (selector contracts, prohibit rules, requireAwait handling and manifest Node-range declarations).
