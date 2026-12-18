@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "vitejs-plugin-react",
+  "dependency": "@vitejs/plugin-react",
+  "version": "6.3.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^20.19.0 || >=22.12.0",
+          "rule": {
+            "id": "VITE-REACT-001",
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by @vitejs/plugin-react.",
+            "fix": "Allow Node.js 20.19.x or later in the 20.x line, or Node.js 22.12.0 or newer, or select a @vitejs/plugin-react release that supports the current runtime."
+          }
+        }
+      }
+    ]
+  }
+}

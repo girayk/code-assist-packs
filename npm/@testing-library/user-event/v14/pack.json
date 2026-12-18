@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "testing-library-user-event",
+  "dependency": "@testing-library/user-event",
+  "version": "14.6.15",
+  "requires": {},
+  "evidence": [
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L13-L23",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/index.ts#L13-L14",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/index.ts#L36-L43",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L30",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+    "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/package.json#L13-L16"
+  ],
+  "selectors": [
+    {
+      "feature": "targetElement",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "click",
+        "default.click",
+        "userEvent.click",
+        "dblClick",
+        "default.dblClick",
+        "userEvent.dblClick",
+        "tripleClick",
+        "default.tripleClick",
+        "userEvent.tripleClick",
+        "hover",
+        "default.hover",
+        "userEvent.hover",
+        "unhover",
+        "default.unhover",
+        "userEvent.unhover",
+        "clear",
+        "default.clear",
+        "userEvent.clear",
+        "type",
+        "default.type",
+        "userEvent.type",
+        "upload",
+        "default.upload",
+        "userEvent.upload",
+        "selectOptions",
+        "default.selectOptions",
+        "userEvent.selectOptions",
+        "deselectOptions",
+        "default.deselectOptions",
+        "userEvent.deselectOptions"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-001",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98",
+          "requirement": "Direct user-event APIs require the target element (or keyboard text or pointer input) as their first argument.",
+          "fix": "Pass the element to interact with, for example userEvent.click(button)."
+        }
+      }
+    },
+    {
+      "feature": "typeText",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": ["type", "default.type", "userEvent.type"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-002",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L13-L23",
+          "requirement": "userEvent.type() requires the text to type as its second argument.",
+          "fix": "Pass the text, for example userEvent.type(input, 'hello')."
+        }
+      }
+    },
+    {
+      "feature": "keyboardText",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": ["keyboard", "default.keyboard", "userEvent.keyboard"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-003",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/index.ts#L13-L14",
+          "requirement": "userEvent.keyboard() requires keyboard text to parse.",
+          "fix": "Pass text or a key descriptor, for example userEvent.keyboard('{Enter}')."
+        }
+      }
+    },
+    {
+      "feature": "pointerInput",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": ["pointer", "default.pointer", "userEvent.pointer"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-004",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/index.ts#L36-L43",
+          "requirement": "userEvent.pointer() requires pointer input to perform.",
+          "fix": "Pass pointer input, for example userEvent.pointer({ keys: '[MouseLeft]', target: button })."
+        }
+      }
+    },
+    {
+      "feature": "uploadFiles",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": ["upload", "default.upload", "userEvent.upload"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-005",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L30",
+          "requirement": "userEvent.upload() requires a file or an array of files as its second argument.",
+          "fix": "Pass the file selection, for example userEvent.upload(input, file)."
+        }
+      }
+    },
+    {
+      "feature": "selectOptionsValues",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "selectOptions",
+        "default.selectOptions",
+        "userEvent.selectOptions",
+        "deselectOptions",
+        "default.deselectOptions",
+        "userEvent.deselectOptions"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-006",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+          "requirement": "selectOptions() and deselectOptions() require the option value or element as their second argument.",
+          "fix": "Pass the option to select, for example userEvent.selectOptions(select, 'value')."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=12",
+          "rule": {
+            "id": "TLUE-007",
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/package.json#L13-L16",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by @testing-library/user-event.",
+            "fix": "Allow Node.js 12 or later, or select a @testing-library/user-event release that supports the current runtime."
+          }
+        }
+      }
+    ]
+  }
+}

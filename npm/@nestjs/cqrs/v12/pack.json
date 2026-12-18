@@ -26,6 +26,81 @@
       "targets": [
         "class"
       ]
+    },
+    {
+      "feature": "cqrs",
+      "kind": "decorator",
+      "names": [
+        "CommandHandler",
+        "QueryHandler"
+      ],
+      "from": "@nestjs/cqrs",
+      "targets": [
+        "class"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "constructor"
+        },
+        "rule": {
+          "id": "NEST-CQRS-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/src/decorators/command-handler.decorator.ts#L24-L28",
+          "requirement": "CommandHandler and QueryHandler register metadata on the command or query type they receive, so it must be a class.",
+          "fix": "Pass the command or query class, for example @CommandHandler(CreateOrderCommand)."
+        }
+      }
+    },
+    {
+      "feature": "cqrs",
+      "kind": "instance",
+      "from": "@nestjs/cqrs",
+      "names": [
+        "CommandBus"
+      ],
+      "members": [
+        "execute"
+      ],
+      "argumentContract": {
+        "member": "execute",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-CQRS-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/src/command-bus.ts#L180-L190",
+          "requirement": "CommandBus.execute reads the prototype of the command it is given, which fails when no command is passed.",
+          "fix": "Pass a command instance, for example commandBus.execute(new CreateOrderCommand())."
+        }
+      }
+    },
+    {
+      "feature": "cqrs",
+      "kind": "instance",
+      "from": "@nestjs/cqrs",
+      "names": [
+        "QueryBus"
+      ],
+      "members": [
+        "execute"
+      ],
+      "argumentContract": {
+        "member": "execute",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-CQRS-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/cqrs/blob/8e6440476991bd5bf3911b29e8e00f11e5dda812/src/query-bus.ts#L174-L184",
+          "requirement": "QueryBus.execute reads the prototype of the query it is given, which fails when no query is passed.",
+          "fix": "Pass a query instance, for example queryBus.execute(new GetOrderQuery(id))."
+        }
+      }
     }
   ],
   "participants": {

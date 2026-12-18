@@ -37,6 +37,77 @@
           "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.spec.ts#L46-L71"
         }
       }
+    },
+    {
+      "feature": "health",
+      "kind": "instance",
+      "from": "@nestjs/terminus",
+      "names": [
+        "DiskHealthIndicator"
+      ],
+      "members": [
+        "checkStorage"
+      ],
+      "project": {
+        "argument": 1,
+        "field": "threshold",
+        "units": [
+          "kb",
+          "mb",
+          "gb",
+          "tb"
+        ],
+        "unitRule": {
+          "id": "NEST-HEALTH-003",
+          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.ts#L57-L68",
+          "requirement": "A disk threshold string must use one of the supported byte units.",
+          "fix": "Use a numeric byte count or a supported size string.",
+          "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/disk/disk.health.spec.ts#L55-L60"
+        }
+      },
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "NEST-HEALTH-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/disk/disk.health.ts#L64-L69",
+          "requirement": "checkStorage reads options.threshold and options.path immediately and requires an options object.",
+          "fix": "Pass { path, threshold } or { path, thresholdPercent }."
+        }
+      }
+    },
+    {
+      "feature": "health",
+      "kind": "instance",
+      "from": "@nestjs/terminus",
+      "names": [
+        "FetchHealthIndicator"
+      ],
+      "members": [
+        "pingCheck"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "function",
+          "path": [
+            "verify"
+          ],
+          "whenTruthy": [
+            "verify"
+          ]
+        },
+        "rule": {
+          "id": "NEST-HEALTH-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/http/fetch.health.ts#L134-L138",
+          "requirement": "A supplied verify option is called with the response, so it must be a function.",
+          "fix": "Pass a function such as verify: (response) => response.status === 204, or omit verify."
+        }
+      }
     }
   ]
 }

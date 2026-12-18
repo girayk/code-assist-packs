@@ -65,6 +65,33 @@
           "field": "imports"
         }
       }
+    },
+    {
+      "feature": "staticAssets",
+      "kind": "call",
+      "names": [
+        "ServeStaticModule.forRoot"
+      ],
+      "from": "@nestjs/serve-static",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": [
+            "transformIndexHtml"
+          ],
+          "whenTruthy": [
+            "transformIndexHtml"
+          ]
+        },
+        "rule": {
+          "id": "NEST-STATIC-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/loaders/express.loader.ts#L45-L64",
+          "requirement": "A supplied transformIndexHtml option is invoked as a function for the SPA fallback response.",
+          "fix": "Pass a function (indexHtml, req) => html, or omit transformIndexHtml."
+        }
+      }
     }
   ]
 }

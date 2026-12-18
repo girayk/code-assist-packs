@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "axios",
+  "dependency": "axios",
+  "version": "1.22.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/AxiosHeaders.js#L211-L214",
+    "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/cancel/CancelToken.js#L12-L16"
+  ],
+  "selectors": [
+    {
+      "feature": "axiosHeadersConstruction",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "AxiosHeaders",
+        "default.AxiosHeaders"
+      ],
+      "prohibit": {
+        "id": "AXIOS-001",
+        "advisory": true,
+        "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/AxiosHeaders.js#L211-L214",
+        "requirement": "AxiosHeaders is a class and must be constructed with new; calling it as a function throws a TypeError.",
+        "fix": "Use new axios.AxiosHeaders(headers), or axios.AxiosHeaders.from(headers)."
+      }
+    },
+    {
+      "feature": "cancelTokenConstruction",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "CancelToken",
+        "default.CancelToken"
+      ],
+      "prohibit": {
+        "id": "AXIOS-002",
+        "advisory": true,
+        "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/cancel/CancelToken.js#L12-L16",
+        "requirement": "CancelToken is a class and must be constructed with new; calling it as a function throws a TypeError.",
+        "fix": "Use new axios.CancelToken(executor), or prefer an AbortController signal."
+      }
+    }
+  ]
+}

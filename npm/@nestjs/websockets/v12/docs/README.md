@@ -8,3 +8,12 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-websockets.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-websockets.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+
+## Rules
+
+| Rule | API | Check | Severity |
+| --- | --- | --- | --- |
+| `NEST-WS-002` | `@WebSocketGateway(port)` | Effective port is an integer | blocking |
+| `NEST-WS-003` | `@SubscribeMessage(message)` | Event name is supplied | advisory |
+
+Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

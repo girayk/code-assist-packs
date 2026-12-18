@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "hono",
+  "dependency": "hono",
+  "version": "5.0.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L112-L116",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1700-L1716",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375"
+  ],
+  "selectors": [
+    {
+      "feature": "jwtVerifyAlgorithm",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": [
+        "verify"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "HONO-002",
+          "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L112-L116",
+          "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1700-L1716",
+          "requirement": "hono/jwt verify() requires an algorithm or an options object containing alg.",
+          "fix": "Pass the expected algorithm, for example verify(token, secret, 'HS256')."
+        }
+      }
+    },
+    {
+      "feature": "validatorCallback",
+      "kind": "call",
+      "from": "hono/validator",
+      "names": [
+        "validator"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "HONO-003",
+          "advisory": true,
+          "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174",
+          "requirement": "validator() requires a validation callback; the middleware invokes it for every request.",
+          "fix": "Pass a function as the second argument, for example validator('json', (value, c) => value)."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.12.0",
+          "rule": {
+            "id": "HONO-001",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by Hono.",
+            "fix": "Use Node.js 22.12.0 or newer, or select a Hono release compatible with your runtime."
+          }
+        }
+      }
+    ]
+  }
+}

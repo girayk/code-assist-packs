@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "pg",
+  "dependency": "pg",
+  "version": "8.23.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/client/simple-query-tests.js#L214-L234",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74"
+  ],
+  "selectors": [
+    {
+      "feature": "clientQueryArgument",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PG-001",
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/client/simple-query-tests.js#L214-L234",
+          "requirement": "client.query() requires a query text, a query config object or a query instance.",
+          "fix": "Pass the SQL text, for example client.query('SELECT 1'), or a config object with a text field."
+        }
+      }
+    },
+    {
+      "feature": "poolQueryArgument",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Pool"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PG-002",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483",
+          "requirement": "pool.query() requires a query text, a query config object or a query instance.",
+          "fix": "Pass the SQL text, for example pool.query('SELECT 1'), or a config object with a text field."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=16.0.0",
+          "rule": {
+            "id": "PG-003",
+            "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of pg.",
+            "fix": "Set engines.node to a range that allows Node.js 16.0.0 or newer, or select a pg release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

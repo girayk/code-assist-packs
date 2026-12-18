@@ -105,6 +105,31 @@
           "field": "imports"
         }
       }
+    },
+    {
+      "feature": "httpClient",
+      "kind": "instance",
+      "from": "@nestjs/axios",
+      "names": [
+        "HttpService"
+      ],
+      "members": [
+        "get"
+      ],
+      "argumentContract": {
+        "member": "get",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-AXIOS-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.service.ts#L22-L27",
+          "requirement": "HttpService.get forwards its url argument to the axios instance, which cannot build a request without it.",
+          "fix": "Pass the request URL as the first argument."
+        }
+      }
     }
   ]
 }

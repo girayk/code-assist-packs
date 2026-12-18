@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "express",
+  "dependency": "express",
+  "version": "5.3.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L79-L79",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.static.js#L22-L27",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84"
+  ],
+  "selectors": [
+    {
+      "feature": "staticRoot",
+      "kind": "call",
+      "from": "express",
+      "names": [
+        "static",
+        "default.static"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "EXPRESS-001",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L79-L79",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.static.js#L22-L27",
+          "requirement": "express.static() requires a root path; it throws a TypeError when the root is missing or not a string.",
+          "fix": "Pass the directory to serve as the first argument, for example express.static('public')."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=18",
+          "rule": {
+            "id": "EXPRESS-002",
+            "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by Express.",
+            "fix": "Use Node.js 18 or newer, or select an Express release compatible with your runtime."
+          }
+        }
+      }
+    ]
+  }
+}

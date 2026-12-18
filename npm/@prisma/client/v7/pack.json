@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "prisma-client",
+  "dependency": "@prisma/client",
+  "version": "7.10.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120"
+  ],
+  "selectors": [
+    {
+      "feature": "transactionInput",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$transaction"],
+      "argumentContract": {
+        "member": "$transaction",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PRISMA-001",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951",
+          "requirement": "$transaction() requires an array of promises or an interactive transaction callback.",
+          "fix": "Pass an array such as prisma.$transaction([a, b]) or a callback such as prisma.$transaction((tx) => tx.user.create({ ... }))."
+        }
+      }
+    },
+    {
+      "feature": "queryRawArgument",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$queryRaw"],
+      "argumentContract": {
+        "member": "$queryRaw",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PRISMA-002",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735",
+          "requirement": "$queryRaw is a tag function and requires the SQL template.",
+          "fix": "Use prisma.$queryRaw`SELECT ...` or prisma.$queryRaw(Prisma.sql`SELECT ...`)."
+        }
+      }
+    },
+    {
+      "feature": "executeRawArgument",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$executeRaw"],
+      "argumentContract": {
+        "member": "$executeRaw",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PRISMA-003",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
+          "requirement": "$executeRaw is a tag function and requires the SQL template.",
+          "fix": "Use prisma.$executeRaw`UPDATE ...` or prisma.$executeRaw(Prisma.sql`UPDATE ...`)."
+        }
+      }
+    },
+    {
+      "feature": "queryRawUnsafeArgument",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$queryRawUnsafe"],
+      "argumentContract": {
+        "member": "$queryRawUnsafe",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PRISMA-004",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766",
+          "requirement": "$queryRawUnsafe() requires a SQL string.",
+          "fix": "Pass the SQL text as the first argument and bind values as parameters."
+        }
+      }
+    },
+    {
+      "feature": "executeRawUnsafeArgument",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$executeRawUnsafe"],
+      "argumentContract": {
+        "member": "$executeRawUnsafe",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "PRISMA-005",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658",
+          "requirement": "$executeRawUnsafe() requires a SQL string.",
+          "fix": "Pass the SQL text as the first argument and bind values as parameters."
+        }
+      }
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "@prisma/client",
+      "receivers": ["PrismaClient"],
+      "methods": [
+        "$queryRaw",
+        "$queryRawUnsafe",
+        "$executeRaw",
+        "$executeRawUnsafe"
+      ],
+      "templates": ["$queryRaw", "$executeRaw"]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^20.19 || ^22.12 || >=24.0",
+          "rule": {
+            "id": "PRISMA-006",
+            "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of @prisma/client.",
+            "fix": "Set engines.node to a range that allows Node.js 20.19.x, 22.12.x or 24 and newer, or select a Prisma release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

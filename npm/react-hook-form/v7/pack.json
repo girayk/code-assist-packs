@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "react-hook-form",
+  "dependency": "react-hook-form",
+  "version": "7.93.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/controller.tsx#L25-L25",
+    "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/useController.ts#L53-L61",
+    "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/useFieldArray.ts#L77-L85",
+    "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/package.json#L145-L147"
+  ],
+  "selectors": [
+    {
+      "feature": "controllerRenderProp",
+      "kind": "jsx",
+      "from": "react-hook-form",
+      "names": ["Controller"],
+      "checks": [
+        {
+          "fields": ["render"],
+          "expect": "function",
+          "rule": {
+            "id": "RHF-001",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/controller.tsx#L25-L25",
+            "requirement": "Controller requires a render prop that returns the controlled element.",
+            "fix": "Pass render, for example render={({ field }) => <input {...field} />}."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useControllerProps",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": ["useController"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "RHF-002",
+          "advisory": true,
+          "source": "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/useController.ts#L53-L61",
+          "requirement": "useController() requires a props object.",
+          "fix": "Pass { name } and either control or a surrounding FormProvider."
+        }
+      }
+    },
+    {
+      "feature": "useFieldArrayProps",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": ["useFieldArray"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "RHF-003",
+          "advisory": true,
+          "source": "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/src/useFieldArray.ts#L77-L85",
+          "requirement": "useFieldArray() requires a props object.",
+          "fix": "Pass { name } and either control or a surrounding FormProvider."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=18.0.0",
+          "rule": {
+            "id": "RHF-004",
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/package.json#L145-L147",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of react-hook-form.",
+            "fix": "Set engines.node to a range that allows Node.js 18.0.0 or newer, or select a react-hook-form release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

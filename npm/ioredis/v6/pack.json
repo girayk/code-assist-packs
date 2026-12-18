@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "ioredis",
+  "dependency": "ioredis",
+  "version": "6.2.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L1480-L1482",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L134-L155",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L72",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90"
+  ],
+  "selectors": [
+    {
+      "feature": "clusterStartupNodes",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Cluster"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "IOREDIS-001",
+          "advisory": true,
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L1480-L1482",
+          "requirement": "new Cluster() requires a startup node list.",
+          "fix": "Pass at least one node, for example new Cluster([{ host: '127.0.0.1', port: 6379 }])."
+        }
+      }
+    },
+    {
+      "feature": "callCommandName",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "members": ["call"],
+      "argumentContract": {
+        "member": "call",
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "IOREDIS-002",
+          "advisory": true,
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L134-L155",
+          "requirement": "redis.call() requires a command name as its first argument.",
+          "fix": "Pass the command name and its arguments, for example redis.call('get', key) or redis.call(['get', key])."
+        }
+      }
+    },
+    {
+      "feature": "defineCommandDefinition",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "members": ["defineCommand"],
+      "argumentContract": {
+        "member": "defineCommand",
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "IOREDIS-003",
+          "advisory": true,
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L72",
+          "requirement": "defineCommand() requires a command definition with the Lua source.",
+          "fix": "Pass the definition object, for example redis.defineCommand('myget', { numberOfKeys: 1, lua: 'return redis.call(\"get\", KEYS[1])' })."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.0.0",
+          "rule": {
+            "id": "IOREDIS-004",
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of ioredis.",
+            "fix": "Set engines.node to a range that allows Node.js 20.0.0 or newer, or select an ioredis release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

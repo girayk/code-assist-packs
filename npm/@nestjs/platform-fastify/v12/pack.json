@@ -87,6 +87,56 @@
           "field": "imports"
         }
       }
+    },
+    {
+      "feature": "adapter",
+      "kind": "instance",
+      "from": "@nestjs/platform-fastify",
+      "names": [
+        "FastifyAdapter"
+      ],
+      "members": [
+        "listen"
+      ],
+      "argumentContract": {
+        "member": "listen",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-UPLOAD-002",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L810-L861",
+          "requirement": "listen derives the port from its first argument and rejects a missing or invalid port before Fastify starts listening.",
+          "fix": "Pass a port, a socket path, or a listen options object.",
+          "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/test/adapters/fastify-adapter.spec.ts#L3273-L3286"
+        }
+      }
+    },
+    {
+      "feature": "adapter",
+      "kind": "instance",
+      "from": "@nestjs/platform-fastify",
+      "names": [
+        "FastifyAdapter"
+      ],
+      "members": [
+        "register"
+      ],
+      "argumentContract": {
+        "member": "register",
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "NEST-UPLOAD-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L1194-L1212",
+          "requirement": "register forwards its first argument to Fastify as a plugin, which must be a function.",
+          "fix": "Pass a Fastify plugin function, for example fastify.register(multipart)."
+        }
+      }
     }
   ]
 }

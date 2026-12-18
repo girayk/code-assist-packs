@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "drizzle-orm",
+  "dependency": "drizzle-orm",
+  "version": "0.45.4",
+  "requires": {},
+  "evidence": [
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537"
+  ],
+  "selectors": [
+    {
+      "feature": "pgTableColumns",
+      "kind": "call",
+      "from": "drizzle-orm/pg-core",
+      "names": ["pgTable"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "DRIZZLE-001",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106",
+          "requirement": "pgTable() requires a columns map or a callback that returns one.",
+          "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "mysqlTableColumns",
+      "kind": "call",
+      "from": "drizzle-orm/mysql-core",
+      "names": ["mysqlTable"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "DRIZZLE-002",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98",
+          "requirement": "mysqlTable() requires a columns map or a callback that returns one.",
+          "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "sqliteTableColumns",
+      "kind": "call",
+      "from": "drizzle-orm/sqlite-core",
+      "names": ["sqliteTable"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "DRIZZLE-003",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199",
+          "requirement": "sqliteTable() requires a columns map or a callback that returns one.",
+          "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "relationsCallback",
+      "kind": "call",
+      "from": "drizzle-orm",
+      "names": ["relations"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "function" },
+        "rule": {
+          "id": "DRIZZLE-004",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518",
+          "requirement": "relations() requires a callback that declares the table relations.",
+          "fix": "Pass a callback that receives the relation helpers and returns the relation map."
+        }
+      }
+    },
+    {
+      "feature": "sqlJoinChunks",
+      "kind": "call",
+      "from": "drizzle-orm",
+      "names": ["sql.join"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "array" },
+        "rule": {
+          "id": "DRIZZLE-005",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537",
+          "requirement": "sql.join() requires an array of SQL chunks.",
+          "fix": "Pass an array of chunks, for example sql.join([sql`a`, sql`b`], sql`, `)."
+        }
+      }
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "drizzle-orm",
+      "calls": ["sql"],
+      "templates": ["sql"]
+    }
+  ]
+}

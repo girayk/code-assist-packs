@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "tailwindcss",
+  "dependency": "tailwindcss",
+  "version": "4.3.5",
+  "requires": {},
+  "evidence": [
+    "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L827-L838",
+    "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L866-L869",
+    "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L871-L875",
+    "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/integrations/postcss/core-as-postcss-plugin.test.ts#L32-L57"
+  ],
+  "selectors": [
+    {
+      "feature": "compileCss",
+      "kind": "call",
+      "from": "tailwindcss",
+      "names": ["compile", "default.compile"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TAILWIND-001",
+          "advisory": true,
+          "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L827-L838",
+          "requirement": "compile() requires the CSS source to parse as its first argument.",
+          "fix": "Pass the CSS text, for example compile('@import \"tailwindcss\";', options)."
+        }
+      }
+    },
+    {
+      "feature": "loadDesignSystemCss",
+      "kind": "call",
+      "from": "tailwindcss",
+      "names": [
+        "__unstable__loadDesignSystem",
+        "default.__unstable__loadDesignSystem"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TAILWIND-002",
+          "advisory": true,
+          "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L866-L869",
+          "requirement": "__unstable__loadDesignSystem() requires the CSS source to parse as its first argument.",
+          "fix": "Pass the CSS text, for example __unstable__loadDesignSystem('@import \"tailwindcss\";')."
+        }
+      }
+    },
+    {
+      "feature": "postcssPluginEntry",
+      "kind": "call",
+      "from": "tailwindcss",
+      "names": ["default"],
+      "prohibit": {
+        "id": "TAILWIND-003",
+        "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L871-L875",
+        "test": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/integrations/postcss/core-as-postcss-plugin.test.ts#L32-L57",
+        "requirement": "Tailwind CSS 4 is not a PostCSS plugin: calling the tailwindcss package as one throws.",
+        "fix": "Install @tailwindcss/postcss and use it in the PostCSS configuration instead."
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "cookie-parser",
+  "dependency": "cookie-parser",
+  "version": "1.4.7",
+  "requires": {},
+  "evidence": [
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L103-L104",
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L164"
+  ],
+  "selectors": [
+    {
+      "feature": "jsonCookiesObject",
+      "kind": "call",
+      "from": "cookie-parser",
+      "names": ["JSONCookies", "default.JSONCookies"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "COOKIE-PARSER-001",
+          "advisory": true,
+          "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L103-L104",
+          "requirement": "JSONCookies() requires the cookie object to normalize as its first argument.",
+          "fix": "Pass an object of parsed cookie values, for example JSONCookies(req.cookies)."
+        }
+      }
+    },
+    {
+      "feature": "signedCookiesObject",
+      "kind": "call",
+      "from": "cookie-parser",
+      "names": ["signedCookies", "default.signedCookies"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "COOKIE-PARSER-002",
+          "advisory": true,
+          "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L164",
+          "requirement": "signedCookies() requires the cookie object to inspect as its first argument.",
+          "fix": "Pass an object of parsed cookies, for example signedCookies(req.cookies, secret)."
+        }
+      }
+    }
+  ]
+}

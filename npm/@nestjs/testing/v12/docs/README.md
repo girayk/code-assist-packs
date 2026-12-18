@@ -8,3 +8,12 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-testing.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-testing.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+
+## Rules
+
+| Rule | API | Check | Severity |
+| --- | --- | --- | --- |
+| `NEST-TEST-001` | `TestingModule.get(token)` | Only static providers can be retrieved with `get` | blocking |
+| `NEST-TEST-002` | `Test.createTestingModule(metadata)` | Metadata argument is an object | advisory |
+
+Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

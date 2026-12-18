@@ -62,6 +62,27 @@
         },
         "callback": "factory"
       }
+    },
+    {
+      "feature": "testingModule",
+      "kind": "call",
+      "names": [
+        "Test.createTestingModule"
+      ],
+      "from": "@nestjs/testing",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "NEST-TEST-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/testing/test.ts#L11-L16",
+          "requirement": "createTestingModule reads the keys of its module metadata immediately, so the metadata argument must be an object.",
+          "fix": "Pass module metadata, for example { providers: [Service] } or {} for an empty module."
+        }
+      }
     }
   ]
 }

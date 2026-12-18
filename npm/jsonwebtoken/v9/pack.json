@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "jsonwebtoken",
+  "dependency": "jsonwebtoken",
+  "version": "9.0.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L106-L114",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L145",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L19-L23",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/undefined_secretOrPublickey.tests.js#L7-L19",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/package.json#L60-L63"
+  ],
+  "selectors": [
+    {
+      "feature": "signPayload",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "sign",
+        "default.sign"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "JWT-001",
+          "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141",
+          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L19-L23",
+          "requirement": "jsonwebtoken sign() requires a payload.",
+          "fix": "Pass the claims object or string to sign as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "signSecret",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "sign",
+        "default.sign"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "JWT-002",
+          "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112",
+          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L145",
+          "requirement": "jsonwebtoken sign() requires a secret or private key unless the algorithm is none.",
+          "fix": "Pass the signing secret or private key as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "verifyToken",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "verify",
+        "default.verify"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "JWT-003",
+          "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65",
+          "requirement": "jsonwebtoken verify() requires a token string.",
+          "fix": "Pass the JWT string to verify as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "verifySecret",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "verify",
+        "default.verify"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "JWT-004",
+          "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L106-L114",
+          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/undefined_secretOrPublickey.tests.js#L7-L19",
+          "requirement": "jsonwebtoken verify() requires a secret or public key for a signed token.",
+          "fix": "Pass the verification secret or public key as the second argument."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=12",
+          "rule": {
+            "id": "JWT-005",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/package.json#L60-L63",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by jsonwebtoken.",
+            "fix": "Use Node.js 12 or newer, or select a jsonwebtoken release compatible with your runtime."
+          }
+        }
+      }
+    ]
+  }
+}

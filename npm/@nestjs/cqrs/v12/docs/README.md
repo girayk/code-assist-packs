@@ -8,3 +8,15 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-ext-cqrs.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-ext-cqrs.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+
+## Rules
+
+| Rule | API | Check | Severity |
+| --- | --- | --- | --- |
+| `NEST-CQRS-001` | `@CommandHandler` providers | Handler provides `execute` | blocking |
+| `NEST-CQRS-002` | `@QueryHandler` providers | Handler provides `execute` | blocking |
+| `NEST-CQRS-003` | `@CommandHandler(Command)` / `@QueryHandler(Query)` | Command type argument is a class | advisory |
+| `NEST-CQRS-004` | `CommandBus.execute(command)` | Command argument is supplied | advisory |
+| `NEST-CQRS-005` | `QueryBus.execute(query)` | Query argument is supplied | advisory |
+
+Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

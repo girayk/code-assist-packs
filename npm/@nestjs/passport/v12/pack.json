@@ -34,6 +34,27 @@
           "fix": "Supply a strategy constructor as the first argument."
         }
       }
+    },
+    {
+      "feature": "passport",
+      "kind": "call",
+      "names": [
+        "PassportModule.registerAsync"
+      ],
+      "from": "@nestjs/passport",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-PASSPORT-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/lib/passport.module.ts#L22-L29",
+          "requirement": "PassportModule.registerAsync reads options.imports and options.useFactory immediately and requires a non-nullish options object.",
+          "fix": "Pass an async module options object, for example with useFactory and inject."
+        }
+      }
     }
   ]
 }

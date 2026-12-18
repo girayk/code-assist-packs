@@ -26,6 +26,30 @@
       "targets": [
         "class"
       ]
+    },
+    {
+      "feature": "gateway",
+      "kind": "decorator",
+      "names": [
+        "SubscribeMessage"
+      ],
+      "from": "@nestjs/websockets",
+      "targets": [
+        "method"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-WS-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17",
+          "requirement": "SubscribeMessage stores its message name on the handler, and a handler without one is registered under an undefined event name.",
+          "fix": "Pass the event name, for example @SubscribeMessage('events')."
+        }
+      }
     }
   ],
   "participants": {

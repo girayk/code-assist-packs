@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "fastify",
+  "dependency": "fastify",
+  "version": "5.12.10",
+  "requires": {},
+  "evidence": [
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L1072-L1076",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/log-controller.js#L12-L26"
+  ],
+  "selectors": [
+    {
+      "feature": "logControllerConstruction",
+      "kind": "call",
+      "from": "fastify",
+      "names": [
+        "LogController",
+        "default.LogController"
+      ],
+      "prohibit": {
+        "id": "FASTIFY-001",
+        "advisory": true,
+        "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/log-controller.js#L12-L26",
+        "requirement": "LogController is a class and must be constructed with new; calling it as a function throws a TypeError.",
+        "fix": "Use new LogController(options), or let the Fastify factory create its log controller."
+      }
+    }
+  ]
+}

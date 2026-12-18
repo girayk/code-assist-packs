@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "testing-library-react",
+  "dependency": "@testing-library/react",
+  "version": "16.3.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24",
+    "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10"
+  ],
+  "selectors": [
+    {
+      "feature": "renderElement",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["render"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLR-001",
+          "advisory": true,
+          "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251",
+          "requirement": "render() requires the React element or component to mount as its first argument.",
+          "fix": "Pass the UI to render, for example render(<App />)."
+        }
+      }
+    },
+    {
+      "feature": "renderHookCallback",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["renderHook"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLR-002",
+          "advisory": true,
+          "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331",
+          "requirement": "renderHook() requires the hook callback to invoke as its first argument.",
+          "fix": "Pass a callback that calls the hook, for example renderHook(() => useCounter())."
+        }
+      }
+    },
+    {
+      "feature": "configureOptions",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["configure"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLR-003",
+          "advisory": true,
+          "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24",
+          "requirement": "configure() requires a configuration object or a callback that returns one.",
+          "fix": "Pass an options object such as configure({ reactStrictMode: true })."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=18",
+          "rule": {
+            "id": "TLR-004",
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by @testing-library/react.",
+            "fix": "Allow Node.js 18 or later, or select a @testing-library/react release that supports the current runtime."
+          }
+        }
+      }
+    ]
+  }
+}
