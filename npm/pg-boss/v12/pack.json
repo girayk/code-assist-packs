@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "pg-boss",
+  "dependency": "pg-boss",
+  "version": "12.41.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13",
+    "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L73-L101",
+    "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L473-L476",
+    "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L506-L524",
+    "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L737-L743"
+  ],
+  "selectors": [
+    {
+      "feature": "constructorOptions",
+      "kind": "new",
+      "from": "pg-boss",
+      "names": ["PgBoss"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "PGBOSS-001",
+          "advisory": true,
+          "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512",
+          "test": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/configTest.ts#L321-L326",
+          "requirement": "The PgBoss constructor expects an explicit connection string or configuration object.",
+          "fix": "Pass a connection string or a configuration object to new PgBoss()."
+        }
+      }
+    },
+    {
+      "feature": "sendArgument",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": ["PgBoss"],
+      "members": ["send"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "PGBOSS-002",
+          "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L12-L18",
+          "test": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/sendTest.ts#L7-L14",
+          "requirement": "PgBoss.send() requires a queue name or a request object as its first argument.",
+          "fix": "Pass the queue name or a request object with its name field."
+        }
+      }
+    },
+    {
+      "feature": "workerQueueName",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": ["PgBoss"],
+      "members": ["work"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "PGBOSS-003",
+          "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16",
+          "test": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/workTest.ts#L12-L18",
+          "requirement": "PgBoss.work() requires a queue name as its first argument.",
+          "fix": "Pass the queue name before the handler or worker options."
+        }
+      }
+    },
+    {
+      "feature": "scheduleExpression",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": ["PgBoss"],
+      "members": ["schedule"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "PGBOSS-004",
+          "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/scheduling.md#L151-L160",
+          "test": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/scheduleTest.ts#L879-L887",
+          "requirement": "PgBoss.schedule() requires a non-empty recurrence expression.",
+          "fix": "Pass a supported cron or recurrence rule string after the queue name."
+        }
+      }
+    },
+    {
+      "feature": "insertJobArray",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": ["PgBoss"],
+      "members": ["insert"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "PGBOSS-005",
+          "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L338-L344",
+          "test": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/insertTest.ts#L38-L48",
+          "requirement": "PgBoss.insert() requires an array of job objects as its second argument.",
+          "fix": "Pass a job array after the queue name, or call send() for an individual job."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.12.0",
+          "rule": {
+            "id": "PGBOSS-006",
+            "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by pg-boss.",
+            "fix": "Allow Node.js 22.12.0 or later in engines.node, or select a compatible pg-boss release."
+          }
+        }
+      }
+    ]
+  }
+}

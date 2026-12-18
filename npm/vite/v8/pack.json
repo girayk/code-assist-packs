@@ -1,0 +1,115 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "vite",
+  "dependency": "vite",
+  "version": "8.4.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L1-L4",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/index.ts#L29-L33",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/index.ts#L88-L106",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/utils.ts#L1773-L1786",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L29-L49",
+    "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L109-L117"
+  ],
+  "selectors": [
+    {
+      "feature": "mergeBaseConfig",
+      "kind": "call",
+      "from": "vite",
+      "names": ["mergeConfig"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "VITE-001",
+          "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320",
+          "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L673-L692",
+          "requirement": "The base argument to Vite mergeConfig() must be a configuration object.",
+          "fix": "Pass a configuration object. If you have a callback, call it with the config environment first."
+        }
+      }
+    },
+    {
+      "feature": "mergeOverrideConfig",
+      "kind": "call",
+      "from": "vite",
+      "names": ["mergeConfig"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "VITE-002",
+          "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320",
+          "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L673-L692",
+          "requirement": "The overrides argument to Vite mergeConfig() must be a configuration object.",
+          "fix": "Pass an options object or resolve the configuration callback before merging."
+        }
+      }
+    },
+    {
+      "feature": "configResolutionArgument",
+      "kind": "call",
+      "from": "vite",
+      "names": ["resolveConfig", "resolveEnvPrefix"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "VITE-003",
+          "advisory": true,
+          "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/config.ts#L1480-L1499",
+          "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L998-L1016",
+          "requirement": "Vite configuration resolution expects a configuration argument.",
+          "fix": "Pass the configuration or an empty configuration object to use defaults."
+        }
+      }
+    },
+    {
+      "feature": "envDirectoryArgument",
+      "kind": "call",
+      "from": "vite",
+      "names": ["loadEnv"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "VITE-004",
+          "advisory": true,
+          "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L13-L26",
+          "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/env.spec.ts#L7-L19",
+          "requirement": "Vite loadEnv() expects an env directory or false as its second argument.",
+          "fix": "Pass a directory to read env files or false to skip file discovery."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^20.19.0 || >=22.12.0",
+          "rule": {
+            "id": "VITE-005",
+            "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by Vite.",
+            "fix": "Allow Node.js 20.19.x or later in the 20.x line, or Node.js 22.12.0 or newer. Select a compatible Vite release if the runtime cannot change."
+          }
+        }
+      }
+    ]
+  }
+}
