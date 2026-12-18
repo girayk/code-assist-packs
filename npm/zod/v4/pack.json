@@ -1,0 +1,304 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "zod",
+  "dependency": "zod",
+  "version": "4.6.7",
+  "requires": {},
+  "evidence": [
+    "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/package.json#L58-L95",
+    "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/index.ts#L1-L7",
+    "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/index.ts#L1-L4",
+    "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/index.ts#L1-L5"
+  ],
+  "selectors": [
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-001",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-002",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "default.record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-003",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-004",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-005",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "recordValueSchema",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "default.record"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-006",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
+          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
+          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+        }
+      }
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-007",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-008",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "default.codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-009",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-010",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-011",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "codecHandlers",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "default.codec"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "decode",
+            "encode"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "ZOD-012",
+            "advisory": true,
+            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
+            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
+            "requirement": "The codec options take a decode function and an encode function.",
+            "fix": "Supply callable decode and encode options for the two transformation directions."
+          }
+        }
+      ]
+    }
+  ]
+}

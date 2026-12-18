@@ -1,0 +1,5 @@
+# Zod
+
+The [pack](../pack.json) pins [Zod 4.6.7](https://registry.npmjs.org/zod/4.6.7). It advises on a missing value schema in the typed `record()` call and on missing or statically invalid transform handlers in `codec()`. The exact release preserves the single-argument record shorthand at runtime.
+
+Both checks cover direct module-level calls through named, namespace, and default imports from `zod` and `zod/v4`. Each resolved import origin has its own rule ID. See the [package exports](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/package.json#L58-L95), [root entry point](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/index.ts#L1-L7), [v4 entry point](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/index.ts#L1-L4), and [v4 Classic exports](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/index.ts#L1-L5). The [evidence and examples](evidence.md) describe the checked cases and what remains open.
