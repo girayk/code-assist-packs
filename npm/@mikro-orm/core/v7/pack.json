@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "mikro-orm",
+  "dependency": "@mikro-orm/core",
+  "version": "7.2.15",
+  "requires": {},
+  "evidence": [
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/MikroORM.ts#L121-L134",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L10-L12"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "runtimeCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.17.0",
+          "rule": {
+            "id": "MIKRO-002",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/package.json#L69-L71",
+            "requirement": "The declared Node.js range must overlap the supported range for this release of @mikro-orm/core.",
+            "fix": "Set engines.node to a range that allows Node.js 22.17.0 or newer, or select a compatible MikroORM release."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "initOptions",
+      "kind": "call",
+      "from": "@mikro-orm/core",
+      "names": ["MikroORM.init"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "requiredTruthy" },
+        "rule": {
+          "id": "MIKRO-001",
+          "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L263-L272",
+          "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L73-L82",
+          "requirement": "MikroORM.init() requires an explicit configuration argument.",
+          "fix": "Pass your ORM configuration object to MikroORM.init()."
+        }
+      }
+    },
+    {
+      "feature": "entityProperties",
+      "kind": "call",
+      "from": "@mikro-orm/core",
+      "names": ["defineEntity"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["properties"],
+          "expect": "present",
+          "rule": {
+            "id": "MIKRO-003",
+            "advisory": true,
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/entity/defineEntity.ts#L1561-L1574",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/defineEntity.test.ts#L122-L144",
+            "requirement": "defineEntity() expects a properties map or a callback that returns one.",
+            "fix": "Supply a properties object or property builder callback in the entity definition."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "requestContextCallback",
+      "kind": "call",
+      "from": "@mikro-orm/core",
+      "names": ["RequestContext.create"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "function" },
+        "rule": {
+          "id": "MIKRO-004",
+          "advisory": true,
+          "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/RequestContext.ts#L21-L33",
+          "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/RequestContext.test.ts#L23-L49",
+          "requirement": "RequestContext.create() expects a callback as its second argument.",
+          "fix": "Pass the work as a synchronous or asynchronous callback to RequestContext.create()."
+        }
+      }
+    }
+  ]
+}

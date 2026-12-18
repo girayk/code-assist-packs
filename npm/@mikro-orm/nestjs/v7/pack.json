@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "type": "integration",
+  "name": "nest-mikro-orm",
+  "dependency": "@mikro-orm/nestjs",
+  "version": "7.1.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/src/mikro-orm.module.ts#L26-L36",
+    "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/src/mikro-orm-core.module.ts#L38-L44"
+  ],
+  "selectors": [
+    {
+      "feature": "rootOptions",
+      "kind": "call",
+      "from": "@mikro-orm/nestjs",
+      "names": ["MikroOrmModule.forRoot"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "nonNullish" },
+        "rule": {
+          "id": "NEST-MIKRO-001",
+          "source": "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/README.md#L57-L60",
+          "test": "https://github.com/mikro-orm/nestjs/blob/62ee03b7051dd82b35f737dc95bd30fd6969c3ae/tests/mikro-orm.module.test.ts#L90-L100",
+          "requirement": "MikroOrmModule.forRoot() requires an explicit configuration argument.",
+          "fix": "Pass your ORM configuration object or supported array of configurations to MikroOrmModule.forRoot()."
+        }
+      }
+    }
+  ]
+}
