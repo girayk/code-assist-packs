@@ -2,9 +2,24 @@
   "indexFormat": 1,
   "packFormat": 1,
   "minEngineVersion": "0.1.0",
-  "release": "v2026.12.18",
-  "commit": "d1c6358188a4cefe87ffc858eae24fa2f228980d",
+  "release": "v2026.12.18.1",
+  "commit": "a23c780434b82e422941d043e63d1e02db5f0a5d",
   "packs": [
+    {
+      "name": "mikro-orm",
+      "ecosystem": "npm",
+      "dependency": "@mikro-orm/core",
+      "line": "v7",
+      "version": "7.2.15",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@mikro-orm/core/v7",
+      "files": {
+        "npm/@mikro-orm/core/v7/pack.json": "f5b2e488de03264c2d4146942fc0c6af21fedaa21eba6e0c6521b4c99bbe0e1e"
+      }
+    },
     {
       "name": "nest-axios",
       "ecosystem": "npm",
@@ -182,6 +197,21 @@
       "path": "npm/@nestjs/microservices/v12",
       "files": {
         "npm/@nestjs/microservices/v12/pack.json": "3bac6784614cf775b94a965f7c3ec5a6fc12e446e8bad877b74df4bad3c703b6"
+      }
+    },
+    {
+      "name": "nest-mikro-orm",
+      "ecosystem": "npm",
+      "dependency": "@mikro-orm/nestjs",
+      "line": "v7",
+      "version": "7.1.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@mikro-orm/nestjs/v7",
+      "files": {
+        "npm/@mikro-orm/nestjs/v7/pack.json": "6aff8d66ad41b521e7a183ed6b84c6083b6b9dd5004460043c707a974c4ab7f3"
       }
     },
     {
