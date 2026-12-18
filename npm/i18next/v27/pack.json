@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "i18next",
+  "dependency": "i18next",
+  "version": "27.2.12",
+  "requires": {},
+  "evidence": [
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371",
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L13-L19",
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L80-L81",
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96",
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113",
+    "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61"
+  ],
+  "selectors": [
+    {
+      "feature": "useModule",
+      "kind": "call",
+      "from": "i18next",
+      "names": ["use", "default.use"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "I18NEXT-001",
+          "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371",
+          "test": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.use.test.js#L5-L10",
+          "requirement": "i18next.use() requires a module object with a type.",
+          "fix": "Pass an i18next module such as initReactI18next, a backend, a language detector or a formatter."
+        }
+      }
+    },
+    {
+      "feature": "addResourceKey",
+      "kind": "call",
+      "from": "i18next",
+      "names": ["addResource", "default.addResource"],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "I18NEXT-002",
+          "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L13-L19",
+          "test": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L79-L84",
+          "requirement": "addResource() requires language, namespace and key as separate strings.",
+          "fix": "Pass addResource('en', 'translation', 'section.key', value) instead of the dotted form removed in i18next 27."
+        }
+      }
+    },
+    {
+      "feature": "addResourceBundleNamespace",
+      "kind": "call",
+      "from": "i18next",
+      "names": ["addResourceBundle", "default.addResourceBundle"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "I18NEXT-003",
+          "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113",
+          "test": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L85-L88",
+          "requirement": "addResourceBundle() requires language and namespace as separate strings.",
+          "fix": "Pass addResourceBundle('en', 'translation', resources) instead of the dotted form removed in i18next 27."
+        }
+      }
+    },
+    {
+      "feature": "addResourcesNamespace",
+      "kind": "call",
+      "from": "i18next",
+      "names": ["addResources", "default.addResources"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "I18NEXT-004",
+          "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96",
+          "test": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L89-L89",
+          "requirement": "addResources() requires language and namespace as separate strings.",
+          "fix": "Pass addResources('en', 'translation', resources) instead of the dotted form removed in i18next 27."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22",
+          "rule": {
+            "id": "I18NEXT-006",
+            "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by i18next.",
+            "fix": "Allow Node.js 22 or later in engines.node, or select an i18next release that supports the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

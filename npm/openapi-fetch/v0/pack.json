@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "openapi-fetch",
+  "dependency": "openapi-fetch",
+  "version": "0.17.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/package.json#L1-L4",
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L386-L388",
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L639-L641",
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L684-L688"
+  ],
+  "selectors": [
+    {
+      "feature": "pathBasedClientArgument",
+      "kind": "call",
+      "from": "openapi-fetch",
+      "names": [
+        "wrapAsPathBasedClient"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "OPENAPI-FETCH-001",
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L386-L388",
+          "requirement": "wrapAsPathBasedClient() requires the openapi-fetch client it should wrap.",
+          "fix": "Pass the client returned by createClient(), or call createPathBasedClient() with the client options."
+        }
+      }
+    },
+    {
+      "feature": "finalUrlOptions",
+      "kind": "call",
+      "from": "openapi-fetch",
+      "names": [
+        "createFinalURL"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "OPENAPI-FETCH-002",
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L639-L641",
+          "requirement": "createFinalURL() requires an options object that provides the base URL and serializers.",
+          "fix": "Pass the options object that createClient() builds, or call the client's HTTP method instead."
+        }
+      }
+    },
+    {
+      "feature": "trailingSlashUrl",
+      "kind": "call",
+      "from": "openapi-fetch",
+      "names": [
+        "removeTrailingSlash"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "OPENAPI-FETCH-003",
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L684-L688",
+          "requirement": "removeTrailingSlash() requires a URL string.",
+          "fix": "Pass a defined URL string, or give baseUrl a string default before calling it."
+        }
+      }
+    }
+  ]
+}

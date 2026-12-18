@@ -8,3 +8,4 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-ext-cache-manager.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-ext-cache-manager.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+- [evidence.md](evidence.md)

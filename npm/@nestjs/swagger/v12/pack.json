@@ -8,7 +8,9 @@
   "evidence": [
     "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/decorators/api-extension.decorator.ts#L16-L33",
     "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/test/decorators/api-extension.decorator.spec.ts#L175-L202",
-    "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/services/schema-object-factory.ts#L727-L747"
+    "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/services/schema-object-factory.ts#L727-L747",
+    "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/document-builder.ts#L153-L171",
+    "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/e2e/validate-schema.e2e-spec.ts#L418-L424"
   ],
   "selectors": [
     {
@@ -45,6 +47,32 @@
           "test": "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/test/decorators/api-extension.decorator.spec.ts#L175-L202",
           "requirement": "ApiExtension keys must start with the lowercase x- prefix.",
           "fix": "Prefix the extension key with x-."
+        }
+      }
+    },
+    {
+      "feature": "openApi",
+      "kind": "instance",
+      "names": [
+        "DocumentBuilder"
+      ],
+      "from": "@nestjs/swagger",
+      "members": [
+        "addExtension"
+      ],
+      "argumentContract": {
+        "member": "addExtension",
+        "argument": 0,
+        "test": {
+          "kind": "prefix",
+          "prefix": "x-"
+        },
+        "rule": {
+          "id": "NEST-OAS-002",
+          "source": "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/document-builder.ts#L153-L171",
+          "test": "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/e2e/validate-schema.e2e-spec.ts#L418-L424",
+          "requirement": "DocumentBuilder.addExtension keys must start with the lowercase x- prefix.",
+          "fix": "Prefix the document extension key with x-."
         }
       }
     }

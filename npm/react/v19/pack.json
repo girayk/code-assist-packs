@@ -77,6 +77,303 @@
           "fix": "Pass a component as the first argument to memo."
         }
       }
+    },
+    {
+      "feature": "legacyCreateFactory",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "createFactory",
+        "default.createFactory"
+      ],
+      "prohibit": {
+        "id": "REACT-004",
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L302-L307",
+        "requirement": "React 19 removed createFactory.",
+        "fix": "Render the component with JSX or call createElement directly."
+      }
+    },
+    {
+      "feature": "contextArgument",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useContext",
+        "default.useContext"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-005",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useContext.md#L35-L41",
+          "requirement": "useContext requires a supplied context.",
+          "fix": "Pass the context returned by createContext."
+        }
+      }
+    },
+    {
+      "feature": "useResource",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "use",
+        "default.use"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-006",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/use.md#L7-L14",
+          "requirement": "use requires a supplied React resource.",
+          "fix": "Pass a supported resource such as a context or a Promise."
+        }
+      }
+    },
+    {
+      "feature": "lazyLoader",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "lazy",
+        "default.lazy"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-007",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/lazy.md#L33-L39",
+          "requirement": "lazy requires a supplied loader callback.",
+          "fix": "Pass a callback that returns a thenable for the component module."
+        }
+      }
+    },
+    {
+      "feature": "forwardRefRenderer",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "forwardRef",
+        "default.forwardRef"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-008",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactForwardRef.js#L12-L29",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/__tests__/forwardRef-test.js#L79-L94",
+          "requirement": "forwardRef expects a supplied render callback.",
+          "fix": "Pass a render callback that handles props and the forwarded ref."
+        }
+      }
+    },
+    {
+      "feature": "transitionCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "startTransition",
+        "default.startTransition"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-009",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/startTransition.md#L42-L48",
+          "requirement": "startTransition requires a supplied action callback.",
+          "fix": "Pass a callback that schedules the transition updates."
+        }
+      }
+    },
+    {
+      "feature": "cacheFunction",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "cache",
+        "default.cache"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-010",
+          "advisory": true,
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/cache.md#L47-L55",
+          "requirement": "cache expects a supplied function.",
+          "fix": "Pass the function whose result should be cached."
+        }
+      }
+    },
+    {
+      "feature": "reducerCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useReducer",
+        "default.useReducer"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-011",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useReducer.md#L39-L43",
+          "requirement": "useReducer requires a supplied reducer.",
+          "fix": "Pass a reducer as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "reducerAction",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useActionState",
+        "default.useActionState"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-012",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useActionState.md#L40-L44",
+          "requirement": "useActionState requires a supplied action callback.",
+          "fix": "Pass the action that calculates the next state."
+        }
+      }
+    },
+    {
+      "feature": "subscribeCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useSyncExternalStore",
+        "default.useSyncExternalStore"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-013",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48",
+          "requirement": "useSyncExternalStore requires a supplied subscribe callback.",
+          "fix": "Pass the store subscription function as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "getSnapshotCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useSyncExternalStore",
+        "default.useSyncExternalStore"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-014",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useSyncExternalStore.md#L35-L48",
+          "requirement": "useSyncExternalStore requires a supplied snapshot callback.",
+          "fix": "Pass the snapshot reader as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "createHandleCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useImperativeHandle",
+        "default.useImperativeHandle"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-015",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2852-L2870",
+          "requirement": "useImperativeHandle expects a supplied handle factory.",
+          "fix": "Pass the factory that builds the handle as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "effectCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useEffect",
+        "default.useEffect",
+        "useLayoutEffect",
+        "default.useLayoutEffect",
+        "useInsertionEffect",
+        "default.useInsertionEffect"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-016",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactHooks.js#L87-L133",
+          "requirement": "React effect hooks expect a supplied setup callback.",
+          "fix": "Pass an effect setup function as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "calculateValueCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useMemo",
+        "default.useMemo"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-017",
+          "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53",
+          "requirement": "useMemo requires a supplied calculation callback.",
+          "fix": "Pass the calculation function as the first argument."
+        }
+      }
     }
   ]
 }

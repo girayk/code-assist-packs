@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "vitest",
+  "dependency": "vitest",
+  "version": "5.1.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L1-L6",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/public/index.ts#L67-L77",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L241-L270",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L380-L400"
+  ],
+  "selectors": [
+    {
+      "feature": "spyOnTarget",
+      "kind": "call",
+      "from": "vitest",
+      "names": ["vi.spyOn"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "VITEST-001",
+          "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394",
+          "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/unit/test/mocking/vi-spyOn.test.ts#L811-L818",
+          "requirement": "vi.spyOn requires a defined object or function as its first argument.",
+          "fix": "Pass the object or module whose method should be spied on."
+        }
+      }
+    },
+    {
+      "feature": "hookCallback",
+      "kind": "call",
+      "from": "vitest",
+      "names": ["beforeEach", "afterEach", "beforeAll", "afterAll"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "VITEST-002",
+          "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203",
+          "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/e2e/test/__snapshots__/fails.test.ts.snap#L31-L37",
+          "requirement": "Lifecycle hooks require a callback function as their first argument.",
+          "fix": "Pass the hook body as a function; put timeouts or options in the second argument."
+        }
+      }
+    },
+    {
+      "feature": "hoistedFactory",
+      "kind": "call",
+      "from": "vitest",
+      "names": ["vi.hoisted"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "VITEST-003",
+          "advisory": true,
+          "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L632-L635",
+          "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/unit/test/mocking/hoisted.test.ts#L7-L26",
+          "requirement": "vi.hoisted expects a factory function.",
+          "fix": "Wrap the hoisted value in a function that returns it."
+        }
+      }
+    },
+    {
+      "feature": "mockModulePath",
+      "kind": "call",
+      "from": "vitest",
+      "names": ["vi.mock", "vi.unmock", "vi.doMock", "vi.doUnmock"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "VITEST-004",
+          "advisory": true,
+          "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/vi.ts#L637-L691",
+          "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/unit/test/do-mock.test.ts#L7-L15",
+          "requirement": "Module mocking calls require a module path argument.",
+          "fix": "Pass the module path string, or an import() expression that the hoister rewrites to one."
+        }
+      }
+    },
+    {
+      "feature": "removedTopLevelBench",
+      "kind": "call",
+      "from": "vitest",
+      "names": ["bench", "bench.skip", "bench.only", "bench.todo"],
+      "prohibit": {
+        "id": "VITEST-005",
+        "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L241-L270",
+        "requirement": "bench is no longer a top-level import from vitest in v5; it is a test-context fixture.",
+        "fix": "Destructure bench from the test context inside a regular test() and await bench(...).run()."
+      }
+    },
+    {
+      "feature": "removedSequentialChains",
+      "kind": "call",
+      "from": "vitest",
+      "names": [
+        "test.sequential",
+        "describe.sequential",
+        "it.sequential",
+        "suite.sequential"
+      ],
+      "prohibit": {
+        "id": "VITEST-006",
+        "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L380-L400",
+        "requirement": "test.sequential and describe.sequential were removed in v5.",
+        "fix": "Use a regular test or describe with the concurrent: false option."
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^22.12.0 || ^24.0.0 || >=26.0.0",
+          "rule": {
+            "id": "VITEST-007",
+            "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by Vitest.",
+            "fix": "Allow Node.js 22.12.x or later in the 22.x line, 24.x, or 26 and newer. Select a compatible Vitest release if the runtime cannot change."
+          }
+        }
+      }
+    ]
+  }
+}

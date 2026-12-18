@@ -9,7 +9,8 @@
     "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L66-L118",
     "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.spec.ts#L555-L654",
     "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L15-L23",
-    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L212-L231"
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.ts#L212-L231",
+    "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.module.ts#L19-L37"
   ],
   "selectors": [
     {
@@ -42,6 +43,48 @@
           "requirement": "A string payload cannot use object-only signing options.",
           "fix": "Use an object payload or remove object-only options from both the call and the service defaults.",
           "test": "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.service.spec.ts#L555-L654"
+        }
+      }
+    },
+    {
+      "feature": "jwtModule",
+      "kind": "call",
+      "names": [
+        "JwtModule.register"
+      ],
+      "from": "@nestjs/jwt",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-JWT-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.module.ts#L19-L25",
+          "requirement": "JwtModule.register requires an options argument; it reads options.global and throws when no argument is supplied.",
+          "fix": "Pass an options object to JwtModule.register."
+        }
+      }
+    },
+    {
+      "feature": "jwtModule",
+      "kind": "call",
+      "names": [
+        "JwtModule.registerAsync"
+      ],
+      "from": "@nestjs/jwt",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-JWT-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/jwt/blob/75cabf306592d81cd8e016ce40b10d3bc691851d/lib/jwt.module.ts#L27-L37",
+          "requirement": "JwtModule.registerAsync requires an options argument; it reads options.global and throws when no argument is supplied.",
+          "fix": "Pass an options object to JwtModule.registerAsync."
         }
       }
     }

@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "rxjs",
+  "dependency": "rxjs",
+  "version": "7.8.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/pluck.ts#L89-L93",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/timeout.ts#L299-L321",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/timeoutWith.ts#L99-L108",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/defer.ts#L52-L56",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/firstValueFrom.ts#L56-L75",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/lastValueFrom.ts#L54-L76",
+    "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L124"
+  ],
+  "selectors": [
+    {
+      "feature": "pluckPropertyList",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["pluck"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-001",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/pluck.ts#L89-L93",
+          "test": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/spec/operators/pluck-spec.ts#L126-L130",
+          "requirement": "pluck() requires at least one property name.",
+          "fix": "Pass the property path, or use map() with optional chaining for nested reads."
+        }
+      }
+    },
+    {
+      "feature": "timeoutConfiguration",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["timeout"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-002",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/timeout.ts#L299-L321",
+          "requirement": "timeout() requires a timeout duration, date or configuration object.",
+          "fix": "Pass a number of milliseconds, a Date, or a configuration object with first or each."
+        }
+      }
+    },
+    {
+      "feature": "timeoutWithDue",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["timeoutWith"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-003",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/timeoutWith.ts#L105-L108",
+          "requirement": "timeoutWith() requires a timeout duration, date or configuration.",
+          "fix": "Pass a number of milliseconds or a Date before the fallback observable."
+        }
+      }
+    },
+    {
+      "feature": "timeoutWithFallback",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["timeoutWith"],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-004",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/timeoutWith.ts#L99-L103",
+          "requirement": "timeoutWith() requires the observable to switch to.",
+          "fix": "Pass the fallback observable or promise as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "deferFactory",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["defer"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-005",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/defer.ts#L52-L56",
+          "requirement": "defer() requires an observable factory.",
+          "fix": "Pass a function that returns the observable input, or use the input directly."
+        }
+      }
+    },
+    {
+      "feature": "firstValueFromSource",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["firstValueFrom"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-006",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/firstValueFrom.ts#L56-L75",
+          "requirement": "firstValueFrom() requires an observable source.",
+          "fix": "Pass the observable to await, or use the source directly when it already emits one value."
+        }
+      }
+    },
+    {
+      "feature": "lastValueFromSource",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["lastValueFrom"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-007",
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/lastValueFrom.ts#L54-L76",
+          "requirement": "lastValueFrom() requires an observable source.",
+          "fix": "Pass the observable to await, or use the source directly when it already emits one value."
+        }
+      }
+    },
+    {
+      "feature": "throwErrorFactory",
+      "kind": "call",
+      "from": "rxjs",
+      "names": ["throwError"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "RXJS-008",
+          "advisory": true,
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108",
+          "requirement": "throwError() should receive an error factory; passing an error value is deprecated in RxJS 7.",
+          "fix": "Pass a factory such as () => new Error('message') so the error is created at subscription time."
+        }
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/client.js#L10",
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom-bindings/src/client/ReactDOMContainer.js#L19-L29",
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L444-L447",
     "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L395-L401"
   ],
   "selectors": [
@@ -77,6 +78,376 @@
           "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMFiber-test.js#L949-L956",
           "requirement": "createPortal requires a supplied DOM container as its second argument.",
           "fix": "Pass a DOM container as the second argument to createPortal."
+        }
+      }
+    },
+    {
+      "feature": "legacyRender",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "render",
+        "default.render"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-004",
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+        "requirement": "React 19 removed render from react-dom.",
+        "fix": "Create a root with createRoot from react-dom/client and call root.render."
+      }
+    },
+    {
+      "feature": "legacyHydrate",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "hydrate",
+        "default.hydrate"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-005",
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+        "requirement": "React 19 removed hydrate from react-dom.",
+        "fix": "Call hydrateRoot from react-dom/client with the container and initial children."
+      }
+    },
+    {
+      "feature": "legacyUnmount",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "unmountComponentAtNode",
+        "default.unmountComponentAtNode"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-006",
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+        "requirement": "React 19 removed unmountComponentAtNode from react-dom.",
+        "fix": "Retain the root returned by createRoot or hydrateRoot and call root.unmount."
+      }
+    },
+    {
+      "feature": "legacyFindDOMNode",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "findDOMNode",
+        "default.findDOMNode"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-007",
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+        "requirement": "React 19 removed findDOMNode from react-dom.",
+        "fix": "Use a ref to access the required DOM node."
+      }
+    },
+    {
+      "feature": "legacyNodeStream",
+      "kind": "call",
+      "from": "react-dom/server",
+      "names": [
+        "renderToNodeStream",
+        "default.renderToNodeStream"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-008",
+        "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react-dom/index.md#L51-L60",
+        "requirement": "React 19 removed renderToNodeStream from react-dom/server.",
+        "fix": "Use renderToPipeableStream in a Node.js streaming environment."
+      }
+    },
+    {
+      "feature": "legacyStaticNodeStream",
+      "kind": "call",
+      "from": "react-dom/server",
+      "names": [
+        "renderToStaticNodeStream",
+        "default.renderToStaticNodeStream"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-009",
+        "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react-dom/index.md#L51-L60",
+        "requirement": "React 19 removed renderToStaticNodeStream from react-dom/server.",
+        "fix": "Use renderToStaticMarkup for non-interactive HTML or a supported static rendering API."
+      }
+    },
+    {
+      "feature": "legacyTestAct",
+      "kind": "call",
+      "from": "react-dom/test-utils",
+      "names": [
+        "act",
+        "default.act"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-010",
+        "advisory": true,
+        "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/test-utils/ReactTestUtils.js#L10-L23",
+        "requirement": "The act export from react-dom/test-utils is deprecated.",
+        "fix": "Import act from react in development tests."
+      }
+    },
+    {
+      "feature": "legacyTestHelpers",
+      "kind": "call",
+      "from": "react-dom/test-utils",
+      "names": [
+        "mockComponent",
+        "default.mockComponent",
+        "isElement",
+        "default.isElement",
+        "isElementOfType",
+        "default.isElementOfType",
+        "isDOMComponent",
+        "default.isDOMComponent",
+        "isCompositeComponent",
+        "default.isCompositeComponent",
+        "isCompositeComponentWithType",
+        "default.isCompositeComponentWithType",
+        "findAllInRenderedTree",
+        "default.findAllInRenderedTree",
+        "scryRenderedDOMComponentsWithClass",
+        "default.scryRenderedDOMComponentsWithClass",
+        "findRenderedDOMComponentWithClass",
+        "default.findRenderedDOMComponentWithClass",
+        "scryRenderedDOMComponentsWithTag",
+        "default.scryRenderedDOMComponentsWithTag",
+        "findRenderedDOMComponentWithTag",
+        "default.findRenderedDOMComponentWithTag",
+        "scryRenderedComponentsWithType",
+        "default.scryRenderedComponentsWithType",
+        "findRenderedComponentWithType",
+        "default.findRenderedComponentWithType",
+        "renderIntoDocument",
+        "default.renderIntoDocument"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-011",
+        "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/warnings/react-dom-test-utils.md#L71-L87",
+        "requirement": "React 19 removed these react-dom/test-utils helpers.",
+        "fix": "Use supported DOM queries, rendering helpers, or testing-library equivalents."
+      }
+    },
+    {
+      "feature": "legacySimulate",
+      "kind": "call",
+      "from": "react-dom/test-utils",
+      "names": [
+        "Simulate",
+        "default.Simulate",
+        "Simulate.click",
+        "Simulate.change",
+        "Simulate.input",
+        "Simulate.submit",
+        "Simulate.keyDown",
+        "Simulate.keyUp",
+        "Simulate.focus",
+        "Simulate.blur",
+        "Simulate.mouseDown",
+        "Simulate.mouseUp"
+      ],
+      "prohibit": {
+        "id": "REACT-DOM-012",
+        "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/warnings/react-dom-test-utils.md#L47-L69",
+        "requirement": "React 19 removed Simulate from react-dom/test-utils.",
+        "fix": "Use a supported event helper such as fireEvent or dispatch a DOM event."
+      }
+    },
+    {
+      "feature": "prefetchDNSHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "prefetchDNS",
+        "default.prefetchDNS"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-013",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L24-L31",
+          "requirement": "prefetchDNS expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "preconnectHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preconnect",
+        "default.preconnect"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-014",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L58-L75",
+          "requirement": "preconnect expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "preloadHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preload",
+        "default.preload"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-015",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L89-L120",
+          "requirement": "preload expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "preloadOptions",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preload",
+        "default.preload"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "REACT-DOM-016",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L89-L120",
+          "requirement": "preload expects a resource options object.",
+          "fix": "Pass an options object with an as value supported by preload."
+        }
+      }
+    },
+    {
+      "feature": "preloadModuleHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preloadModule",
+        "default.preloadModule"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-017",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L154-L178",
+          "requirement": "preloadModule expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "preinitHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preinit",
+        "default.preinit"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-018",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L211-L230",
+          "requirement": "preinit expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "preinitOptions",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preinit",
+        "default.preinit"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "REACT-DOM-019",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L211-L230",
+          "requirement": "preinit expects a resource options object.",
+          "fix": "Pass an options object with an as value supported by preinit."
+        }
+      }
+    },
+    {
+      "feature": "preinitModuleHref",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "preinitModule",
+        "default.preinitModule"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-DOM-020",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290",
+          "requirement": "preinitModule expects a non-empty href string.",
+          "fix": "Pass the resource or origin URL as a non-empty string."
+        }
+      }
+    },
+    {
+      "feature": "resetForm",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "requestFormReset",
+        "default.requestFormReset"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-DOM-021",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/ReactDOMSharedInternals.js#L27-L36",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMForm-test.js#L1948-L1977",
+          "requirement": "requestFormReset requires a supplied React-managed form.",
+          "fix": "Pass the form element rendered by React."
         }
       }
     }

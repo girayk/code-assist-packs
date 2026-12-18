@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "tanstack-react-table",
+  "dependency": "@tanstack/react-table",
+  "version": "9.3.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/package.json#L1-L4",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/package.json#L35-L37",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/index.ts#L1-L7",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useTable.ts#L149-L167",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L91-L104",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L65-L88",
+    "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L186-L210"
+  ],
+  "selectors": [
+    {
+      "feature": "tableOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": ["useTable"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-TABLE-001",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useTable.ts#L149-L167",
+          "test": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/tests/useTable.test.tsx#L86-L101",
+          "requirement": "useTable requires a table options object.",
+          "fix": "Pass one options object with features, columns and data."
+        }
+      }
+    },
+    {
+      "feature": "tableFeaturesOption",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": ["useTable"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["features"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-TABLE-002",
+            "advisory": true,
+            "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L105-L110",
+            "test": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/tests/useTable.test.tsx#L86-L101",
+            "requirement": "V9 tables must declare their features explicitly.",
+            "fix": "Build a features object with tableFeatures and pass it as the features option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "tableOptionsFactoryArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": ["tableOptions"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-TABLE-003",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/helpers/tableOptions.ts#L109-L111",
+          "requirement": "tableOptions expects a table options object.",
+          "fix": "Pass the partial table options in one object."
+        }
+      }
+    },
+    {
+      "feature": "tableHookOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": ["createTableHook"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-TABLE-004",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/createTableHook.tsx#L704-L723",
+          "test": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/tests/createTableHook.test.tsx#L40-L49",
+          "requirement": "createTableHook requires one options object.",
+          "fix": "Pass features, contexts and component maps in a single options object."
+        }
+      }
+    },
+    {
+      "feature": "removedUseReactTable",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": ["useReactTable"],
+      "prohibit": {
+        "id": "TQ-TABLE-005",
+        "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L91-L104",
+        "requirement": "useReactTable was renamed to useTable in v9.",
+        "fix": "Call useTable with a features-aware options object, or use useLegacyTable from @tanstack/react-table/legacy while migrating."
+      }
+    },
+    {
+      "feature": "removedLegacyRowModelFactories",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "getCoreRowModel",
+        "getFilteredRowModel",
+        "getSortedRowModel",
+        "getPaginationRowModel",
+        "getExpandedRowModel",
+        "getGroupedRowModel",
+        "getFacetedRowModel",
+        "getFacetedMinMaxValues",
+        "getFacetedUniqueValues"
+      ],
+      "prohibit": {
+        "id": "TQ-TABLE-006",
+        "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L65-L88",
+        "requirement": "The v8 get*RowModel factories left the main entry in v9; row models are registered on tableFeatures.",
+        "fix": "Register create*RowModel factories on tableFeatures, or import the legacy getters from @tanstack/react-table/legacy while migrating."
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20",
+          "rule": {
+            "id": "TQ-TABLE-007",
+            "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/package.json#L35-L37",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by TanStack Table.",
+            "fix": "Allow Node.js 20 or newer, or select a compatible TanStack Table release if the runtime cannot change."
+          }
+        }
+      }
+    ]
+  }
+}

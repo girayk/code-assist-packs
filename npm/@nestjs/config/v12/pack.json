@@ -8,7 +8,10 @@
   "evidence": [
     "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L256-L277",
     "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/tests/e2e/validate-function.spec.ts#L91-L105",
-    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L353-L380"
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L353-L380",
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L167-L170",
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/create-config-factory.util.ts#L10-L18",
+    "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/register-as.util.ts#L28-L45"
   ],
   "selectors": [
     {
@@ -40,6 +43,48 @@
             "name": "Module"
           },
           "field": "imports"
+        }
+      }
+    },
+    {
+      "feature": "configuration",
+      "kind": "call",
+      "names": [
+        "ConfigModule.forFeature"
+      ],
+      "from": "@nestjs/config",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-CONFIG-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/create-config-factory.util.ts#L10-L18",
+          "requirement": "ConfigModule.forFeature requires a config factory; it reads the factory KEY property, so a missing factory throws a TypeError.",
+          "fix": "Pass a config factory, typically one created with registerAs."
+        }
+      }
+    },
+    {
+      "feature": "configuration",
+      "kind": "call",
+      "names": [
+        "registerAs"
+      ],
+      "from": "@nestjs/config",
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-CONFIG-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/register-as.util.ts#L28-L45",
+          "requirement": "registerAs requires a config factory; it defines properties on the factory, so a missing factory throws a TypeError.",
+          "fix": "Pass a factory function as the second argument to registerAs."
         }
       }
     }

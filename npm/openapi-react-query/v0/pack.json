@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "openapi-react-query",
+  "dependency": "openapi-react-query",
+  "version": "0.5.4",
+  "requires": {},
+  "evidence": [
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/package.json#L1-L4",
+    "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L191-L195"
+  ],
+  "selectors": [
+    {
+      "feature": "fetchClientArgument",
+      "kind": "call",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-001",
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L191-L195",
+          "requirement": "createClient() requires the openapi-fetch client it should wrap for TanStack Query.",
+          "fix": "Pass the client returned by openapi-fetch createClient() as the first argument."
+        }
+      }
+    }
+  ]
+}

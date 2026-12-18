@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "tanstack-react-form",
+  "dependency": "@tanstack/react-form",
+  "version": "1.33.6",
+  "requires": {},
+  "evidence": [
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/package.json#L1-L4",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/index.ts#L1-L11",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L139-L170",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FieldApi.ts#L609-L640",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144",
+    "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/formOptions.ts#L23-L72"
+  ],
+  "selectors": [
+    {
+      "feature": "formOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["useForm"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TQ-FORM-001",
+          "advisory": true,
+          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useForm.tsx#L174-L221",
+          "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useForm.test.tsx#L12-L50",
+          "requirement": "useForm accepts an optional form options object.",
+          "fix": "Pass one form options object, or omit it to use the defaults."
+        }
+      }
+    },
+    {
+      "feature": "fieldOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["useField"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-FORM-002",
+          "advisory": true,
+          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L139-L170",
+          "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
+          "requirement": "useField requires a field options object.",
+          "fix": "Pass one field options object with the form instance and the field name."
+        }
+      }
+    },
+    {
+      "feature": "fieldFormAndName",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["useField"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["form", "name"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-FORM-003",
+            "advisory": true,
+            "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FieldApi.ts#L609-L640",
+            "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
+            "requirement": "Field options require the form instance and the field name.",
+            "fix": "Set form to the owning form API and name to the field path."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "fieldComponentFormAndName",
+      "kind": "jsx",
+      "from": "@tanstack/react-form",
+      "names": ["Field"],
+      "checks": [
+        {
+          "fields": ["form", "name"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-FORM-004",
+            "advisory": true,
+            "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L645-L705",
+            "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
+            "requirement": "The Field component forwards its props to useField and needs form and name.",
+            "fix": "Pass the form instance and the field name to Field, or use form.Field which binds the form."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "formHookOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["createFormHook"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-FORM-005",
+          "advisory": true,
+          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L293-L301",
+          "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/createFormHook.test.tsx#L34-L44",
+          "requirement": "createFormHook requires one options object.",
+          "fix": "Pass the contexts and component maps in a single options object."
+        }
+      }
+    },
+    {
+      "feature": "formHookContextsAndComponents",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["createFormHook"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["fieldContext", "formContext", "fieldComponents", "formComponents"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-FORM-006",
+            "advisory": true,
+            "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L136-L144",
+            "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/createFormHook.test.tsx#L34-L44",
+            "requirement": "createFormHook requires fieldContext, formContext, fieldComponents and formComponents.",
+            "fix": "Create the contexts with createFormHookContexts and pass both component maps."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "formOptionsFactoryArgument",
+      "kind": "call",
+      "from": "@tanstack/react-form",
+      "names": ["formOptions"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-FORM-007",
+          "advisory": true,
+          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/formOptions.ts#L23-L72",
+          "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/tests/formOptions.spec.ts#L11-L24",
+          "requirement": "formOptions expects a form options object.",
+          "fix": "Pass the default form options in one object."
+        }
+      }
+    }
+  ]
+}

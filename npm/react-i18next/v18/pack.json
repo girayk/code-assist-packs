@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "react-i18next",
+  "dependency": "react-i18next",
+  "version": "18.0.3",
+  "requires": {},
+  "evidence": [
+    "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/I18nextProvider.js#L4-L6",
+    "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/I18nextProvider.spec.jsx#L43-L52",
+    "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L169-L171"
+  ],
+  "selectors": [
+    {
+      "feature": "providerInstance",
+      "kind": "jsx",
+      "from": "react-i18next",
+      "names": ["I18nextProvider"],
+      "checks": [
+        {
+          "fields": ["i18n"],
+          "expect": "present",
+          "rule": {
+            "id": "REACT-I18NEXT-001",
+            "advisory": true,
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/I18nextProvider.js#L4-L6",
+            "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/I18nextProvider.spec.jsx#L43-L52",
+            "requirement": "I18nextProvider is meant to receive the i18n instance it provides to its children.",
+            "fix": "Pass the i18next instance as i18n, or rely on initReactI18next for the global instance."
+          }
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22",
+          "rule": {
+            "id": "REACT-I18NEXT-002",
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L169-L171",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by react-i18next.",
+            "fix": "Allow Node.js 22 or later in engines.node, or select a react-i18next release that supports the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

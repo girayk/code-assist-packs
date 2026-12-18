@@ -33,6 +33,34 @@
         "CacheInterceptor"
       ],
       "from": "@nestjs/cache-manager"
+    },
+    {
+      "feature": "cache",
+      "kind": "call",
+      "names": [
+        "CacheModule.registerAsync"
+      ],
+      "from": "@nestjs/cache-manager",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-CACHE-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/lib/cache.module.ts#L61-L73",
+          "requirement": "CacheModule.registerAsync reads its options argument immediately, so it must be supplied.",
+          "fix": "Pass asynchronous module options such as a useFactory configuration."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
     }
   ],
   "participants": {

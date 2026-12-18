@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "nodemailer",
+  "dependency": "nodemailer",
+  "version": "10.6.6",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L1-L6",
+    "https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178"
+  ],
+  "selectors": [
+    {
+      "feature": "transportArgument",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NODEMAILER-002",
+          "source": "https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/src/nodemailer.ts#L104-L111",
+          "requirement": "createTransport() requires a transport configuration, connection URL or transport instance.",
+          "fix": "Pass an SMTP configuration object, a connection URL string or a transport instance."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.0.0",
+          "rule": {
+            "id": "NODEMAILER-001",
+            "source": "https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by Nodemailer.",
+            "fix": "Allow Node.js 20.0.0 or later in engines.node, or select a Nodemailer release that supports the runtime."
+          }
+        }
+      }
+    ]
+  }
+}

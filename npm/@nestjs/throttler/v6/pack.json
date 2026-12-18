@@ -12,7 +12,8 @@
     "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L128-L157",
     "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L328-L349",
     "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.spec.ts#L231-L247",
-    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.decorator.ts#L25-L59"
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.decorator.ts#L25-L59",
+    "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.module.ts#L31-L39"
   ],
   "selectors": [
     {
@@ -34,6 +35,34 @@
         "ThrottlerModule.forRoot"
       ],
       "from": "@nestjs/throttler"
+    },
+    {
+      "feature": "rateLimit",
+      "kind": "call",
+      "names": [
+        "ThrottlerModule.forRootAsync"
+      ],
+      "from": "@nestjs/throttler",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "NEST-THROTTLE-002",
+          "advisory": true,
+          "source": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.module.ts#L31-L39",
+          "requirement": "ThrottlerModule.forRootAsync has no default for its options and reads options.imports immediately, so calling it without an argument throws while the module is defined.",
+          "fix": "Pass asynchronous options such as { useFactory: () => [{ ttl: 60000, limit: 10 }] }."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        }
+      }
     }
   ],
   "participants": {

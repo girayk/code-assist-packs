@@ -1,5 +1,5 @@
 # react
 
-Checks required arguments for element creation and cloning. Offers advisory feedback for missing memo components.
+Checks element and Hook arguments and the removed createFactory export. Hook and wrapper diagnostics appear as advisories when the runtime evidence is a development warning or varies by execution environment.
 
-The [evidence review](evidence.md) records the verified release, upstream assertions, and remaining work.
+The [evidence review](evidence.md) records the verified release, runtime evidence, and remaining work.

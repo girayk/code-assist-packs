@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "supertest",
+  "dependency": "supertest",
+  "version": "7.3.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L1-L6",
+    "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L31",
+    "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L26-L30",
+    "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30"
+  ],
+  "selectors": [
+    {
+      "feature": "requestTarget",
+      "kind": "call",
+      "from": "supertest",
+      "names": [
+        "default"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "SUPERTEST-001",
+          "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L31",
+          "requirement": "request() requires the application, server or URL it should test against.",
+          "fix": "Pass the app, an http.Server or a base URL string as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "agentTarget",
+      "kind": "call",
+      "from": "supertest",
+      "names": [
+        "agent",
+        "default.agent"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "SUPERTEST-002",
+          "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L26-L30",
+          "requirement": "agent() requires the application, server or URL the agent should keep state for.",
+          "fix": "Pass the app, an http.Server or a base URL string as the first argument."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=14.18.0",
+          "rule": {
+            "id": "SUPERTEST-003",
+            "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by supertest.",
+            "fix": "Allow Node.js 14.18.0 or later in engines.node, or select a supertest release that supports the runtime."
+          }
+        }
+      }
+    ]
+  }
+}
