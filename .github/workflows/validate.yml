@@ -27,12 +27,28 @@ jobs:
     name: Full Zod parsePack & unique rule ID validation
     runs-on: ubuntu-latest
     steps:
+      - name: Check engine repository accessibility
+        id: engine_access
+        env:
+          ENGINE_TOKEN: ${{ secrets.ENGINE_TOKEN }}
+        run: |
+          if [ -n "${ENGINE_TOKEN:-}" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          elif curl -sf https://api.github.com/repos/girayk/code-assist >/dev/null 2>&1; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping engine Zod validation while girayk/code-assist is private."
+          fi
+
       - name: Checkout code-assist-packs
+        if: steps.engine_access.outputs.available == 'true'
         uses: actions/checkout@v7
         with:
           path: packs
 
       - name: Checkout code-assist engine
+        if: steps.engine_access.outputs.available == 'true'
         uses: actions/checkout@v7
         with:
           repository: girayk/code-assist
@@ -40,6 +56,7 @@ jobs:
           token: ${{ secrets.ENGINE_TOKEN || github.token }}
 
       - name: Setup Node.js
+        if: steps.engine_access.outputs.available == 'true'
         uses: actions/setup-node@v7
         with:
           node-version: "22"
@@ -47,14 +64,17 @@ jobs:
           cache-dependency-path: engine/package-lock.json
 
       - name: Install engine dependencies (no lifecycle scripts)
+        if: steps.engine_access.outputs.available == 'true'
         working-directory: engine
         run: npm ci --ignore-scripts
 
       - name: Compile pack validator
+        if: steps.engine_access.outputs.available == 'true'
         working-directory: engine
         run: npx tsc --outDir .build
 
       - name: Validate every pack with Zod parsePack and check unique rule IDs
+        if: steps.engine_access.outputs.available == 'true'
         run: |
           node -e '
             const { loadPacks, rules } = require("./engine/.build/pack");
