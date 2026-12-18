@@ -88,5 +88,54 @@
         "forwardRef"
       ]
     }
-  }
+  },
+  "features": [
+    {
+      "container": {
+        "from": "@nestjs/common",
+        "name": "Module"
+      },
+      "global": {
+        "from": "@nestjs/common",
+        "name": "Global"
+      },
+      "deferred": {
+        "from": "@nestjs/common",
+        "name": "forwardRef"
+      },
+      "imports": "imports",
+      "exports": "exports",
+      "memberLists": [
+        "providers",
+        "controllers"
+      ],
+      "register": {
+        "call": {
+          "from": "@nestjs/bullmq",
+          "name": "BullModule.registerQueue"
+        },
+        "module": {
+          "from": "@nestjs/bullmq",
+          "name": "BullModule"
+        },
+        "argument": 0,
+        "field": "name"
+      },
+      "inject": {
+        "decorator": {
+          "from": "@nestjs/bullmq",
+          "name": "InjectQueue"
+        },
+        "argument": 0
+      },
+      "rule": {
+        "id": "NEST-QUEUE-004",
+        "advisory": true,
+        "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209",
+        "test": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L23-L46",
+        "requirement": "Check that the named queue is visible to the owning module.",
+        "fix": "Register the queue with BullModule.registerQueue in the owning module, or import a module that exports the queue provider."
+      }
+    }
+  ]
 }

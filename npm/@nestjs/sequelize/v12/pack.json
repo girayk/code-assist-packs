@@ -103,5 +103,62 @@
         "list": true
       }
     }
+  ],
+  "features": [
+    {
+      "container": {
+        "from": "@nestjs/common",
+        "name": "Module"
+      },
+      "global": {
+        "from": "@nestjs/common",
+        "name": "Global"
+      },
+      "deferred": {
+        "from": "@nestjs/common",
+        "name": "forwardRef"
+      },
+      "imports": "imports",
+      "exports": "exports",
+      "memberLists": [
+        "providers",
+        "controllers"
+      ],
+      "register": {
+        "call": {
+          "from": "@nestjs/sequelize",
+          "name": "SequelizeModule.forFeature"
+        },
+        "module": {
+          "from": "@nestjs/sequelize",
+          "name": "SequelizeModule"
+        },
+        "argument": 0,
+        "list": true,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      },
+      "inject": {
+        "decorator": {
+          "from": "@nestjs/sequelize",
+          "name": "InjectModel"
+        },
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      },
+      "rule": {
+        "id": "NEST-SEQUELIZE-003",
+        "advisory": true,
+        "source": "https://github.com/nestjs/sequelize/blob/57db7b1741396c90e1ef46dc293eccfecfccf0aa/lib/sequelize.module.ts#L24-L35",
+        "test": "https://github.com/nestjs/sequelize/blob/57db7b1741396c90e1ef46dc293eccfecfccf0aa/tests/e2e/sequelize.spec.ts#L10-L31",
+        "requirement": "Check that the model is visible to the owning module on the requested Sequelize connection.",
+        "fix": "Register the model with SequelizeModule.forFeature on the requested connection, or make its model provider visible through a module import."
+      }
+    }
   ]
 }

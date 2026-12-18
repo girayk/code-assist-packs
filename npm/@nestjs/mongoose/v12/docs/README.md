@@ -8,3 +8,4 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-ext-mongoose.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-ext-mongoose.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+- [Module visibility evidence](evidence.md)

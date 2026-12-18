@@ -89,5 +89,63 @@
         "field": "name"
       }
     }
+  ],
+  "features": [
+    {
+      "container": {
+        "from": "@nestjs/common",
+        "name": "Module"
+      },
+      "global": {
+        "from": "@nestjs/common",
+        "name": "Global"
+      },
+      "deferred": {
+        "from": "@nestjs/common",
+        "name": "forwardRef"
+      },
+      "imports": "imports",
+      "exports": "exports",
+      "memberLists": [
+        "providers",
+        "controllers"
+      ],
+      "register": {
+        "call": {
+          "from": "@nestjs/mongoose",
+          "name": "MongooseModule.forFeature"
+        },
+        "module": {
+          "from": "@nestjs/mongoose",
+          "name": "MongooseModule"
+        },
+        "argument": 0,
+        "list": true,
+        "field": "name",
+        "channel": {
+          "argument": 1,
+          "fallback": "<unnamed>"
+        }
+      },
+      "inject": {
+        "decorator": {
+          "from": "@nestjs/mongoose",
+          "name": "InjectModel"
+        },
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "<unnamed>"
+        }
+      },
+      "rule": {
+        "id": "NEST-MONGOOSE-002",
+        "advisory": true,
+        "source": "https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.module.ts#L35-L44",
+        "test": "https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/tests/e2e/mongoose.spec.ts#L12-L32",
+        "requirement": "Check that the model name is visible to the owning module on the requested Mongoose connection.",
+        "fix": "Register the model with MongooseModule.forFeature on the requested connection, or make its model provider visible through a module import."
+      }
+    }
   ]
 }

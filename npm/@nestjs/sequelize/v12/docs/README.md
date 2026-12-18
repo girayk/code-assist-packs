@@ -8,3 +8,4 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 - [nestjs-ext-sequelize.md](https://github.com/girayk/code-assist/blob/main/docs/research/nestjs-ext-sequelize.md)
 - [nestjs-integrations-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nestjs-integrations-coverage.md)
+- [Module visibility evidence](evidence.md)

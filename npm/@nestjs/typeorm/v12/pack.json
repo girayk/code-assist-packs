@@ -94,5 +94,62 @@
         "list": true
       }
     }
+  ],
+  "features": [
+    {
+      "container": {
+        "from": "@nestjs/common",
+        "name": "Module"
+      },
+      "global": {
+        "from": "@nestjs/common",
+        "name": "Global"
+      },
+      "deferred": {
+        "from": "@nestjs/common",
+        "name": "forwardRef"
+      },
+      "imports": "imports",
+      "exports": "exports",
+      "memberLists": [
+        "providers",
+        "controllers"
+      ],
+      "register": {
+        "call": {
+          "from": "@nestjs/typeorm",
+          "name": "TypeOrmModule.forFeature"
+        },
+        "module": {
+          "from": "@nestjs/typeorm",
+          "name": "TypeOrmModule"
+        },
+        "argument": 0,
+        "list": true,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      },
+      "inject": {
+        "decorator": {
+          "from": "@nestjs/typeorm",
+          "name": "InjectRepository"
+        },
+        "argument": 0,
+        "channel": {
+          "argument": 1,
+          "fallback": "default"
+        }
+      },
+      "rule": {
+        "id": "NEST-TYPEORM-003",
+        "advisory": true,
+        "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.module.ts#L35-L46",
+        "test": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/tests/e2e/typeorm.spec.ts#L12-L25",
+        "requirement": "Check that the repository entity is visible to the owning module on the requested data source.",
+        "fix": "Register the entity with TypeOrmModule.forFeature on the requested data source, or make its repository provider visible through a module import."
+      }
+    }
   ]
 }
