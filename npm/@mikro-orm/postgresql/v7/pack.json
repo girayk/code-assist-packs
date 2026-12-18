@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "mikro-orm-postgresql",
+  "dependency": "@mikro-orm/postgresql",
+  "version": "7.2.13",
+  "requires": { "@mikro-orm/core": "7.2.13" },
+  "evidence": [
+    "https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/packages/postgresql/package.json#L62-L64",
+    "https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/packages/postgresql/src/index.ts#L6-L10",
+    "https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/packages/postgresql/src/PostgreSqlMikroORM.ts#L26-L36"
+  ],
+  "selectors": [
+    {
+      "feature": "initOptions",
+      "kind": "call",
+      "from": "@mikro-orm/postgresql",
+      "names": ["MikroORM.init"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "nonNullish" },
+        "rule": {
+          "id": "MIKRO-PG-001",
+          "advisory": true,
+          "source": "https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/packages/postgresql/src/PostgreSqlMikroORM.ts#L52-L62",
+          "test": "https://github.com/mikro-orm/mikro-orm/blob/027c7b75992d0cc0eca66dff9688f4fd816e0ce7/tests/features/stored-routines/helpers.test.ts#L138-L157",
+          "requirement": "The PostgreSQL TypeScript signature for MikroORM.init() expects an explicit options argument.",
+          "fix": "Pass a PostgreSQL configuration object to MikroORM.init(). Pass an empty object if all required settings come from the environment."
+        }
+      }
+    }
+  ]
+}
