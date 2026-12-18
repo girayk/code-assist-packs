@@ -450,6 +450,111 @@
           "fix": "Pass the form element rendered by React."
         }
       }
+    },
+    {
+      "feature": "preconnectOptions",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preconnect", "default.preconnect"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "plainObject", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "REACT-DOM-022",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L58-L76",
+          "requirement": "The preconnect options argument must be an object when it is supplied; React warns for other non-null values.",
+          "fix": "Pass an options object such as { crossOrigin: 'anonymous' }, or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "preloadModuleOptions",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preloadModule", "default.preloadModule"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "plainObject", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "REACT-DOM-023",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L154-L177",
+          "requirement": "The preloadModule options argument must be an object when it is supplied; React warns for other values that are not undefined.",
+          "fix": "Pass an options object such as { as: 'script' }, or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "preinitModuleOptions",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preinitModule", "default.preinitModule"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "plainObject", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "REACT-DOM-024",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290",
+          "requirement": "The preinitModule options argument must be an object when it is supplied; React warns for other values that are not undefined.",
+          "fix": "Pass an options object such as { as: 'script' }, or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "preloadAs",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preload", "default.preload"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["as"],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "REACT-DOM-025",
+            "advisory": true,
+            "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L96-L113",
+            "requirement": "preload requires an options object whose as property is a non-empty string.",
+            "fix": "Pass an options object with a non-empty as value, for example preload(href, { as: 'script' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "preinitAs",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["preinit", "default.preinit"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["as"],
+          "expect": "oneOf",
+          "values": ["style", "script"],
+          "rule": {
+            "id": "REACT-DOM-026",
+            "advisory": true,
+            "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L217-L228",
+            "requirement": "preinit requires an options object whose as property is style or script.",
+            "fix": "Pass an options object with as set to 'style' or 'script', for example preinit(href, { as: 'style' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "deprecatedFormState",
+      "kind": "call",
+      "from": "react-dom",
+      "names": ["useFormState", "default.useFormState"],
+      "prohibit": {
+        "id": "REACT-DOM-027",
+        "advisory": true,
+        "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/blog/2024/12/05/react-19.md#L183",
+        "requirement": "useFormState is deprecated in React 19; useActionState replaces it.",
+        "fix": "Import useActionState from react instead of useFormState from react-dom."
+      }
     }
   ]
 }

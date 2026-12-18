@@ -146,7 +146,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-007",
@@ -167,7 +167,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-008",
@@ -190,7 +190,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-009",
@@ -211,7 +211,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-010",
@@ -233,7 +233,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-011",
@@ -254,7 +254,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-012",
@@ -275,7 +275,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-013",
@@ -296,7 +296,7 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-014",
@@ -317,7 +317,7 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-015",
@@ -343,7 +343,7 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-016",
@@ -365,13 +365,88 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "function"
         },
         "rule": {
           "id": "REACT-017",
           "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53",
           "requirement": "useMemo requires a supplied calculation callback.",
           "fix": "Pass the calculation function as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "hookDependencies",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "useEffect",
+        "default.useEffect",
+        "useLayoutEffect",
+        "default.useLayoutEffect",
+        "useInsertionEffect",
+        "default.useInsertionEffect",
+        "useMemo",
+        "default.useMemo",
+        "useCallback",
+        "default.useCallback"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "array", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "REACT-018",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/__tests__/ReactHooks-test.internal.js#L628-L708",
+          "requirement": "When a dependency list is passed to a hook, it must be an array; React warns for any other value that is not null or undefined.",
+          "fix": "Pass an array of dependencies, pass null, or omit the argument entirely."
+        }
+      }
+    },
+    {
+      "feature": "childrenOnly",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "Children.only",
+        "default.Children.only"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-019",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L455-L462",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/__tests__/onlyChild-test.js#L41-L51",
+          "requirement": "Children.only requires a single supplied React element; null and undefined children throw.",
+          "fix": "Pass exactly one React element to Children.only."
+        }
+      }
+    },
+    {
+      "feature": "childrenCallback",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "Children.map",
+        "default.Children.map",
+        "Children.forEach",
+        "default.Children.forEach"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "REACT-020",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L366-L381",
+          "requirement": "Children.map and Children.forEach invoke the second argument as a callback for each child.",
+          "fix": "Pass a callback function as the second argument, for example Children.map(children, child => child)."
         }
       }
     }

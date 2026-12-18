@@ -9,7 +9,13 @@
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/client/simple-query-tests.js#L214-L234",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483",
-    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74"
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/client/simple-query-tests.js#L236-L245",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L40-L50",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/index.js#L31"
   ],
   "selectors": [
     {
@@ -43,10 +49,84 @@
         "test": { "kind": "present" },
         "rule": {
           "id": "PG-002",
-          "advisory": true,
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483",
-          "requirement": "pool.query() requires a query text, a query config object or a query instance.",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L40-L50",
+          "requirement": "pool.query() requires a query text, a query config object or a query instance; a nullish query rejects.",
           "fix": "Pass the SQL text, for example pool.query('SELECT 1'), or a config object with a text field."
+        }
+      }
+    },
+    {
+      "feature": "clientQueryCallback",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 2,
+        "test": { "kind": "function", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "PG-004",
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/client/simple-query-tests.js#L236-L245",
+          "requirement": "When a callback is passed to client.query(), it must be a function.",
+          "fix": "Pass a callback function, or omit the callback to receive a promise."
+        }
+      }
+    },
+    {
+      "feature": "poolQueryCallback",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Pool"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 2,
+        "test": { "kind": "function", "allowMissing": true, "allowNull": true },
+        "rule": {
+          "id": "PG-005",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L446",
+          "requirement": "When a callback is passed to pool.query(), it must be a function.",
+          "fix": "Pass a callback function, or omit the callback to receive a promise."
+        }
+      }
+    },
+    {
+      "feature": "queryInterpolation",
+      "kind": "instance",
+      "from": "pg",
+      "names": ["Client", "Pool"],
+      "members": ["query"],
+      "argumentContract": {
+        "member": "query",
+        "argument": 0,
+        "test": { "kind": "noInterpolatedString" },
+        "rule": {
+          "id": "PG-006",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698",
+          "requirement": "Query text is sent verbatim, so interpolating runtime values into it bypasses parameter binding.",
+          "fix": "Use parameters instead: client.query('SELECT * FROM t WHERE id = $1', [id]) or a { text, values } config object."
+        }
+      }
+    },
+    {
+      "feature": "escapeIdentifierArgument",
+      "kind": "call",
+      "from": "pg",
+      "names": ["escapeIdentifier"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "nonNullish" },
+        "rule": {
+          "id": "PG-007",
+          "advisory": true,
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181",
+          "requirement": "escapeIdentifier() requires a string; null or undefined throws a TypeError.",
+          "fix": "Pass the identifier string, for example escapeIdentifier('users')."
         }
       }
     }

@@ -62,6 +62,46 @@
           "fix": "Pass an options object such as configure({ reactStrictMode: true })."
         }
       }
+    },
+    {
+      "feature": "renderOnUncaughtError",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["render"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["onUncaughtError"],
+          "expect": "absent",
+          "rule": {
+            "id": "TLR-005",
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257",
+            "test": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50",
+            "requirement": "render() rejects the onUncaughtError option because the render call itself already throws on uncaught errors.",
+            "fix": "Remove onUncaughtError from the render options and handle the thrown error around the render call."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renderHookOnUncaughtError",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": ["renderHook"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["onUncaughtError"],
+          "expect": "absent",
+          "rule": {
+            "id": "TLR-006",
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257",
+            "test": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50",
+            "requirement": "renderHook() forwards its options to render(), which rejects onUncaughtError because the call already throws on uncaught errors.",
+            "fix": "Remove onUncaughtError from the renderHook options and handle the thrown error around the call."
+          }
+        }
+      ]
     }
   ],
   "manifest": {

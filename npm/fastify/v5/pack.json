@@ -7,7 +7,25 @@
   "requires": {},
   "evidence": [
     "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L1072-L1076",
-    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/log-controller.js#L12-L26"
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/log-controller.js#L12-L26",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L538-L540",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L817-L822",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/set-error-handler.test.js#L7-L12",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L224-L226",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/throw.test.js#L105-L117",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L3-L23",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/internals/hooks.test.js#L82-L96",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/hooks.test.js#L37-L51",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L1053-L1058",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/validation-error-handling.test.js#L607-L612",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L62-L66",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/custom-parser.2.test.js#L8-L19",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L228-L230",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.4.test.js#L79-L96",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L115-L129",
+    "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/decorator.test.js#L78-L97"
   ],
   "selectors": [
     {
@@ -24,6 +42,267 @@
         "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/log-controller.js#L12-L26",
         "requirement": "LogController is a class and must be constructed with new; calling it as a function throws a TypeError.",
         "fix": "Use new LogController(options), or let the Fastify factory create its log controller."
+      }
+    },
+    {
+      "feature": "removedDefaultRouteMethods",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "getDefaultRoute",
+        "setDefaultRoute"
+      ],
+      "prohibit": {
+        "id": "FASTIFY-002",
+        "advisory": true,
+        "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L538-L540",
+        "requirement": "Fastify 5 removed getDefaultRoute() and setDefaultRoute().",
+        "fix": "Use setNotFoundHandler() for the not-found behavior, or register an explicit route."
+      }
+    },
+    {
+      "feature": "errorHandlerCallback",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "setErrorHandler"
+      ],
+      "argumentContract": {
+        "member": "setErrorHandler",
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "FASTIFY-003",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L817-L822",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/set-error-handler.test.js#L7-L12",
+          "requirement": "fastify.setErrorHandler() requires an error handler function.",
+          "fix": "Pass a function (err, request, reply) as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "routeHandler",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "route"
+      ],
+      "checks": [
+        {
+          "member": "route",
+          "argument": 0,
+          "fields": [
+            "handler"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "FASTIFY-004",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L224-L226",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/throw.test.js#L105-L117",
+            "requirement": "fastify.route() requires a handler function.",
+            "fix": "Add a handler function to the route options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "hookName",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addHook"
+      ],
+      "argumentContract": {
+        "member": "addHook",
+        "argument": 0,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "onTimeout",
+            "onRequest",
+            "preParsing",
+            "preValidation",
+            "preSerialization",
+            "preHandler",
+            "onSend",
+            "onResponse",
+            "onError",
+            "onRequestAbort",
+            "onRoute",
+            "onRegister",
+            "onReady",
+            "onListen",
+            "preClose",
+            "onClose"
+          ]
+        },
+        "rule": {
+          "id": "FASTIFY-005",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/internals/hooks.test.js#L82-L96",
+          "requirement": "fastify.addHook() only accepts the supported hook names; an unknown name is rejected with FST_ERR_HOOK_NOT_SUPPORTED.",
+          "fix": "Use one of the supported hook names, for example 'onRequest', 'preHandler' or 'onSend'."
+        }
+      }
+    },
+    {
+      "feature": "hookHandler",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addHook"
+      ],
+      "argumentContract": {
+        "member": "addHook",
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "FASTIFY-006",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L619-L621",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/hooks.test.js#L37-L51",
+          "requirement": "fastify.addHook() requires a hook handler; null and undefined are rejected with FST_ERR_HOOK_INVALID_HANDLER.",
+          "fix": "Pass the hook function as the second argument, for example addHook('preHandler', handler). onClose also accepts a disposable object."
+        }
+      }
+    },
+    {
+      "feature": "schemaErrorFormatter",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "setSchemaErrorFormatter"
+      ],
+      "argumentContract": {
+        "member": "setSchemaErrorFormatter",
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "FASTIFY-007",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L1053-L1058",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/validation-error-handling.test.js#L607-L612",
+          "requirement": "fastify.setSchemaErrorFormatter() requires a synchronous formatter function.",
+          "fix": "Pass a function (errors, context) as the first argument; async formatters are rejected."
+        }
+      }
+    },
+    {
+      "feature": "contentTypeParseAs",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addContentTypeParser"
+      ],
+      "checks": [
+        {
+          "member": "addContentTypeParser",
+          "argument": 1,
+          "fields": [
+            "parseAs"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "string",
+            "buffer"
+          ],
+          "when": {
+            "field": "parseAs",
+            "present": true
+          },
+          "rule": {
+            "id": "FASTIFY-008",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L62-L66",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/custom-parser.2.test.js#L8-L19",
+            "requirement": "addContentTypeParser() only accepts parseAs 'string' or 'buffer' when the option is provided.",
+            "fix": "Set parseAs to 'string' or 'buffer', or omit it."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routeErrorHandler",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "route"
+      ],
+      "checks": [
+        {
+          "member": "route",
+          "argument": 0,
+          "fields": [
+            "errorHandler"
+          ],
+          "expect": "function",
+          "when": {
+            "field": "errorHandler",
+            "present": true
+          },
+          "rule": {
+            "id": "FASTIFY-009",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L228-L230",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.4.test.js#L79-L96",
+            "requirement": "A route-level errorHandler, when defined, must be a function.",
+            "fix": "Pass a function (err, request, reply) as errorHandler, or omit it to use the instance error handler."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "decorateDependencies",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "decorate"
+      ],
+      "argumentContract": {
+        "member": "decorate",
+        "argument": 2,
+        "test": {
+          "kind": "array",
+          "allowMissing": true,
+          "allowNull": true
+        },
+        "rule": {
+          "id": "FASTIFY-010",
+          "advisory": true,
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L115-L129",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/decorator.test.js#L78-L97",
+          "requirement": "fastify.decorate() accepts an optional dependencies array; other non-nullish values are rejected.",
+          "fix": "Pass dependencies as an array of decorator names, or omit the third argument."
+        }
       }
     }
   ]

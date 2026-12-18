@@ -6,10 +6,25 @@
   "version": "5.0.3",
   "requires": {},
   "evidence": [
-    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L112-L116",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L114-L116",
     "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1700-L1716",
     "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174",
-    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375"
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L141-L142",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/router.ts#L17-L17",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L67-L76",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwa.ts#L7-L21",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jws.ts#L221-L222",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L94-L108",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L66-L72",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/index.test.ts#L682-L687",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L29-L39",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L41-L43",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L167-L167",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L153-L153",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L154-L154",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L156-L164",
+    "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/ssg/ssg.ts#L190-L195"
   ],
   "selectors": [
     {
@@ -22,11 +37,11 @@
       "argumentContract": {
         "argument": 2,
         "test": {
-          "kind": "present"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "HONO-002",
-          "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L112-L116",
+          "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L114-L116",
           "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L1700-L1716",
           "requirement": "hono/jwt verify() requires an algorithm or an options object containing alg.",
           "fix": "Pass the expected algorithm, for example verify(token, secret, 'HS256')."
@@ -53,6 +68,248 @@
           "fix": "Pass a function as the second argument, for example validator('json', (value, c) => value)."
         }
       }
+    },
+    {
+      "feature": "removedInstanceMethods",
+      "kind": "instance",
+      "from": "hono",
+      "names": [
+        "Hono"
+      ],
+      "members": [
+        "fire",
+        "mount"
+      ],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "options",
+        "query",
+        "all",
+        "on",
+        "use",
+        "route",
+        "basePath",
+        "notFound",
+        "onError"
+      ],
+      "prohibit": {
+        "id": "HONO-004",
+        "advisory": true,
+        "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L141-L142",
+        "requirement": "Hono 5 removed app.fire() and app.mount().",
+        "fix": "Use fire() from @hono/service-worker or mount() from hono/mount instead."
+      }
+    },
+    {
+      "feature": "jwtSignAlgorithm",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": [
+        "sign"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "HS256",
+            "HS384",
+            "HS512",
+            "RS256",
+            "RS384",
+            "RS512",
+            "PS256",
+            "PS384",
+            "PS512",
+            "ES256",
+            "ES384",
+            "ES512",
+            "EdDSA"
+          ],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "HONO-005",
+          "advisory": true,
+          "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jws.ts#L221-L222",
+          "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.test.ts#L94-L108",
+          "requirement": "hono/jwt sign() only implements the documented JWS algorithms; an unknown algorithm throws JwtAlgorithmNotImplemented.",
+          "fix": "Use a supported algorithm such as 'HS256' or 'RS256', or omit the argument to default to HS256."
+        }
+      }
+    },
+    {
+      "feature": "jwtMiddlewareAlgorithm",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": [
+        "jwt"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "alg"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "HONO-006",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L70-L72",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/index.test.ts#L682-L687",
+            "requirement": "The hono/jwt jwt() middleware requires an explicit alg option.",
+            "fix": "Pass the expected algorithm, for example jwt({ secret, alg: 'HS256' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jwtMiddlewareSecret",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": [
+        "jwt"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "secret"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "HONO-007",
+            "advisory": true,
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L66-L68",
+            "requirement": "The hono/jwt jwt() middleware requires a secret option.",
+            "fix": "Pass the verification secret, for example jwt({ secret, alg: 'HS256' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedColorAsync",
+      "kind": "call",
+      "from": "hono/utils/color",
+      "names": [
+        "getColorEnabledAsync"
+      ],
+      "prohibit": {
+        "id": "HONO-008",
+        "advisory": true,
+        "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L29-L39",
+        "requirement": "Hono 5 removed getColorEnabledAsync() from hono/utils/color.",
+        "fix": "Use getColorEnabled() and pass the Cloudflare Workers bindings instead."
+      }
+    },
+    {
+      "feature": "removedCheckOptionalParameter",
+      "kind": "call",
+      "from": "hono/utils/url",
+      "names": [
+        "checkOptionalParameter"
+      ],
+      "prohibit": {
+        "id": "HONO-009",
+        "advisory": true,
+        "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L41-L43",
+        "requirement": "Hono 5 removed checkOptionalParameter() from hono/utils/url; it is an internal router helper.",
+        "fix": "Use the router APIs or URL parsing instead of the removed helper."
+      }
+    },
+    {
+      "feature": "removedGetQueryStrings",
+      "kind": "call",
+      "from": "hono/utils/url",
+      "names": [
+        "getQueryStrings"
+      ],
+      "prohibit": {
+        "id": "HONO-010",
+        "advisory": true,
+        "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L167-L167",
+        "requirement": "Hono 5 removed getQueryStrings() from hono/utils/url.",
+        "fix": "Use the URL API, for example new URL(c.req.url).searchParams, instead."
+      }
+    },
+    {
+      "feature": "bearerAuthRemovedMessages",
+      "kind": "call",
+      "from": "hono/bearer-auth",
+      "names": [
+        "bearerAuth"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "noAuthenticationHeaderMessage",
+            "invalidAuthenticationHeaderMessage",
+            "invalidTokenMessage"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "HONO-011",
+            "advisory": true,
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L153-L153",
+            "requirement": "Hono 5 removed the flat bearerAuth message options; they are silently ignored.",
+            "fix": "Use noAuthenticationHeader.message, invalidAuthenticationHeader.message and invalidToken.message instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "serveStaticRemovedPathResolve",
+      "kind": "call",
+      "from": "hono/serve-static",
+      "names": [
+        "serveStatic"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "pathResolve"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "HONO-012",
+            "advisory": true,
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L154-L154",
+            "requirement": "Hono 5 removed the serveStatic pathResolve option; it was unused.",
+            "fix": "Remove pathResolve from the serveStatic options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "toSSGRemovedHooks",
+      "kind": "call",
+      "from": "hono/ssg",
+      "names": [
+        "toSSG"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "beforeRequestHook",
+            "afterResponseHook",
+            "afterGenerateHook"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "HONO-013",
+            "advisory": true,
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L156-L164",
+            "requirement": "Hono 5 moved the toSSG hook options into plugins; the flat hook keys are silently ignored.",
+            "fix": "Pass hooks as a plugin, for example toSSG(app, fs, { plugins: [{ beforeRequestHook }, defaultPlugin()] })."
+          }
+        }
+      ]
     }
   ],
   "manifest": {

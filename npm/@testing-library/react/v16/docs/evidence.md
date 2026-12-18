@@ -8,6 +8,7 @@ The [npm release metadata](https://registry.npmjs.org/@testing-library/react/16.
 | TLR-002 | Advisory | `renderHook()` calls the first argument as a callback inside its test component. No upstream test asserts the missing-callback error. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331). |
 | TLR-003 | Advisory | `configure()` destructures its argument after optionally calling it as a callback. No upstream test asserts the missing-config error. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24). |
 | TLR-004 | Manifest | The release manifest declares Node.js 18 or later. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10). |
+| TLR-005 | Paired | `render()` throws when the options object supplies `onUncaughtError`, and the upstream test asserts the thrown message. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257). [Upstream test](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50). |
 
 ### Scope and examples
 
@@ -24,6 +25,31 @@ The snippets import from `@testing-library/react`. `condition` stands for an unk
 
 | Candidate | Remaining work |
 | --- | --- |
-| `render(ui, { onUncaughtError })` | The renderer rejects this option explicitly, but the engine can only require option fields, not forbid them. |
 | `render(ui, { legacyRoot: true })` with React 19 | The rejection depends on the installed React version and on an option value, neither of which is visible to the selector contract. |
 | Non-element `container` or `baseElement` | The DOM append fails at runtime, but the contract would need to check a nested option field's type. |
+
+## Upstream contract audit (pinned SHA)
+
+Full-source scan at `20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800` covered every `throw new` / `console.error` in `src/pure.js`, `src/act-compat.js` and `src/config.js`, plus the paired `toThrow` tests.
+
+### Added rules
+
+| Rule | Status | Evidence |
+| --- | --- | --- |
+| TLR-006 | Paired | `renderHook()` forwards its options to `render()`, which throws when `onUncaughtError` is supplied; the upstream test asserts the thrown message. The `absent` field check catches the option while allowing it to be omitted or explicitly undefined. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257). [Upstream test](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50). |
+
+## Engine gap audit (Bucket B)
+
+| Missing primitive | Real failure (pinned source) | Impact | Minimal engine change |
+| --- | --- | --- | --- |
+| Installed-companion version conditional | `render`/`renderHook` throw for `legacyRoot: true` when `ReactDOM.render` is absent (React 19). [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L259-L267). [renderHook](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L334-L342). | high | The `when` filter in `src/pack.ts` matches dependency presence, not the installed companion version; add a version-aware `when` so the rule applies only when the bound React release lacks `ReactDOM.render`. |
+| Component-shape test for option fields | A non-component `wrapper` crashes when React creates the element. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L96-L101). | medium | A `function` test would reject valid `memo`/`forwardRef` component objects (false positive); add a component-shape test and a nested-field path for non-function option contracts. |
+| Nested option field type (element) | A non-element `container`/`baseElement` fails the DOM append. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L274). | medium | Add a path-aware element/presence check on option fields with `allowMissing`, so an omitted option passes but a supplied non-element fails. |
+| Undefined-only absence (null allowed) | `rerender(undefined)` silently renders nothing, but `rerender(null)` is a valid React node; a `present` contract would reject null. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L360). | low | Add a `notUndefined` argument test (distinct from `present`/`nonNullish`, which also reject null). |
+| Companion-owned async contract | `waitFor`, `findBy*` and `waitForElementToBeRemoved` are re-exported from `@testing-library/dom` and return Promises. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L370). | medium | The Promise contract lives in the `@testing-library/dom` companion, whose exact release this pack does not pin; bind the companion release and source `requireAwait` evidence from the companion pack. |
+
+## Skipped candidates (Bucket C)
+
+- The `Attempted to hydrate a non-hydrateable root` throw is an internal bug guard unreachable from consumer code. [Source](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L134-L138).
+- `act` supports a synchronous `act(() => {})` call, so a `requireAwait` rule would produce false positives.
+- `fireEvent` is synchronous and returns no Promise.

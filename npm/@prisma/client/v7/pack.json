@@ -11,7 +11,17 @@
     "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
     "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766",
     "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658",
-    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120"
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L388-L409",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L8-L18",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L65-L82",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L125-L138",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L84-L96",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/types/exported/itxClientDenyList.ts#L1",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74",
+    "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/tests/functional/interactive-transactions/tests.ts#L662-L674"
   ],
   "selectors": [
     {
@@ -107,6 +117,147 @@
           "requirement": "$executeRawUnsafe() requires a SQL string.",
           "fix": "Pass the SQL text as the first argument and bind values as parameters."
         }
+      }
+    },
+    {
+      "feature": "queryRawString",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$queryRaw"],
+      "argumentContract": {
+        "member": "$queryRaw",
+        "argument": 0,
+        "test": { "kind": "notString" },
+        "rule": {
+          "id": "PRISMA-007",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735",
+          "requirement": "$queryRaw is a tag function: it accepts a template array or Prisma.sql, not a plain string.",
+          "fix": "Use prisma.$queryRaw`SELECT ...` or prisma.$queryRaw(Prisma.sql`SELECT ...`)."
+        }
+      }
+    },
+    {
+      "feature": "executeRawString",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$executeRaw"],
+      "argumentContract": {
+        "member": "$executeRaw",
+        "argument": 0,
+        "test": { "kind": "notString" },
+        "rule": {
+          "id": "PRISMA-008",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
+          "requirement": "$executeRaw is a tag function: it accepts a template array or Prisma.sql, not a plain string.",
+          "fix": "Use prisma.$executeRaw`UPDATE ...` or prisma.$executeRaw(Prisma.sql`UPDATE ...`)."
+        }
+      }
+    },
+    {
+      "feature": "queryRawUnsafeInterpolation",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$queryRawUnsafe"],
+      "argumentContract": {
+        "member": "$queryRawUnsafe",
+        "argument": 0,
+        "test": { "kind": "noInterpolatedString" },
+        "rule": {
+          "id": "PRISMA-009",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L762-L766",
+          "requirement": "$queryRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.",
+          "fix": "Keep the SQL static and pass values as parameters: prisma.$queryRawUnsafe('SELECT * FROM t WHERE id = $1', id)."
+        }
+      }
+    },
+    {
+      "feature": "executeRawUnsafeInterpolation",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$executeRawUnsafe"],
+      "argumentContract": {
+        "member": "$executeRawUnsafe",
+        "argument": 0,
+        "test": { "kind": "noInterpolatedString" },
+        "rule": {
+          "id": "PRISMA-010",
+          "advisory": true,
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L654-L658",
+          "requirement": "$executeRawUnsafe() receives the SQL text verbatim, so interpolated runtime values bypass parameter binding.",
+          "fix": "Keep the SQL static and pass values as parameters: prisma.$executeRawUnsafe('UPDATE t SET a = $1 WHERE id = $2', a, id)."
+        }
+      }
+    },
+    {
+      "feature": "constructorAdapterOrAccelerate",
+      "kind": "new",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "exactlyOneTruthy", "fields": ["adapter", "accelerateUrl"] },
+        "rule": {
+          "id": "PRISMA-011",
+          "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266",
+          "test": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L65-L82",
+          "requirement": "new PrismaClient() requires exactly one of adapter or accelerateUrl; providing neither or both throws.",
+          "fix": "Pass a driver adapter, for example new PrismaClient({ adapter }), or an Accelerate URL, new PrismaClient({ accelerateUrl })."
+        }
+      }
+    },
+    {
+      "feature": "constructorRemovedOptions",
+      "kind": "new",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["datasourceUrl", "datasources"],
+          "expect": "absent",
+          "rule": {
+            "id": "PRISMA-012",
+            "advisory": true,
+            "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280",
+            "requirement": "datasourceUrl and datasources were removed in v7; any unknown constructor property throws.",
+            "fix": "Remove datasourceUrl/datasources and pass a driver adapter or accelerateUrl instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedUseMiddleware",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$use"],
+      "prohibit": {
+        "id": "PRISMA-013",
+        "advisory": true,
+        "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/types/exported/itxClientDenyList.ts#L1",
+        "requirement": "$use middleware was removed in v7; calling it is a TypeError.",
+        "fix": "Migrate middleware to Prisma Client extensions ($extends)."
+      }
+    },
+    {
+      "feature": "rawMethodAwait",
+      "kind": "instance",
+      "from": "@prisma/client",
+      "names": ["PrismaClient"],
+      "members": ["$queryRaw", "$executeRaw", "$queryRawUnsafe", "$executeRawUnsafe"],
+      "requireAwait": {
+        "id": "PRISMA-014",
+        "advisory": true,
+        "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74",
+        "requirement": "Raw query methods return lazy PrismaPromises: a bare statement never sends the query.",
+        "fix": "Await, return or assign the result, for example await prisma.$executeRawUnsafe('UPDATE ...')."
       }
     }
   ],

@@ -154,6 +154,401 @@
           "fix": "Pass the option to select, for example userEvent.selectOptions(select, 'value')."
         }
       }
+    },
+    {
+      "feature": "directAsyncElementApis",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "click",
+        "default.click",
+        "userEvent.click",
+        "dblClick",
+        "default.dblClick",
+        "userEvent.dblClick",
+        "tripleClick",
+        "default.tripleClick",
+        "userEvent.tripleClick",
+        "hover",
+        "default.hover",
+        "userEvent.hover",
+        "unhover",
+        "default.unhover",
+        "userEvent.unhover",
+        "clear",
+        "default.clear",
+        "userEvent.clear",
+        "upload",
+        "default.upload",
+        "userEvent.upload",
+        "selectOptions",
+        "default.selectOptions",
+        "userEvent.selectOptions",
+        "deselectOptions",
+        "default.deselectOptions",
+        "userEvent.deselectOptions"
+      ],
+      "requireAwait": {
+        "id": "TLUE-008",
+        "advisory": true,
+        "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98",
+        "requirement": "Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.",
+        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+      }
+    },
+    {
+      "feature": "directAsyncTextApis",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "type",
+        "default.type",
+        "userEvent.type",
+        "keyboard",
+        "default.keyboard",
+        "userEvent.keyboard",
+        "pointer",
+        "default.pointer",
+        "userEvent.pointer",
+        "tab",
+        "default.tab",
+        "userEvent.tab",
+        "paste",
+        "default.paste",
+        "userEvent.paste",
+        "copy",
+        "default.copy",
+        "userEvent.copy",
+        "cut",
+        "default.cut",
+        "userEvent.cut"
+      ],
+      "requireAwait": {
+        "id": "TLUE-009",
+        "advisory": true,
+        "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L43-L104",
+        "requirement": "Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.",
+        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+      }
+    },
+    {
+      "feature": "setupAsyncApis",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": [
+        "click",
+        "dblClick",
+        "tripleClick",
+        "hover",
+        "unhover",
+        "tab",
+        "keyboard",
+        "copy",
+        "cut",
+        "paste",
+        "pointer",
+        "clear",
+        "deselectOptions",
+        "selectOptions",
+        "type",
+        "upload"
+      ],
+      "requireAwait": {
+        "id": "TLUE-010",
+        "advisory": true,
+        "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/api.ts#L7-L24",
+        "requirement": "Every API returned by userEvent.setup() returns a Promise, so an unawaited statement drops the interaction result and any rejection.",
+        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+      }
+    },
+    {
+      "feature": "setupClickTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["click"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-011",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/api.ts#L7-L24",
+          "requirement": "click() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to interact with, for example user.click(button)."
+        }
+      }
+    },
+    {
+      "feature": "setupTypeText",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["type"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-012",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L13-L23",
+          "requirement": "type() from userEvent.setup() requires the text to type as its second argument.",
+          "fix": "Pass the text, for example user.type(input, 'hello')."
+        }
+      }
+    },
+    {
+      "feature": "setupKeyboardText",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["keyboard"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-013",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/index.ts#L13-L14",
+          "requirement": "keyboard() from userEvent.setup() requires keyboard text to parse.",
+          "fix": "Pass text or a key descriptor, for example user.keyboard('{Enter}')."
+        }
+      }
+    },
+    {
+      "feature": "setupPointerInput",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["pointer"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-014",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/index.ts#L36-L43",
+          "requirement": "pointer() from userEvent.setup() requires pointer input to perform.",
+          "fix": "Pass pointer input, for example user.pointer({ keys: '[MouseLeft]', target: button })."
+        }
+      }
+    },
+    {
+      "feature": "setupUploadFiles",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["upload"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-015",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L30",
+          "requirement": "upload() from userEvent.setup() requires a file or an array of files as its second argument.",
+          "fix": "Pass the file selection, for example user.upload(input, file)."
+        }
+      }
+    },
+    {
+      "feature": "setupSelectOptionsValues",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["selectOptions"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-016",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+          "requirement": "selectOptions() from userEvent.setup() requires the option value or element as its second argument.",
+          "fix": "Pass the option to select, for example user.selectOptions(select, 'value')."
+        }
+      }
+    },
+    {
+      "feature": "setupDeselectOptionsValues",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["deselectOptions"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-017",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+          "requirement": "deselectOptions() from userEvent.setup() requires the option value or element as its second argument.",
+          "fix": "Pass the option to deselect, for example user.deselectOptions(select, 'value')."
+        }
+      }
+    },
+    {
+      "feature": "setupDblClickTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["dblClick"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-018",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/click.ts#L14-L19",
+          "requirement": "dblClick() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to interact with, for example user.dblClick(button)."
+        }
+      }
+    },
+    {
+      "feature": "setupTripleClickTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["tripleClick"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-019",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/click.ts#L21-L26",
+          "requirement": "tripleClick() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to interact with, for example user.tripleClick(button)."
+        }
+      }
+    },
+    {
+      "feature": "setupHoverTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["hover"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-020",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/hover.ts#L4-L6",
+          "requirement": "hover() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to interact with, for example user.hover(button)."
+        }
+      }
+    },
+    {
+      "feature": "setupUnhoverTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["unhover"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-021",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/hover.ts#L8-L11",
+          "requirement": "unhover() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to interact with, for example user.unhover(button)."
+        }
+      }
+    },
+    {
+      "feature": "setupClearTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["clear"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-022",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/clear.ts#L5-L8",
+          "requirement": "clear() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the editable element to clear, for example user.clear(input)."
+        }
+      }
+    },
+    {
+      "feature": "setupTypeTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["type"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-023",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L13-L23",
+          "requirement": "type() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the element to type into, for example user.type(input, 'hello')."
+        }
+      }
+    },
+    {
+      "feature": "setupUploadTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["upload"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-024",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L30",
+          "requirement": "upload() from userEvent.setup() requires the target element as its first argument.",
+          "fix": "Pass the file input to upload into, for example user.upload(input, file)."
+        }
+      }
+    },
+    {
+      "feature": "setupSelectOptionsTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["selectOptions"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-025",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+          "requirement": "selectOptions() from userEvent.setup() requires the target select element as its first argument.",
+          "fix": "Pass the select element, for example user.selectOptions(select, 'value')."
+        }
+      }
+    },
+    {
+      "feature": "setupDeselectOptionsTarget",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": ["default.setup", "setup", "userEvent.setup"],
+      "members": ["deselectOptions"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "TLUE-026",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20",
+          "requirement": "deselectOptions() from userEvent.setup() requires the target select element as its first argument.",
+          "fix": "Pass the select element, for example user.deselectOptions(select, 'value')."
+        }
+      }
     }
   ],
   "manifest": {

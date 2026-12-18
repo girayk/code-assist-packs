@@ -108,6 +108,49 @@
           "fix": "Pass a function such as verify: (response) => response.status === 204, or omit verify."
         }
       }
+    },
+    {
+      "feature": "healthSessionDown",
+      "kind": "instance",
+      "from": "@nestjs/terminus",
+      "names": ["HealthIndicatorService.check"],
+      "members": ["down"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["status"],
+          "expect": "absent",
+          "rule": {
+            "id": "NEST-HEALTH-006",
+            "advisory": true,
+            "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-indicator-session.ts#L32-L40",
+            "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-indicator-session.spec.ts#L27-L31",
+            "requirement": "The status key is reserved: down() writes the status itself and throws when the additional data supplies it.",
+            "fix": "Put the detail under another key, for example down({ reason: 'timeout' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "healthAttemptCache",
+      "kind": "instance",
+      "from": "@nestjs/terminus",
+      "names": [
+        "MemoryHealthIndicator.checkHeap",
+        "MemoryHealthIndicator.checkRSS"
+      ],
+      "members": ["cacheFor"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "NEST-HEALTH-007",
+          "advisory": true,
+          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-check-attempt.ts#L325-L331",
+          "requirement": "cacheFor() parses its duration argument, so an omitted TTL throws instead of caching the attempt.",
+          "fix": "Pass a TTL in milliseconds or as a duration string, for example cacheFor('30s')."
+        }
+      }
     }
   ]
 }

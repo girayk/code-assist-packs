@@ -10,10 +10,23 @@
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L140-L141",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L106-L114",
-    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L145",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L148",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L19-L23",
     "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/undefined_secretOrPublickey.tests.js#L7-L19",
-    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/package.json#L60-L63"
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/package.json#L60-L63",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L20-L58",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L18-L37",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/expires_format.tests.js#L6-L10",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L132-L146",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L43-L44",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L94-L95",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L142-L148",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L14-L17",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L49-L51",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/option-nonce.test.js#L29-L56",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L90-L96",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L22-L22",
+    "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L65-L81"
   ],
   "selectors": [
     {
@@ -49,14 +62,15 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "present"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "JWT-002",
+          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L112",
-          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L145",
-          "requirement": "jsonwebtoken sign() requires a secret or private key unless the algorithm is none.",
-          "fix": "Pass the signing secret or private key as the second argument."
+          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/async_sign.tests.js#L136-L148",
+          "requirement": "jsonwebtoken sign() requires a non-empty secret or private key unless the algorithm is none.",
+          "fix": "Pass a non-empty signing secret or private key as the second argument."
         }
       }
     },
@@ -71,12 +85,14 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "present"
+          "kind": "nonEmptyString"
         },
         "rule": {
           "id": "JWT-003",
+          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65",
-          "requirement": "jsonwebtoken verify() requires a token string.",
+          "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L90-L96",
+          "requirement": "jsonwebtoken verify() requires a non-empty token string.",
           "fix": "Pass the JWT string to verify as the first argument."
         }
       }
@@ -96,12 +112,167 @@
         },
         "rule": {
           "id": "JWT-004",
+          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L106-L114",
           "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/undefined_secretOrPublickey.tests.js#L7-L19",
           "requirement": "jsonwebtoken verify() requires a secret or public key for a signed token.",
           "fix": "Pass the verification secret or public key as the second argument."
         }
       }
+    },
+    {
+      "feature": "signOptionsRemoved",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "sign",
+        "default.sign"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "expiresInSeconds"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "JWT-006",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L46-L58",
+            "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/expires_format.tests.js#L6-L10",
+            "requirement": "jsonwebtoken sign() rejects unknown option keys such as the removed expiresInSeconds.",
+            "fix": "Use expiresIn with a number of seconds or a timespan string."
+          }
+        },
+        {
+          "argument": 2,
+          "fields": [
+            "expiresInMinutes",
+            "notBeforeInMinutes",
+            "notBeforeInSeconds",
+            "headers"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "JWT-007",
+            "advisory": true,
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L46-L58",
+            "requirement": "jsonwebtoken sign() rejects unknown option keys such as the removed expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds and headers.",
+            "fix": "Use expiresIn for lifetimes and header for JOSE header overrides."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "signAlgorithm",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "sign",
+        "default.sign"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "algorithm"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "none",
+            "HS256",
+            "HS384",
+            "HS512",
+            "RS256",
+            "RS384",
+            "RS512",
+            "PS256",
+            "PS384",
+            "PS512",
+            "ES256",
+            "ES384",
+            "ES512"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "JWT-008",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L14-L17",
+            "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L18-L37",
+            "requirement": "jsonwebtoken sign() only supports the documented JWS algorithms.",
+            "fix": "Use one of the supported algorithms, such as HS256 or RS256."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "verifyAlgorithms",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "verify",
+        "default.verify"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "algorithms"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "none",
+            "HS256",
+            "HS384",
+            "HS512",
+            "RS256",
+            "RS384",
+            "RS512",
+            "PS256",
+            "PS384",
+            "PS512",
+            "ES256",
+            "ES384",
+            "ES512"
+          ],
+          "allowArray": true,
+          "allowMissing": true,
+          "rule": {
+            "id": "JWT-009",
+            "advisory": true,
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L132-L146",
+            "requirement": "jsonwebtoken verify() only accepts token algorithms that jws supports.",
+            "fix": "List only supported algorithms, such as ['HS256']."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "verifyNonce",
+      "kind": "call",
+      "from": "jsonwebtoken",
+      "names": [
+        "verify",
+        "default.verify"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "nonce"
+          ],
+          "expect": "nonEmptyString",
+          "when": {
+            "field": "nonce",
+            "present": true
+          },
+          "rule": {
+            "id": "JWT-010",
+            "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L49-L51",
+            "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/option-nonce.test.js#L29-L56",
+            "requirement": "jsonwebtoken verify() requires a non-empty string nonce when the nonce option is provided.",
+            "fix": "Pass a non-empty nonce string, or omit the nonce option."
+          }
+        }
+      ]
     }
   ],
   "manifest": {

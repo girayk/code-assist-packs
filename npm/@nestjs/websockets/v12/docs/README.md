@@ -15,5 +15,6 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 | --- | --- | --- | --- |
 | `NEST-WS-002` | `@WebSocketGateway(port)` | Effective port is an integer | blocking |
 | `NEST-WS-003` | `@SubscribeMessage(message)` | Event name is supplied | advisory |
+| `NEST-WS-004` | `@WebSocketGateway({ port })` | Port is passed positionally, not as an option field | advisory |
 
 Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

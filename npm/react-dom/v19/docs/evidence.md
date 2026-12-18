@@ -29,6 +29,9 @@ Selectors share IDs across equivalent import forms. Presence checks accept opaqu
 | REACT-DOM-019 | Hold | The release reports a development diagnostic when required options are omitted, null, or non-object. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L211-L230). |
 | REACT-DOM-020 | Hold | The release reports a development diagnostic for an empty or non-string href. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290). |
 | REACT-DOM-021 | Paired | The runtime throws for unmanaged forms, and the test also checks a non-form DOM element. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/ReactDOMSharedInternals.js#L27-L36). [Upstream test](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMForm-test.js#L1948-L1977). |
+| REACT-DOM-022 | Hold | The release reports a development diagnostic when the options argument is neither nullish nor an object. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L58-L76). |
+| REACT-DOM-023 | Hold | The release reports a development diagnostic when the options argument is neither undefined nor an object. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L154-L177). |
+| REACT-DOM-024 | Hold | The release reports a development diagnostic when the options argument is neither undefined nor an object. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290). |
 
 ## Release and implementation references
 
@@ -47,13 +50,47 @@ Selectors share IDs across equivalent import forms. Presence checks accept opaqu
 - [String and static rendering wrappers](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/server/ReactDOMLegacyServerNode.js#L18-L42)
 - [Node pipeable rendering wrapper](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/server/ReactDOMFizzServerNode.js#L135-L151)
 - [Readable rendering wrapper](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/server/ReactDOMFizzServerNode.js#L211-L223)
+- [preconnect option diagnostic](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L58-L76)
+- [preloadModule option diagnostic](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L154-L177)
+- [preinitModule option diagnostic](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290)
 
 ## Deferred (needs engine or evidence support)
 
 | Area | Remaining work |
 | --- | --- |
 | Nested Simulate aliases | Common member calls through named and namespace imports are covered. Follow nested default-member access, computed events, and bare imported references. |
-| Optional options | Explicit null is accepted by the module hint helpers and createRoot. The existing optional object predicate rejects null. Check options and supported as values when a null-aware shape check is available. |
+| Optional createRoot options | Explicit null is accepted by createRoot, and a non-object second argument is not rejected (its properties are simply undefined). No rule is added until the release rejects one of these values. |
 | Optional flushSync callback | Omitting the callback is supported. A callback check needs to distinguish an omitted callback from an invalid supplied one. |
 | Server rendering inputs | The rendering APIs accept empty React nodes and optional options. A presence check would reject empty trees. Resolve React node and server option shapes without restricting supported empty input. |
 | Hydration children and DOM identity | Distinguish undefined from explicit null children. Resolve node kinds, server markup, hydration state, and root lifecycle. |
+
+## Upstream contract audit (pinned SHA)
+
+Full-source scan at `61aa00df822d0eb76d0362eb8b6fdd3527693efe` covered every `throw new` / `console.error` in `react-dom/src/client`, `react-dom/src/shared`, `react-dom/src/server` and `react-dom-bindings/src/shared/ReactDOMFormActions.js`, plus the paired `toThrow` / `toErrorDev` tests and the published `index.js` / `client.js` export surface.
+
+### Added rules
+
+| Rule | Status | Evidence |
+| --- | --- | --- |
+| REACT-DOM-025 | Hold | Development builds report an error when `preload` options are missing/non-object or `options.as` is not a non-empty string. The `nonEmptyString` field check on `as` also fails when the required options object is omitted. Advisory because the diagnostic is dev-only. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L96-L113). |
+| REACT-DOM-026 | Hold | Development builds report an error when `preinit` `options.as` is neither `style` nor `script`. The `oneOf` field check matches the documented enum. Advisory because the diagnostic is dev-only. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L217-L228). |
+| REACT-DOM-027 | Document | The official React 19 release note states `useFormState` was renamed to `useActionState` and deprecated; the export still exists, so the rule is an advisory deprecation. [Source](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/blog/2024/12/05/react-19.md#L183). [Export surface](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/index.js#L23). |
+
+## Engine gap audit (Bucket B)
+
+| Missing primitive | Real failure (pinned source) | Impact | Minimal engine change |
+| --- | --- | --- | --- |
+| Undefined-only absence (null allowed) | `hydrateRoot` warns when `initialChildren` is undefined, but explicit null is accepted. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L287-L294). | medium | Add a `notUndefined` argument test; `present`/`nonNullish` also reject null, which is valid here. |
+| Argument-absence contract | `prefetchDNS` rejects any second argument. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L31-L48). `root.render` rejects a second argument. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L116-L133). | medium | Add an `absent` argumentContract test (the current `absent` expect only inspects object fields, not argument presence). |
+| Truthy-conditional field absence | `createRoot` warns about `options.hydrate` only when it is truthy; an `absent` field check would also flag `{ hydrate: false }`. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L192-L197). | low | Add a truthy-gated `absent` field check (current `when.present` treats `false` as present). |
+| Nested optional string field | `preconnect` requires `options.crossOrigin` to be a string when options are supplied. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L70-L76). `preloadModule` requires `options.as` to be a string when present. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L166-L170). | medium | Add a path-aware string-type check on option fields with `allowMissing` (only the `function` test currently supports a field path). |
+| Null-tolerant option gating for oneOf | `preinitModule` requires `options.as === 'script'` when present, but null options are valid; a `checks` `oneOf` rejects a null input. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L280-L285). | low | Add `allowNull` to `checks` `oneOf` (or null-tolerant option gating) so an omitted/null option object passes. |
+| Root lifecycle state | `root.render`/`root.unmount` throw on an unmounted root. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L110-L113). | medium | Track root lifecycle state (created vs unmounted) across calls. |
+| Optional callback shape | `flushSync(fn)` invokes `fn` when supplied; a non-function crashes while omitting it is valid. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFlushSync.js#L18-L32). | low | Add an optional-function argument test (`function` with `allowMissing`). |
+| Server stream lifecycle | `renderToPipeableStream`/`renderToReadableStream` throw when piping a second time. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/server/ReactDOMFizzServerNode.js#L143-L151). | low | Track stream flowing state across `pipe` calls. |
+
+## Skipped candidates (Bucket C)
+
+- `createRoot` does not reject a non-object second argument (its properties are simply undefined); no rule until the release rejects such a value.
+- The `flushSync` legacy-mode throw is an internal build guard, not a consumer-triggerable contract. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFlushSync.js#L52-L59).
+- `unstable_batchedUpdates` is a noop passthrough; `useFormStatus` performs no argument rejection.

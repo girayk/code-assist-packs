@@ -10,7 +10,20 @@
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/relations.ts#L508-L518",
-    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537"
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/update.ts#L93-L104",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/columns/enum.ts#L73-L84",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/update.ts#L62-L64",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/postgres-js/driver.ts#L70-L72"
   ],
   "selectors": [
     {
@@ -95,6 +108,236 @@
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537",
           "requirement": "sql.join() requires an array of SQL chunks.",
           "fix": "Pass an array of chunks, for example sql.join([sql`a`, sql`b`], sql`, `)."
+        }
+      }
+    },
+    {
+      "feature": "updateSetValues",
+      "kind": "instance",
+      "from": "drizzle-orm/node-postgres",
+      "names": ["drizzle"],
+      "members": ["set"],
+      "fluent": ["update", "set"],
+      "argumentContract": {
+        "member": "set",
+        "argument": 0,
+        "test": { "kind": "plainObject", "nonEmpty": true },
+        "rule": {
+          "id": "DRIZZLE-006",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
+          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "fix": "Pass the columns to update, for example .set({ name: 'x' }) or .set({ count: sql`${count} + 1` })."
+        }
+      }
+    },
+    {
+      "feature": "transactionCallback",
+      "kind": "instance",
+      "from": "drizzle-orm/node-postgres",
+      "names": ["drizzle"],
+      "members": ["transaction"],
+      "fluent": ["transaction"],
+      "argumentContract": {
+        "member": "transaction",
+        "argument": 0,
+        "test": { "kind": "function" },
+        "rule": {
+          "id": "DRIZZLE-007",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641",
+          "requirement": "transaction() requires a callback that receives the transaction handle.",
+          "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
+        }
+      }
+    },
+    {
+      "feature": "sqlRawString",
+      "kind": "call",
+      "from": "drizzle-orm",
+      "names": ["sql.raw"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "noInterpolatedString" },
+        "rule": {
+          "id": "DRIZZLE-008",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L508-L513",
+          "requirement": "sql.raw() embeds the string verbatim, so interpolated values bypass parameter binding.",
+          "fix": "Use sql`...` with bound parameters or sql.placeholder() instead of interpolating values into sql.raw()."
+        }
+      }
+    },
+    {
+      "feature": "onConflictDoUpdateFields",
+      "kind": "instance",
+      "from": "drizzle-orm/node-postgres",
+      "names": ["drizzle"],
+      "members": ["onConflictDoUpdate"],
+      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "checks": [
+        {
+          "member": "onConflictDoUpdate",
+          "argument": 0,
+          "fields": ["target", "set"],
+          "expect": "present",
+          "rule": {
+            "id": "DRIZZLE-009",
+            "advisory": true,
+            "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
+            "requirement": "onConflictDoUpdate() requires both a conflict target and a set map; a missing target or set throws while building the upsert.",
+            "fix": "Pass target and set, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "drizzleClient",
+      "kind": "call",
+      "from": "drizzle-orm/node-postgres",
+      "names": ["drizzle"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "DRIZZLE-010",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/driver.ts#L91-L140",
+          "requirement": "drizzle() requires a client, connection string or config object; an empty call defers a TypeError to the first query.",
+          "fix": "Pass a client or connection, for example drizzle(pool) or drizzle({ connection: process.env.DATABASE_URL })."
+        }
+      }
+    },
+    {
+      "feature": "mysql2SchemaMode",
+      "kind": "call",
+      "from": "drizzle-orm/mysql2",
+      "names": ["drizzle"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["mode"],
+          "expect": "present",
+          "when": { "field": "schema", "present": true },
+          "rule": {
+            "id": "DRIZZLE-011",
+            "advisory": true,
+            "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql2/driver.ts#L80-L86",
+            "requirement": "drizzle() from drizzle-orm/mysql2 requires mode when a schema is provided; it throws otherwise.",
+            "fix": "Pass mode alongside schema, for example drizzle(client, { schema, mode: 'default' })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "lazyBuilderAwait",
+      "kind": "instance",
+      "from": "drizzle-orm/node-postgres",
+      "names": ["drizzle"],
+      "members": ["values", "set", "from", "delete", "execute"],
+      "fluent": ["insert", "values", "update", "set", "select", "from", "delete", "execute"],
+      "requireAwait": {
+        "id": "DRIZZLE-012",
+        "advisory": true,
+        "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34",
+        "requirement": "Query builders are lazy thenables: a bare insert/update/delete/select/execute statement never runs.",
+        "fix": "Await, return or assign the builder, for example await db.insert(users).values({ ... })."
+      }
+    },
+    {
+      "feature": "singlestoreEnumValues",
+      "kind": "call",
+      "from": "drizzle-orm/singlestore-core",
+      "names": ["singlestoreEnum"],
+      "argumentContract": {
+        "argument": 1,
+        "test": { "kind": "array", "nonEmpty": true, "allowMissing": true },
+        "rule": {
+          "id": "DRIZZLE-013",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/columns/enum.ts#L73-L84",
+          "requirement": "singlestoreEnum(name, values) requires a non-empty values array; an empty array throws.",
+          "fix": "Pass at least one enum value, for example singlestoreEnum('status', ['active', 'inactive'])."
+        }
+      }
+    },
+    {
+      "feature": "updateSetValuesPostgresJs",
+      "kind": "instance",
+      "from": "drizzle-orm/postgres-js",
+      "names": ["drizzle"],
+      "members": ["set"],
+      "fluent": ["update", "set"],
+      "argumentContract": {
+        "member": "set",
+        "argument": 0,
+        "test": { "kind": "plainObject", "nonEmpty": true },
+        "rule": {
+          "id": "DRIZZLE-014",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
+          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "fix": "Pass the columns to update, for example .set({ name: 'x' })."
+        }
+      }
+    },
+    {
+      "feature": "transactionCallbackPostgresJs",
+      "kind": "instance",
+      "from": "drizzle-orm/postgres-js",
+      "names": ["drizzle"],
+      "members": ["transaction"],
+      "fluent": ["transaction"],
+      "argumentContract": {
+        "member": "transaction",
+        "argument": 0,
+        "test": { "kind": "function" },
+        "rule": {
+          "id": "DRIZZLE-015",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641",
+          "requirement": "transaction() requires a callback that receives the transaction handle.",
+          "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
+        }
+      }
+    },
+    {
+      "feature": "updateSetValuesMysql2",
+      "kind": "instance",
+      "from": "drizzle-orm/mysql2",
+      "names": ["drizzle"],
+      "members": ["set"],
+      "fluent": ["update", "set"],
+      "argumentContract": {
+        "member": "set",
+        "argument": 0,
+        "test": { "kind": "plainObject", "nonEmpty": true },
+        "rule": {
+          "id": "DRIZZLE-016",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
+          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "fix": "Pass the columns to update, for example .set({ name: 'x' })."
+        }
+      }
+    },
+    {
+      "feature": "transactionCallbackMysql2",
+      "kind": "instance",
+      "from": "drizzle-orm/mysql2",
+      "names": ["drizzle"],
+      "members": ["transaction"],
+      "fluent": ["transaction"],
+      "argumentContract": {
+        "member": "transaction",
+        "argument": 0,
+        "test": { "kind": "function" },
+        "rule": {
+          "id": "DRIZZLE-017",
+          "advisory": true,
+          "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488",
+          "requirement": "transaction() requires a callback that receives the transaction handle.",
+          "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
         }
       }
     }

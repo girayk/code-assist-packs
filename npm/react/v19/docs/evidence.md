@@ -25,6 +25,7 @@ Selectors share IDs across equivalent import forms. Presence checks accept opaqu
 | REACT-015 | Hold | Development builds diagnose a missing handle factory. The caller may pass a null ref. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2852-L2870). |
 | REACT-016 | Hold | Each effect wrapper reports a development diagnostic for a nullish callback. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactHooks.js#L87-L133). |
 | REACT-017 | Document | The reference requires the calculation. The implementation invokes it during mounting. [Source](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useMemo.md#L45-L53). |
+| REACT-018 | Hold | The development dispatcher warns when a dependency list is supplied but is not an array; `null` and `undefined` are accepted. The test asserts the warning for string, number and object lists of `useEffect`, `useLayoutEffect`, `useMemo` and `useCallback`. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349). [Upstream test](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/__tests__/ReactHooks-test.internal.js#L628-L708). |
 
 ## Release and implementation references
 
@@ -43,6 +44,7 @@ Selectors share IDs across equivalent import forms. Presence checks accept opaqu
 - [Store snapshot read](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L1664-L1681)
 - [Handle factory and optional dependencies](https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useImperativeHandle.md#L39-L45)
 - [Nullable dependency list validation](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L336-L349)
+- [Dependency list warning test](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/__tests__/ReactHooks-test.internal.js#L628-L708)
 - [Callback storage without a runtime type check](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2923-L2932)
 - [Memo calculation on mount](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2944-L2955)
 
@@ -50,6 +52,42 @@ Selectors share IDs across equivalent import forms. Presence checks accept opaqu
 
 | Area | Remaining work |
 | --- | --- |
-| Hook dependencies | The runtime treats omission, undefined, and null alike. The current array predicate accepts omitted or undefined inputs with allowMissing and rejects null. Wait for a null-aware shape predicate before checking these dependencies. |
+| Dependency contents | The check validates only that a supplied dependency list is an array. Element stability and exhaustive dependency lists need a separate analysis. |
 | useCallback value | The runtime stores and returns the supplied value without rejecting nullish inputs. Callback callability and Hook order need separate analysis. |
 | Component and resource shape | Resolve component identity, thenables, context objects, Hook call sites, and custom Hooks. |
+
+## Upstream contract audit (pinned SHA)
+
+Full-source scan at `61aa00df822d0eb76d0362eb8b6fdd3527693efe` covered every `throw new` / `console.error` / invariant in `packages/react/src` and the paired `toThrow` / `toErrorDev` tests.
+
+Upgraded rules: REACT-007, REACT-008, REACT-009, REACT-010, REACT-011, REACT-012, REACT-013, REACT-014, REACT-015, REACT-016 and REACT-017 moved from a `present` contract to a `function` contract. Each of these parameters is documented as a callback and is invoked by the runtime, so a supplied non-function value crashes (`TypeError`) while a function value passes. The `function` test keeps opaque supplied expressions unresolved and still rejects missing/nullish arguments, so the existing valid/violating/unresolved examples remain correct. REACT-001, REACT-002, REACT-003, REACT-005 and REACT-006 stay `present` because their arguments are elements, components, contexts or resources rather than callbacks.
+
+### Added rules
+
+| Rule | Status | Evidence |
+| --- | --- | --- |
+| REACT-019 | Paired | `Children.only` throws unless `isValidElement(children)`; the test asserts the throw for null and undefined children. The `present` contract catches the nullish cases. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L455-L462). [Upstream test](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/__tests__/onlyChild-test.js#L41-L51). |
+| REACT-020 | Hold | `Children.map` and `Children.forEach` invoke the second argument as a callback (`func.call` / `forEachFunc.apply`); a non-function value throws `TypeError`. No upstream test asserts the non-function callback, so the rule is advisory. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L366-L381). |
+
+## Engine gap audit (Bucket B)
+
+Real runtime failures that the current engine cannot express. Each row cites the pinned source and the minimal generic primitive needed.
+
+| Missing primitive | Real failure (pinned source) | Impact | Minimal engine change |
+| --- | --- | --- | --- |
+| Class-heritage `this` receiver | `Component.prototype.setState` throws for a partial state that is not object/function/null. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactBaseClasses.js#L56-L67). | medium | `receiver()` in `src/sites.ts` resolves identifiers and declarations but not `ThisExpression`; resolve `this` inside a class that extends `Component`/`PureComponent` to the react instance origin so an instance `argumentContract` can inspect `setState` arguments. |
+| JSX attribute string-literal rejection | String refs are rejected (`String refs are no longer supported.`). [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L810). | medium | `checks` in `src/fields.ts` supports `nonEmptyString`/`function`/`present`/`array`/`absent`/`oneOf` but no `notString`; add a `notString` expect for the JSX `ref` attribute (argumentContract is not allowed on `jsx`). |
+| React-element / child shape | `Children.only` throws for non-element children (strings, arrays, plain objects). [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L455-L462). `Children.map` throws for object children. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactChildren.js#L334-L344). | low | Add an `isValidElement`-style element-shape test to `argumentContract`; `present` only catches nullish values. |
+| Execution-context tracking | A `useEffectEvent` function throws when called during rendering. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L2754-L2761). `addTransitionType` warns outside a `startTransition` callback. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactTransitionType.js#L31-L44). | medium | Track the enclosing execution context (render phase vs effect, transition scope) so a selector can reject calls in the wrong context. |
+| Build-environment conditional | `act` throws in production builds. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactAct.js#L252). | low | Make the dev/prod build flag visible to selectors so a rule can apply only to production code. |
+
+## Skipped candidates (Bucket C)
+
+- `startGestureTransition` and other `unstable_*` / experimental exports: their throws are internal feature-flag guards, not stable public contracts. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactStartTransition.js#L121-L139).
+- `Children.count` and `Children.toArray` accept nullish children and never reject an argument.
+- `useRef` has no missing-initial-value runtime or development check in this release.
+- `useId`, `useDebugValue`, `useOptimistic`, `useDeferredValue` and `cacheSignal` perform no argument rejection.
+
+| Nested default-member call origin | `React.Children.only` / `React.Children.map` through the default import do not resolve a call origin, so the `default.Children.*` names never match; named (`Children.only`) and namespace (`ReactNS.Children.only`) imports resolve. | medium | Resolve nested default-member call origins (`default.Children.only`) in `lang.origin` / `src/sites.ts`, the same gap noted for nested Simulate aliases in react-dom. |
+
+Smoke-test note: REACT-019 and REACT-020 examples use the named `Children` import and the namespace form because the default-nested form is unresolved (row above). The violating, valid and unresolved outcomes were verified for every rule in all four packs (selector contracts, prohibit rules, requireAwait handling and manifest Node-range declarations).

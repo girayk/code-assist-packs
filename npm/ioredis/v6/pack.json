@@ -9,7 +9,13 @@
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L1480-L1482",
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L134-L155",
     "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L72",
-    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90"
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L196-L204",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L48-L53",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L567-L574",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L67-L75",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L81",
+    "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/Script.ts#L15"
   ],
   "selectors": [
     {
@@ -19,7 +25,7 @@
       "names": ["Cluster"],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": { "kind": "array", "nonEmpty": true },
         "rule": {
           "id": "IOREDIS-001",
           "advisory": true,
@@ -66,6 +72,69 @@
           "fix": "Pass the definition object, for example redis.defineCommand('myget', { numberOfKeys: 1, lua: 'return redis.call(\"get\", KEYS[1])' })."
         }
       }
+    },
+    {
+      "feature": "clusterSubscriberNodeRole",
+      "kind": "new",
+      "from": "ioredis",
+      "names": ["Cluster"],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": ["subscriberNodeRole"],
+          "expect": "oneOf",
+          "values": ["all", "master", "slave"],
+          "allowMissing": true,
+          "rule": {
+            "id": "IOREDIS-005",
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L196-L204",
+            "test": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L48-L53",
+            "requirement": "subscriberNodeRole must be \"all\", \"master\" or \"slave\".",
+            "fix": "Pass subscriberNodeRole: 'all', 'master' or 'slave', or omit it to use the default."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterNodesRole",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Cluster"],
+      "members": ["nodes"],
+      "argumentContract": {
+        "member": "nodes",
+        "argument": 0,
+        "test": { "kind": "oneOf", "values": ["all", "master", "slave"], "allowMissing": true },
+        "rule": {
+          "id": "IOREDIS-006",
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L567-L574",
+          "test": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/test/unit/clusters/index.ts#L67-L75",
+          "requirement": "cluster.nodes(role) accepts only \"all\", \"master\" or \"slave\"; any other role throws.",
+          "fix": "Call cluster.nodes('all'), cluster.nodes('master') or cluster.nodes('slave'), or omit the role."
+        }
+      }
+    },
+    {
+      "feature": "defineCommandLua",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": ["Redis", "default"],
+      "members": ["defineCommand"],
+      "checks": [
+        {
+          "member": "defineCommand",
+          "argument": 1,
+          "fields": ["lua"],
+          "expect": "present",
+          "rule": {
+            "id": "IOREDIS-007",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/utils/Commander.ts#L63-L81",
+            "requirement": "defineCommand() requires a lua source; a definition without lua crashes when the script hash is computed.",
+            "fix": "Include the lua source, for example redis.defineCommand('myget', { numberOfKeys: 1, lua: 'return 1' })."
+          }
+        }
+      ]
     }
   ],
   "manifest": {

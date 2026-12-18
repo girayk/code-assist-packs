@@ -8,7 +8,13 @@
   "evidence": [
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L79-L79",
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.static.js#L22-L27",
-    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84"
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L280-L280",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L294-L297",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.engine.js#L32-L37",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.use.js#L259-L262",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L289-L289"
   ],
   "selectors": [
     {
@@ -31,6 +37,91 @@
           "requirement": "express.static() requires a root path; it throws a TypeError when the root is missing or not a string.",
           "fix": "Pass the directory to serve as the first argument, for example express.static('public')."
         }
+      }
+    },
+    {
+      "feature": "removedApplicationMethods",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "del"
+      ],
+      "prohibit": {
+        "id": "EXPRESS-003",
+        "advisory": true,
+        "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L280-L280",
+        "requirement": "Express 5 removed app.del(); use app.delete() instead.",
+        "fix": "Call app.delete(path, handler) instead of app.del(path, handler)."
+      }
+    },
+    {
+      "feature": "engineCallback",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "engine"
+      ],
+      "argumentContract": {
+        "member": "engine",
+        "argument": 1,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "EXPRESS-004",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L294-L297",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.engine.js#L32-L37",
+          "requirement": "app.engine(ext, callback) requires a callback function.",
+          "fix": "Pass the template engine function as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "useMiddleware",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "use"
+      ],
+      "argumentContract": {
+        "member": "use",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "EXPRESS-005",
+          "advisory": true,
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L210-L214",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.use.js#L259-L262",
+          "requirement": "app.use() requires middleware; a missing or nullish first argument leaves no handler and throws a TypeError.",
+          "fix": "Pass a middleware function, optionally after a path prefix, for example app.use(handler) or app.use('/api', handler)."
+        }
+      }
+    },
+    {
+      "feature": "removedQueryMiddleware",
+      "kind": "call",
+      "from": "express",
+      "names": [
+        "query",
+        "default.query"
+      ],
+      "prohibit": {
+        "id": "EXPRESS-006",
+        "advisory": true,
+        "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/History.md#L289-L289",
+        "requirement": "Express 5 removed the express.query() middleware export.",
+        "fix": "Read req.query, which the app's query parser setting populates, instead of calling the removed express.query() middleware."
       }
     }
   ],

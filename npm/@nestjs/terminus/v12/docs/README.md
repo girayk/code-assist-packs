@@ -17,5 +17,7 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 | `NEST-HEALTH-003` | `DiskHealthIndicator.checkStorage` | Threshold string uses a supported byte unit | blocking |
 | `NEST-HEALTH-004` | `DiskHealthIndicator.checkStorage` | Options argument is an object | advisory |
 | `NEST-HEALTH-005` | `FetchHealthIndicator.pingCheck` | A supplied `verify` option is a function | advisory |
+| `NEST-HEALTH-006` | `HealthIndicatorService.check(...).down(data)` | Additional data does not use the reserved `status` key | advisory |
+| `NEST-HEALTH-007` | `MemoryHealthIndicator.checkHeap/checkRSS(...).cacheFor(ttl)` | Cache TTL is supplied | advisory |
 
 Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

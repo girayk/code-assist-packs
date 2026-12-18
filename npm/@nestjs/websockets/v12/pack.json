@@ -25,6 +25,22 @@
       "from": "@nestjs/websockets",
       "targets": [
         "class"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "port"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "NEST-WS-004",
+            "advisory": true,
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L32",
+            "requirement": "WebSocketGateway reads the port from its first argument only. A port property inside the options object is stored as an option but never used, so the gateway listens on the default port.",
+            "fix": "Pass the port as the first argument, for example @WebSocketGateway(3000, { path: '/socket' })."
+          }
+        }
       ]
     },
     {
