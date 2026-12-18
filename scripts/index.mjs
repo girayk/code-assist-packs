@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, createPublicKey, generateKeyPairSync, sign, verify } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -149,10 +149,52 @@ const index = {
 };
 
 const json = JSON.stringify(index, null, 2) + "\n";
+
+const keygenDir = arg("--keygen", "");
+if (keygenDir) {
+  const { publicKey, privateKey } = generateKeyPairSync("ed25519", {
+    publicKeyEncoding: { type: "spki", format: "pem" },
+    privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  });
+  fs.mkdirSync(keygenDir, { recursive: true });
+  const pubPath = path.join(keygenDir, "packs-ed25519.pub.pem");
+  const privPath = path.join(keygenDir, "packs-ed25519.key.pem");
+  fs.writeFileSync(pubPath, publicKey, { mode: 0o644 });
+  fs.writeFileSync(privPath, privateKey, { mode: 0o600 });
+  process.stdout.write(`Generated Ed25519 keypair:\n  public:  ${pubPath}\n  private: ${privPath}\n`);
+  process.exit(0);
+}
+
+function readPem(flagName, envName) {
+  const raw = arg(flagName, "") || process.env[envName] || "";
+  if (!raw) return "";
+  if (raw.includes("-----BEGIN ")) return raw;
+  return fs.readFileSync(raw, "utf8");
+}
+
 if (checkOnly) {
   process.stdout.write(`Validated ${packs.length} packs.\n`);
+  const verifyPem = readPem("--verify-key", "PACKS_VERIFY_KEY");
+  if (verifyPem) {
+    const idxText = fs.readFileSync(outFile, "utf8");
+    const sigText = fs.readFileSync(outFile + ".sig", "utf8").trim();
+    const ok = verify(
+      null,
+      Buffer.from(idxText, "utf8"),
+      createPublicKey(verifyPem),
+      Buffer.from(sigText, "base64"),
+    );
+    if (!ok) throw new Error(`Ed25519 signature verification failed for ${outFile}`);
+    process.stdout.write(`Verified Ed25519 signature: ${outFile}.sig\n`);
+  }
 } else {
   fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
   fs.writeFileSync(outFile, json);
   process.stdout.write(`${outFile} (${packs.length} packs, sha256=${hash(json)})\n`);
+  const signPem = readPem("--sign-key", "PACKS_SIGNING_KEY");
+  if (signPem) {
+    const sig = sign(null, Buffer.from(json, "utf8"), signPem).toString("base64") + "\n";
+    fs.writeFileSync(outFile + ".sig", sig);
+    process.stdout.write(`Signed ${outFile}.sig (Ed25519)\n`);
+  }
 }
