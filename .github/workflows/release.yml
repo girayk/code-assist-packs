@@ -16,22 +16,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: Validate packs and prepare index.json
+      - name: Validate packs and sign index.json
         env:
           PACKS_SIGNING_KEY: ${{ secrets.PACKS_SIGNING_KEY }}
         run: |
           TAG="${GITHUB_REF_NAME}"
           node scripts/index.mjs --check
-          if [ ! -f index.json ]; then
-            node scripts/index.mjs --out index.json --release "$TAG" --commit "$GITHUB_SHA"
-          elif [ -n "${PACKS_SIGNING_KEY:-}" ] && [ ! -f index.json.sig ]; then
-            node -e '
-              const { sign } = require("node:crypto");
-              const fs = require("node:fs");
-              const sig = sign(null, fs.readFileSync("index.json"), process.env.PACKS_SIGNING_KEY).toString("base64") + "\n";
-              fs.writeFileSync("index.json.sig", sig);
-            '
-          fi
+          node scripts/index.mjs --out index.json --release "$TAG" --commit "$GITHUB_SHA"
           sha256sum index.json > index.json.sha256
       - name: Publish GitHub Release
         env:

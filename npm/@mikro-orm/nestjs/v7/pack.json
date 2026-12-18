@@ -17,6 +17,10 @@
       "names": ["MikroOrmModule.forRoot"],
       "argumentContract": {
         "argument": 0,
+        "within": {
+          "decorator": { "from": "@nestjs/common", "name": "Module" },
+          "field": "imports"
+        },
         "test": { "kind": "nonNullish" },
         "rule": {
           "id": "NEST-MIKRO-001",
