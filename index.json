@@ -2,8 +2,8 @@
   "indexFormat": 1,
   "packFormat": 1,
   "minEngineVersion": "0.1.0",
-  "release": "v2026.12.18.2",
-  "commit": "93a26c54e32b63aca7c8c9ff44d190cee05cd090",
+  "release": "dev",
+  "commit": "0000000000000000000000000000000000000000",
   "packs": [
     {
       "name": "mikro-orm",
@@ -11,13 +11,33 @@
       "dependency": "@mikro-orm/core",
       "line": "v7",
       "version": "7.2.15",
-      "releases": [],
+      "releases": [
+        "7.2.13"
+      ],
       "requires": {},
       "pathExtensions": [],
       "documents": [],
       "path": "npm/@mikro-orm/core/v7",
       "files": {
-        "npm/@mikro-orm/core/v7/pack.json": "f5b2e488de03264c2d4146942fc0c6af21fedaa21eba6e0c6521b4c99bbe0e1e"
+        "npm/@mikro-orm/core/v7/pack.json": "f5b2e488de03264c2d4146942fc0c6af21fedaa21eba6e0c6521b4c99bbe0e1e",
+        "npm/@mikro-orm/core/v7/releases/7.2.13.json": "cd2094829835055ae5e6e1e3bbcc2d8dae868b14806072e019e4df617ef5ab5e"
+      }
+    },
+    {
+      "name": "mikro-orm-postgresql",
+      "ecosystem": "npm",
+      "dependency": "@mikro-orm/postgresql",
+      "line": "v7",
+      "version": "7.2.13",
+      "releases": [],
+      "requires": {
+        "@mikro-orm/core": "7.2.13"
+      },
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@mikro-orm/postgresql/v7",
+      "files": {
+        "npm/@mikro-orm/postgresql/v7/pack.json": "04401c5854befe703355572bb55d808265f5a82d754fd7cc2fe3ea9f07e05ccd"
       }
     },
     {
@@ -211,7 +231,7 @@
       "documents": [],
       "path": "npm/@mikro-orm/nestjs/v7",
       "files": {
-        "npm/@mikro-orm/nestjs/v7/pack.json": "6aff8d66ad41b521e7a183ed6b84c6083b6b9dd5004460043c707a974c4ab7f3"
+        "npm/@mikro-orm/nestjs/v7/pack.json": "35de22412320f0fc2438fcd424a2a06984af9fabb357a3713cfe36f27dbd006e"
       }
     },
     {
