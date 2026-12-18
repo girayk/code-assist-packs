@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "tanstack-react-query",
+  "dependency": "@tanstack/react-query",
+  "version": "5.108.7",
+  "requires": {},
+  "evidence": [
+    "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/package.json#L1-L10",
+    "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/index.ts#L35-L40",
+    "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/index.ts#L59-L64"
+  ],
+  "selectors": [
+    {
+      "feature": "queryOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["useQuery", "useInfiniteQuery", "useMutation"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-QUERY-001",
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L10-L22",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useQuery.test.tsx#L6438-L6454",
+          "requirement": "useQuery, useInfiniteQuery and useMutation take an options object as their first argument.",
+          "fix": "Move the key or mutation function into a single options object."
+        }
+      }
+    },
+    {
+      "feature": "queryClientProviderClient",
+      "kind": "jsx",
+      "from": "@tanstack/react-query",
+      "names": ["QueryClientProvider"],
+      "checks": [
+        {
+          "fields": ["client"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-QUERY-002",
+            "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/reference/functions/QueryClientProvider.md#L23-L36",
+            "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/QueryClientProvider.test.tsx#L21-L50",
+            "requirement": "QueryClientProvider requires a client prop.",
+            "fix": "Pass the QueryClient instance that should supply the cache for this provider."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "suspenseOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["useSuspenseQuery", "useSuspenseInfiniteQuery"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-QUERY-003",
+          "advisory": true,
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/useSuspenseQuery.ts#L73-L95",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useSuspenseQuery.test.tsx#L45-L87",
+          "requirement": "Suspense query hooks expect an options object.",
+          "fix": "Pass a query options object with a query key and a compatible query function."
+        }
+      }
+    },
+    {
+      "feature": "prefetchOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["usePrefetchQuery", "usePrefetchInfiniteQuery"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-QUERY-004",
+          "advisory": true,
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/usePrefetchQuery.tsx#L38-L55",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/usePrefetchQuery.test.tsx#L31-L64",
+          "requirement": "Prefetch query hooks expect an options object.",
+          "fix": "Pass one object describing the query to prefetch."
+        }
+      }
+    },
+    {
+      "feature": "optionsFactoryArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["queryOptions", "infiniteQueryOptions"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-QUERY-005",
+          "advisory": true,
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/queryOptions.ts#L241-L252",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/infiniteQueryOptions.test.tsx#L6-L16",
+          "requirement": "Query options helpers expect an options object.",
+          "fix": "Pass a query options object to the helper."
+        }
+      }
+    },
+    {
+      "feature": "queryKeyArray",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useSuspenseQuery",
+        "useInfiniteQuery",
+        "useSuspenseInfiniteQuery",
+        "usePrefetchQuery",
+        "usePrefetchInfiniteQuery",
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["queryKey"],
+          "expect": "array",
+          "rule": {
+            "id": "TQ-QUERY-006",
+            "advisory": true,
+            "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/query-keys.md#L6-L13",
+            "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useQuery.test.tsx#L4194-L4207",
+            "requirement": "Use an array as the top-level query key.",
+            "fix": "Wrap the key in an array or supply a query options object with an array key."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "parallelQueriesArray",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["useQueries", "useSuspenseQueries"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["queries"],
+          "expect": "array",
+          "rule": {
+            "id": "TQ-QUERY-007",
+            "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45",
+            "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useQueries.test.tsx#L508-L526",
+            "requirement": "Parallel query hooks require an array in the queries option.",
+            "fix": "Pass an array of options, including an empty array when there are no queries to run."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "nextPageCallback",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useInfiniteQuery",
+        "useSuspenseInfiniteQuery",
+        "usePrefetchInfiniteQuery",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["getNextPageParam"],
+          "expect": "function",
+          "rule": {
+            "id": "TQ-QUERY-008",
+            "advisory": true,
+            "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L371-L377",
+            "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useInfiniteQuery.test.tsx#L268-L301",
+            "requirement": "Infinite query options require a getNextPageParam callback.",
+            "fix": "Supply a callback that returns the next page parameter or null or undefined at the end."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedHashQueryKey",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["hashQueryKey"],
+      "prohibit": {
+        "id": "TQ-QUERY-009",
+        "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L393-L395",
+        "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/query-core/src/__tests__/utils.test.tsx#L607-L612",
+        "requirement": "hashQueryKey was renamed to hashKey in v5.",
+        "fix": "Call hashKey with the query or mutation key."
+      }
+    },
+    {
+      "feature": "queryFilterArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["useIsFetching", "useIsMutating"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TQ-QUERY-010",
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useIsFetching.test.tsx#L168-L210",
+          "requirement": "Counting hooks accept a filters object when the first argument is supplied.",
+          "fix": "Supply a queryKey or mutationKey in a filters object, or omit filters to count all activity."
+        }
+      }
+    },
+    {
+      "feature": "parallelOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": ["useQueries", "useSuspenseQueries"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-QUERY-011",
+          "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/parallel-queries.md#L31-L45",
+          "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useQueries.test.tsx#L508-L526",
+          "requirement": "Parallel query hooks accept an options object.",
+          "fix": "Wrap query options in an object with a queries array."
+        }
+      }
+    }
+  ]
+}

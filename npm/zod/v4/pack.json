@@ -17,7 +17,9 @@
       "kind": "call",
       "from": "zod",
       "names": [
-        "z.record"
+        "z.record",
+        "record",
+        "default.record"
       ],
       "argumentContract": {
         "argument": 1,
@@ -29,52 +31,8 @@
           "advisory": true,
           "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
-        }
-      }
-    },
-    {
-      "feature": "recordValueSchema",
-      "kind": "call",
-      "from": "zod",
-      "names": [
-        "record"
-      ],
-      "argumentContract": {
-        "argument": 1,
-        "test": {
-          "kind": "present"
-        },
-        "rule": {
-          "id": "ZOD-002",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
-          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
-        }
-      }
-    },
-    {
-      "feature": "recordValueSchema",
-      "kind": "call",
-      "from": "zod",
-      "names": [
-        "default.record"
-      ],
-      "argumentContract": {
-        "argument": 1,
-        "test": {
-          "kind": "present"
-        },
-        "rule": {
-          "id": "ZOD-003",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
-          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+          "requirement": "The typed record factory takes a key schema and a value schema.",
+          "fix": "Pass both schemas, using a string key schema to preserve the shorthand behavior."
         }
       }
     },
@@ -83,7 +41,9 @@
       "kind": "call",
       "from": "zod/v4",
       "names": [
-        "z.record"
+        "z.record",
+        "record",
+        "default.record"
       ],
       "argumentContract": {
         "argument": 1,
@@ -95,52 +55,8 @@
           "advisory": true,
           "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
-        }
-      }
-    },
-    {
-      "feature": "recordValueSchema",
-      "kind": "call",
-      "from": "zod/v4",
-      "names": [
-        "record"
-      ],
-      "argumentContract": {
-        "argument": 1,
-        "test": {
-          "kind": "present"
-        },
-        "rule": {
-          "id": "ZOD-005",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
-          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
-        }
-      }
-    },
-    {
-      "feature": "recordValueSchema",
-      "kind": "call",
-      "from": "zod/v4",
-      "names": [
-        "default.record"
-      ],
-      "argumentContract": {
-        "argument": 1,
-        "test": {
-          "kind": "present"
-        },
-        "rule": {
-          "id": "ZOD-006",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1969-L1988",
-          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/record.test.ts#L791-L811",
-          "requirement": "The Zod 4 TypeScript signature for record() takes both a key schema and a value schema.",
-          "fix": "Pass the key schema first and the value schema second. Use a string key schema to preserve the runtime shorthand's default."
+          "requirement": "The typed record factory takes a key schema and a value schema.",
+          "fix": "Pass both schemas, using a string key schema to preserve the shorthand behavior."
         }
       }
     },
@@ -149,7 +65,9 @@
       "kind": "call",
       "from": "zod",
       "names": [
-        "z.codec"
+        "z.codec",
+        "codec",
+        "default.codec"
       ],
       "checks": [
         {
@@ -164,60 +82,8 @@
             "advisory": true,
             "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
             "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
-          }
-        }
-      ]
-    },
-    {
-      "feature": "codecHandlers",
-      "kind": "call",
-      "from": "zod",
-      "names": [
-        "codec"
-      ],
-      "checks": [
-        {
-          "argument": 2,
-          "fields": [
-            "decode",
-            "encode"
-          ],
-          "expect": "function",
-          "rule": {
-            "id": "ZOD-008",
-            "advisory": true,
-            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
-            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
-          }
-        }
-      ]
-    },
-    {
-      "feature": "codecHandlers",
-      "kind": "call",
-      "from": "zod",
-      "names": [
-        "default.codec"
-      ],
-      "checks": [
-        {
-          "argument": 2,
-          "fields": [
-            "decode",
-            "encode"
-          ],
-          "expect": "function",
-          "rule": {
-            "id": "ZOD-009",
-            "advisory": true,
-            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
-            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
+            "requirement": "Codec options expect decode and encode callbacks.",
+            "fix": "Pass callable handlers for the two transformation directions."
           }
         }
       ]
@@ -227,7 +93,9 @@
       "kind": "call",
       "from": "zod/v4",
       "names": [
-        "z.codec"
+        "z.codec",
+        "codec",
+        "default.codec"
       ],
       "checks": [
         {
@@ -242,63 +110,993 @@
             "advisory": true,
             "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
             "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
+            "requirement": "Codec options expect decode and encode callbacks.",
+            "fix": "Pass callable handlers for the two transformation directions."
           }
         }
       ]
     },
     {
-      "feature": "codecHandlers",
+      "feature": "lazyGetter",
       "kind": "call",
-      "from": "zod/v4",
+      "from": "zod",
       "names": [
-        "codec"
+        "z.lazy",
+        "lazy",
+        "default.lazy"
       ],
-      "checks": [
-        {
-          "argument": 2,
-          "fields": [
-            "decode",
-            "encode"
-          ],
-          "expect": "function",
-          "rule": {
-            "id": "ZOD-011",
-            "advisory": true,
-            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
-            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
-          }
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "ZOD-013",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2686-L2696",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/lazy.test.ts#L86-L94",
+          "requirement": "lazy expects a function returning a schema.",
+          "fix": "Wrap the schema reference in a callback."
         }
-      ]
+      }
     },
     {
-      "feature": "codecHandlers",
+      "feature": "lazyGetter",
       "kind": "call",
       "from": "zod/v4",
       "names": [
-        "default.codec"
+        "z.lazy",
+        "lazy",
+        "default.lazy"
       ],
-      "checks": [
-        {
-          "argument": 2,
-          "fields": [
-            "decode",
-            "encode"
-          ],
-          "expect": "function",
-          "rule": {
-            "id": "ZOD-012",
-            "advisory": true,
-            "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2581-L2595",
-            "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/codec.test.ts#L125-L139",
-            "requirement": "The codec options take a decode function and an encode function.",
-            "fix": "Supply callable decode and encode options for the two transformation directions."
-          }
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "ZOD-014",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2686-L2696",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/lazy.test.ts#L86-L94",
+          "requirement": "lazy expects a function returning a schema.",
+          "fix": "Wrap the schema reference in a callback."
         }
-      ]
+      }
+    },
+    {
+      "feature": "unionOptions",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.union",
+        "union",
+        "default.union"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-015",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/union.test.ts#L16-L27",
+          "requirement": "union expects an array of member schemas.",
+          "fix": "Pass the alternatives together in an array."
+        }
+      }
+    },
+    {
+      "feature": "unionOptions",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.union",
+        "union",
+        "default.union"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-016",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1785-L1794",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/union.test.ts#L16-L27",
+          "requirement": "union expects an array of member schemas.",
+          "fix": "Pass the alternatives together in an array."
+        }
+      }
+    },
+    {
+      "feature": "tupleItems",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.tuple",
+        "tuple",
+        "default.tuple"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-017",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/tuple.test.ts#L375-L385",
+          "requirement": "tuple expects an array of positional schemas.",
+          "fix": "Pass an array, including an empty array for an empty tuple."
+        }
+      }
+    },
+    {
+      "feature": "tupleItems",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.tuple",
+        "tuple",
+        "default.tuple"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-018",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1923-L1946",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/tuple.test.ts#L375-L385",
+          "requirement": "tuple expects an array of positional schemas.",
+          "fix": "Pass an array, including an empty array for an empty tuple."
+        }
+      }
+    },
+    {
+      "feature": "discriminatorArgument",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.discriminatedUnion",
+        "discriminatedUnion",
+        "default.discriminatedUnion"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-019",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
+          "requirement": "discriminatedUnion expects a discriminator key argument.",
+          "fix": "Supply the shared tag property name."
+        }
+      }
+    },
+    {
+      "feature": "discriminatorArgument",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.discriminatedUnion",
+        "discriminatedUnion",
+        "default.discriminatedUnion"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ZOD-020",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
+          "requirement": "discriminatedUnion expects a discriminator key argument.",
+          "fix": "Supply the shared tag property name."
+        }
+      }
+    },
+    {
+      "feature": "discriminatedOptions",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.discriminatedUnion",
+        "discriminatedUnion",
+        "default.discriminatedUnion"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-021",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
+          "requirement": "discriminatedUnion expects an array of alternatives.",
+          "fix": "Pass an array of tagged member schemas."
+        }
+      }
+    },
+    {
+      "feature": "discriminatedOptions",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.discriminatedUnion",
+        "discriminatedUnion",
+        "default.discriminatedUnion"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "array"
+        },
+        "rule": {
+          "id": "ZOD-022",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
+          "requirement": "discriminatedUnion expects an array of alternatives.",
+          "fix": "Pass an array of tagged member schemas."
+        }
+      }
+    },
+    {
+      "feature": "preprocessCallback",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.preprocess",
+        "preprocess",
+        "default.preprocess"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "ZOD-023",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/preprocess.test.ts#L4-L9",
+          "requirement": "preprocess expects a callable transform.",
+          "fix": "Pass a function that transforms the incoming value."
+        }
+      }
+    },
+    {
+      "feature": "preprocessCallback",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.preprocess",
+        "preprocess",
+        "default.preprocess"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "ZOD-024",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/preprocess.test.ts#L4-L9",
+          "requirement": "preprocess expects a callable transform.",
+          "fix": "Pass a function that transforms the incoming value."
+        }
+      }
+    },
+    {
+      "feature": "preprocessSchema",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.preprocess",
+        "preprocess",
+        "default.preprocess"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-025",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/preprocess.test.ts#L4-L9",
+          "requirement": "preprocess expects a target schema as its second argument.",
+          "fix": "Pass the schema that validates the transformed result."
+        }
+      }
+    },
+    {
+      "feature": "preprocessSchema",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.preprocess",
+        "preprocess",
+        "default.preprocess"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-026",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2928-L2937",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/preprocess.test.ts#L4-L9",
+          "requirement": "preprocess expects a target schema as its second argument.",
+          "fix": "Pass the schema that validates the transformed result."
+        }
+      }
+    },
+    {
+      "feature": "objectShape",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.object",
+        "object",
+        "default.object"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "ZOD-027",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/object.test.ts#L70-L84",
+          "requirement": "When supplied, the typed object shape is an object mapping property names to schemas.",
+          "fix": "Pass a property-to-schema object or omit the shape for an empty object schema."
+        }
+      }
+    },
+    {
+      "feature": "objectShape",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.object",
+        "object",
+        "default.object"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "ZOD-028",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1731-L1741",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/object.test.ts#L70-L84",
+          "requirement": "When supplied, the typed object shape is an object mapping property names to schemas.",
+          "fix": "Pass a property-to-schema object or omit the shape for an empty object schema."
+        }
+      }
+    },
+    {
+      "feature": "enumValues",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.enum",
+        "enum",
+        "default.enum"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-029",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2152-L2165",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/enum.test.ts#L4-L23",
+          "requirement": "enum expects an array or enum-like object containing the allowed values.",
+          "fix": "Supply either the values array or the enum-like object."
+        }
+      }
+    },
+    {
+      "feature": "enumValues",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.enum",
+        "enum",
+        "default.enum"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-030",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2152-L2165",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/enum.test.ts#L4-L23",
+          "requirement": "enum expects an array or enum-like object containing the allowed values.",
+          "fix": "Supply either the values array or the enum-like object."
+        }
+      }
+    },
+    {
+      "feature": "arrayElement",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.array",
+        "array",
+        "default.array"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-031",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1556-L1561",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/array.test.ts#L101-L105",
+          "requirement": "array expects an element schema.",
+          "fix": "Pass the schema for array elements."
+        }
+      }
+    },
+    {
+      "feature": "arrayElement",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.array",
+        "array",
+        "default.array"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-032",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1556-L1561",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/array.test.ts#L101-L105",
+          "requirement": "array expects an element schema.",
+          "fix": "Pass the schema for array elements."
+        }
+      }
+    },
+    {
+      "feature": "promiseInner",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.promise",
+        "promise",
+        "default.promise"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-033",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2713-L2719",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/promise.test.ts#L4-L26",
+          "requirement": "promise expects an inner schema.",
+          "fix": "Supply the schema for the resolved value or await before parsing with that schema."
+        }
+      }
+    },
+    {
+      "feature": "promiseInner",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.promise",
+        "promise",
+        "default.promise"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-034",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2713-L2719",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/promise.test.ts#L4-L26",
+          "requirement": "promise expects an inner schema.",
+          "fix": "Supply the schema for the resolved value or await before parsing with that schema."
+        }
+      }
+    },
+    {
+      "feature": "mapKey",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.map",
+        "map",
+        "default.map"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-035",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2044-L2054",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/map.test.ts#L4-L30",
+          "requirement": "map expects a key schema.",
+          "fix": "Pass the schema for map keys as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "mapKey",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.map",
+        "map",
+        "default.map"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-036",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2044-L2054",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/map.test.ts#L4-L30",
+          "requirement": "map expects a key schema.",
+          "fix": "Pass the schema for map keys as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "mapValue",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.map",
+        "map",
+        "default.map"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-037",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2044-L2054",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/map.test.ts#L4-L30",
+          "requirement": "map expects a value schema.",
+          "fix": "Pass the schema for map values as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "mapValue",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.map",
+        "map",
+        "default.map"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-038",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2044-L2054",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/map.test.ts#L4-L30",
+          "requirement": "map expects a value schema.",
+          "fix": "Pass the schema for map values as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "setValue",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.set",
+        "set",
+        "default.set"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-039",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2079-L2088",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/set.test.ts#L4-L22",
+          "requirement": "set expects a value schema.",
+          "fix": "Pass the schema for set members."
+        }
+      }
+    },
+    {
+      "feature": "setValue",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.set",
+        "set",
+        "default.set"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "ZOD-040",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2079-L2088",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/set.test.ts#L4-L22",
+          "requirement": "set expects a value schema.",
+          "fix": "Pass the schema for set members."
+        }
+      }
+    },
+    {
+      "feature": "legacyOptionalFactory",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.ostring",
+        "ostring",
+        "default.ostring",
+        "z.onumber",
+        "onumber",
+        "default.onumber",
+        "z.oboolean",
+        "oboolean",
+        "default.oboolean"
+      ],
+      "prohibit": {
+        "id": "ZOD-041",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L674-L676",
+        "requirement": "The optional shorthand factories ostring, onumber and oboolean were removed in Zod 4.",
+        "fix": "Call string(), number() or boolean() and then optional()."
+      }
+    },
+    {
+      "feature": "legacyOptionalFactory",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.ostring",
+        "ostring",
+        "default.ostring",
+        "z.onumber",
+        "onumber",
+        "default.onumber",
+        "z.oboolean",
+        "oboolean",
+        "default.oboolean"
+      ],
+      "prohibit": {
+        "id": "ZOD-042",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L674-L676",
+        "requirement": "The optional shorthand factories ostring, onumber and oboolean were removed in Zod 4.",
+        "fix": "Call string(), number() or boolean() and then optional()."
+      }
+    },
+    {
+      "feature": "removedScalarFactories",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "ZodString.create",
+        "ZodNumber.create",
+        "ZodBigInt.create",
+        "ZodBoolean.create",
+        "ZodDate.create",
+        "ZodSymbol.create",
+        "ZodUndefined.create",
+        "ZodNull.create",
+        "ZodAny.create",
+        "ZodUnknown.create",
+        "ZodNever.create",
+        "ZodVoid.create",
+        "ZodArray.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-043",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "removedScalarFactories",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "ZodString.create",
+        "ZodNumber.create",
+        "ZodBigInt.create",
+        "ZodBoolean.create",
+        "ZodDate.create",
+        "ZodSymbol.create",
+        "ZodUndefined.create",
+        "ZodNull.create",
+        "ZodAny.create",
+        "ZodUnknown.create",
+        "ZodNever.create",
+        "ZodVoid.create",
+        "ZodArray.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-044",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "removedCompositeFactories",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "ZodObject.create",
+        "ZodUnion.create",
+        "ZodDiscriminatedUnion.create",
+        "ZodIntersection.create",
+        "ZodTuple.create",
+        "ZodRecord.create",
+        "ZodMap.create",
+        "ZodSet.create",
+        "ZodFunction.create",
+        "ZodLazy.create",
+        "ZodLiteral.create",
+        "ZodEnum.create",
+        "ZodNativeEnum.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-051",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "removedCompositeFactories",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "ZodObject.create",
+        "ZodUnion.create",
+        "ZodDiscriminatedUnion.create",
+        "ZodIntersection.create",
+        "ZodTuple.create",
+        "ZodRecord.create",
+        "ZodMap.create",
+        "ZodSet.create",
+        "ZodFunction.create",
+        "ZodLazy.create",
+        "ZodLiteral.create",
+        "ZodEnum.create",
+        "ZodNativeEnum.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-052",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "removedWrapperFactories",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "ZodPromise.create",
+        "ZodEffects.create",
+        "ZodTransformer.create",
+        "ZodOptional.create",
+        "ZodNullable.create",
+        "ZodDefault.create",
+        "ZodCatch.create",
+        "ZodNaN.create",
+        "ZodPipeline.create",
+        "ZodReadonly.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-053",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "removedWrapperFactories",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "ZodPromise.create",
+        "ZodEffects.create",
+        "ZodTransformer.create",
+        "ZodOptional.create",
+        "ZodNullable.create",
+        "ZodDefault.create",
+        "ZodCatch.create",
+        "ZodNaN.create",
+        "ZodPipeline.create",
+        "ZodReadonly.create"
+      ],
+      "prohibit": {
+        "id": "ZOD-054",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L684-L690",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/string.test.ts#L15-L30",
+        "requirement": "Zod 4 removed public static schema create factories.",
+        "fix": "Use the corresponding top-level factory or migration replacement for the retired class."
+      }
+    },
+    {
+      "feature": "legacyEffectsConstructor",
+      "kind": "new",
+      "from": "zod",
+      "names": [
+        "ZodEffects",
+        "ZodTransformer"
+      ],
+      "prohibit": {
+        "id": "ZOD-045",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L824-L828",
+        "requirement": "The ZodEffects wrapper is absent in Zod 4, including its former ZodTransformer alias.",
+        "fix": "Use schema refinement or transformation methods."
+      }
+    },
+    {
+      "feature": "legacyEffectsConstructor",
+      "kind": "new",
+      "from": "zod/v4",
+      "names": [
+        "ZodEffects",
+        "ZodTransformer"
+      ],
+      "prohibit": {
+        "id": "ZOD-046",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L824-L828",
+        "requirement": "The ZodEffects wrapper is absent in Zod 4, including its former ZodTransformer alias.",
+        "fix": "Use schema refinement or transformation methods."
+      }
+    },
+    {
+      "feature": "legacyBrandedConstructor",
+      "kind": "new",
+      "from": "zod",
+      "names": [
+        "ZodBranded"
+      ],
+      "prohibit": {
+        "id": "ZOD-047",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L869-L871",
+        "requirement": "The dedicated ZodBranded class was removed in Zod 4.",
+        "fix": "Apply brand() to a schema."
+      }
+    },
+    {
+      "feature": "legacyBrandedConstructor",
+      "kind": "new",
+      "from": "zod/v4",
+      "names": [
+        "ZodBranded"
+      ],
+      "prohibit": {
+        "id": "ZOD-048",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L869-L871",
+        "requirement": "The dedicated ZodBranded class was removed in Zod 4.",
+        "fix": "Apply brand() to a schema."
+      }
+    },
+    {
+      "feature": "functionOptions",
+      "kind": "call",
+      "from": "zod",
+      "names": [
+        "z.function",
+        "function",
+        "default.function"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "ZOD-049",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L561-L574",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/function.test.ts#L6-L16",
+          "requirement": "If supplied, function factory options are an object describing the input and output schemas.",
+          "fix": "Pass input and output schemas in the function() configuration, or omit the optional options object."
+        }
+      }
+    },
+    {
+      "feature": "functionOptions",
+      "kind": "call",
+      "from": "zod/v4",
+      "names": [
+        "z.function",
+        "function",
+        "default.function"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "ZOD-050",
+          "advisory": true,
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L561-L574",
+          "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/function.test.ts#L6-L16",
+          "requirement": "If supplied, function factory options are an object describing the input and output schemas.",
+          "fix": "Pass input and output schemas in the function() configuration, or omit the optional options object."
+        }
+      }
     }
   ]
 }

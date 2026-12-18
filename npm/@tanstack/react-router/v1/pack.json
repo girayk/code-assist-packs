@@ -1,0 +1,278 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "tanstack-react-router",
+  "dependency": "@tanstack/react-router",
+  "version": "1.171.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/package.json#L1-L10",
+    "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/package.json#L1-L10",
+    "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/index.tsx#L251-L262",
+    "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/route.tsx#L354-L374"
+  ],
+  "selectors": [
+    {
+      "feature": "routePathParent",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRoute"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": ["getParentRoute"],
+          "whenTruthy": ["path"]
+        },
+        "rule": {
+          "id": "TQ-ROUTER-001",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouteOptionsType.md#L10-L22",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L183-L205",
+          "requirement": "A createRoute call with a path requires a getParentRoute function.",
+          "fix": "Set getParentRoute to a function that returns this route's parent."
+        }
+      }
+    },
+    {
+      "feature": "routeIdParent",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRoute"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": ["getParentRoute"],
+          "whenTruthy": ["id"]
+        },
+        "rule": {
+          "id": "TQ-ROUTER-002",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouteOptionsType.md#L10-L28",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/issue-5778-router-provider-context-preload.test.tsx#L45-L105",
+          "requirement": "A createRoute call with an id requires a getParentRoute function.",
+          "fix": "Set getParentRoute to a function that returns this layout route's parent."
+        }
+      }
+    },
+    {
+      "feature": "routePathOrId",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRoute"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exclusiveTruthy",
+          "fields": ["id", "path"]
+        },
+        "rule": {
+          "id": "TQ-ROUTER-003",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/routing/code-based-routing.md#L452-L461",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/issue-5778-router-provider-context-preload.test.tsx#L45-L105",
+          "requirement": "A createRoute call should supply at most one truthy value among id and path.",
+          "fix": "Keep path for a URL segment or keep id for a pathless layout."
+        }
+      }
+    },
+    {
+      "feature": "routerRouteTree",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRouter"],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": ["routeTree"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-ROUTER-004",
+            "advisory": true,
+            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouterOptionsType.md#L10-L16",
+            "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L196-L205",
+            "requirement": "createRouter requires a routeTree option for a configured router.",
+            "fix": "Pass the generated or code-based route tree when creating the router."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routerProviderRouter",
+      "kind": "jsx",
+      "from": "@tanstack/react-router",
+      "names": ["RouterProvider", "RouterContextProvider"],
+      "checks": [
+        {
+          "fields": ["router"],
+          "expect": "present",
+          "rule": {
+            "id": "TQ-ROUTER-005",
+            "advisory": true,
+            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/RouterProvider.tsx#L61-L86",
+            "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L196-L205",
+            "requirement": "Router providers expect a router prop.",
+            "fix": "Pass the router instance to the provider."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routeIdArgument",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["getRouteApi", "createLazyRoute"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-006",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/getRouteApiFunction.md#L8-L16",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L30-L49",
+          "requirement": "Route APIs and lazy route factories expect a non-empty route ID.",
+          "fix": "Pass the ID of the route that the API or lazy factory should target."
+        }
+      }
+    },
+    {
+      "feature": "linkHost",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createLink"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-007",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/link.tsx#L810-L827",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/link.test.tsx#L5795-L5819",
+          "requirement": "createLink takes a host component argument.",
+          "fix": "Pass the underlying React component or intrinsic tag to wrap."
+        }
+      }
+    },
+    {
+      "feature": "redirectOptions",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["redirect"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-008",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/redirectFunction.md#L8-L18",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/redirect.test.tsx#L352-L411",
+          "requirement": "redirect requires an options object.",
+          "fix": "Pass an object with the internal or external redirect options."
+        }
+      }
+    },
+    {
+      "feature": "notFoundOptions",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["notFound"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TQ-ROUTER-009",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/notFoundFunction.md#L8-L18",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/tests/load.test.ts#L1571-L1594",
+          "requirement": "When supplied, notFound options should be an object.",
+          "fix": "Pass a not-found options object or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "routerOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRouter"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-010",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/createRouterFunction.md#L6-L16",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L196-L205",
+          "requirement": "createRouter requires an options object.",
+          "fix": "Pass one router options object, including the route tree for an initialized router."
+        }
+      }
+    },
+    {
+      "feature": "codeRouteOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRoute"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-011",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/createRouteFunction.md#L6-L16",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L183-L205",
+          "requirement": "createRoute requires an options object for a code-based route.",
+          "fix": "Pass the route options, including its parent callback and a path or layout ID."
+        }
+      }
+    },
+    {
+      "feature": "routeMaskOptions",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["createRouteMask"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-012",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/createRouteMaskFunction.md#L6-L16",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/link.test.tsx#L4084-L4108",
+          "requirement": "createRouteMask expects a route mask options object.",
+          "fix": "Pass the route tree and the mask definition in a single object."
+        }
+      }
+    },
+    {
+      "feature": "lazyComponentImporter",
+      "kind": "call",
+      "from": "@tanstack/react-router",
+      "names": ["lazyRouteComponent"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "TQ-ROUTER-013",
+          "advisory": true,
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/lazyRouteComponent.tsx#L16-L35",
+          "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/component-preload-retry.test.tsx#L18-L37",
+          "requirement": "lazyRouteComponent expects an importer callback.",
+          "fix": "Pass a callback that loads the component module."
+        }
+      }
+    }
+  ]
+}
