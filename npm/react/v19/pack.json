@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "react",
+  "dependency": "react",
+  "version": "19.3.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/package.json#L1-L10",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/index.js#L27-L77",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L302-L307"
+  ],
+  "selectors": [
+    {
+      "feature": "elementType",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "createElement",
+        "default.createElement"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-001",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L610-L624",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/__tests__/ReactElementValidator-test.internal.js#L253-L345",
+          "requirement": "createElement requires a supplied element type.",
+          "fix": "Pass a host element name or a React component as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "cloneElementInput",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "cloneElement",
+        "default.cloneElement"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-002",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/jsx/ReactJSXElement.js#L769-L775",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/__tests__/ReactElementClone-test.js#L383-L395",
+          "requirement": "cloneElement requires a supplied React element.",
+          "fix": "Pass an element produced by JSX or createElement as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "memoComponent",
+      "kind": "call",
+      "from": "react",
+      "names": [
+        "memo",
+        "default.memo"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-003",
+          "advisory": true,
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactMemo.js#L12-L29",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/__tests__/ReactMemo-test.js#L376-L390",
+          "requirement": "memo expects a supplied component.",
+          "fix": "Pass a component as the first argument to memo."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "react-dom",
+  "dependency": "react-dom",
+  "version": "19.3.1",
+  "requires": {},
+  "evidence": [
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/package.json#L1-L24",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/index.js#L10-L26",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/client.js#L10",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom-bindings/src/client/ReactDOMContainer.js#L19-L29",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L310-L315",
+    "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L395-L401"
+  ],
+  "selectors": [
+    {
+      "feature": "rootContainer",
+      "kind": "call",
+      "from": "react-dom/client",
+      "names": [
+        "createRoot",
+        "default.createRoot"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-DOM-001",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L171-L179",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L194-L198",
+          "requirement": "createRoot requires a supplied DOM container.",
+          "fix": "Pass the DOM element that should host the root, or another supported DOM container."
+        }
+      }
+    },
+    {
+      "feature": "hydrationContainer",
+      "kind": "call",
+      "from": "react-dom/client",
+      "names": [
+        "hydrateRoot",
+        "default.hydrateRoot"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-DOM-002",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L276-L294",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMRoot-test.js#L380-L393",
+          "requirement": "hydrateRoot requires a supplied DOM container.",
+          "fix": "Pass the DOM container holding the server-rendered content as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "portalContainer",
+      "kind": "call",
+      "from": "react-dom",
+      "names": [
+        "createPortal",
+        "default.createPortal"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "REACT-DOM-003",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOM.js#L57-L69",
+          "test": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/__tests__/ReactDOMFiber-test.js#L949-L956",
+          "requirement": "createPortal requires a supplied DOM container as its second argument.",
+          "fix": "Pass a DOM container as the second argument to createPortal."
+        }
+      }
+    }
+  ]
+}
