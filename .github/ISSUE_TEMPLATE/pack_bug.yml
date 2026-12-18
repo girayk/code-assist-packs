@@ -1,0 +1,18 @@
+name: Pack bug / false positive
+description: Report an incorrect rule, broken permalink, or false positive in an existing pack.
+labels: ["bug"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Pack name, version & rule ID
+      placeholder: "e.g. zod@4.6.7, ZOD-001"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong?
+      description: Include a small synthetic snippet (no private code or secrets) and a link to the official upstream docs or test if available.
+    validations:
+      required: true

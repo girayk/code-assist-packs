@@ -1,0 +1,18 @@
+name: Pack request
+description: Request a new framework or library pack (or a newer pinned release).
+labels: ["enhancement"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: npm package name & version
+      placeholder: "e.g. express@5.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: High-value contracts or removed APIs
+      description: List specific runtime rejections, required arguments, or removed APIs with links to official docs or upstream tests.
+    validations:
+      required: true
