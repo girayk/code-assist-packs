@@ -1,5 +1,7 @@
 # pg
 
-The [pack](../pack.json) pins [pg](https://registry.npmjs.org/pg/8.23.1). It checks the query entry points of `Client` and `Pool` for a missing query argument, a non-callable callback and runtime interpolation in the query text, and it checks the declared Node.js engine range.
+The [pack](../pack.json) pins [pg](https://registry.npmjs.org/pg/8.23.1) — the `pg` driver plus the bundled `pg-pool` pool. It blocks the construction-time throws that `pg` 8.23.1 performs for `sslnegotiation` (an unrecognized value, and `direct` without SSL) and the removed module-level `pg.connect()` / `pg.end()` singleton API, requires a query argument, a callable query callback and a values array or callback on `Client.query` and `Pool.query`, reports interpolated query text, the `escapeIdentifier` argument, a query config without `text`, unawaited `query` / `connect` / `end` promises, a function passed as `pool.query` text and a checked-out client that is never released as advisory, and declares `engines.node >=16.0.0`.
 
-The [evidence](evidence.md) records the upstream implementation and assertion, synthetic examples and the connection lifecycle contracts the current engine cannot express.
+The pack also carries 25 `bestPractices` across five topics (core, pools and client release, parameterized queries and SQL, transactions and errors, timeouts, SSL and types).
+
+The [evidence](evidence.md) records the pinned upstream lines, the paired rejection tests, the synthetic examples and the deliberate zero-false-positive omissions. The [SDK contracts](sdk-contracts.md) inventory 40 runtime contracts of the 8.23.1 API.

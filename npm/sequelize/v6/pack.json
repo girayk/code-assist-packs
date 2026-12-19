@@ -1,0 +1,1008 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "sequelize",
+  "dependency": "sequelize",
+  "version": "6.37.8",
+  "requires": {},
+  "evidence": [
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/package.json#L41-L43",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L185-L258",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L262-L297",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L299-L309",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L339-L366",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L371-L376",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L540-L619",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1178-L1211",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1485-L1487",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/utils/deprecations.ts#L5-L7",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.d.ts#L1259-L1278",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.d.ts#L1426-L1428",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.d.ts#L1482-L1486",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L55-L58",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L81-L84",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L958-L1004",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L3033-L3035",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/sequelize/query.test.js#L450-L479",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/configuration.test.js#L72-L76",
+    "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/model.test.js#L1400-L1406"
+  ],
+  "selectors": [
+    {
+      "feature": "queryNoInterpolatedSql",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "query"
+      ],
+      "argumentContract": {
+        "member": "query",
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
+        "rule": {
+          "id": "SEQUELIZE-002",
+          "advisory": true,
+          "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619",
+          "requirement": "sequelize.query() sends the SQL text to the database as given: only values that arrive through options.replacements or options.bind are escaped. Runtime values interpolated into the string reach the server verbatim.",
+          "fix": "Use bind or replacements instead of interpolation, for example sequelize.query('SELECT * FROM users WHERE id = $1', { bind: [id] })."
+        }
+      }
+    },
+    {
+      "feature": "queryAwait",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "query"
+      ],
+      "requireAwait": {
+        "id": "SEQUELIZE-003",
+        "advisory": true,
+        "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L535-L540",
+        "requirement": "sequelize.query() is an async method with no callback form in v6; a bare call leaves the rejection unhandled and the connection is only released when the promise settles.",
+        "fix": "Await, return or assign the promise: const [rows] = await sequelize.query('SELECT 1')."
+      }
+    },
+    {
+      "feature": "transactionAwait",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "transaction"
+      ],
+      "requireAwait": {
+        "id": "SEQUELIZE-004",
+        "advisory": true,
+        "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1178-L1189",
+        "requirement": "sequelize.transaction() always returns a promise: with a callback it settles after the commit or rollback, without one it resolves to the Transaction you must commit or roll back yourself.",
+        "fix": "Await the call: const t = await sequelize.transaction(); ... or await sequelize.transaction(async t => { ... })."
+      }
+    },
+    {
+      "feature": "deprecatedOperatorsAliases",
+      "kind": "new",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "operatorsAliases"
+          ],
+          "expect": "absent",
+          "objectOnly": true,
+          "rule": {
+            "id": "SEQUELIZE-005",
+            "advisory": true,
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L371-L376",
+            "requirement": "options.operatorsAliases is deprecated in v6: a plain object triggers deprecation SEQUELIZE0003 (string based operators) and a boolean triggers SEQUELIZE0004 (a no-op since v5). Operators are referenced with Sequelize.Op symbols.",
+            "fix": "Remove operatorsAliases from the constructor options and write operators with Sequelize.Op, for example where: { age: { [Op.gt]: 6 } }."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "literalNoInterpolatedSql",
+      "kind": "call",
+      "from": "sequelize",
+      "names": [
+        "Sequelize.literal",
+        "literal",
+        "default.literal"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString"
+        },
+        "rule": {
+          "id": "SEQUELIZE-006",
+          "advisory": true,
+          "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061",
+          "requirement": "Sequelize.literal() wraps its argument in a value that is not escaped, so the string is emitted into the SQL text verbatim; interpolating runtime input into it is a SQL injection sink.",
+          "fix": "Pass a constant fragment to literal() and bind runtime values, for example where: { id } or Sequelize.where(Sequelize.col('id'), Op.eq, id)."
+        }
+      }
+    },
+    {
+      "feature": "queryReplacementsBindExclusive",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "query"
+      ],
+      "checks": [
+        {
+          "member": "query",
+          "argument": 1,
+          "fields": [
+            "bind"
+          ],
+          "expect": "falsy",
+          "objectOnly": true,
+          "when": {
+            "field": "replacements",
+            "truthy": true
+          },
+          "rule": {
+            "id": "SEQUELIZE-007",
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L607-L609",
+            "test": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/sequelize/query.test.js#L461-L464",
+            "requirement": "sequelize.query() throws \"Both `replacements` and `bind` cannot be set at the same time\" when one call supplies both; the docs state that a query can have either bind parameters or replacements.",
+            "fix": "Drop one of the two: replacements (?) or :name for escaped inline values, or bind ($1) for out-of-band parameters."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "queryObjectValuesReplacementsExclusive",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "query"
+      ],
+      "checks": [
+        {
+          "member": "query",
+          "argument": 1,
+          "fields": [
+            "replacements"
+          ],
+          "expect": "absent",
+          "objectOnly": true,
+          "whenArg": {
+            "argument": 0,
+            "field": "values",
+            "present": true
+          },
+          "rule": {
+            "id": "SEQUELIZE-008",
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L585-L591",
+            "test": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/sequelize/query.test.js#L451-L454",
+            "requirement": "sequelize.query({ query, values }, { replacements }) throws \"Both `sql.values` and `options.replacements` cannot be set at the same time\".",
+            "fix": "Keep the values in one place: either the sql object's values array or options.replacements, not both."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "unsupportedDialect",
+      "kind": "new",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "dialect"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "mssql",
+            "mariadb",
+            "mysql",
+            "oracle",
+            "postgres",
+            "postgresql",
+            "sqlite",
+            "db2",
+            "snowflake"
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "SEQUELIZE-009",
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L339-L366",
+            "test": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/configuration.test.js#L72-L76",
+            "requirement": "The constructor throws \"The dialect <name> is not supported. Supported dialects: mssql, mariadb, mysql, oracle, postgres, db2 and sqlite.\" for an unknown dialect value (postgresql is normalised to postgres, snowflake is also dispatched by the switch).",
+            "fix": "Use one of mssql, mariadb, mysql, oracle, postgres, postgresql, sqlite, db2 or snowflake as the dialect."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sqliteCustomTimezone",
+      "kind": "new",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "timezone"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "+00:00"
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "whenArg": {
+            "argument": 0,
+            "field": "dialect",
+            "equals": "sqlite"
+          },
+          "rule": {
+            "id": "SEQUELIZE-010",
+            "advisory": true,
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L307-L309",
+            "requirement": "A sqlite instance whose timezone is anything other than the default '+00:00' throws \"Setting a custom timezone is not supported by SQLite, dates are always returned as UTC. Please remove the custom timezone parameter.\"",
+            "fix": "Remove the timezone option for the sqlite dialect, or set it to '+00:00'."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedSequelizeImport",
+      "kind": "instance",
+      "from": "sequelize",
+      "names": [
+        "Sequelize",
+        "default"
+      ],
+      "members": [
+        "import"
+      ],
+      "prohibit": {
+        "id": "SEQUELIZE-011",
+        "source": "https://sequelize.org/docs/v6/other-topics/upgrade/",
+        "requirement": "sequelize.import() was removed in v6: the upgrade guide lists it under breaking changes and points CLI users at sequelize-cli@6.",
+        "fix": "Replace sequelize.import('./models/user') with an explicit import of the model module and Model.init(..., { sequelize })."
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=10.0.0",
+          "rule": {
+            "id": "SEQUELIZE-001",
+            "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/package.json#L41-L43",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of sequelize (>=10.0.0).",
+            "fix": "Set engines.node to a range that allows Node.js 10.0.0 or newer, or select a sequelize release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "SEQUELIZE-BP-001",
+      "topic": "core",
+      "title": "Choose the constructor overload that matches your configuration and always resolve a dialect",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Constructing the client from a connection URL, from discrete credentials, or from an options object",
+      "guidance": "v6 accepts four shapes: new Sequelize(uri), new Sequelize(uri, options), new Sequelize(database, username, password, options) and new Sequelize(options). Only the URI form derives the dialect from the URL scheme (postgresql is normalised to postgres); the four-argument form throws \"Dialect needs to be explicitly supplied as of v4.0.0\" unless the options object carries dialect. An unknown dialect name throws at construction. Pick one shape per project, pass dialect explicitly whenever your configuration object is assembled from environment variables, and load credentials from the environment rather than literals.",
+      "avoid": "new Sequelize(database, username, password) with no dialect, or a dialect string that is not a supported name",
+      "prefer": "new Sequelize(uri) / new Sequelize(uri, options) or new Sequelize({ dialect, host, database, ... })",
+      "checklist": [
+        "dialect comes from the URL scheme or from an explicit option",
+        "the four-argument form always passes dialect in the options object",
+        "credentials come from the environment"
+      ],
+      "example": "import { Sequelize } from 'sequelize';\n\n// URI form: the dialect comes from the URL scheme\nconst fromUrl = new Sequelize(process.env.DATABASE_URL!);\n\n// Options form: dialect is explicit\nconst fromOptions = new Sequelize({\n  dialect: 'postgres',\n  host: process.env.PGHOST,\n  database: process.env.PGDATABASE,\n  username: process.env.PGUSER,\n  password: process.env.PGPASSWORD,\n  logging: false,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L185-L258",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L299-L301",
+        "https://sequelize.org/docs/v6/getting-started/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-002",
+      "topic": "core",
+      "title": "Enable CLS with cls-hooked and Sequelize.useCLS(namespace) instead of threading transactions by hand",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "You want every query inside a transaction callback to receive the transaction automatically",
+      "guidance": "v6 has no built-in CLS: the upgrade guide says to use cls-hooked. Create a namespace, hand it to the static Sequelize.useCLS(namespace) before constructing your instances, and Sequelize stores the transaction on that namespace whenever a transaction is created. The method validates its argument and throws \"Must provide CLS namespace\" when ns.bind or ns.run is missing. Because useCLS writes to the constructor, CLS is all-or-nothing for every instance in the process. When a query must run outside the ambient transaction, pass { transaction: null } explicitly.",
+      "avoid": "threading { transaction: t } through every helper while a CLS namespace is also active, or calling useCLS after instances exist",
+      "prefer": "const namespace = cls.createNamespace('app'); Sequelize.useCLS(namespace); before new Sequelize(...)",
+      "checklist": [
+        "cls-hooked installed and a namespace created",
+        "Sequelize.useCLS(namespace) called before constructing instances",
+        "{ transaction: null } used to opt a query out of the ambient transaction"
+      ],
+      "example": "import cls from 'cls-hooked';\nimport { Sequelize } from 'sequelize';\n\nconst namespace = cls.createNamespace('app');\nSequelize.useCLS(namespace);\n\nexport const sequelize = new Sequelize(process.env.DATABASE_URL!);",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
+      "sources": [
+        "https://sequelize.org/docs/v6/other-topics/upgrade/",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1223-L1232"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-003",
+      "topic": "core",
+      "title": "Set logging to false or to a logging function; logging: true takes the deprecated branch",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Configuring the constructor for a server that must not print every SQL statement to stdout",
+      "guidance": "logging defaults to console.log. Passing logging: true is explicitly deprecated: the constructor calls deprecations.noTrueLogging() (node prints \"The logging-option should be either a function or false. Default: console.log\" with code SEQUELIZE0002) and then resets logging to console.log. Give a real sink instead - false in production, or a function that receives the generated SQL; add benchmark: true if you also want the execution time as the second argument of that function.",
+      "avoid": "new Sequelize({ dialect, logging: true })",
+      "prefer": "logging: false in production, or logging: (sql, timingMs) => logger.debug({ sql, timingMs })",
+      "checklist": [
+        "no logging: true anywhere in the code base",
+        "logging: false or a function sink in production",
+        "benchmark: true when query timings are needed"
+      ],
+      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({\n  dialect: 'postgres',\n  logging: (sql, timingMs) => logger.debug({ sql, timingMs }),\n  benchmark: true,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L311-L315",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/utils/deprecations.ts#L5",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L272-L274"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-004",
+      "topic": "core",
+      "title": "Keep quoteIdentifiers and standardConformingStrings at their safe defaults on PostgreSQL",
+      "appliesTo": "sequelize 6.x (postgres)",
+      "severity": "must",
+      "when": "Passing PostgreSQL-specific options to the Sequelize constructor",
+      "guidance": "quoteIdentifiers defaults to true; the constructor JSDoc warns that setting it to false makes table and attribute names case-insensitive on Postgres and skips double-quoting them. standardConformingStrings defaults to true and the JSDoc warns that setting it to false \"may expose vulnerabilities\". Both flags only relax the SQL that Sequelize generates for you, so leave them alone unless a legacy schema forces the issue - and if you really must disable quoting, never concatenate identifiers into raw SQL anywhere in the code base.",
+      "avoid": "new Sequelize({ dialect: 'postgres', quoteIdentifiers: false, standardConformingStrings: false })",
+      "prefer": "keep both flags at their true defaults and control naming with define: { underscored: true } or explicit tableName",
+      "checklist": [
+        "quoteIdentifiers left at true",
+        "standardConformingStrings left at true",
+        "naming handled by define options or explicit tableName instead of relaxing quoting"
+      ],
+      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({\n  dialect: 'postgres',\n  define: { underscored: true, freezeTableName: false },\n  // quoteIdentifiers and standardConformingStrings keep their safe defaults (true)\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L158-L173",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L272",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L280"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-005",
+      "topic": "core",
+      "title": "Do not set a custom timezone when the dialect is sqlite",
+      "appliesTo": "sequelize 6.x (sqlite)",
+      "severity": "must",
+      "when": "Configuring the sqlite dialect, including ':memory:' test databases",
+      "guidance": "The constructor throws for a sqlite instance whose timezone differs from the '+00:00' default: \"Setting a custom timezone is not supported by SQLite, dates are always returned as UTC. Please remove the custom timezone parameter.\" Because the constructor spreads your options over its defaults, passing timezone: undefined for sqlite also overrides the '+00:00' default and throws, so build the options object per dialect instead of spreading a shared undefined. Keep '+00:00' for sqlite and convert in the application layer if you need a local presentation.",
+      "avoid": "new Sequelize({ dialect: 'sqlite', storage: ':memory:', timezone: '+07:00' })",
+      "prefer": "omit the timezone option for sqlite (the default is '+00:00') and only set it for server dialects",
+      "checklist": [
+        "no timezone option on a sqlite instance",
+        "shared configuration computes timezone per dialect",
+        "timezone: undefined is never spread over the defaults"
+      ],
+      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize =\n  process.env.DIALECT === 'sqlite'\n    ? new Sequelize({ dialect: 'sqlite', storage: ':memory:', logging: false })\n    : new Sequelize({ dialect: 'postgres', host: process.env.PGHOST, timezone: '+00:00', logging: false });",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L307-L309",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L271"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-006",
+      "topic": "core",
+      "title": "Target Node.js 10+ and native promises: v6 removed Bluebird, Sequelize.Promise and sequelize.import",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Upgrading a sequelize v5 code base or declaring the runtime of a new service",
+      "guidance": "The published package declares engines.node \">=10.0.0\" and the v6 upgrade guide records the break: Bluebird was removed and the public API now returns native promises, Sequelize.Promise is no longer available, and sequelize.import was removed (CLI users should move to sequelize-cli@6 and load models with Model.init or sequelize.define). Code that chains Bluebird-only helpers (.spread(), .tap(), Promise.map) or awaits Sequelize.Promise methods must be rewritten with async/await, and modules loaded through sequelize.import('./models/user') must become explicit imports.",
+      "avoid": "Sequelize.Promise.map(...) and sequelize.import('./models/user')",
+      "prefer": "native promises with async/await and explicit model imports registered with Model.init",
+      "checklist": [
+        "engines.node allows Node.js 10 or newer",
+        "no Sequelize.Promise or Bluebird-only helpers left",
+        "no sequelize.import(...) calls left"
+      ],
+      "example": "{\n  \"name\": \"app\",\n  \"engines\": { \"node\": \">=18.0.0\" },\n  \"dependencies\": { \"sequelize\": \"^6.37.8\" }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/package.json#L41-L43",
+      "sources": [
+        "https://sequelize.org/docs/v6/other-topics/upgrade/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-007",
+      "topic": "core",
+      "title": "Register every model on the same Sequelize instance: one instance means one model registry",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Splitting model definitions across files in a larger application",
+      "guidance": "The constructor creates this.models = {} and a ModelManager bound to that instance, and Model.init binds a class to the instance you pass in options.sequelize (it throws \"No Sequelize instance passed\" when you forget it). Models registered on a different instance live in a different registry, so sequelize.models[name], sequelize.isDefined(name) and associations resolved through the manager will not see them. Export one instance from a single module and import it in every model file.",
+      "avoid": "a second new Sequelize(...) hidden in a model file or a repository module",
+      "prefer": "one exported instance (for example db.ts) imported by every model module and passed as options.sequelize",
+      "checklist": [
+        "exactly one module constructs the instance",
+        "every Model.init / sequelize.define call receives that instance",
+        "sequelize.models contains all models at boot"
+      ],
+      "example": "// db.ts\nexport const sequelize = new Sequelize({ dialect: 'postgres' });\n\n// models/user.ts\nimport { Model, DataTypes } from 'sequelize';\nimport { sequelize } from '../db';\n\nexport class User extends Model {}\nUser.init({ email: { type: DataTypes.STRING, allowNull: false } }, { sequelize, modelName: 'User' });",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L383-L386",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L958-L961"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-008",
+      "topic": "models-and-associations",
+      "title": "Initialize models with Model.init(attributes, { sequelize, modelName }) after the class body",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Defining a model class for an existing table",
+      "guidance": "A model is a class extending Model plus a static init(attributes, options) call: init requires options.sequelize (it throws \"No Sequelize instance passed\" otherwise), takes the class name as modelName when you omit it, merges the constructor's define options, and then freezes the attribute table. Call it once, after the class body, and export the initialized class. sequelize.define(name, attributes, options) is the equivalent shortcut when you do not need to subclass. With TypeScript, declare the attributes with InferAttributes/InferCreationAttributes and CreationOptional so init stays type-checked.",
+      "avoid": "calling Model.init inside a constructor or before the class body, or forgetting options.sequelize",
+      "prefer": "class User extends Model {} then User.init({ ... }, { sequelize, modelName: 'User', tableName: 'users' })",
+      "checklist": [
+        "options.sequelize passed to Model.init",
+        "modelName (or the class name) matches every association reference",
+        "init called once, after the class body",
+        "TypeScript attributes declared with InferAttributes/CreationOptional"
+      ],
+      "example": "import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize';\nimport { sequelize } from './db';\n\nexport class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {\n  declare id: CreationOptional<number>;\n  declare email: string;\n}\n\nUser.init(\n  {\n    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n    email: { type: DataTypes.STRING, allowNull: false, unique: true },\n  },\n  { sequelize, modelName: 'User', tableName: 'users' },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L958-L1004",
+      "sources": [
+        "https://sequelize.org/docs/v6/core-concepts/model-basics/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-009",
+      "topic": "models-and-associations",
+      "title": "Choose the table name explicitly: tableName, freezeTableName or underscored",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "The database schema predates the models or must be shared with other services",
+      "guidance": "When options.tableName is absent, the table name is derived from the model name: freezeTableName keeps the model name verbatim, otherwise the name is pluralised and (with underscored) snake-cased. Because migrations create the same table, pick one strategy for the whole project and repeat it - either an explicit tableName on every model, freezeTableName: true, or a constructor define block that every model inherits. Mixing strategies is how a model silently points at a table that does not exist.",
+      "avoid": "letting some models pluralise, some freeze the name and a third set tableName",
+      "prefer": "an explicit tableName on every model, or freezeTableName/underscored set once in the constructor define options",
+      "checklist": [
+        "one naming strategy across all models",
+        "tableName matches the table created by the migrations",
+        "snake_case schemas handled with underscored instead of renaming attributes"
+      ],
+      "example": "Order.init(\n  { /* attributes */ },\n  { sequelize, modelName: 'Order', tableName: 'orders', underscored: true },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L945",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L1016-L1021",
+        "https://sequelize.org/docs/v6/core-concepts/model-basics/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-010",
+      "topic": "models-and-associations",
+      "title": "Decide the timestamp columns up front: timestamps, createdAt/updatedAt, underscored, paranoid",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Modelling a table that does not have created_at/updated_at or uses soft deletes",
+      "guidance": "The init defaults give every model timestamps: true, underscored: false and paranoid: false, which adds createdAt and updatedAt columns. Pass timestamps: false for tables that have neither, override the column names with the createdAt/updatedAt/deletedAt options (each accepts a string, or false to disable that column), add paranoid: true only when you really want soft deletes, and set underscored: true when the underlying schema is snake_case instead of renaming every attribute.",
+      "avoid": "timestamps on a legacy table that has no timestamp columns (every insert then fails), or renaming createdAt per model",
+      "prefer": "explicit timestamps/underscored/paranoid on the model (or in the constructor define options)",
+      "checklist": [
+        "timestamps matches the real columns",
+        "column names overridden with createdAt/updatedAt when needed",
+        "paranoid only for genuine soft deletes",
+        "underscored used for snake_case schemas"
+      ],
+      "example": "Order.init(\n  { /* attributes */ },\n  {\n    sequelize,\n    modelName: 'Order',\n    tableName: 'orders',\n    underscored: true, // created_at / updated_at\n    timestamps: true,\n    paranoid: true, // adds deleted_at and turns destroy() into a soft delete\n  },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L942-L944",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L990-L995",
+        "https://sequelize.org/docs/v6/core-concepts/model-basics/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-011",
+      "topic": "models-and-associations",
+      "title": "Declare associations in one module and set onDelete/onUpdate (or foreignKeyConstraint) explicitly",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Defining hasOne, belongsTo, hasMany or belongsToMany between models",
+      "guidance": "Foreign key constraints are opt-in: src/associations/helpers.js only attaches references/onDelete/onUpdate to the generated foreign key column when the association sets foreignKeyConstraint, onDelete or onUpdate - otherwise the column is created without any database-level constraint. The docs add that the foreign key name is inferred from the model name (Foo.hasOne(Bar) creates fooId), that the one-to-one defaults are SET NULL for ON DELETE and CASCADE for ON UPDATE, that the choices are RESTRICT, CASCADE, NO ACTION, SET DEFAULT and SET NULL, and that the generated constraint changes when you flip allowNull. State foreignKey, as and onDelete/onUpdate on every association, mirror them in the migration, and define both sides so include uses the same alias.",
+      "avoid": "associations with no foreignKeyConstraint/onDelete/onUpdate (no FK constraint is created), or implicit names",
+      "prefer": "explicit foreignKey, as, onDelete and onUpdate on both sides of the association",
+      "checklist": [
+        "foreignKeyConstraint/onDelete/onUpdate declared where the database must enforce the relation",
+        "foreignKey and as named explicitly",
+        "migration emits the same FK and actions"
+      ],
+      "example": "User.hasMany(Post, { as: 'posts', foreignKey: 'authorId', onDelete: 'CASCADE', onUpdate: 'CASCADE' });\nPost.belongsTo(User, { as: 'author', foreignKey: 'authorId' });",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/associations/helpers.js#L14-L34",
+      "sources": [
+        "https://sequelize.org/docs/v6/core-concepts/assocs/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-012",
+      "topic": "models-and-associations",
+      "title": "Treat model attributes as immutable: Sequelize does not detect deep mutations",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Mutating an object or array attribute (JSON, ARRAY) on a model instance before saving",
+      "guidance": "changed() compares the current values against the snapshot taken when the instance was loaded, so mutating a nested value in place is invisible to save(): the upgrade guide shows instance.jsonField.jsonProperty = 12345 leaving changed() === false. Assign a new value (instance.jsonField = { ...instance.jsonField, jsonProperty: 12345 }) so the difference is detected, or force the attribute dirty with instance.changed('jsonField', true) before save(). The same rule applies to arrays: build a new array instead of pushing.",
+      "avoid": "instance.jsonField.jsonProperty = 12345; await instance.save(); (no UPDATE is emitted)",
+      "prefer": "instance.jsonField = { ...instance.jsonField, jsonProperty: 12345 } or instance.changed('jsonField', true)",
+      "checklist": [
+        "nested attributes replaced, never mutated in place",
+        "changed() checked when a save seems to be a no-op",
+        "instance.changed('field', true) used as the explicit escape hatch"
+      ],
+      "example": "const instance = await MyModel.findOne();\ninstance.settings = { ...instance.settings, theme: 'dark' };\nconsole.log(instance.changed()); // true\nawait instance.save();",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/upgrade/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L3895-L3917"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-013",
+      "topic": "models-and-associations",
+      "title": "Handle the v6 return shapes of upsert(), bulkCreate() and returning",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Upgrading from v5, or writing code that destructures upsert()/bulkCreate() results",
+      "guidance": "Three v6 contracts break v5 code. Model.upsert() resolves to an array of two elements: the record and a boolean telling whether it was created - except on Postgres and SQLite, which cannot detect this and always return null. Model.bulkCreate() rejects with Sequelize.AggregateError instead of Bluebird's aggregate error (the individual errors are under errors). And returning: true no longer returns attributes that are not defined on the model; the upgrade guide points at returning: ['*'] for the old behaviour.",
+      "avoid": "const user = await User.upsert(values) and assuming one record, or returning: true expecting unknown columns",
+      "prefer": "const [record, created] = await User.upsert(values) and tolerate created === null on Postgres/SQLite",
+      "checklist": [
+        "upsert() result destructured as [record, created]",
+        "created === null handled for Postgres/SQLite",
+        "bulkCreate() failures caught as Sequelize.AggregateError and read through .errors",
+        "returning: ['*'] used where extra columns are required"
+      ],
+      "example": "const [record, created] = await User.upsert({ id: 1, email: 'a@example.com' });\nif (created === true) {\n  /* inserted */\n} else if (created === false) {\n  /* updated */\n} else {\n  /* Postgres/SQLite: not reportable */\n}",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/upgrade/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L2537-L2541",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L2644"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-014",
+      "topic": "queries-and-raw-sql",
+      "title": "Use replacements or bind for values in raw SQL, never both in the same query",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Running sequelize.query() with parameters",
+      "guidance": "sequelize.query accepts values in two mutually exclusive ways. replacements (? positional or :name named) are escaped by Sequelize and injected into the SQL text before it is sent; bind ($1 numeric or $name) sends the values out-of-band with the query, which is the stronger option because the value never becomes part of the SQL string. The implementation throws \"Both `replacements` and `bind` cannot be set at the same time\" when both are present, and the docs state a query can have either bind parameters or replacements. An object passed as the first argument may carry values or bind as well, with the same exclusivity rules.",
+      "avoid": "sequelize.query(sql, { replacements: [...], bind: [...], type: QueryTypes.SELECT })",
+      "prefer": "sequelize.query('SELECT * FROM users WHERE id = $1', { bind: [id], type: QueryTypes.SELECT })",
+      "checklist": [
+        "one of replacements or bind per call",
+        "bind parameters written as $1/$name, replacements as ?/:name",
+        "type: QueryTypes.SELECT when you do not want the [results, metadata] tuple"
+      ],
+      "example": "import { QueryTypes } from 'sequelize';\n\nconst users = await sequelize.query<{ id: number; email: string }>(\n  'SELECT id, email FROM users WHERE status = $1 AND id > $2',\n  { bind: ['active', 100], type: QueryTypes.SELECT },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L607-L609",
+      "sources": [
+        "https://sequelize.org/docs/v6/core-concepts/raw-queries/",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L611-L619"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-015",
+      "topic": "queries-and-raw-sql",
+      "title": "Never interpolate runtime values into SQL text; pass them as replacements or bind parameters",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Building a raw SQL statement that contains a value coming from a request, a file or another query",
+      "guidance": "A template literal or string concatenation baked into sequelize.query reaches the database verbatim: Sequelize only escapes values that arrive through replacements, bind or the query generator. ${req.query.id}, `WHERE name = '${name}'` and '... WHERE id = ' + id are the classic injection sinks. Keep the statement constant, put placeholders where the values belong, and pass the values in the options object. Identifiers and SQL keywords cannot be bound, so whitelist them against a fixed list; where the model API can express the query (findAll with Op), prefer it.",
+      "avoid": "await sequelize.query(`SELECT * FROM users WHERE email = '${email}'`)",
+      "prefer": "await sequelize.query('SELECT * FROM users WHERE email = :email', { replacements: { email }, type: QueryTypes.SELECT })",
+      "checklist": [
+        "no template literal or + inside a SQL string",
+        "all runtime values passed via replacements or bind",
+        "identifiers chosen from a fixed whitelist"
+      ],
+      "example": "import { QueryTypes } from 'sequelize';\n\nconst [rows] = await sequelize.query(\n  'SELECT id, email FROM users WHERE email = :email',\n  { replacements: { email: input.email }, type: QueryTypes.SELECT },\n);",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/core-concepts/raw-queries/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L605-L619"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-016",
+      "topic": "queries-and-raw-sql",
+      "title": "Pick the QueryTypes value so the result shape is what the caller expects",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Calling sequelize.query() without a type, or destructuring its result",
+      "guidance": "Without options.type, query() returns the raw tuple [results, metadata]. Pass type: QueryTypes.SELECT to receive the rows directly, or { type: QueryTypes.SELECT, plain: true } for a single row; the metadata object is dialect specific, so only destructure the tuple form when you actually need the affected-row count. When no instance or model is given Sequelize forces raw = true, and when no type is given it defaults to QueryTypes.RAW; with model, nest or plain it defaults to QueryTypes.SELECT. Model instances come from passing model plus mapToModel: true.",
+      "avoid": "const rows = await sequelize.query('SELECT ...') and using rows as an array of records",
+      "prefer": "type: QueryTypes.SELECT (and plain: true for one row); the tuple form only when metadata is needed",
+      "checklist": [
+        "type passed on every SELECT",
+        "tuple destructuring only where metadata is used",
+        "model + mapToModel: true when instances are wanted"
+      ],
+      "example": "import { QueryTypes } from 'sequelize';\n\n// tuple form: [rows, metadata]\nconst [rows, meta] = await sequelize.query('UPDATE users SET active = 0 WHERE id = 7');\n\n// typed form: rows only\nconst projects = await sequelize.query('SELECT * FROM projects', { type: QueryTypes.SELECT });\nconst one = await sequelize.query('SELECT * FROM users LIMIT 1', { type: QueryTypes.SELECT, plain: true });",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/core-concepts/raw-queries/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L562-L568",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L547-L549"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-017",
+      "topic": "queries-and-raw-sql",
+      "title": "Use Sequelize.Op symbols for operators; operatorsAliases is deprecated in v6",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Writing a where clause with comparison operators",
+      "guidance": "String operator aliases ($gt, $in) existed for the v2 migration and are deprecated in v6: passing a plain object to options.operatorsAliases calls the SEQUELIZE0003 deprecation (\"String based operators are deprecated. Please use Symbol based operators for better security\") and a boolean value calls SEQUELIZE0004 (\"A boolean value was passed to options.operatorsAliases. This is a no-op with v5 and should be removed.\"). Use the symbol operators from Sequelize.Op instead - { age: { [Op.gt]: 6 } } - which is what the docs' Deprecated: Operator Aliases section recommends, and combine them with Op.and/Op.or/Op.not.",
+      "avoid": "new Sequelize({ operatorsAliases: { $gt: Op.gt } }) and where: { $gt: 6 }",
+      "prefer": "import { Op } from 'sequelize' and where: { age: { [Op.gt]: 6 } }",
+      "checklist": [
+        "no operatorsAliases in constructor options",
+        "operators written as [Op.gt], [Op.in], ...",
+        "Op.and / Op.or / Op.not used for logical combinations"
+      ],
+      "example": "import { Op } from 'sequelize';\n\nconst active = await User.findAll({\n  where: { status: 'active', age: { [Op.gte]: 18 }, id: { [Op.in]: ids } },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L371-L376",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/utils/deprecations.ts#L6-L7",
+        "https://sequelize.org/docs/v6/core-concepts/model-querying-basics/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-018",
+      "topic": "queries-and-raw-sql",
+      "title": "Always pass where to update(), destroy(), increment() and decrement(): they throw without it",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Updating or deleting more than one row through the model API",
+      "guidance": "The static bulk helpers refuse to run unfiltered. Model.destroy() throws \"Missing where or truncate attribute in the options parameter of model.destroy.\" when neither where nor truncate is supplied, and Model.update(), increment() and decrement() go through _optionsMustContainWhere, which asserts \"Missing where attribute in the options parameter\" and also requires where to be a plain object, an array or a sequelize method. Pass the intended filter explicitly (where: {} is still a where), and use truncate: true only when you really mean to empty the table.",
+      "avoid": "await User.destroy() and await User.update({ active: false })",
+      "prefer": "await User.update({ active: false }, { where: { id } }) and await User.destroy({ where: { id } })",
+      "checklist": [
+        "where passed to every update/destroy/increment/decrement",
+        "where is a plain object, array or sequelize method",
+        "truncate used deliberately and only on tables you own"
+      ],
+      "example": "import { Op } from 'sequelize';\n\nawait User.update({ active: false }, { where: { lastSeenAt: { [Op.lt]: cutoff } } });\nawait User.destroy({ where: { id: 42 } });",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L3033-L3035",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L3568-L3572",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/test/integration/model.test.js#L1400-L1406"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-019",
+      "topic": "queries-and-raw-sql",
+      "title": "Avoid Sequelize.literal with anything but a constant: literals are not escaped",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Using Sequelize.literal in a where clause, an attribute list or an order clause",
+      "guidance": "Sequelize.literal(val) wraps its argument in a Literal value: the JSDoc says it creates \"an object representing a literal, i.e. something that will not be escaped\", and the query generator emits it verbatim. That is correct for a constant SQL fragment such as NOW() or count(*)::int, and wrong for any value derived from user input, which must go through replacements/bind or a model attribute. When only the column reference is special, Sequelize.col and Sequelize.where keep the operator handling and escaping inside Sequelize.",
+      "avoid": "where: Sequelize.literal(`id = ${req.query.id}`)",
+      "prefer": "where: { id: req.query.id }, or Sequelize.where(Sequelize.col('id'), Op.eq, id)",
+      "checklist": [
+        "literal() only receives constant strings",
+        "no string concatenation or template interpolation inside literal()",
+        "Sequelize.fn / Sequelize.col / Sequelize.where used for expressions"
+      ],
+      "example": "import { Sequelize, Op } from 'sequelize';\n\nconst rows = await Entry.findAll({\n  attributes: [[Sequelize.fn('count', Sequelize.col('id')), 'total']],\n  where: { createdAt: { [Op.gt]: Sequelize.literal(\"now() - interval '1 day'\") } },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1050-L1061",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.d.ts#L1482-L1486"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-020",
+      "topic": "queries-and-raw-sql",
+      "title": "Prefer the model finders over hand-written SQL",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Querying rows that map to a model",
+      "guidance": "findAll, findByPk, findOne, findOrCreate, findAndCountAll, count, increment and decrement generate the SQL with the dialect's escaping, run model hooks and validations, and honour scopes and paranoid soft-delete - none of which a raw string gets. They also give you pagination (limit/offset), ordering and eager loading through include without hand-written joins, and findAndCountAll returns the total together with the page of rows. Keep sequelize.query for dialect-specific SQL that the query generator cannot express.",
+      "avoid": "sequelize.query('SELECT * FROM users WHERE ...') in application code paths that already have a model",
+      "prefer": "User.findAll({ where, limit, offset, order, include }) and User.findAndCountAll(...)",
+      "checklist": [
+        "model API used where it can express the query",
+        "pagination through limit/offset rather than string concatenation",
+        "raw SQL reserved for dialect-specific statements"
+      ],
+      "example": "const { rows, count } = await User.findAndCountAll({\n  where: { status: 'active' },\n  limit: 20,\n  offset: page * 20,\n  order: [['createdAt', 'DESC']],\n});",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/core-concepts/model-querying-finders/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L1744",
+        "https://sequelize.org/docs/v6/core-concepts/model-querying-basics/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-021",
+      "topic": "transactions-and-hooks",
+      "title": "Prefer managed transactions: pass a callback to sequelize.transaction and never commit or roll back inside it",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Wrapping several writes in one atomic unit",
+      "guidance": "sequelize.transaction(autoCallback) - or sequelize.transaction(options, autoCallback) - starts the transaction, calls your callback with the transaction object, commits when the returned promise resolves and rolls back when it rejects. The callback may also be the only argument when you have no options. With the callback form you must not call t.commit() or t.rollback(): to abort a successful-looking unit of work, throw an error and let Sequelize roll back. Without a callback, sequelize.transaction() resolves to an unmanaged transaction that you must commit or roll back on every path, and the docs show that pattern wrapped in try/catch.",
+      "avoid": "const t = await sequelize.transaction(); ... await t.commit(); inside a managed callback",
+      "prefer": "await sequelize.transaction(async (t) => { ... }) and throw to trigger a rollback",
+      "checklist": [
+        "callback form wraps the whole unit of work",
+        "no manual commit/rollback inside the managed callback",
+        "the returned promise is awaited"
+      ],
+      "example": "await sequelize.transaction(async (t) => {\n  const user = await User.create({ email }, { transaction: t });\n  await Audit.create({ userId: user.id, action: 'signup' }, { transaction: t });\n  if (!user.emailVerified) throw new Error('rollback');\n});",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1178-L1211"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-022",
+      "topic": "transactions-and-hooks",
+      "title": "Pass { transaction } on every query in the block, and choose the isolation level deliberately",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Running queries inside an open transaction",
+      "guidance": "A transaction only covers the queries that receive it. Pass { transaction: t } as the options argument of each model call (Model.create(values, { transaction: t }), Model.findAll({ where, transaction: t })) unless CLS is enabled. The isolation level defaults to the database's own; override it per transaction with sequelize.transaction({ isolationLevel: Transaction.ISOLATION_LEVELS.SERIALIZABLE }, async t => ...) or globally with the constructor's isolationLevel option. The documented levels are READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE, and row locks (lock: true, skipLocked: true) only apply inside a transaction.",
+      "avoid": "queries issued inside a transaction callback without { transaction: t } (they run outside it)",
+      "prefer": "pass { transaction: t } on every call, or enable CLS; set isolationLevel per transaction when it matters",
+      "checklist": [
+        "every query in the block carries { transaction: t }",
+        "isolationLevel chosen explicitly for sensitive units of work",
+        "lock/skipLocked only used with a transaction"
+      ],
+      "example": "import { Transaction } from 'sequelize';\n\nawait sequelize.transaction(\n  { isolationLevel: Transaction.ISOLATION_LEVELS.REPEATABLE_READ },\n  async (t) => {\n    const user = await User.findByPk(id, { transaction: t, lock: true });\n    await user?.update({ balance }, { transaction: t });\n  },\n);",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L1168-L1176",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L275-L282"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-023",
+      "topic": "transactions-and-hooks",
+      "title": "Use transaction.afterCommit() for side effects that must not run when the transaction rolls back",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Sending mail, publishing an event or invalidating a cache because of a write inside a transaction",
+      "guidance": "Work done inside the transaction is undone by a rollback, so side effects registered there can fire for a write that never committed. A transaction object exposes afterCommit(callback): the callback runs only after a successful commit, is never raised on rollback, and an async callback is awaited before the transaction call settles (the docs). Register it from inside the transaction block, or from inside a model hook when options.transaction is present, as the docs' afterSave example does.",
+      "avoid": "await mailer.send(orderId) inside the transaction before commit()",
+      "prefer": "t.afterCommit(async () => { await mailer.send(orderId); })",
+      "checklist": [
+        "side effects registered with afterCommit, not executed inline",
+        "hooks use options.transaction.afterCommit when a transaction is present",
+        "no expectation that afterCommit changes the transaction result"
+      ],
+      "example": "await sequelize.transaction(async (t) => {\n  const order = await Order.create(payload, { transaction: t });\n  t.afterCommit(async () => {\n    await mailer.sendConfirmation(order.id);\n  });\n});",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L69-L78"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-024",
+      "topic": "transactions-and-hooks",
+      "title": "Never reuse a transaction after commit or rollback",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Storing a transaction on a request object or a class field",
+      "guidance": "A transaction records its outcome in finished ('commit' or 'rollback'). A second commit() rejects with \"Transaction cannot be committed because it has been finished with state: commit\", a second rollback() with the matching message, and running a query with a finished transaction in options.transaction throws \"<state> has been called on this transaction(<id>), you can no longer use it. (The rejected query is attached as the 'sql' property of this error)\". A transaction that was never prepared also rejects rollback with \"Transaction cannot be rolled back because it never started\". Keep the handle local to the block that opened it.",
+      "avoid": "saving the transaction on a singleton/request and committing it again in a retry or error path",
+      "prefer": "one handle per unit of work, committed or rolled back exactly once inside the same scope",
+      "checklist": [
+        "the transaction handle never outlives its block",
+        "commit/rollback called exactly once",
+        "no query issued with a finished transaction"
+      ],
+      "example": "const t = await sequelize.transaction();\ntry {\n  await User.create({ email }, { transaction: t });\n  await t.commit();\n} catch (error) {\n  if (!t.finished) await t.rollback();\n  throw error;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L621-L627",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L55-L58",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/transaction.js#L81-L84"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-025",
+      "topic": "transactions-and-hooks",
+      "title": "Register hooks on the model or globally, and remember that bulk calls skip instance hooks",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Adding beforeValidate/afterCreate/... logic to models or to the whole instance",
+      "guidance": "Hooks can be attached through Model.init({ hooks: { ... } }), through User.addHook('beforeValidate', [name,] fn) or the direct User.beforeValidate(...) form - a named hook is the only kind removeHook can drop. Global hooks come in two flavours: the constructor's define.hooks option (a default that a model's own hook replaces) and sequelize.addHook / constructor hooks (permanent, always run, model hooks first). Connection hooks (beforeConnect, afterConnect, beforeDisconnect, afterDisconnect, beforePoolAcquire, afterPoolAcquire) are useful for rotating credentials. Bulk operations only fire bulk hooks unless you pass individualHooks: true, and raw queries and QueryInterface calls never fire model hooks.",
+      "avoid": "relying on an instance hook that Model.update()/Model.destroy() never fires",
+      "prefer": "Model.addHook / init hooks with individualHooks: true when per-row hooks are required",
+      "checklist": [
+        "hook names come from the hooks list in src/hooks.js",
+        "individualHooks: true passed where per-row hooks must run",
+        "named hooks registered so removeHook can remove them",
+        "raw SQL paths handled by database triggers, not model hooks"
+      ],
+      "example": "User.addHook('beforeCreate', 'hashPassword', async (user) => {\n  user.password = await hashPassword(user.password);\n});\n\nawait User.bulkCreate(rows, { individualHooks: true });",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/hooks/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L952",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L317"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-026",
+      "topic": "transactions-and-hooks",
+      "title": "Inside hooks, forward options.transaction so an internal transaction is reused",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "A hook performs its own reads or writes",
+      "guidance": "Sequelize opens transactions internally for some operations such as Model.findOrCreate, so a hook that issues another query can end up outside that transaction. Pass { transaction: options.transaction } on every call the hook makes: if a transaction was used it is reused, and if none was used it is equivalent to transaction: undefined, which is fine. Without it, the hook's write may not see the row created by the operation that triggered it.",
+      "avoid": "await User.update({ mood: 'sad' }, { where: { id: user.id } }) inside an afterCreate hook",
+      "prefer": "await User.update(..., { where: { id: user.id }, transaction: options.transaction })",
+      "checklist": [
+        "every query inside a hook receives options.transaction",
+        "hooks that must be visible outside the write use afterCommit",
+        "no assumption that the row already exists when the transaction is open"
+      ],
+      "example": "User.addHook('afterCreate', async (user, options) => {\n  await User.update(\n    { mood: 'sad' },\n    { where: { id: user.id }, transaction: options.transaction },\n  );\n});",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/hooks/",
+      "sources": [
+        "https://sequelize.org/docs/v6/other-topics/transactions/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-027",
+      "topic": "migrations-and-pooling",
+      "title": "Ship schema changes as sequelize-cli migrations (and seeders), not with sync()",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Deploying a schema change to a shared or production database",
+      "guidance": "sequelize-cli is the migration tool that ships alongside v6: `npx sequelize-cli init` creates config/, models/, migrations/ and seeders/, and `db:migrate` / `db:migrate:undo` apply and revert them, recording every executed migration in a SequelizeMeta table (migrationStorage default 'sequelize') so a second run does nothing. Model.sync() only creates tables from the current model definitions and cannot express renames, backfills or data migrations - keep it for tests and prototypes. Run migrations from your deploy pipeline before the new application version starts, one process at a time.",
+      "avoid": "await sequelize.sync({ alter: true }) or sync({ force: true }) in a production deploy",
+      "prefer": "npx sequelize-cli db:migrate in the pipeline, with sync() confined to tests",
+      "checklist": [
+        "sequelize-cli installed as a dev dependency",
+        "db:migrate run in the deploy pipeline",
+        "no sync({ force: true }) outside tests",
+        "SequelizeMeta table kept (migrationStorage 'sequelize')"
+      ],
+      "example": "npx sequelize-cli init\nnpx sequelize-cli db:migrate\nnpx sequelize-cli db:migrate:undo",
+      "exampleLang": "bash",
+      "source": "https://sequelize.org/docs/v6/other-topics/migrations/",
+      "sources": [
+        "https://sequelize.org/docs/v6/core-concepts/model-basics/",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/model.js#L1331"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-028",
+      "topic": "migrations-and-pooling",
+      "title": "Drive sequelize-cli from .sequelizerc plus an environment-based config file",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "The application does not use the default config/config.json, models/, migrations/ layout",
+      "guidance": "The CLI reads config/config.json by default and selects the section matching process.env.NODE_ENV (development when unset). Point it elsewhere with a .sequelizerc file that exports config, migrations-path, seeders-path and models-path, and use the docs' dynamic configuration form (module.exports = { production: { ... } }) so credentials come from environment variables. The docs' security tip is explicit: passwords must never be in source or version control. Alternatively pass --url to a connection string; with npm scripts remember the extra -- before flags.",
+      "avoid": "committing a config.json with real usernames and passwords",
+      "prefer": ".sequelizerc with env-driven config/config.js, or --url with a secret-managed connection string",
+      "checklist": [
+        "config path pointed at an env-driven file",
+        "credentials read from process.env, never committed",
+        "sections named to match NODE_ENV"
+      ],
+      "example": "// .sequelizerc\nconst path = require('path');\nmodule.exports = {\n  config: path.resolve('dist', 'config', 'config.js'),\n  'migrations-path': path.resolve('dist', 'migrations'),\n  'seeders-path': path.resolve('dist', 'seeders'),\n  'models-path': path.resolve('dist', 'models'),\n};",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/migrations/"
+    },
+    {
+      "id": "SEQUELIZE-BP-029",
+      "topic": "migrations-and-pooling",
+      "title": "Write reversible migrations: async up/down that use the injected queryInterface and Sequelize",
+      "appliesTo": "sequelize 6.x",
+      "severity": "must",
+      "when": "Creating a migration file",
+      "guidance": "A migration exports up(queryInterface, Sequelize) and down(queryInterface, Sequelize); the CLI passes the queryInterface that can alter the schema and the Sequelize namespace that carries the data types. Return or await the promise - the docs use both promise-returning and async/await styles - and wrap multi-statement changes in queryInterface.sequelize.transaction(t => ...) so a failure rolls the whole migration back. Always implement down with the exact inverse of up, and pass { transaction: t } to every queryInterface call inside the transaction. Note also the v6 breaking change for addConstraint: it takes two parameters, with the column list now in options.fields.",
+      "avoid": "a migration whose down() is empty or throws, or two schema changes without a surrounding transaction",
+      "prefer": "async up/down with queryInterface.sequelize.transaction and one queryInterface call per change",
+      "checklist": [
+        "up and down implemented and exact inverses",
+        "multi-step changes wrapped in a transaction",
+        "{ transaction: t } passed to each queryInterface call",
+        "addConstraint called as (tableName, { fields, ... })"
+      ],
+      "example": "module.exports = {\n  async up(queryInterface, Sequelize) {\n    const t = await queryInterface.sequelize.transaction();\n    try {\n      await queryInterface.addColumn(\n        'Users',\n        'petName',\n        { type: Sequelize.DataTypes.STRING },\n        { transaction: t },\n      );\n      await t.commit();\n    } catch (error) {\n      await t.rollback();\n      throw error;\n    }\n  },\n  async down(queryInterface) {\n    await queryInterface.removeColumn('Users', 'petName');\n  },\n};",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/migrations/",
+      "sources": [
+        "https://sequelize.org/docs/v6/other-topics/upgrade/"
+      ]
+    },
+    {
+      "id": "SEQUELIZE-BP-030",
+      "topic": "migrations-and-pooling",
+      "title": "Size the connection pool per process and tune retry for long-lived services",
+      "appliesTo": "sequelize 6.x",
+      "severity": "should",
+      "when": "Running a sequelize service with more concurrency than the pool default, or several processes against one database",
+      "guidance": "The constructor builds the connection pool immediately from options.pool: the JSDoc documents max=5, min=0, idle=10000, acquire=60000 and maxUses=Infinity, so a busy service starts queueing on the pool until acquire expires. Give each process its own instance and divide the database's connection budget between them (max 90 across three processes means max 30 each). pool.evict controls how often sequelize-pool sweeps idle connections and pool.maxUses discards a connection after N uses. On top of that, the constructor's retry option (default { max: 5, match: ['SQLITE_BUSY: database is locked'] }) controls automatic retries of a failing query, and retry.match decides which errors qualify. Read replicas are configured with replication: { read: [...], write: { ... } }.",
+      "avoid": "the default pool.max of 5 behind a service that handles hundreds of concurrent requests",
+      "prefer": "pool: { max, min, idle, acquire } sized per process, with retry tuned for the dialect",
+      "checklist": [
+        "pool.max chosen for the workload and divided across processes",
+        "pool.idle and pool.acquire reviewed (documented defaults 10000 / 60000)",
+        "pool.maxUses/evict set where connections need rebalancing",
+        "retry.match covers the transient errors of your dialect"
+      ],
+      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({\n  dialect: 'postgres',\n  pool: { max: 20, min: 0, idle: 10_000, acquire: 30_000, maxUses: 7500 },\n  retry: { max: 3 },\n});",
+      "exampleLang": "ts",
+      "source": "https://sequelize.org/docs/v6/other-topics/connection-pool/",
+      "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L165-L172",
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L282-L287"
+      ]
+    }
+  ]
+}

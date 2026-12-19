@@ -549,6 +549,230 @@
           "fix": "Pass the select element, for example user.deselectOptions(select, 'value')."
         }
       }
+    },
+    {
+      "feature": "setupRemovedSkipPointerEventsCheck",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "skipPointerEventsCheck"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TLUE-027",
+            "advisory": true,
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L76-L85",
+            "test": "https://testing-library.com/docs/user-event/v13",
+            "requirement": "`skipPointerEventsCheck` is a v13 option that v14 ignores: `Options` carries no such key and nothing in src/ reads it. v14 replaced it with the `pointerEventsCheck` level.",
+            "fix": "Pass `pointerEventsCheck: PointerEventsCheckLevel.Never` (or another level) to `userEvent.setup()`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "setupOptionsObject",
+      "kind": "call",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TLUE-028",
+          "advisory": true,
+          "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L84-L94",
+          "test": "https://testing-library.com/docs/user-event/setup",
+          "requirement": "`userEvent.setup(options?: Options)` takes only an options object. Any other value is spread into the config unchanged (a boolean, string or array is inert) and `null` throws while reading `options.document`.",
+          "fix": "Call `userEvent.setup()` or `userEvent.setup({ delay: null })`; put configuration in the object argument."
+        }
+      }
+    },
+    {
+      "feature": "setupTypePerCallOptions",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "members": [
+        "type"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "delay",
+            "advanceTimers",
+            "applyAccept",
+            "autoModify",
+            "document",
+            "keyboardMap",
+            "pointerMap",
+            "pointerEventsCheck",
+            "skipHover",
+            "skipPointerEventsCheck",
+            "writeToClipboard"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TLUE-029",
+            "advisory": true,
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L6-L23",
+            "test": "https://testing-library.com/docs/user-event/utility",
+            "requirement": "`type(element, text, options)` on a `setup()` instance destructures only `skipClick`, `skipAutoClose`, `initialSelectionStart` and `initialSelectionEnd`; every other option in that object, notably `delay`, is silently ignored.",
+            "fix": "Configure the instance: `const user = userEvent.setup({ delay: null })`, then `await user.type(input, 'text')`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "setupConvenienceTrailingArguments",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "members": [
+        "click",
+        "dblClick",
+        "tripleClick",
+        "hover",
+        "unhover",
+        "keyboard"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "ctrlKey",
+            "shiftKey",
+            "altKey",
+            "metaKey",
+            "skipHover",
+            "skipClick",
+            "delay",
+            "advanceTimers",
+            "applyAccept",
+            "autoModify",
+            "pointerEventsCheck",
+            "skipPointerEventsCheck",
+            "writeToClipboard"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TLUE-030",
+            "advisory": true,
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/click.ts#L4-L12",
+            "test": "https://testing-library.com/docs/user-event/v13",
+            "requirement": "On a `setup()` instance `click`, `dblClick`, `tripleClick`, `hover` and `unhover` read only the element and `keyboard` reads only the text; the v13 trailing `eventInit`/`options` object is silently ignored.",
+            "fix": "Configure `skipHover` and the other options on `userEvent.setup()`, and hold modifiers with `await user.keyboard('[ShiftLeft>]')`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "setupTabFocusTrap",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "members": [
+        "tab"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "focusTrap",
+            "delay",
+            "advanceTimers",
+            "applyAccept",
+            "autoModify",
+            "document",
+            "keyboardMap",
+            "pointerMap",
+            "pointerEventsCheck",
+            "skipClick",
+            "skipHover",
+            "skipPointerEventsCheck",
+            "writeToClipboard"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TLUE-031",
+            "advisory": true,
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/tab.ts#L3-L18",
+            "test": "https://testing-library.com/docs/user-event/convenience",
+            "requirement": "`tab()` destructures only `{ shift?: boolean }` from its first argument. The v13 `focusTrap` option, and any setup option written there, is silently ignored; focus order comes from `getTabDestination()`.",
+            "fix": "Call `await user.tab()` or `await user.tab({ shift: true })`, and pass setup options to `userEvent.setup()`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "setupUtilityTrailingArguments",
+      "kind": "instance",
+      "from": "@testing-library/user-event",
+      "names": [
+        "default.setup",
+        "setup",
+        "userEvent.setup"
+      ],
+      "members": [
+        "upload",
+        "selectOptions",
+        "deselectOptions"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "applyAccept",
+            "changeInit",
+            "clickInit",
+            "delay",
+            "advanceTimers",
+            "autoModify",
+            "document",
+            "keyboardMap",
+            "pointerMap",
+            "pointerEventsCheck",
+            "skipPointerEventsCheck",
+            "writeToClipboard"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TLUE-032",
+            "advisory": true,
+            "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L10-L18",
+            "test": "https://testing-library.com/docs/user-event/utility",
+            "requirement": "`upload(element, files)`, `selectOptions(element, values)` and `deselectOptions(element, values)` declare no third parameter, so a v13 options object (`applyAccept`, `changeInit`, `pointerEventsCheck`) in that position is silently ignored.",
+            "fix": "Configure the instance: `const user = userEvent.setup({ applyAccept: false })`, then `await user.upload(input, files)`."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -568,5 +792,374 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "TLUE-BP-001",
+      "topic": "core",
+      "title": "Create the user-event instance inside the test, before render()",
+      "appliesTo": "Jest/Vitest jsdom component tests using @testing-library/user-event 14 with a Testing Library render wrapper",
+      "severity": "must",
+      "when": "Any test that drives DOM interaction through userEvent.",
+      "guidance": "The docs recommend calling `userEvent.setup()` inside the test body before the component is rendered - inline, or returned from a local `setup(jsx)` helper - and discourage creating the instance or rendering components in `before`/`after` hooks. `setup()` performs the document workarounds once: `prepareDocument(config.document)`, `patchFocus(HTMLElement)` and `attachClipboardStubToView(defaultView)`, so the instance must exist before your component reads the stubbed `navigator.clipboard`. One instance owns one input device state (which keys are still pressed, pointer position and click count), so it must not be shared across tests: the next test would inherit pressed keys and a stale pointer.",
+      "avoid": "Creating `const user = userEvent.setup()` at module scope or in `beforeAll`, or rendering in `beforeEach` and reusing the same instance in several tests.",
+      "prefer": "One `userEvent.setup()` per test, called before `render()`, either inlined or returned from a local `setup()` helper.",
+      "checklist": [
+        "`const user = userEvent.setup()` is the first statement of the test (or of a local `setup()` helper used by it).",
+        "`render()` runs after `userEvent.setup()`.",
+        "No instance, render or `userEvent` call lives in `beforeEach`/`beforeAll`/`afterEach`.",
+        "Each test creates its own instance, so pressed keys and pointer state start clean."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\n// Inline form: the instance exists before the component renders.\ntest('submits the form', async () => {\n  const user = userEvent.setup()\n  render(<MyForm />)\n  await user.click(screen.getByRole('button', {name: /save/i}))\n  expect(screen.getByText('saved')).toBeInTheDocument()\n})\n\n// Helper form: one instance per test, still created before render.\nfunction setup(jsx: React.ReactElement) {\n  return {user: userEvent.setup(), ...render(jsx)}\n}\n\ntest('clicks the checkbox', async () => {\n  const {user} = setup(<input type=\"checkbox\" />)\n  await user.click(screen.getByRole('checkbox'))\n  expect(screen.getByRole('checkbox')).toBeChecked()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/user-event/intro",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L84-L94",
+        "https://testing-library.com/docs/user-event/setup"
+      ]
+    },
+    {
+      "id": "TLUE-BP-002",
+      "topic": "core",
+      "title": "Await every interaction and drive repeated interactions with for...of, not forEach",
+      "appliesTo": "Any async test that calls a userEvent.setup() instance or a direct user-event API, in particular inside loops",
+      "severity": "must",
+      "when": "Interacting with a list of rows, repeating an action, or asserting right after an interaction.",
+      "guidance": "Every API on a `setup()` instance is wrapped by `wrapAndBindImpl`, which returns `wrapAsync(...)` - a Promise - so each call must be awaited (or assigned, returned, `void`ed, or `.then`ed). The classic trap is `rows.forEach(async (row) => { await user.click(row) })`: `forEach` ignores the returned promises, so the loop finishes immediately, assertions run before the clicks happen, and any rejection surfaces as an unhandled rejection instead of failing the test. Use a `for...of` loop and await each step. Keep the interactions sequential - they share one device state - instead of `Promise.all`; if you really need concurrency, give each task its own `userEvent.setup()` instance, because each instance owns its own `System`.",
+      "avoid": "`items.forEach(async (item) => { await user.click(item) })`, an unawaited `user.click(...)` inside a loop body, or `Promise.all(items.map(i => user.click(i)))` on one instance.",
+      "prefer": "`for (const item of items) { await user.click(item) }`, and one `userEvent.setup()` per concurrent task.",
+      "checklist": [
+        "Every interaction call is awaited or explicitly handled (`void`, `return`, assignment, `.then`).",
+        "Loops that interact use `for...of` (or `for (let i...)`), never `forEach` with an async callback.",
+        "Fresh instance per test, so a lingering pressed key cannot leak into the next assertion.",
+        "`await Promise.all` is not used to parallelise interactions on the same instance."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\nimport {render, screen} from '@testing-library/react'\n\ntest('removes every row in order', async () => {\n  const user = userEvent.setup()\n  render(<Table rows={['a', 'b', 'c']} />)\n\n  const buttons = screen.getAllByRole('button', {name: /delete/i})\n\n  // Wrong: forEach ignores the promises, assertions run too early.\n  // buttons.forEach(async (b) => { await user.click(b) })\n\n  // Right: sequential, awaited per step.\n  for (const button of buttons) {\n    await user.click(button)\n  }\n\n  expect(screen.queryAllByRole('row')).toHaveLength(1)\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L126-L143",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/wrapAsync.ts#L6-L10",
+        "https://testing-library.com/docs/user-event/setup"
+      ]
+    },
+    {
+      "id": "TLUE-BP-003",
+      "topic": "core",
+      "title": "Prefer the setup() instance; direct API calls do not share device state",
+      "appliesTo": "Migration from v13 and simple tests that call userEvent.click(...) on the default export",
+      "severity": "should",
+      "when": "Deciding between `const user = userEvent.setup()` and the direct `userEvent.*` functions.",
+      "guidance": "The direct functions exist to ease the transition from v13 and for one-line tests; the docs recommend the instance methods. Every direct call runs `setupDirect()`, which builds a fresh config (`createConfig(options, defaultOptionsDirect, node)`) and a new `System()` per call, so nothing carries over: `userEvent.keyboard('[ShiftLeft>]')` followed by `userEvent.click(button)` clicks without `shiftKey`, and the pointer position is forgotten. Defaults also differ: `writeToClipboard` is `false` in `defaultOptionsDirect` and `true` in `defaultOptionsSetup`, i.e. a `setup()` instance writes copy/cut data to the clipboard stub while direct `userEvent.copy()` does not. Finally, the direct `clear()` and `tab()` ignore an options argument entirely (`setupDirect()` is called with no options).",
+      "avoid": "Chaining independent direct calls such as `userEvent.keyboard('[ShiftLeft>]')` then `userEvent.click(el)`, or expecting `userEvent.copy()` to populate the clipboard stub by default.",
+      "prefer": "`const user = userEvent.setup()` once per test, then `await user.keyboard('[ShiftLeft>]')` and `await user.click(el)` on that instance.",
+      "checklist": [
+        "A session with more than one interaction uses a `userEvent.setup()` instance.",
+        "Modifier keys, pointer position and click count come from the same instance across calls.",
+        "Clipboard assertions expect `writeToClipboard: true` only on setup() instances (or set it explicitly).",
+        "Direct `userEvent.clear`/`userEvent.tab` calls do not rely on an options argument."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\ntest('shift-click with one instance', async () => {\n  const user = userEvent.setup()\n  await user.keyboard('[ShiftLeft>]') // Shift stays pressed on this instance\n  await user.click(checkboxes[0]) // clicked with shiftKey: true\n  await user.keyboard('[/ShiftLeft]')\n})\n\n// Direct API: each call builds its own System, so Shift is NOT held.\ntest('direct calls do not share state', async () => {\n  await userEvent.keyboard('[ShiftLeft>]')\n  await userEvent.click(checkboxes[0]) // shiftKey: false\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L96-L117",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L17",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L23-L44",
+        "https://testing-library.com/docs/user-event/setup"
+      ]
+    },
+    {
+      "id": "TLUE-BP-004",
+      "topic": "core",
+      "title": "Prefer a real browser when the tests can run in one; keep user-event for jsdom/happy-dom",
+      "appliesTo": "Test suites choosing between jsdom-based user-event and browser-mode or end-to-end runners",
+      "severity": "info",
+      "when": "Planning a new interaction test suite or migrating an existing one.",
+      "guidance": "The package README states the boundary explicitly: if your tests can run in a real browser, prefer that over simulating events in jsdom, because jsdom has no layout, no real trust model and no acceptance of the workarounds the library mocks. The README points at browser-mode runners that expose a `userEvent` driving a real browser, and at Playwright's locator actions (`click()`, `fill()`, `press()`) with auto-waiting for E2E and component tests. user-event stays reasonable for jsdom/happy-dom Testing Library tests. When you do stay in jsdom, treat the pointer geometry caveats as known limits: the library does not verify that the described pointer action is possible at that layout position.",
+      "avoid": "Adding a jsdom interaction test where a real-browser test is already available in the project, or asserting layout-dependent behaviour (hit testing, scroll into view) from jsdom.",
+      "prefer": "Real-browser execution for trustworthy interaction coverage; user-event for jsdom/happy-dom component tests.",
+      "checklist": [
+        "The suite's DOM environment is a conscious choice (jsdom vs browser mode) and documented.",
+        "Layout-dependent assertions are not written against jsdom.",
+        "Tests that only work in jsdom are not used as evidence for real user behaviour."
+      ],
+      "example": "// The same interaction, expressed for two environments.\n// 1) jsdom / Testing Library test (this package):\nconst user = userEvent.setup()\nrender(<ProfileMenu />)\nawait user.click(screen.getByRole('button', {name: /profile/i}))\nexpect(screen.getByRole('menu')).toBeVisible()\n\n// 2) Browser-mode test runner: import its own userEvent instead of this package\n//    so the events are produced by a real browser.\n// import {userEvent} from 'vitest/browser' // mirrors this API, drives a real browser\n\n// 3) End-to-end: use the browser driver's locator actions with auto-waiting.\n// await page.getByRole('button', {name: /profile/i}).click()",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/README.md#L35-L47",
+      "sources": [
+        "https://testing-library.com/docs/user-event/pointer"
+      ]
+    },
+    {
+      "id": "TLUE-BP-005",
+      "topic": "core",
+      "title": "Do not mix fireEvent into interactions that user-event models",
+      "appliesTo": "Tests that import both fireEvent and userEvent, and React tests that manually wrap calls in act()",
+      "severity": "avoid",
+      "when": "Reaching for fireEvent because an interaction feels slow or an assertion is flaky.",
+      "guidance": "`fireEvent` dispatches one concrete DOM event through `dispatchEvent`, while user-event simulates the interaction: it focuses the element, fires the whole event sequence (`pointerover`, `pointerdown`, `focus`, `input`, `click`, ...), runs visibility and interactability checks and manipulates selection and value like a browser. Mixing them hides the workarounds: a `fireEvent.change` skips the focus/selection handling that later `user.type` calls rely on, so a test can pass only because of the shortcut. Use fireEvent only for aspects that user-event does not model yet (the docs' own guidance), and keep it local to that aspect. Also do not wrap user-event calls in `act()`: `wrapAsync` already runs the callback through the Testing Library `asyncWrapper` from `@testing-library/dom`, which is React's `act` in React tests.",
+      "avoid": "`fireEvent.click(button)` in place of `await user.click(button)`, `fireEvent.change(input, {target: {value: 'x'}})` instead of typing, or `await act(async () => { await user.click(button) })`.",
+      "prefer": "`await user.click(button)`, `await user.type(input, 'x')`, `await user.keyboard('{Enter}')`; reserve `fireEvent` for events user-event has no interaction for.",
+      "checklist": [
+        "No `fireEvent` call replaces an interaction that user-event models (click, type, keyboard, hover, tab, select, upload, clipboard).",
+        "Any remaining `fireEvent` call names the unimplemented aspect it covers in a comment.",
+        "user-event calls are not wrapped in `act()`.",
+        "Form values are typed with `user.type`/`user.clear` rather than assigned through `target.value`."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\nimport {fireEvent, render, screen} from '@testing-library/react'\n\ntest('types into the field', async () => {\n  const user = userEvent.setup()\n  render(<LoginForm />)\n\n  // Wrong: bypasses focus, selection and the input event sequence.\n  // fireEvent.change(screen.getByLabelText('Email'), {target: {value: 'a@b.c'}})\n\n  // Right: the full interaction, no act() wrapper needed.\n  const email = screen.getByLabelText('Email')\n  await user.type(email, 'a@b.c')\n  expect(email).toHaveValue('a@b.c')\n\n  // Acceptable fireEvent: a concrete event user-event has no interaction for.\n  fireEvent.scroll(window)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/user-event/intro",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/wrapAsync.ts#L6-L10",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L126-L143"
+      ]
+    },
+    {
+      "id": "TLUE-BP-006",
+      "topic": "setup-and-interactions",
+      "title": "Derive a differently configured instance with instance.setup() instead of a second userEvent.setup()",
+      "appliesTo": "Tests that need two configurations (for example a normal phase and a pointerEventsCheck: Never phase) while keeping a pressed key or pointer position",
+      "severity": "should",
+      "when": "One test needs different options in two phases of the same session.",
+      "guidance": "The instance returned by `userEvent.setup()` exposes its own `setup(options)` - `setupSub` merges `{...this.config, ...options}` and returns a new API object bound to the *same* `System`. Because the input device state is shared, a key you press on the parent instance is still pressed on the derived one, unlike a second `userEvent.setup()` call which would start a new device state and re-run the document workarounds. The upstream test suite asserts exactly this: after `const subApis = apis.setup({})`, the recorded `this.system` of both calls is the same object. Use the derived instance for a scoped change, for example relaxing `pointerEventsCheck` for one assertion or disabling the inter-key `delay` for a phase.",
+      "avoid": "Calling `userEvent.setup({delay: null})` a second time mid-test and expecting the keys pressed on the first instance to still be held.",
+      "prefer": "`const relaxed = user.setup({pointerEventsCheck: PointerEventsCheckLevel.Never})` when the derived instance must continue the same session.",
+      "checklist": [
+        "A second configuration needed inside one test is derived with `user.setup({...})`.",
+        "The parent instance's pressed keys are still honoured by the derived instance.",
+        "Options not overridden are inherited from the parent config.",
+        "A brand-new independent session still uses a top-level `userEvent.setup()`."
+      ],
+      "example": "import userEvent, {PointerEventsCheckLevel} from '@testing-library/user-event'\n\ntest('keeps shift held across a re-configured instance', async () => {\n  const user = userEvent.setup()\n  await user.keyboard('[ShiftLeft>]')\n\n  // Same System (device state), different config.\n  const relaxed = user.setup({pointerEventsCheck: PointerEventsCheckLevel.Never})\n  await relaxed.click(coveredCheckbox) // shiftKey still true\n\n  // A fresh top-level setup() would NOT know about the held Shift.\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L119-L124",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/tests/setup/index.ts#L136-L146",
+        "https://testing-library.com/docs/user-event/setup"
+      ]
+    },
+    {
+      "id": "TLUE-BP-007",
+      "topic": "setup-and-interactions",
+      "title": "Choose the pointerEventsCheck level deliberately; Never disables a real fidelity check",
+      "appliesTo": "Tests that click or hover elements styled with pointer-events, or that hit the pointer-events error",
+      "severity": "avoid",
+      "when": "A pointer interaction throws because an element has or inherits `pointer-events: none`, or the check is too slow on deep trees.",
+      "guidance": "Before a pointer interaction the library walks the element and its ancestors calling `getComputedStyle(el).pointerEvents`, and throws when the nearest declaration is `none`. The `pointerEventsCheck` option is a bit flag over `PointerEventsCheckLevel`: `EachTarget = 1`, `EachApiCall = 2` (default), `EachTrigger = 4`, `Never = 0`; levels are combined with `|`. `EachApiCall` caches one check per API call, `EachTrigger` re-checks every event burst, `Never` skips the walk. `selectOptions`/`deselectOptions` also dispatch pointer events and branch on the setting (they treat `pointerEventsCheck === 0` as \"fire pointer events anyway\"). Lower the level for performance or when the CSS is deliberate, but do not blanket-disable it to silence a failure: a `pointer-events: none` overlay in the test DOM means a real user could not reach the element either.",
+      "avoid": "`userEvent.setup({pointerEventsCheck: PointerEventsCheckLevel.Never})` as a suite-wide default to make pointer tests pass, or turning it off to hide an overlapping overlay modal.",
+      "prefer": "Keep the default `EachApiCall`, fix the CSS or the overlay in the test, and use `Never` only where the disabled pointer events are the behaviour under test.",
+      "checklist": [
+        "The suite does not set `pointerEventsCheck: Never` globally without a documented reason.",
+        "A pointer-events failure was first checked for an overlay or `pointer-events: none` ancestor in the test DOM.",
+        "Levels are combined with `|` when more than one is needed.",
+        "Performance tuning uses the lowest level that still catches the intended bug (EachTarget before Never)."
+      ],
+      "example": "import userEvent, {PointerEventsCheckLevel} from '@testing-library/user-event'\n\n// Default: a pointer-events: none ancestor fails the click with an explanation.\nconst strict = userEvent.setup()\nawait expect(strict.click(buttonUnderOverlay)).rejects.toThrow(/pointer-events/)\n\n// Scoped opt-out when the disabled state is the thing under test.\nconst relaxed = userEvent.setup({\n  pointerEventsCheck: PointerEventsCheckLevel.Never,\n})\nawait relaxed.click(buttonUnderOverlay)\n\n// Combine levels (each target once per API call).\nconst combined = userEvent.setup({\n  pointerEventsCheck:\n    PointerEventsCheckLevel.EachTarget | PointerEventsCheckLevel.EachApiCall,\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L4-L16",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utils/pointer/cssPointerEvents.ts#L48-L70",
+        "https://testing-library.com/docs/user-event/options"
+      ]
+    },
+    {
+      "id": "TLUE-BP-008",
+      "topic": "setup-and-interactions",
+      "title": "Set applyAccept: false to test your own upload validation",
+      "appliesTo": "Tests for `<input type=\"file\">` upload flows, accept attributes and file rejection paths",
+      "severity": "should",
+      "when": "Asserting what happens when a user picks a file the input does not accept.",
+      "guidance": "`upload()` discards files that do not match the input's `accept` attribute while `applyAccept` is true (the default), and only then dispatches `input` and `change` - so a test that expects a rejection path silently sees `input.files` empty. Matching is case-insensitive, treats `jpg` and `jpeg` as interchangeable, matches a leading-dot token against the file name suffix and matches `audio/*`, `image/*`, `video/*` against `file.type`. Set `applyAccept: false` on the instance to hand the files over unchanged and assert your component's own handling. Two more contracts: `upload()` throws a `TypeError` when the element (or the control associated with a `<label>`) is not `<input type=\"file\">`, and a non-`multiple` input keeps only the first file.",
+      "avoid": "Expecting `await user.upload(input, wrongTypeFile)` to reach your `onChange` handler while `applyAccept` is still at its default `true`.",
+      "prefer": "`const user = userEvent.setup({applyAccept: false})` in the test that exercises the rejected-file branch.",
+      "checklist": [
+        "The upload test states whether `applyAccept` is true or false for that instance.",
+        "Accept matching facts are respected: case-insensitive, jpg/jpeg equivalent, wildcards on file.type.",
+        "`multiple` is present on the input when several files are expected.",
+        "A non-file element is not passed to `upload()` (it throws TypeError)."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\nimport {render, screen} from '@testing-library/react'\n\ntest('reports a rejected file type', async () => {\n  // Default applyAccept: true would filter the .pdf out before onChange.\n  const user = userEvent.setup({applyAccept: false})\n  render(<input type=\"file\" accept=\"image/*\" onChange={onChange} />)\n\n  const pdf = new File(['x'], 'report.pdf', {type: 'application/pdf'})\n  await user.upload(screen.getByLabelText(/upload/i), pdf)\n\n  expect(onChange).toHaveBeenCalled()\n  expect(screen.getByRole('alert')).toHaveTextContent(/only images/i)\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L34",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L57-L81",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/tests/utility/upload.ts#L202-L234",
+        "https://testing-library.com/docs/user-event/utility"
+      ]
+    },
+    {
+      "id": "TLUE-BP-009",
+      "topic": "setup-and-interactions",
+      "title": "Select options by value, label or element and give multi-selects the multiple attribute",
+      "appliesTo": "Tests for <select>, role=\"listbox\" option lists and deselect flows",
+      "severity": "should",
+      "when": "Calling `selectOptions()` or `deselectOptions()` on a select or listbox.",
+      "guidance": "`values` accepts a string, an option element, or an array of those. A string is resolved against the select's `option, [role=\"option\"]` elements by `option.value` or by `option.innerHTML` (the label markup), so `'A'` matches `<option value=\"1\">A</option>`; a non-matching value throws `Value \"...\" not found in options`. Disabled options are filtered out, and a disabled select makes the call a no-op. `HTMLSelectElement` needs `multiple` for more than one option and for `deselectOptions()`: without it, selecting two options throws `Cannot select multiple options on a non-multiple select` and deselecting throws `Unable to deselect an option in a non-multiple select`. Elements with `role=\"listbox\"` are supported and the API clicks each option; any other element throws. Because the API dispatches pointer events, it is subject to `pointerEventsCheck`.",
+      "avoid": "`await user.deselectOptions(select, '2')` on a plain `<select>` (throws), or passing the option's text with mismatched markup while expecting a value match.",
+      "prefer": "Pass `option.value`, the option element itself, or an array, on a `<select multiple>` or `role=\"listbox\"` container.",
+      "checklist": [
+        "Multi-select and deselect tests render `<select multiple>` (or `role=\"listbox\"`).",
+        "The selector argument matches either the option `value` or its exact `innerHTML`.",
+        "Expected throws are asserted for unknown values and for non-multiple selects.",
+        "The test accounts for `pointerEventsCheck` if options are styled `pointer-events: none`."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\nimport {render, screen} from '@testing-library/react'\n\ntest('selects by value and by label, deselects on a multiple select', async () => {\n  const user = userEvent.setup()\n  render(\n    <select multiple>\n      <option value=\"1\">A</option>\n      <option value=\"2\">B</option>\n      <option value=\"3\">C</option>\n    </select>,\n  )\n\n  const listbox = screen.getByRole('listbox')\n  await user.selectOptions(listbox, ['1', 'C']) // value \"1\", label \"C\"\n  expect(screen.getByRole('option', {name: 'A'})).toHaveProperty('selected', true)\n\n  await user.deselectOptions(listbox, screen.getByRole('option', {name: 'C'})) // element\n  expect(screen.getByRole('option', {name: 'C'})).toHaveProperty('selected', false)\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L34-L57",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L72-L111",
+        "https://testing-library.com/docs/user-event/utility"
+      ]
+    },
+    {
+      "id": "TLUE-BP-010",
+      "topic": "setup-and-interactions",
+      "title": "Use skipHover, skipClick and skipAutoClose to shape the interaction, not to skip it",
+      "appliesTo": "Tests where the implicit hover before a click, the implicit click before typing, or the automatic key release interferes",
+      "severity": "should",
+      "when": "A click must not hover first, typing must not click or focus the field, or a key must stay pressed after `type()`.",
+      "guidance": "Three options change what the convenience APIs imply, all set on the instance (v14 has no per-call form): `skipHover` (default `false`) drops the leading `{target: element}` hover action that `click()` adds before `{keys: '[MouseLeft]'}`; `skipClick` (default `false`) stops `type()` from clicking the element first - the click is what focuses it, so skipping it means the element must already be focused; `skipAutoClose` (default `false`) makes `type()` skip `releaseAllKeys()`, so a modifier typed inside the text stays pressed for the next call. Each one removes an event a real user would produce, so reach for them when the component's behaviour depends on that difference, not to speed a test up.",
+      "avoid": "`skipClick: true` on `type()` for a field that is not focused yet, or `skipHover: true` when the component under test reacts to mouseover.",
+      "prefer": "Set the option per instance and assert focus explicitly when the implicit click is skipped.",
+      "checklist": [
+        "Each of skipHover/skipClick/skipAutoClose is set for a stated behavioural reason.",
+        "A test that uses `skipClick` focuses the element first (or asserts that it is not focused).",
+        "A test that uses `skipHover` does not assert mouseover/mouseenter events on the same element.",
+        "A test that uses `skipAutoClose` releases the held key explicitly afterwards."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\ntest('types into an already focused field without clicking it', async () => {\n  const user = userEvent.setup({skipClick: true})\n  render(<input autoFocus />) // focus comes from autoFocus, not from the click\n  await user.type(screen.getByRole('textbox'), 'abc')\n  expect(screen.getByRole('textbox')).toHaveValue('abc')\n})\n\ntest('keeps the modifier pressed after type()', async () => {\n  const user = userEvent.setup({skipAutoClose: true})\n  await user.type(input, '{Shift>}') // Shift stays down\n  await user.keyboard('abc') // typed with shiftKey: true\n  await user.keyboard('{/Shift}')\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L87-L109",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/click.ts#L4-L12",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/type.ts#L13-L45",
+        "https://testing-library.com/docs/user-event/options"
+      ]
+    },
+    {
+      "id": "TLUE-BP-011",
+      "topic": "keyboard-clipboard-and-timers",
+      "title": "Write keyboard input with {key} values, [code] positions and held-modifier descriptors",
+      "appliesTo": "Tests using keyboard(), type() or tab() with special keys, shortcuts or modifier combinations",
+      "severity": "must",
+      "when": "Sending anything beyond plain printable characters, or sending a key by physical position.",
+      "guidance": "`keyboard(text)` parses the string with `readNextDescriptor`: `{key}` resolves a `keyboardMap` entry by its `key` case-insensitively, `[code]` resolves by its `code` case-insensitively (the physical key), and any other character is typed as itself. The brackets are escape characters and are doubled to type them literally: `{{a[[` produces `{`, `a`, `[`. Modifiers are held with a trailing `>` and released with a leading `/`: `{Shift>}A{/Shift}` is Shift down, `A`, Shift up; `{a>5}` triggers 5 keydowns, `{a>5/}` releases afterwards, `{/a}` releases a previously held key. Holding `Shift` sets `event.shiftKey` but does not change the produced character - pass the uppercase `A` yourself (`autoModify` reserves the right to change this in a future non-breaking release). An unknown descriptor does not throw: `parseKeyDef` falls back to `{key: 'Unknown', code: 'Unknown'}`. A malformed descriptor (unbalanced bracket, missing `}`/`]`) throws from `readNextDescriptor`.",
+      "avoid": "`keyboard('{enter}')`-style lowercase v13 names expecting special handling without checking the map, `keyboard('a')` expecting an uppercase `A` under a held Shift, or unbalanced `{`/`[` in the descriptor string.",
+      "prefer": "`keyboard('{Enter}')`, `keyboard('[KeyA]')`, `keyboard('{Shift>}A{/Shift}')`, `keyboard('{{a[[')` for literal brackets.",
+      "checklist": [
+        "Every special key uses a name that exists in `keyboardMap` (case-insensitive) or a `[code]` from the map.",
+        "Held modifiers use `{Key>}` ... `{/Key}` pairs, and the printable character is written in the intended case.",
+        "Literal `{` and `[` are doubled.",
+        "Malformed-descriptor throws are only expected when the test asserts that error."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\ntest('submits with Enter and selects all with a held Control', async () => {\n  const user = userEvent.setup()\n  render(<textarea />)\n  const box = screen.getByRole('textbox')\n\n  await user.keyboard('Hello{{World') // types: Hello{World\n  await user.keyboard('{Enter}') // key: Enter\n  await user.keyboard('[ShiftLeft>][KeyA][/ShiftLeft]') // physical keys\n  await user.keyboard('{Control>}a{/Control}') // Control+a\n  await user.keyboard('{Backspace>3/}') // 3 keydowns, then release\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/parseKeyDef.ts#L14-L50",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utils/keyDef/readNextDescriptor.ts#L1-L35",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/index.ts#L13-L21",
+        "https://testing-library.com/docs/user-event/keyboard"
+      ]
+    },
+    {
+      "id": "TLUE-BP-012",
+      "topic": "keyboard-clipboard-and-timers",
+      "title": "Supply keyboardMap and pointerMap when the layout or device is not the US default",
+      "appliesTo": "Tests for non-US keyboard layouts, custom pointer buttons, and pointer actions that appear to do nothing",
+      "severity": "should",
+      "when": "The application is used with a localized layout, extra mouse buttons or touch input, or a `[...]` pointer descriptor has no effect.",
+      "guidance": "`keyboardMap` is the array of `keyboardKey` objects (`code`, `key`, optional `shiftKey`) that make up the keyboard device; the default is a US-104-QWERTY map. Pass your own map to `setup()` to model another layout, so `[code]` stays physical while `{key}` resolves to your layout's key. `pointerMap` is the array of `pointerKey` objects the pointer device offers; the default is `MouseLeft`, `MouseRight`, `MouseMiddle` and `TouchA`/`TouchB`/`TouchC`. Two silent failure modes are worth knowing: in `keyboard()` an unresolvable descriptor becomes a synthetic `Unknown` key, and in `pointer()` `parseKeyDef` simply drops a descriptor that is not in `pointerMap`, so a `[MouseMiddle]` action with a map that lacks it produces no events at all.",
+      "avoid": "Assuming `[KeyY]` types `z` on a German layout, or adding `[MouseMiddle]` without a `pointerMap` entry and expecting events.",
+      "prefer": "Pass a `keyboardMap` describing the layout under test and a `pointerMap` listing every pointer key the test uses.",
+      "checklist": [
+        "A non-US layout test passes an explicit `keyboardMap`.",
+        "Every pointer descriptor used in the test exists in the effective `pointerMap`.",
+        "Key resolution expectations are stated as `{key}` (layout) vs `[code]` (physical).",
+        "Custom maps are passed to `userEvent.setup()`, not to individual calls."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\n// Physical key positions stay stable across layouts.\nconst user = userEvent.setup()\nawait user.keyboard('[KeyY]') // presses whatever KeyY produces\n\n// A custom controller adds a thumb button.\nconst controller = userEvent.setup({\n  pointerMap: [\n    {name: 'MouseLeft', pointerType: 'mouse', button: 'primary'},\n    {name: 'ThumbBtn', pointerType: 'mouse', button: 'auxiliary'},\n  ],\n})\nawait controller.pointer({keys: '[ThumbBtn]', target: canvas})",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L60-L74",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/keyMap.ts#L1-L20",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/keyMap.ts#L3-L10",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/parseKeyDef.ts#L11-L27"
+      ]
+    },
+    {
+      "id": "TLUE-BP-013",
+      "topic": "keyboard-clipboard-and-timers",
+      "title": "With fake timers pass advanceTimers instead of delay: null",
+      "appliesTo": "Tests that install jest or sinon fake timers and then type or click with user-event 14.1+",
+      "severity": "should",
+      "when": "`jest.useFakeTimers()` (or sinon) is active in the test that performs interactions.",
+      "guidance": "Each input step calls `wait(config)`: when `delay` is a number (default `0`) it waits a real `setTimeout(delay)` macro task *and* calls `config.advanceTimers(delay)`. With fake timers installed, the `setTimeout` never fires on its own, so the promise hangs or the test times out unless you pass your runner's advance function: `userEvent.setup({advanceTimers: jest.advanceTimersByTime})`. `delay: null` is not the fix: `wait()` returns immediately when `typeof delay !== 'number'`, so neither the timer nor `advanceTimers` runs and any code under test that relied on those macrotask ticks is skipped. Since v14.1 the options page explicitly recommends `advanceTimers` over `delay: null`.",
+      "avoid": "`userEvent.setup({delay: null})` in a suite with fake timers, or awaiting an interaction without any advance function while fake timers are installed.",
+      "prefer": "`userEvent.setup({advanceTimers: jest.advanceTimersByTime})` (or sinon's `clock.tickAsync`), keeping the default numeric delay.",
+      "checklist": [
+        "Every test that has fake timers active builds its instance with `advanceTimers`.",
+        "Fake timers are restored (`useRealTimers`) before tests that do not need them.",
+        "`delay: null` is not used as a fake-timer workaround.",
+        "The advance function is passed by reference, not called: `jest.advanceTimersByTime`."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\nbeforeEach(() => jest.useFakeTimers())\nafterEach(() => jest.useRealTimers())\n\ntest('types with fake timers installed', async () => {\n  // delay stays numeric; the library advances the fake clock per input step.\n  const user = userEvent.setup({advanceTimers: jest.advanceTimersByTime})\n  render(<DebouncedInput />)\n\n  await user.type(screen.getByRole('textbox'), 'abc')\n  jest.advanceTimersByTime(300) // the component's own debounce\n  expect(onSearch).toHaveBeenCalledWith('abc')\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L122-L127",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utils/misc/wait.ts#L3-L12",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L38-L48",
+        "https://testing-library.com/docs/user-event/options"
+      ]
+    },
+    {
+      "id": "TLUE-BP-014",
+      "topic": "keyboard-clipboard-and-timers",
+      "title": "Await copy/cut/paste and read results from the clipboard stub that setup() installs",
+      "appliesTo": "Tests for copy, cut, paste handlers and clipboard-driven UI (share buttons, paste-to-upload)",
+      "severity": "must",
+      "when": "Asserting what `copy()`, `cut()` or `paste()` put on or read from the clipboard.",
+      "guidance": "`userEvent.setup()` replaces `window.navigator.clipboard` with a stub (`attachClipboardStubToView` on the config's `defaultView`), which is why clipboard tests work outside a secure context. `copy()` and `cut()` build a `DataTransfer` for the current selection, dispatch the `copy`/`cut` event, and - when `writeToClipboard` is true, the default for a `setup()` instance but `false` for the direct APIs - also write it to the stub, so `await window.navigator.clipboard.readText()` observes it. `cut()` removes the selection in editable context. Both resolve to the `DataTransfer`, or `undefined` when nothing is selected. `paste(clipboardData?)` accepts a `DataTransfer` or a string; without an argument it reads the stub and throws `` `userEvent.paste()` without `clipboardData` requires the `ClipboardAPI` to be available. `` when no clipboard is available. All three return promises: await them before asserting.",
+      "avoid": "`userEvent.copy()` without await, asserting `navigator.clipboard` after a direct (non-setup) `copy()` with `writeToClipboard` at its default, or calling `paste()` with no data and no clipboard stub.",
+      "prefer": "`const user = userEvent.setup()`; `await user.copy()`; `await expect(window.navigator.clipboard.readText()).resolves.toBe('...')`; `await user.paste('text')` for explicit data.",
+      "checklist": [
+        "copy/cut/paste calls are awaited and their `DataTransfer` return value is asserted when relevant.",
+        "The clipboard is read through `navigator.clipboard` on the same document `setup()` patched.",
+        "`writeToClipboard` expectations match the instance type (true for setup(), false for direct APIs).",
+        "A `paste()` with no argument only runs where a clipboard stub exists."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\ntest('copies the selection to the clipboard stub', async () => {\n  const user = userEvent.setup() // writeToClipboard: true on the instance\n  render(<input defaultValue=\"foo bar baz\" />)\n  const input = screen.getByRole('textbox')\n\n  input.setSelectionRange(4, 7) // \"bar\"\n  const data = await user.cut()\n\n  expect(data?.getData('text')).toBe('bar')\n  await expect(window.navigator.clipboard.readText()).resolves.toBe('bar')\n\n  await user.paste('qux') // explicit data, no clipboard read needed\n  expect(input).toHaveValue('foo qux baz')\n})",
+      "exampleLang": "tsx",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/clipboard/copy.ts#L5-L25",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/clipboard/paste.ts#L10-L34",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L111-L120",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L84-L94",
+        "https://testing-library.com/docs/user-event/clipboard"
+      ]
+    },
+    {
+      "id": "TLUE-BP-015",
+      "topic": "keyboard-clipboard-and-timers",
+      "title": "Pass the document option for iframe or multi-document tests",
+      "appliesTo": "Tests that render or interact inside iframes, secondary documents, or components mounted outside the global document",
+      "severity": "should",
+      "when": "The element under test lives in a document other than `globalThis.document` and the interaction goes through a `setup()` instance.",
+      "guidance": "`createConfig()` resolves the document as `options.document ?? (node && getDocumentFromNode(node)) ?? defaults.document`. The direct APIs pass the element as `node`, so `userEvent.click(iframeElement)` automatically uses that element's `ownerDocument`. `userEvent.setup()` has no node: it falls back to `document: globalThis.document` unless you pass `document` explicitly. Everything an instance does follows that document - `prepareDocument`, `patchFocus`, the clipboard stub on `config.document.defaultView`, `copy`/`cut`/`paste` targeting `doc.activeElement ?? doc.body`, and `tab()` focus order resolved from the active element's document. A React portal rendered into the *same* document needs nothing; a different document (iframe, opened window) needs the option, and the elements you pass must belong to it.",
+      "avoid": "`const user = userEvent.setup()` plus `await user.type(iframeDoc.querySelector('input'), 'x')`, or passing elements from two documents to one instance.",
+      "prefer": "`const user = userEvent.setup({document: iframe.contentDocument})` and elements queried from that same document.",
+      "checklist": [
+        "An iframe/secondary-document test passes `document` to `userEvent.setup()`.",
+        "All elements passed to that instance belong to the configured document.",
+        "Clipboard and selection state are read from the same document/window.",
+        "`tab()` order assertions are made against the configured document's focusables."
+      ],
+      "example": "import userEvent from '@testing-library/user-event'\n\ntest('interacts with a field inside an iframe', async () => {\n  const frame = screen.getByTitle('editor') as HTMLIFrameElement\n  const doc = frame.contentDocument as Document\n\n  const user = userEvent.setup({document: doc})\n  const field = doc.querySelector('input') as HTMLInputElement\n\n  await user.type(field, 'hello')\n  expect(field).toHaveValue('hello')\n\n  await user.tab() // focus order comes from doc's ownerDocument\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L176-L184",
+      "sources": [
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L50-L58",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L66-L78",
+        "https://testing-library.com/docs/user-event/options"
+      ]
+    }
+  ]
 }

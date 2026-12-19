@@ -292,6 +292,218 @@
           }
         }
       ]
+    },
+    {
+      "feature": "clusterPipelineExecCompletion",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": [
+        "Cluster"
+      ],
+      "members": [
+        "multi",
+        "pipeline"
+      ],
+      "requireChain": {
+        "after": [
+          "multi",
+          "pipeline"
+        ],
+        "mustCall": [
+          "exec"
+        ],
+        "rule": {
+          "id": "IOREDIS-015",
+          "advisory": true,
+          "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L1689-L1689",
+          "requirement": "Cluster#multi() and Cluster#pipeline() reuse the Redis Pipeline implementation, and a pipeline only sends its queue from .exec(); a Cluster chain that never calls .exec() is silently never sent.",
+          "fix": "End the chain with .exec(), for example await cluster.multi().set('a', '1').exec()."
+        }
+      }
+    },
+    {
+      "feature": "retryStrategyFunction",
+      "kind": "new",
+      "from": "ioredis",
+      "names": [
+        "Redis",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "retryStrategy"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "function",
+            "boolean"
+          ],
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-016",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/event_handler.ts#L403-L406",
+            "requirement": "On every reconnect the handler checks typeof retryStrategy === \"function\"; a number, string or object is not callable, so the client logs \"retryStrategy is not a function\" and closes instead of reconnecting.",
+            "fix": "Pass a function such as retryStrategy: (times) => Math.min(times * 50, 2000), or null to disable reconnection explicitly."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "maxRetriesPerRequestRange",
+      "kind": "new",
+      "from": "ioredis",
+      "names": [
+        "Redis",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "maxRetriesPerRequest"
+          ],
+          "expect": "number",
+          "min": 0,
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-017",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/event_handler.ts#L424-L437",
+            "requirement": "maxRetriesPerRequest must be null (no limit) or a non-negative number; a negative value is only logged to debug and never flushes the offline queue with MaxRetriesPerRequestError.",
+            "fix": "Use null to disable the limit or a number >= 0, for example new Redis({ maxRetriesPerRequest: null })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterRedisOptionsPerNodeOverrides",
+      "kind": "new",
+      "from": "ioredis",
+      "names": [
+        "Cluster"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "redisOptions.retryStrategy",
+            "redisOptions.enableOfflineQueue",
+            "redisOptions.readOnly",
+            "redisOptions.maintNotifications",
+            "redisOptions.himportFieldsets"
+          ],
+          "expect": "absent",
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-018",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/ClusterOptions.ts#L212-L225",
+            "requirement": "ClusterOptions omits retryStrategy, enableOfflineQueue, readOnly, maintNotifications and himportFieldsets from redisOptions because ConnectionPool sets them per node, so values placed in redisOptions are silently ignored.",
+            "fix": "Use clusterNodeRetryStrategy, the top-level enableOfflineQueue, cluster.readonly()/readwrite() and the top-level himportFieldsets instead of redisOptions."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "himportFieldsetsShape",
+      "kind": "new",
+      "from": "ioredis",
+      "names": [
+        "Redis",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "himportFieldsets"
+          ],
+          "expect": "array",
+          "itemExpect": [
+            "plainObject"
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-019",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/himport/HimportCoordinator.ts#L90-L98",
+            "requirement": "himportFieldsets must be an array of { name, fields } objects; cloneHimportFieldsets() runs in the Redis constructor and throws a TypeError for any other value.",
+            "fix": "Pass an array of fieldsets, for example new Redis({ himportFieldsets: [{ name: 'user-profile', fields: ['name', 'email'] }] })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterMultiWithoutPipeline",
+      "kind": "instance",
+      "from": "ioredis",
+      "names": [
+        "Cluster"
+      ],
+      "members": [
+        "multi"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "member": "multi",
+          "argument": 0,
+          "fields": [
+            "pipeline"
+          ],
+          "expect": "notEquals",
+          "values": [
+            false
+          ],
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-020",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1407-L1407",
+            "requirement": "Cluster cannot run multi() without a pipeline: cluster.multi({ pipeline: false }) falls back to a bare MULTI command sent to one node, so the commands that follow are not grouped in a transaction.",
+            "fix": "Use cluster.multi() for a pipelined transaction; multi({ pipeline: false }) is only supported on a non-cluster client."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterHimportFieldsetsShape",
+      "kind": "new",
+      "from": "ioredis",
+      "names": [
+        "Cluster"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "himportFieldsets"
+          ],
+          "expect": "array",
+          "itemExpect": [
+            "plainObject"
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "IOREDIS-021",
+            "advisory": true,
+            "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/cluster/index.ts#L164-L166",
+            "requirement": "The Cluster constructor clones himportFieldsets with the same cloneHimportFieldsets() helper, which throws a TypeError unless the top-level option is an array of { name, fields } objects.",
+            "fix": "Pass an array of fieldsets at the top level of the Cluster options, for example new Cluster(nodes, { himportFieldsets: [{ name: 'user-profile', fields: ['name'] }] })."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -311,5 +523,491 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "IOREDIS-BP-001",
+      "topic": "core",
+      "title": "Create one Redis client per process and reuse the connection",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Wiring ioredis into an application",
+      "guidance": "`new Redis()` opens the connection as soon as it is constructed, so a client created per request reconnects and re-authenticates on every call. Build the client once at module scope, share it, and close it explicitly during shutdown with `await redis.quit()` (sends QUIT) or `redis.disconnect()` (drops the socket). Both count as a manual close, so the auto-reconnect logic does not try to restore the connection. Create additional instances only for a genuinely different connection mode: a Pub/Sub subscriber, blocking commands, or MONITOR.",
+      "avoid": "`new Redis()` inside a request handler or a helper called at every call site",
+      "prefer": "One module-level client created at boot and closed on shutdown",
+      "checklist": [
+        "The client is created once per process and shared",
+        "quit() or disconnect() is called on shutdown",
+        "Extra instances exist only for subscriber, blocking or monitor use"
+      ],
+      "example": "import Redis from 'ioredis'\n\nexport const redis = new Redis(process.env.REDIS_URL as string)\n\nexport async function shutdown(): Promise<void> {\n  await redis.quit()\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L139-L141",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L869-L870"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-002",
+      "topic": "core",
+      "title": "Configure the connection with a redis:// URL from the environment",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Reading connection settings from the environment",
+      "guidance": "The constructor accepts a `redis://` or `rediss://` connection string as its first argument and parses credentials, database index and TLS from it; discrete options can follow as further arguments. Keep the address and credentials in the URL and the behaviour tuning (timeouts, retryStrategy, keyPrefix) in the options object so the two cannot disagree. Remember that TLS is switched on by `rediss://`: a `rediss://` string in the `host` option is not parsed as a TLS URL.",
+      "avoid": "Hard-coded host, port and password tuples committed to source control",
+      "prefer": "new Redis(process.env.REDIS_URL) with tuning in the options object",
+      "checklist": [
+        "The URL comes from the environment, not from source",
+        "TLS is expressed by rediss:// or an explicit tls option",
+        "No credentials appear in source, logs or error messages"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis(process.env.REDIS_URL as string, {\n  maxRetriesPerRequest: 20,\n  connectTimeout: 10000,\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L157-L168",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1040-L1041"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-003",
+      "topic": "core",
+      "title": "Use keyPrefix for namespacing, knowing what it does not rewrite",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Several applications or tenants share one Redis database",
+      "guidance": "`keyPrefix` prepends a string to every key argument of a command, which keeps tenants apart without touching each call site. It does not apply to commands that take patterns instead of keys (`KEYS`, `SCAN`), and it does not rewrite replies even when the reply contains key names. Pass the prefix explicitly when you use those commands or read the full key back out of a reply.",
+      "avoid": "Hand-concatenating a tenant prefix at every call site",
+      "prefer": "new Redis({ keyPrefix: 'tenant:42:' }) plus explicit prefixes for SCAN/KEYS",
+      "checklist": [
+        "The prefix is set once on the client",
+        "SCAN/KEYS patterns still include the prefix manually",
+        "Keys read back from replies are unprefixed before reuse"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst tenantRedis = new Redis({ keyPrefix: 'tenant:42:' })\nawait tenantRedis.set('session:1', 'ok') // sends SET tenant:42:session:1 ok\nconst keys = await tenantRedis.scanStream({ match: 'tenant:42:session:*' })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L613-L622"
+    },
+    {
+      "id": "IOREDIS-BP-004",
+      "topic": "core",
+      "title": "Treat RESP3 as the default and pick replyMapping deliberately",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Sharing reply parsing between Redis 6+ and older servers",
+      "guidance": "ioredis 6 speaks RESP3 (`protocol: 3`) by default and transparently downgrades to RESP2 when the server cannot do RESP3. `replyMapping` decides how RESP3-only reply types surface: `legacy` (the default) keeps RESP2-compatible shapes with maps as flat `[key, value, ...]` arrays and doubles as strings, while `resp3` returns maps as plain objects and doubles as numbers. Only one mapping can be active per client, and `resp3` requires protocol 3.",
+      "avoid": "Assuming HGETALL/HRANDFIELD-style replies are flat arrays after enabling replyMapping: 'resp3'",
+      "prefer": "The default legacy mapping, or resp3 with protocol 3 and code that expects objects",
+      "checklist": [
+        "The mapping is chosen once and documented for callers",
+        "protocol: 3 is set whenever replyMapping is 'resp3'",
+        "Code that reads map replies handles the chosen shape"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({ protocol: 3, replyMapping: 'resp3' })\nconst config = await redis.config('GET', 'maxmemory') // { maxmemory: '0' }\nconst score = await redis.zscore('myzset', 'member') // 1.5 as a number",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L731-L746",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L748-L755"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-005",
+      "topic": "core",
+      "title": "Use the Buffer command variants for binary payloads",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Storing or reading binary values such as protobuf, images or compressed blobs",
+      "guidance": "Sending binary data needs no special call: pass a `Buffer` and ioredis forwards it unchanged. Reading it back does: every command that returns a bulk string has a `Buffer`-suffixed variant (`getBuffer`, `setBuffer`, `hgetallBuffer`) that returns buffers instead of decoding UTF-8. Under the `resp3` reply mapping map keys are still decoded as strings, so use the default `legacy` mapping plus a reply transformer when hash field names must stay binary.",
+      "avoid": "Decoding a binary value to a UTF-8 string and re-encoding it",
+      "prefer": "getBuffer()/setBuffer() and reply transformers for binary field names",
+      "checklist": [
+        "Binary reads use the Buffer-suffixed command",
+        "Sends pass Buffer values directly",
+        "Hash field names stay binary via legacy mapping and a reply transformer when needed"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\nawait redis.set('blob:1', Buffer.from([0x62, 0x75, 0x66]))\nconst raw = await redis.getBuffer('blob:1')\nconst previous = await redis.setBuffer('blob:2', 'new value', 'GET')",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L300-L315"
+    },
+    {
+      "id": "IOREDIS-BP-006",
+      "topic": "connections-and-retries",
+      "title": "Always handle connection errors and the connect() rejection",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Opening a client that must survive network failures",
+      "guidance": "ioredis emits `error` events only when a listener is attached, so a client without an `error` handler fails silently during an outage. Attach `redis.on('error', ...)` at construction. When `lazyConnect` is set and you call `redis.connect()` yourself, the same error is also delivered as a rejected promise from `connect()`, so that promise needs a `catch` as well. Track `redis.status` or the `connect`/`ready`/`close`/`reconnecting`/`end` events to know where the connection is.",
+      "avoid": "Creating a client with no 'error' listener and no catch on connect()",
+      "prefer": "An 'error' listener registered at creation plus a catch around connect()",
+      "checklist": [
+        "An 'error' listener is registered on every client",
+        "await redis.connect() is wrapped in try/catch or .catch()",
+        "Connection state changes are observed through status or events"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({ lazyConnect: true })\nredis.on('error', (err) => console.error('redis error', err))\nredis.on('reconnecting', (ms: number) => console.warn('reconnecting in', ms, 'ms'))\ntry {\n  await redis.connect()\n} catch (err) {\n  console.error('initial connect failed', err)\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L966-L972"
+    },
+    {
+      "id": "IOREDIS-BP-007",
+      "topic": "connections-and-retries",
+      "title": "retryStrategy must be a function that returns a number",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Customising reconnect backoff or disabling reconnection",
+      "guidance": "`retryStrategy(times)` is called with the nth reconnection attempt and must return the delay in milliseconds. When the return value is not a number, ioredis stops reconnecting and the connection is lost until you call `redis.connect()` yourself. The option itself must be a function or `null`: a number, string or object placed here is not callable, so the reconnect handler logs and closes the connection instead of retrying. The default strategy is exponential backoff capped at 5s plus up to 199ms of jitter.",
+      "avoid": "retryStrategy: 5000, or a strategy that returns undefined or null on a transient error",
+      "prefer": "(times) => Math.min(2 ** (times - 1) * 50, 5000) + jitter",
+      "checklist": [
+        "retryStrategy is a function or null",
+        "Every branch returns a finite number, or null deliberately disables reconnection",
+        "The delay is capped and jittered"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({\n  retryStrategy(times: number) {\n    const jitter = Math.floor(Math.random() * 200)\n    return Math.min(Math.pow(2, times - 1) * 50, 5000) + jitter\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L886-L892",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/event_handler.ts#L403-L414"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-008",
+      "topic": "connections-and-retries",
+      "title": "Set maxRetriesPerRequest with the queue-wide semantics in mind",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Deciding how long queued commands may wait during an outage",
+      "guidance": "By default ioredis allows 20 retries before flushing the offline queue with `MaxRetriesPerRequestError`. The counter belongs to the queue, not to a command: a command added in the middle of an outage gets fewer retries than one added at the start, and the counter resets when the connection becomes ready. Set `maxRetriesPerRequest: null` to remove the limit and let `retryStrategy` decide when reconnection stops; a negative number is ignored entirely and behaves like disabling the flush.",
+      "avoid": "A negative maxRetriesPerRequest, or assuming the limit is per command",
+      "prefer": "null to disable the limit, or a small non-negative number with handlers for MaxRetriesPerRequestError",
+      "checklist": [
+        "The value is null or a non-negative integer",
+        "MaxRetriesPerRequestError is caught where queued commands matter",
+        "Reconnect behaviour is controlled by retryStrategy, not by a negative limit"
+      ],
+      "example": "import Redis, { MaxRetriesPerRequestError } from 'ioredis'\n\nconst redis = new Redis({ maxRetriesPerRequest: 3 })\n\ntry {\n  await redis.get('key')\n} catch (err) {\n  if (err instanceof MaxRetriesPerRequestError) {\n    console.error('offline queue flushed after retrying', err.message)\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L900-L917",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/event_handler.ts#L424-L437"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-009",
+      "topic": "connections-and-retries",
+      "title": "Enable blockingTimeout for blocking commands",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Using BLPOP, BRPOP, BZPOPMIN, XREAD BLOCK or similar blocking commands",
+      "guidance": "A blocking command returns only when Redis replies or when the connection dies, and a silently dropped TCP connection can leave it hanging forever. `blockingTimeout` opts into a client-side deadline: it is disabled unless set to a positive number of milliseconds; with it enabled, a command with a finite server timeout gets a deadline of that timeout plus `blockingTimeoutGrace` (default 100ms) and resolves with `null` like a normal timeout, while a command that blocks forever uses `blockingTimeout` as a safety net.",
+      "avoid": "blockingTimeout: 0 or -1 while expecting blocking commands to be protected",
+      "prefer": "blockingTimeout: 30000 alongside the server-side timeout",
+      "checklist": [
+        "blockingTimeout is a positive number of milliseconds",
+        "Callers handle null as a normal timeout",
+        "blockingTimeoutGrace is only tuned when 100ms is too tight"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({ blockingTimeout: 30000 })\nconst item = await redis.blpop('queue:jobs', 5) // resolves with null on timeout\nif (item === null) {\n  console.log('nothing to do')\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L921-L938"
+    },
+    {
+      "id": "IOREDIS-BP-010",
+      "topic": "connections-and-retries",
+      "title": "Choose offline queueing and lazyConnect deliberately",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Commands are issued during start-up or right after a reconnect",
+      "guidance": "With the default `enableOfflineQueue: true` a command issued before the `ready` event is queued and executed once the connection is ready; with `false` the same command fails immediately. `lazyConnect: true` postpones the connection until the first command or an explicit `redis.connect()`, which is useful in tests, serverless handlers and for failing fast at boot. When you combine `lazyConnect` with your own `connect()` call, handle the returned promise: it rejects if the first connection attempt fails.",
+      "avoid": "enableOfflineQueue: false in code that issues commands before awaiting ready",
+      "prefer": "lazyConnect at boot with an explicit, awaited connect()",
+      "checklist": [
+        "The queueing choice matches what callers do before the client is ready",
+        "lazyConnect is paired with an explicit connect()",
+        "The connect() promise is awaited or caught"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({ lazyConnect: true, enableOfflineQueue: true })\nawait redis.connect()\nawait redis.set('booted', '1')",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1016-L1021",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/RedisOptions.ts#L281-L289"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-011",
+      "topic": "pipelines-and-transactions",
+      "title": "End every pipeline() and multi() chain with exec()",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Batching commands with pipeline() or multi()",
+      "guidance": "`redis.pipeline()` and `redis.multi()` only queue commands in memory; nothing is sent until `exec()` is called. `exec()` returns a promise that resolves to an array with one `[err, result]` pair per queued command, in order, and it also accepts a callback whose error argument is always null because per-command errors live in the array. A chain that is built and dropped, or a pipeline stored in a variable that never reaches `exec()`, silently does nothing.",
+      "avoid": "redis.pipeline().set('a', '1') as a statement, or a queued builder that is never executed",
+      "prefer": "await redis.pipeline().set('a', '1').get('a').exec()",
+      "checklist": [
+        "Every pipeline()/multi() chain ends in exec()",
+        "The exec() promise is awaited or its callback handles results",
+        "The [err, result] pairs are inspected where a command can fail"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\nconst results = await redis.pipeline().set('foo', 'bar').get('foo').exec()\nfor (const [err, result] of results ?? []) {\n  if (err) console.error(err)\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L386-L398",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L406-L410"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-012",
+      "topic": "pipelines-and-transactions",
+      "title": "Use pipeline() for throughput and multi() for atomicity",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Grouping related commands",
+      "guidance": "A pipeline batches commands into one network round trip and speeds up bulk work, but Redis may interleave other clients between the commands. `multi()` wraps the batch in MULTI/EXEC so the commands run as one transaction; the returned object is a `Pipeline` that behaves the same way, except that a per-command callback receives the queueing state (`QUEUED`) instead of the command result. If one command in the transaction has a syntax error, none of them run and `exec()` fails with EXECABORT carrying the earlier errors.",
+      "avoid": "Treating pipeline() as a transaction, or multi() as a pure round-trip optimisation",
+      "prefer": "pipeline() for bulk reads/writes, multi() when the group must be atomic",
+      "checklist": [
+        "Bulk work that needs no atomicity uses pipeline()",
+        "Groups that must succeed or fail together use multi()",
+        "EXECABORT and per-command errors are handled"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\nawait redis.pipeline().set('a', '1').set('b', '2').exec()\nconst tx = await redis.multi().set('a', '1').incr('a').exec()",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L451-L463",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L487-L497"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-013",
+      "topic": "pipelines-and-transactions",
+      "title": "Know where multi({ pipeline: false }) is allowed",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Using MULTI/EXEC without pipelining",
+      "guidance": "`redis.multi({ pipeline: false })` starts a transaction whose commands are sent immediately instead of being queued behind an `exec()`; you then call the commands on the client and finish with `redis.exec()`. This works on a standalone `Redis` client. On a `Cluster` client it is unsupported, because ioredis cannot tell which node the bare MULTI should go to, so only `cluster.multi()` with its implicit pipeline is meaningful there.",
+      "avoid": "cluster.multi({ pipeline: false }) on a Cluster client",
+      "prefer": "multi({ pipeline: false }) on Redis, cluster.multi() on Cluster",
+      "checklist": [
+        "pipeline: false is used only on non-cluster clients",
+        "The matching exec() is called to close the transaction",
+        "Cluster transactions are written with cluster.multi()"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\nawait redis.multi({ pipeline: false })\nawait redis.set('foo', 'bar')\nconst results = await redis.exec()",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L499-L509",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1401-L1407"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-014",
+      "topic": "pipelines-and-transactions",
+      "title": "Inspect the per-command results of exec()",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "A pipelined or transactional batch contains commands that can fail",
+      "guidance": "`exec()` resolves with one `[err, result]` pair per queued command, so a rejected command does not reject the whole call; ignoring the pairs hides failures. In a `multi()` batch a syntax error aborts the whole transaction and `exec()` rejects with `ReplyError: EXECABORT Transaction discarded because of previous errors`, whose `previousErrors` array holds the individual failures. Attach a per-command callback when you need to know which queued command failed before the batch runs.",
+      "avoid": "await pipeline.exec() and discarding the returned pairs",
+      "prefer": "Iterating the [err, result] pairs and handling EXECABORT for transactions",
+      "checklist": [
+        "Every result pair is checked for an error",
+        "EXECABORT is handled for multi() batches",
+        "Per-command callbacks are used when failures must be traced"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\nconst results = await redis.multi().set('foo', 'bar').incr('foo').exec()\nfor (const [err, result] of results ?? []) {\n  if (err) console.error('command failed', err.message, err.previousErrors)\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L465-L485"
+    },
+    {
+      "id": "IOREDIS-BP-015",
+      "topic": "cluster-sentinel-and-pubsub",
+      "title": "Give Cluster more than one startup node and let it discover the rest",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Connecting to a Redis Cluster",
+      "guidance": "The first constructor argument is a list of startup nodes. It does not have to enumerate the whole cluster: pass a few so that an unreachable node does not stop start-up, and ioredis discovers the rest once one node answers. The list must not be empty: the cluster resolves the startup hosts and throws when there is nothing to connect to.",
+      "avoid": "new Cluster() or new Cluster([]) with no startup node",
+      "prefer": "new Cluster([{ host, port }, { host, port }]) with at least two nodes",
+      "checklist": [
+        "At least two startup nodes are configured",
+        "Nodes come from configuration, not one hard-coded address",
+        "The empty-array and missing-argument forms are never constructed"
+      ],
+      "example": "import Redis, { Cluster } from 'ioredis'\n\nconst cluster = new Cluster([\n  { host: '10.0.0.1', port: 6379 },\n  { host: '10.0.0.2', port: 6379 },\n  { host: '10.0.0.3', port: 6379 },\n])",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1198-L1202"
+    },
+    {
+      "id": "IOREDIS-BP-016",
+      "topic": "cluster-sentinel-and-pubsub",
+      "title": "Sentinel needs a sentinel list, the master name and a role decision",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Connecting through Redis Sentinel",
+      "guidance": "Sentinel mode is selected by passing `sentinels`; the client also needs `name`, the master group name, or construction throws. The list need not contain every sentinel, because the client walks to the next one when a sentinel is down. `role` defaults to `master`; `slave` connects to a random replica and `slave-master` prefers a replica but falls back to the master. `sentinelCommandTimeout` has no default, so a sentinel that accepts a connection but never answers can stall discovery until you set it.",
+      "avoid": "sentinels without name, or relying on a default sentinelCommandTimeout",
+      "prefer": "sentinels + name + an explicit role and sentinelCommandTimeout",
+      "checklist": [
+        "name is set alongside sentinels",
+        "role matches the reads this client performs",
+        "sentinelCommandTimeout is set for slow or flaky sentinels"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({\n  sentinels: [\n    { host: '10.0.0.11', port: 26379 },\n    { host: '10.0.0.12', port: 26379 },\n  ],\n  name: 'mymaster',\n  role: 'master',\n  sentinelCommandTimeout: 2000,\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1104-L1112",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1124-L1126"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-017",
+      "topic": "cluster-sentinel-and-pubsub",
+      "title": "Use a dedicated connection for Pub/Sub and shardedSubscribers for SPUBLISH",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Subscribing to channels or patterns",
+      "guidance": "A client that calls `subscribe()` or `psubscribe()` enters subscriber mode, where only subscription commands, `ping` and `quit` are accepted until the subscription set is empty again. Give subscribers their own instance (or a `duplicate()` of the options) and keep a separate client for normal commands. On a cluster, classic Pub/Sub uses one dedicated subscriber connection chosen by `subscriberNodeRole`; sharded Pub/Sub needs `shardedSubscribers: true`, one subscriber connection per shard, and all channels passed to a single `ssubscribe` call must hash to the same slot.",
+      "avoid": "Calling subscribe() on the shared command client",
+      "prefer": "A dedicated subscriber instance, shardedSubscribers: true for SPUBLISH",
+      "checklist": [
+        "Subscribers are separate instances from command clients",
+        "autoResubscribe behaviour after reconnect is known",
+        "ssubscribe channels share a hash slot and shardedSubscribers is enabled"
+      ],
+      "example": "import Redis, { Cluster } from 'ioredis'\n\nconst sub = new Redis()\nawait sub.subscribe('news')\nsub.on('message', (channel: string, message: string) => console.log(channel, message))\n\nconst cluster = new Cluster([{ host: '10.0.0.1', port: 6379 }], { shardedSubscribers: true })\nawait cluster.ssubscribe('channel{my}:1').catch(console.error)",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L227-L235",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1437-L1443"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-018",
+      "topic": "cluster-sentinel-and-pubsub",
+      "title": "Remember that scaleReads and subscriberNodeRole are independent",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Routing reads to replicas in a cluster",
+      "guidance": "`scaleReads` decides where ordinary read commands go: `master` by default, `slave` sends reads to replicas, `all` spreads them over both, and a custom function picks a node (the first node in the list is always the slot master). `subscriberNodeRole` only controls the dedicated connection used by classic SUBSCRIBE/PSUBSCRIBE, and it does not affect PUBLISH or sharded subscribers. Reads served by a replica can be stale because of replication lag.",
+      "avoid": "Expecting subscriberNodeRole or scaleReads to change PUBLISH routing",
+      "prefer": "scaleReads tuned for read traffic, subscriberNodeRole for the subscriber connection",
+      "checklist": [
+        "scaleReads matches the freshness requirement of reads",
+        "Code tolerates replication lag when reads go to replicas",
+        "subscriberNodeRole is set independently when a specific role is required"
+      ],
+      "example": "import Redis, { Cluster } from 'ioredis'\n\nconst cluster = new Cluster([{ host: '10.0.0.1', port: 6379 }], {\n  scaleReads: 'slave',\n  subscriberNodeRole: 'master',\n})\nconst value = await cluster.get('greeting') // may lag the master",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1294-L1315",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1265-L1268"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-019",
+      "topic": "streams-lua-and-errors",
+      "title": "Consume streams with XREAD BLOCK and continue from the last id",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Building a stream consumer",
+      "guidance": "`xread` returns an array with one entry per key, and each entry is `[key, messages]`; hand the last message id to the next call so the loop continues where it stopped. Start with `$` to read only new entries, or with a concrete id to replay. Because XREAD BLOCK waits on the server, run it on a connection that is not doing other work and consider `blockingTimeout` so a dead socket cannot hang the consumer forever.",
+      "avoid": "Re-issuing xread with $ on every iteration, which skips messages",
+      "prefer": "A loop that passes the last seen id (or 0-0 to replay) and handles null replies",
+      "checklist": [
+        "The next call continues from the last message id",
+        "Null replies are treated as timeouts, not errors",
+        "Blocking reads have a client-side safety net (blockingTimeout)"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({ blockingTimeout: 30000 })\n\nasync function consume(lastId = '$'): Promise<void> {\n  const results = await redis.xread('BLOCK', 0, 'STREAMS', 'mystream', lastId)\n  if (!results) return consume(lastId)\n  const [key, messages] = results[0] as [string, [string, string[]][]]\n  for (const message of messages) console.log(key, message[0], message[1])\n  return consume(messages[messages.length - 1][0])\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L260-L280"
+    },
+    {
+      "id": "IOREDIS-BP-020",
+      "topic": "streams-lua-and-errors",
+      "title": "Declare custom Lua commands with lua, numberOfKeys and the scripts option",
+      "appliesTo": "ioredis 6.x",
+      "severity": "must",
+      "when": "Registering Lua scripts with defineCommand() or the scripts option",
+      "guidance": "`defineCommand(name, definition)` needs the `lua` source; the definition is passed to the script object immediately, so a missing or non-string `lua` fails at definition time. Set `numberOfKeys` so ioredis knows how many leading arguments are keys; omit it only when the key count is dynamic, in which case every call passes the count as its first argument. Commands registered through the `scripts` constructor option are copied by `duplicate()`, while commands added later with `defineCommand()` belong to that instance only.",
+      "avoid": "defineCommand() without lua, or expecting defineCommand() commands to appear on duplicate()",
+      "prefer": "{ numberOfKeys, lua } for fixed key counts, the scripts option for duplicated clients",
+      "checklist": [
+        "lua is a non-empty string or Buffer",
+        "numberOfKeys is set, or the dynamic-key call form passes the count first",
+        "Shared custom commands are declared via the scripts option"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({\n  scripts: {\n    myecho: { numberOfKeys: 2, lua: 'return {KEYS[1],KEYS[2],ARGV[1],ARGV[2]}' },\n  },\n})\nconst echoed = await (redis as any).myecho('k1', 'k2', 'a1', 'a2')\nawait redis.pipeline().set('foo', 'bar').exec()",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L546-L556",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L570-L586",
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L603-L607"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-021",
+      "topic": "streams-lua-and-errors",
+      "title": "Iterate keys with scanStream and for-await, never with KEYS",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Enumerating keys during migrations, cleanups or jobs",
+      "guidance": "`scanStream()` wraps SCAN in a readable stream so the server is not blocked. SCAN is allowed to return zero keys per batch and the same key more than once, so the consumer must tolerate empty batches and be idempotent. The stream's `end` event means all batches were read, not that asynchronous work in your handler finished: use `for await...of` to wait for the last batch. On a cluster, scan each node connection (masters) rather than the Cluster instance, because a cursor belongs to one node.",
+      "avoid": "KEYS * in production code, or relying on the 'end' event to know work is done",
+      "prefer": "for await (const keys of redis.scanStream({ match, count }))",
+      "checklist": [
+        "scanStream is used instead of KEYS",
+        "Duplicate and empty batches are handled",
+        "Consumers use for-await, and cluster scans run per node"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis()\n\nasync function migrateKeys(): Promise<void> {\n  for await (const keys of redis.scanStream({ match: 'user:*', count: 100 })) {\n    await Promise.all(keys.map((key) => migrate(key)))\n  }\n}\n\nasync function migrate(key: string): Promise<void> {\n  console.log('migrating', key)\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L796-L811",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L852-L865"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-022",
+      "topic": "streams-lua-and-errors",
+      "title": "Handle ReplyError and MaxRetriesPerRequestError, and reconnect on READONLY",
+      "appliesTo": "ioredis 6.x",
+      "severity": "should",
+      "when": "Writing error handling and failover logic",
+      "guidance": "Errors returned by the Redis server are `ReplyError` instances reachable as `Redis.ReplyError`, and client-side limits such as the retry budget surface as `MaxRetriesPerRequestError`; promise rejections and callback errors carry the same objects. `showFriendlyErrorStack` rewrites stacks to point at your code, but it is documented as debug-only and should stay off in production. Use `reconnectOnError` when a specific server error means the connection should be re-established (for example READONLY after a failover), returning `2` when the failed command should also be resent.",
+      "avoid": "enable showFriendlyErrorStack in production, or matching errors by string alone",
+      "prefer": "instanceof checks against ReplyError/MaxRetriesPerRequestError, reconnectOnError for READONLY",
+      "checklist": [
+        "Command failures are caught and classified with instanceof",
+        "showFriendlyErrorStack stays off in production",
+        "reconnectOnError covers the failover error codes you care about"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({\n  reconnectOnError(err) {\n    return err.message.includes('READONLY') ? 2 : false\n  },\n})\n\ntry {\n  await redis.set('foo', 'bar')\n} catch (err) {\n  if (err instanceof Redis.ReplyError) console.error('reply error', err.message)\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1635-L1644",
+      "sources": [
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L942-L951",
+        "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L1661-L1669"
+      ]
+    },
+    {
+      "id": "IOREDIS-BP-023",
+      "topic": "streams-lua-and-errors",
+      "title": "Await managed HIMPORT SET before commands that depend on it",
+      "appliesTo": "ioredis 6.2.x",
+      "severity": "should",
+      "when": "Using the experimental himportFieldsets option against Redis 8.10 or newer",
+      "guidance": "Managed fieldsets are experimental in 6.2: declare them once with `himportFieldsets` (top level on a Cluster, not under `redisOptions`), and ioredis prepares them again whenever the physical connection changes. When a managed `himport SET` needs preparation or recovery, later commands may be sent before that SET resumes, so await the SET before issuing reads that depend on its write. Explicit pipelines that contain a managed SET do wait for preparation; unconfigured fieldsets stay manual, and background preparation failures are reported through the `error` event (or `node error` on a Cluster).",
+      "avoid": "Fire-and-forget himport SET followed immediately by dependent commands",
+      "prefer": "await the managed himport SET, then run dependent commands",
+      "checklist": [
+        "himportFieldsets is declared at the right level (top level for Cluster)",
+        "Managed SET calls are awaited before dependent commands",
+        "Preparation failures on the error event are logged"
+      ],
+      "example": "import Redis from 'ioredis'\n\nconst redis = new Redis({\n  himportFieldsets: [{ name: 'user-profile', fields: ['name', 'email'] }],\n})\n\nawait redis.himport('SET', 'user:42', 'user-profile', 'Ada', 'ada@example.com')\nconst name = await redis.hget('user:42', 'name')",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/README.md#L319-L341"
+    }
+  ]
 }

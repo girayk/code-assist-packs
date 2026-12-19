@@ -8,6 +8,163 @@
   "evidence": [
     "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79"
   ],
+  "selectors": [
+    {
+      "feature": "removedBabelOption",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "babel"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "VITE-REACT-002",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L119",
+            "requirement": "`babel` was removed from the react() options in @vitejs/plugin-react 6.0.0: babel is no longer a dependency and every transform now runs through Oxc, so the key is never read.",
+            "fix": "Delete the `babel` key and pass Babel as a separate `@rolldown/plugin-babel` plugin: `plugins: [react(), babel({ plugins: [...] })]`; for React Compiler use `babel({ presets: [reactCompilerPreset()] })` imported from '@vitejs/plugin-react'."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedV4Options",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "fastRefresh",
+            "jsxPure"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "VITE-REACT-003",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501",
+            "requirement": "`fastRefresh` and `jsxPure` were removed in @vitejs/plugin-react 4.0.0 and are still absent from the 6.x `Options` interface; neither key is read by the plugin.",
+            "fix": "Remove both keys. Fast Refresh is switched on automatically for the client environment in `serve` and skipped for `build`, `NODE_ENV=production` or `server.hmr: false`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedDisableOxcRecommendation",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "disableOxcRecommendation"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "VITE-REACT-004",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234",
+            "requirement": "`disableOxcRecommendation` was removed in @vitejs/plugin-react 5.0.0-beta.0 together with the `@vitejs/plugin-react-oxc` recommendation; the 6.x plugin never reads it.",
+            "fix": "Delete `disableOxcRecommendation`: @vitejs/plugin-react 6 already uses Oxc for the React Refresh transform and runs on Vite 8 only."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "deprecatedCompilerLogDiagnostics",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "compiler.logDiagnostics"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "VITE-REACT-005",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45",
+            "requirement": "`compiler.logDiagnostics` is deprecated since 6.1.2: the plugin strips the key and maps it onto oxc-transform-react's `reportDiagnostics`, so the option only exists for backwards compatibility.",
+            "fix": "Replace `react({ compiler: { logDiagnostics: true } })` with `react({ compiler: { reportDiagnostics: true } })`. Recoverable diagnostics stay off by default; fatal diagnostics always fail the transform."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "compilerWithoutOxcTransformReact",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "when": {
+        "missingDependencies": [
+          "oxc-transform-react"
+        ]
+      },
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "compiler"
+          ],
+          "expect": "falsy",
+          "rule": {
+            "id": "VITE-REACT-006",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361",
+            "requirement": "`compiler` needs the optional peer `oxc-transform-react`: the config hook fails with \"React Compiler requires the optional `oxc-transform-react` package. Install it in your project before enabling `react({ compiler: true })`.\" and this project declares no `oxc-transform-react`.",
+            "fix": "Install the optional peer: `npm install -D oxc-transform-react` (peer range `>=0.152.0 <0.157.0`). To stay on Babel, drop `compiler` and use `babel({ presets: [reactCompilerPreset()] })` from '@rolldown/plugin-babel'."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "classicRuntimeIgnoresJsxImportSource",
+      "kind": "call",
+      "from": "@vitejs/plugin-react",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "jsxImportSource"
+          ],
+          "expect": "absent",
+          "whenArg": {
+            "argument": 0,
+            "field": "jsxRuntime",
+            "equals": "classic"
+          },
+          "rule": {
+            "id": "VITE-REACT-007",
+            "advisory": true,
+            "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146",
+            "requirement": "With `jsxRuntime: 'classic'` the config hook returns `{ oxc: { jsx: { runtime: 'classic', refresh } } }` and never forwards `importSource`; `jsxImportSource` is only read in the automatic branch, so the pair has no effect.",
+            "fix": "Remove `jsxImportSource` when `jsxRuntime: 'classic'` is set (classic emits `React.createElement`), or remove `jsxRuntime: 'classic'` to keep the automatic runtime that imports from `jsxImportSource`."
+          }
+        }
+      ]
+    }
+  ],
   "manifest": {
     "declarations": [
       {
@@ -25,5 +182,252 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "VITE-REACT-BP-001",
+      "topic": "core",
+      "title": "Start from zero-config react() and move Babel into a separate plugin",
+      "appliesTo": "vite.config.ts of a Vite 8 project using @vitejs/plugin-react 6",
+      "severity": "must",
+      "when": "Writing a new Vite config, or migrating a 5.x config that still passes `babel` plugins or presets.",
+      "guidance": "In 6.x `react()` needs no options: Vite 8 performs both the JSX transform and the React Refresh transform through Oxc, and the plugin only contributes `oxc.jsx` (`runtime`, `importSource`, `refresh`), the refresh filters and `optimizeDeps.rolldownOptions.transform.jsx`. Babel is no longer a dependency of this package (removed in 6.0.0) and the `babel` key is not read. Anything that used to sit under `react({ babel: ... })` moves to a `@rolldown/plugin-babel` entry next to `react()`; only that plugin runs Babel, on its own filter. Keep the config minimal so the Oxc defaults (`/\\.(js|jsx|ts|tsx)$`-style `include`, `node_modules` excluded) stay in charge.",
+      "avoid": "react({ babel: { plugins: [...] } }) - the key is ignored in 6.x and no Babel plugin runs.",
+      "prefer": "plugins: [react()], plus a separate babel({ plugins: [...] }) entry when you really need a Babel plugin.",
+      "checklist": [
+        "Call react() with no arguments unless an option is actually required.",
+        "Move every babel.plugins / babel.presets / babel.overrides entry into @rolldown/plugin-babel.",
+        "Keep react() before the babel() entry, as in the README React Compiler examples.",
+        "Delete fastRefresh, jsxPure, disableOxcRecommendation and babel keys carried over from older majors."
+      ],
+      "example": "// vite.config.ts\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\nimport babel from '@rolldown/plugin-babel'\n\nexport default defineConfig({\n  plugins: [\n    react(),\n    babel({ plugins: ['@babel/plugin-proposal-throw-expressions'] }),\n  ],\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L9-L17",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L140",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L147"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-002",
+      "topic": "core",
+      "title": "Pin Vite 8, Node 20.19+/22.12+ and use Rolldown, not Rollup",
+      "appliesTo": "package.json of the app or the lockfile that installs @vitejs/plugin-react 6",
+      "severity": "must",
+      "when": "Upgrading the toolchain or installing @vitejs/plugin-react 6 into an existing project.",
+      "guidance": "6.3.1 declares `peerDependencies.vite: ^8.0.0`, `engines.node: ^20.19.0 || >=22.12.0`, and a `compatiblePackages` block that marks `rolldown: ^1.0.0` as compatible and `rollup` as incompatible (\"Uses Rolldown-specific APIs or Vite-specific APIs\"). 6.0.0 dropped Vite 7 support outright. The plugin imports `reactRefreshWrapperPlugin` from `vite/internal`, `createFilter`/`Plugin` from `vite`, and `exactRegex`/`makeIdFiltersToMatchWithQuery` from `@rolldown/pluginutils` (a regular dependency), so a Rollup-only or older-Vite pipeline cannot load it. Check the Node version before anything else: Vite 8 itself requires the same floor, and a mismatched engine fails at install or at import time.",
+      "avoid": "@vitejs/plugin-react 6 on Vite 7, on Node 18, or inside a plain Rollup build.",
+      "prefer": "vite ^8.0.0, Node ^20.19.0 || >=22.12.0, and Rolldown ^1.0.0 when the plugin is driven outside Vite.",
+      "checklist": [
+        "vite is ^8.0.0 in package.json (not 7.x).",
+        "The runtime is Node 20.19.x or newer in the 20 line, or Node 22.12.0 or newer.",
+        "No Rollup-only build reuses the plugin; use Rolldown ^1.0.0.",
+        "@rolldown/pluginutils is installed as a transitive dependency of this package, not vendored."
+      ],
+      "example": "{\n  \"devDependencies\": {\n    \"vite\": \"^8.4.0\",\n    \"@vitejs/plugin-react\": \"^6.3.1\",\n    \"rolldown\": \"^1.3.4\"\n  },\n  \"engines\": {\n    \"node\": \"^20.19.0 || >=22.12.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L80-L91",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L46-L65",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L166-L168",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L4-L16"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-003",
+      "topic": "core",
+      "title": "Treat include/exclude as the single filter pair and keep node_modules excluded",
+      "appliesTo": "react({ include, exclude, refreshInclude, refreshExclude }) in vite.config",
+      "severity": "should",
+      "when": "Adding .mdx or other non-standard extensions, or excluding JSX/TSX files that never run in the browser.",
+      "guidance": "`include` defaults to `/\\.[tj]sx?$/` and `exclude` to `/\\/node_modules\\//`. `refreshInclude`/`refreshExclude` fall back to those two values, and every filter is passed through `makeIdFiltersToMatchWithQuery`, so a filter must match module ids with their query string (`/src/App.tsx?worker`); a `$`-anchored RegExp only works because the helper appends the query-tolerant form. When `compiler` is enabled, its transform filter is `{ include: makeIdFiltersToMatchWithQuery(include), exclude: makeIdFiltersToMatchWithQuery(exclude) }` as well, so widening `include` for `.mdx` also sends those files to the React Compiler. Keep `node_modules` in `exclude` unless a dependency ships untranspiled JSX on purpose.",
+      "avoid": "exclude: [] - drops the node_modules guard and makes every prebundled dependency a React transform candidate.",
+      "prefer": "react({ exclude: [/\\/pdf\\//, /\\.solid\\.tsx$/, /\\/node_modules\\//] }) - keep the node_modules entry when narrowing.",
+      "checklist": [
+        "Add the new extension to include (for example /\\.(mdx|js|jsx|ts|tsx)$/) instead of replacing exclude.",
+        "Keep /\\/node_modules\\// in exclude unless a dependency needs transforming.",
+        "Use refreshInclude/refreshExclude only to drop Fast Refresh for files that never run in the browser.",
+        "Remember that include also filters the React Compiler transform when compiler is enabled."
+      ],
+      "example": "// .mdx files: run the MDX plugin first, then let react() transform the result\nimport mdx from '@mdx-js/rollup'\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [\n    { enforce: 'pre', ...mdx() },\n    react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ }),\n  ],\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L85-L96",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L21-L52",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L378-L384"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-004",
+      "topic": "core",
+      "title": "Enable React Compiler through the Oxc `compiler` option and reportDiagnostics",
+      "appliesTo": "react({ compiler: true | { ... } }) with @vitejs/plugin-react 6.1+",
+      "severity": "should",
+      "when": "Turning on the experimental native React Compiler, or migrating from compiler.logDiagnostics.",
+      "guidance": "`compiler` accepts `boolean | ReactCompilerPluginOptions` and is marked experimental. It loads the optional peer `oxc-transform-react` (peer range `>=0.152.0 <0.157.0`); when the import fails the config hook errors with \"React Compiler requires the optional `oxc-transform-react` package. Install it in your project before enabling `react({ compiler: true })`.\". With `compiler` set, the Oxc JSX refresh flag is turned off (`refresh = command === 'serve' && !opts.compiler`) and the React Compiler transform receives `refresh: refreshEnabled`, so Fast Refresh is applied by the compiler's own transform instead. `compiler.logDiagnostics` is deprecated since 6.1.2 - the plugin strips it and sets `reportDiagnostics: true`; write `reportDiagnostics` directly. Recoverable diagnostics are off by default and are logged through `this.warn`; fatal diagnostics always call `this.error` and fail the transform.",
+      "avoid": "compiler: { logDiagnostics: true } - deprecated key; and enabling compiler without oxc-transform-react installed.",
+      "prefer": "react({ compiler: { reportDiagnostics: true } }) after `npm install -D oxc-transform-react`.",
+      "checklist": [
+        "oxc-transform-react is a devDependency (>=0.152.0 <0.157.0).",
+        "Use compiler: { reportDiagnostics: true } instead of logDiagnostics.",
+        "Use compilationMode: 'annotation' when only `'use memo'` components should be compiled.",
+        "Expect fatal compiler diagnostics to fail the build, not to be warnings."
+      ],
+      "example": "npm install -D oxc-transform-react\n\n// vite.config.js\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\nexport default defineConfig({\n  plugins: [react({ compiler: { reportDiagnostics: true } })],\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L23-L31",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L84-L113",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L43-L45",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L404-L436"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-005",
+      "topic": "core",
+      "title": "Use reactCompilerPreset() for the Babel React Compiler route",
+      "appliesTo": "babel({ presets: [reactCompilerPreset()] }) from @rolldown/plugin-babel",
+      "severity": "should",
+      "when": "The project already runs Babel, or must stay on the Babel build of React Compiler instead of Oxc.",
+      "guidance": "`reactCompilerPreset(options)` returns a `RolldownBabelPreset`: `{ preset: [<path to reactCompilerBabelPreset>, options], rolldown: { filter: { code }, applyToEnvironmentHook, optimizeDeps } }`. It refers to the Babel preset by module path, so `@rolldown/plugin-babel`'s `parallel` option can send it to worker threads (6.3.0). `compilationMode: 'annotation'` narrows the code filter to `/['\"]use memo['\"]/`; otherwise the filter is `/forwardRef|memo|\\b(?:[A-Z]|use[A-Z0-9])/`. `target: '17' | '18'` switches `optimizeDeps.include` from `react/compiler-runtime` to `react-compiler-runtime`. The preset only applies to the client environment (`env.config.consumer === 'client'`). Install `@rolldown/plugin-babel`, `babel-plugin-react-compiler` and `@babel/core` (plus `@types/babel__core` for Babel 7 + TypeScript) as dev dependencies.",
+      "avoid": "react({ babel: { plugins: ['babel-plugin-react-compiler'] } }) - the babel option is gone in 6.x.",
+      "prefer": "plugins: [react(), babel({ presets: [reactCompilerPreset({ target: '18' })] })]",
+      "checklist": [
+        "Import reactCompilerPreset as a named export of @vitejs/plugin-react.",
+        "Install @rolldown/plugin-babel, babel-plugin-react-compiler and @babel/core as devDependencies.",
+        "Use target: '17' or '18' to get react-compiler-runtime instead of react/compiler-runtime.",
+        "Narrow the preset with myPreset.rolldown.filter.id.exclude for non-React folders."
+      ],
+      "example": "// vite.config.js\nimport babel from '@rolldown/plugin-babel'\nimport react, { reactCompilerPreset } from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nconst preset = reactCompilerPreset({ compilationMode: 'annotation' })\n// skip folders that never contain components\npreset.rolldown.filter.id = { exclude: ['src/legacy/**'] }\n\nexport default defineConfig({\n  plugins: [react(), babel({ presets: [preset] })],\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/reactCompilerPreset.ts#L10-L30",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L115-L164",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L13-L15",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/reactCompilerBabelPreset.ts#L4-L18"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-006",
+      "topic": "core",
+      "title": "Initialize the refresh preamble yourself in SSR apps",
+      "appliesTo": "SSR servers that render index.html outside viteServer.transformIndexHtml",
+      "severity": "must",
+      "when": "A server renders HTML itself and never calls viteServer.transformIndexHtml, so Vite's transformIndexHtml hook does not run.",
+      "guidance": "In dev the plugin injects the React Fast Refresh preamble through `transformIndexHtml` (and the `@vitejs/plugin-react/preamble` virtual module registered by `virtualPreamblePlugin`), enabled only while Fast Refresh is on and not in bundled dev mode. A custom HTML pipeline therefore has to do one of two things: import `'@vitejs/plugin-react/preamble'` at the top of the client entry, or call `viteServer.transformIndexHtml(req.url, html)` per request. Skipping both produces the runtime error \"@vitejs/plugin-react can't detect preamble. Something is wrong.\" in the browser. The `/@react-refresh` runtime is served by the plugin's `resolveId`/`load` hooks with an `exactRegex` id filter and registered as a safe module in dev for `server.fs.strict: 'extended'` (6.3.1).",
+      "avoid": "Serving a hand-built index.html from Express/Node without transformIndexHtml and without importing the preamble.",
+      "prefer": "import '@vitejs/plugin-react/preamble' as the first import of the client entry, or await viteServer.transformIndexHtml(url, html).",
+      "checklist": [
+        "The client entry imports '@vitejs/plugin-react/preamble' before React renders, or the server calls transformIndexHtml.",
+        "The dev server runs with Fast Refresh enabled (not server.hmr: false) while testing HMR.",
+        "The package export '@vitejs/plugin-react/preamble' resolves to ./types/preamble.d.ts for typing; the runtime module comes from the plugin.",
+        "server.fs.strict: 'extended' needs Vite >= 8.4 for the /@react-refresh safe-module registration."
+      ],
+      "example": "// entry.client.js\nimport '@vitejs/plugin-react/preamble'\nimport { hydrateRoot } from 'react-dom/client'\nimport App from './App.jsx'\n\nhydrateRoot(document.getElementById('root'), <App />)\n\n// or, on the server:\n// html = await viteServer.transformIndexHtml(req.url, html)",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L166-L196",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L285-L306",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L36-L39",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L7-L9"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-007",
+      "topic": "core",
+      "title": "Set reactRefreshHost once, on the remote app, in module federation setups",
+      "appliesTo": "react({ reactRefreshHost }) in a remote (micro frontend) Vite config",
+      "severity": "should",
+      "when": "A remote application is loaded into a host application and both would otherwise boot their own React Refresh runtime.",
+      "guidance": "`reactRefreshHost` is only needed for module federation: give the remote app the host origin, for example `react({ reactRefreshHost: 'http://localhost:3000' })`. The value is forwarded as `reactRefreshHost` to `reactRefreshWrapperPlugin` (from `vite/internal`) and rewrites the runtime URL from `/@react-refresh` to `http://localhost:3000/@react-refresh`, so a single Refresh runtime serves the whole page. When the host uses a non-root `base`, append it to the origin (`http://localhost:3000/{base}`). Do not set the option on the host, and do not duplicate the refresh runtime by importing it from both applications.",
+      "avoid": "Two React Refresh runtimes on one page, or a reactRefreshHost that omits the host's base path.",
+      "prefer": "react({ reactRefreshHost: 'http://localhost:3000' }) on the remote only.",
+      "checklist": [
+        "The remote config sets reactRefreshHost to the host origin.",
+        "The host base path is part of the URL when base is not '/'.",
+        "The option is left unset in the host application.",
+        "The value is a string origin, not a RegExp or include-style filter."
+      ],
+      "example": "// vite.config.js of the REMOTE application\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [react({ reactRefreshHost: 'http://localhost:3000' })],\n  server: { port: 5173 },\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L70-L78",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L179-L195"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-008",
+      "topic": "core",
+      "title": "Order react() after pre-transforming plugins and before post-only ones",
+      "appliesTo": "The plugins array of vite.config when MDX or other syntax plugins are present",
+      "severity": "should",
+      "when": "Another plugin generates JSX (MDX) or relies on the final JSX transform, or when a plugin mutates NODE_ENV / server.hmr.",
+      "guidance": "The plugin registers six Vite plugins with fixed names and enforce levels: `vite:react-babel` (`enforce: 'pre'`), `vite:react:refresh-wrapper` (`apply: 'serve'`), `vite:react:config-post` (`enforce: 'post'`), `vite:react-refresh-fbm` (`enforce: 'pre'`), `vite:react-refresh` (`enforce: 'pre'`) and `@vitejs/plugin-react/preamble`; with `compiler` enabled a seventh, `vite:react-compiler` (`enforce: 'pre'`), is unshifted to the front. Because `react()` is one item in your array, put syntax producers before it: the README's MDX recipe uses `{ enforce: 'pre', ...mdx() }` followed by `react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ })`. The plugin reads `NODE_ENV` and `server.hmr` in its `config` hook; if those change afterwards it warns \"NODE_ENV (...) or server.hmr was changed by plugins after the react plugin read the config. This may cause unexpected behavior.\".",
+      "avoid": "react() before an MDX/Svelte-style plugin that emits JSX, or a later plugin flipping NODE_ENV or server.hmr.",
+      "prefer": "plugins: [{ enforce: 'pre', ...mdx() }, react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ })]",
+      "checklist": [
+        "Syntax-producing plugins run before react() (enforce: 'pre' in the README MDX recipe).",
+        "No later plugin rewrites NODE_ENV or server.hmr after config resolution.",
+        "Do not add a second React transform plugin (for example @vitejs/plugin-react-swc) to the same config.",
+        "When compiler is enabled, expect an extra leading vite:react-compiler plugin in the resolved list."
+      ],
+      "example": "import mdx from '@mdx-js/rollup'\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [\n    { enforce: 'pre', ...mdx() }, // produces JSX first\n    react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ }),\n  ],\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L154-L165",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L25-L36",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L297-L321"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-009",
+      "topic": "core",
+      "title": "Expect Fast Refresh and the preamble only in the Vite dev server",
+      "appliesTo": "serve vs build, NODE_ENV, server.hmr, bundled dev and direct Rolldown runs",
+      "severity": "should",
+      "when": "Debugging missing HMR in dev, or wondering whether refresh code survives into a production bundle.",
+      "guidance": "`calculateSkipFastRefresh(isProduction, command, hmr)` returns true for `isProduction`, `command === 'build'` or `hmr === false`; `vite:react:config-post` recomputes it from `process.env.NODE_ENV`, the command and `userConfig.server?.hmr` and forces `oxc.jsx.refresh: false` when skipping. The first config hook sets `refresh = command === 'serve' && !opts.compiler`. `transformIndexHtml` injects the preamble only while `!skipFastRefresh` (and, for the refresh plugin, `!isBundledDev`; the full-bundle-mode plugin does the opposite). `vite:react-refresh` also adds `react`, `react-dom`, the jsx and jsx-dev runtimes to `optimizeDeps.include` and silences the React 19 \"use client\" warning through `silenceUseClientWarning`. Driven by Rolldown directly, the plugin only patches `options.transform.jsx` and emits no `import.meta.hot` code.",
+      "avoid": "Looking for /@react-refresh or HMR code in a production build, or expecting HMR with server.hmr: false.",
+      "prefer": "Test HMR under `vite dev` with server.hmr enabled and NODE_ENV unset (or development).",
+      "checklist": [
+        "NODE_ENV=production or server.hmr: false disables Fast Refresh by design.",
+        "Production builds contain no React Refresh wrapper and no preamble script.",
+        "react, react-dom and the jsx runtimes are pre-bundled through optimizeDeps.include.",
+        "A direct Rolldown build produces no import.meta.hot code."
+      ],
+      "example": "// vite dev with production env is a common trap:\n//   NODE_ENV=production vite dev   -> $RefreshSig$ is not defined (fixed in 6.0.4)\n// keep NODE_ENV unset, or run a real build:\n//   vite build   -> oxc.jsx.refresh is forced to false\n\n// vite.config.js\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [react()],\n  server: { hmr: true }, // hmr: false turns Fast Refresh off\n})",
+      "exampleLang": "js",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L107-L119",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L197-L217",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L242-L295",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/tests/rolldown.test.ts#L6-L11",
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L90-L93"
+      ]
+    },
+    {
+      "id": "VITE-REACT-BP-010",
+      "topic": "core",
+      "title": "Export only components from files that rely on Fast Refresh",
+      "appliesTo": "React modules edited with HMR enabled",
+      "severity": "should",
+      "when": "A module exports components together with constants, helpers or types and is edited during development.",
+      "guidance": "Fast Refresh only preserves state when a module's exports stay component-shaped: when the export signature changes incompatibly the module is invalidated and the update propagates up. Plain constants may live next to a component - the plugin only invalidates the module when their value changes - but non-component exports (random values, HOCs that change identity, mixed object exports) break the refresh boundary and force a full reload. Enforce it mechanically with the react-refresh ESLint rule, the Oxlint `react/only-export-components` rule or the Biome `useComponentExportOnlyModules` rule and keep each file to one component family.",
+      "avoid": "Mixing mutable module-level objects, anonymous default exports or runtime-random values into a component module.",
+      "prefer": "One component (or a compound component family) per file; constants only when their value is stable.",
+      "checklist": [
+        "Every value export of a component module is stable across edits.",
+        "Enable one of the react-refresh lint rules (ESLint, Oxlint or Biome).",
+        "Split shared helpers into their own module.",
+        "If an incompatible export change appears, expect the module to be invalidated and HMR to propagate."
+      ],
+      "example": "// good: `sizes` is a constant, only `Button` changes shape\nexport const sizes = ['sm', 'md', 'lg']\nexport function Button({ size = 'md' }) {\n  return <button data-size={size} />\n}\n\n// avoid: a new object identity on every edit invalidates the module\nexport const theme = { primary: Math.random() > 0.5 ? 'red' : 'blue' }",
+      "exampleLang": "jsx",
+      "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L198-L204",
+      "sources": [
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L37-L40"
+      ]
+    }
+  ]
 }

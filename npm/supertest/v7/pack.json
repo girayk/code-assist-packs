@@ -52,6 +52,381 @@
           "fix": "Pass the app, an http.Server or a base URL string as the first argument."
         }
       }
+    },
+    {
+      "feature": "requestChainAwait",
+      "kind": "instance",
+      "from": "supertest",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace",
+        "expect",
+        "send",
+        "set",
+        "unset",
+        "type",
+        "accept",
+        "auth",
+        "bearer",
+        "attach",
+        "field",
+        "timeout",
+        "redirects",
+        "retry",
+        "buffer",
+        "parse",
+        "serialize",
+        "ok",
+        "responseType",
+        "withCredentials",
+        "host",
+        "use",
+        "ca",
+        "cert",
+        "key",
+        "pfx",
+        "disableTLSCerts",
+        "trustLocalhost",
+        "abort",
+        "clearTimeout"
+      ],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace",
+        "query",
+        "write",
+        "pipe",
+        "expect",
+        "send",
+        "set",
+        "unset",
+        "type",
+        "accept",
+        "auth",
+        "bearer",
+        "attach",
+        "field",
+        "timeout",
+        "redirects",
+        "retry",
+        "buffer",
+        "parse",
+        "serialize",
+        "ok",
+        "responseType",
+        "withCredentials",
+        "host",
+        "use",
+        "ca",
+        "cert",
+        "key",
+        "pfx",
+        "disableTLSCerts",
+        "trustLocalhost",
+        "abort",
+        "clearTimeout"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "SUPERTEST-004",
+        "advisory": true,
+        "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397",
+        "requirement": "A supertest request chain is only sent when the Test is awaited, returned or terminated with .end(); a bare chain statement discards the Test. A callback in the last argument position (.end(fn), .expect(status, fn)) still terminates the request.",
+        "fix": "Await the chain, return it from the test, or finish it with .expect(status, done) / .end(callback)."
+      }
+    },
+    {
+      "feature": "requestResultTestMethods",
+      "kind": "instance",
+      "from": "supertest",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "expect",
+        "send",
+        "set",
+        "end",
+        "then",
+        "catch",
+        "finally",
+        "unset",
+        "type",
+        "accept",
+        "auth",
+        "bearer",
+        "attach",
+        "field",
+        "timeout",
+        "redirects",
+        "retry",
+        "buffer",
+        "parse",
+        "serialize",
+        "ok",
+        "responseType",
+        "withCredentials",
+        "host",
+        "use",
+        "ca",
+        "cert",
+        "key",
+        "pfx",
+        "disableTLSCerts",
+        "trustLocalhost",
+        "abort",
+        "clearTimeout",
+        "pipe",
+        "write",
+        "agent",
+        "cookies"
+      ],
+      "fluent": [
+        "expect",
+        "send",
+        "set",
+        "end",
+        "then",
+        "catch",
+        "finally",
+        "unset",
+        "type",
+        "accept",
+        "auth",
+        "bearer",
+        "attach",
+        "field",
+        "timeout",
+        "redirects",
+        "retry",
+        "buffer",
+        "parse",
+        "serialize",
+        "ok",
+        "responseType",
+        "withCredentials",
+        "host",
+        "use",
+        "ca",
+        "cert",
+        "key",
+        "pfx",
+        "disableTLSCerts",
+        "trustLocalhost",
+        "abort",
+        "clearTimeout",
+        "pipe",
+        "write",
+        "agent",
+        "cookies"
+      ],
+      "prohibit": {
+        "id": "SUPERTEST-005",
+        "advisory": true,
+        "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L43-L56",
+        "requirement": "request() returns an object that only carries the HTTP verb helpers and the del alias; the Test methods (expect, send, set, end, ...) live on the Test returned by a verb call, so request(app).expect(200) is a TypeError.",
+        "fix": "Call a verb first: request(app).get('/path').expect(200). Use request.agent(app) for an agent, not request(app).agent(app)."
+      }
+    },
+    {
+      "feature": "agentChainAwait",
+      "kind": "instance",
+      "from": "supertest",
+      "names": [
+        "agent",
+        "default.agent"
+      ],
+      "members": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace"
+      ],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "SUPERTEST-006",
+        "advisory": true,
+        "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L71-L88",
+        "requirement": "A TestAgent verb call builds and returns a Test without sending it; a bare agent(app).get('/x') statement never issues the request.",
+        "fix": "Await the request, return it from the test, or chain .expect(...)/.end(callback) on the Test it returns."
+      }
+    },
+    {
+      "feature": "verbUrlArgument",
+      "kind": "instance",
+      "from": "supertest",
+      "names": [
+        "default",
+        "agent",
+        "default.agent"
+      ],
+      "members": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace"
+      ],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "SUPERTEST-007",
+          "advisory": true,
+          "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49",
+          "requirement": "The HTTP verb helper takes the request path as its first argument; without it the path is concatenated as the string 'undefined' into the URL.",
+          "fix": "Pass the request path, for example request(app).get('/users')."
+        }
+      }
+    },
+    {
+      "feature": "cookieNotMethodName",
+      "kind": "call",
+      "from": "supertest",
+      "names": [
+        "cookies.not",
+        "default.cookies.not"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "set",
+            "reset",
+            "new",
+            "renew",
+            "contain"
+          ]
+        },
+        "rule": {
+          "id": "SUPERTEST-008",
+          "advisory": true,
+          "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/cookies/assertion.js#L489-L495",
+          "requirement": "cookies.not(method, expects) forwards to Assertion[method]; the method name must be one of the negation-capable cookie assertions (set, reset, new, renew, contain) or the call throws a TypeError.",
+          "fix": "Pass one of 'set', 'reset', 'new', 'renew' or 'contain' as the first argument of cookies.not()."
+        }
+      }
+    },
+    {
+      "feature": "expectFirstArgument",
+      "kind": "instance",
+      "from": "supertest",
+      "names": [
+        "default",
+        "agent",
+        "default.agent"
+      ],
+      "members": [
+        "expect"
+      ],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "del",
+        "head",
+        "options",
+        "trace",
+        "query",
+        "write",
+        "pipe",
+        "expect",
+        "send",
+        "set",
+        "unset",
+        "type",
+        "accept",
+        "auth",
+        "bearer",
+        "attach",
+        "field",
+        "timeout",
+        "redirects",
+        "retry",
+        "buffer",
+        "parse",
+        "serialize",
+        "ok",
+        "responseType",
+        "withCredentials",
+        "host",
+        "use",
+        "ca",
+        "cert",
+        "key",
+        "pfx",
+        "disableTLSCerts",
+        "trustLocalhost",
+        "abort",
+        "clearTimeout"
+      ],
+      "argumentContract": {
+        "member": "expect",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "SUPERTEST-009",
+          "advisory": true,
+          "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362",
+          "requirement": "expect() selects its assertion from the first argument (status number, status array, custom function, header field or body); an empty expect() falls through to the body assertion with an undefined expectation.",
+          "fix": "Pass an expectation: expect(200), expect('Content-Type', /json/), expect(function (res) { ... }) or expect(body)."
+        }
+      }
     }
   ],
   "manifest": {
@@ -71,5 +446,236 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "SUPERTEST-BP-001",
+      "topic": "core",
+      "title": "Start every supertest chain: await it, return it, or terminate it with .end()",
+      "appliesTo": "Any supertest Test built by request(app).VERB(path) or an agent verb call",
+      "severity": "must",
+      "when": "A chain of .set()/.send()/.expect() calls is written as a bare statement",
+      "guidance": "request() and the agent verb helpers only build a Test object; nothing is sent until the Test is awaited, returned, or given to .end(fn). A chain that ends as a bare ExpressionStatement (request(app).get('/x').expect(200);) builds the Test, registers the assertions and then drops it, so the test passes without ever making a request. Three ways to start it: await the chain in an async test, return the chain from the test so the runner awaits the thenable, or terminate it with .end(fn) or .expect(status, fn) (lib/test.js L334-L335 calls this.end(fn) when the second or third argument is a function). .then()/.catch() and .end(fn) both start the request, so neither needs an await; the automated rule SUPERTEST-004 exempts a callback in the last argument position for exactly that reason.",
+      "avoid": "request(app).get('/user').expect(200);",
+      "prefer": "await request(app).get('/user').expect(200);",
+      "checklist": [
+        "Every request chain is awaited, returned, or terminated with .end(fn)/.expect(status, fn)",
+        "No chain method call (expect, send, set, end) is left as a bare statement",
+        "A Test stored in a variable is awaited or ended later in the same test"
+      ],
+      "example": "import request from 'supertest';\n\n// 1. awaited\nit('returns the user', async () => {\n  await request(app).get('/user').expect(200);\n});\n\n// 2. returned to the runner\nit('returns the user', () => request(app).get('/user').expect(200));\n\n// 3. callback termination\nit('returns the user', (done) => {\n  request(app).get('/user').expect(200, done);\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L328-L335",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L143-L173"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-002",
+      "topic": "core",
+      "title": "With .end(fn), rethrow the error or hand it to done(); failed expectations do not throw",
+      "appliesTo": ".end(function (err, res) { ... }) callbacks and .expect(status, done) terminations",
+      "severity": "must",
+      "when": "Assertions are checked through the .end() callback instead of awaiting the Test",
+      "guidance": "Inside .end(fn) a failing .expect() is delivered as the first callback argument; it is not thrown. assert() (lib/test.js L407-L443) collects the first Error from the registered assertion functions and passes it to fn.call(this, errorObj || null, res). A callback such as function (err, res) { } therefore swallows every assertion failure and the test passes. Either re-throw err, or pass it to the runner with done(err), or drop .end() and await the Test. The same callback argument also carries superagent's own error when the status was never pinned with .expect(status).",
+      "avoid": ".end(function (err, res) { console.log(res.body); });",
+      "prefer": ".end(function (err, res) { if (err) return done(err); done(); });",
+      "checklist": [
+        "Every .end() callback starts with 'if (err) return done(err);' or re-throws err",
+        "A test that uses .end() still fails when an .expect() does not match",
+        "The response is only read after err has been handled"
+      ],
+      "example": "import request from 'supertest';\n\n// fails the test correctly\nit('creates a user', (done) => {\n  request(app)\n    .post('/users')\n    .send({ name: 'john' })\n    .expect('Content-Type', /json/)\n    .expect(201)\n    .end(function (err, res) {\n      if (err) return done(err);\n      if (res.body.name !== 'john') return done(new Error('wrong body'));\n      done();\n    });\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L122-L141",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L407-L443"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-003",
+      "topic": "core",
+      "title": "Return or await the request inside the test case so the runner waits for it",
+      "appliesTo": "it()/test() bodies in mocha, jest, vitest and node:test",
+      "severity": "must",
+      "when": "The test body is not an async function and does not return the Test",
+      "guidance": "supertest does not hook into any test framework: the runner only waits for what the test body returns or awaits. A Test is a superagent Request (lib/test.js L136 extends Request), so it is a thenable and can be returned directly, awaited, or wrapped in .then(). Returning the chain (not just building it) is what makes a failure fail the test. With callback style, the runner waits for done, so the Test must be terminated with .end(done) / .expect(status, done) and never left dangling, otherwise the test times out or resolves early.",
+      "avoid": "it('gets a user', () => { request(app).get('/user').expect(200); });",
+      "prefer": "it('gets a user', () => request(app).get('/user').expect(200));",
+      "checklist": [
+        "An async test awaits the Test",
+        "A non-async promise test returns the Test",
+        "A callback test passes done into .end(done) or .expect(status, done)"
+      ],
+      "example": "import request from 'supertest';\n\nit('promise style', () => {\n  return request(app)\n    .get('/users')\n    .set('Accept', 'application/json')\n    .expect('Content-Type', /json/)\n    .expect(200)\n    .then((response) => {\n      if (response.body.email !== 'foo@bar.com') throw new Error('unexpected body');\n    });\n});\n\nit('async style', async () => {\n  const response = await request(app).get('/users').set('Accept', 'application/json');\n  if (response.status !== 200) throw new Error('unexpected status');\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L143-L173",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L136-L164"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-004",
+      "topic": "core",
+      "title": "Pass the app, a server, or a base URL to request() and let supertest own the port",
+      "appliesTo": "request(app), request(server) and request('http://host') setup",
+      "severity": "should",
+      "when": "A test file calls app.listen() or hard-codes a port before calling request()",
+      "guidance": "request() accepts an application function, an http.Server or a base URL string. With a function, supertest wraps it with http.createServer (index.js L30-L41) and binds it to an ephemeral port on 127.0.0.1 (lib/test.js L69-L74). Requests made from the same app share that server: it starts with the first request, stays open while any request is pending, and closes when the last one settles (lib/test.js L87-L134). A server the caller already started is left alone (lib/test.js L174-L189 returns its own address and no release callback is handed out), so if you call app.listen() you must also close it in an after() hook. Letting supertest do it removes both the port and the cleanup code.",
+      "avoid": "const server = app.listen(3000); request(app).get('/').expect(200);",
+      "prefer": "request(app).get('/').expect(200);",
+      "checklist": [
+        "request() receives the express/app function, an http.Server, or a base URL",
+        "No hard-coded port is needed for in-process tests",
+        "A server started with .listen() is closed in an after()/afterEach() hook"
+      ],
+      "example": "import request from 'supertest';\nimport express from 'express';\n\nconst app = express();\napp.get('/user', (req, res) => res.status(200).json({ name: 'john' }));\n\n// no app.listen(): supertest binds 127.0.0.1 on an ephemeral port\nit('responds with json', () =>\n  request(app).get('/user').expect('Content-Type', /json/).expect(200));\n\n// a base URL works too and needs a server you own\nit('talks to a running server', () =>\n  request('http://localhost:5555').get('/').expect(200));",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L41",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L87-L134",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L174-L189",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L29-L33"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-005",
+      "topic": "core",
+      "title": "Use request.agent(app) when requests must share cookies or session state",
+      "appliesTo": "Login-then-request flows, cookie assertions, session tests",
+      "severity": "should",
+      "when": "A test depends on a cookie or header set by an earlier request",
+      "guidance": "request(app) returns a plain object with one verb helper per HTTP method (index.js L43-L56); every verb call builds a fresh Test with no cookie jar, so cookies from one request never reach the next. request.agent(app) instead creates a TestAgent that inherits superagent's Agent: each verb call returns a Test that saves cookies from the response and from redirects and re-attaches them to the following request (lib/agent.js L71-L88). The agent keeps one app/server, so supertest also shares and closes that server for you. Cookie shapes can then be asserted with request.cookies(.set/.not/.contain/...); combine a negative assertion with cookies.not('set', { name }) rather than writing a hand-rolled header check.",
+      "avoid": "request(app).post('/login'); await request(app).get('/account');",
+      "prefer": "const agent = request.agent(app); await agent.post('/login'); await agent.get('/account');",
+      "checklist": [
+        "One agent is created per test case (or per describe) and reused for its requests",
+        "Cookies are asserted with request.cookies assertions instead of raw headers",
+        "cookies.not() is given one of set/reset/new/renew/contain"
+      ],
+      "example": "import request from 'supertest';\nimport express from 'express';\nimport cookieParser from 'cookie-parser';\n\nconst app = express();\napp.use(cookieParser());\napp.get('/', (req, res) => { res.cookie('cookie', 'hey'); res.send(); });\napp.get('/return', (req, res) => res.send(req.cookies.cookie || ':('));\n\nit('saves and sends cookies', async () => {\n  const agent = request.agent(app);\n  await agent.get('/').expect('set-cookie', 'cookie=hey; Path=/');\n  await agent.get('/return').expect('hey');\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L71-L88",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L43-L56",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L224-L260",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/cookies/assertion.js#L489-L495"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-006",
+      "topic": "core",
+      "title": "Custom .expect(fn) assertions must throw an Error to fail",
+      "appliesTo": ".expect(function (res) { ... }) custom assertions",
+      "severity": "must",
+      "when": "An .expect() callback checks a condition itself instead of using the built-in matchers",
+      "guidance": ".expect(fn) registers a function that is called with the response object; the result is inspected by _assertFunction (lib/test.js L565-L573): only a thrown error or a returned Error instance fails the assertion. Returning false, logging, or an assert library call that does not throw leaves the assertion passing. Throwing from the callback also works inside the promise form, because the wrapper turns the throw into the Error that rejects the Test. Prefer the built-in matchers (.expect(status), .expect(body), .expect('field', value)) where they fit, and throw explicitly where they do not.",
+      "avoid": ".expect((res) => { return 'next' in res.body; })",
+      "prefer": ".expect((res) => { if (!('next' in res.body)) throw new Error('missing next key'); })",
+      "checklist": [
+        "Every custom assertion throws (or returns) an Error when it fails",
+        "The failure message names the field that is missing or wrong",
+        "A custom assertion is not used to transform the body; that is a separate .expect(fn) step"
+      ],
+      "example": "import request from 'supertest';\n\nfunction hasPreviousAndNextKeys(res) {\n  if (!('next' in res.body)) throw new Error('missing next key');\n  if (!('prev' in res.body)) throw new Error('missing prev key');\n}\n\nit('returns previous and next keys', async () => {\n  await request(app).get('/').expect(hasPreviousAndNextKeys);\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L565-L573",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L304-L318"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-007",
+      "topic": "core",
+      "title": "Rely on expectation order to normalise a response before later assertions run",
+      "appliesTo": "Chains that combine a mutating .expect(fn) with .expect(status, body)",
+      "severity": "should",
+      "when": "A response has values that are random, time-dependent, or need lower-casing before comparison",
+      "guidance": "Expectations run in the order they were registered: assert() walks this._asserts from index 0 and stops at the first error (lib/test.js L430-L433). A custom .expect(fn) can therefore rewrite res.body before the .expect(status, body) deepStrictEqual comparison that follows it (lib/test.js L465-L491 compares the whole body with deepStrictEqual when the expected value is an object). Register the mutating assertion first, keep it pure with respect to the rest of the response, and do not register it after the assertion it is supposed to feed.",
+      "avoid": ".expect(200, { id: 'some fixed id' }).expect((res) => { res.body.id = 'some fixed id'; })",
+      "prefer": ".expect((res) => { res.body.id = 'some fixed id'; }).expect(200, { id: 'some fixed id' })",
+      "checklist": [
+        "The normalising .expect(fn) is registered before the assertion that depends on it",
+        "Object bodies are compared with the full expected object (deepStrictEqual)",
+        "The normaliser only rewrites the fields that are non-deterministic"
+      ],
+      "example": "import request from 'supertest';\n\nit('normalises the body before comparing it', (done) => {\n  request(app)\n    .post('/user')\n    .send('name=john')\n    .expect((res) => {\n      res.body.id = 'some fixed id';\n      res.body.name = res.body.name.toLowerCase();\n    })\n    .expect(200, { id: 'some fixed id', name: 'john' }, done);\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L430-L433",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L465-L491",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L175-L195"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-008",
+      "topic": "core",
+      "title": "Build a fresh Test per request and never call .end() twice",
+      "appliesTo": "Tests that store a Test in a variable and reuse it",
+      "severity": "must",
+      "when": "The same Test object is ended more than once or reused after it settled",
+      "guidance": "end() guards itself: it records this._ended, calls superagent's end() once, and only the first call releases the server hold (lib/test.js L372-L385, 'superagent rejects a second end(), so only the first one releases the server it is still using'). A Test is a single request builder, not a reusable client: after it settles, calling .end() again rejects, and adding more .expect() calls to a settled Test cannot run. Create a new Test by calling a verb on request(app) or on an agent; for tests that share a host, keep the request function itself (request = request('http://localhost:5555')) and call request.get(path) per case.",
+      "avoid": "const test = request(app).get('/'); await test; test.expect(200);",
+      "prefer": "await request(app).get('/').expect(200); await request(app).get('/').expect(404);",
+      "checklist": [
+        "Each assertion chain builds its own Test from request(app) or an agent",
+        "No Test instance is ended twice",
+        "Shared configuration lives on an agent or on a rebound base-URL request function"
+      ],
+      "example": "import request from 'supertest';\n\n// one Test per request\nit('two routes', async () => {\n  await request(app).get('/').expect(200);\n  await request(app).get('/missing').expect(404);\n});\n\n// a shared base URL is still one Test per verb call\nconst api = request('http://localhost:5555');\n\nit('reuses the base URL, not the Test', async () => {\n  await api.get('/').expect(200);\n  await api.get('/health').expect('heya');\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L385",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L208-L222"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-009",
+      "topic": "core",
+      "title": "Use .write() and .pipe() for streamed requests; do not await them",
+      "appliesTo": "Streaming request bodies and piped responses",
+      "severity": "should",
+      "when": "A test sends a stream or reads the response as a stream instead of buffering it",
+      "guidance": "supertest overrides two superagent methods to wait for the ephemeral server: write(data, encoding) queues the chunk until the server is listening and returns a boolean (lib/test.js L238-L262), and pipe(stream, options) starts the request, releases the server when the response ends, and returns the destination stream (lib/test.js L273-L286). Neither one returns the Test, so awaiting them is meaningless and a failing write is reported through .end() instead. Note that the Test already buffers by default (this.buffer() in the constructor); call .pipe() only when you really want to consume the response as a stream, and check the boolean that write() returns.",
+      "avoid": "await request(app).post('/').write('chunk');",
+      "prefer": "const test = request(app).post('/'); test.write('chunk'); await test;",
+      "checklist": [
+        "write() is called on a Test that is later awaited or ended",
+        "pipe() is given a writable stream and its error event is handled",
+        "The boolean returned by write() is checked when the chunk may be rejected"
+      ],
+      "example": "import request from 'supertest';\nimport express from 'express';\n\nconst app = express();\napp.post('/', express.text(), (req, res) => res.send('echo: ' + req.body));\n\nit('streams the body', async () => {\n  const test = request(app).post('/').set('Content-Type', 'text/plain');\n  test.write('hello ');\n  test.write('world');\n  await test.expect(200, 'echo: hello world');\n});",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L238-L262",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L273-L286",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/test/issue-fixes.js#L293-L332"
+      ]
+    },
+    {
+      "id": "SUPERTEST-BP-010",
+      "topic": "core",
+      "title": "Pin the status with .expect(status) and also assert the body or headers",
+      "appliesTo": "Every HTTP assertion chain",
+      "severity": "should",
+      "when": "A test only checks that the request did not throw",
+      "guidance": "Without a status expectation, superagent reports any non-2xx response as the error of the Test, so '.expect(200)' and 'no error' are not the same check. Pin the status explicitly, and add the body or header shape you care about: .expect(body) compares with deepStrictEqual for objects and against res.text for strings (lib/test.js L465-L491), .expect('field', value) compares the header case-insensitively by name, matches a number against its string form and supports a RegExp value (lib/test.js L501-L521), and .expect([200, 404]) accepts any status from a non-empty numeric array (lib/test.js L348-L351). A status-only test passes for any 2xx response, including an empty or wrong payload.",
+      "avoid": "await request(app).get('/user');",
+      "prefer": "await request(app).get('/user').expect(200).expect('Content-Type', /json/);",
+      "checklist": [
+        "The expected status code is pinned with .expect(status) or .expect([statuses])",
+        "The body or at least one header is asserted",
+        "Header names may be written in any case; values may be a string, number or RegExp"
+      ],
+      "example": "import request from 'supertest';\n\nit('returns the user', async () => {\n  const res = await request(app)\n    .get('/user')\n    .expect('Content-Type', /json/)\n    .expect('Content-Length', '15')\n    .expect(200);\n  if (res.body.name !== 'john') throw new Error('unexpected body');\n});\n\nit('accepts either of two statuses', () =>\n  request(app).get('/maybe').expect([200, 404]));",
+      "exampleLang": "javascript",
+      "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L118-L120",
+      "sources": [
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L465-L491",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L501-L521",
+        "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L347-L351"
+      ]
+    }
+  ]
 }

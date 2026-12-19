@@ -30,6 +30,127 @@
           }
         }
       ]
+    },
+    {
+      "feature": "removedIcuMacroSubpath",
+      "kind": "import",
+      "from": "react-i18next/icu.macro",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "REACT-I18NEXT-003",
+        "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L26-L26",
+        "requirement": "react-i18next 18.0.0 removed the react-i18next/icu.macro Babel entry point and its placeholder exports (date, time, number, select, plural, selectOrdinal). The 18.0.3 package has no exports entry and no file at that path, so the specifier fails to resolve (ERR_PACKAGE_PATH_NOT_EXPORTED).",
+        "fix": "Delete the macro import and its babel-plugin-macros setup, and render IcuTrans (IcuTransWithoutContext on the server) with i18nKey, defaultTranslation and content instead."
+      }
+    },
+    {
+      "feature": "transShouldUnescapeProp",
+      "kind": "jsx",
+      "from": "react-i18next",
+      "names": [
+        "Trans",
+        "TransWithoutContext"
+      ],
+      "checks": [
+        {
+          "fields": [
+            "shouldUnescape"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "REACT-I18NEXT-004",
+            "advisory": true,
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
+            "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2024-L2036",
+            "requirement": "Trans decodes HTML entities in its output (text and attribute values) unconditionally since 18.0.0, so the shouldUnescape prop is ignored. In development the component logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now.'",
+            "fix": "Remove shouldUnescape from the Trans props; entities in the translation and in escaped values are already decoded, and interpolated values render as text, never as markup."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "transDefaultPropsShouldUnescape",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.init",
+        "init"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "react.transDefaultProps.shouldUnescape"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "REACT-I18NEXT-005",
+            "advisory": true,
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
+            "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2038-L2049",
+            "requirement": "react.transDefaultProps.shouldUnescape is the global form of the removed shouldUnescape switch: Trans reads it from the instance's react options on every render, logs DEPRECATED_OPTION, and the value never changes the output.",
+            "fix": "Drop shouldUnescape from react.transDefaultProps in the i18next init options and from setDefaults(), keeping tOptions, values and components."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "withTranslationOptionKeys",
+      "kind": "call",
+      "from": "react-i18next",
+      "names": [
+        "withTranslation"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "keyPrefix",
+            "withRef"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "REACT-I18NEXT-006",
+            "advisory": true,
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/withTranslation.js#L5-L9",
+            "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/withTranslation.keyPrefix.spec.jsx#L25-L35",
+            "requirement": "The second argument of withTranslation() is read for options.keyPrefix and options.withRef only, and WithTranslationProps declares i18n and useSuspense as props instead; any other option key is silently dropped by the HOC.",
+            "fix": "Keep keyPrefix and withRef in the withTranslation options and pass useSuspense, i18n or lng as props on the wrapped component, or set them in the instance's react options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useTranslationNsModeValue",
+      "kind": "call",
+      "from": "react-i18next",
+      "names": [
+        "useTranslation"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "nsMode"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "fallback",
+            "default"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "REACT-I18NEXT-007",
+            "advisory": true,
+            "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L180-L185",
+            "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useTranslation.spec.jsx#L251-L266",
+            "requirement": "useTranslation compares the nsMode option with the literal 'fallback' only: every other value (the documented default is 'default') makes the hook pass just the first namespace to getFixedT, so a misspelled value silently switches the lookup off.",
+            "fix": "Use nsMode: 'fallback' to resolve keys against every namespace of the ns array, or omit the option (equivalent to 'default') to resolve against the first namespace only."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -49,5 +170,441 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "REACT-I18NEXT-BP-001",
+      "topic": "core",
+      "title": "Create one i18next instance in its own module and hand it to react-i18next once",
+      "appliesTo": "src/i18n.ts (the module that exports the instance) and the application entry",
+      "severity": "must",
+      "when": "Setting up i18next in a React application, before the first useTranslation or Trans renders.",
+      "guidance": "Create the instance in a dedicated module, add backend and language plugins there, and register react-i18next exactly once with i18n.use(initReactI18next).init({...}). initReactI18next is a module object with type '3rdParty' and an init(instance) that only calls setI18n(instance) (src/initReactI18next.js L3-L11); react-i18next keeps that instance in a single module slot (src/i18nInstance.js L1-L7). A second copy of react-i18next in node_modules has its own slot, so its hooks find no instance at all and log NO_I18NEXT_INSTANCE once: 'useTranslation: You will need to pass in an i18next instance by using initReactI18next or by passing it via props or context. In monorepo setups, make sure there is only one instance of react-i18next.' (src/useTranslation.js L114-L120). Where the instance is not process-wide (tests, one instance per SSR request, micro-frontends), pass it explicitly through <I18nextProvider i18n={instance}> instead of relying on the slot.",
+      "avoid": "Registering the plugin in several modules, or pointing hooks at the global slot while a second instance exists.",
+      "prefer": "One module exports the initialised instance; initReactI18next registers it once, or I18nextProvider passes it per tree.",
+      "checklist": [
+        "The instance is created and initialised in one module that everything else imports.",
+        "i18n.use(initReactI18next).init(...) appears once per app, and once per test file at most.",
+        "The lockfile resolves a single react-i18next copy, so no hook logs NO_I18NEXT_INSTANCE.",
+        "Per-request or per-test instances reach the components as an i18n prop or through I18nextProvider."
+      ],
+      "example": "// src/i18n.ts\nimport i18next from 'i18next';\nimport { initReactI18next } from 'react-i18next';\n\nexport const i18n = i18next.createInstance();\n\nexport const ready = i18n.use(initReactI18next).init({\n  lng: 'en',\n  fallbackLng: 'en',\n  ns: ['translation'],\n  defaultNS: 'translation',\n  resources: { en: { translation: { welcome: 'Welcome' } } },\n});\n\n// src/main.tsx\nimport { ready } from './i18n';\n\nready.then(() => {\n  createRoot(document.getElementById('root')!).render(<App />);\n});",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/initReactI18next.js#L3-L11",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/i18nInstance.js#L1-L7",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L114-L120",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/i18n.js#L1-L8"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-002",
+      "topic": "core",
+      "title": "Await the init promise before the first render and before useSSR",
+      "appliesTo": "Application bootstrap, server entry points, test setup",
+      "severity": "must",
+      "when": "i18next.init() is asynchronous (a backend, or a resources object that is loaded on demand).",
+      "guidance": "init() returns a promise that settles when the initial resources are loaded, so render only after it settles: top-level await in the entry module, or a bootstrap that awaits before createRoot(...).render(...). react-i18next does not enforce this. A hook with no instance logs NO_I18NEXT_INSTANCE and keeps going (src/useTranslation.js L114-L120), and useSSR logs I18N_NOT_INITIALIZED and returns without hydrating while services.resourceStore is missing: 'i18n instance was found but not initialized (services.resourceStore is missing). Make sure you call i18next.init() before using useSSR, e.g. at module level, not only in getStaticProps/getServerSideProps.' (src/useSSR.js L23-L30). While the languages are still empty, hasLoadedNamespace logs NO_LANGUAGES (src/utils.js L69-L75). With the default useSuspense: true an un-awaited init surfaces as a thrown loading promise instead, not as an error.",
+      "avoid": "Calling init() and rendering in the same tick, or initialising only inside a data-fetching callback.",
+      "prefer": "await the init promise (or the exported ready promise) in the entry module, then render.",
+      "checklist": [
+        "Rendering (createRoot, renderToString, renderHook) runs after the init promise resolves.",
+        "Entry modules initialise at module level, not only inside getStaticProps or getServerSideProps.",
+        "Tests await init, or hand the instance a synchronous resources object, before rendering."
+      ],
+      "example": "// src/i18n.ts\nexport const ready = i18n.use(initReactI18next).init({ lng: 'en', resources });\n\n// src/main.tsx\nimport { ready } from './i18n';\n\nready.then(() => createRoot(document.getElementById('root')!).render(<App />));\n\n// server entry: module level, not inside a request handler\nimport i18next from 'i18next';\n\nawait i18next.init({ lng: 'de', resources });\n// only now render, and only now call useSSR(...)",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useSSR.js#L23-L30",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useSSR.js#L10-L17",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/utils.js#L69-L75",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L114-L120"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-003",
+      "topic": "core",
+      "title": "Read the ready flag from useTranslation instead of rendering keys",
+      "appliesTo": "Components that call useTranslation, in particular with useSuspense: false",
+      "severity": "must",
+      "when": "The component can render before every namespace in the hook's list has loaded.",
+      "guidance": "useTranslation returns the tuple [t, i18n, ready] and also exposes the same three values as properties, so both const [t, i18n, ready] = useTranslation('ns') and const { t, ready } = useTranslation('ns') work (index.d.ts L286-L294). ready is true only when the instance is initialised (isInitialized or initializedStoreOnce) and hasLoadedNamespace is true for every namespace of the hook (src/useTranslation.js L150-L152). With useSuspense: false the hook never throws for a loading namespace: it starts the load in an effect and re-renders when it finishes (L218-L227), and the t it hands out while ready is false logs USE_T_BEFORE_READY once per instance: 'useTranslation: t was called before ready. When using useSuspense: false, make sure to check the ready flag before using t.' (L244-L254). The warning fires on any t() call before ready, defaultValue included, so render a skeleton or your own fallback text in that branch.",
+      "avoid": "Rendering t('welcome') while ready is false and showing the raw key until the bundle arrives.",
+      "prefer": "if (!ready) return <Skeleton />; and otherwise t('welcome').",
+      "checklist": [
+        "ready is destructured from the hook result and checked before t() is called.",
+        "The not-ready branch renders a skeleton or hard-coded text without calling t().",
+        "A test asserts ready: false first, as test/useTranslation.ready.spec.jsx L116-L137 does."
+      ],
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Greeting() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n\n  // no t() call before ready: the hook logs USE_T_BEFORE_READY on the first one\n  if (!ready) return <Skeleton />;\n  return <p>{t('welcome')}</p>;\n}\n\n// a title that must show something in both states keeps the fallback text out of t()\nexport function Title() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n  return <h1>{ready ? t('welcome') : 'Welcome'}</h1>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L244-L254",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L286-L294",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L150-L152",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useTranslation.ready.spec.jsx#L116-L137"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-004",
+      "topic": "core",
+      "title": "Call useTranslation and render Trans at the top level, never conditionally",
+      "appliesTo": "Function components and custom hooks",
+      "severity": "must",
+      "when": "A component wants translated text only in some branches, or inside a loop, callback or class method.",
+      "guidance": "useTranslation is a hook: it calls useContext, useCallback, useMemo, useEffect, useRef, useState and useSyncExternalStore from react (src/useTranslation.js L1-L9) and throws the loading promise while suspended (L263-L272). The <Trans> component calls useRerenderOnEvents, which runs useSyncExternalStore too (src/Trans.js L24-L27, src/useTranslation.js L89-L105). Calling either inside an if, a loop, a ternary branch or an event handler changes the hook order and React raises its own error; react-i18next adds no warning of its own for it. Class components get the same data from withTranslation (it injects t, i18n and tReady from the hook, src/withTranslation.js L7-L15) or from the <Translation> render prop (src/Translation.js L3-L13).",
+      "avoid": "if (needsText) { useTranslation('ns'); } and {items.map(() => useTranslation())}.",
+      "prefer": "Call the hook once at the top of the component, then branch on the returned values.",
+      "checklist": [
+        "useTranslation is called unconditionally at the top of the component or custom hook.",
+        "<Trans> is rendered as JSX, never called as a plain function inside a condition.",
+        "Class components use withTranslation or Translation instead of the hook."
+      ],
+      "example": "// wrong: the hook is inside a condition\nexport function Bad({ needsText }: { needsText: boolean }) {\n  if (needsText) {\n    const { t } = useTranslation('ns');\n    return <p>{t('key')}</p>;\n  }\n  return null;\n}\n\n// right: one unconditional call, branch afterwards\nexport function Good({ needsText }: { needsText: boolean }) {\n  const { t, ready } = useTranslation('ns');\n  if (!needsText || !ready) return null;\n  return <p>{t('key')}</p>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L1-L9",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/Trans.js#L24-L27",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L89-L105",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/withTranslation.js#L7-L15"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-005",
+      "topic": "core",
+      "title": "Use Trans for text with embedded markup and t() for plain strings",
+      "appliesTo": "JSX in components",
+      "severity": "should",
+      "when": "A translated message contains a link, emphasis or another element, versus a string with no tags.",
+      "guidance": "t() returns a string, so markup inside it would have to be injected as HTML. <Trans> parses its translation into React nodes instead: numbered tags like <0>...</0> are taken from the components array by index, named tags from a components map, and basic HTML nodes stay real elements, with transSupportBasicHtmlNodes defaulting to true and transKeepBasicHtmlNodesFor to ['br', 'strong', 'i', 'p'] (src/defaults.js L7-L10). renderNodes builds those nodes from the parsed string and never returns raw HTML (src/TransWithoutContext.js L147-L162), and interpolated values are escaped before parsing, so a value cannot become a tag (CHANGELOG.md L21). The README before/after shows the split: plain text becomes {t('simpleContent')}, while the sentence with a bold name and a link becomes one <Trans i18nKey='userMessagesUnread'> with object children {{name}} and a <Link> element (README.md L55-L77).",
+      "avoid": "dangerouslySetInnerHTML for a translated sentence, or splitting one sentence into several t() calls to place a link.",
+      "prefer": "t() for tag-free strings; <Trans i18nKey components> for a sentence with elements.",
+      "checklist": [
+        "Any translation containing an element is rendered with <Trans>, not dangerouslySetInnerHTML.",
+        "A tag-free string uses t() and is not wrapped in <Trans>.",
+        "Elements in the children of <Trans> are mapped to the translation through components (array or name map)."
+      ],
+      "example": "// plain string: t()\n<p>{t('welcome')}</p>\n\n// sentence with elements: Trans\n<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread\n  messages. <Link to=\"/msgs\">Go to messages</Link>.\n</Trans>\n\n// the translation is parsed into nodes, never injected as HTML:\n// en: { \"userMessagesUnread_one\": \"Hello <strong>{{name}}</strong>, you have {{count}} unread message. <5>Go to messages</5>.\" }",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/README.md#L55-L77",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/defaults.js#L7-L10",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L147-L162",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L21-L21"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-006",
+      "topic": "core",
+      "title": "Pass the instance explicitly with I18nextProvider for tests and multi-instance trees",
+      "appliesTo": "Tests, SSR, micro-frontends, any subtree that must use its own instance",
+      "severity": "should",
+      "when": "There is more than one i18next instance, or the global slot registered by initReactI18next holds the wrong one.",
+      "guidance": "Every entry point resolves its instance in the same order: props.i18n first, then the I18nContext value of the nearest <I18nextProvider i18n={...}>, then the global instance that initReactI18next registered (src/useTranslation.js L108-L110, src/Trans.js L24-L25, src/useSSR.js L6-L8). I18nextProvider memoises its context value on [i18n, defaultNS] (src/I18nextProvider.js L4-L6), so a stable instance does not re-render memoised consumers (test/I18nextProvider.spec.jsx L56-L76), and its defaultNS prop overrides i18n.options.defaultNS for that subtree. Wrapping the component under test in a provider is therefore the clean way to isolate a test with a fresh instance: no global state to set and none to reset afterwards. I18nContext is typed as { i18n, defaultNS? } | undefined, so useContext outside a provider returns undefined (index.d.ts L385-L393).",
+      "avoid": "setI18n(...) in test setup, or relying on the global instance while a per-request instance exists.",
+      "prefer": "<I18nextProvider i18n={instance}> around the subtree, or an i18n prop on the component.",
+      "checklist": [
+        "Tests create their own instance and pass it with <I18nextProvider i18n={instance}>.",
+        "Per-request server trees pass that request's instance instead of registering a global one.",
+        "The i18n prop passed to the provider is stable across renders, so consumers do not re-render."
+      ],
+      "example": "import { render } from '@testing-library/react';\nimport i18next from 'i18next';\nimport { I18nextProvider } from 'react-i18next';\n\nexport async function renderWithI18n(ui: React.ReactElement) {\n  const instance = i18next.createInstance();\n  await instance.init({\n    lng: 'en',\n    ns: ['translation'],\n    defaultNS: 'translation',\n    resources: { en: { translation: { welcome: 'Welcome' } } },\n  });\n  return render(<I18nextProvider i18n={instance}>{ui}</I18nextProvider>);\n}",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/I18nextProvider.js#L4-L6",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L108-L110",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L385-L393",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/I18nextProvider.spec.jsx#L47-L51"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-007",
+      "topic": "hooks-and-trans-component",
+      "title": "Shorten keys with keyPrefix instead of repeating a deep path",
+      "appliesTo": "useTranslation, withTranslation, Translation",
+      "severity": "should",
+      "when": "A namespace is large and many keys of one component share a path such as 'pages.settings.account'.",
+      "guidance": "useTranslation(ns, { keyPrefix }) passes the prefix to i18n.getFixedT(language, ns, keyPrefix, { scopeNs: namespaces }) (src/useTranslation.js L180-L185), so the component writes t('title') instead of t('pages.settings.account.title'). keyPrefix accepts a string or a selector function such as $ => $.pages.settings.account (index.d.ts L243-L248). A selector is compared by the key it resolves to with keyFromSelector, not by the function identity, so an inline arrow does not produce a new t on every render (src/useTranslation.js L155-L160). withTranslation(ns, { keyPrefix }) forwards the same option to the hook (src/withTranslation.js L5-L9), and both paths are covered upstream (test/withTranslation.keyPrefix.spec.jsx L25-L35).",
+      "avoid": "Repeating long dotted paths in every t() call of one component.",
+      "prefer": "const [t] = useTranslation('settings', { keyPrefix: 'pages.settings.account' }); then t('title').",
+      "checklist": [
+        "The shared path lives in one keyPrefix option, not in each key string.",
+        "A selector keyPrefix is typed as a function so TypeScript can narrow the keys.",
+        "Keys passed to t() are relative to the prefix, without the prefixed segments."
+      ],
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function AccountTitle() {\n  const [t] = useTranslation('settings', { keyPrefix: 'pages.settings.account' });\n  // resolves pages.settings.account.title, and pages.settings.account.plan.pro\n  return <h1>{t('title')} {t('plan.pro')}</h1>;\n}\n\n// selector form: the prefix comes from the typed resources\nexport function AccountSelector() {\n  const [t] = useTranslation('settings', { keyPrefix: ($) => $.pages.settings.account });\n  return <h2>{t('title')}</h2>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L180-L185",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L155-L160",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L243-L248",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/withTranslation.keyPrefix.spec.jsx#L25-L35"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-008",
+      "topic": "hooks-and-trans-component",
+      "title": "Declare every namespace a component reads in the hook's ns list",
+      "appliesTo": "useTranslation(ns), withTranslation(ns), Translation ns",
+      "severity": "should",
+      "when": "A component reads keys from one namespace that is not the default, or from several namespaces.",
+      "guidance": "The ns argument becomes the hook's namespace list: a string is wrapped in an array, and with no argument the defaultNS of the context or of i18n.options is used, else ['translation'] (src/useTranslation.js L129-L132). The list decides what ready waits for (namespaces.every(n => hasLoadedNamespace(...)), L150-L152), what suspends with useSuspense, and which namespaces the hook reports to i18n.reportNamespaces (L134) for the server snapshot. The list is compared by content through namespacesKey, so growing ['nsA'] to ['nsA','nsB'] loads nsB and updates t, while a list of the same length that changes a member also takes effect (L131-L132, CHANGELOG.md L62). Keys from a namespace that is not in the list are looked up in the instance's store anyway, but ready never waits for it.",
+      "avoid": "Relying on i18next.options.ns at init time while the component reads another namespace it never declared.",
+      "prefer": "useTranslation(['common', 'checkout']) listing every namespace the component reads.",
+      "checklist": [
+        "Every namespace the component reads appears in its ns argument or in I18nextProvider's defaultNS.",
+        "A namespace list built in render keeps the same members in the same order, so t is not rebuilt.",
+        "Components that read a second namespace declare it instead of passing ns per t() call."
+      ],
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Checkout() {\n  // both namespaces are loaded (and suspended on) before ready becomes true\n  const { t, ready } = useTranslation(['common', 'checkout'], { nsMode: 'fallback' });\n  if (!ready) return null;\n  return <p>{t('title')}</p>; // looks up common, then checkout\n}\n\n// one namespace as a string is the short form of a one-element list\nconst [t] = useTranslation('checkout');",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L129-L134",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L150-L152",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L62-L62",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useTranslation.ready.spec.jsx#L43-L51"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-009",
+      "topic": "hooks-and-trans-component",
+      "title": "Remove shouldUnescape: Trans decodes entities unconditionally in v18",
+      "appliesTo": "Trans, TransWithoutContext, react.transDefaultProps",
+      "severity": "avoid",
+      "when": "Upgrading a Trans call site or a Trans snapshot from react-i18next 17 to 18.",
+      "guidance": "Since 18.0.0 Trans decodes HTML entities after parsing, in text nodes and in attribute values, with react.unescape (default unescape in src/unescape.js), whatever interpolation.escapeValue says. The shouldUnescape prop and react.transDefaultProps.shouldUnescape are ignored, and in development react-i18next logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now. Remove it from your Trans props and transDefaultProps.' (src/TransWithoutContext.js L524-L534). The behaviour change is visible: with escapeValue: true a value Tom & Jerry used to render as Tom &amp; Jerry and a date 17/12/2025 as 17&#x2F;12&#x2F;2025; both now render as written, and entities written in the translation (&amp;, &lt;, &nbsp;) are decoded too (CHANGELOG.md L21). Snapshot tests that contain such entities need updating.",
+      "avoid": "Keeping shouldUnescape on <Trans> or in react.transDefaultProps after the upgrade.",
+      "prefer": "Delete the prop and the option; Trans already decodes entities and renders values as text.",
+      "checklist": [
+        "No <Trans> call passes shouldUnescape.",
+        "react.transDefaultProps in the i18next init options has no shouldUnescape key.",
+        "Snapshots with entities in Trans output are regenerated after the upgrade."
+      ],
+      "example": "// before: the prop is ignored and logs DEPRECATED_OPTION in development\n<Trans i18nKey=\"written\" shouldUnescape />\n\n// after\n<Trans i18nKey=\"written\" />\n\n// and in the init options\nawait i18n.init({\n  react: {\n    transDefaultProps: {\n      // shouldUnescape: true,  <- remove\n      tOptions: { context: 'menu' },\n      values: { product: 'i18next' },\n    },\n  },\n});",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L21-L21",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2024-L2036",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/unescape.js#L1-L31"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-010",
+      "topic": "hooks-and-trans-component",
+      "title": "Map markup with the components prop, never with dangerouslySetInnerHTML",
+      "appliesTo": "<Trans>, <TransWithoutContext>, <IcuTrans>",
+      "severity": "must",
+      "when": "A translation contains elements that have to become React components (links, buttons, custom components).",
+      "guidance": "Trans output is text and React elements, never HTML. The components prop is either an array, indexed by the tag number of the translation (<0>, <1>), or a map from tag name to element ({ Link: <Link /> } makes <Link>...</Link> work); both shapes are in the type: components?: readonly React.ReactElement[] | { readonly [tagName: string]: React.ReactElement } (TransWithoutContext.d.ts L35). generateComponents accepts an array or an object only; anything else logs TRANS_INVALID_COMPONENTS ('<Trans /> \"components\" prop expects an object or array') and returns null, so the tags stay literal text (src/TransWithoutContext.js L448-L470). Because values are escaped before parsing and decoded afterwards, an interpolated value can never become a tag or close an attribute (CHANGELOG.md L21).",
+      "avoid": "dangerouslySetInnerHTML={{ __html: t('sentence') }} and string concatenation around t() to inject a link.",
+      "prefer": "components={[<Link to='/msgs' />]} for numbered tags or components={{ Link: <Link to='/msgs' /> }} for named tags.",
+      "checklist": [
+        "The element appears in components, not inside the translation string as raw HTML.",
+        "The tag numbering in the translation matches the order of the components array.",
+        "dangerouslySetInnerHTML is not used for translated content."
+      ],
+      "example": "// array form: <0> is components[0], <1> is components[1]\n<Trans i18nKey=\"eligible\" components={[<a href={path} />, <strong />]} />\n// translation: \"You are eligible. <0>Get started here.</0> It is <1>free</1>.\"\n\n// map form: the tag name is the key\n<Trans i18nKey=\"card\" components={{ Link: <Link to=\"/msgs\" /> }} values={{ name: 'Tom' }} />\n// translation: \"See <Link>your messages</Link>, {{name}}.\"",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/TransWithoutContext.d.ts#L35-L35",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L448-L470",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L21-L21"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-011",
+      "topic": "hooks-and-trans-component",
+      "title": "Use object children for variables and i18nKey for stable keys",
+      "appliesTo": "<Trans> children, values, defaults, i18nKey",
+      "severity": "should",
+      "when": "A Trans element carries interpolated variables, a fallback text or an extractable key.",
+      "guidance": "Without i18nKey the key is derived from the children: nodesToString turns the children into the string that is both the key and the default value, so `<Trans>Welcome {{name}}</Trans>` gets the key 'Welcome {{name}}' (src/TransWithoutContext.js L544-L556). Variables in children must be object children: getValuesFromChildren collects every non-element object child into the values of the call (L40-L52), while a bare expression like {number} is a number and logs TRANS_INVALID_VAR ('Passed in a variable like {number} - pass variables for interpolation as full objects like {{number}}.', L136-L141). An object child with more than one key (and no format) logs TRANS_INVALID_OBJ. defaults, then tOptions.defaultValue, then the children text are used as the default value in that order, and an i18nKey array falls back to its last entry like t() does (L544-L556).",
+      "avoid": "<Trans>Hello {name}</Trans> and keys derived from copy that translators are expected to edit.",
+      "prefer": "An explicit i18nKey next to the markup, with {{ name }} object children or values={{ name }}.",
+      "checklist": [
+        "Every interpolation in Trans children is written as an object child {{ name }} or passed in values.",
+        "Components that are translated with an extractor pass an explicit i18nKey.",
+        "defaults or tOptions.defaultValue supply the fallback text when there is no i18nKey children text."
+      ],
+      "example": "<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread messages.\n</Trans>\n\n// wrong: a bare expression is not a variable placeholder\n// <Trans i18nKey=\"k\">You have {count} messages</Trans>   -> warning TRANS_INVALID_VAR\n\n// with no i18nKey the children text becomes the key and the default value\n<Trans>Welcome {{ name }}</Trans>\n// key 'Welcome {{name}}', default 'Welcome {{name}}'\n\n// explicit fallback\n<Trans i18nKey=\"card.title\" defaults=\"Your card\" />",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L544-L556",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L40-L52",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L136-L141",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/README.md#L73-L76"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-012",
+      "topic": "hooks-and-trans-component",
+      "title": "Tune bindI18n and bindI18nStore instead of adding your own listeners",
+      "appliesTo": "useTranslation, Trans, IcuTrans, the react init options",
+      "severity": "should",
+      "when": "Components must re-render on more events than a language change (bundles added later), or on fewer.",
+      "guidance": "useTranslation and, since 18.0.0, Trans and IcuTrans subscribe to the instance's bindI18n event list (default 'languageChanged') and to bindI18nStore on the store (default '', off) and re-render through useSyncExternalStore, so no parent re-render is needed for a language change (src/useTranslation.js L54-L62, L87-L105, src/Trans.js L24-L27, src/defaults.js L3-L15). Set react: { bindI18n: 'languageChanged loaded', bindI18nStore: 'added removed' } in the init options to widen that, or bindI18n: false to switch the subscription off. The event count is part of the snapshot, so an event fired between render and subscription (a bundle added in a parent's layout effect) still triggers the re-render (L64-L85). With bindI18nStore set, the store must expose on/off and a test mock must provide i18n.on/off (CHANGELOG.md L22).",
+      "avoid": "i18n.on('languageChanged', forceUpdate) in a component, or a key prop to remount a tree after changeLanguage().",
+      "prefer": "react: { bindI18n: 'languageChanged loaded', bindI18nStore: 'added removed' } in the init options.",
+      "checklist": [
+        "No component registers its own i18n.on listener for language changes.",
+        "bindI18nStore is set only when bundles are added at runtime.",
+        "Test mocks of the instance provide on, off and store.on/store.off when bindI18nStore is set."
+      ],
+      "example": "await i18n.init({\n  lng: 'en',\n  resources,\n  react: {\n    bindI18n: 'languageChanged loaded',\n    bindI18nStore: 'added removed',\n  },\n});\n\n// without a subscription: render once per language change from outside\nawait i18n.init({ react: { bindI18n: false } });\n\n// test mock shape that both hooks and Trans accept\nconst mock = { t, options: {}, language: 'en', on: vi.fn(), off: vi.fn(), store: { on: vi.fn(), off: vi.fn() } };",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L54-L62",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L64-L105",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/defaults.js#L3-L15",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L22-L22",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/Trans.js#L24-L27"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-013",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "Add a Suspense boundary above suspending components, or turn useSuspense off",
+      "appliesTo": "Components calling useTranslation (and withTranslation, Translation) while namespaces load",
+      "severity": "should",
+      "when": "useSuspense is at its default true and a namespace in the hook's list is not in the store yet.",
+      "guidance": "useSuspense defaults to true (src/defaults.js L12) and can be set per hook or per instance with react: { useSuspense: false } (index.d.ts L203-L207). While a namespace of the hook is missing, useTranslation starts the load, checks the store again for backends that answered synchronously, and throws the loading promise; React then renders the nearest <Suspense> fallback (src/useTranslation.js L204-L216, L263-L272). In development the hook also logs SUSPENDED_WHILE_LOADING: 'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options.' There is no suspension when no backend is configured, or when the load failed and no fallback language is left to try (test/useTranslation.ready.spec.jsx L60-L114), and a namespace that already sits in the store never suspends.",
+      "avoid": "Rendering a hook below no <Suspense> boundary with an async backend, which surfaces to the nearest error boundary.",
+      "prefer": "One <Suspense fallback={...}> above the tree, or useSuspense: false plus the ready flag.",
+      "checklist": [
+        "Every component that may suspend has a <Suspense> boundary above it.",
+        "Where useSuspense is false, the component reads ready before calling t (see BP-003).",
+        "The chosen setting is written on the instance's react options, so every hook agrees."
+      ],
+      "example": "<Suspense fallback={<PageSkeleton />}>\n  <Checkout />\n</Suspense>\n\n// Checkout calls useTranslation(['common', 'checkout']) and may throw the loading promise\n\n// alternative: no Suspense, explicit ready handling\nconst [t, , ready] = useTranslation('checkout', { useSuspense: false });\nif (!ready) return <PageSkeleton />;\nreturn <h1>{t('title')}</h1>;\n\n// or per instance\nawait i18n.init({ lng: 'en', resources, react: { useSuspense: false } });",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L263-L272",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/defaults.js#L12-L12",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L203-L207",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useTranslation.ready.spec.jsx#L43-L114"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-014",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "Set the react options on every instance: v18 keeps them on the instance",
+      "appliesTo": "initReactI18next, i18next init options, setDefaults()",
+      "severity": "must",
+      "when": "The app creates more than one i18next instance, or relies on useSuspense/bindI18n/nsMode being global.",
+      "guidance": "In 18.0.0 initReactI18next.init(instance) only calls setI18n(instance): the instance's react options (nsMode, defaultTransParent, bindI18n, bindI18nStore, transEmptyNodeValue, useSuspense, hashTransKey, transSupportBasicHtmlNodes, transKeepBasicHtmlNodesFor, transWrapTextNodes, transDefaultProps, keyPrefix, unescape) stay on i18n.options.react and are read per instance where they are used (src/initReactI18next.js L6-L10, index.d.ts L176-L254). Version 17 copied them into module-wide defaults, so a second instance silently inherited the first one's useSuspense: false; the 18.0.0 test asserts that getDefaults() is unchanged after initReactI18next.init() (test/initReactI18next.spec.js L11-L27). Pass the same react object to every init({...}), or call setDefaults() once for a process-wide default (it merges into the module defaults, src/defaults.js L17-L21).",
+      "avoid": "Setting useSuspense or bindI18n only in one instance's init and expecting the others to follow.",
+      "prefer": "The same react object in every init({...}), or one setDefaults() call next to the CustomTypeOptions declaration.",
+      "checklist": [
+        "Every i18next instance is initialised with the react options it needs, or the app calls setDefaults() once.",
+        "A second instance (tests, a second language store, a micro-frontend) is checked against the expected useSuspense value.",
+        "No code assumes initReactI18next copies react options into module defaults."
+      ],
+      "example": "import { setDefaults } from 'react-i18next';\n\nconst reactOptions = { useSuspense: false, bindI18n: 'languageChanged loaded' } as const;\n\n// per instance\nconst a = i18next.createInstance();\nawait a.use(initReactI18next).init({ lng: 'en', resources, react: reactOptions });\nconst b = i18next.createInstance();\nawait b.use(initReactI18next).init({ lng: 'de', resources, react: reactOptions });\n\n// or once for the whole process (module-level defaults, merged)\nsetDefaults({ useSuspense: false, bindI18n: 'languageChanged loaded' });",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L23-L23",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/initReactI18next.js#L3-L11",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L176-L254",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/initReactI18next.spec.js#L11-L27",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/defaults.js#L17-L21"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-015",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "Server rendering: serialise getInitialProps on the server and hydrate with useSSR",
+      "appliesTo": "Pages-Router SSR, useSSR, withSSR, getInitialProps, composeInitialProps",
+      "severity": "must",
+      "when": "A server render loads translations and the client must start with the same namespaces and language.",
+      "guidance": "getInitialProps() reads the namespaces the components reported through i18n.reportNamespaces and returns { initialI18nStore, initialLanguage } built from i18n.getResourceBundle(language, ns) for every language of the instance (src/context.js L37-L60); composeInitialProps(Component) merges a page's own getInitialProps with it (L26-L35). On the client, useSSR(initialI18nStore, initialLanguage, { i18n }) and withSSR() call i18n.hydrate(store, language) since 18.0.0 instead of writing resourceStore.data, options.ns, initializedStoreOnce, isInitialized and initializedLanguageOnce themselves (src/useSSR.js L32-L35, CHANGELOG.md L25). Only the first call per instance has an effect, a cloned instance (options.isClone) is skipped, and an instance without services.resourceStore logs I18N_NOT_INITIALIZED and returns (src/useSSR.js L19-L30). Test mocks used with useSSR or withSSR now need a hydrate method.",
+      "avoid": "Copying initialI18nStore into i18n.store.data by hand, or calling useSSR before i18next.init() ran on the server.",
+      "prefer": "getInitialProps in the page, useSSR (or withSSR) on the client, and the third argument { i18n } for a per-request instance.",
+      "checklist": [
+        "The server render collects initialI18nStore and initialLanguage through getInitialProps or composeInitialProps.",
+        "The client calls useSSR(initialI18nStore, initialLanguage, { i18n }) before reading translations.",
+        "The server instance was initialised at module level before useSSR runs.",
+        "Mocks of the instance in SSR tests provide hydrate()."
+      ],
+      "example": "// server: page.getInitialProps\nimport { composeInitialProps } from 'react-i18next';\n\nexport const getInitialProps = composeInitialProps(Page);\n// -> { initialI18nStore, initialLanguage, ...pageProps }\n\n// client: the returned props feed useSSR\nimport { useSSR } from 'react-i18next';\n\nexport function App({ initialI18nStore, initialLanguage }: { initialI18nStore: any; initialLanguage: string }) {\n  useSSR(initialI18nStore, initialLanguage);\n  return <Page />;\n}\n\n// per-request instance\nuseSSR(initialI18nStore, initialLanguage, { i18n: requestInstance });",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useSSR.js#L32-L35",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/context.js#L26-L60",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L25-L25",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useSSR.spec.js#L25-L54"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-016",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "In a Server Component use the react-server entry and pass the instance as i18n",
+      "appliesTo": "React Server Components, the react-server export condition",
+      "severity": "must",
+      "when": "A Server Component renders translated text, with one i18next instance per request.",
+      "guidance": "The package publishes a react-server condition on its root export (package.json L37-L41). That entry exports only Trans, IcuTrans, TransWithoutContext, IcuTransWithoutContext, nodesToString, initReactI18next and setI18n/getI18n/setDefaults/getDefaults (src/index.react-server.js L9-L13); hooks, HOCs, Translation, I18nextProvider and useSSR stay client-only, and importing the client entry in a Server Component throws 'createContext is not a function' (test/index.react-server.spec.js L60-L62). The server Trans and IcuTrans fall back to the global instance registered by initReactI18next and warn once in development: 'GLOBAL_INSTANCE_ON_SERVER ... With an i18next instance per request, pass that instance as i18n (t is optional).' (src/index.react-server.js L19-L32). A t prop alone does not carry an instance, because a getFixedT t has none.",
+      "avoid": "Importing useTranslation or I18nextProvider in a Server Component, or a server Trans without an i18n prop.",
+      "prefer": "<Trans i18n={requestI18n} i18nKey=\"...\" /> and TransWithoutContext/IcuTrans from the react-server entry.",
+      "checklist": [
+        "Server Components import only symbols the react-server entry exports.",
+        "Every server Trans or IcuTrans receives the request's instance as i18n.",
+        "Client-only helpers (hooks, I18nextProvider, useSSR) live in components marked 'use client'."
+      ],
+      "example": "// app/page.tsx - a Server Component\nimport { Trans } from 'react-i18next'; // resolves to the react-server entry\nimport { getRequestI18n } from './i18n.server';\n\nexport default async function Page() {\n  const i18n = await getRequestI18n();\n  return (\n    <Trans i18n={i18n} i18nKey=\"hello\" count={2}>\n      Hello <strong>{{ name: 'Tom' }}</strong>\n    </Trans>\n  );\n}\n\n// client-only, must stay in a 'use client' module\nimport { useTranslation } from 'react-i18next';",
+      "exampleLang": "tsx",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/index.react-server.js#L19-L32",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/index.react-server.js#L9-L13",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L37-L41",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/index.react-server.spec.js#L85-L102"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-017",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "Declare CustomTypeOptions so keys of t() and Trans are type-checked",
+      "appliesTo": "TypeScript projects, t() keys, Trans i18nKey, ns lists, keyPrefix",
+      "severity": "should",
+      "when": "The project uses TypeScript and calls t(), Trans or useTranslation with real keys.",
+      "guidance": "react-i18next types everything through i18next's TypeOptions: defaultNS and resources drive ParseKeys, so useTranslation's ns and keyPrefix generics (index.d.ts L309-L337), the i18nKey and values props of Trans (TransWithoutContext.d.ts L26-L52) and FallbackNs (index.d.ts L299-L303) all narrow to the keys that exist. Declare the resources once in a global .d.ts: declare module 'i18next' { interface CustomTypeOptions { defaultNS: 'translation'; resources: { translation: typeof import('./locales/en/translation.json') } } }. With defaultNS missing from the declaration the default is TypeOptions['defaultNS'], and a key, a namespace or a value of the wrong type becomes a compile error instead of a rendered key. With enableSelector set, useTranslation and Trans switch to the selector-typed overloads (index.d.ts L305-L307, TransWithoutContext.d.ts L106-L108).",
+      "avoid": "Any-typed t() and Trans keys in a TypeScript project, or resources declared in two places.",
+      "prefer": "One global declare module 'i18next' with defaultNS and resources, imported automatically by tsc.",
+      "checklist": [
+        "A .d.ts declares module 'i18next' with defaultNS and every namespace in resources.",
+        "A wrong key or a missing variable is a compile error, checked in the type tests.",
+        "The declared defaultNS matches the defaultNS passed to i18next.init()."
+      ],
+      "example": "// src/i18next.d.ts\nimport 'react-i18next';\nimport type translation from '../public/locales/en/translation.json';\nimport type checkout from '../public/locales/en/checkout.json';\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'translation';\n    resources: {\n      translation: typeof translation;\n      checkout: typeof checkout;\n    };\n  }\n}\n\n// now typed: t('welcome') compiles, t('typo') is an error\nconst [t] = useTranslation('checkout');\nconst title = t('title'); // only keys of checkout\n<Trans i18nKey=\"userMessagesUnread\" count={2} values={{ name: 'Tom' }} />;",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L265-L303",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L309-L337",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/TransWithoutContext.d.ts#L26-L52",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/TransWithoutContext.d.ts#L106-L108"
+      ]
+    },
+    {
+      "id": "REACT-I18NEXT-BP-018",
+      "topic": "suspense-ssr-and-typescript",
+      "title": "Import react-i18next/augment-react only when object children need React's DOM types",
+      "appliesTo": "TypeScript projects that put {{ var }} object children inside HTML elements",
+      "severity": "info",
+      "when": "CustomTypeOptions sets allowObjectInHTMLChildren: true and Trans children mix objects with elements.",
+      "guidance": "18.0.0 moved the HTMLAttributes['children'] augmentation out of the default install: default installs no longer change React's DOM types. With allowObjectInHTMLChildren: true, add import 'react-i18next/augment-react'; next to the CustomTypeOptions declaration. The subpath is published as ./augment-react (package.json L77-L83) and its declarations widen HTMLAttributes<T>['children'] with ReactI18NextChildren | Iterable<ReactI18NextChildren> only while TypeOptions['allowObjectInHTMLChildren'] extends true; otherwise it repeats React's own type (augment-react.d.ts L12-L27). Without the import, an object child inside an element fails type-checking ('This JSX tag's children prop expects a single child...'). Because @types/react does not allow HTMLAttributes to be redeclared, the current types need skipLibCheck: true in tsconfig.json (CHANGELOG.md L27).",
+      "avoid": "Relying on an implicit global augmentation, or adding the import without allowObjectInHTMLChildren.",
+      "prefer": "import 'react-i18next/augment-react' in the .d.ts that declares CustomTypeOptions, plus skipLibCheck: true.",
+      "checklist": [
+        "The augment-react import lives next to the CustomTypeOptions declaration and is imported once.",
+        "allowObjectInHTMLChildren is true in that CustomTypeOptions, or the import is removed.",
+        "tsconfig.json sets skipLibCheck: true."
+      ],
+      "example": "// src/i18next.d.ts\nimport 'react-i18next';\nimport 'react-i18next/augment-react';\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'translation';\n    allowObjectInHTMLChildren: true; // lets <strong>{{ name }}</strong> type-check\n    resources: { translation: typeof translation };\n  }\n}\n\n// tsconfig.json\n// { \"compilerOptions\": { \"skipLibCheck\": true } }\n\n// usage that needs the augmentation\n<Trans i18nKey=\"userMessagesUnread\">Hello <strong>{{ name }}</strong></Trans>;",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/augment-react.d.ts#L1-L27",
+      "sources": [
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L77-L83",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L27-L27"
+      ]
+    }
+  ]
 }

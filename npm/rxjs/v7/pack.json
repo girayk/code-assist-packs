@@ -160,6 +160,636 @@
           "fix": "Pass a factory such as () => new Error('message') so the error is created at subscription time."
         }
       }
+    },
+    {
+      "feature": "removedRxImportSite",
+      "kind": "import",
+      "from": [
+        "rxjs/Rx"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "RXJS-009",
+        "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/package.json#L17-L68",
+        "requirement": "RxJS 7.8.2 does not publish an 'rxjs/Rx' entry: the package exports map only lists '.', './ajax', './fetch', './operators', './testing', './webSocket', './internal/*' and './package.json', so importing 'rxjs/Rx' fails module resolution.",
+        "fix": "Import from 'rxjs' (or 'rxjs/operators' for the deprecated operator path); never from 'rxjs/Rx'."
+      }
+    },
+    {
+      "feature": "ajaxConfigArgument",
+      "kind": "call",
+      "from": [
+        "rxjs/ajax",
+        "rxjs"
+      ],
+      "names": [
+        "ajax",
+        "default.ajax"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "RXJS-010",
+          "advisory": true,
+          "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/ajax/ajax.ts#L310-L314",
+          "requirement": "ajax() with no argument subscribes with an undefined url and throws TypeError('url is required'). No upstream rejection test asserts this message, so the rule is advisory.",
+          "fix": "Pass a URL string (ajax('/api/items')) or a config object with a url property."
+        }
+      }
+    },
+    {
+      "feature": "deprecatedOperatorsImportSite",
+      "kind": "import",
+      "from": [
+        "rxjs/operators"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "RXJS-011",
+        "advisory": true,
+        "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30",
+        "requirement": "Since RxJS 7.2 the documented import site for pipeable operators is 'rxjs'; importing from 'rxjs/operators' is deprecated for almost all operators (only a few old operators such as merge/concat/zip/race/combineLatest/onErrorResumeNext/partition remain there) and the path is announced for removal in a future major. The module is still exported in 7.8.2, so the rule is advisory.",
+        "fix": "Import operators from 'rxjs' and use the *With operator variants (concatWith, mergeWith, zipWith, raceWith, combineLatestWith, onErrorResumeNextWith) or the static creation functions."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "RXJS-BP-001",
+      "topic": "core",
+      "title": "Import from 'rxjs' and drop the removed 'rxjs/Rx' and deprecated 'rxjs/operators' sites",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Adding or reviewing RxJS imports in a v7 codebase",
+      "guidance": "RxJS 7 exports six public locations: 'rxjs', 'rxjs/operators', 'rxjs/ajax', 'rxjs/fetch', 'rxjs/webSocket' and 'rxjs/testing'. Since 7.2 most pipeable operators are exported from 'rxjs' itself, which the docs describe as the preferred import site, while 'rxjs/operators' is deprecated and kept only for a handful of old operators (combineLatest, concat, merge, onErrorResumeNext, race, zip, partition) that were renamed with the *With suffix. 'rxjs/Rx' is no longer a valid import site at all and rxjs-compat is not published for v7.",
+      "avoid": "import { map } from 'rxjs/operators' in new code, and any import of 'rxjs/Rx' or 'rxjs-compat'.",
+      "prefer": "import { map, switchMap, of } from 'rxjs'",
+      "checklist": [
+        "All operators imported from 'rxjs'",
+        "No 'rxjs/Rx' imports",
+        "rxjs-compat removed from package.json",
+        "Legacy 'rxjs/operators' imports migrated to the *With variants"
+      ],
+      "example": "import { of, map, switchMap } from 'rxjs';\nimport { ajax } from 'rxjs/ajax';\n\nof('/api/orders').pipe(switchMap((url) => ajax(url))).subscribe({ next: (r) => console.log(r.response) });",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L32",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L34-L63",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/breaking-changes.md#L36-L36"
+      ]
+    },
+    {
+      "id": "RXJS-BP-002",
+      "topic": "core",
+      "title": "Return a teardown from the subscribe callback and unsubscribe to dispose executions",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Wrapping an external resource (listener, timer, socket, request) in an Observable",
+      "guidance": "An Observable execution runs until it completes, errors or is unsubscribed. The function passed to new Observable(subscriber) may return a teardown (or subscribe to another observable) that runs on unsubscribe, completion or error; that is the only place to release resources. Observable.create() is deprecated in favour of new Observable(), and Subscriber.create() is deprecated as well. A subscription kept in a variable must be unsubscribed when the owner goes away, while operators that complete (take, takeUntil, firstValueFrom) unsubscribe for you.",
+      "avoid": "Starting timers or listeners inside the subscribe callback without a teardown, or writing Observable.create().",
+      "prefer": "new Observable((subscriber) => { const id = setInterval(poll, 1000); return () => clearInterval(id); })",
+      "checklist": [
+        "Every resource-owning Observable returns a teardown",
+        "new Observable() used instead of Observable.create()",
+        "Manual subscriptions unsubscribed on teardown",
+        "Take/until operators used to bound infinite sources"
+      ],
+      "example": "function poll(url: string) {\n  return new Observable<unknown>((subscriber) => {\n    const id = setInterval(() => fetch(url).then((r) => subscriber.next(r)), 1000);\n    return () => clearInterval(id);\n  });\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/observable.md#L275-L305",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/observable.md#L388-L450",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subscription.md#L1-L46",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/Observable.ts#L44-L46"
+      ]
+    },
+    {
+      "id": "RXJS-BP-003",
+      "topic": "core",
+      "title": "Compose with pipe() and write custom operators as (source) => new Observable",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Sharing logic between streams or wrapping a third-party API",
+      "guidance": "pipe() chains operator functions left to right and is how all operator composition should be written. A custom operator is a function that takes a source Observable and returns a new Observable (operators.md walks through pipe() and building operators from scratch). The internal lift() method is no longer part of the public Observable type in v7, the docs recommend rewriting operators to return new Observable, and the core semantics require operator functions to be referentially transparent so the same operator instance can be reused across sources.",
+      "avoid": "Patching Observable.prototype, subclassing to reuse operators, or reaching for (source as any).lift().",
+      "prefer": "export const tapOnce = <T>() => (source: Observable<T>) => new Observable<T>(...)",
+      "checklist": [
+        "Operator chains use pipe()",
+        "Custom operators return a new Observable",
+        "Operator functions are reusable across sources",
+        "No reliance on lift() or private members"
+      ],
+      "example": "export function multiplyBy<T extends number>(factor: number) {\n  return (source: Observable<T>) =>\n    new Observable<T>((subscriber) => source.subscribe({\n      next: (v) => subscriber.next((v * factor) as T),\n      error: (e) => subscriber.error(e),\n      complete: () => subscriber.complete(),\n    }));\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/operators.md#L51-L60",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/operators.md#L266-L300",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/breaking-changes.md#L13-L13",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/core-semantics.md#L13-L27"
+      ]
+    },
+    {
+      "id": "RXJS-BP-004",
+      "topic": "core",
+      "title": "Know whether a stream is cold/unicast or shared before subscribing twice",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "An observable is subscribed from several places or produced per consumer",
+      "guidance": "Most creation functions (of, from, ajax, interval, new Observable) are cold: each subscriber starts an independent execution, so two subscriptions issue two HTTP requests. Hot or multicast sources, in v7 built with share(), shareReplay(), connectable() or connect(), subscribe once and replay the shared execution to every subscriber. Decide deliberately: share() for a single shared request, shareReplay({ bufferSize, refCount }) for cached values, and keep cold sources where isolation is intended. Also remember that a shared source only starts when it has a subscriber.",
+      "avoid": "Creating an ajax()/http Observable at module scope and subscribing to it from many components, or adding share() to hide duplicate side effects.",
+      "prefer": "const shared$ = http$.pipe(shareReplay({ bufferSize: 1, refCount: true }))",
+      "checklist": [
+        "Cold vs hot behaviour documented for each shared stream",
+        "share()/shareReplay() used where a single execution is needed",
+        "refCount/buffer behaviour understood",
+        "Duplicate side effects covered by a test"
+      ],
+      "example": "const users$ = ajax('/api/users').pipe(shareReplay({ bufferSize: 1, refCount: true }));\n// both subscribers share one HTTP request; the buffer resets when the last unsubscribes",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L68-L110",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L375-L382",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/share.ts#L8-L45"
+      ]
+    },
+    {
+      "id": "RXJS-BP-005",
+      "topic": "core",
+      "title": "Keep operators pure: use map for values and tap only for side effects",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Transforming or observing values in a pipeline",
+      "guidance": "Core semantics require operators to be referentially transparent and the operators that consume values to unsubscribe from their source as soon as they no longer need values. map() should be a pure transformation; tap() is the documented place for side effects because it does not change the value. Throwing inside map/tap errors the stream and terminates the subscription, which is acceptable for validation but must be intentional. Avoid mutating the emitted object inside a pipeline.",
+      "avoid": "Side effects, logging or state mutation inside map(), or mutating emitted objects in place.",
+      "prefer": "source$.pipe(map(normalize), tap((user) => audit(user)))",
+      "checklist": [
+        "map/scan callbacks are pure",
+        "tap used for side effects",
+        "No mutation of emitted values",
+        "Throwing inside operators is deliberate"
+      ],
+      "example": "source$.pipe(\n  map((order) => ({ ...order, total: order.price * order.qty })),\n  tap((order) => logger.info({ id: order.id }, 'order priced')),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/core-semantics.md#L13-L27",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/operators.md#L5-L15",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/Operator.ts#L1-L9"
+      ]
+    },
+    {
+      "id": "RXJS-BP-006",
+      "topic": "subscriptions-and-leaks",
+      "title": "Bound every long-lived subscription with takeUntil, take or firstValueFrom",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Subscribing to interval, DOM events, websockets, store selectors or other endless sources",
+      "guidance": "Sources like interval(), fromEvent() or a Subject never complete on their own, so an unbounded subscription keeps the observer alive for as long as the source emits. The documented pattern is to pipe the source through takeUntil(notifier$) where the notifier is a Subject you complete (or next) when the owner is destroyed, or to use a self-completing operator such as take(n), takeWhile or firstValueFrom for one-shot values. Register the notifier completion in the same lifecycle hook that tears the owner down, and make sure the notifier is not snapped mid-emission during a re-render.",
+      "avoid": "subscribe() inside a component constructor with no unsubscribe path, or storing subscriptions without a disposal hook.",
+      "prefer": "source$.pipe(takeUntil(this.destroy$)).subscribe({ next: render }); ngOnDestroy() { this.destroy$.next(); this.destroy$.complete(); }",
+      "checklist": [
+        "Every endless source is bounded (takeUntil/take/firstValueFrom)",
+        "Notifier completed in ngOnDestroy/beforeUnmount",
+        "No subscription created per render without cleanup",
+        "Resubscribe pattern reset deliberately"
+      ],
+      "example": "const destroy$ = new Subject<void>();\nfromEvent(window, 'resize').pipe(takeUntil(destroy$)).subscribe({ next: onResize });\n\nfunction teardown() {\n  destroy$.next();\n  destroy$.complete();\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/core-semantics.md#L19-L22",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/observable.md#L388-L450",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/index.ts#L191-L191"
+      ]
+    },
+    {
+      "id": "RXJS-BP-007",
+      "topic": "subscriptions-and-leaks",
+      "title": "Use finalize() for teardown that must run on completion, error and unsubscribe",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Cleaning up flags, loading indicators or timers tied to a stream",
+      "guidance": "finalize(callback) runs when the source completes, errors or is unsubscribed, making it the right place to reset state that must always be cleaned up. In v7 finalize unsubscribes from its source before invoking the callback, so callbacks now run in the order they appear in the pipe (previously reversed). For value-level cleanup use the teardown returned by new Observable instead.",
+      "avoid": "Clearing loading flags only in the next/complete handlers (the error and unsubscribe paths then leak state).",
+      "prefer": "request$.pipe(finalize(() => (loading = false)))",
+      "checklist": [
+        "Shared teardown handled with finalize()",
+        "Order of stacked finalize() callbacks understood",
+        "Error and unsubscribe paths covered",
+        "finalize not used for value-dependent cleanup"
+      ],
+      "example": "this.loading = true;\ndata$.pipe(finalize(() => { this.loading = false; })).subscribe({ next: (rows) => (this.rows = rows) });",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L278-L281",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/index.ts#L137-L137"
+      ]
+    },
+    {
+      "id": "RXJS-BP-008",
+      "topic": "subscriptions-and-leaks",
+      "title": "Do not chain Subscription.add(): it returns void in v7",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Grouping subscriptions for a component, request or service",
+      "guidance": "In v7 Subscription.add() no longer returns the Subscription, so subscription.add(a).add(b) calls add() on undefined and throws. Add teardowns one at a time, or add the child subscriptions to a shared parent Subscription and unsubscribe the parent; add()/remove() now also accept plain functions as teardowns. Treat the parent subscription as the single disposer owned by the component.",
+      "avoid": "parent.add(a).add(b) and parent.add(a).add(b) chains copied from v6 examples.",
+      "prefer": "const sub = new Subscription(); sub.add(a); sub.add(b); teardown = () => sub.unsubscribe();",
+      "checklist": [
+        "No chained add() calls",
+        "One parent Subscription per owner",
+        "remove() called with the same reference that was added",
+        "Function teardowns supported"
+      ],
+      "example": "const parent = new Subscription();\nparent.add(sourceA.subscribe({ next: onA }));\nparent.add(() => clearInterval(timerId));\n// later\nparent.unsubscribe();",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/breaking-changes.md#L11-L11",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subscription.md#L18-L46"
+      ]
+    },
+    {
+      "id": "RXJS-BP-009",
+      "topic": "subscriptions-and-leaks",
+      "title": "Use firstValueFrom/lastValueFrom for one-shot values instead of subscribing by hand",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "A single value is needed from an Observable inside async code",
+      "guidance": "firstValueFrom(obs$) resolves with the first value and immediately unsubscribes; lastValueFrom(obs$) resolves with the last value when the source completes (the closest replacement for the deprecated toPromise()). Both reject with EmptyError when the source completes without emitting, unless { defaultValue } is supplied. The docs warn that a source that never emits or completes leaves the promise hanging, so bound it with timeout, take, takeWhile or takeUntil.",
+      "avoid": "source$.toPromise() inside new code, or wrapping subscribe() in a manual new Promise without unsubscribing.",
+      "prefer": "const first = await firstValueFrom(source$.pipe(timeout(5000)));",
+      "checklist": [
+        "firstValueFrom/lastValueFrom used instead of toPromise()",
+        "Empty sources handled (try/catch or defaultValue)",
+        "Hanging sources bounded with timeout/take",
+        "lastValueFrom only used on sources known to complete"
+      ],
+      "example": "try {\n  const row = await firstValueFrom(loadRow$(id).pipe(timeout(5000)));\n} catch (err) {\n  // EmptyError, TimeoutError or the source error\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/to-promise.md#L29-L38",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/to-promise.md#L66-L98",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/Observable.ts#L431-L436"
+      ]
+    },
+    {
+      "id": "RXJS-BP-010",
+      "topic": "subscriptions-and-leaks",
+      "title": "Treat Subjects and share() as shared state: complete them and configure reset behaviour",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "A Subject or shared stream lives as long as a component, route or service",
+      "guidance": "A Subject stays subscribed to its observers until it is completed or errored, and every existing subscriber receives every subsequent value, so a long-lived Subject that is never completed retains its subscribers. Call complete() (or error()) when the owner ends, and never call next() after complete(). For shared streams, share() accepts ShareConfig: connector (which Subject to use), resetOnError, resetOnComplete and resetOnRefCountZero, which decide when the shared subscription is torn down. shareReplay is a thin wrapper over the configurable share in v7.",
+      "avoid": "Exposing a public Subject as an observable (callers can next() it), or leaving it uncompleted on teardown.",
+      "prefer": "private readonly state$ = new BehaviorSubject(initial); readonly state = this.state$.asObservable(); and complete it in ngOnDestroy",
+      "checklist": [
+        "Subjects completed in teardown",
+        "asObservable() used for read-only exposure",
+        "share() reset options explicitly chosen",
+        "shareReplay buffer size and refCount reviewed"
+      ],
+      "example": "private readonly destroy$ = new Subject<void>();\nreadonly destroy = this.destroy$.asObservable();\nngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/share.ts#L8-L45",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L1-L68",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L379-L382"
+      ]
+    },
+    {
+      "id": "RXJS-BP-011",
+      "topic": "flattening-and-concurrency",
+      "title": "Pick the flattening operator by cancellation and queueing semantics",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Mapping values to inner Observables (HTTP calls, saves, streams)",
+      "guidance": "concatMap subscribes to each inner Observable, buffers later outer emissions and concatenates the results; mergeMap subscribes to every inner Observable as it arrives and interleaves results; switchMap subscribes to the newest inner Observable and unsubscribes from the previous one; exhaustMap ignores new inner Observables while the first one is still running. Choose by what the feature needs: switchMap for latest-wins reads and typeahead, concatMap for ordered writes, mergeMap for independent parallel work with a concurrency cap, exhaustMap for duplicate-submit protection.",
+      "avoid": "Defaulting every pipeline to mergeMap, or using switchMap for writes that must not be cancelled.",
+      "prefer": "typeahead$.pipe(debounceTime(300), switchMap(search)) and save$.pipe(concatMap(persist))",
+      "checklist": [
+        "Cancellation requirement decided per pipeline",
+        "switchMap never used for non-cancellable writes",
+        "Ordering requirements met (concatMap)",
+        "Duplicate submission handled (exhaustMap)"
+      ],
+      "example": "searchTerms$.pipe(\n  debounceTime(300),\n  switchMap((term) => http.get('/api/search?q=' + encodeURIComponent(term))),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L1-L28",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/switchMap.ts#L1-L30",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/concatMap.ts#L1-L30"
+      ]
+    },
+    {
+      "id": "RXJS-BP-012",
+      "topic": "flattening-and-concurrency",
+      "title": "Cap concurrency with mergeMap's concurrent argument instead of firing unbounded requests",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Flattening streams that trigger I/O for every outer emission",
+      "guidance": "mergeMap(project, concurrent) limits how many inner Observables are subscribed at once; results of the remaining emissions are queued and subscribed as slots free up. This is the supported way to bound load without serialising everything through concatMap. For stateful accumulation across inner values, mergeScan has the same concurrency cap and no longer re-emits its accumulated state on completion in v7.",
+      "avoid": "mergeMap(loadDetail) over a large list with no cap, or hand-rolling a semaphore around subscribe().",
+      "prefer": "ids$.pipe(mergeMap((id) => loadDetail(id), 5))",
+      "checklist": [
+        "Concurrency cap chosen from downstream capacity",
+        "Queued work bounded (take, buffer)",
+        "mergeScan preferred when accumulating across inner values",
+        "Backpressure behaviour tested"
+      ],
+      "example": "ids$.pipe(\n  mergeMap((id) => fetch('/api/items/' + id).then((r) => r.json()), 5),\n  toArray(),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/mergeMap.ts#L70-L93",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L23-L28"
+      ]
+    },
+    {
+      "id": "RXJS-BP-013",
+      "topic": "flattening-and-concurrency",
+      "title": "Remember that switchMap cancels: the previous inner Observable is unsubscribed",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Using switchMap around HTTP mutations, file writes or any side effect with consequences",
+      "guidance": "switchMap subscribes to the first inner Observable, emits its values, and as soon as a new outer value arrives it unsubscribes from the previous inner Observable and subscribes to the new one. Cancelling an HTTP request in flight does not undo the server-side work: a POST that already reached the server can still commit. Use switchMap for reads where only the latest answer matters, and concatMap/mergeMap/exhaustMap for writes where every emission must complete.",
+      "avoid": "switchMap(() => save$(draft)) on every keystroke, expecting only the last save to run server-side.",
+      "prefer": "switchMap for latest-value reads; concatMap or exhaustMap for writes",
+      "checklist": [
+        "switchMap limited to read-only or replaceable inner work",
+        "Server-side effects never scheduled through switchMap",
+        "Cancellation paths tested for partial work",
+        "Writes use concatMap/mergeMap/exhaustMap"
+      ],
+      "example": "// latest read wins\nquery$.pipe(switchMap((q) => http.get('/api/items?q=' + encodeURIComponent(q))));\n// every write completes, in order\nsaves$.pipe(concatMap((doc) => http.post('/api/documents', doc)));",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L25-L27",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/switchMap.ts#L1-L30"
+      ]
+    },
+    {
+      "id": "RXJS-BP-014",
+      "topic": "flattening-and-concurrency",
+      "title": "Flatten instead of nesting subscribe() calls inside subscribe()",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "The result of one stream decides which stream to run next",
+      "guidance": "map() followed by a flattening operator (concatMap, mergeMap, switchMap, exhaustMap) keeps the whole composition in one pipeline where errors propagate to a single observer and cancellation reaches every inner subscription. Nesting subscribe() inside subscribe() creates independent lifecycles that are not tied to the outer subscription: errors thrown in the inner observer are not caught by the outer one, and unsubscribing the outer stream does not stop the inner. When inner values depend on outer values, return the inner Observable from a flattening operator.",
+      "avoid": "source$.subscribe((a) => other$(a).subscribe(...))",
+      "prefer": "source$.pipe(switchMap((a) => other$(a))).subscribe(...)",
+      "checklist": [
+        "No subscribe() nested inside another subscribe()",
+        "Inner Observables returned from flattening operators",
+        "One error handler per pipeline",
+        "Inner lifecycles cancelled with the outer subscription"
+      ],
+      "example": "// Avoid\nouter$.subscribe((id) => inner$(id).subscribe({ next: (v) => render(v) }));\n// Prefer\nouter$.pipe(switchMap((id) => inner$(id))).subscribe({ next: (v) => render(v) });",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L11-L22",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/operators.md#L75-L90"
+      ]
+    },
+    {
+      "id": "RXJS-BP-015",
+      "topic": "flattening-and-concurrency",
+      "title": "Use exhaustMap to ignore re-entrant triggers and concatMap to preserve order",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "A button submit can be clicked repeatedly, or items must be processed in sequence",
+      "guidance": "exhaustMap subscribes to the first inner Observable and discards every new outer emission until that first one completes, then waits for the next one: the standard way to ignore double submits without disabling the button in UI state. concatMap queues every outer emission and runs the inner Observables one at a time, preserving order: the right choice for sequential writes, uploads and paginated fetches whose order matters. Neither operator drops or interleaves work.",
+      "avoid": "Manual boolean 'busy' flags around subscribe(), or mergeMap for writes whose ordering matters.",
+      "prefer": "submit$.pipe(exhaustMap((form) => http.post('/api/orders', form)))",
+      "checklist": [
+        "Re-entrant triggers handled with exhaustMap",
+        "Ordered work uses concatMap",
+        "Queue growth bounded for long concatMap chains",
+        "Behaviour under rapid clicks tested"
+      ],
+      "example": "submitClicks$.pipe(\n  exhaustMap((payload) => http.post('/api/orders', payload)),\n).subscribe({ next: showConfirmation });",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L23-L28",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/exhaustMap.ts#L1-L30",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/concatMap.ts#L1-L30"
+      ]
+    },
+    {
+      "id": "RXJS-BP-016",
+      "topic": "error-handling-and-retries",
+      "title": "Handle errors inside the stream with catchError; an uncaught error terminates the subscription",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Any stream that performs I/O or wraps external APIs",
+      "guidance": "An error notification terminates the subscription; to keep the stream alive the error must be handled in the pipeline. catchError(selector) listens only to the error channel, maps the error to a new Observable (or rethrows it) and forwards subsequent events from that replacement to the resulting observable. Use it to fall back to cached data, emit an error state or map to a domain error; do not return EMPTY to silently hide failures that must reach the user, and rethrow when the error must bubble to a global handler.",
+      "avoid": "Putting all error handling in the subscribe error callback while inner Observables fail silently, or swallowing errors with catchError(() => EMPTY) everywhere.",
+      "prefer": "http.get(url).pipe(catchError((err) => of(fallback).pipe(tap(() => logger.warn({ err }, 'fallback')))))",
+      "checklist": [
+        "I/O streams wrapped with catchError",
+        "Fallback vs rethrow decided per case",
+        "Errors mapped to domain types",
+        "No silent EMPTY fallbacks for user-visible failures"
+      ],
+      "example": "loadOrders.pipe(\n  catchError((err) => {\n    logger.error({ err }, 'orders load failed');\n    return of<Order[]>([]);\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/catchError.ts#L13-L30",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/index.ts#L110-L110"
+      ]
+    },
+    {
+      "id": "RXJS-BP-017",
+      "topic": "error-handling-and-retries",
+      "title": "Use retry() with an explicit RetryConfig and never retry non-idempotent work blindly",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Transient failures should be retried automatically",
+      "guidance": "retry() without arguments retries forever, which can hammer a failing dependency and block the stream indefinitely. RxJS 7 accepts a RetryConfig: count (default Infinity), delay (number of ms or a function (error, retryCount) => ObservableInput), and resetOnSuccess (reset the failure counter after a success). Set a finite count, add backoff through delay, and only wrap idempotent operations (GET, idempotent PUT/DELETE); for POSTs make the operation idempotent with a key or retry at a higher level.",
+      "avoid": "retry() with no arguments, or retrying POST /orders on every error.",
+      "prefer": "source$.pipe(retry({ count: 3, delay: (err, n) => timer(200 * 2 ** n) }))",
+      "checklist": [
+        "Retry count is finite",
+        "Backoff implemented in delay",
+        "Only idempotent calls retried",
+        "resetOnSuccess set deliberately"
+      ],
+      "example": "loadProfile$.pipe(\n  retry({ count: 3, delay: (error, retryCount) => timer(250 * retryCount) }),\n  catchError(() => of(null)),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/retry.ts#L13-L31",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/retry.ts#L84-L93"
+      ]
+    },
+    {
+      "id": "RXJS-BP-018",
+      "topic": "error-handling-and-retries",
+      "title": "Create errors at emission time with throwError(factory) and centralize unhandled errors",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Re-throwing a mapped error or configuring application-wide error reporting",
+      "guidance": "throwError(() => new Error('…')) defers error creation until the error is actually emitted, which is the form RxJS 7 recommends (passing a value is deprecated, and throwing a function directly is no longer supported). Errors that reach the end of the chain with no error handler are reported through config.onUnhandledError; v7 no longer calls console.warn for them but throws in their own call stack, so set config.onUnhandledError once at bootstrap to route them into the application's logger.",
+      "avoid": "throwError('message') or throwError(new Error()) with an eagerly created error, and leaving config.onUnhandledError unset in Node processes that terminate on uncaught exceptions.",
+      "prefer": "throwError(() => new DomainError('payment declined')) and config.onUnhandledError = (err) => logger.error({ err }, 'unhandled stream error')",
+      "checklist": [
+        "throwError always receives a factory",
+        "config.onUnhandledError set at bootstrap",
+        "Mapped errors keep their cause",
+        "No eager Error construction in stream definitions"
+      ],
+      "example": "import { config, throwError } from 'rxjs';\n\nconfig.onUnhandledError = (err) => logger.error({ err }, 'unhandled rxjs error');\n\ndecline$.pipe(concatMap(() => throwError(() => new PaymentDeclinedError())));",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L157-L164",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/config.ts#L8-L13",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108"
+      ]
+    },
+    {
+      "id": "RXJS-BP-019",
+      "topic": "error-handling-and-retries",
+      "title": "Do not let catchError hide termination: use placement and rethrowing deliberately",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Stacking multiple error handlers in one pipeline",
+      "guidance": "catchError only sees errors from the source it is piped after; once it returns a replacement Observable the original error is consumed for that stream. Placing catchError early handles only inner failures, while a catchError at the end of the pipeline handles the whole chain. Re-throw with throwError when the caller must see the failure, or return a domain value when the UI can degrade gracefully. Remember that after an error the subscription is finished: an error state emitted from catchError must come from the replacement Observable, not from the original source.",
+      "avoid": "A single catchError at the very end of a component pipeline that hides whether the failure came from a request, a transform or a downstream dependency.",
+      "prefer": "Catch inner recoverable errors close to the I/O call and let unrecoverable ones propagate to one outer handler",
+      "checklist": [
+        "Handler placement matches the recovery scope",
+        "Rethrow implemented with throwError(factory)",
+        "Recovered stream emits a real fallback value",
+        "Terminated inner streams do not expect further source events"
+      ],
+      "example": "request$.pipe(\n  catchError((err) => (err instanceof NotFound ? of(null) : throwError(() => err))),\n  catchError((err) => {\n    logger.error({ err }, 'request pipeline failed');\n    return of(null);\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/catchError.ts#L13-L26",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108"
+      ]
+    },
+    {
+      "id": "RXJS-BP-020",
+      "topic": "subjects-and-v7-deprecations",
+      "title": "Choose Subject, BehaviorSubject, ReplaySubject or AsyncSubject by what subscribers need",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Using a Subject as an event bus, state holder or multicast connector",
+      "guidance": "A plain Subject multicasts values to its current subscribers and emits nothing to later subscribers. BehaviorSubject holds a current value (constructed with an initial value) and emits it immediately on subscription, which makes it the usual state container. ReplaySubject buffers the last N values and replays them to new subscribers, and AsyncSubject emits only the completion value when it completes. Each has a cost and a semantic contract: pick the one whose replay behaviour subscribers actually rely on, and since v7 ReplaySubject no longer schedules emissions when a scheduler is passed.",
+      "avoid": "A BehaviorSubject used as an event bus (duplicate replays on every resubscribe), or a plain Subject for state that late subscribers must see.",
+      "prefer": "BehaviorSubject for current state, ReplaySubject(1) for late subscribers, Subject for pure events",
+      "checklist": [
+        "Subject type matches replay semantics",
+        "Initial value provided for BehaviorSubject",
+        "Buffer size chosen for ReplaySubject",
+        "BehaviorSubject marked private with asObservable() exposure"
+      ],
+      "example": "const currentPage$ = new BehaviorSubject(1);\nconst events$ = new Subject<{ type: string }>();\nconst history$ = new ReplaySubject<number>(3);",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L204-L311",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L1-L68",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L312-L342"
+      ]
+    },
+    {
+      "id": "RXJS-BP-021",
+      "topic": "subjects-and-v7-deprecations",
+      "title": "Replace multicast/publish/publishReplay/refCount with share() or connect()",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Sharing a source across subscribers in a v7 codebase",
+      "guidance": "RxJS 7 simplified multicasting to connectable(), connect(), share() and shareReplay(). The older APIs ConnectableObservable, multicast, publish, publishBehavior, publishLast, publishReplay and refCount are deprecated and will become breaking in v8. Instead of source.pipe(multicast(subject), refCount()) use share() (or share({ connector: () => new ReplaySubject(1) })), and instead of a selector-based publish use connect(selector, config). To create a ConnectableObservable directly, call connectable(source$, subject).",
+      "avoid": "pipe(multicast(new Subject()), refCount()) and publishReplay(1).refCount() in new code.",
+      "prefer": "source$.pipe(share()) or connectable(source$, subject)",
+      "checklist": [
+        "No multicast/publish*/refCount operators added",
+        "share() configured with connector/reset options where needed",
+        "connectable() used for explicit connect()",
+        "Migration tracked for v8"
+      ],
+      "example": "const shared$ = source$.pipe(share({ connector: () => new ReplaySubject(1) }));\nconst connectable$ = connectable(source$, new Subject());",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/multicasting.md#L1-L28",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/multicasting.md#L434-L439",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L375-L382"
+      ]
+    },
+    {
+      "id": "RXJS-BP-022",
+      "topic": "subjects-and-v7-deprecations",
+      "title": "Replace toPromise() with firstValueFrom/lastValueFrom",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Converting an Observable to a Promise or calling .toPromise()",
+      "guidance": "Observable#toPromise() is deprecated in v7 (removal planned for v8) and its return type is now Promise<T | undefined> because an empty Observable resolves with undefined. firstValueFrom resolves with the first value and unsubscribes immediately; lastValueFrom resolves with the last value when the Observable completes. Both reject with EmptyError on an empty source (or resolve with options.defaultValue). All three functions live in the root 'rxjs' export and are more tree-shakable than the method.",
+      "avoid": "obs$.toPromise() and awaiting its result without handling the empty-source case.",
+      "prefer": "await firstValueFrom(obs$) / await lastValueFrom(obs$, { defaultValue: [] })",
+      "checklist": [
+        "No toPromise() calls in new code",
+        "Empty-source behaviour decided (EmptyError vs defaultValue)",
+        "Correct helper chosen (first vs last emission)",
+        "Helper imported from 'rxjs'"
+      ],
+      "example": "import { firstValueFrom, lastValueFrom, EMPTY } from 'rxjs';\n\nconst first = await firstValueFrom(interval(100));\nconst rows = await lastValueFrom(EMPTY, { defaultValue: [] });",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/to-promise.md#L1-L27",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/to-promise.md#L29-L38",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/breaking-changes.md#L9-L9"
+      ]
+    },
+    {
+      "id": "RXJS-BP-023",
+      "topic": "subjects-and-v7-deprecations",
+      "title": "Subscribe with an observer object instead of positional callbacks",
+      "appliesTo": "RxJS 7.x",
+      "severity": "must",
+      "when": "Calling subscribe() or tap() with more than one callback argument",
+      "guidance": "All subscribe signatures that take more than one argument are deprecated and will be removed in v8; only subscribe(observer) and subscribe(next) remain. Pass a partial observer such as { next, error, complete } so the intent of each callback is explicit, and note that tap() supports the same signatures and the same deprecation. A single-argument function remains supported for the next-only case. The deprecation was introduced in RxJS 6.4 and the v7 Observable typings already mark the multi-argument overloads as deprecated.",
+      "avoid": "source$.subscribe(doNext, doError, doComplete) and passing null placeholders to reach the complete callback.",
+      "prefer": "source$.subscribe({ next: doNext, error: doError, complete: doComplete })",
+      "checklist": [
+        "No subscribe()/tap() calls with 2+ arguments",
+        "Error handler present on streams that can fail",
+        "Complete handler documented where it matters",
+        "next-only shorthand limited to simple cases"
+      ],
+      "example": "source$.subscribe({\n  next: (value) => render(value),\n  error: (err) => showError(err),\n  complete: () => hideSpinner(),\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/subscribe-arguments.md#L1-L25",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/subscribe-arguments.md#L25-L56",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/Observable.ts#L68-L68"
+      ]
+    },
+    {
+      "id": "RXJS-BP-024",
+      "topic": "subjects-and-v7-deprecations",
+      "title": "Remove deprecated scheduler, result-selector and variadic array arguments",
+      "appliesTo": "RxJS 7.x",
+      "severity": "should",
+      "when": "Reviewing v6-era operator calls for the v7→v8 upgrade",
+      "guidance": "Several v6 signatures are deprecated and scheduled to break in v8: the scheduler argument of from, of, merge, concat, startWith, endWith and combineLatest (use scheduled() or compose with observeOn/subscribeOn instead), resultSelector arguments on flattening operators such as concatMap/mergeMap/switchMap/tap-like operators (use map afterwards), and variadic arguments to combineLatest/forkJoin (pass an array or an object). Time-related operators such as interval keep their scheduler parameter. Migrating now keeps a later major upgrade mechanical.",
+      "avoid": "of(1, 2, 3, asyncScheduler), mergeMap(fn, (a, b) => a + b), and forkJoin(odd$, even$).",
+      "prefer": "scheduled([1, 2, 3], asyncScheduler), mergeMap(fn) followed by map, and forkJoin({ odd: odd$, even: even$ })",
+      "checklist": [
+        "No scheduler arguments passed to of/from/merge/concat/startWith/endWith/combineLatest",
+        "Result selectors replaced with map",
+        "combineLatest/forkJoin receive arrays or objects",
+        "interval/timer scheduler arguments kept as-is"
+      ],
+      "example": "const values$ = scheduled([1, 2, 3], asyncScheduler);\nconst joined$ = forkJoin({ odd: odd$, even: even$ });\nconst pairs$ = a$.pipe(mergeMap((a) => b$.pipe(map((b) => [a, b] as const))));",
+      "exampleLang": "ts",
+      "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/scheduler-argument.md#L1-L30",
+      "sources": [
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/resultSelector.md#L1-L20",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/array-argument.md#L1-L20"
+      ]
     }
   ]
 }

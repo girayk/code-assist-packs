@@ -1,0 +1,335 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "cors",
+  "dependency": "cors",
+  "version": "2.8.6",
+  "requires": {},
+  "evidence": [
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/package.json#L34-L36",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L8-L13",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L41-L46",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L84-L92",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L159-L190",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L192-L233",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L10-L11",
+    "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L219-L246",
+    "https://expressjs.com/en/resources/middleware/cors.html"
+  ],
+  "selectors": [
+    {
+      "feature": "corsOriginWithCredentials",
+      "kind": "call",
+      "from": "cors",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "objectOnly": true,
+          "fields": [
+            "origin"
+          ],
+          "expect": "notEquals",
+          "values": [
+            "*"
+          ],
+          "when": {
+            "field": "credentials",
+            "truthy": true
+          },
+          "rule": {
+            "id": "CORS-002",
+            "advisory": true,
+            "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L41-L46",
+            "requirement": "With `credentials: true`, cors writes `Access-Control-Allow-Origin: *` together with `Access-Control-Allow-Credentials: true`, and browsers reject that pair. A missing `origin` also falls back to the `*` default.",
+            "fix": "Send a concrete origin instead: set `origin` to the exact allowed origin, an array or RegExp allowlist, or a delegate that reflects an allowed request origin."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "corsOptionKeys",
+      "kind": "call",
+      "from": "cors",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "objectOnly": true,
+          "fields": [
+            "origin",
+            "methods",
+            "allowedHeaders",
+            "exposedHeaders",
+            "credentials",
+            "maxAge",
+            "preflightContinue",
+            "optionsSuccessStatus",
+            "headers"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "CORS-003",
+            "advisory": true,
+            "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L208-L208",
+            "requirement": "cors copies the caller's object over its defaults and reads only the documented options, so a mistyped key (origins, credential, allowedHeader, ...) is silently ignored instead of throwing.",
+            "fix": "Use only the documented option names: origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue, optionsSuccessStatus (plus the undocumented legacy `headers` alias)."
+          }
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=0.10",
+          "rule": {
+            "id": "CORS-001",
+            "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/package.json#L34-L36",
+            "requirement": "The consumer Node.js engine declaration must overlap the range cors 2.8.6 supports (engines.node \">= 0.10\").",
+            "fix": "Declare a Node.js version in engines.node that intersects \">= 0.10\", or drop the engines declaration if the runtime is not constrained."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "CORS-BP-001",
+      "topic": "core",
+      "title": "Treat CORS as a browser read permission, never as access control",
+      "appliesTo": "cors 2.8.6 middleware",
+      "severity": "must",
+      "when": "Deciding which origins may call an API",
+      "guidance": "cors only sets response headers; the enforcement happens in the browser. Every request still reaches your handlers, and curl, Postman or another server ignores CORS completely. Do not remove authentication, authorisation or CSRF protection because \"only one origin is allowed\", and do not expect origin: false to stop a non-browser client. The README spells this out under Common Misconceptions: CORS headers tell the browser whether JavaScript may read the response, not whether the request is allowed.",
+      "avoid": "Using the cors allowlist as the only guard on a private endpoint",
+      "prefer": "Authentication and authorisation on the server, with CORS narrowed to the origins that really need browser access",
+      "checklist": [
+        "Keep authn/authz on every route regardless of CORS",
+        "Remember non-browser clients ignore CORS entirely",
+        "Narrow CORS for review, not as an access-control replacement"
+      ],
+      "example": "// CORS narrows who may READ the response in a browser.\n// The route still needs its own authentication.\napp.get(\"/invoices\", requireAuth, cors(allowedOrigins), listInvoices);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L248-L260",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L10-L11"
+      ]
+    },
+    {
+      "id": "CORS-BP-002",
+      "topic": "core",
+      "title": "Never pair Access-Control-Allow-Origin: * with credentials: true",
+      "appliesTo": "cors 2.8.6 options",
+      "severity": "must",
+      "when": "An endpoint needs cookies or HTTP authentication from the browser",
+      "guidance": "When credentials is true, cors adds Access-Control-Allow-Credentials: true. When origin is '*' - which is also the default when origin is omitted - it adds Access-Control-Allow-Origin: *. Browsers refuse to expose a response that carries both, so the request fails in the browser while looking correct in server logs. Set origin to the exact allowed origin, an array of origins and RegExps, or a delegate function; those paths reflect the matched origin and add Vary: Origin, which is what credentialed CORS requires.",
+      "avoid": "cors({ origin: '*', credentials: true }) and cors({ credentials: true })",
+      "prefer": "cors({ origin: 'https://app.example.com', credentials: true })",
+      "checklist": [
+        "List the exact origins that need credentialed access",
+        "Never leave origin at its default when credentials is true",
+        "Confirm the response carries Vary: Origin"
+      ],
+      "example": "app.use(\n  cors({\n    origin: [\"https://app.example.com\", \"https://admin.example.com\"],\n    credentials: true,\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L41-L46",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L84-L92",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L8-L13",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L232-L232"
+      ]
+    },
+    {
+      "id": "CORS-BP-003",
+      "topic": "core",
+      "title": "cors() with no arguments opens the API to every origin — scope it deliberately",
+      "appliesTo": "cors 2.8.6 middleware",
+      "severity": "should",
+      "when": "Mounting cors at the application level",
+      "guidance": "cors() without options is valid and resolves to the defaults {origin: '*', methods: 'GET,HEAD,PUT,PATCH,POST,DELETE', preflightContinue: false, optionsSuccessStatus: 204}, so every origin can read every response. For a public API that is fine. For an internal API, mount cors() on the routes that need it (for example as a per-route middleware) or pass an explicit allowlist. Note that methods defaults to the whole set including DELETE and PATCH, so an origin that passes the origin check may also send those verbs.",
+      "avoid": "app.use(cors()) on an API that also serves authenticated browser sessions",
+      "prefer": "Per-route cors(allowedOrigins) or app.use('/public', cors())",
+      "checklist": [
+        "Decide per route whether every origin may read the response",
+        "Pass an explicit origin list for internal APIs",
+        "Check the default methods list matches the route's verbs"
+      ],
+      "example": "// Public catalogue: every origin may read it.\napp.get(\"/catalogue\", cors(), listCatalogue);\n\n// Internal API: explicit allowlist only.\napp.use(\"/api\", cors({ origin: [\"https://app.example.com\"] }), apiRouter);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L8-L13",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L38-L55",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L237-L246"
+      ]
+    },
+    {
+      "id": "CORS-BP-004",
+      "topic": "core",
+      "title": "Answer preflight OPTIONS requests where the route is mounted",
+      "appliesTo": "cors 2.8.6 preflight handling",
+      "severity": "should",
+      "when": "A route uses custom headers or verbs other than GET/HEAD/POST",
+      "guidance": "A preflight is an OPTIONS request. When cors sees OPTIONS it writes the full header set (origin, credentials, methods, allowed headers, max age, exposed headers) and answers with optionsSuccessStatus (204 by default) unless preflightContinue is true. Mounted with app.use(cors()) the preflight is already answered for every route; mounted per route you must add an OPTIONS handler, for example app.options('/products/:id', cors()) or a catch-all app.options('*', cors()) before the other routes. A route that only mounts cors() on the GET handler will fail preflight in the browser.",
+      "avoid": "app.get('/x', cors(), handler) without an OPTIONS handler when the request is preflighted",
+      "prefer": "app.use(cors()) or an explicit app.options(...) handler next to the route",
+      "checklist": [
+        "Add an OPTIONS handler for every preflighted per-route mount",
+        "Place a catch-all options handler before the other routes",
+        "Set preflightContinue only when a later handler finishes the preflight"
+      ],
+      "example": "app.options(\"/products/:id\", cors()); // preflight for DELETE\napp.delete(\"/products/:id\", cors(), deleteProduct);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L163-L181",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L138-L170"
+      ]
+    },
+    {
+      "id": "CORS-BP-005",
+      "topic": "core",
+      "title": "Return an origin from a delegate, and let errors reach next()",
+      "appliesTo": "cors 2.8.6 origin function and options delegate",
+      "severity": "should",
+      "when": "The allowed origin has to be computed per request",
+      "guidance": "origin may be a function (origin, callback) that calls callback(err, allowedOrigin); the returned value may be any non-function origin value - a string, boolean, RegExp or array - and cors reflects the matching request origin with Vary: Origin. If the callback yields a falsy origin or an error, cors calls next() without writing any CORS header, so the browser sees a response with no Access-Control-Allow-Origin. The whole middleware also accepts an options delegate (req, callback) => callback(err, corsOptions) that is re-evaluated per request; use it when different routes need different policies instead of mounting several static cors() instances.",
+      "avoid": "callback(null, false) on a route the browser is supposed to read, or swallowing a lookup error",
+      "prefer": "callback(null, allowedOrigins) where allowedOrigins is a string, array or RegExp",
+      "checklist": [
+        "Call the callback exactly once with (err, origin)",
+        "Return false only when no CORS header is the intended outcome",
+        "Propagate datasource errors through callback(err)"
+      ],
+      "example": "app.use(\n  cors({\n    origin(origin, callback) {\n      db.loadOrigins((error, origins) => callback(error, origins));\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L218-L229",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L98-L136",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L192-L216"
+      ]
+    },
+    {
+      "id": "CORS-BP-006",
+      "topic": "core",
+      "title": "Spell the option names exactly — cors silently ignores everything else",
+      "appliesTo": "cors 2.8.6 options object",
+      "severity": "must",
+      "when": "Writing a cors options object",
+      "guidance": "cors merges the object over its defaults with object-assign and then reads a fixed list of properties. There is no validation and no warning: a typo such as origins, credential, allowHeaders or allowedOrigin is simply never read, and the middleware falls back to the permissive default origin '*'. The documented keys are origin, methods, allowedHeaders, exposedHeaders, credentials, maxAge, preflightContinue and optionsSuccessStatus; the code also accepts the undocumented legacy alias headers for allowedHeaders (options.allowedHeaders || options.headers).",
+      "avoid": "cors({ origins: ['https://app.example.com'], credential: true })",
+      "prefer": "cors({ origin: ['https://app.example.com'], credentials: true })",
+      "checklist": [
+        "Check each key against the documented option list",
+        "Prefer allowedHeaders over the undocumented headers alias",
+        "Assert the emitted headers in a test rather than trusting the options object"
+      ],
+      "example": "app.use(\n  cors({\n    origin: [\"https://app.example.com\"],\n    allowedHeaders: [\"Content-Type\", \"Authorization\"],\n    credentials: true,\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L208-L208",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L219-L235",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L94-L95"
+      ]
+    },
+    {
+      "id": "CORS-BP-007",
+      "topic": "core",
+      "title": "Pin allowedHeaders and exposedHeaders instead of reflecting the request",
+      "appliesTo": "cors 2.8.6 allowedHeaders and exposedHeaders options",
+      "severity": "should",
+      "when": "The browser sends custom request headers or needs to read custom response headers",
+      "guidance": "If allowedHeaders is not set, cors echoes the value of the incoming Access-Control-Request-Headers header back as Access-Control-Allow-Headers and adds Vary: Access-Control-Request-Headers. That reflection means any header the client asks for is allowed, which is rarely the intent. Set allowedHeaders to the exact list the API accepts (string or array). exposedHeaders is separate and opt-in: without it the browser can read only the CORS-safelisted response headers, so list any custom response header (for example X-Request-Id) explicitly.",
+      "avoid": "Omitting allowedHeaders on an API that sends Authorization or a custom header",
+      "prefer": "allowedHeaders: ['Content-Type', 'Authorization'] plus exposedHeaders for custom response headers",
+      "checklist": [
+        "List the request headers the API really reads",
+        "List the response headers the browser must read",
+        "Remember Vary changes when allowedHeaders is dynamic"
+      ],
+      "example": "app.use(\n  cors({\n    allowedHeaders: [\"Content-Type\", \"Authorization\"],\n    exposedHeaders: [\"X-Request-Id\"],\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L94-L115",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L230-L231",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L117-L131"
+      ]
+    },
+    {
+      "id": "CORS-BP-008",
+      "topic": "core",
+      "title": "Remember that maxAge and methods are preflight-only headers",
+      "appliesTo": "cors 2.8.6 maxAge and methods options",
+      "severity": "info",
+      "when": "Tuning browser caching of preflight results",
+      "guidance": "Access-Control-Max-Age and Access-Control-Allow-Methods are written only on the OPTIONS branch of the middleware, so they never reach the actual response of a GET or POST. maxAge is a number of seconds that the browser may cache the preflight result; cors emits it with toString(), including the value 0, and omits the header when maxAge is unset or falsy in a way that skips the guard (an empty string, for example). methods accepts a comma-delimited string or an array, which cors joins with commas, and defaults to GET,HEAD,PUT,PATCH,POST,DELETE.",
+      "avoid": "Expecting Access-Control-Max-Age on the real response, or passing maxAge as a string",
+      "prefer": "maxAge: 600 on the routes that are preflighted",
+      "checklist": [
+        "Pass maxAge as a number of seconds",
+        "Narrow methods to the verbs the route really uses",
+        "Check preflight caching in a browser, not in a unit test"
+      ],
+      "example": "app.options(\"/products/:id\", cors({ maxAge: 600, methods: [\"DELETE\", \"GET\"] }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L133-L142",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L229-L233",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L73-L82"
+      ]
+    },
+    {
+      "id": "CORS-BP-009",
+      "topic": "core",
+      "title": "Use optionsSuccessStatus for legacy clients that choke on 204",
+      "appliesTo": "cors 2.8.6 preflight response",
+      "severity": "info",
+      "when": "Supporting IE11 or older SmartTV browsers over CORS",
+      "guidance": "By default cors answers a preflight with status 204, sets Content-Length: 0 and ends the response, a work-around for a Safari bug where the browser hung waiting for a body. Some legacy browsers (IE11, various SmartTVs) treat 204 as a failure, which is why optionsSuccessStatus exists: setting it to 200 makes the preflight succeed everywhere. Leave it at 204 unless you have that client population. With preflightContinue: true the middleware instead calls next() so a later handler writes the response, and then optionsSuccessStatus is not applied.",
+      "avoid": "preflightContinue: true without a downstream handler that ends the OPTIONS request",
+      "prefer": "The default 204, or optionsSuccessStatus: 200 for legacy clients",
+      "checklist": [
+        "Keep 204 unless a client population needs 200",
+        "Add a terminating handler when preflightContinue is true",
+        "Verify the 200 case accepts the empty body"
+      ],
+      "example": "app.use(cors({ optionsSuccessStatus: 200 })); // IE11 rejects 204",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L173-L181",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L235-L235",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L8-L13"
+      ]
+    },
+    {
+      "id": "CORS-BP-010",
+      "topic": "core",
+      "title": "Translate an allowed origin into an exact string — never a trailing slash or path",
+      "appliesTo": "cors 2.8.6 origin matching",
+      "severity": "must",
+      "when": "Hard-coding or loading the allowed origin value",
+      "guidance": "When origin is a string, cors copies it verbatim into Access-Control-Allow-Origin; the browser then compares it with the request's Origin header, which is a scheme, host and optional port with no trailing slash and no path. 'https://example.com/' or 'https://example.com/app' therefore matches nothing and the browser blocks the response. When origin is an array or RegExp, cors tests the request origin with strict equality or RegExp.test and reflects the request's own value, which is why allowlists are less error-prone than a hand-written string.",
+      "avoid": "origin: 'https://example.com/' (trailing slash) or origin: 'example.com' (no scheme)",
+      "prefer": "origin: 'https://example.com' or an array/RegExp allowlist",
+      "checklist": [
+        "Strip trailing slashes and paths from hard-coded origins",
+        "Include the scheme and the port when it is not 443",
+        "Prefer an allowlist array so cors reflects the request origin"
+      ],
+      "example": "app.use(\n  cors({\n    origin: [\"https://example.com\", /^https:\\/\\/app\\.example\\.com$/],\n    credentials: true,\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L47-L68",
+      "sources": [
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L19-L34",
+        "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L223-L227"
+      ]
+    }
+  ]
+}

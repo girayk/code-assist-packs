@@ -30,6 +30,257 @@
           "fix": "Pass an SMTP configuration object, a connection URL string or a transport instance."
         }
       }
+    },
+    {
+      "feature": "legacySesConfiguration",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "SES.ses"
+          ],
+          "expect": "falsy",
+          "objectOnly": true,
+          "when": {
+            "field": "SES.aws",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NODEMAILER-003",
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L140-L149",
+            "requirement": "createTransport() throws an ECONFIG error \"Using legacy SES configuration, expecting @aws-sdk/client-sesv2\" when the SES option still carries both the Nodemailer 6 keys ses and aws.",
+            "fix": "Pass SES: { sesClient, SendEmailCommand } built from @aws-sdk/client-sesv2 instead of the removed { ses, aws } shape.",
+            "test": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/test/nodemailer/create-transport-test.ts#L154-L159"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sesTransportMissingClient",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "SES.sesClient"
+          ],
+          "expect": "present",
+          "objectOnly": true,
+          "when": {
+            "field": "SES",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NODEMAILER-004",
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/ses-transport/index.ts#L103-L117",
+            "requirement": "createTransport({ SES }) throws an ECONFIG error \"Missing SES configuration, expecting { sesClient, SendEmailCommand } from @aws-sdk/client-sesv2\" when the SES object has no sesClient.",
+            "fix": "Put the instantiated SESv2 client on SES.sesClient (and SendEmailCommand this.SendEmailCommand) when selecting the SES transport.",
+            "test": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/test/ses-transport/ses-transport-test.ts#L261-L272"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sendMailPromiseAwait",
+      "kind": "instance",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "members": [
+        "sendMail"
+      ],
+      "requireAwait": {
+        "id": "NODEMAILER-005",
+        "advisory": true,
+        "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L394-L402",
+        "requirement": "transporter.sendMail() returns a Promise when no callback is passed; a bare statement drops the rejection and the sent message info.",
+        "fix": "Await, return or assign the promise (await transporter.sendMail(message)), or pass the second argument callback so the error is delivered there."
+      },
+      "requireAwaitUnlessCallback": true
+    },
+    {
+      "feature": "verifyPromiseAwait",
+      "kind": "instance",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "members": [
+        "verify"
+      ],
+      "requireAwait": {
+        "id": "NODEMAILER-006",
+        "advisory": true,
+        "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L264-L268",
+        "requirement": "transporter.verify() resolves with true or rejects with the connection error when no callback is passed; a bare statement turns a failed configuration check into an unhandled rejection.",
+        "fix": "Await the promise (await transporter.verify()) or pass the verify callback so the failure is handled."
+      },
+      "requireAwaitUnlessCallback": true
+    },
+    {
+      "feature": "poolOptionMustBeBoolean",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "pool"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "NODEMAILER-007",
+            "advisory": true,
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-pool/index.ts#L16-L18",
+            "requirement": "The pool option only selects the pooled transport when it is the boolean true; createTransport() tests its truthiness, so pool: { maxConnections: 5 } or pool: 'yes' enables a pool that ignores the nested settings.",
+            "fix": "Write pool: true as a boolean and put maxConnections, maxMessages, rateLimit and the other pooling options next to it at the top level."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "poolOverridesOtherTransports",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "sendmail",
+            "streamTransport",
+            "jsonTransport",
+            "SES"
+          ],
+          "expect": "falsy",
+          "objectOnly": true,
+          "when": {
+            "field": "pool",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NODEMAILER-008",
+            "advisory": true,
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L132-L152",
+            "requirement": "createTransport() dispatches on pool first: with pool set to a truthy value the sendmail, streamTransport, jsonTransport and SES options are silently ignored and an SMTP pool is built instead.",
+            "fix": "Drop pool: true from a sendmail, stream or SES transport configuration, or drop the other transport flag from the pooled SMTP configuration."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "secureOptionMustBeBoolean",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "secure"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "NODEMAILER-009",
+            "advisory": true,
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L679-L691",
+            "requirement": "secure is coerced with !!options.secure, so a non-boolean value such as secure: 'false' or secure: 'no' still opens a TLS-first connection and connects to the wrong port mode.",
+            "fix": "Pass a real boolean: secure: true for implicit TLS on port 465, secure: false (or omit it) for port 587 or 25 with STARTTLS."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "tlsOptionsMustBeObject",
+      "kind": "call",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "tls"
+          ],
+          "expect": "plainObject",
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "NODEMAILER-010",
+            "advisory": true,
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L869-L876",
+            "requirement": "The tls option is a tls.ConnectionOptions object merged into the socket options; a boolean or string such as tls: true is silently dropped by Object.assign and the intended TLS settings never reach the socket.",
+            "fix": "Pass an object, for example tls: { servername: 'smtp.example.com' } or tls: { ca: fs.readFileSync('ca.pem') }."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "otpMessageData",
+      "kind": "instance",
+      "from": "nodemailer",
+      "names": [
+        "createTransport",
+        "default.createTransport"
+      ],
+      "members": [
+        "sendMail"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "otp.code",
+            "otp.origin"
+          ],
+          "expect": "nonEmptyString",
+          "when": {
+            "field": "otp",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NODEMAILER-011",
+            "advisory": true,
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mail-composer/index.ts#L887-L923",
+            "requirement": "A message with an otp option fails the send with an EOTP error unless otp.code is a non-empty string and otp.origin is an absolute URL; a missing field throws \"The otp code must be a non-empty string of printable ASCII characters\" or \"The otp origin must be an absolute https URL\".",
+            "fix": "Send otp as { code: \"123456\", origin: \"https://example.com\" } with the code as printable ASCII and the origin an https URL (http is accepted only on a loopback host).",
+            "test": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/test/mail-composer/mail-composer-test.ts#L1938-L1941"
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -49,5 +300,452 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "NODEMAILER-BP-001",
+      "topic": "core",
+      "title": "Create one transporter per process and reuse it for every send",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Wiring e-mail sending into an application, a request handler or a job worker",
+      "guidance": "createTransport() builds the Mail wrapper and, when pool is set, an SMTP pool that owns its own connections and queue. The documentation is explicit: create ONE transporter and reuse it, because each call opens a separate pool and defeats pooling. Build it once at module scope (or lazily behind a singleton) from configuration read at startup, and close it in the shutdown handler. The defaults argument is the place for the fields every message repeats (from, replyTo, headers), since its properties are merged into every message and per-message values win.",
+      "avoid": "Calling nodemailer.createTransport() inside a request handler, loop or per message, which creates a new pool and TLS handshake each time",
+      "prefer": "A module-level singleton transporter created once from the runtime configuration and closed on shutdown",
+      "checklist": [
+        "Construct the transporter once at module scope, not per send",
+        "Put repeated fields such as from and replyTo in the defaults argument",
+        "Call transporter.close() from the shutdown handler for a pooled transporter"
+      ],
+      "example": "import nodemailer from \"nodemailer\";\n\nexport const transporter = nodemailer.createTransport(\n  {\n    pool: true,\n    host: process.env.SMTP_HOST,\n    port: 465,\n    secure: true,\n    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },\n  },\n  { from: \"App <no-reply@example.com>\" }\n);\n\nexport async function sendWelcome(to: string) {\n  return transporter.sendMail({ to, subject: \"Welcome\", text: \"Hi!\" });\n}",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp/pooled",
+      "sources": [
+        "https://nodemailer.com/smtp",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L104-L155",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L273-L277"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-002",
+      "topic": "core",
+      "title": "Await sendMail() or pass a callback - never leave the promise unhandled",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Calling transporter.sendMail() from async code or a fire-and-forget helper",
+      "guidance": "sendMail(data) returns a Promise that resolves with the transport result and rejects with the send error; sendMail(data, callback) returns void and reports the same outcome through the callback. Both forms exist in 10.6.6, but a bare `transporter.sendMail(message)` statement does neither: the rejection surfaces as an unhandled rejection and the sent message info (messageId, accepted, rejected, response) is lost. Choose one form per call site and await, return or assign the promise.",
+      "avoid": "transporter.sendMail(message) as a standalone statement, or .then() without a rejection handler in a fire-and-forget path",
+      "prefer": "await transporter.sendMail(message), or pass the callback as the second argument so the error has an owner",
+      "checklist": [
+        "Every sendMail call is awaited, returned or assigned",
+        "When a callback is passed, it is the last argument and handles the error",
+        "Send failures are logged or propagated, never dropped"
+      ],
+      "example": "// promise form\ntry {\n  const info = await transporter.sendMail({ from, to, subject, text });\n  console.log(info.messageId, info.accepted, info.rejected);\n} catch (err) {\n  logger.error({ err }, \"send failed\");\n}\n\n// callback form (no promise is returned)\ntransporter.sendMail({ from, to, subject, text }, (err, info) => {\n  if (err) return logger.error({ err }, \"send failed\");\n  logger.info({ messageId: info.messageId }, \"sent\");\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L394-L402",
+      "sources": [
+        "https://nodemailer.com/smtp",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/errors.ts#L113-L143"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-003",
+      "topic": "core",
+      "title": "Verify the transport configuration once before the first real send",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "At application start-up, or in a smoke test, after createTransport() built an SMTP, pooled or SES transporter",
+      "guidance": "transporter.verify() connects, negotiates STARTTLS if configured, and authenticates, resolving with true or rejecting with the connection error. The SMTP transport tests the real connection; the SES transport works by attempting an invalid test message and treats InvalidParameterValue or MessageRejected as success. verify() does not prove that the server accepts a particular sender or recipient, and only transports that implement it answer at all: Mail forwards close, isIdle and verify to the transport and warns and returns false when the method does not exist. Call it with await or with the callback, and only in start-up or test paths.",
+      "avoid": "Discovering a wrong host, port or credential set only when the first customer-visible message fails",
+      "prefer": "await transporter.verify() in a start-up check or smoke test, with failures logged and surfaced",
+      "checklist": [
+        "verify() is awaited or given a callback",
+        "A failed verify() is logged with err.code and the connection details",
+        "Keep verify() out of the per-message path, since it opens a connection"
+      ],
+      "example": "const transporter = nodemailer.createTransport({ host, port: 587, secure: false, auth: { user, pass } });\n\ntry {\n  await transporter.verify();\n  console.log(\"SMTP server is ready to take our messages\");\n} catch (err) {\n  console.error(\"SMTP configuration rejected\", err.code, err.message);\n}",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L264-L268",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L349-L369",
+        "https://nodemailer.com/transports/ses"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-004",
+      "topic": "core",
+      "title": "Cancel a single send with an AbortSignal and treat EABORT as an unknown delivery state",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "A send has a deadline, the caller may disconnect, or a job is being shut down",
+      "guidance": "Pass signal: AbortSignal.timeout(30_000) (or an AbortController signal) in the message options. On SMTP and pooled SMTP an abort closes the connection delivering the message or removes it from the queue, and the send fails with an AbortError named error whose code is EABORT and whose cause is the signal reason. Other transports honor the signal only until the message is handed to them. An abort does not prove that the server did not accept the message, so never resend after EABORT without a dedupe key. A value that is not an AbortSignal fails the send with ECONFIG, not a synchronous throw.",
+      "avoid": "Resending after EABORT as if the message was never sent, or passing a plain value such as a number or a Date as signal",
+      "prefer": "AbortSignal.timeout() on the message, plus a message id or dedupe key so a retry after EABORT cannot deliver twice",
+      "checklist": [
+        "The signal is an AbortSignal (AbortSignal.timeout or an AbortController)",
+        "EABORT is reported as an unknown delivery state, not as a clean failure",
+        "Retries after EABORT are deduplicated"
+      ],
+      "example": "const info = await transporter.sendMail({\n  from: \"app@example.com\",\n  to: \"user@example.com\",\n  subject: \"Report\",\n  text: \"attached below\",\n  signal: AbortSignal.timeout(30_000),\n  headers: { \"X-Idempotency-Key\": jobId },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/guides/cancelling-a-send",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L418-L456",
+        "https://nodemailer.com/errors"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-005",
+      "topic": "core",
+      "title": "Use createTransport() defaults for fields every message repeats",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Every message from a transporter shares a from address, replyTo, headers or similar field",
+      "guidance": "The second argument of createTransport(options, defaults) is a set of message fields merged into every message the transporter sends. A field the message sets itself wins over the default, and for headers the merge is per key, so a default header can be overridden individually. Passing `defaults` (and not a hand-rolled spread at every call site) keeps one source of truth; xMailer: false is the documented way to cancel an X-Mailer value inherited from the defaults. Transporter-level security switches (disableFileAccess, disableUrlAccess, maxRecipients, normalizeHeaderKey) are forced onto every message instead and cannot be switched off per message.",
+      "avoid": "Spreading a shared message object into every sendMail() call, where a later caller can silently drop the shared from or headers",
+      "prefer": "createTransport(options, { from, replyTo, headers }) so the merge happens in one place for every message",
+      "checklist": [
+        "Repeated fields live in the defaults argument of createTransport()",
+        "A per-message value still wins when caller code sets it",
+        "Security switches stay on the transporter, not in the message"
+      ],
+      "example": "const transporter = nodemailer.createTransport(\n  { host: \"smtp.example.com\", port: 587, secure: false },\n  { from: \"App <no-reply@example.com>\", replyTo: \"support@example.com\", headers: { \"X-Env\": \"prod\" } }\n);\n\nawait transporter.sendMail({ to: \"user@example.com\", subject: \"Hi\", headers: { \"X-Env\": \"canary\" } });\n// sent with from: App <no-reply@example.com> and X-Env: canary",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/mail-message.ts#L138-L165",
+        "https://nodemailer.com/message"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-006",
+      "topic": "transports-and-pooling",
+      "title": "Enable pooling with pool: true and size maxConnections and maxMessages to your provider",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Sending a batch of messages over SMTP and the provider limits concurrent connections or messages per connection",
+      "guidance": "Setting pool: true on the configuration object makes createTransport() return the pooled SMTP transport, which keeps up to maxConnections persistent connections (default 5) and reuses each for maxMessages messages (default 100) before reconnecting. Pooling options sit next to pool at the top level of the options object; the plain SMTP transport does not read them. A message the server rejects is retried on the same connection after RSET, and messages are queued when every connection is busy. Many providers publish connection and rate limits, so match maxConnections, maxMessages and rateLimit/rateDelta to them rather than to the defaults.",
+      "avoid": "pool: true with the default 5 connections against a provider that allows fewer, or pooling options written without pool: true",
+      "prefer": "pool: true plus maxConnections, maxMessages, rateLimit and rateDelta chosen from the provider limits",
+      "checklist": [
+        "The pooled configuration lives on the single shared transporter",
+        "maxConnections and maxMessages match the provider limits",
+        "rateLimit and rateDelta are set when the provider caps messages per second"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  pool: true,\n  host: \"smtp.example.com\",\n  port: 465,\n  secure: true,\n  maxConnections: 5,\n  maxMessages: 100,\n  rateLimit: 10,\n  rateDelta: 1000,\n  auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp/pooled",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-pool/index.ts#L16-L31",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L132-L134"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-007",
+      "topic": "transports-and-pooling",
+      "title": "Pull work from the pool with the idle event and close the pool on shutdown",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Sending thousands of messages through a pooled transporter, or draining the queue during shutdown",
+      "guidance": "The pooled transporter emits idle whenever it regains capacity, and isIdle() tells whether it can take another message now; dispatching without awaiting inside the idle handler lets the pool fill every connection. isIdle() is already true while a message is still being transmitted, so use transporter.transporter.pendingCount() when the question is whether closing would cut a delivery short. close() closes idle connections immediately, finishes the ones sending and rejects queued messages with 'Connection pool was closed'. Idle connections also close after socketTimeout, so calling close() manually is a shutdown concern.",
+      "avoid": "Loading the whole recipient list into memory and firing every send at once, or exiting the process without transporter.close()",
+      "prefer": "A pull loop driven by the idle event plus close() in the SIGTERM handler once pendingCount() is 0",
+      "checklist": [
+        "High-volume sends are pulled with the idle event instead of an unbounded waterfall",
+        "pendingCount() is checked before shutdown when a clean drain is required",
+        "close() runs in the shutdown handler"
+      ],
+      "example": "transporter.on(\"idle\", async () => {\n  while (transporter.isIdle()) {\n    const message = await queue.next();\n    if (!message) return;\n    transporter.sendMail(message).catch((err) => logger.error({ err }, \"send failed\"));\n  }\n});\n\nprocess.on(\"SIGTERM\", () => {\n  if (transporter.transporter.pendingCount() === 0) transporter.close();\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp/pooled",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L257-L263",
+        "https://nodemailer.com/errors"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-008",
+      "topic": "transports-and-pooling",
+      "title": "Pick the transport by intent: SMTP or SES to deliver, streamTransport or jsonTransport to inspect",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "info",
+      "when": "Choosing which bundled transport a process should use, or building tests and previews of generated mail",
+      "guidance": "createTransport() dispatches on the option names in a fixed order: pool, then sendmail, streamTransport, jsonTransport, SES, and plain SMTP last. streamTransport: true returns the raw RFC 822 message as a Readable in info.message, or a Buffer with buffer: true, and is the only transport that renders the raw message option. jsonTransport: true returns a JSON serialization of the message (or the object itself with skipEncoding: true), but DKIM signatures and stream-stage plugins are not reflected in that output. Neither is a delivery transport, so use them for previews, fixtures and tests, and a real SMTP or SES transport for delivery.",
+      "avoid": "jsonTransport or streamTransport in a production send path, or combining pool with one of them so the flag is silently ignored",
+      "prefer": "streamTransport or jsonTransport in tests and previews, SMTP, pooled SMTP or SES for delivery",
+      "checklist": [
+        "Only one transport-selecting option is set on the configuration object",
+        "Stream or JSON transports are used in tests and previews, never for delivery",
+        "buffer: true or skipEncoding: true is set when the caller needs a Buffer or an object rather than a stream or string"
+      ],
+      "example": "// preview / test\ntransporter = nodemailer.createTransport({ streamTransport: true, buffer: true });\nconst info = await transporter.sendMail({ from, to, subject, text });\nconsole.log(info.message.toString());\n\n// delivery\nnodemailer.createTransport({ host: \"smtp.example.com\", port: 587, secure: false });",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/transports/stream",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L132-L152",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/json-transport/index.ts#L115-L119",
+        "https://nodemailer.com/transports"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-009",
+      "topic": "transports-and-pooling",
+      "title": "Configure the connection with a well-known service name or a connection URL instead of copied host and port pairs",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "info",
+      "when": "Connecting to a public provider whose host, port and TLS mode are already in the bundled service list",
+      "guidance": "service: 'Gmail' (matching is case-insensitive and ignores spaces and punctuation; provider aliases, known domains and full e-mail addresses resolve too) fills in host, port, secure and, for a few providers, the preferred auth method. Alternatively pass a connection URL - smtp: for STARTTLS or smtps: for TLS from the start, typically port 465 - either as the first argument of createTransport() or as the url property of the options object. The URL wins over a key the object repeats, and the other keys still apply where the URL does not set them; pool, maxConnections, maxMessages and tls.* sub-options can be given as query parameters.",
+      "avoid": "Hand-copied host, port and secure triples that drift when a provider changes its settings, or a URL plus conflicting host/port keys",
+      "prefer": "service: 'gmail' for listed providers, or a single smtps:// connection URL as the source of connection settings",
+      "checklist": [
+        "The provider is checked against the bundled service list before host and port are hard-coded",
+        "A connection URL uses smtps: for implicit TLS and smtp: for STARTTLS",
+        "Authentication is still configured explicitly; service presets cover connection settings only"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  service: \"gmail\",\n  auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },\n});\n\n// or a connection URL\nconst pooled = nodemailer.createTransport(\"smtps://user:pass@smtp.example.com/?pool=true&maxConnections=2\");",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp/well-known-services",
+      "sources": [
+        "https://nodemailer.com/smtp",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-transport/index.ts#L153-L163",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/test/nodemailer/create-transport-test.ts#L89-L101"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-010",
+      "topic": "transports-and-pooling",
+      "title": "Use the SESv2 transport shape, and rate limit sends yourself because the transport does not",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Delivering through Amazon SES from nodemailer 10",
+      "guidance": "The SES transport is selected by an SES option carrying the AWS SDK v2-era replacement shape: { sesClient, SendEmailCommand } built from @aws-sdk/client-sesv2. createTransport() still throws an ECONFIG error for the removed Nodemailer 6 { ses, aws } shape, and the SES transport throws ECONFIG when sesClient is missing. The SDK is not bundled, so @aws-sdk/client-sesv2 is a dependency of the application. The transport has no built-in rate limiting, queuing or concurrency control - every sendMail() goes straight to AWS - and it buffers the whole message including attachments in memory, so throttle with a queue of your own and keep large attachments in mind. DKIM signing excludes Date and Message-ID automatically because SES rewrites them.",
+      "avoid": "SES: { ses, aws } (removed), or calling sendMail() in an unbounded loop against your SES quota",
+      "prefer": "SES: { sesClient, SendEmailCommand } plus a queue or rate limiter in front of sendMail()",
+      "checklist": [
+        "SES holds an instantiated sesClient and SendEmailCommand from @aws-sdk/client-sesv2",
+        "@aws-sdk/client-sesv2 is an explicit application dependency",
+        "Bulk sends are throttled by your own queue"
+      ],
+      "example": "import { SESv2Client, SendEmailCommand } from \"@aws-sdk/client-sesv2\";\n\nconst sesClient = new SESv2Client({ region: \"eu-west-1\" });\nconst transporter = nodemailer.createTransport({\n  SES: { sesClient, SendEmailCommand },\n  dkim: { domainName: \"example.com\", keySelector: \"mail\", privateKey: process.env.DKIM_KEY! },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/transports/ses",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L140-L149",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/ses-transport/index.ts#L103-L117",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/ses-transport/index.ts#L168-L178"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-011",
+      "topic": "auth-tls-and-dkim",
+      "title": "Set secure: true only for implicit TLS on port 465 and let STARTTLS upgrade 587 or 25",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Configuring host, port and secure for an SMTP connection",
+      "guidance": "secure: true means TLS from the first byte, which is what port 465 speaks; when secure is left unset and the port is 465, nodemailer turns it on automatically. For 587 and 25 leave secure false: the connection starts in cleartext and is upgraded with STARTTLS when the server advertises it, so secure: false does not mean the mail is sent unencrypted. The value is coerced with !!, so a string such as 'false' from an environment variable is truthy and opens a TLS-first connection to a STARTTLS port; pass a real boolean. The default port follows the flag: 465 when secure, 587 otherwise.",
+      "avoid": "secure: true against port 587 or 25, or secure: process.env.SMTP_SECURE (a string, always truthy when set)",
+      "prefer": "secure: true with port 465, or secure: false with port 587, with the boolean computed in code rather than read raw from the environment",
+      "checklist": [
+        "secure matches the port: true for 465, false for 587 or 25",
+        "The flag is a boolean computed with === 'true', not an environment string",
+        "port is set explicitly when the provider does not use 465 or 587"
+      ],
+      "example": "const secure = Number(process.env.SMTP_PORT) === 465;\n\nconst transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: Number(process.env.SMTP_PORT),\n  secure, // true => TLS from the start (465), false => STARTTLS (587/25)\n  auth: { user, pass },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L679-L691"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-012",
+      "topic": "auth-tls-and-dkim",
+      "title": "Keep certificate validation on: pin a CA or set tls.servername instead of rejectUnauthorized: false",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Connecting to a server with a private CA, connecting by IP address, or diagnosing an ETLS error",
+      "guidance": "The tls option is a tls.ConnectionOptions object merged into the socket options. When host is an IP address, TLS certificate validation needs the server name: tls.servername (or the top-level servername) defaults to host only when host is not an IP. For an internal CA, pass tls.ca with the CA certificate rather than disabling validation; rejectUnauthorized: false accepts any certificate and the documentation restricts it to development. Remote content fetches validate certificates by default as well and fail with EFETCH on a self-signed, expired or mismatched certificate, and httpHeaders are dropped when a redirect leaves the original origin, so credentials are not sent to an unexpected host.",
+      "avoid": "tls: { rejectUnauthorized: false } in production, or an attachment fetch with httpHeaders against a host whose certificate is not validated",
+      "prefer": "tls: { ca: fs.readFileSync('internal-ca.pem') } for a private CA and tls: { servername: 'smtp.example.com' } when host is an IP",
+      "checklist": [
+        "Certificate validation stays enabled outside local development",
+        "host given as an IP address is paired with tls.servername",
+        "A private CA is pinned with tls.ca rather than rejectUnauthorized: false"
+      ],
+      "example": "import fs from \"node:fs\";\n\nconst transporter = nodemailer.createTransport({\n  host: \"10.0.0.5\",\n  port: 465,\n  secure: true,\n  tls: {\n    servername: \"smtp.internal.example.com\",\n    ca: fs.readFileSync(\"/etc/ssl/internal-ca.pem\"),\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp",
+      "sources": [
+        "https://nodemailer.com/errors",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L683-L684",
+        "https://nodemailer.com/message/attachments"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-013",
+      "topic": "auth-tls-and-dkim",
+      "title": "Require TLS explicitly where policy demands it, and know what opportunisticTLS allows",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "The deployment must not deliver mail over a cleartext SMTP session",
+      "guidance": "requireTLS: true makes the STARTTLS upgrade mandatory: a server that does not support it fails the send instead of continuing in cleartext. requireTLS takes precedence over ignoreTLS and opportunisticTLS - the connection copies the options with both cleared, so a contradictory configuration cannot quietly fall back to plaintext - and the copy leaves the caller's object untouched. ignoreTLS: true skips STARTTLS even when the server advertises it, leaving the connection unencrypted, while opportunisticTLS: true continues unencrypted when the upgrade fails and skips authentication on that connection unless forceAuth is set. For the whole delivery chain rather than just the first hop, set requireTLSExtensionEnabled on the message, which asks the server for RFC 8689 REQUIRETLS.",
+      "avoid": "ignoreTLS: true on a submission port, or opportunisticTLS: true combined with credentials the application expects to send in the clear",
+      "prefer": "secure: true on 465, or secure: false with requireTLS: true on 587, and requireTLSExtensionEnabled for end-to-end policy",
+      "checklist": [
+        "Submission to a credentialled relay uses secure: true or requireTLS: true",
+        "ignoreTLS is only used against a trusted in-network relay",
+        "opportunisticTLS is not combined with credentials that must not leak"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: 587,\n  secure: false,\n  requireTLS: true, // fail instead of falling back to cleartext\n  auth: { user, pass },\n});\n\nawait transporter.sendMail({ from, to, subject, text, requireTLSExtensionEnabled: true });",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L673-L678",
+        "https://nodemailer.com/message"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-014",
+      "topic": "auth-tls-and-dkim",
+      "title": "Sign mail at the transporter level with DKIM and rotate keys with the keys array",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Messages must be authenticated against the sending domain's DNS or a DMARC policy depends on it",
+      "guidance": "A dkim object on createTransport() signs every message the transporter sends without extra dependencies; a dkim object on one message overrides the transport-level settings. domainName, keySelector and privateKey describe one key, while keys: [{ domainName, keySelector, privateKey }, ...] signs with several at once for rotation or subdomains, and the single-key fields are ignored when keys is set. hashAlgo defaults to sha256 (sha1 is the alternative); an algorithm crypto does not know fails the DKIM stream with an ECONFIG 'Unsupported DKIM hash algorithm' error rather than silently signing nothing. cacheDir plus cacheTreshold (the option really is spelled that way) moves buffering of very large messages to disk beyond 10 MB by default.",
+      "avoid": "Signing per message at every call site, or deleting an old key before its selector has stopped being used",
+      "prefer": "One transporter-level dkim object, and dkim.keys during a key rotation so both selectors sign until DNS is switched",
+      "checklist": [
+        "The private key matches the public key published at <selector>._domainkey.<domain>",
+        "Rotation uses dkim.keys so old and new selectors sign together",
+        "hashAlgo stays at the sha256 default unless there is a specific reason"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: 465,\n  secure: true,\n  dkim: {\n    domainName: \"example.com\",\n    keys: [\n      { domainName: \"example.com\", keySelector: \"2026\", privateKey: fs.readFileSync(\"./dkim-2026.pem\", \"utf8\") },\n      { domainName: \"example.com\", keySelector: \"2025\", privateKey: fs.readFileSync(\"./dkim-2025.pem\", \"utf8\") },\n    ],\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/dkim",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/dkim/index.ts#L40-L52",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/dkim/sign.ts#L86-L90",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L291-L291"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-015",
+      "topic": "auth-tls-and-dkim",
+      "title": "Configure OAuth2 by provider capability, and keep client secrets out of message-level auth",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Authenticating with OAuth2 (Google, Outlook or a provider that accepts a user and access token)",
+      "guidance": "Set auth.type to 'OAuth2'. With a pre-generated token, user and accessToken are enough. For 3-legged OAuth2 add clientId, clientSecret and refreshToken so nodemailer refreshes expired tokens itself; for 2-legged service accounts use serviceClient and privateKey (with domain-wide delegation); or hand over a provision callback with transporter.set('oauth2_provision_cb', cb) or auth.provisionCallback so a token service is consulted for every connection. A per-message auth block only copies type, user, pass, accessToken, refreshToken and expires - every other key in it, such as accessUrl, clientId, clientSecret or tls, is ignored - and per-message credentials are a documented option only for a non-pooled transport.",
+      "avoid": "Passing clientSecret, accessUrl or serviceClient inside the auth object of a single sendMail() message, where those keys are dropped",
+      "prefer": "The full OAuth2 configuration on the transporter's auth object (or a provision callback) and only token fields per message",
+      "checklist": [
+        "auth.type is 'OAuth2' and auth.user is the mailbox",
+        "Client secrets or service account keys live on the transporter, never in message data",
+        "Per-message credential overrides are used only on a non-pooled transporter"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  service: \"gmail\",\n  auth: {\n    type: \"OAuth2\",\n    user: \"user@example.com\",\n    clientId: process.env.CLIENT_ID,\n    clientSecret: process.env.CLIENT_SECRET,\n    refreshToken: process.env.REFRESH_TOKEN,\n  },\n});\ntransporter.on(\"token\", (token) => store.save(token)); // persist refreshed tokens",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/smtp/oauth2",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-transport/index.ts#L104-L110",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-transport/index.ts#L197-L204",
+        "https://nodemailer.com/smtp/pooled"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-016",
+      "topic": "messages-attachments-and-errors",
+      "title": "Close file and URL access at the transporter when any part of a message comes from untrusted input",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Building the message from user-controlled JSON, a template payload or an API request body",
+      "guidance": "disableFileAccess: true rejects content that points at a filesystem path (EFILEACCESS) and disableUrlAccess: true rejects content that points at a URL (EURLACCESS). Set them on the transporter: those keys are forced onto every message and closing is one-way, since either the transport options or the message may switch a flag on but neither can switch off what the other closed. Nodemailer fetches whatever URL an attachment carries, localhost and internal addresses included, and follows up to five redirects to any host, so a user-influenced attachment URL is an SSRF vector; checking the host yourself is not enough. If genuine remote attachments are needed, fetch the content in application code and pass it as content instead.",
+      "avoid": "Passing user JSON straight into sendMail() with neither disableFileAccess nor disableUrlAccess set on the transporter",
+      "prefer": "disableFileAccess: true and disableUrlAccess: true on the transporter for untrusted message sources, with content supplied as Buffers otherwise",
+      "checklist": [
+        "Both flags are set on the transporter that handles untrusted message data",
+        "Attachment content is fetched by the application and passed as content when a URL is genuinely required",
+        "The EURLACCESS and EFILEACCESS errors are logged rather than swallowed"
+      ],
+      "example": "const transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: 587,\n  secure: false,\n  disableFileAccess: true,\n  disableUrlAccess: true,\n  maxRecipients: 50,\n});\n\n// message data from the request now cannot read /etc/passwd or fetch http://169.254.169.254",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/message/attachments",
+      "sources": [
+        "https://nodemailer.com/message",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/mail-message.ts#L157-L175"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-017",
+      "topic": "messages-attachments-and-errors",
+      "title": "Keep the maxRecipients backstop and expect EMAXRECIPIENTS before anything is sent",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "should",
+      "when": "Recipient lists come from users, groups or imports and could grow unexpectedly",
+      "guidance": "maxRecipients caps the envelope recipients of one message, counting to, cc and bcc together after deduplication. The default is 100000 and 0 removes the limit; a message over the limit fails with an EMAXRECIPIENTS error before a connection is opened. Setting it on the transporter applies the same limit to every message. It is a backstop against a runaway or hostile recipient list rather than a delivery policy, because RFC 5321 only asks a server to accept 100 recipients per message, so pick a value that fits your own contract and handle the error explicitly.",
+      "avoid": "maxRecipients: 0 (unlimited) on a public endpoint, or catching EMAXRECIPIENTS as an unexpected failure",
+      "prefer": "A deliberate maxRecipients on the transporter and an explicit EMAXRECIPIENTS branch that rejects the request",
+      "checklist": [
+        "maxRecipients is set to a value derived from the product limits",
+        "EMAXRECIPIENTS is handled as a client error, not retried",
+        "The recipient list is validated before sendMail() for a clear user-facing message"
+      ],
+      "example": "const transporter = nodemailer.createTransport({ host, port: 587, secure: false, maxRecipients: 500 });\n\ntry {\n  await transporter.sendMail({ from, to: recipients, subject, text });\n} catch (err) {\n  if (err.code === \"EMAXRECIPIENTS\") return reject(new TooManyRecipientsError(err.message));\n  throw err;\n}",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/message",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L510-L525",
+        "https://nodemailer.com/errors"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-018",
+      "topic": "messages-attachments-and-errors",
+      "title": "Attach content by Buffer or stream, embed images with cid, and pin the session to its data",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "info",
+      "when": "Adding attachments or inline images to a message, or sending an HTML body that references images",
+      "guidance": "An attachment takes content (string, Buffer or stream), path, href, or an already encoded stream, plus filename and contentType. Give an image a cid and reference cid:<value> from the HTML to embed it; an attachment with a cid and an image content type is set to Content-Disposition: inline automatically. attachDataUrls: true converts data: URI images in the html into those embedded attachments for you. Attachments fetched over https validate the certificate and fail with EFETCH when it is invalid, and httpHeaders are dropped when a redirect crosses to another origin, so a bearer token cannot follow a redirect. For a large or generated payload pass a Buffer or stream instead of writing a temporary file.",
+      "avoid": "Writing user content to a temporary path just to attach it, or reusing one attachment array across concurrent sends",
+      "prefer": "content with a Buffer or stream for generated data, cid plus inline images for HTML, href only for trusted URLs",
+      "checklist": [
+        "Each attachment names its filename and contentType",
+        "Embedded images use a unique cid referenced from the html",
+        "Large or user-provided payloads are passed as Buffer or stream content"
+      ],
+      "example": "await transporter.sendMail({\n  from, to, subject,\n  html: '<p>See <img src=\"cid:logo@example\"></p>',\n  attachments: [\n    { filename: \"logo.png\", content: logoBuffer, cid: \"logo@example\", contentType: \"image/png\" },\n    { filename: \"report.pdf\", content: pdfBuffer, contentType: \"application/pdf\" },\n  ],\n});",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/message/attachments",
+      "sources": [
+        "https://nodemailer.com/message/embedded-images",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mailer/index.ts#L758-L800"
+      ]
+    },
+    {
+      "id": "NODEMAILER-BP-019",
+      "topic": "messages-attachments-and-errors",
+      "title": "Classify failures by err.code and err.permanent instead of matching message text",
+      "appliesTo": "nodemailer 10.6.6",
+      "severity": "must",
+      "when": "Implementing retry, alerting or dead-letter handling around a failed send",
+      "guidance": "A send error carries code, command, response, responseCode and permanent. EENVELOPE, EMESSAGE and EAUTH are set whatever the reply class, so err.permanent is the field that says whether retrying the same message can succeed: true for a 5xx reply other than 503, false for a 4xx reply, a 503 or an unexpected 2xx/3xx. It is only present when the server replied, so a refused connection, a timeout or missing credentials must be classified by err.code (ECONNECTION, ETIMEDOUT, EDNS, ESOCKET, EAUTH, ENOAUTH, EOAUTH2, EENVELOPE, EMESSAGE, ETLS, EREQUIRETLS, ECONFIG, ESENDMAIL). Each rejected recipient error carries its own permanent value.",
+      "avoid": "Retrying every rejection, or branching on substrings of err.message such as '550' or 'Invalid login'",
+      "prefer": "A switch on err.permanent for server replies and err.code for everything without a reply, with permanent failures sent to a dead-letter path",
+      "checklist": [
+        "Permanent rejections are never retried unchanged",
+        "Errors without a server reply are classified by err.code",
+        "Rejected recipients are read from err.rejected and info.rejectedErrors"
+      ],
+      "example": "try {\n  await transporter.sendMail(message);\n} catch (err: any) {\n  if (err.permanent === true) return deadLetter(message, err);      // 5xx, do not retry\n  if (err.permanent === false) return scheduleRetry(message, err);  // 4xx/503, retry later\n  switch (err.code) {                                                // no server reply\n    case \"ECONNECTION\":\n    case \"ETIMEDOUT\":\n    case \"ESOCKET\":\n      return scheduleRetry(message, err);\n    case \"EAUTH\":\n    case \"ENOAUTH\":\n    case \"ECONFIG\":\n      return alert(\"mail configuration rejected\", err);\n    default:\n      throw err;\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://nodemailer.com/errors",
+      "sources": [
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/errors.ts#L100-L110",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L1668-L1672",
+        "https://nodemailer.com/guides/cancelling-a-send"
+      ]
+    }
+  ]
 }

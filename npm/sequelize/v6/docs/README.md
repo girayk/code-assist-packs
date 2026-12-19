@@ -1,0 +1,7 @@
+# sequelize
+
+The [pack](../pack.json) pins [sequelize](https://registry.npmjs.org/sequelize/6.37.8) 6.37.8 — the v6 line, not the `@sequelize/core` rewrite. It blocks a consumer whose `engines.node` range does not overlap the published `>=10.0.0`, the two `sequelize.query()` value conflicts that throw (`replacements` + `bind`, and a `sql.values` object + `options.replacements`), an unsupported `dialect` passed to `new Sequelize({ ... })`, and the `sequelize.import()` method that v6 removed. Every other rule is advisory: interpolated SQL in `sequelize.query()`, interpolated `Sequelize.literal()`, the deprecated `operatorsAliases` option, a sqlite instance with a non-UTC `timezone`, and un-awaited `query()`/`transaction()` promises. `new Sequelize(uri)`, `new Sequelize(uri, options)` and `new Sequelize(db, user, pass, options)` are treated as valid neighbours of the options-object rules.
+
+The pack also carries 30 `bestPractices` across five topics: core (7), models and associations (6), queries and raw SQL (7), transactions and hooks (6), migrations and pooling (4).
+
+The [evidence](evidence.md) records the pinned upstream lines, the paired rejection tests, the synthetic examples and the deliberate zero-FP omissions. The [SDK contracts](sdk-contracts.md) inventory 46 runtime contracts of the 6.37.8 API.

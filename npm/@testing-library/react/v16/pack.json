@@ -149,6 +149,199 @@
           }
         }
       ]
+    },
+    {
+      "feature": "waitForAwait",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": [
+        "waitFor"
+      ],
+      "requireAwait": {
+        "id": "TLR-009",
+        "advisory": true,
+        "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371",
+        "requirement": "waitFor() is re-exported from @testing-library/dom and returns a promise that rejects when the callback never stops throwing; a bare call statement discards both the result and the rejection.",
+        "fix": "Await the call (await waitFor(() => expect(...).toBe(...))) or handle the returned promise with .then()/.catch()."
+      }
+    },
+    {
+      "feature": "waitForElementToBeRemovedAwait",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": [
+        "waitForElementToBeRemoved"
+      ],
+      "requireAwait": {
+        "id": "TLR-010",
+        "advisory": true,
+        "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371",
+        "requirement": "waitForElementToBeRemoved() is re-exported from @testing-library/dom and returns a promise; a bare call statement discards the removal result and any timeout rejection.",
+        "fix": "Await the call (await waitForElementToBeRemoved(() => screen.queryByText('loading'))) or handle the returned promise."
+      }
+    },
+    {
+      "feature": "screenFindByAwait",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": [
+        "screen.findByRole",
+        "screen.findAllByRole",
+        "screen.findByLabelText",
+        "screen.findAllByLabelText",
+        "screen.findByPlaceholderText",
+        "screen.findAllByPlaceholderText",
+        "screen.findByText",
+        "screen.findAllByText",
+        "screen.findByDisplayValue",
+        "screen.findAllByDisplayValue",
+        "screen.findByAltText",
+        "screen.findAllByAltText",
+        "screen.findByTitle",
+        "screen.findAllByTitle",
+        "screen.findByTestId",
+        "screen.findAllByTestId"
+      ],
+      "requireAwait": {
+        "id": "TLR-011",
+        "advisory": true,
+        "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371",
+        "requirement": "The 16 find* queries on screen are re-exported from @testing-library/dom and return a promise that rejects when the element never appears; a bare statement discards it.",
+        "fix": "Await the query (const heading = await screen.findByRole('heading')) or handle the returned promise."
+      }
+    },
+    {
+      "feature": "withinFindByAwait",
+      "kind": "instance",
+      "from": "@testing-library/react",
+      "names": [
+        "within"
+      ],
+      "members": [
+        "findByRole",
+        "findAllByRole",
+        "findByLabelText",
+        "findAllByLabelText",
+        "findByPlaceholderText",
+        "findAllByPlaceholderText",
+        "findByText",
+        "findAllByText",
+        "findByDisplayValue",
+        "findAllByDisplayValue",
+        "findByAltText",
+        "findAllByAltText",
+        "findByTitle",
+        "findAllByTitle",
+        "findByTestId",
+        "findAllByTestId"
+      ],
+      "requireAwait": {
+        "id": "TLR-012",
+        "advisory": true,
+        "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371",
+        "requirement": "The query object returned by within(element) binds the same 16 find* queries, each of which returns a promise; a bare statement discards it.",
+        "fix": "Await the scoped query (await within(row).findByText('active')) or handle the returned promise."
+      }
+    },
+    {
+      "feature": "renderResultFindByAwait",
+      "kind": "instance",
+      "from": "@testing-library/react",
+      "names": [
+        "render"
+      ],
+      "members": [
+        "findByRole",
+        "findAllByRole",
+        "findByLabelText",
+        "findAllByLabelText",
+        "findByPlaceholderText",
+        "findAllByPlaceholderText",
+        "findByText",
+        "findAllByText",
+        "findByDisplayValue",
+        "findAllByDisplayValue",
+        "findByAltText",
+        "findAllByAltText",
+        "findByTitle",
+        "findAllByTitle",
+        "findByTestId",
+        "findAllByTestId"
+      ],
+      "requireAwait": {
+        "id": "TLR-013",
+        "advisory": true,
+        "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L234",
+        "requirement": "render() spreads getQueriesForElement(baseElement, queries) into its result, so the view object exposes the same 16 promise-returning find* queries; a bare statement discards it.",
+        "fix": "Await the query (const heading = await view.findByRole('heading')) or handle the returned promise."
+      }
+    },
+    {
+      "feature": "renderOptionKeys",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": [
+        "render"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "container",
+            "baseElement",
+            "legacyRoot",
+            "onCaughtError",
+            "onUncaughtError",
+            "onRecoverableError",
+            "queries",
+            "hydrate",
+            "wrapper",
+            "reactStrictMode"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TLR-014",
+            "advisory": true,
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251",
+            "requirement": "render() destructures exactly container, baseElement, legacyRoot, onCaughtError, onUncaughtError, onRecoverableError, queries, hydrate, wrapper and reactStrictMode from its options object; any other key is silently ignored, so a typo (reactStrictmode, strictMode) or a wrapper-only option (store, theme, route) never reaches React.",
+            "fix": "Pass only documented render options; move provider/route/theme options to the wrapper component or to a custom render helper that consumes them before calling render()."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renderHookOptionKeys",
+      "kind": "call",
+      "from": "@testing-library/react",
+      "names": [
+        "renderHook"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "initialProps",
+            "container",
+            "baseElement",
+            "legacyRoot",
+            "onCaughtError",
+            "onUncaughtError",
+            "onRecoverableError",
+            "queries",
+            "hydrate",
+            "wrapper",
+            "reactStrictMode"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TLR-015",
+            "advisory": true,
+            "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341",
+            "requirement": "renderHook() destructures initialProps and forwards every other key to render(), which destructures the same ten options; any other key is silently ignored.",
+            "fix": "Use initialProps for the callback argument and only documented render options (wrapper, container, baseElement, queries, hydrate, reactStrictMode, onCaughtError, onRecoverableError) in the second argument."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -168,5 +361,450 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "TLR-BP-001",
+      "topic": "core",
+      "title": "Query the rendered UI through screen instead of destructuring render()",
+      "appliesTo": "React component tests that query the DOM after render()",
+      "severity": "should",
+      "when": "A test has called render() and now needs the bound queries (getBy*, queryBy*, findBy*).",
+      "guidance": "render() returns the DOM Testing Library queries already bound to baseElement, and the cheatsheet states the queries are bound to the document so that 'there is no need to pass a node as the first argument (usually, you can use the screen import instead)'. screen is the same query set bound to document.body, which is render()'s default baseElement (src/pure.js sets baseElement to document.body when no container/baseElement is given), and it also exposes screen.debug. Import screen once in the test file and drop the destructuring. When you pass a custom baseElement, the render result's queries look at that element instead of document.body, so use the returned queries or within(baseElement) for that tree; the upstream multi-base test relies on exactly that separation.",
+      "avoid": "const {getByRole} = render(<Form />); expect(getByRole('button')).toBeDisabled()",
+      "prefer": "render(<Form />); expect(screen.getByRole('button')).toBeDisabled()",
+      "checklist": [
+        "Import {render, screen} from '@testing-library/react' in the test file.",
+        "Call render(<Ui />) without destructuring query functions.",
+        "Read elements with screen.getBy*, screen.queryBy* or await screen.findBy*.",
+        "With a custom baseElement, use the queries returned by render() or within(baseElement)."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\n\ntest('disables submit while saving', () => {\n  render(<Form />)\n  expect(screen.getByRole('button', {name: 'Save'})).toBeDisabled()\n})\n\n// custom baseElement: screen is bound to document.body, so use the returned queries\nconst table = document.createElement('table')\ndocument.body.appendChild(table)\nconst view = render(<TableBody />, {container: table, baseElement: table})\nexpect(view.getByRole('row')).toHaveLength(3)",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
+      "sources": [
+        "https://testing-library.com/docs/react-testing-library/api",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L268-L275",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/multi-base.js#L18-L39"
+      ]
+    },
+    {
+      "id": "TLR-BP-002",
+      "topic": "core",
+      "title": "Find elements the way a user would: role, label and text before data-testid",
+      "appliesTo": "Every query written against a rendered React tree",
+      "severity": "must",
+      "when": "You are choosing which query family (ByRole, ByLabelText, ByText, ByTestId, ...) to use for an element.",
+      "guidance": "The library exists to query the DOM the way a user would: the intro page describes 'finding form elements by their label text (just like a user would), finding links and buttons from their text' and calls the data-testid query 'an escape hatch for elements where the text content and label do not make sense or is not practical'. The cheatsheet lists the eight families and what each finds: ByRole (aria role), ByLabelText (label or aria-label text), ByPlaceholderText, ByText (element text content), ByDisplayValue (form element value), ByAltText, ByTitle, ByTestId (data-testid attribute). Prefer ByRole and ByLabelText first because they also prove the markup is accessible; fall back to text queries, then to ByTestId. The API page adds that if you find yourself using container to query for rendered elements you should reconsider, because the queries are designed to be resilient to changes in the component.",
+      "avoid": "screen.getByTestId('submit-button') as the first choice, and container.querySelector('.btn-primary')",
+      "prefer": "screen.getByRole('button', {name: 'Submit'}) and screen.getByLabelText(/email/i)",
+      "checklist": [
+        "Ask whether the element has an accessible role; use getByRole/findByRole with a name.",
+        "For form fields, query by the visible label with getByLabelText.",
+        "Use getByText/getByDisplayValue for static text and form values.",
+        "Use getByTestId only when no role, label or text identifies the element.",
+        "Never reach for container.querySelector to find rendered elements."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\n\ntest('renders the accessibility summary', () => {\n  render(<Profile />)\n\n  // role + accessible name\n  expect(screen.getByRole('heading', {name: 'Profile'})).toBeInTheDocument()\n  // label text, the same way a user finds the field\n  expect(screen.getByLabelText(/display name/i)).toHaveValue('Ada')\n  // text content\n  expect(screen.getByText('Member since 2019')).toBeInTheDocument()\n  // data-testid only as an escape hatch\n  expect(screen.getByTestId('avatar-placeholder')).toBeInTheDocument()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/intro",
+      "sources": [
+        "https://testing-library.com/docs/react-testing-library/cheatsheet",
+        "https://testing-library.com/docs/react-testing-library/api"
+      ]
+    },
+    {
+      "id": "TLR-BP-003",
+      "topic": "core",
+      "title": "Install the declared peer dependencies and import the API from one module",
+      "appliesTo": "Project setup and the import statements of every test file",
+      "severity": "must",
+      "when": "You install @testing-library/react or write imports for render, fireEvent, act, waitFor, within or configure.",
+      "guidance": "The intro page installs the package with its peer dependency: npm install --save-dev @testing-library/react @testing-library/dom, and for TypeScript also @types/react and @types/react-dom. The pinned manifest declares exactly those peers: @testing-library/dom ^10.0.0, react ^18.0.0 || ^19.0.0, react-dom ^18.0.0 || ^19.0.0, plus optional @types/react and @types/react-dom peers. @testing-library/react re-exports everything from DOM Testing Library and adds render, renderHook, cleanup, act, fireEvent, getConfig and configure, so a single import from '@testing-library/react' covers the whole surface. The API page recommends using act from @testing-library/react over the one from react 'for consistency reasons'; the pinned act wrapper is what maintains IS_REACT_ACT_ENVIRONMENT around your callback, so importing from react-dom/test-utils bypasses that bookkeeping.",
+      "avoid": "import {fireEvent} from '@testing-library/dom'\nimport {act} from 'react-dom/test-utils'",
+      "prefer": "import {act, configure, fireEvent, render, renderHook, screen, waitFor, within} from '@testing-library/react'",
+      "checklist": [
+        "Add @testing-library/dom as a devDependency next to @testing-library/react.",
+        "Add react and react-dom in the supported range ^18 || ^19.",
+        "Import waitFor, screen, within, fireEvent, act and configure from '@testing-library/react'.",
+        "TypeScript projects also install @types/react and @types/react-dom.",
+        "Do not import act from react-dom/test-utils in test files."
+      ],
+      "example": "// package.json (devDependencies)\n// \"@testing-library/react\": \"^16.3.3\",\n// \"@testing-library/dom\": \"^10.0.0\",\n// \"react\": \"^19.0.0\", \"react-dom\": \"^19.0.0\",\n// \"@types/react\": \"^19.0.0\", \"@types/react-dom\": \"^19.0.0\"\n\nimport {act, renderHook} from '@testing-library/react'\n\nconst {result} = renderHook(() => useCounter())\nact(() => result.current.increment())\nexpect(result.current.count).toBe(1)",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/intro",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L65-L79",
+        "https://testing-library.com/docs/react-testing-library/api",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371"
+      ]
+    },
+    {
+      "id": "TLR-BP-004",
+      "topic": "core",
+      "title": "Build one custom render helper for providers and custom queries",
+      "appliesTo": "Test suites whose components need shared context providers or custom queries",
+      "severity": "should",
+      "when": "Many tests wrap the same providers, or the suite registers custom queries.",
+      "guidance": "The setup page recommends defining a custom render method that includes global context providers and data stores, and re-exporting everything from React Testing Library so that tests can import from that utility file instead of the package. The same page shows the full recipe: build allQueries = {...queries, ...customQueries}, derive customScreen = {...screen, ...within(document.body, allQueries)} and customWithin = element => within(element, allQueries), then customRender = (ui, options) => render(ui, {queries: allQueries, ...options}); spread the original screen so helpers such as screen.debug and screen.logTestingPlaygroundURL are kept. The render `wrapper` option renders a component around the inner element, and `queries` overrides the default query set unless you merge it, which is why the spread order matters. Keep the helper typed with RenderOptions and Omit<RenderOptions, 'queries'> so callers keep the real option types.",
+      "avoid": "Repeating <ThemeProvider><Router><AuthProvider>... around <Profile /> in every single test.",
+      "prefer": "A single test-utils.tsx exporting customRender, customScreen and customWithin, used through a module alias.",
+      "checklist": [
+        "Create test-utils.tsx that re-exports everything from '@testing-library/react'.",
+        "Merge custom queries with `queries` and pass them through the render `queries` option.",
+        "Derive customScreen and customWithin from screen/within so the original helpers are kept.",
+        "Override render/screen/within in the barrel and import it everywhere in tests.",
+        "Spread options in a fixed, documented order so callers can override defaults."
+      ],
+      "example": "// test-utils.tsx\nimport {render, queries, screen, within, RenderOptions} from '@testing-library/react'\nimport * as customQueries from './custom-queries'\n\nconst allQueries = {...queries, ...customQueries}\nconst customScreen = {...screen, ...within(document.body, allQueries)}\nconst customWithin = (element: HTMLElement) => within(element, allQueries)\nconst customRender = (ui: React.ReactElement, options?: Omit<RenderOptions, 'queries'>) =>\n  render(ui, {wrapper: AllProviders, queries: allQueries, ...options})\n\nexport * from '@testing-library/react'\nexport {customScreen as screen, customWithin as within, customRender as render}",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/setup",
+      "sources": [
+        "https://testing-library.com/docs/react-testing-library/api",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L96-L100"
+      ]
+    },
+    {
+      "id": "TLR-BP-005",
+      "topic": "core",
+      "title": "Assert on what the user can see, not on component instances or internal state",
+      "appliesTo": "All tests written with React Testing Library",
+      "severity": "must",
+      "when": "You are tempted to read component state, call an instance method, or shallow-render a component.",
+      "guidance": "The FAQ states the library 'intentionally does NOT support shallow rendering', quotes the guiding principle that the more tests resemble the way software is used the more confidence they can give, and explains that Enzyme's damaging features are shallow rendering, APIs that select by component constructors, and APIs that read or drive component instances. Those features exist in React Testing Library only as a last resort, 'just not the default and natural way'. Tests should work with real DOM nodes rendered into jsdom and assert with queries plus user-visible text, roles and attributes; the API page warns against using container to query for rendered elements, and the FAQ shows mocking module boundaries (jest.mock) instead of mocks of component internals when an implementation detail has to be removed.",
+      "avoid": "expect(wrapper.instance().state.loading).toBe(true) or wrapper.find('FancyButton').props()",
+      "prefer": "expect(screen.getByRole('status')).toHaveTextContent('Loading') and mocking the network boundary with your test server",
+      "checklist": [
+        "Assert on roles, accessible names, visible text and DOM attributes.",
+        "Never read component state or call instance methods from a test.",
+        "Do not use shallow rendering; render the component that the user would see.",
+        "Mock module boundaries (network, animation libraries) instead of internal components."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\nimport {http, HttpResponse} from 'msw'\nimport {setupServer} from 'msw/node'\n\nconst server = setupServer(\n  http.get('/greeting', () => HttpResponse.json({greeting: 'hello there'})),\n)\nbeforeAll(() => server.listen())\nafterAll(() => server.close())\n\ntest('loads and displays a greeting', async () => {\n  render(<Fetch url=\"/greeting\" />)\n  expect(screen.getByRole('status')).toHaveTextContent('Loading')\n  expect(await screen.findByRole('heading')).toHaveTextContent('hello there')\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/faq",
+      "sources": [
+        "https://testing-library.com/docs/react-testing-library/intro",
+        "https://testing-library.com/docs/react-testing-library/api",
+        "https://testing-library.com/docs/react-testing-library/migrate-from-enzyme"
+      ]
+    },
+    {
+      "id": "TLR-BP-006",
+      "topic": "core",
+      "title": "Give the test runner a DOM before @testing-library/react is imported",
+      "appliesTo": "Jest, Vitest, Mocha and node:test setups that run component tests",
+      "severity": "should",
+      "when": "render() fails because document/window are undefined, or the runner's default environment has no DOM.",
+      "guidance": "The setup page documents the supported environments. With Jest 28 or later jest-environment-jsdom is a separate install, and jsdom is no longer the default environment, so add testEnvironment: 'jsdom' to jest.config.js or add a `@jest-environment jsdom` docblock to the files that need it (Jest 27 uses 'jest-environment-jsdom' for the same purpose). Without Jest, install jsdom plus global-jsdom and preload the register module: `mocha --require global-jsdom/register` or `node --require global-jsdom/register --test greeting.test.mjs`; for the Node.js test runner the page notes the DOM must be available before Testing Library is imported. Nothing in RTL creates a document, so a missing DOM fails inside render rather than in a test assertion.",
+      "avoid": "Jest's default node environment plus render(<App />) in every test file.",
+      "prefer": "testEnvironment: 'jsdom' in jest.config.js, or node --require global-jsdom/register --test",
+      "checklist": [
+        "Install jest-environment-jsdom for Jest 28+ (or jsdom + global-jsdom for other runners).",
+        "Enable the DOM globally in the runner config or per file with the jsdom docblock.",
+        "Confirm the DOM is registered before '@testing-library/react' is imported.",
+        "Keep jsdom setup in the runner config, not inside individual tests."
+      ],
+      "example": "// jest.config.js\nmodule.exports = {\n  testEnvironment: 'jsdom',\n}\n\n// per-file opt-in instead:\n/**\n * @jest-environment jsdom\n */\nimport {render, screen} from '@testing-library/react'",
+      "exampleLang": "js",
+      "source": "https://testing-library.com/docs/react-testing-library/setup",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L268-L275"
+      ]
+    },
+    {
+      "id": "TLR-BP-007",
+      "topic": "queries-and-async",
+      "title": "Wait for an element to appear with findBy*/findAllBy*, not waitFor + getBy*",
+      "appliesTo": "Tests that assert on content which appears after an async operation",
+      "severity": "should",
+      "when": "The element is not in the DOM yet when the assertion is written, for example after a fetch or a click.",
+      "guidance": "The cheatsheet table marks findBy* and findAllBy* as 'Await? Yes': they retry until the element appears and throw when it never does. The FAQ tells you to wait for the result of the operation by using one of the async utilities such as waitFor or a find* query, and the example page loads its greeting with `await screen.findByRole('heading')` right after clicking the load button. A findBy* call is the shortest form of that wait and it also gives you the found element; waitFor + getBy* is reserved for assertions that are not about an element appearing (for example a spy or an attribute value). Every query family has a findBy/findAllBy variant, so the wait is available for role, label, text, testid and the rest.",
+      "avoid": "fireEvent.click(button)\nawait waitFor(() => expect(screen.getByRole('heading')).toBeInTheDocument())",
+      "prefer": "await userEvent.click(button)\nexpect(await screen.findByRole('heading')).toBeInTheDocument()",
+      "checklist": [
+        "If the assertion is 'this element appears', use findBy*/findAllBy* and await it.",
+        "Reserve waitFor for state that is not an element appearing.",
+        "Mark the test async and await every findBy* call.",
+        "Keep getBy* for content that must already be rendered."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('loads and displays a greeting', async () => {\n  render(<Fetch url=\"/greeting\" />)\n  await userEvent.click(screen.getByText('Load Greeting'))\n  expect(await screen.findByRole('heading')).toHaveTextContent('hello there')\n  expect(screen.getByRole('button')).toBeDisabled()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/faq",
+      "sources": [
+        "https://testing-library.com/docs/react-testing-library/cheatsheet",
+        "https://testing-library.com/docs/react-testing-library/example-intro"
+      ]
+    },
+    {
+      "id": "TLR-BP-008",
+      "topic": "queries-and-async",
+      "title": "Use queryBy* only to assert that something is absent",
+      "appliesTo": "Every assertion built on get*/query*/find* queries",
+      "severity": "must",
+      "when": "You need to read an element or to prove that it is not rendered.",
+      "guidance": "The cheatsheet defines the four base variants exactly: getBy returns the element and throws on no match and on multiple matches; findBy returns the element, throws on no match and on multiple matches, and must be awaited; queryBy returns null on no match, the element on one match and throws on multiple matches; the AllBy variants return arrays (throw/getAllBy, array/findAllBy, []/queryAllBy). Because queryBy silently returns null, using it to fetch an element you expect to exist turns a missing element into a confusing TypeError on the next line; use getBy* for presence and queryBy* only for the negative assertion. All of them throw when several elements match, so scope ambiguous queries with within(element) instead of relying on the first match.",
+      "avoid": "const button = screen.queryByRole('button')\nbutton.click()\n// or: expect(screen.getByText('No results')).not.toBeNull()",
+      "prefer": "expect(screen.queryByRole('alert')).not.toBeInTheDocument()\nexpect(screen.getByRole('button')).toBeEnabled()",
+      "checklist": [
+        "Expect the element to exist: use getBy* (sync) or findBy* (async).",
+        "Expect the element to be missing: use queryBy* and assert null/not.toBeInTheDocument().",
+        "Never query an element with queryBy* and then act on it.",
+        "Scope ambiguous matches with within(element) so multiple matches cannot throw."
+      ],
+      "example": "import {render, screen, within} from '@testing-library/react'\n\ntest('shows the error only after a failed submit', async () => {\n  render(<LoginForm />)\n\n  // absence: queryBy* returns null instead of throwing\n  expect(screen.queryByRole('alert')).not.toBeInTheDocument()\n\n  await userEvent.click(screen.getByRole('button', {name: 'Sign in'}))\n\n  // presence: getBy*/findBy* throw when the element is missing\n  const alert = await screen.findByRole('alert')\n  expect(within(alert).getByText('Invalid credentials')).toBeInTheDocument()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/multi-base.js#L26-L38"
+      ]
+    },
+    {
+      "id": "TLR-BP-009",
+      "topic": "queries-and-async",
+      "title": "Await every promise-returning Testing Library API call",
+      "appliesTo": "Tests that call waitFor, waitForElementToBeRemoved, findBy* or findAllBy*",
+      "severity": "must",
+      "when": "You call one of the async APIs on screen, on a render() result or on within(element).",
+      "guidance": "The cheatsheet marks waitFor and waitForElementToBeRemoved as '(Promise)' and lists findBy/findAllBy as 'Await? Yes'. @testing-library/react re-exports the whole of DOM Testing Library (src/pure.js ends with `export * from '@testing-library/dom'`), so those promises come straight from the companion package. A bare statement such as `screen.findByText('Loaded')` or `waitFor(() => expect(x).toBe(y))` discards both the resolved value and the rejection that fires when the element never appears, leaving the test to fail later or pass silently; the pack flags that shape with TLR-009 to TLR-013. Assigning the promise, then awaiting it, or using `expect(promise).resolves` are all handled forms.",
+      "avoid": "screen.findByText('Loaded')\nwaitFor(() => expect(ready).toBe(true))",
+      "prefer": "const loaded = await screen.findByText('Loaded')\nawait waitFor(() => expect(ready).toBe(true))",
+      "checklist": [
+        "Mark every test that uses an async API with `async`.",
+        "await each findBy*/findAllBy*/waitFor/waitForElementToBeRemoved call.",
+        "Use expect(promise).resolves / .rejects when you assert on the promise itself.",
+        "Never leave one of those calls as a bare expression statement."
+      ],
+      "example": "test('removes the spinner after loading', async () => {\n  render(<Panel />)\n\n  await waitFor(() => expect(screen.getByRole('status')).toBeInTheDocument())\n  await waitForElementToBeRemoved(() => screen.queryByRole('status'))\n\n  const rows = await screen.findAllByRole('row')\n  expect(rows).toHaveLength(3)\n\n  // also valid: assert on the promise itself\n  await expect(within(screen.getByRole('table')).findByText('total')).resolves.toBeVisible()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371"
+      ]
+    },
+    {
+      "id": "TLR-BP-010",
+      "topic": "queries-and-async",
+      "title": "Keep waitFor callbacks pure and single-assertion, and advance Jest fake timers deliberately",
+      "appliesTo": "Tests that use waitFor or waitForElementToBeRemoved",
+      "severity": "should",
+      "when": "You need to wait for something that is not a single element appearing, or the suite runs with jest.useFakeTimers().",
+      "guidance": "The cheatsheet describes waitFor as 'retry the function within until it stops throwing or times out', so every statement inside the callback runs again on each retry: an event dispatch or a state mutation written inside the callback fires repeatedly, and a second unrelated assertion hides which condition failed. Fire the interaction first, then wait for exactly one condition per waitFor. Under Jest fake timers, RTL's asyncWrapper (installed with configureDTL in src/pure.js) drains the microtask queue by awaiting a setTimeout(0) and calling jest.advanceTimersByTime(0) when `setTimeout._isMockFunction === true` or the timer has a `clock` property; a delay that depends on real time will not elapse unless the test advances the fake clock itself.",
+      "avoid": "await waitFor(() => {\n  fireEvent.click(button)\n  expect(screen.getByText('1')).toBeInTheDocument()\n  expect(screen.getByText('done')).toBeInTheDocument()\n})",
+      "prefer": "fireEvent.click(button)\nawait waitFor(() => expect(screen.getByText('1')).toBeInTheDocument())",
+      "checklist": [
+        "Put interactions before waitFor, never inside the retried callback.",
+        "Assert exactly one condition per waitFor call.",
+        "Prefer findBy* when the condition is 'this element appears'.",
+        "With Jest fake timers, advance the clock explicitly (jest.advanceTimersByTime) instead of waiting on real time."
+      ],
+      "example": "test('increments after the debounce', async () => {\n  jest.useFakeTimers()\n  render(<Counter />)\n\n  fireEvent.click(screen.getByRole('button', {name: 'Increment'}))\n  act(() => {\n    jest.advanceTimersByTime(300)\n  })\n\n  // one condition, no side effects inside the callback\n  await waitFor(() => expect(screen.getByText('1')).toBeInTheDocument())\n  jest.useRealTimers()\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L39-L61",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L16-L28"
+      ]
+    },
+    {
+      "id": "TLR-BP-011",
+      "topic": "queries-and-async",
+      "title": "Simulate interactions with @testing-library/user-event rather than fireEvent",
+      "appliesTo": "Tests that click, type, tab or hover on rendered elements",
+      "severity": "should",
+      "when": "A test needs to interact with the UI; both @testing-library/user-event and the re-exported fireEvent are available.",
+      "guidance": "The example page's recommended test uses `await userEvent.click(screen.getByText('Load Greeting'))` and explains that the user-event library 'simulates user interactions by dispatching the events that would happen if the interaction took place in a browser'; the same page keeps fireEvent for the minimal example, so fireEvent remains the low-level escape hatch. fireEvent is re-exported from DOM Testing Library and wrapped by React Testing Library: src/fire-event.js adds the mouseEnter/mouseLeave, pointerEnter/pointerLeave, select, blur and focus sequences React needs, and every dispatch runs inside the act-aware eventWrapper configured in src/pure.js. user-event is a separate package with its own release cycle, so pin it and its pack separately.",
+      "avoid": "fireEvent.click(button) for flows that involve typing, focus or modifier keys",
+      "prefer": "await userEvent.click(button) / await userEvent.type(input, 'hello{Enter}')",
+      "checklist": [
+        "Install @testing-library/user-event as its own devDependency.",
+        "await every user-event call and mark the test async.",
+        "Use fireEvent only for the low-level events user-event does not cover.",
+        "Keep interactions before assertions, never inside a retried callback."
+      ],
+      "example": "import {render, screen} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('submits the form', async () => {\n  const onSubmit = jest.fn()\n  render(<LoginForm onSubmit={onSubmit} />)\n\n  await userEvent.type(screen.getByLabelText(/email/i), 'ada@example.com')\n  await userEvent.type(screen.getByLabelText(/password/i), 'secret{Enter}')\n\n  expect(onSubmit).toHaveBeenCalledTimes(1)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/example-intro",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/fire-event.js#L7-L36",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L62-L76",
+        "https://testing-library.com/docs/react-testing-library/cheatsheet"
+      ]
+    },
+    {
+      "id": "TLR-BP-012",
+      "topic": "queries-and-async",
+      "title": "Change controlled inputs through fireEvent.change's target, never by assigning .value",
+      "appliesTo": "Tests of inputs, textareas, selects, checkboxes and radios driven by React onChange",
+      "severity": "must",
+      "when": "A test writes a value into a form control and expects React's onChange handler to run.",
+      "guidance": "The FAQ explains the mechanism: React keeps track of any assignment to an input's `value` property, so after `input.value = 'a'` a fired change event makes React believe nothing changed. React Testing Library sets the property in a way React cannot track, 'which is why you must pass the value as part of the change method call'. Text inputs and select elements need fireEvent.change(control, {target: {value: '...'}}); checkboxes and radios need fireEvent.click, which flips checked and fires change. The same page notes that Enzyme-style Simulate.change with a direct value assignment cannot be ported, and that this is deliberate: the library avoids implementation details so the tests stay resilient.",
+      "avoid": "input.value = 'a'\nfireEvent.change(input)",
+      "prefer": "fireEvent.change(input, {target: {value: 'a'}})",
+      "checklist": [
+        "Write text inputs and selects with fireEvent.change(el, {target: {value}}).",
+        "Toggle checkboxes and radios with fireEvent.click(el).",
+        "Assert the resulting control state (input.value, option.selected, checkbox.checked) and the handler spy.",
+        "Never assign el.value directly before dispatching an event."
+      ],
+      "example": "test('change values via the fireEvent.change method', () => {\n  const handleChange = jest.fn()\n  const {container} = render(<input type=\"text\" onChange={handleChange} />)\n  const input = container.firstChild\n\n  fireEvent.change(input, {target: {value: 'a'}})\n\n  expect(handleChange).toHaveBeenCalledTimes(1)\n  expect(input.value).toBe('a')\n})\n\ntest('checkboxes use fireEvent.click', () => {\n  const handleChange = jest.fn()\n  const {container} = render(<input type=\"checkbox\" onChange={handleChange} />)\n  fireEvent.click(container.firstChild)\n  expect(container.firstChild.checked).toBe(true)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/faq"
+    },
+    {
+      "id": "TLR-BP-013",
+      "topic": "hooks-and-cleanup",
+      "title": "Let auto-cleanup unmount for you, and opt out explicitly when you manage it yourself",
+      "appliesTo": "Test files that use render() and the test runner's afterEach hook",
+      "severity": "should",
+      "when": "A suite registers its own afterEach(cleanup), or tests leak DOM between cases.",
+      "guidance": "The API page states cleanup() unmounts the React trees mounted with render() and 'is called automatically if your testing framework injects a global afterEach() function'. src/index.js registers afterEach (or teardown) unless process.env.RTL_SKIP_AUTO_CLEANUP is set, and it also flips IS_REACT_ACT_ENVIRONMENT on in beforeAll and restores it in afterAll. When you want to own cleanup: import '@testing-library/react/pure' (the pure entry re-exports the module without the auto-registration), import '@testing-library/react/dont-cleanup-after-each' before the library, or set RTL_SKIP_AUTO_CLEANUP=true. Runners without a global afterEach need an explicit hook: the Node.js test runner exports afterEach from node:test, Vitest without globals uses a setup file, and Mocha in watch mode needs a root hook, otherwise later tests fail with 'Found multiple elements'.",
+      "avoid": "import {cleanup, render} from '@testing-library/react'\nafterEach(cleanup) // redundant: the library already registered afterEach",
+      "prefer": "import {render, screen} from '@testing-library/react' // auto cleanup is registered",
+      "checklist": [
+        "Do not call cleanup() manually when the runner provides a global afterEach.",
+        "In node:test or Vitest without globals, call afterEach(cleanup) from a setup file.",
+        "In Mocha watch mode, add the documented root hook that calls cleanup().",
+        "Use @testing-library/react/pure or RTL_SKIP_AUTO_CLEANUP when a suite owns cleanup."
+      ],
+      "example": "// Jest/Vitest with globals: nothing to do\nimport {render, screen} from '@testing-library/react'\n\n// node:test: afterEach is not a global\ntest('renders a greeting', () => {\n  render(createElement('h1', null, 'Hello'))\n  assert.ok(screen.getByRole('heading', {name: 'Hello'}))\n})\n// import {afterEach} from 'node:test'\n// afterEach(cleanup)\n\n// Jest setupFiles when you manage cleanup yourself:\n// setupFiles: ['@testing-library/react/dont-cleanup-after-each']",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/api",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/index.js#L1-L39",
+        "https://testing-library.com/docs/react-testing-library/setup",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/pure.js#L1-L2",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/dont-cleanup-after-each.js#L1"
+      ]
+    },
+    {
+      "id": "TLR-BP-014",
+      "topic": "hooks-and-cleanup",
+      "title": "Read renderHook results through result.current and change props with rerender",
+      "appliesTo": "Hook tests written with renderHook()",
+      "severity": "should",
+      "when": "A test needs the hook's return value, or needs to re-run the hook with different props.",
+      "guidance": "renderHook() returns {result, rerender, unmount}. The API page describes result as holding 'the value of the most recently committed return value of the render-callback' and tells you to think of it as a ref: read result.current in assertions. Internally the value is written in an effect (src/pure.js assigns result.current = pendingResult inside React.useEffect), which is why state set by a mount effect is already visible in result.current. rerender(newProps) re-renders the same render-callback with those props instead of mounting a second tree, and initialProps only sets the first props. The API page also recommends preferring render() with a small test component when the hook test is written by application developers, because the test stays readable.",
+      "avoid": "const first = renderHook(() => useUser(1)).result.current\nconst second = renderHook(() => useUser(2)).result.current // remounts instead of re-rendering",
+      "prefer": "const {result, rerender} = renderHook(({id}) => useUser(id), {initialProps: {id: 1}})\nrerender({id: 2})",
+      "checklist": [
+        "Destructure {result, rerender, unmount} from renderHook().",
+        "Assert on result.current, never on a captured return value.",
+        "Change props with rerender(newProps) instead of calling renderHook() again.",
+        "Pass the first props through initialProps."
+      ],
+      "example": "import {renderHook} from '@testing-library/react'\n\ntest('returns the committed value', () => {\n  const {result} = renderHook(() => useLoggedInUser())\n  expect(result.current).toEqual({name: 'Ada'})\n})\n\ntest('re-renders with new props', () => {\n  const {result, rerender} = renderHook(({id} = {id: 1}) => useUser(id), {\n    initialProps: {id: 1},\n  })\n  expect(result.current.id).toBe(1)\n  rerender({id: 2})\n  expect(result.current.id).toBe(2)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/api",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L343-L366",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/types/index.d.ts#L184-L204",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/renderHook.js#L24-L51"
+      ]
+    },
+    {
+      "id": "TLR-BP-015",
+      "topic": "hooks-and-cleanup",
+      "title": "Supply context to renderHook through the wrapper option, not ad-hoc components",
+      "appliesTo": "Hook tests that depend on React context providers",
+      "severity": "should",
+      "when": "A hook calls useContext or needs a provider, router or store above it.",
+      "guidance": "wrapper renders a component around the inner element for render() and is equally supported for renderHook (the API page documents the renderHook `wrapper` and `reactStrictMode` options as the render ones). renderHook() destructures only initialProps and forwards every other option to render (src/pure.js), so wrapper, container, baseElement, queries, hydrate and reactStrictMode all behave exactly as they do for render(). The API page warns that initialProps are passed to the render-callback and not to the wrapper; when the wrapper needs its own props, build a factory such as createWrapper(Wrapper, {value: 'foo'}) that closes over them.",
+      "avoid": "renderHook(() => useContext(Context), {wrapper: Wrapper, initialProps: {value: 'provided'}})",
+      "prefer": "const createWrapper = (Wrapper, props) => ({children}) => <Wrapper {...props}>{children}</Wrapper>\nrenderHook(() => useContext(Context), {wrapper: createWrapper(Context.Provider, {value: 'provided'})})",
+      "checklist": [
+        "Provide context with the `wrapper` option instead of a bespoke test component.",
+        "Remember initialProps reach the callback, not the wrapper.",
+        "Use a createWrapper factory when the wrapper itself needs props.",
+        "Reuse the wrapper option in render() calls too, or centralise it in a custom render."
+      ],
+      "example": "import {renderHook} from '@testing-library/react'\n\nconst Context = React.createContext('default')\nfunction Wrapper({children}: {children: React.ReactNode}) {\n  return <Context.Provider value=\"provided\">{children}</Context.Provider>\n}\n\ntest('reads the provided context', () => {\n  const {result} = renderHook(() => React.useContext(Context), {wrapper: Wrapper})\n  expect(result.current).toBe('provided')\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/api",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/renderHook.js#L53-L68",
+        "https://testing-library.com/docs/react-testing-library/setup"
+      ]
+    },
+    {
+      "id": "TLR-BP-016",
+      "topic": "hooks-and-cleanup",
+      "title": "Unmount deliberately to test effect cleanup and leftover subscriptions",
+      "appliesTo": "Tests of components or hooks that register timers, listeners or subscriptions",
+      "severity": "must",
+      "when": "You want to prove that an effect's cleanup runs, or that nothing keeps running after the component leaves the page.",
+      "guidance": "The API page describes unmount() as 'useful for testing what happens when your component is removed from the page (like testing that you don't leave event handlers hanging around causing memory leaks)', and the renderHook result exposes the same unmount to test hook cleanup. The upstream stopwatch test unmounts a running timer, asserts the container is empty, and then waits to be sure the interval was cleared instead of firing setState on an unmounted component; the cleanup test asserts that effect cleanup functions run. Note that cleanup() only unmounts and removes containers (src/pure.js), and the cleanup tests assert it neither flushes microtasks nor suppresses React's missing-act warning, so async leftovers must be awaited inside the test, not left to cleanup.",
+      "avoid": "A test that renders a component with a setInterval and then asserts the spy is uncalled after the suite ends.",
+      "prefer": "const {unmount, container} = render(<StopWatch />); unmount(); expect(container).toBeEmptyDOMElement()",
+      "checklist": [
+        "Call unmount() from the render() or renderHook() result when testing teardown.",
+        "Assert the DOM is empty after unmount.",
+        "Assert that the cleanup cleared timers, listeners or subscriptions.",
+        "Do not rely on cleanup() to flush pending async work."
+      ],
+      "example": "test('unmounts a component and clears its interval', async () => {\n  const {unmount, container} = render(<StopWatch />)\n\n  fireEvent.click(screen.getByText('Start'))\n  unmount()\n\n  expect(container).toBeEmptyDOMElement()\n  // wait to see whether the interval was cleared\n  await new Promise(resolve => setTimeout(resolve, 5))\n})\n\ntest('cleanup runs effect cleanup functions', () => {\n  const spy = jest.fn()\n  const Test = () => {\n    React.useEffect(() => spy)\n    return null\n  }\n  render(<Test />)\n  cleanup()\n  expect(spy).toHaveBeenCalledTimes(1)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/api",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/stopwatch.js#L42-L53",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/cleanup.js#L30-L42",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L317-L328"
+      ]
+    },
+    {
+      "id": "TLR-BP-017",
+      "topic": "hooks-and-cleanup",
+      "title": "Enable reactStrictMode globally and keep legacyRoot off React 19",
+      "appliesTo": "Render options and global configuration of a test suite",
+      "severity": "should",
+      "when": "You configure render behaviour for the whole suite, or a legacy React 17 rendering path is still requested.",
+      "guidance": "reactStrictMode renders <StrictMode> around the inner element: configure({reactStrictMode: true}) sets the default, which is false, and the render/renderHook option overrides the configured value when it is defined (src/pure.js reads `reactStrictMode ?? getConfig().reactStrictMode`). StrictMode deliberately double-invokes effects, which is what the upstream tests assert by expecting a mount effect to have run twice; use it to catch missing effect cleanup, and remember that assertions counting effect or render calls must expect two. legacyRoot only works on React 18 and earlier; on React 19 both render() and renderHook() throw because ReactDOM.render was removed, which the pack flags as TLR-007 and TLR-008 when the installed react-dom is 19 or later.",
+      "avoid": "render(<App />, {legacyRoot: true}) on React 19, or counting mount effects once while reactStrictMode is on",
+      "prefer": "configure({reactStrictMode: true}) once in the test setup, and the default createRoot rendering",
+      "checklist": [
+        "Set configure({reactStrictMode: true}) in the suite's setup file to catch effect bugs.",
+        "Use the per-render reactStrictMode option only for the exceptions; it overrides the global value.",
+        "Expect effect and render calls to run twice under StrictMode.",
+        "Remove legacyRoot from render() and renderHook() options when on React 19."
+      ],
+      "example": "import {configure, render, screen} from '@testing-library/react'\n\nconfigure({reactStrictMode: true})\n\ntest('double-invokes the mount effect in StrictMode', () => {\n  const spy = jest.fn()\n  function Component() {\n    React.useEffect(spy, [])\n    return <h1>hi</h1>\n  }\n  render(<Component />)\n  expect(spy).toHaveBeenCalledTimes(2)\n})\n\n// per-render override, e.g. a legacy suite that must not double-render\nrender(<LegacyWidget />, {reactStrictMode: false})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/api",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L90-L94",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L6-L8",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L266-L298",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L266"
+      ]
+    },
+    {
+      "id": "TLR-BP-018",
+      "topic": "hooks-and-cleanup",
+      "title": "Do not wrap render, fireEvent or renderHook in act() by hand",
+      "appliesTo": "Tests that import act from @testing-library/react or react",
+      "severity": "must",
+      "when": "A test wraps render(), fireEvent, renderHook, waitFor or a query in act(), or triggers a state update by hand.",
+      "guidance": "The cheatsheet says React Testing Library 'wraps render and fireEvent in a call to act already so most cases should not require using it manually'. In the pinned source renderRoot runs the mount inside act(), fireEvent dispatches through an act-wrapping eventWrapper (which guards against nested acts with its own inEventWrapper flag), and waitFor's asyncWrapper switches IS_REACT_ACT_ENVIRONMENT off for the duration of the wait and restores it afterwards. The exported act() adds the same global-flag bookkeeping around React's act and restores it even when the callback throws, so a manual act() around an RTL call just nests acts. Use act() only for state updates you trigger yourself, such as calling a setter returned by renderHook, and import it from '@testing-library/react'.",
+      "avoid": "act(() => {\n  render(<App />)\n})\nact(() => {\n  fireEvent.click(button)\n})",
+      "prefer": "render(<App />)\nfireEvent.click(button)\n// manual act only for a state update you trigger yourself\nact(() => result.current.increment())",
+      "checklist": [
+        "Call render(), fireEvent and renderHook() without an outer act().",
+        "Use findBy*/waitFor for async updates instead of act with a sleep.",
+        "Reach for act() only when calling a state setter or dispatch you own.",
+        "Import act from '@testing-library/react', never from react-dom/test-utils.",
+        "The 'not wrapped in act(...)' warning means an update happened outside the test; await the async work instead of wrapping more code in act()."
+      ],
+      "example": "import {act, renderHook} from '@testing-library/react'\n\ntest('increments through the returned setter', () => {\n  const {result} = renderHook(() => useCounter())\n\n  // no act() needed: renderHook already ran inside act\n  expect(result.current.count).toBe(0)\n\n  // manual act only around the state update this test triggers\n  act(() => result.current.increment())\n  expect(result.current.count).toBe(1)\n})",
+      "exampleLang": "tsx",
+      "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
+      "sources": [
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L62-L76",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L177-L195",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L39-L61",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/act-compat.js#L36-L81",
+        "https://testing-library.com/docs/react-testing-library/faq"
+      ]
+    }
+  ]
 }

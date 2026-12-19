@@ -13,6 +13,10 @@ The [npm release metadata](https://registry.npmjs.org/rxjs/7.8.2) records `gitHe
 | RXJS-007 | Document | `lastValueFrom()` behaves like `firstValueFrom()`: a missing source rejects the promise. [Source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/lastValueFrom.ts#L54-L76). |
 | RXJS-008 | Document | Passing an error value instead of a factory is deprecated in RxJS 7 and still works. The rule is advisory. [Source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/throwError.ts#L100-L108). |
 
+| RXJS-009 | Prohibit (blocking) | `rxjs/Rx` is no longer a valid import site ([breaking-changes.md](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/deprecations/breaking-changes.md#L36-L36)) and the 7.8.2 exports map only lists `.`, `./ajax`, `./fetch`, `./operators`, `./testing`, `./webSocket`, `./internal/*` and `./package.json` ([package.json](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/package.json#L17-L68)), so both `import … from 'rxjs/Rx'` and `require('rxjs/Rx')` fail module resolution. |
+| RXJS-010 | Document (advisory) | `ajax()` builds the config and throws `TypeError('url is required')` at subscribe time when no `url` is present ([ajax.ts](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/ajax/ajax.ts#L310-L314)). No upstream spec asserts the message, so the rule is advisory: argument 0 with `present`, which only fires on a zero-argument call. |
+| RXJS-011 | Document (advisory) | Since 7.2 the documented operator import site is `'rxjs'` and `'rxjs/operators'` is deprecated, kept only for a handful of old operators ([importing.md](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/importing.md#L11-L30)). The module is still exported in 7.8.2, so the prohibition is advisory: any import from `rxjs/operators`. |
+
 ### Scope and examples
 
 The snippets use named imports from `rxjs`. `readValue()` stands in for an opaque application value, and `condition` for an unknown boolean.
@@ -36,3 +40,27 @@ The snippets use named imports from `rxjs`. `readValue()` stands in for an opaqu
 | `elementAt` negative index | The operator rejects a negative index, but the selector contract cannot compare a number against zero. [Source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/elementAt.ts#L62-L65). |
 | `take()` and `takeLast()` | The v7 migration guide says a missing count throws, but the 7.8.2 implementation treats it as an empty or full buffer instead. Re-check before adding a rule. |
 | Operator function arguments | `map`, `filter`, `switchMap`, `mergeMap`, `reduce` and similar operators accept a missing function and fail only when a value arrives. The engine needs per-emission evidence to separate them from valid calls. |
+
+## Best practices coverage
+
+The 24 best-practice entries (`RXJS-BP-001..024`) cover the five topics listed in
+README.md; every entry cites pinned `docs_app/content/**` pages (or `src/**`
+sources) that exist in the checkout. Import-site, deprecation and cancellation
+claims additionally point at the 6-to-7 change summary and the deprecation guides
+that ship with the repository.
+
+## Additional engine gaps (new rules)
+
+| Contract | Why the current engine cannot check it | Pinned source |
+| --- | --- | --- |
+| `fromEvent(target, eventName)` invalid target | The target must be a DOM target, Node emitter, jQuery-like object or array-like; the check inspects `addEventListener`/`on`/`addListener` members at runtime and an object literal can legitimately satisfy it. [Runtime throw](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/fromEvent.ts#L285-L290) with [upstream spec](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/spec/observables/fromEvent-spec.ts#L183-L192). | `src/internal/observable/fromEvent.ts` |
+| `from(primitive)` invalid ObservableInput | Strings are valid inputs (iterables), numbers/booleans/null are not; the engine has no "primitive literal" argument test, and a string test would false-positive on valid `from('abc')`. [innerFrom throw](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/observable/innerFrom.ts#L41-L41) and [string source spec](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/spec/observables/from-spec.ts#L207-L230). | `src/internal/observable/innerFrom.ts` |
+| `fromEvent`/`take`/`takeLast` count checks | `take(count)` returns `EMPTY` for `count <= 0` and `takeLast()` has no throw in 7.8.2 even though the v7 migration guide describes runtime errors. No rule is invented. [take source](https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/take.ts#L48-L51). | `src/internal/operators/take.ts` |
+| Deprecated operator provenance (`multicast`, `publish*`, `refCount`, `pluck`, positional `subscribe`) | Deprecation is a `@deprecated` JSDoc marker, not a runtime throw; the engine can only inspect call shapes. Documented as RXJS-BP-021/RXJS-BP-023 and contract rows instead. | `src/index.ts#L156-L193` |
+
+## Skipped (runtime-only / silent / doc-only)
+
+- Scheduler arguments, result selectors and variadic `combineLatest`/`forkJoin` arguments are deprecated but still functional; flagging them would produce advisory noise without a rejection surface (RXJS-BP-024).
+- `Subject` state errors (`ObjectUnsubscribedError` after `unsubscribe()`) depend on runtime state, not on call shape.
+- `TestScheduler` marble-diagram validation errors depend on string contents.
+- `elementAt(negative)` throws `ArgumentOutOfRangeError`, but the value model does not evaluate unary minus literals (see the deferred table above).

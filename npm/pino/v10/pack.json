@@ -1,0 +1,847 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "pino",
+  "dependency": "pino",
+  "version": "10.4.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L329-L343",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L355-L357",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L164-L166",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L237-L259",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/transport.js#L214-L216",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/proto.js#L85-L88",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/levels.js#L218-L227",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/redaction.js#L107-L114",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L413-L421",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L690-L700",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L794-L803",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L404-L416",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L700-L712",
+    "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L714-L726"
+  ],
+  "selectors": [
+    {
+      "feature": "removedPrettyPrintOption",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "prettyPrint"
+          ],
+          "expect": "falsy",
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-001",
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L355-L357",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L794-L803",
+            "requirement": "pino 10 rejects a truthy prettyPrint option: pino({ prettyPrint: true }) throws Error('prettyPrint option is no longer supported, see the pino-pretty package (https://github.com/pinojs/pino-pretty)').",
+            "fix": "Drop prettyPrint and configure the pino-pretty transport instead: pino({ transport: { target: 'pino-pretty' } })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useOnlyCustomLevelsWithoutCustomLevels",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "customLevels"
+          ],
+          "expect": "present",
+          "when": {
+            "field": "useOnlyCustomLevels",
+            "truthy": true
+          },
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-002",
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L164-L164",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L690-L700",
+            "requirement": "pino({ useOnlyCustomLevels: true }) without customLevels throws Error('customLevels is required if useOnlyCustomLevels is set true').",
+            "fix": "Pass customLevels together with useOnlyCustomLevels, and set level to one of the custom level names."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "transportOptionWithDestinationArgument",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "transport"
+          ],
+          "expect": "falsy",
+          "whenArg": {
+            "argument": 1,
+            "present": true
+          },
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-003",
+            "advisory": true,
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L329-L343",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L714-L726",
+            "requirement": "The transport option and a separate destination argument cannot be combined: pino({ transport }, '/log/null') throws 'only one of option.transport or stream can be specified', and passing a stream as the transport option throws 'option.transport do not allow stream'. The destination argument is silently ignored when the transport option is a plain object, so the rule stays advisory.",
+            "fix": "Pass the destination to the transport itself (options.destination) or call pino({ transport }) without a second argument."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedFinalExport",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "final",
+        "default.final"
+      ],
+      "prohibit": {
+        "id": "PINO-004",
+        "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L237-L259",
+        "requirement": "pino.final() no longer exists: pino 10.4.0 exports only destination, transport, multistream, levels, stdSerializers, stdTimeFunctions, symbols, version, default and pino, so pino.final() throws TypeError.",
+        "fix": "Remove pino.final() and flush explicitly: logger.flush(cb) before exit and transport.end() for worker transports."
+      }
+    },
+    {
+      "feature": "removedExtremeExport",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "extreme",
+        "default.extreme"
+      ],
+      "prohibit": {
+        "id": "PINO-005",
+        "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L237-L259",
+        "requirement": "pino.extreme() no longer exists: pino 10.4.0 exports no extreme static, so pino.extreme() throws TypeError.",
+        "fix": "Use the default destination (pino.destination) with asynchronous writing, which is the fast path in pino 10."
+      }
+    },
+    {
+      "feature": "transportTargetAndTargets",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "transport",
+        "default.transport"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "targets"
+          ],
+          "expect": "falsy",
+          "when": {
+            "field": "target",
+            "truthy": true
+          },
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-006",
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/transport.js#L214-L216",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L404-L416",
+            "requirement": "pino.transport({ target, targets }) throws Error('only one of target or targets can be specified').",
+            "fix": "Pass either target (or pipeline) for a single transport, or targets for several; never both."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "transportOptionTargetAndTargets",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "transport.targets"
+          ],
+          "expect": "falsy",
+          "when": {
+            "field": "transport.target",
+            "truthy": true
+          },
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-007",
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/transport.js#L214-L216",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/transport/core.test.js#L700-L712",
+            "requirement": "pino({ transport: { target, targets } }) forwards the transport option to pino.transport() and throws Error('only one of target or targets can be specified').",
+            "fix": "Use transport.target or transport.targets, not both, inside the pino options object."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "childRequiresBindings",
+      "kind": "instance",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "members": [
+        "child"
+      ],
+      "argumentContract": {
+        "member": "child",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "PINO-008",
+          "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/proto.js#L85-L88",
+          "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/basic.test.js#L413-L421",
+          "requirement": "logger.child() without a bindings argument throws Error('missing bindings for child Pino').",
+          "fix": "Pass a bindings object, or an empty object when no bindings are needed: logger.child({ module: 'http' }) or logger.child({})."
+        }
+      }
+    },
+    {
+      "feature": "mixinMustBeFunction",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "mixin"
+          ],
+          "expect": "function",
+          "when": {
+            "field": "mixin",
+            "truthy": true
+          },
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-009",
+            "advisory": true,
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L165-L165",
+            "requirement": "A truthy mixin that is not a function throws Error('Unknown mixin type \"<type>\" - expected \"function\"'). No upstream test asserts this message, so the rule is advisory.",
+            "fix": "Pass a synchronous function that returns a new object, or remove the mixin option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "levelComparisonValue",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "levelComparison"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "function",
+            "oneOf"
+          ],
+          "values": [
+            "ASC",
+            "DESC"
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-010",
+            "advisory": true,
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/levels.js#L218-L227",
+            "requirement": "levelComparison must be 'ASC', 'DESC' or a function, otherwise pino throws Error('Levels comparison should be one of \"ASC\", \"DESC\" or \"function\" type'). No upstream test asserts this message, so the rule is advisory.",
+            "fix": "Pass 'ASC', 'DESC', or a comparator function (current, expected) => boolean, or omit the option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "redactPathsArray",
+      "kind": "call",
+      "from": "pino",
+      "names": [
+        "pino",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "redact.paths"
+          ],
+          "expect": "array",
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "PINO-011",
+            "advisory": true,
+            "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/redaction.js#L107-L114",
+            "test": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/test/browser-redaction.test.js#L101-L110",
+            "requirement": "redact.paths must be an array of path strings; any other value throws Error('pino – redact must contain an array of strings'). The only paired upstream test exercises the browser build, so the rule is advisory.",
+            "fix": "Use redact: ['a.b'] or redact: { paths: ['a.b'], censor: 'x' }; never build the paths from request data."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "PINO-BP-001",
+      "topic": "core",
+      "title": "Create one root logger with pino([options], [destination]) and inject it",
+      "appliesTo": "pino 10.x (Node.js)",
+      "severity": "must",
+      "when": "Bootstrapping a process, worker or framework plugin that needs a logger",
+      "guidance": "pino() takes two optional arguments, an options object and a destination stream. When no options are needed the destination may be passed alone: pino(process.stdout) or pino(pino.destination('./app.log')). Build the logger once per process (or once per Fastify instance) and share it; every extra pino() call allocates its own destination, stringifiers and redaction function and loses the shared level/redaction configuration. Prefer pino.destination over raw fs streams, and never combine a transport option with a second destination argument.",
+      "avoid": "Calling pino() inside request handlers or per log statement, or pino({ transport: ... }, '/path').",
+      "prefer": "Export one configured logger from a small module: export const logger = pino({ name: 'api', level: ... })",
+      "checklist": [
+        "Exactly one root logger per process or framework instance",
+        "Options object first, destination (or a second options-free call) second",
+        "Destination created with pino.destination or a transport, not a raw fs stream",
+        "Logger injected rather than re-created inside functions"
+      ],
+      "example": "// logger.ts\nimport pino from 'pino';\n\nexport const logger = pino(\n  { name: 'orders-api', level: process.env.LOG_LEVEL ?? 'info' },\n  pino.destination({ dest: process.env.LOG_FILE ?? '/dev/stdout', sync: false }),\n);\n\n// handler.ts\nimport { logger } from './logger';\nexport function handler(req: Request) {\n  logger.info({ requestId: req.id }, 'handling request');\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L45-L51",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L639-L681",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L329-L343"
+      ]
+    },
+    {
+      "id": "PINO-BP-002",
+      "topic": "core",
+      "title": "Control verbosity with level, the logger.level setter and isLevelEnabled",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Deciding which messages each environment emits, or guarding expensive log payloads",
+      "guidance": "level defaults to 'info' and accepts fatal, error, warn, info, debug, trace or silent. Disabled levels cost nothing, so the gate is the cheapest way to cut logging overhead in production. Change verbosity at runtime through the logger.level setter (children start at the parent's level at creation time and can then be changed independently) and wrap expensive payload construction in logger.isLevelEnabled('debug') instead of computing objects that are thrown away. Custom levels replace the built-in name list only when declared through customLevels.",
+      "avoid": "Building large objects for a disabled level, or leaving level at 'debug'/'trace' in production.",
+      "prefer": "if (logger.isLevelEnabled('debug')) logger.debug({ payload: serialize(body) }, 'inbound body')",
+      "checklist": [
+        "Level chosen from environment configuration, defaulting to info",
+        "Runtime level changes go through logger.level (or child options.level)",
+        "Expensive payload building guarded by logger.isLevelEnabled(level)",
+        "Custom level names only used after declaring them with customLevels"
+      ],
+      "example": "const logger = pino({ level: process.env.LOG_LEVEL ?? 'info' });\n\n// later, e.g. from a config watcher\nlogger.level = 'debug';\n\nif (logger.isLevelEnabled('debug')) {\n  logger.debug({ body }, 'request body');\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L60-L72",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1110-L1128",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1129-L1154"
+      ]
+    },
+    {
+      "id": "PINO-BP-003",
+      "topic": "core",
+      "title": "Declare custom levels with customLevels, useOnlyCustomLevels and levelComparison together",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "The service needs levels beyond fatal..trace, such as audit, notice or http",
+      "guidance": "customLevels maps level names to numeric values. useOnlyCustomLevels: true removes the built-in levels, so customLevels becomes mandatory (pino throws 'customLevels is required if useOnlyCustomLevels is set true') and level must name one of the custom levels; the docs also warn that useOnlyCustomLevels may not be supported by every downstream transport. levelComparison decides ordering: 'ASC' (default) compares numbers ascending, 'DESC' reverses the order and a comparator function (current, expected) => boolean gives full control. Values are case sensitive; an unknown string throws.",
+      "avoid": "useOnlyCustomLevels: true without customLevels, or levelComparison: 'desc'.",
+      "prefer": "pino({ customLevels: { audit: 45 }, useOnlyCustomLevels: true, level: 'audit' })",
+      "checklist": [
+        "customLevels supplied whenever useOnlyCustomLevels is true",
+        "Initial level names a declared custom level",
+        "levelComparison is 'ASC', 'DESC' or a comparator function",
+        "Custom level definitions also passed to pino.transport when several targets are used"
+      ],
+      "example": "const logger = pino({\n  customLevels: { audit: 45, http: 35 },\n  level: 'info',\n  levelComparison: 'ASC',\n});\nlogger.http({ path }, 'incoming request');\nlogger.audit('config reloaded');",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L99-L135",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/levels.js#L218-L227",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L143-L154"
+      ]
+    },
+    {
+      "id": "PINO-BP-004",
+      "topic": "core",
+      "title": "Log Error objects in the err field so the standard serializer emits type, message and stack",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Logging a caught exception or an unexpected failure",
+      "guidance": "pino's default serializers map contains err: pino.stdSerializers.err (pino-std-serializers), which expands type, message, stack and enumerable properties. Errors can be the first argument (logger.error(err)) or the err property of the merging object (logger.error({ err, requestId }, 'failed')). String concatenation or JSON.stringify loses the stack (JSON.stringify(new Error('x')) is '{}'). Rename the field with the errorKey option or replace the serializer through serializers; the err serializer is also applied to bare Error instances passed to any log method.",
+      "avoid": "logger.error('failed: ' + err.message) and logger.error({ failure: err }).",
+      "prefer": "logger.error({ err, requestId }, 'upstream call failed')",
+      "checklist": [
+        "Errors passed as the first argument or under the err key",
+        "No string interpolation of error messages into the msg field",
+        "errorKey/serializers updated together if the err key is renamed",
+        "Request or trace identifiers added beside the error for correlation"
+      ],
+      "example": "try {\n  await charge(order);\n} catch (err) {\n  logger.error({ err, orderId: order.id }, 'charge failed');\n  throw err;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L847-L865",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L553-L559",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1486-L1492"
+      ]
+    },
+    {
+      "id": "PINO-BP-005",
+      "topic": "core",
+      "title": "Never spread untrusted objects into mergingObject, child bindings or setBindings",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Logging request bodies, query strings, headers or any user-controlled key/value map",
+      "guidance": "Every key of the merging object becomes a top-level field of the JSON record, and the same is true for logger.child() bindings and logger.setBindings(). User-controlled keys can therefore overwrite reserved pino fields (level, time, msg) or application/security fields (userId, tenantId) in downstream consumers. Place untrusted data under an application-owned key (logger.info({ query: sanitized }, 'search')), sanitize or redact it first, and skip logging it at all when it is not necessary.",
+      "avoid": "logger.info(req.query), logger.child(untrustedObject) and logger.setBindings(payload).",
+      "prefer": "logger.child({ requestId }) and logger.info({ untrusted: sanitize(body) }, 'received')",
+      "checklist": [
+        "Untrusted values always nested under a trusted key",
+        "Reserved keys (level, time, msg, pid, hostname) never derivable from input",
+        "Sensitive fields redacted before they reach the logger",
+        "Request-scoped bindings limited to server-generated identifiers"
+      ],
+      "example": "// Avoid\nlogger.info(req.query);\nlogger.child(req.body);\n\n// Prefer\nconst requestLogger = logger.child({ requestId: randomUUID() });\nrequestLogger.info({ search: { q, page } }, 'search request');",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L730-L765",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L946-L981",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/child-loggers.md#L23-L41"
+      ]
+    },
+    {
+      "id": "PINO-BP-006",
+      "topic": "transports-and-v10",
+      "title": "Move log transformation and shipping into a worker-thread transport",
+      "appliesTo": "pino 10.x (Node.js)",
+      "severity": "must",
+      "when": "Logs must be prettified, transformed (syslog, logfmt, OpenTelemetry) or shipped off-box",
+      "guidance": "pino 10 itself only writes NDJSON. Transforming or transmitting belongs in a transport: a module whose default export receives the options object and returns a writable stream (it may be async to surface startup errors). Configure it inline with pino({ transport: { target } }) or create the stream first with pino.transport({...}) and pass it to pino(stream). Because the transport runs in a worker thread it may block without stalling the event loop; pino/file is the exception in the sense that it is pino.destination created inside the worker. Pre-v7 (legacy) transports are a separate, deprecated mechanism.",
+      "avoid": "Formatting or buffering NDJSON in-process through custom destination streams, or keeping the legacy transport API.",
+      "prefer": "pino({ transport: { target: 'pino/file', options: { destination: '/var/log/app.log' } } })",
+      "checklist": [
+        "All non-trivial processing configured as a transport (target/targets/pipeline)",
+        "Transport module exports a default function returning a writable stream",
+        "Async transports awaited (or their stream 'open' event observed) before returning",
+        "No legacy transport dependency added"
+      ],
+      "example": "const transport = pino.transport({\n  targets: [\n    { target: 'pino/file', level: 'info', options: { destination: '/var/log/app.log' } },\n    { target: 'pino-syslog', level: 'error' },\n  ],\n});\nconst logger = pino({ level: 'debug' }, transport);",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L23-L49",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L592-L624",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1293-L1330"
+      ]
+    },
+    {
+      "id": "PINO-BP-007",
+      "topic": "transports-and-v10",
+      "title": "Configure exactly one of target, targets or pipeline and keep transport options cloneable",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Creating a transport stream or setting the transport option",
+      "guidance": "pino.transport() accepts target (single transport), targets (array of transports and/or pipelines, each with its own optional level and options) or pipeline (array of Transform streams), never two of them: pino.transport({ target, targets }) and pino({ transport: { target, targets } }) both throw 'only one of target or targets can be specified'. Transport options are serialized with the structured clone algorithm and re-parsed in the worker, so they may only contain plain data; functions, class instances with methods and circular graphs cannot cross. Intermediate pipeline steps must be Transform streams, not Writable.",
+      "avoid": "transport: { target: 'pino/file', targets: [...] } and passing functions or class instances in options.",
+      "prefer": "transport: { targets: [{ target: 'pino/file', level: 'error', options: { destination: 2 } }] }",
+      "checklist": [
+        "Only one of target, targets, pipeline is present",
+        "Every targets entry declares its own target",
+        "Options contain only structured-cloneable values",
+        "Pipeline steps export Transform streams"
+      ],
+      "example": "pino({\n  transport: {\n    targets: [\n      { target: 'pino/file', options: { destination: 1 } },\n      { level: 'error', target: 'pino/file', options: { destination: 2 } },\n    ],\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/transport.js#L214-L216",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1399-L1413",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L71-L77"
+      ]
+    },
+    {
+      "id": "PINO-BP-008",
+      "topic": "transports-and-v10",
+      "title": "Remember that logger.level gates first and each target level (default info) gates second",
+      "appliesTo": "pino 10.x transports with transport.targets",
+      "severity": "must",
+      "when": "Using transport.targets and expecting debug or trace records in one destination",
+      "guidance": "With a single target or pipeline only logger.level filters. With targets, pino applies logger.level first and then each targets[i].level inside the multistream in the worker; omitting targets[i].level means 'info'. Lower logger.level far enough and set level on every target that must receive lower levels. The top-level level in pino.transport({...}) is not used for filtering, and custom levels must be passed to pino.transport when more than one transport is configured.",
+      "avoid": "pino({ level: 'trace', transport: { targets: [{ target: 'pino-pretty' }] } }) and expecting trace lines in the pretty output.",
+      "prefer": "pino({ level: 'debug', transport: { targets: [{ target: 'pino/file', level: 'debug', options: { destination: 1 } }] } })",
+      "checklist": [
+        "logger.level at or below the lowest wanted level",
+        "Every target that needs low levels declares its own level",
+        "targets[i].level not omitted when info is not wanted",
+        "Custom levels forwarded to pino.transport in multi-target mode"
+      ],
+      "example": "const logger = pino({\n  level: 'debug',\n  transport: {\n    targets: [\n      { target: 'pino/file', level: 'debug', options: { destination: 1 } },\n      { target: 'pino/file', level: 'error', options: { destination: 2 } },\n    ],\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L101-L157",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1399-L1413"
+      ]
+    },
+    {
+      "id": "PINO-BP-009",
+      "topic": "transports-and-v10",
+      "title": "Wait for asynchronous transport startup and flush before the process exits",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Terminating a process, a worker or a serverless invocation that logs through a transport",
+      "guidance": "Transports boot asynchronously, so calling process.exit() before the worker is ready drops every record written before that point. pino registers beforeExit/exit listeners that flush and sync when WeakRef is available, and worker.autoEnd defaults to true, but a hard process.exit() in application code still races the worker. Wait for transport.on('ready') when the first records matter, and when worker.autoEnd is false (or you flush manually) call transport.flush()/transport.end() yourself. logger.flush() is the equivalent for pino.destination({ sync: false }).",
+      "avoid": "logger.info(...); process.exit(0) with a worker transport, or worker: { autoEnd: false } without an explicit end().",
+      "prefer": "const transport = pino.transport({ target: 'pino-pretty' }); const logger = pino(transport); transport.on('ready', () => { logger.info('ready'); });",
+      "checklist": [
+        "No process.exit() before transport readiness is observed",
+        "worker.autoEnd left at true unless shutdown is handled explicitly",
+        "transport.flush()/end() awaited during graceful shutdown",
+        "logger.flush() used for asynchronous pino.destination"
+      ],
+      "example": "const transport = pino.transport({ target: 'pino/file', options: { destination: '/tmp/app.log' } });\nconst logger = pino(transport);\n\ntransport.on('ready', () => logger.info('transport ready'));\n\nasync function shutdown() {\n  await transport.flush();\n  transport.end();\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L506-L528",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1380-L1392",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1084-L1109"
+      ]
+    },
+    {
+      "id": "PINO-BP-010",
+      "topic": "transports-and-v10",
+      "title": "Treat any 'error' event from a transport stream as fatal",
+      "appliesTo": "pino 10.x worker transports",
+      "severity": "must",
+      "when": "A transport runs in production and may fail to open its destination",
+      "guidance": "Worker errors are forwarded by thread-stream to the main thread and re-emitted on the transport stream; pino's documentation states that any 'error' event emitted by the transport must be considered a fatal error and the process must be terminated, because worker errors are not recoverable. Attach a listener that reports to a fallback sink (stderr) and exits non-zero so a broken logging pipeline is loud instead of silently dropping records. Transport options are validated in the worker, so misconfiguration surfaces here rather than at pino() time.",
+      "avoid": "Creating a transport without an error listener, or catching and ignoring transport errors.",
+      "prefer": "transport.on('error', (err) => { process.stderr.write(`pino transport error: ${err}\\n`); process.exit(1); })",
+      "checklist": [
+        "transport.on('error', ...) installed before the first log line",
+        "Handler writes to stderr or another fallback sink",
+        "Process exits non-zero so supervisors restart it",
+        "No retry/recovery logic around transport errors"
+      ],
+      "example": "const transport = pino.transport({ target: 'pino/file', options: { destination: '/missing/dir/app.log' } });\ntransport.on('error', (err) => {\n  console.error('pino transport failed', err);\n  process.exit(1);\n});\nexport const logger = pino(transport);",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1391-L1391",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L1422-L1447"
+      ]
+    },
+    {
+      "id": "PINO-BP-011",
+      "topic": "transports-and-v10",
+      "title": "Choose pino.destination (main thread) or the pino/file transport (worker thread) deliberately",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Writing NDJSON to a file or file descriptor, or rotating log files",
+      "guidance": "pino.destination returns a SonicBoom stream that runs in the main thread; the pino/file transport is the same destination created inside a worker thread. Use pino/file when the write belongs to a transport pipeline and pino.destination when you need in-process control such as dest.reopen() on SIGHUP for log rotation. For pino/file, options.destination defaults to fd 1 (stdout), a numeric string such as '1' is coerced to a file descriptor, append defaults to true and options.mkdir creates the parent directory before opening; without it a missing directory makes the transport throw.",
+      "avoid": "Passing a bare file path to pino() in the expectation that a directory is created, or rotating files without reopening the destination.",
+      "prefer": "pino(pino.destination({ dest: '/var/log/app.log', sync: false })) plus process.on('SIGHUP', () => dest.reopen())",
+      "checklist": [
+        "pino/file used inside transports, pino.destination for main-thread control",
+        "options.mkdir: true when the parent directory may be missing",
+        "options.append set explicitly when truncation is wanted",
+        "SIGHUP (or equivalent) wired to dest.reopen() for rotation"
+      ],
+      "example": "const dest = pino.destination({ dest: '/var/log/app.log', sync: false });\nconst logger = pino(dest);\nprocess.on('SIGHUP', () => dest.reopen());\n\n// worker-thread variant\nconst logger2 = pino({\n  transport: { target: 'pino/file', options: { destination: '/var/log/app.log', mkdir: true } },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L448-L488",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1257-L1292",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/help.md#L51-L74"
+      ]
+    },
+    {
+      "id": "PINO-BP-012",
+      "topic": "transports-and-v10",
+      "title": "Use pino-pretty as a development transport, never the removed prettyPrint option",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Human-readable logs are wanted for local development",
+      "guidance": "The prettyPrint option was removed: pino({ prettyPrint: true }) throws 'prettyPrint option is no longer supported'. Install pino-pretty as a separate dependency and add it as a transport target (target: 'pino-pretty', options: { colorize: true }), ideally only when NODE_ENV is development so production keeps NDJSON. logger.flush() does not flush pino-pretty output because the pretty stream exposes no flush primitive; the formatted tail may not appear before exit.",
+      "avoid": "pino({ prettyPrint: true }) and shipping pino-pretty to production stdout pipelines.",
+      "prefer": "pino({ transport: isDev ? { target: 'pino-pretty', options: { colorize: true } } : undefined })",
+      "checklist": [
+        "pino-pretty installed as an explicit dependency",
+        "Configured through transport.target, gated on an environment flag",
+        "Production keeps NDJSON on a machine-readable destination",
+        "No assumption that logger.flush() drains pretty output"
+      ],
+      "example": "const isDev = process.env.NODE_ENV === 'development';\nexport const logger = pino({\n  level: isDev ? 'debug' : 'info',\n  transport: isDev ? { target: 'pino-pretty', options: { colorize: true } } : undefined,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/pretty.md#L1-L36",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/asynchronous.md#L40-L51",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/tools.js#L355-L357"
+      ]
+    },
+    {
+      "id": "PINO-BP-013",
+      "topic": "redaction-and-serializers",
+      "title": "Declare redaction paths at initialization and never derive them from input",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Passwords, tokens, cookies or PII must be masked before records leave the process",
+      "guidance": "redact takes an array of paths or an object { paths, censor, remove }. censor replaces the value (default '[Redacted]'; a function receives (value, path) and returns the replacement), remove: true deletes the key and value entirely. Paths follow JavaScript dot/bracket notation, are case sensitive and support the asterisk as a whole segment. The redaction documentation is explicit that redact is an initialization-time configuration and that path strings must never originate from user input, because the paths are syntax-checked in a VM context by the redaction library.",
+      "avoid": "redact: pathsFromConfigRequest, or logging sensitive data first and filtering downstream.",
+      "prefer": "pino({ redact: { paths: ['req.headers.authorization', 'user.password', 'headers.cookie'], censor: '[redacted]' } })",
+      "checklist": [
+        "Redaction list is static (environment configuration at most)",
+        "Censor or remove chosen explicitly",
+        "Redaction configured on the root logger (children inherit it unless they override)",
+        "Tests assert that secrets never appear in emitted records"
+      ],
+      "example": "export const logger = pino({\n  redact: {\n    paths: ['req.headers.authorization', 'req.headers.cookie', 'user.password'],\n    censor: '[redacted]',\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L334-L356",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/redaction.md#L124-L130",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/redaction.md#L31-L70"
+      ]
+    },
+    {
+      "id": "PINO-BP-014",
+      "topic": "redaction-and-serializers",
+      "title": "Prefer explicit redaction paths: lookups are case sensitive and wildcards cost more",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Designing or reviewing a redaction list for hot logging paths",
+      "guidance": "Path syntax follows ECMAScript lookups plus three additions: a path may start with bracket notation, the asterisk denotes a wildcard segment (a.b.*, a[*].b) and matching is case sensitive. Hyphenated keys need brackets: path[\"with-hyphen\"]. The docs report about 2% overhead over JSON.stringify for plain paths but a non-trivial cost for wildcards (50% in their four-keys-two-objects case), so enumerate the concrete keys you need. pino 10 depends on @pinojs/redact even though docs/redaction.md still names fast-redact; the path rules quoted there are what pino documents.",
+      "avoid": "redact: ['*'] or 'body.*' on every logged object, and lower-case paths that never match 'Authorization'.",
+      "prefer": "redact: ['headers.cookie', 'headers[\"x-api-key\"]', 'body.password']",
+      "checklist": [
+        "Concrete keys listed instead of a single global wildcard",
+        "Bracket notation used for hyphenated or spaced keys",
+        "Casing matches the actual payload keys",
+        "Wildcards only where the key names are genuinely dynamic"
+      ],
+      "example": "const logger = pino({\n  redact: ['headers.cookie', 'headers[\"x-api-key\"]', 'users[*].password'],\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/redaction.md#L94-L122",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/redaction.md#L1-L29",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/redaction.js#L1-L11"
+      ]
+    },
+    {
+      "id": "PINO-BP-015",
+      "topic": "redaction-and-serializers",
+      "title": "Make custom serializers total functions that never throw and return JSONifiable data",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Adding serializers for domain objects or replacing pino.stdSerializers",
+      "guidance": "A serializer runs for each top-level property whose key matches the serializer key exactly; the err serializer is additionally applied when the logged value is an Error instance (rename it with errorKey). The docs require that serializers return a JSONifiable object and never throw, because a throw inside a serializer aborts the log call. Serializers also run once against the bindings passed to logger.child(), at child creation time, so a serializer that needs per-call data is the wrong tool: pass the value to the log method instead.",
+      "avoid": "Serializers that call getters which can throw, walk unbounded graphs, or return class instances and functions.",
+      "prefer": "serializers: { user: (u) => ({ id: u.id, plan: u.plan }), err: pino.stdSerializers.err }",
+      "checklist": [
+        "Every serializer wrapped so it cannot throw",
+        "Returned values are plain, JSONifiable and bounded in size",
+        "err serializer kept (or replaced deliberately via serializers.err)",
+        "Per-call values passed to the log method, not through child bindings"
+      ],
+      "example": "const logger = pino({\n  serializers: {\n    err: pino.stdSerializers.err,\n    user: (u) => (u ? { id: u.id, plan: u.plan } : null),\n  },\n});\nlogger.info({ user }, 'signed in');",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L460-L482",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L473-L477",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1486-L1492"
+      ]
+    },
+    {
+      "id": "PINO-BP-016",
+      "topic": "redaction-and-serializers",
+      "title": "Pick a built-in timestamp function once; in-process date formatting is expensive",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Records must carry ISO 8601, Unix seconds or no timestamp instead of epoch milliseconds",
+      "guidance": "timestamp defaults to true (epochTime, milliseconds since the epoch). A function value must synchronously return a partial JSON string such as ',\"time\":1493426328206'. pino.stdTimeFunctions exposes epochTime, unixTime, isoTime, isoTimeNano and nullTime, and timestamp: false removes the field entirely. The API docs caution that formatting time in-process significantly impacts logging performance, so choose the function once at logger creation and prefer the built-in variants over an ad-hoc formatter in hot code paths.",
+      "avoid": "timestamp: () => `,\"time\":\"${new Date().toISOString()}\"` evaluated per record, or reformatting time in a transport when a time function exists.",
+      "prefer": "pino({ timestamp: pino.stdTimeFunctions.isoTime })",
+      "checklist": [
+        "One timestamp strategy chosen at logger creation",
+        "Built-in stdTimeFunctions used for iso/unix/null time",
+        "Custom timestamp functions return the exact partial JSON fragment",
+        "Consumers parse the same time unit across services"
+      ],
+      "example": "const logger = pino({\n  timestamp: pino.stdTimeFunctions.isoTime,\n});\n// {\"level\":30,\"time\":\"2024-05-01T12:00:00.000Z\",\"msg\":\"hello\"}\n\nconst noTime = pino({ timestamp: false });",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L523-L545",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1493-L1509"
+      ]
+    },
+    {
+      "id": "PINO-BP-017",
+      "topic": "redaction-and-serializers",
+      "title": "Use nestedKey when logged objects can contain pino's own field names",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Logging arbitrary domain or third-party objects that may define level, time, msg, pid or hostname",
+      "guidance": "With nestedKey set, every object passed to a log method is emitted under that single key instead of being merged at the root, so pino's reserved fields (level, time, pid, hostname, msg) can never be shadowed and queries can start from a stable path. Since pino 7 the object returned by mixin is nested as well. Choose the key once as part of the log schema and document it for downstream consumers.",
+      "avoid": "logger.info(domainObject) where domainObject may itself define level/msg/time.",
+      "prefer": "pino({ nestedKey: 'payload' }) then logger.info({ orderId }, 'created')",
+      "checklist": [
+        "nestedKey defined when arbitrary objects are logged",
+        "Downstream queries and dashboards use the nested path",
+        "Reserved root fields no longer derived from logged objects",
+        "mixin output accounted for under the same key"
+      ],
+      "example": "const logger = pino({ nestedKey: 'payload' });\nlogger.info({ level: 'debug', orderId: 'o-1' });\n// {\"level\":30,\"time\":...,\"payload\":{\"level\":\"debug\",\"orderId\":\"o-1\"}}",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L560-L584",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L155-L200"
+      ]
+    },
+    {
+      "id": "PINO-BP-018",
+      "topic": "child-loggers-and-performance",
+      "title": "Use child loggers for static request or module context instead of rebuilding objects per call",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Every record from a module, request or tenant must carry the same key/value pair",
+      "guidance": "logger.child(bindings) pins key/value pairs that are serialized once (as the chindings string) and prepended to every later record, so it is cheaper than re-passing the same object to each log call and it is the documented alternative to a mixin for static metadata. Child creation and logging through a child are measured to be as cheap as the parent. Children inherit the parent's stream and its level at creation time; the child's level can then be set independently. Bindings are emitted as top-level fields, and nested children with the same key produce duplicate JSON keys whose last value wins in JSON.parse.",
+      "avoid": "Rebuilding { requestId, userId } in every log call, or relying on duplicate child keys across parsers with non-standard behaviour.",
+      "prefer": "const requestLogger = logger.child({ requestId, userId }); requestLogger.info('loaded');",
+      "checklist": [
+        "Static context pinned with child()",
+        "Child created once per request or module scope",
+        "No expectation that duplicate keys are merged or de-duplicated in the raw line",
+        "trusted keys only in bindings"
+      ],
+      "example": "export const logger = pino();\n\nexport function withRequest(requestId: string, userId: string) {\n  return logger.child({ requestId, userId });\n}\n\nconst log = withRequest('r-1', 'u-9');\nlog.info({ count: 3 }, 'orders loaded');",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/child-loggers.md#L1-L70",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/child-loggers.md#L71-L116",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L932-L945"
+      ]
+    },
+    {
+      "id": "PINO-BP-019",
+      "topic": "child-loggers-and-performance",
+      "title": "Always pass bindings to child() and use its options to override level, redaction or serializers",
+      "appliesTo": "pino 10.x",
+      "severity": "must",
+      "when": "Deriving a logger for a module, request or subsystem",
+      "guidance": "logger.child(bindings, options) requires a bindings object: child() with no argument throws 'missing bindings for child Pino' (pass {} when there is nothing to bind). The second argument overrides parent options: level, msgPrefix (parent and child prefixes are concatenated), redact (set [] to drop the parent's redaction) and serializers. Binding keys may not use the reserved level and serializers names, and the deprecated bindings.serializers form should be replaced by options.serializers.",
+      "avoid": "logger.child() without arguments, or bindings.serializers.",
+      "prefer": "logger.child({ module: 'billing' }, { level: 'debug', redact: ['amount'] })",
+      "checklist": [
+        "bindings object always supplied ({} when empty)",
+        "Level override placed in options.level",
+        "Redaction overrides understood (options.redact replaces the parent list)",
+        "Reserved keys level and serializers kept out of bindings"
+      ],
+      "example": "const billingLog = logger.child(\n  { module: 'billing' },\n  { level: 'debug', redact: ['card.number'], msgPrefix: '[billing] ' },\n);\nbillingLog.debug({ card: { number: '4242' } }, 'charge attempt');",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L946-L1055",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/lib/proto.js#L85-L88"
+      ]
+    },
+    {
+      "id": "PINO-BP-020",
+      "topic": "child-loggers-and-performance",
+      "title": "Customize record shape with formatters, but keep numeric level when several transport targets are used",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "The log pipeline expects altered level, bindings or log-object shapes",
+      "guidance": "formatters.bindings runs once and shapes the base bindings (pid/hostname); formatters.level receives (label, number) and returns the level representation; formatters.log rewrites each record. They should return JSONifiable objects and never throw. With multiple transport targets pino routes records in the worker using the numeric level field, so formatters.level must not remove, rename or stringify level in that mode: pino either throws or emits PINO_TRANSPORT_MULTI_TARGETS_LEVEL_FORMATTER. Do string labels in a transport or pipeline after routing, and remember timestamp customization still works with multiple targets.",
+      "avoid": "formatters: { level: (label) => ({ severity: label }) } combined with transport.targets.",
+      "prefer": "formatters: { level: (label, number) => ({ level: number, levelLabel: label }) }",
+      "checklist": [
+        "formatters.log returns a JSONifiable object and never throws",
+        "Numeric level preserved when transport.targets has more than one entry",
+        "String labels produced in a transport or pipeline instead",
+        "bindings formatter aligned with the base option"
+      ],
+      "example": "const logger = pino({\n  formatters: {\n    bindings: (b) => ({ pid: b.pid, hostname: b.hostname, env: process.env.NODE_ENV }),\n    level: (label, number) => ({ level: number, levelLabel: label }),\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L406-L458",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/transports.md#L162-L219",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/pino.js#L166-L188"
+      ]
+    },
+    {
+      "id": "PINO-BP-021",
+      "topic": "child-loggers-and-performance",
+      "title": "Keep the default stdout logger on the hot path and choose async or sync destinations deliberately",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "Tuning logging throughput, or deploying to short-lived runtimes such as AWS Lambda",
+      "guidance": "The fastest configuration is usually the default: pino() writing to stdout. Add pino.destination only for files or fd control; its default is asynchronous buffered writing (sonic-boom, sync: false), which means there is not a one-to-one relationship between log calls and writes and the most recent lines can be lost on a crash. Pass sync: true for blocking writes when durability matters, and note the asynchronous docs recommend sync: true for AWS Lambda because buffered logs can be delayed or lost when the runtime freezes.",
+      "avoid": "Using asynchronous file destinations in Lambda, or adding transports and formatters purely for throughput.",
+      "prefer": "pino() for stdout; pino(pino.destination({ dest: '/var/log/app.log', sync: false })) in servers; sync: true in Lambda.",
+      "checklist": [
+        "Default stdout logger used unless a destination is required",
+        "sync: false (default) for long-lived servers",
+        "sync: true in AWS Lambda and similar freeze-after-return runtimes",
+        "Accepted trade-off between buffering and loss on crash documented"
+      ],
+      "example": "const isLambda = Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);\nexport const logger = pino(\n  { level: 'info' },\n  isLambda ? pino.destination({ dest: 1, sync: true }) : undefined,\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/help.md#L338-L350",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/asynchronous.md#L1-L38",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L1257-L1292"
+      ]
+    },
+    {
+      "id": "PINO-BP-022",
+      "topic": "child-loggers-and-performance",
+      "title": "Avoid message conflicts: put the message in the message argument and reshape arguments with hooks",
+      "appliesTo": "pino 10.x",
+      "severity": "should",
+      "when": "A merging object already contains a msg key, or the codebase needs a compatibility argument order",
+      "guidance": "Logging methods read ([mergingObject], [message], [...interpolationValues]). When a merging object carries msg, the message argument wins and the object's msg string is lost: pino's help shows logger.info({ msg: 'a message' }, 'another message') ending up with only 'another message'. Use the message argument (optionally with printf-style interpolation values) or install the hooks.logMethod hook to rename or reorder arguments before pino processes them; hooks.streamWrite lets you rewrite the final stringified JSON. Hooks must be synchronous.",
+      "avoid": "logger.info({ msg: 'inner' }, 'outer') expecting both strings, or mutating arguments in a wrapper instead of a hook.",
+      "prefer": "logger.info({ detail: 'inner' }, 'outer message') or a logMethod hook that renames msg -> originalMsg.",
+      "checklist": [
+        "Message passed as the string argument, never as msg in the object",
+        "hooks.logMethod used when argument order must be normalized",
+        "method.apply(this, newArgs) called inside logMethod",
+        "hooks.streamWrite only touched for string-level rewrites"
+      ],
+      "example": "const logger = pino({\n  hooks: {\n    logMethod(inputArgs, method) {\n      const [first] = inputArgs;\n      if (inputArgs.length === 2 && first?.msg) first.originalMsg = first.msg;\n      return method.apply(this, inputArgs);\n    },\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/help.md#L307-L337",
+      "sources": [
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L357-L405",
+        "https://github.com/pinojs/pino/blob/b29dbe97820630e7128e464c50263b427965ec99/docs/api.md#L727-L765"
+      ]
+    }
+  ]
+}

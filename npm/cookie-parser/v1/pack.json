@@ -7,7 +7,12 @@
   "requires": {},
   "evidence": [
     "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L103-L104",
-    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L164"
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L164",
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/package.json#L36-L38",
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L39-L73",
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L129-L181",
+    "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L25-L52",
+    "https://expressjs.com/en/resources/middleware/cookie-parser.html"
   ],
   "selectors": [
     {
@@ -43,6 +48,274 @@
           "fix": "Pass an object of parsed cookies, for example signedCookies(req.cookies, secret)."
         }
       }
+    },
+    {
+      "feature": "signedCookieSecretArgument",
+      "kind": "call",
+      "from": "cookie-parser",
+      "names": [
+        "signedCookie",
+        "default.signedCookie"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "COOKIE-PARSER-004",
+          "advisory": true,
+          "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L129-L151",
+          "requirement": "signedCookie(str, secret) needs the signing secret to unsign anything: without it the secret list is empty, the loop never runs and every `s:` cookie is reported as a signature failure (false).",
+          "fix": "Pass the same secret (string or array) used to sign the cookie, for example signedCookie(req.cookies.session, process.env.COOKIE_SECRET)."
+        }
+      }
+    },
+    {
+      "feature": "signedCookiesSecretArgument",
+      "kind": "call",
+      "from": "cookie-parser",
+      "names": [
+        "signedCookies",
+        "default.signedCookies"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "COOKIE-PARSER-005",
+          "advisory": true,
+          "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L181",
+          "requirement": "signedCookies(cookies, secret) silently returns an empty object when the secret is omitted: signedCookie(val, undefined) never matches, so no key is moved into the returned object and none is deleted from the input.",
+          "fix": "Pass the secret as the second argument, for example signedCookies(req.cookies, process.env.COOKIE_SECRET)."
+        }
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=0.8.0",
+          "rule": {
+            "id": "COOKIE-PARSER-003",
+            "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/package.json#L36-L38",
+            "requirement": "The consumer Node.js engine declaration must overlap the range cookie-parser 1.4.7 supports (engines.node \">= 0.8.0\").",
+            "fix": "Declare a Node.js version in engines.node that intersects \">= 0.8.0\"."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "COOKIE-PARSER-BP-001",
+      "topic": "core",
+      "title": "Pass a secret when the app needs req.signedCookies",
+      "appliesTo": "cookie-parser 1.4.7 middleware",
+      "severity": "must",
+      "when": "Reading signed cookies from a request",
+      "guidance": "The middleware always populates req.cookies. req.signedCookies is only populated when a secret was passed to the factory: without one the code skips signedCookies() entirely and req.signedCookies stays an empty, prototype-less object while the signed value keeps its `s:` prefix inside req.cookies. A signed cookie is a cookie whose value starts with `s:`; with a secret, the middleware unsigns and validates it and moves the pair from req.cookies into req.signedCookies.",
+      "avoid": "app.use(cookieParser()) on an app that reads req.signedCookies.session",
+      "prefer": "app.use(cookieParser(process.env.COOKIE_SECRET))",
+      "checklist": [
+        "Pass the signing secret to cookieParser()",
+        "Read signed values from req.signedCookies, not req.cookies",
+        "Treat a missing signedCookies entry as unauthenticated"
+      ],
+      "example": "app.use(cookieParser(process.env.COOKIE_SECRET));\n\napp.get(\"/me\", (req, res) => {\n  if (!req.signedCookies.session) return res.status(401).end();\n  res.json({ session: req.signedCookies.session });\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L38-L47",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L51-L66"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-002",
+      "topic": "core",
+      "title": "Treat a `false` value in req.signedCookies as a tampered cookie",
+      "appliesTo": "cookie-parser 1.4.7 signed cookie validation",
+      "severity": "must",
+      "when": "A signed cookie fails signature validation",
+      "guidance": "When a signed cookie cannot be validated, cookie-parser stores the boolean false under that key instead of the tampered value. A truthiness check such as `if (req.signedCookies.session)` is therefore the correct guard; a check written as `typeof value !== \"undefined\"` or `key in req.signedCookies` will treat a rejected cookie as present. The boolean is not JSON-parsed (JSONCookie ignores non-strings), so it stays false even for JSON cookies.",
+      "avoid": "\"session\" in req.signedCookies, or comparing the value with a string",
+      "prefer": "if (!req.signedCookies.session) return res.status(401).end()",
+      "checklist": [
+        "Test the signed value for truthiness, not for presence",
+        "Log signature failures without echoing the cookie value",
+        "Rotate the secret if failures spike"
+      ],
+      "example": "const session = req.signedCookies.session;\nif (!session) {\n  // missing or tampered\n  return res.status(401).end();\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L43-L47",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L142-L151",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L83-L93"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-003",
+      "topic": "core",
+      "title": "Rotate signing secrets with an array, newest first",
+      "appliesTo": "cookie-parser 1.4.7 secret argument",
+      "severity": "should",
+      "when": "Rotating the cookie signing secret without logging every user out",
+      "guidance": "secret may be a string or an array. With an array, cookie-parser tries each secret in order and accepts the first one that validates, which is what makes rotation possible: sign with the new secret while old cookies still verify with the previous one. The first element is also published as req.secret for other middleware (for example a session middleware that signs with it), so the newest secret belongs at index 0. A non-array, non-string secret is wrapped into a one-element array, so pass strings.",
+      "avoid": "Replacing the secret in one deploy, or putting the retired secret first",
+      "prefer": "cookieParser([process.env.COOKIE_SECRET, process.env.COOKIE_SECRET_OLD])",
+      "checklist": [
+        "Put the newest secret at index 0",
+        "Keep the previous secret until its cookies expire",
+        "Drop the retired secret in a later deploy"
+      ],
+      "example": "const secrets = [process.env.COOKIE_SECRET, process.env.COOKIE_SECRET_OLD].filter(Boolean);\napp.use(cookieParser(secrets));",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L30-L33",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L39-L42",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L138-L148",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L51-L51"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-004",
+      "topic": "core",
+      "title": "Mount the parser before routes, CSRF and session middleware that read cookies",
+      "appliesTo": "Express middleware order",
+      "severity": "should",
+      "when": "Ordering cookie-parser in the Express middleware stack",
+      "guidance": "cookie-parser is a pure reader: it parses the Cookie header into req.cookies (and req.signedCookies) and calls next() synchronously. Everything downstream that reads those properties - route handlers, CSRF protection, session middleware configured with its own cookie handling - must be mounted after it, otherwise it sees undefined. Mount it once, before the route table, and keep it ahead of anything that rejects requests based on a signed cookie.",
+      "avoid": "app.use(routes) above app.use(cookieParser(secret))",
+      "prefer": "app.use(cookieParser(secret)) right after the body parsers, before routes and CSRF",
+      "checklist": [
+        "Register cookie-parser before the routes",
+        "Register it before CSRF and session middleware that read req.cookies",
+        "Keep the mount in one place in the entry file"
+      ],
+      "example": "app.use(express.json());\napp.use(cookieParser(secret));\napp.use(csrfProtection);\napp.use(routes);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L44-L72",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L86-L95"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-005",
+      "topic": "core",
+      "title": "Mount the parser once: it silently skips requests that already have req.cookies",
+      "appliesTo": "cookie-parser 1.4.7 middleware",
+      "severity": "should",
+      "when": "More than one cookie-parser instance is registered",
+      "guidance": "The middleware begins with `if (req.cookies) return next()`, so a second mount - or a mount placed after anything else that sets req.cookies - does nothing at all, including signing support: the second parser never populates req.signedCookies from its own secret. If two routers need different secrets, mount a single parser with an array of secrets instead of two parsers, and do not let a test helper pre-set req.cookies and then expect the parser to run.",
+      "avoid": "app.use(cookieParser()) followed later by app.use('/api', cookieParser(secret))",
+      "prefer": "One app.use(cookieParser([newSecret, oldSecret])) for the whole app",
+      "checklist": [
+        "Register exactly one cookie-parser mount",
+        "Use a secret array instead of a second parser",
+        "Check test fixtures that assign req.cookies directly"
+      ],
+      "example": "// One mount for the whole app, with every active secret.\napp.use(cookieParser([process.env.COOKIE_SECRET, process.env.COOKIE_SECRET_OLD]));",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L44-L47",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L39-L42"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-006",
+      "topic": "core",
+      "title": "Remember req.cookies and req.signedCookies have no prototype",
+      "appliesTo": "cookie-parser 1.4.7 request properties",
+      "severity": "info",
+      "when": "Calling object helpers on req.cookies or req.signedCookies",
+      "guidance": "Both properties are created with Object.create(null): the middleware assigns prototype-less objects first and only replaces them with cookie.parse output when a Cookie header is present. With no cookie header the request keeps the prototype-less objects, so req.cookies.hasOwnProperty, req.cookies.toString and friends are undefined. Use Object.hasOwn(req.cookies, 'name'), Object.keys(req.cookies) or the `in` operator instead of inherited helpers, and spread the object when a normal object is needed.",
+      "avoid": "req.cookies.hasOwnProperty('session') on a request without cookies",
+      "prefer": "Object.hasOwn(req.cookies, 'session') / Object.keys(req.cookies)",
+      "checklist": [
+        "Use Object.hasOwn or `in` instead of .hasOwnProperty",
+        "Do not assume req.cookies is an Object.prototype instance",
+        "Spread into a new object before handing it to libraries that expect one"
+      ],
+      "example": "const hasSession = Object.hasOwn(req.cookies, \"session\");\nconst names = Object.keys(req.cookies);",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L52-L58",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L60-L60"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-007",
+      "topic": "core",
+      "title": "The second factory argument is cookie.parse options, not signing options",
+      "appliesTo": "cookie-parser 1.4.7 options argument",
+      "severity": "info",
+      "when": "Passing options to cookieParser(secret, options)",
+      "guidance": "options is forwarded verbatim to cookie.parse as its second argument, so it configures decoding of the raw values, not signing: the documented key is `decode`, a function that turns the raw cookie value into the value exposed on req.cookies. Signing is configured only through the first argument. Because the same object is handed to cookie.parse on every request, keep it static and cheap; a decoder must not throw on malformed input.",
+      "avoid": "cookieParser(secret, { secret, signed: true }) — those are not cookie-parser options",
+      "prefer": "cookieParser(secret, { decode: (value) => decodeURIComponent(value) })",
+      "checklist": [
+        "Use only cookie.parse options in the second argument",
+        "Keep the decoder pure and non-throwing",
+        "Configure signing through the first argument"
+      ],
+      "example": "app.use(cookieParser(process.env.COOKIE_SECRET, { decode: decodeURIComponent }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L34-L36",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L39-L39",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L60-L60"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-008",
+      "topic": "core",
+      "title": "cookie-parser only unsigns and validates — signing happens when the cookie is set",
+      "appliesTo": "cookie-parser 1.4.7 responsibilities",
+      "severity": "info",
+      "when": "Designing a signed-cookie flow",
+      "guidance": "The middleware never writes headers and never signs anything: it parses the incoming Cookie header, unsigns values that carry the `s:` prefix, validates the signature with cookie-signature and moves them to req.signedCookies. Issuing the signed cookie is the response side's job (for example res.cookie('name', value, { signed: true }) in Express, which uses the same secret). Both sides must share the identical secret value, and any secret rotation must be applied to the signing side first so new cookies verify on the reading side.",
+      "avoid": "Expecting cookie-parser to sign an outgoing value, or signing with a different secret",
+      "prefer": "Express res.cookie(..., { signed: true }) with the same secret cookieParser() receives",
+      "checklist": [
+        "Sign with the same secret the parser is configured with",
+        "Rotate on the signing side before removing an old secret",
+        "Check the cookie value starts with s: when debugging"
+      ],
+      "example": "res.cookie(\"session\", sessionId, { signed: true, httpOnly: true, sameSite: \"lax\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L43-L47",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L62-L66",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L129-L151"
+      ]
+    },
+    {
+      "id": "COOKIE-PARSER-BP-009",
+      "topic": "core",
+      "title": "JSON cookies are parsed, not protected — never store secrets or trust them",
+      "appliesTo": "cookie-parser 1.4.7 JSON cookies",
+      "severity": "must",
+      "when": "A cookie value is prefixed with j:",
+      "guidance": "Values prefixed with `j:` are passed through JSON.parse and the result replaces the raw string on req.cookies (and on req.signedCookies when the cookie is signed). A `j:` cookie that is not signed is plain client-controlled data: anyone can set it and it will be parsed into whatever JSON they send. If JSONCookie cannot parse the payload it returns undefined and cookie-parser leaves the original string in place, so a malformed cookie shows up as a string rather than as an error. Never store a secret or a server-trusted decision in an unsigned cookie.",
+      "avoid": "Trusting req.cookies.prefs because it arrived as an object",
+      "prefer": "Signed cookies (read from req.signedCookies) for anything the server must trust",
+      "checklist": [
+        "Read trusted JSON cookies from req.signedCookies",
+        "Accept that the parsed value can be a string when parsing failed",
+        "Validate the parsed shape before using it"
+      ],
+      "example": "const prefs = req.signedCookies.prefs;\nif (!prefs || typeof prefs !== \"object\") return res.status(400).end();",
+      "exampleLang": "ts",
+      "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L49-L52",
+      "sources": [
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L83-L93",
+        "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L103-L118"
+      ]
     }
   ]
 }

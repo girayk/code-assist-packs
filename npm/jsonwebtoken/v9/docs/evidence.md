@@ -19,6 +19,10 @@ The [npm release metadata](https://registry.npmjs.org/jsonwebtoken/9.0.3) report
 | JWT-013 | Test | `verify()` rejects a truthy non-number `clockTimestamp` (`clockTimestamp must be a number`); numbers and falsy placeholders (`0`, `false`, `''`, `null`) are accepted. The field-level `anyOf` (number ∪ oneOf[false, ''] with allowMissing/allowNull) matches that truthiness-gated surface exactly. [Source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L45-L47) and [upstream test](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/verify.tests.js#L240-L248). |
 | JWT-014 | Document (advisory) | `verify()` requires `allowInvalidAsymmetricKeyTypes` to be a boolean when present (`null` is rejected, `undefined` accepted); no paired rejection test, so advisory. [Source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L53-L55). |
 
+| JWT-015 | Test | `sign()` validates every option through `sign_options_schema`; `header` is checked with `isPlainObject` and reports `"header" must be an object`. The upstream test asserts the throw for `{ header: 'foo' }` and accepts `{ header: {} }`. [Source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L24-L24), [validator](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L42-L58) and [upstream test](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/schema.tests.js#L39-L44). |
+| JWT-016 | Document (advisory) | When `options.algorithms` is supplied, `verify()` matches the token algorithm with `options.algorithms.indexOf(alg)`. A string such as `'HS256,RS256'` is therefore substring-matched (`'RS256'` passes), silently widening the allow-list. No upstream test rejects the string form because nothing throws, so the rule is advisory: `checks` on argument 2 field `algorithms` with `expect: "array"` and `allowMissing: true`. [Source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L144-L146) and [default derivation](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L132-L142). |
+| JWT-017 | Document (advisory) | The `nbf` and `exp` validation blocks are skipped entirely when `options.ignoreNotBefore` or `options.ignoreExpiration` is truthy. The library keeps the options for legitimate inspection use cases and no upstream test rejects them, so the rule is advisory: `checks` on argument 2 fields `ignoreExpiration` and `ignoreNotBefore` with `expect: "falsy"`. [Source](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L176-L189) and [README options](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L155-L156). |
+
 ### Scope and examples
 
 The snippets use default and named imports from `jsonwebtoken`. `readValue()` stands in for an opaque application value.
@@ -58,3 +62,28 @@ The snippets use default and named imports from `jsonwebtoken`. `readValue()` st
 - `decode(token, options)`: returns `null` on a bad token, never throws; no options schema.
 - `JsonWebTokenError`/`TokenExpiredError`/`NotBeforeError`: plain error constructors, no consumer argument contract.
 - `header.alg` override vs `options.algorithm`: the override silently wins; no mismatch rejection exists, so no rule is invented.
+
+## Additional smoke coverage for JWT-015..017
+
+| Rule | Invalid input | Valid neighbours | Unresolved / edge input |
+| --- | --- | --- | --- |
+| JWT-015 | `sign({ a: 1 }, secret, { header: 'foo' })`; `{ header: null }`; `{ header: [] }` | `{ header: { kid: 'k' } }`; `sign(p, secret)`; the callback overload `sign(p, secret, cb)` | `sign(p, secret, opts)` |
+| JWT-016 | `verify(token, secret, { algorithms: 'HS256' })` | `{ algorithms: ['HS256'] }`; option omitted | `{ algorithms: algs }` |
+| JWT-017 | `{ ignoreExpiration: true }`; `{ ignoreNotBefore: true }` | `{ ignoreExpiration: false }`; `{ clockTolerance: 30 }` | `{ ignoreExpiration: flag }` |
+
+Existing rules re-checked after the append: `sign(undefined, secret)` (JWT-001), `{ algorithm: 'foo' }` (JWT-008), `{ noTimestamp: 10 }` (JWT-011), `verify('', secret)` (JWT-003) and the `sign(p, null, { algorithm: 'none' })` exemption still produce their original findings only.
+
+## Best practices coverage
+
+The 15 best-practice entries (`JWT-BP-001..015`) cover the three topics listed in README.md. Security claims cite the README option/error sections, the 9.0.0 breaking-change and CVE list in `CHANGELOG.md`, and the runtime guard lines in `sign.js` / `verify.js`.
+
+## Additional engine gaps (audited, not expressed as rules)
+
+| Contract | Why the current engine cannot check it | Pinned source |
+| --- | --- | --- |
+| `sign(payload, key, options)` rejects a non-plain-object `options` | The same parameter position accepts the callback (`sign(p, k, cb)`), so a `plainObject` test would false-positive on the documented async overload. | [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L42-L45) · [test](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L25-L29) |
+| `verify(token, getKey)` without a callback throws `verify must be called asynchronous…` | The check depends on the key argument being a function while neither argument 2 nor argument 3 is a callback; `whenArg` supports a single condition and `notFunction` has no `allowNull`, so a rule would false-positive on `verify(token, secret, null)`. | [verify.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L88-L91) |
+| `encoding`, `issuer`, `subject`, `jwtid`, `keyid` must be strings (empty string accepted) | The engine has no "must be a string, empty allowed" field test; `nonEmptyString` would flag the valid `''` value. | [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L25-L30) |
+| `expiresIn`/`notBefore` timespan strings and `maxAge` timespan strings | Validity depends on parsing the string with `ms`, not on its type. | [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L20-L21) · [verify.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L242-L245) |
+| Payload `exp`/`nbf`/`iat` must be numbers and conflict with `expiresIn`/`notBefore` | Requires inspecting argument 0 fields together with argument 2 fields (cross-argument context). | [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L36-L40) · [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L162-L168) |
+| `header.alg` overrides `options.algorithm` | The override is never validated against `SUPPORTED_ALGS` and is silent; documented as a best-practice warning (JWT-BP-014). | [sign.js](https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L97-L101) |

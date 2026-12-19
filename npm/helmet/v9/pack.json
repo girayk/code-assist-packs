@@ -1,0 +1,951 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "helmet",
+  "dependency": "helmet",
+  "version": "9.0.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/package.json#L31-L33",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L352-L358",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L186-L190",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L214-L225",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L27-L52",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L88-L97",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L3-L14",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L77-L80",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L130-L210",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L13-L22",
+    "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/referrer-policy/index.ts#L17-L56",
+    "https://helmetjs.github.io"
+  ],
+  "selectors": [
+    {
+      "feature": "helmetOptionsObject",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "default"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "HELMET-002",
+          "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L352-L358",
+          "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L88-L97",
+          "requirement": "helmet() accepts an options object or nothing at all; any other first argument (for example the request object produced by `app.use(helmet)` without calling the factory) throws inside helmet().",
+          "fix": "Call the factory: app.use(helmet()) or app.use(helmet({ ...options })). Never pass the helmet reference itself to app.use."
+        }
+      }
+    },
+    {
+      "feature": "expectCtMiddleware",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "expectCt",
+        "default.expectCt"
+      ],
+      "prohibit": {
+        "id": "HELMET-003",
+        "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L77-L80",
+        "requirement": "Helmet 9 no longer ships Expect-CT (removed in 7.0.0), so helmet.expectCt is undefined and calling it throws at startup.",
+        "fix": "Remove helmet.expectCt. Install the stand-alone expect-ct package if you still need the header, or drop Expect-CT entirely."
+      }
+    },
+    {
+      "feature": "featurePolicyMiddleware",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "featurePolicy",
+        "default.featurePolicy"
+      ],
+      "prohibit": {
+        "id": "HELMET-004",
+        "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L300-L303",
+        "requirement": "Helmet 9 no longer ships Feature-Policy (removed in 4.0.0 together with hpkp and noCache), so helmet.featurePolicy is undefined and calling it throws at startup.",
+        "fix": "Remove helmet.featurePolicy and use Content-Security-Policy directives, or install the stand-alone feature-policy package."
+      }
+    },
+    {
+      "feature": "helmetConflictingOptionPairs",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "strictTransportSecurity",
+            "hsts"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-005",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L186-L190",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `strictTransportSecurity` and its legacy alias `hsts` are present in the same options object.",
+            "fix": "Pass only the header-named option `strictTransportSecurity` and delete the legacy alias `hsts`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xContentTypeOptions",
+            "noSniff"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-006",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L205-L209",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xContentTypeOptions` and its legacy alias `noSniff` are present in the same options object.",
+            "fix": "Pass only the header-named option `xContentTypeOptions` and delete the legacy alias `noSniff`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xDnsPrefetchControl",
+            "dnsPrefetchControl"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-007",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L227-L231",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xDnsPrefetchControl` and its legacy alias `dnsPrefetchControl` are present in the same options object.",
+            "fix": "Pass only the header-named option `xDnsPrefetchControl` and delete the legacy alias `dnsPrefetchControl`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xDownloadOptions",
+            "ieNoOpen"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-008",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L246-L250",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xDownloadOptions` and its legacy alias `ieNoOpen` are present in the same options object.",
+            "fix": "Pass only the header-named option `xDownloadOptions` and delete the legacy alias `ieNoOpen`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xFrameOptions",
+            "frameguard"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-009",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L266-L270",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xFrameOptions` and its legacy alias `frameguard` are present in the same options object.",
+            "fix": "Pass only the header-named option `xFrameOptions` and delete the legacy alias `frameguard`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xPermittedCrossDomainPolicies",
+            "permittedCrossDomainPolicies"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-010",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L284-L291",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xPermittedCrossDomainPolicies` and its legacy alias `permittedCrossDomainPolicies` are present in the same options object.",
+            "fix": "Pass only the header-named option `xPermittedCrossDomainPolicies` and delete the legacy alias `permittedCrossDomainPolicies`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xPoweredBy",
+            "hidePoweredBy"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-011",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L309-L313",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xPoweredBy` and its legacy alias `hidePoweredBy` are present in the same options object.",
+            "fix": "Pass only the header-named option `xPoweredBy` and delete the legacy alias `hidePoweredBy`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xXssProtection",
+            "xssFilter"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "HELMET-012",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L329-L333",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L327-L371",
+            "requirement": "Helmet 9 throws when both `xXssProtection` and its legacy alias `xssFilter` are present in the same options object.",
+            "fix": "Pass only the header-named option `xXssProtection` and delete the legacy alias `xssFilter`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "helmetOptionlessMiddlewareOptions",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "xPoweredBy"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-013",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L314-L327",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+            "requirement": "The X-Powered-By middleware in Helmet 9 takes no options: `xPoweredBy` must be true or false (or omitted). An object or null is accepted by neither the types nor the runtime and throws \"X-Powered-By does not take options.\"",
+            "fix": "Use `xPoweredBy: true` to set the default header, `xPoweredBy: false` to omit it, or delete the key."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xDownloadOptions"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-014",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L251-L264",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+            "requirement": "The X-Download-Options middleware in Helmet 9 takes no options: `xDownloadOptions` must be true or false (or omitted). An object or null is accepted by neither the types nor the runtime and throws \"X-Download-Options does not take options.\"",
+            "fix": "Use `xDownloadOptions: true` to set the default header, `xDownloadOptions: false` to omit it, or delete the key."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "originAgentCluster"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-015",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L161-L172",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+            "requirement": "The Origin-Agent-Cluster middleware in Helmet 9 takes no options: `originAgentCluster` must be true or false (or omitted). An object or null is accepted by neither the types nor the runtime and throws \"Origin-Agent-Cluster does not take options.\"",
+            "fix": "Use `originAgentCluster: true` to set the default header, `originAgentCluster: false` to omit it, or delete the key."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xContentTypeOptions"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-016",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L210-L225",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+            "requirement": "The X-Content-Type-Options middleware in Helmet 9 takes no options: `xContentTypeOptions` must be true or false (or omitted). An object or null is accepted by neither the types nor the runtime and throws \"X-Content-Type-Options does not take options.\"",
+            "fix": "Use `xContentTypeOptions: true` to set the default header, `xContentTypeOptions: false` to omit it, or delete the key."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "xXssProtection"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-017",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L334-L347",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L99-L157",
+            "requirement": "The X-XSS-Protection middleware in Helmet 9 takes no options: `xXssProtection` must be true or false (or omitted). An object or null is accepted by neither the types nor the runtime and throws \"X-XSS-Protection does not take options.\"",
+            "fix": "Use `xXssProtection: true` to set the default header, `xXssProtection: false` to omit it, or delete the key."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "strictTransportSecurityOptions",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "strictTransportSecurity",
+        "hsts",
+        "default.strictTransportSecurity",
+        "default.hsts"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "maxAge"
+          ],
+          "expect": "number",
+          "min": 0,
+          "max": 3153600000,
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-018",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L13-L22",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/strict-transport-security.test.ts#L68-L109",
+            "requirement": "Strict-Transport-Security maxAge must be a finite number between 0 and 3153600000 seconds (36500 days in Helmet 9). Negative values, Infinity, NaN and non-numbers throw at mount time; fractional values are accepted and floored.",
+            "fix": "Pass maxAge in seconds, for example { maxAge: 31536000 } for one year, and keep it at or below 3153600000."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "maxage"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "HELMET-019",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L27-L31",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/strict-transport-security.test.ts#L90-L93",
+            "requirement": "Strict-Transport-Security throws on the misspelled property `maxage`. The option is `maxAge`.",
+            "fix": "Rename `maxage` to `maxAge`."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "includeSubdomains"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "HELMET-020",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L32-L36",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/strict-transport-security.test.ts#L95-L97",
+            "requirement": "Strict-Transport-Security throws on the misspelled property `includeSubdomains`. The option is `includeSubDomains` with an uppercase D.",
+            "fix": "Rename `includeSubdomains` to `includeSubDomains`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "referrerPolicyTokens",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "referrerPolicy",
+        "default.referrerPolicy"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "policy"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "no-referrer",
+            "no-referrer-when-downgrade",
+            "same-origin",
+            "origin",
+            "strict-origin",
+            "origin-when-cross-origin",
+            "strict-origin-when-cross-origin",
+            "unsafe-url"
+          ],
+          "allowArray": true,
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-021",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/referrer-policy/index.ts#L17-L45",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/referrer-policy.test.ts#L52-L80",
+            "requirement": "Referrer-Policy `policy` must be one of the eight supported tokens, or a non-empty array of them. An unknown token, an empty string, an empty array or a non-string throws when the middleware is mounted.",
+            "fix": "Use one of no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin or unsafe-url."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "crossOriginEmbedderPolicyPolicyValue",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "crossOriginEmbedderPolicy",
+        "default.crossOriginEmbedderPolicy"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "policy"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "require-corp",
+            "credentialless",
+            "unsafe-none"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-022",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/cross-origin-embedder-policy/index.ts#L7-L22",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/cross-origin-embedder-policy.test.ts#L36-L55",
+            "requirement": "The Cross-Origin-Embedder-Policy middleware only supports require-corp, credentialless, unsafe-none; any other value throws \"Cross-Origin-Embedder-Policy does not support ...\" when it is constructed.",
+            "fix": "Set `policy` to one of: require-corp, credentialless, unsafe-none."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "crossOriginOpenerPolicyPolicyValue",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "crossOriginOpenerPolicy",
+        "default.crossOriginOpenerPolicy"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "policy"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "same-origin",
+            "same-origin-allow-popups",
+            "noopener-allow-popups",
+            "unsafe-none"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-023",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/cross-origin-opener-policy/index.ts#L11-L27",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/cross-origin-opener-policy.test.ts#L34-L50",
+            "requirement": "The Cross-Origin-Opener-Policy middleware only supports same-origin, same-origin-allow-popups, noopener-allow-popups, unsafe-none; any other value throws \"Cross-Origin-Opener-Policy does not support ...\" when it is constructed.",
+            "fix": "Set `policy` to one of: same-origin, same-origin-allow-popups, noopener-allow-popups, unsafe-none."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "crossOriginResourcePolicyPolicyValue",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "crossOriginResourcePolicy",
+        "default.crossOriginResourcePolicy"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "policy"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "same-origin",
+            "same-site",
+            "cross-origin"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-024",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/cross-origin-resource-policy/index.ts#L7-L18",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/cross-origin-resource-policy.test.ts#L32-L49",
+            "requirement": "The Cross-Origin-Resource-Policy middleware only supports same-origin, same-site, cross-origin; any other value throws \"Cross-Origin-Resource-Policy does not support ...\" when it is constructed.",
+            "fix": "Set `policy` to one of: same-origin, same-site, cross-origin."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "xPermittedCrossDomainPoliciesPolicyValue",
+      "kind": "call",
+      "from": "helmet",
+      "names": [
+        "xPermittedCrossDomainPolicies",
+        "default.xPermittedCrossDomainPolicies"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "permittedPolicies"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "none",
+            "master-only",
+            "by-content-type",
+            "all"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "HELMET-025",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-permitted-cross-domain-policies/index.ts#L7-L23",
+            "test": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/x-permitted-cross-domain-policies.test.ts#L37-L55",
+            "requirement": "The X-Permitted-Cross-Domain-Policies middleware only supports none, master-only, by-content-type, all; any other value throws \"X-Permitted-Cross-Domain-Policies does not support ...\" when it is constructed.",
+            "fix": "Set `permittedPolicies` to one of: none, master-only, by-content-type, all."
+          }
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.0.0",
+          "rule": {
+            "id": "HELMET-001",
+            "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/package.json#L31-L33",
+            "requirement": "The consumer Node.js engine declaration must overlap the range helmet 9.0.0 supports (engines.node \">=22.0.0\").",
+            "fix": "Declare Node.js 22 or newer in engines.node, or stay on helmet 8.x until the runtime is upgraded."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "HELMET-BP-001",
+      "topic": "core",
+      "title": "Mount helmet() once, before routes, and always call the factory",
+      "appliesTo": "Express, Connect and stand-alone Node HTTP servers",
+      "severity": "must",
+      "when": "Registering Helmet on an application entry point",
+      "guidance": "Call the factory and mount the middleware it returns before routes, static handlers and the error handler: app.use(helmet()). With no arguments helmet() enables every middleware that is on by default. Passing the factory itself (app.use(helmet)) hands the request object to helmet(), which throws \"It appears you have done something like `app.use(helmet)`, but it should be `app.use(helmet())`.\" at request time. helmet() with zero arguments is a supported call: the upstream suite asserts identical headers for helmet(), helmet({}) and helmet(Object.create(null)).",
+      "avoid": "app.use(helmet) — the factory is invoked with the incoming request",
+      "prefer": "app.use(helmet()) at the top of the middleware chain",
+      "checklist": [
+        "Pass the result of the call, never the helmet reference",
+        "Mount before routes, static files and error handlers",
+        "Keep one helmet() mount per app unless a route needs its own policy",
+        "Read the response headers in a test rather than trusting the order"
+      ],
+      "example": "import express from \"express\";\nimport helmet from \"helmet\";\n\nconst app = express();\n\napp.use(helmet()); // not app.use(helmet)\napp.get(\"/health\", (_req, res) => res.json({ ok: true }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L5-L15",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L353-L358",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L49-L52"
+      ]
+    },
+    {
+      "id": "HELMET-BP-002",
+      "topic": "core",
+      "title": "Spell every option once: header-named option or legacy alias, never both",
+      "appliesTo": "helmet 9 options object",
+      "severity": "must",
+      "when": "Configuring individual headers in helmet({ ... })",
+      "guidance": "Helmet 6.2 introduced header-named exports and options: strictTransportSecurity, xContentTypeOptions, xDnsPrefetchControl, xDownloadOptions, xFrameOptions, xPermittedCrossDomainPolicies, xPoweredBy and xXssProtection. The older names (hsts, noSniff, dnsPrefetchControl, ieNoOpen, frameguard, permittedCrossDomainPolicies, hidePoweredBy, xssFilter) still exist in 9.0.0 as aliases of the same functions, so they are not a migration error by themselves. What is an error is supplying both spellings for one header: helmet() throws \"... option was specified twice. Remove the `hsts` option to fix this error.\" while the middleware function is being built.",
+      "avoid": "helmet({ strictTransportSecurity: true, hsts: true }) — one header, two names",
+      "prefer": "One key per header, using the header-named option",
+      "checklist": [
+        "Use strictTransportSecurity, xFrameOptions, xPoweredBy, xContentTypeOptions in new code",
+        "Search the options object for legacy aliases before adding a header-named key",
+        "When migrating, rename the key and delete the alias in the same change"
+      ],
+      "example": "app.use(\n  helmet({\n    strictTransportSecurity: { maxAge: 31536000 },\n    // delete the legacy \"hsts\" key — keeping both throws\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L403-L411",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L186-L190",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L295-L325"
+      ]
+    },
+    {
+      "id": "HELMET-BP-003",
+      "topic": "core",
+      "title": "Disable a Helmet header with false, never with null or an object",
+      "appliesTo": "helmet 9 options object",
+      "severity": "must",
+      "when": "Turning off or re-enabling one of Helmet's default headers",
+      "guidance": "Every Helmet middleware is switched off with the boolean false and switched on with true. The option-less middlewares (xContentTypeOptions/noSniff, xDownloadOptions/ieNoOpen, xPoweredBy/hidePoweredBy, xXssProtection/xssFilter and originAgentCluster) reject anything else: an object or null produces \"<Header> does not take options. Remove the property to silence this warning.\" at mount time. The upstream suite loops over { xContentTypeOptions: null }, { noSniff: null }, { xPoweredBy: null }, { xXssProtection: null } and the other aliases and asserts each one throws, so null is not a quiet way to disable a header.",
+      "avoid": "helmet({ noSniff: null }) or helmet({ xPoweredBy: { setTo: \"\" } })",
+      "prefer": "helmet({ xContentTypeOptions: false }) / helmet({ xPoweredBy: false })",
+      "checklist": [
+        "Use false to omit a header and true (or no key) for the default",
+        "Reserve objects for middlewares that really take options (CSP, HSTS, Referrer-Policy, frame/opener/resource policy)",
+        "Delete keys instead of passing null from spread configuration"
+      ],
+      "example": "app.use(\n  helmet({\n    xContentTypeOptions: false, // omit X-Content-Type-Options\n    xPoweredBy: false, // keep the framework's X-Powered-By header\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L141-L156",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L214-L225",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L161-L172"
+      ]
+    },
+    {
+      "id": "HELMET-BP-004",
+      "topic": "core",
+      "title": "Keep the default header set and record every opt-out in one place",
+      "appliesTo": "helmet 9 default middleware set",
+      "severity": "should",
+      "when": "Deciding which of Helmet's default headers an application keeps",
+      "guidance": "helmet() with no options enables the whole default set: Content-Security-Policy, Cross-Origin-Opener-Policy (same-origin), Cross-Origin-Resource-Policy (same-origin), Origin-Agent-Cluster (?1), Referrer-Policy (no-referrer), Strict-Transport-Security (max-age=31536000; includeSubDomains), X-Content-Type-Options (nosniff), X-DNS-Prefetch-Control (off), X-Download-Options (noopen), X-Frame-Options (SAMEORIGIN), X-Permitted-Cross-Domain-Policies (none) and X-XSS-Protection (0), plus removal of X-Powered-By. Cross-Origin-Embedder-Policy is the only middleware that is off unless asked for. Each false removes a browser control, so collect the disabled headers in a single, commented options object instead of scattering helmet({...}) calls.",
+      "avoid": "Several helmet({...}) mounts that each disable a different header",
+      "prefer": "One helmet({ ... }) options object with a comment per disabled header",
+      "checklist": [
+        "List the headers the app intentionally removed",
+        "Explain each false next to the option that turns it off",
+        "Re-read the list when a security header is reported missing"
+      ],
+      "example": "export const helmetOptions = {\n  // Reviews still need the app framed by our own admin origin.\n  xFrameOptions: false,\n} satisfies Parameters<typeof helmet>[0];",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L27-L52",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L15-L31",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L71-L75"
+      ]
+    },
+    {
+      "id": "HELMET-BP-005",
+      "topic": "core",
+      "title": "Run Node.js 22 or newer before adopting helmet 9",
+      "appliesTo": "helmet 9.0.0 runtime floor",
+      "severity": "must",
+      "when": "Upgrading a service from helmet 8 to helmet 9",
+      "guidance": "helmet 9.0.0 declares engines.node \">=22.0.0\" and the 9.0.0 changelog lists \"Node 22+ is now required\" as a breaking change; the bundled Content-Security-Policy package 5.0.0 repeats the same floor. Node 18 and 20 are no longer supported, which also means the TypeScript target and the rest of the dependency tree must run on 22+. Raise the service runtime (and its engines.node declaration) first, or stay on helmet 8.x until the runtime upgrade lands.",
+      "avoid": "Upgrading helmet while CI, the container image or engines.node still pins Node 18/20",
+      "prefer": "Node 22+ runtime and engines.node \">=22.0.0\" before helmet 9",
+      "checklist": [
+        "Bump engines.node to >=22.0.0 in the service package.json",
+        "Bump the container base image and CI Node version to 22+",
+        "Upgrade helmet and the runtime in the same release"
+      ],
+      "example": "{\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"dependencies\": {\n    \"helmet\": \"^9.0.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/package.json#L31-L33",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L3-L13"
+      ]
+    },
+    {
+      "id": "HELMET-BP-006",
+      "topic": "csp-and-cross-origin",
+      "title": "Configure Content-Security-Policy by overriding the default directives",
+      "appliesTo": "helmet 9 contentSecurityPolicy option",
+      "severity": "must",
+      "when": "Writing or reviewing a Content-Security-Policy",
+      "guidance": "Pass contentSecurityPolicy: { directives: { ... } }: the entries are merged over Helmet's default policy (default-src 'self', base-uri 'self', font-src 'self' https: data:, form-action 'self', frame-ancestors 'self', img-src 'self' data:, object-src 'none', script-src 'self', script-src-attr 'none', style-src 'self' https: 'unsafe-inline', upgrade-insecure-requests). Directive keys may be written in camelCase (scriptSrc) or kebab-case (script-src); Helmet dashifies them, and two spellings of the same directive throw \"received a duplicate directive\". In helmet 9 a directive value must be a string, an array or a Set of strings/functions — other iterables are no longer accepted. Use null to delete a default directive and [] to emit a bare directive such as upgrade-insecure-requests. Helmet performs very little CSP validation; use a dedicated checker.",
+      "avoid": "Passing a Map iterator, generator or typed array as a directive value in helmet 9",
+      "prefer": "directives: { \"script-src\": [\"'self'\", \"example.com\"], \"style-src\": null }",
+      "checklist": [
+        "Override only the directives the app needs",
+        "Use one spelling per directive (camelCase or kebab-case)",
+        "Use values that are strings, arrays or Sets of strings/functions",
+        "Set a removed directive to null and a bare directive to []"
+      ],
+      "example": "app.use(\n  helmet({\n    contentSecurityPolicy: {\n      directives: {\n        \"script-src\": [\"'self'\", \"example.com\"],\n        \"style-src\": null,\n      },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L180-L188",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L74-L89",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/CHANGELOG.md#L3-L7",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L145-L153"
+      ]
+    },
+    {
+      "id": "HELMET-BP-007",
+      "topic": "csp-and-cross-origin",
+      "title": "Quote CSP keywords, nonces and hashes in directive values",
+      "appliesTo": "helmet 9 contentSecurityPolicy directives",
+      "severity": "must",
+      "when": "Adding 'self', 'none', nonces or hashes to a directive",
+      "guidance": "Helmet throws instead of writing a broken header when a directive value entry should have been quoted: none, self, strict-dynamic, report-sample, inline-speculation-rules, unsafe-inline, unsafe-eval, unsafe-hashes and wasm-unsafe-eval must arrive with their single quotes, and nonce-, sha256-, sha384- and sha512- entries must carry theirs. The error reads \"Content-Security-Policy received an invalid directive value for \\\"script-src\\\". \\\"self\\\" should be quoted\". Since v8 this is a constructor error rather than a warning, so a missing quote stops the process at startup. Values containing a semicolon or a comma are rejected too.",
+      "avoid": "scriptSrc: [\"self\"] or nonce-\" + value without the surrounding quotes",
+      "prefer": "scriptSrc: [\"'self'\", `'nonce-${nonce}'`]",
+      "checklist": [
+        "Wrap keywords and hashes in single quotes inside the JS string",
+        "Build nonces as 'nonce-<value>' with the quotes included",
+        "Keep semicolons and commas out of individual values"
+      ],
+      "example": "app.use(\n  helmet({\n    contentSecurityPolicy: {\n      directives: {\n        scriptSrc: [\"'self'\", `'nonce-${nonce}'`],\n        objectSrc: [\"'none'\"],\n      },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L48-L58",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L103-L117",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L46-L53"
+      ]
+    },
+    {
+      "id": "HELMET-BP-008",
+      "topic": "csp-and-cross-origin",
+      "title": "Remove default directives with null, but never null out default-src",
+      "appliesTo": "helmet 9 contentSecurityPolicy directives",
+      "severity": "must",
+      "when": "Dropping or replacing one of Helmet's default CSP directives",
+      "guidance": "Setting a directive to null deletes it from the merged policy, which is the documented way to switch off a default such as upgrade-insecure-requests in development (\"upgrade-insecure-requests\": isDevelopment ? null : []). Setting default-src to null throws \"Content-Security-Policy needs a default-src but it was set to `null`...\": disabling the fallback directive is a deliberate act that requires helmet.contentSecurityPolicy.dangerouslyDisableDefaultSrc. A policy that ends up with no directives at all also throws, so useDefaults: false must be paired with a directives object, and every non-default policy needs a default-src unless it was explicitly disabled.",
+      "avoid": "\"default-src\": null, or { useDefaults: false } with no directives",
+      "prefer": "\"style-src\": null to drop a default; leave default-src in place",
+      "checklist": [
+        "Use null only for directives Helmet adds by default",
+        "Keep default-src unless you pass dangerouslyDisableDefaultSrc",
+        "Pair useDefaults: false with an explicit default-src"
+      ],
+      "example": "const isDevelopment = app.get(\"env\") === \"development\";\n\napp.use(\n  helmet({\n    contentSecurityPolicy: {\n      directives: {\n        \"upgrade-insecure-requests\": isDevelopment ? null : [],\n      },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L158-L172",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L201-L210",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L163-L178"
+      ]
+    },
+    {
+      "id": "HELMET-BP-009",
+      "topic": "csp-and-cross-origin",
+      "title": "Compute nonces and other per-request values in directive functions",
+      "appliesTo": "helmet 9 contentSecurityPolicy directives",
+      "severity": "should",
+      "when": "A directive value changes per request, for example a CSP nonce",
+      "guidance": "A directive value array may contain functions with the signature (req, res) => string. Helmet calls them for each response and applies the same quoting and separator validation to the returned string; if the function throws or returns an invalid entry the middleware calls next(err) instead of writing a broken header (fixed in 8.3.0). Generate the nonce in an earlier middleware, store it on res.locals and read it from the directive function so the same value is available to the template.",
+      "avoid": "Recomputing the nonce inside the directive function so it differs from the one in the page",
+      "prefer": "res.locals.cspNonce set in a middleware, read by (req, res) => `'nonce-${res.locals.cspNonce}'`",
+      "checklist": [
+        "Generate the nonce with a CSPRNG before Helmet runs",
+        "Store it on res.locals for the renderer",
+        "Return the value fully quoted from the directive function"
+      ],
+      "example": "app.use((_req, res, next) => {\n  res.locals.cspNonce = crypto.randomBytes(32).toString(\"hex\");\n  next();\n});\napp.use(\n  helmet({\n    contentSecurityPolicy: {\n      directives: {\n        scriptSrc: [\"'self'\", (_req, res: any) => `'nonce-${res.locals.cspNonce}'`],\n      },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L237-L268",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L91-L108",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L22-L33"
+      ]
+    },
+    {
+      "id": "HELMET-BP-010",
+      "topic": "csp-and-cross-origin",
+      "title": "Roll a strict CSP out in report-only mode first",
+      "appliesTo": "helmet 9 contentSecurityPolicy option",
+      "severity": "should",
+      "when": "Introducing or tightening a Content-Security-Policy on an existing application",
+      "guidance": "Setting contentSecurityPolicy: { reportOnly: true } makes the middleware write Content-Security-Policy-Report-Only instead of Content-Security-Policy, so violations surface without blocking the page. Combine it with the same directives object you plan to enforce, collect the reports, fix the app, and only then drop reportOnly. Helmet performs very little validation on the policy, so run the resulting header through a CSP checker before enforcing it.",
+      "avoid": "Switching an untested strict policy straight into enforcing mode",
+      "prefer": "reportOnly: true during rollout, then remove the flag",
+      "checklist": [
+        "Ship the intended directives with reportOnly: true",
+        "Collect and triage the violation reports",
+        "Remove reportOnly once the reports are clean"
+      ],
+      "example": "app.use(\n  helmet({\n    contentSecurityPolicy: {\n      reportOnly: true,\n      directives: { \"script-src\": [\"'self'\"] },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L149-L161",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/index.ts#L280-L282",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/content-security-policy/README.md#L78-L88"
+      ]
+    },
+    {
+      "id": "HELMET-BP-011",
+      "topic": "csp-and-cross-origin",
+      "title": "Enable Cross-Origin-Embedder-Policy only with the rest of the isolation policy",
+      "appliesTo": "helmet 9 crossOriginEmbedderPolicy option",
+      "severity": "should",
+      "when": "Using cross-origin isolation features such as SharedArrayBuffer",
+      "guidance": "Cross-Origin-Embedder-Policy is the only Helmet middleware that is off by default (it was disabled by default in 7.0.0). Enabling it with crossOriginEmbedderPolicy: true writes require-corp, and crossOriginEmbedderPolicy: { policy: \"credentialless\" } writes credentialless; unsafe-none is accepted but is the same as not sending the header. Any other value throws \"Cross-Origin-Embedder-Policy does not support ...\". require-corp blocks every cross-origin subresource that does not opt in with CORP or CORS, so audit images, fonts, scripts and frames first. Keep Cross-Origin-Opener-Policy at its same-origin default and set Cross-Origin-Resource-Policy deliberately when you opt in.",
+      "avoid": "Turning on crossOriginEmbedderPolicy in production without auditing cross-origin resources",
+      "prefer": "Cross-Origin-Embedder-Policy with the default same-origin COOP and a reviewed CORP policy",
+      "checklist": [
+        "List every cross-origin resource the page loads",
+        "Confirm each one sends CORS or Cross-Origin-Resource-Policy headers",
+        "Use credentialless only when you cannot change the third party"
+      ],
+      "example": "app.use(\n  helmet({\n    crossOriginEmbedderPolicy: { policy: \"credentialless\" },\n    crossOriginResourcePolicy: { policy: \"same-site\" },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/cross-origin-embedder-policy/index.ts#L7-L22",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L196-L215",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L71-L75"
+      ]
+    },
+    {
+      "id": "HELMET-BP-012",
+      "topic": "headers-and-v9-migration",
+      "title": "Expect-CT and Feature-Policy are gone; X-XSS-Protection, hidePoweredBy and ieNoOpen are not",
+      "appliesTo": "helmet 9 exports and middleware list",
+      "severity": "must",
+      "when": "Upgrading code that called older Helmet middlewares",
+      "guidance": "Helmet 7.0.0 removed Expect-CT (use the expect-ct package) and Helmet 4.0.0 removed Feature-Policy, HPKP and noCache; in 9.0.0 none of expectCt, featurePolicy, hpkp or noCache is exported, so calling one is a TypeError at startup. The legacy aliases xssFilter, hidePoweredBy and ieNoOpen still exist in 9.0.0 and still configure X-XSS-Protection, X-Powered-By and X-Download-Options, so do not delete them during the upgrade. Check the export list rather than the release notes of an older major when you are unsure.",
+      "avoid": "helmet.expectCt({ maxAge: 30 }) / helmet.featurePolicy({ features: {} })",
+      "prefer": "Existing server headers only; expect-ct or feature-policy as standalone packages if truly required",
+      "checklist": [
+        "Grep for expectCt, featurePolicy, hpkp and noCache before upgrading",
+        "Replace them with the standalone packages or remove the call",
+        "Leave xssFilter, hidePoweredBy and ieNoOpen alone — they still exist"
+      ],
+      "example": "// Before (Helmet 6): helmet.expectCt({ maxAge: 30 })\n// Helmet 9: Expect-CT is not part of Helmet.\nimport expectCt from \"expect-ct\"; // only if the header is still required\n\napp.use(expectCt({ maxAge: 30 }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L77-L80",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L300-L305",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L432-L441"
+      ]
+    },
+    {
+      "id": "HELMET-BP-013",
+      "topic": "headers-and-v9-migration",
+      "title": "Keep Strict-Transport-Security maxAge inside the helmet 9 range",
+      "appliesTo": "helmet 9 strictTransportSecurity option",
+      "severity": "must",
+      "when": "Setting maxAge for Strict-Transport-Security",
+      "guidance": "helmet 9 validates maxAge in parseMaxAge: the value must be a finite number between 0 and 3153600000 seconds (36500 days). Negative numbers, Infinity, NaN and non-numbers throw \"Strict-Transport-Security: <value> is not a valid value for maxAge. Choose a number between 0 and 3153600000 seconds.\", and the ~100-year ceiling is a 9.0.0 breaking change. Fractional seconds are accepted and floored. The default is 365 days (31536000) with includeSubDomains; pass includeSubDomains: false for hosts whose subdomains are not HTTPS-only. preload only adds the directive — the preload list requires at least one year and includeSubDomains.",
+      "avoid": "maxAge: -1, maxAge: 9999999999 or maxAge: \"31536000\"",
+      "prefer": "maxAge: 31536000 (one year) with the default includeSubDomains",
+      "checklist": [
+        "Express maxAge in seconds, not days or milliseconds",
+        "Keep maxAge <= 3153600000",
+        "Set includeSubDomains: false only when subdomains are not HTTPS-only"
+      ],
+      "example": "app.use(\n  helmet({\n    strictTransportSecurity: {\n      maxAge: 31536000, // 365 days, the default\n      includeSubDomains: true,\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L13-L22",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/strict-transport-security/index.ts#L3-L5",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L3-L9",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/strict-transport-security.test.ts#L68-L109"
+      ]
+    },
+    {
+      "id": "HELMET-BP-014",
+      "topic": "headers-and-v9-migration",
+      "title": "Use only the eight Referrer-Policy tokens; the empty string is invalid in v9",
+      "appliesTo": "helmet 9 referrerPolicy option",
+      "severity": "must",
+      "when": "Configuring Referrer-Policy",
+      "guidance": "policy accepts no-referrer, no-referrer-when-downgrade, same-origin, origin, strict-origin, origin-when-cross-origin, strict-origin-when-cross-origin and unsafe-url, as a single string or as a non-empty array that Helmet joins with commas for a fallback list. helmet 9 removed the empty string from the valid set, and the middleware throws for an unknown token (\"received an unexpected policy token\"), an empty array (\"received no policy tokens\") and a duplicated token (\"received a duplicate policy token\"). It defaults to no-referrer, which is also the strictest choice.",
+      "avoid": "policy: \"\" / policy: [] / policy: [\"origin\", \"origin\"]",
+      "prefer": "policy: \"no-referrer\" or a fallback list such as [\"origin\", \"unsafe-url\"]",
+      "checklist": [
+        "Pick one of the eight tokens, spelled exactly",
+        "Use an array only for a fallback list without duplicates",
+        "Never pass an empty string or empty array"
+      ],
+      "example": "app.use(\n  helmet({\n    referrerPolicy: { policy: [\"no-referrer\", \"strict-origin-when-cross-origin\"] },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/referrer-policy/index.ts#L17-L56",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/CHANGELOG.md#L11-L14",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/referrer-policy.test.ts#L52-L80"
+      ]
+    },
+    {
+      "id": "HELMET-BP-015",
+      "topic": "headers-and-v9-migration",
+      "title": "X-Frame-Options only knows deny and sameorigin — use frame-ancestors for anything else",
+      "appliesTo": "helmet 9 xFrameOptions option",
+      "severity": "should",
+      "when": "Choosing a frame-embedding policy",
+      "guidance": "xFrameOptions.action accepts \"deny\" or \"sameorigin\" (Helmet upper-cases it, so \"DENY\", \"deny\", \"same-origin\" and \"sameorigin\" all work) and defaults to sameorigin, which writes X-Frame-Options: SAMEORIGIN. Anything else throws \"X-Frame-Options received an invalid action\". The legacy ALLOW-FROM directive is not supported: allow specific ancestors through the Content-Security-Policy frame-ancestors directive instead, which Helmet sets to 'self' by default. X-Frame-Options is superseded by frame-ancestors but still helps old browsers.",
+      "avoid": "xFrameOptions: { action: \"allow-from https://example.com\" }",
+      "prefer": "xFrameOptions: { action: \"deny\" } plus a CSP frame-ancestors list",
+      "checklist": [
+        "Use deny unless the app must be framed by its own origin",
+        "Express named-ancestor rules as frameAncestors in the CSP",
+        "Keep the default sameorigin when unsure"
+      ],
+      "example": "app.use(\n  helmet({\n    xFrameOptions: { action: \"deny\" },\n    contentSecurityPolicy: {\n      directives: { frameAncestors: [\"'self'\", \"https://admin.example.com\"] },\n    },\n  }),\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-frame-options/index.ts#L13-L23",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-frame-options/README.md#L3-L21",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L565-L572"
+      ]
+    },
+    {
+      "id": "HELMET-BP-016",
+      "topic": "headers-and-v9-migration",
+      "title": "Treat the pre-6.2 names as compatibility aliases, not as new API",
+      "appliesTo": "helmet 9 exports and legacy option names",
+      "severity": "info",
+      "when": "Importing Helmet middlewares directly or migrating old option names",
+      "guidance": "helmet 9.0.0 still attaches the legacy names to the default export and exports them as named aliases: hsts -> strictTransportSecurity, noSniff -> xContentTypeOptions, dnsPrefetchControl -> xDnsPrefetchControl, ieNoOpen -> xDownloadOptions, frameguard -> xFrameOptions, hidePoweredBy -> xPoweredBy, permittedCrossDomainPolicies -> xPermittedCrossDomainPolicies and xssFilter -> xXssProtection. The upstream test asserts that each alias is the very same function, so behaviour is identical; only supplying both spellings as helmet() options throws. New code should use the header-named spelling and migrations should rename rather than delete.",
+      "avoid": "Mixing helmet.hsts(...) and helmet.strictTransportSecurity(...) in the same app",
+      "prefer": "helmet.strictTransportSecurity(...), helmet.xFrameOptions(...), helmet.xContentTypeOptions(...)",
+      "checklist": [
+        "Use header-named exports for new middleware mounts",
+        "Rename legacy imports in place; the functions are the same",
+        "Never configure both names for one header"
+      ],
+      "example": "import helmet from \"helmet\";\n\n// Same function, modern spelling:\napp.use(helmet.strictTransportSecurity({ maxAge: 31536000 }));\napp.use(helmet.xContentTypeOptions());\napp.use(helmet.xFrameOptions({ action: \"deny\" }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L403-L411",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L432-L441",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/test/index.test.ts#L373-L385"
+      ]
+    },
+    {
+      "id": "HELMET-BP-017",
+      "topic": "headers-and-v9-migration",
+      "title": "Leave X-XSS-Protection at 0 and rely on CSP plus sanitisation for XSS",
+      "appliesTo": "helmet 9 xXssProtection option",
+      "severity": "info",
+      "when": "Tempted to re-enable the legacy XSS filter",
+      "guidance": "Helmet writes X-XSS-Protection: 0 on purpose: browsers removed the buggy reflected-XSS filter because it created more issues than it solved, and XSS is mitigated with sanitisation and a Content-Security-Policy instead. The middleware takes no options, so { xXssProtection: { setOnOldIe: true } } throws; only true or false are accepted. Passing false removes the header and leaves the browser default, which the Helmet docs call \"not recommended\". If a legacy client truly needs 1; mode=block, write that header yourself rather than configuring Helmet.",
+      "avoid": "xXssProtection: { setOnOldIe: true } or hand-rolling X-XSS-Protection: 1; mode=block",
+      "prefer": "The default X-XSS-Protection: 0 plus a strict CSP and output encoding",
+      "checklist": [
+        "Keep xXssProtection at its default",
+        "Spend the effort on CSP and HTML escaping instead",
+        "Do not pass an options object to xXssProtection"
+      ],
+      "example": "app.use(helmet()); // sets X-XSS-Protection: 0 plus the CSP defaults\n\n// If a legacy client needs the old header, add it explicitly:\napp.use((_req, res, next) => {\n  res.setHeader(\"X-XSS-Protection\", \"1; mode=block\");\n  next();\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-xss-protection/README.md#L3-L14",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-xss-protection/index.ts#L3-L8",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L698-L713"
+      ]
+    },
+    {
+      "id": "HELMET-BP-018",
+      "topic": "headers-and-v9-migration",
+      "title": "Pin the contract of X-Powered-By removal at the framework level too",
+      "appliesTo": "helmet 9 xPoweredBy option and Express",
+      "severity": "info",
+      "when": "Removing the X-Powered-By header in an Express application",
+      "guidance": "Helmet's xPoweredBy middleware removes the X-Powered-By response header and takes no options; passing an object throws \"X-Powered-By does not take options...\". The Helmet docs point out that Express can disable the header itself with app.disable(\"x-powered-by\") and recommend combining the two so the header is never emitted even on responses that bypass the Helmet middleware, such as errors raised before it runs. The security benefit is modest — it mostly saves bandwidth and thwarts simplistic fingerprinting.",
+      "avoid": "xPoweredBy: { setTo: false } or expecting Helmet to strip the header from responses it never sees",
+      "prefer": "app.disable(\"x-powered-by\") together with the default helmet() mount",
+      "checklist": [
+        "Call app.disable(\"x-powered-by\") in Express",
+        "Keep helmet() mounted before routes",
+        "Never pass an options object to xPoweredBy"
+      ],
+      "example": "const app = express();\napp.disable(\"x-powered-by\");\napp.use(helmet());",
+      "exampleLang": "ts",
+      "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/README.md#L660-L686",
+      "sources": [
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/middlewares/x-powered-by/README.md#L12-L16",
+        "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L316-L327"
+      ]
+    }
+  ]
+}
