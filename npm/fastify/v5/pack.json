@@ -439,6 +439,1171 @@
           }
         }
       ]
+    },
+    {
+      "feature": "contentTypeParserEmptyType",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addContentTypeParser"
+      ],
+      "argumentContract": {
+        "member": "addContentTypeParser",
+        "argument": 0,
+        "test": {
+          "kind": "notEquals",
+          "values": [
+            ""
+          ],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "FASTIFY-017",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L47-L49",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/custom-parser.0.test.js#L296-L304",
+          "requirement": "addContentTypeParser() rejects an empty (or whitespace-only) content type string with FST_ERR_CTP_EMPTY_TYPE after trimming.",
+          "fix": "Pass a non-empty content type string such as 'application/json', a RegExp, or an array of those."
+        }
+      }
+    },
+    {
+      "feature": "contentTypeParserHandler",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addContentTypeParser"
+      ],
+      "argumentContract": {
+        "member": "addContentTypeParser",
+        "argument": 1,
+        "whenArg": {
+          "argument": 2,
+          "absent": true
+        },
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "FASTIFY-018",
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L54-L56",
+          "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/custom-parser.0.test.js#L309-L317",
+          "requirement": "In the two-argument addContentTypeParser(contentType, handler) form the handler must be a function; anything else throws FST_ERR_CTP_INVALID_HANDLER.",
+          "fix": "Pass the parser function as the second argument, or use the three-argument form addContentTypeParser(contentType, options, handler)."
+        }
+      }
+    },
+    {
+      "feature": "contentTypeParserHandlerWithOptions",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "addContentTypeParser"
+      ],
+      "argumentContract": {
+        "member": "addContentTypeParser",
+        "argument": 2,
+        "whenArg": {
+          "argument": 2,
+          "present": true
+        },
+        "test": {
+          "kind": "function"
+        },
+        "rule": {
+          "id": "FASTIFY-019",
+          "advisory": true,
+          "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L54-L56",
+          "requirement": "In the three-argument addContentTypeParser(contentType, options, handler) form the third argument must be a function; anything else throws FST_ERR_CTP_INVALID_HANDLER.",
+          "fix": "Pass the parser function as the third argument of addContentTypeParser()."
+        }
+      }
+    },
+    {
+      "feature": "routeMethodType",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "route"
+      ],
+      "checks": [
+        {
+          "member": "route",
+          "argument": 0,
+          "fields": [
+            "method"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "nonEmptyString",
+            "array"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "FASTIFY-020",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L667-L670",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.1.test.js#L174-L186",
+            "requirement": "fastify.route() requires method to be a string (or an array of strings); a non-string method throws FST_ERR_ROUTE_METHOD_INVALID.",
+            "fix": "Set method to an HTTP method string such as 'GET' or an array such as ['GET', 'POST']."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "shorthandBodySchema",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "get"
+      ],
+      "checks": [
+        {
+          "member": "get",
+          "argument": 1,
+          "fields": [
+            "schema.body"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "FASTIFY-021",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L680-L684",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.7.test.js#L447-L462",
+            "requirement": "A GET route cannot validate a body: route options with schema.body throw FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED.",
+            "fix": "Move the payload schema to a method that accepts a body (POST/PUT/PATCH), or validate query/params/headers instead of body."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "shorthandHeadBodySchema",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "head"
+      ],
+      "checks": [
+        {
+          "member": "head",
+          "argument": 1,
+          "fields": [
+            "schema.body"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "FASTIFY-022",
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L680-L684",
+            "test": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/test/route.7.test.js#L464-L481",
+            "requirement": "A HEAD route cannot validate a body: route options with schema.body throw FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED.",
+            "fix": "Remove schema.body from the HEAD route; HEAD responses must not define a request payload."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedRouteVersionOption",
+      "kind": "instance",
+      "from": "fastify",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "route"
+      ],
+      "checks": [
+        {
+          "member": "route",
+          "argument": 0,
+          "fields": [
+            "version"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "FASTIFY-023",
+            "advisory": true,
+            "source": "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L285-L294",
+            "requirement": "The top-level route option `version` was removed in Fastify 5 and is no longer read; versioning must be expressed through route constraints.",
+            "fix": "Replace { version: '1.0.0' } with { constraints: { version: '1.0.0' } }."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "FASTIFY-BP-001",
+      "topic": "core",
+      "title": "Configure the instance once with an explicit options object and boot with listen({ port, host })",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Creating the root Fastify instance, or changing any server-wide option such as logging, bodyLimit or timeouts.",
+      "guidance": "Call the factory with a single options object: fastify({ logger: true }) or fastify({ loggerInstance, bodyLimit, handlerTimeout, trustProxy, routerOptions }). The options object is validated against a compiled JSON schema at construction (additionalProperties: false), so an unknown top-level key throws FST_ERR_INIT_OPTS_INVALID before any route is registered — keep policy in the factory and narrow it per route. Options are frozen after validation, so mutate nothing after construction. Fastify 5 requires Node.js 20+. The variadic listen(port, host) signature was removed in v5: call listen({ port, host }) with one object plus an optional callback, and prefer a buildApp() factory so tests can inject() without binding a socket. Route registration must also happen before ready()/listen().",
+      "avoid": "fastify({ logger: pino() }) (a logger instance is no longer accepted as `logger`), fastify.listen(8000), and adding routes/hooks after listen().",
+      "prefer": "fastify({ loggerInstance: pino(), bodyLimit: 1_048_576 }) with fastify.listen({ port: 8000, host: \"0.0.0.0\" }).",
+      "checklist": [
+        "Root instance created through one factory call with a typed options object",
+        "Unknown or misspelled top-level options fail fast at construction (FST_ERR_INIT_OPTS_INVALID)",
+        "listen() called only in the entry point with the single-object signature",
+        "Tests import the buildApp() factory and use app.inject() instead of listening"
+      ],
+      "example": "// app.ts — buildApp() is importable by tests, server.ts only listens\nimport Fastify from 'fastify'\n\nexport function buildApp() {\n  return Fastify({\n    bodyLimit: 1_048_576,\n    handlerTimeout: 10_000,\n    routerOptions: { maxParamLength: 100 },\n    logger: { level: 'info' }\n  })\n}\n\n// server.ts\nconst app = buildApp()\nawait app.listen({ port: 8000, host: '0.0.0.0' })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/config-validator.js#L6",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/initial-config-validation.js#L10-L14"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-002",
+      "topic": "core",
+      "title": "Declare a response schema for every route so fast-json-stringify filters the payload",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Any route that returns JSON to clients, especially handlers returning database rows or objects with sensitive fields.",
+      "guidance": "A `schema.response` entry keyed by status code is compiled by fast-json-stringify: serialization gets faster and only the declared properties are emitted, which prevents accidental disclosure of fields you forgot to strip. Keys may be numbers, `2xx`/`3xx` ranges or `default`; always add `default` so unexpected statuses still serialize. When a status code (and content type) has no matching schema, sending throws FST_ERR_MISSING_SERIALIZATION_FN or FST_ERR_MISSING_CONTENTTYPE_SERIALIZATION_FN at response time, not at registration. Per-content-type schemas use the `content: { \"application/json\": { schema } }` form. Serialization only filters; it does not validate unless you add a serializer compiler that does.",
+      "avoid": "returning raw rows/organisation objects from handlers with no response schema, or a schema that only covers 200 while the handler can reply 201/204/default.",
+      "prefer": "a complete response schema per status code plus a `default` entry, checked into the same route definition as the request schemas.",
+      "checklist": [
+        "Every route declares schema.response for each status it can return",
+        "A `default` response schema covers unexpected status codes",
+        "Fields that must never leak are absent from the response schema",
+        "Non-JSON replies (streams, strings, Buffers) are typed consistently"
+      ],
+      "example": "app.get('/users/:id', {\n  schema: {\n    params: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },\n    response: {\n      200: {\n        type: 'object',\n        properties: { id: { type: 'string' }, name: { type: 'string' } },\n        required: ['id', 'name']            // passwordHash is dropped by the serializer\n      },\n      default: {\n        type: 'object',\n        properties: { statusCode: { type: 'integer' }, error: { type: 'string' }, message: { type: 'string' } }\n      }\n    }\n  },\n  handler: async (request) => userRepo.find(request.params.id)\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/reply.js#L474-L484"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-003",
+      "topic": "core",
+      "title": "Register plugins, routes, hooks and decorators before ready()/listen(); the API is frozen afterwards",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Wiring application modules, adding decorators or content-type parsers, and choosing where the server starts.",
+      "guidance": "Avvio boots the plugin tree on ready()/listen(). Once the instance is started, addHook/decorate/setErrorHandler/setValidatorCompiler and friends throw FST_ERR_INSTANCE_ALREADY_LISTENING, decorateRequest/decorateReply throw FST_ERR_DEC_AFTER_START, and addContentTypeParser/removeContentTypeParser/removeAllContentTypeParsers throw FST_ERR_CTP_INSTANCE_ALREADY_STARTED. Never register inside a request handler, a hook, or a setTimeout that can fire after boot. Structure the code as a buildApp() factory: register everything, return the instance, and call listen() once in the entry point. That makes the graph deterministic and lets tests run ready()/inject() against the same configuration.",
+      "avoid": "lazily calling app.register()/app.decorate()/app.addHook() from handlers or async callbacks after the server is listening.",
+      "prefer": "a plugin tree registered up front, with a dedicated entry point that only calls listen().",
+      "checklist": [
+        "All registers, hooks, decorators and parsers happen during boot",
+        "A single entry point owns listen(); libraries only export buildApp()",
+        "No registration inside request handlers, hooks or timers",
+        "Boot order is covered by a test that calls ready() and asserts routes exist"
+      ],
+      "example": "// plugins/index.ts\nexport async function registerPlugins(app: FastifyInstance) {\n  await app.register(dbPlugin)          // decorate + onClose\n  await app.register(routesV1, { prefix: '/v1' })\n  app.addHook('onRequest', requestContextHook)\n}\n\n// entry point\nconst app = Fastify({ logger: true })\nawait registerPlugins(app)\nawait app.ready()                       // plugin tree is now started\nawait app.listen({ port: 8000 })        // nothing may register after this point",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L507-L509",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L145-L149",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L422-L425"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-004",
+      "topic": "core",
+      "title": "Pick one handler style: return a value from async handlers, or call done/reply.send exactly once",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Writing or refactoring route handlers that use async/await, promises or callbacks.",
+      "guidance": "In an async handler just `return payload`; Fastify sends it when the promise resolves. If you must call reply.send() inside an async handler you have to `return reply` (or `await reply`) so Fastify does not consider the reply still pending and double-send. Mixing a returned value with reply.send() discards one and logs a warning, and returning undefined from an async handler can leave the request hanging. Callback-style handlers must call done() exactly once on every path (including error paths). The same rule applies to plugins: use `async (instance, opts)` OR `(instance, opts, done)`, never both — Fastify 5 throws FST_ERR_PLUGIN_INVALID_ASYNC_HANDLER for an async plugin that declares `done`, and warns with FSTWRN003 when styles are mixed.",
+      "avoid": "async handlers that call reply.send() without returning reply, handlers that both return a value and send, or async plugins that also take a done callback.",
+      "prefer": "pure async handlers that return the payload, and callback handlers that end with done(err) exactly once.",
+      "checklist": [
+        "Each handler is either async/returning or callback/done, never mixed",
+        "reply.send() in an async handler is followed by `return reply`",
+        "Plugins use async or done consistently (no mixed style)",
+        "Error paths also settle the reply exactly once"
+      ],
+      "example": "// good: return the payload\napp.get('/user/:id', async (request) => userRepo.find(request.params.id))\n\n// good: send explicitly, then return reply\napp.get('/legacy', async (request, reply) => {\n  const data = await load()\n  return reply.code(200).send(data)\n})\n\n// good: callback style settles with done exactly once\napp.register(function dbPlugin (instance, opts, done) {\n  instance.decorate('db', createPool())\n  done()\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Routes",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Plugins-Guide",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/plugin-utils.js#L141-L145"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-005",
+      "topic": "core",
+      "title": "Declare routes with the full route() form so option contracts are validated at registration",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Adding a route that carries a schema, per-route hooks, a custom errorHandler, or a non-standard method.",
+      "guidance": "fastify.route({ method, url, schema, handler, ... }) validates its options synchronously at registration: `method` must be a string or an array of strings (FST_ERR_ROUTE_METHOD_INVALID) and a supported verb (FST_ERR_ROUTE_METHOD_NOT_SUPPORTED — extend the set with addHttpMethod(method, { hasBody }) instead of patching the router), `handler` is mandatory (FST_ERR_ROUTE_MISSING_HANDLER), a route `errorHandler` must be a function, and bodyLimit/handlerTimeout must be positive integers. A `schema.body` on a bodyless method (GET/HEAD/…) throws FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED. Shorthand helpers fastify.get(path, options, handler) accept the same options object, and `url`/`path` are aliases. Duplicate method+URL declarations throw FST_ERR_DUPLICATED_ROUTE at ready time.",
+      "avoid": "assembling route options dynamically with a top-level `version` key, GET routes with a body schema, or casting arbitrary strings to method names.",
+      "prefer": "explicit route() objects (or shorthand with a validated options object) and constraints for versioning/host matching.",
+      "checklist": [
+        "method is a supported verb or an array of them",
+        "handler is a function; errorHandler, when present, is a function",
+        "No schema.body on GET/HEAD routes",
+        "bodyLimit and handlerTimeout are positive integers if set"
+      ],
+      "example": "app.route({\n  method: ['GET', 'HEAD'],\n  url: '/health',\n  schema: {\n    querystring: { type: 'object', properties: { verbose: { type: 'boolean' } } }\n  },\n  handler: async () => healthService.check({ verbose: false })\n})\n\n// extend the supported verbs explicitly instead of faking them\napp.addHttpMethod('REPORT', { hasBody: false })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Routes",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L667-L707"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-006",
+      "topic": "core",
+      "title": "Test routes and plugins with app.inject() against an app factory instead of a listening socket",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Writing unit or integration tests for routes, hooks and plugins.",
+      "guidance": "Build the application with the same buildApp() factory used in production, register the plugin under test, then call `await app.inject({ method, url, payload, headers })`. inject() boots the instance (ready()) without binding a port, runs the full lifecycle — including hooks and validation — and returns a light-my-request response with statusCode, body and json(). Do not call listen() in tests: onListen hooks never run under inject(), and listening sockets create teardown flakiness. Always `await app.close()` (or use after/afterEach) so preClose/onClose hooks release pools and other resources. Use `app.ready()` when a test only needs the plugin graph without a request.",
+      "avoid": "tests that bind a port with listen() and use real HTTP calls, or tests that construct Fastify without the production factory options.",
+      "prefer": "a buildApp() factory, inject() per case and app.close() in teardown.",
+      "checklist": [
+        "Tests import buildApp() so plugin wiring matches production",
+        "Requests are made with app.inject(), not listen() + fetch",
+        "Every test closes the instance so onClose hooks run",
+        "Error and validation paths are asserted on statusCode and parsed body"
+      ],
+      "example": "import test from 'node:test'\nimport assert from 'node:assert/strict'\nimport { buildApp } from '../src/app.ts'\n\ntest('GET /users/:id returns the filtered projection', async (t) => {\n  const app = buildApp()\n  await app.register(usersPlugin)\n  t.after(() => app.close())\n\n  const res = await app.inject({ method: 'GET', url: '/users/1' })\n  assert.equal(res.statusCode, 200)\n  assert.deepEqual(res.json(), { id: '1', name: 'Ada' })\n  assert.equal('passwordHash' in res.json(), false)\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Testing",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Hooks"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-007",
+      "topic": "plugins-and-encapsulation",
+      "title": "Break encapsulation deliberately with fastify-plugin, never by accident",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Writing a plugin whose decorators, hooks or error handler must be visible to the parent context and sibling plugins.",
+      "guidance": "Every app.register() creates a child encapsulation context: decorators, hooks and nested plugins declared inside it are invisible to the parent and to siblings. Wrapping the plugin function in fastify-plugin (which sets Symbol.for(\"skip-override\")) hoists it into the parent context — that is the only supported way to share scope, and it should be reserved for genuinely global concerns such as a database pool, a logger, or the root error handler. Wrapping does not flatten the whole subtree: register() calls made inside an fp()-wrapped plugin still create new child contexts, and onRegister hooks do not run for fp-wrapped plugins. When a child really must expose a capability to its parent, export it through decorate + fp rather than reaching across contexts.",
+      "avoid": "fp() on every plugin \"to make it work\", or relying on a sibling plugin registering a decorator before the current one runs.",
+      "prefer": "plain encapsulated plugins for application modules and fp() only for plugins that intentionally publish to the parent context.",
+      "checklist": [
+        "Each fp() usage is justified as a global concern",
+        "Decorators meant for one module stay inside its encapsulated register()",
+        "Nested plugins inside an fp() plugin are still treated as their own contexts",
+        "onRegister is not expected to fire for fp-wrapped plugins"
+      ],
+      "example": "import fp from 'fastify-plugin'\n\n// global: deliberately breaks encapsulation\nexport const dbPlugin = fp(async function db (app, opts) {\n  app.decorate('db', await createPool(opts.url))\n  app.addHook('onClose', async (instance) => instance.db.end())\n}, { name: 'db' })\n\n// scoped: stays inside its own context\nexport async function adminRoutes (app) {\n  app.decorate('audit', auditLogger)     // invisible outside adminRoutes\n  app.get('/admin/stats', async () => stats())\n}\n\napp.register(dbPlugin, { url: process.env.DATABASE_URL })  // app.db available everywhere\napp.register(adminRoutes, { prefix: '/internal' })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Encapsulation",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Plugins-Guide",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/plugin-utils.js#L61-L63"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-008",
+      "topic": "plugins-and-encapsulation",
+      "title": "Signal plugin completion with a returned promise or done(), never both",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Authoring any plugin passed to app.register().",
+      "guidance": "A plugin is either `async function plugin (instance, opts)` (return a promise) or `function plugin (instance, opts, done)` (call done(err)). Fastify 5 rejects the mixed form: an async function that declares `done` throws FST_ERR_PLUGIN_INVALID_ASYNC_HANDLER at register time, and other mixed styles emit FSTWRN003. Call done() exactly once and pass any error to it so Avvio aborts boot; a plugin that neither calls done() nor resolves keeps the server from becoming ready until pluginTimeout (default 10000 ms) fires. Never leave a floating promise inside a callback-style plugin — await it or chain it into done(). Keep plugins idempotent and free of request-time work.",
+      "avoid": "async (instance, opts, done) => { ... done() }, calling done() twice, or swallowing errors instead of passing them to done(err).",
+      "prefer": "one async function per plugin, with errors simply thrown, and callback plugins that end with done(err) exactly once.",
+      "checklist": [
+        "No async plugin declares a done parameter",
+        "Every callback plugin calls done exactly once on success and error paths",
+        "Plugin errors propagate so Avvio aborts startup",
+        "pluginTimeout is understood as a boot watchdog, not error handling"
+      ],
+      "example": "// good: promise style\nexport async function cachePlugin (app, opts) {\n  const client = await connectCache(opts.url)\n  app.decorate('cache', client)\n  app.addHook('onClose', async () => client.quit())\n}\n\n// good: callback style\nexport function metricsPlugin (app, opts, done) {\n  app.decorate('metrics', createMetrics({ namespace: opts.namespace }))\n  done()\n}\n\napp.register(cachePlugin, { url: process.env.REDIS_URL })\napp.register(metricsPlugin, { namespace: 'api' })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Plugins-Guide",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Plugins",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/plugin-utils.js#L141-L145"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-009",
+      "topic": "plugins-and-encapsulation",
+      "title": "Declare plugin metadata (name, fastify range, decorators, dependencies) so mismatches fail at boot",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Publishing a reusable plugin, or consuming a plugin that depends on decorators or a Fastify version range.",
+      "guidance": "Declare metadata through fastify-plugin options (or the equivalent Symbol.for keys): name, fastify (semver range), decorators ({ fastify: [], request: [], reply: [] }) and dependencies (array of plugin names). Fastify checks them in a fixed order at registration and throws FST_ERR_PLUGIN_VERSION_MISMATCH, FST_ERR_PLUGIN_NOT_PRESENT_IN_INSTANCE and FST_ERR_PLUGIN_DEPENDENCY_NOT_REGISTERED instead of letting a missing decorator surface later as `undefined is not a function`. Dependencies and decorator lists must be arrays (an assertion fails otherwise), so always pass arrays. Metadata also powers app.printPlugins() for boot diagnostics.",
+      "avoid": "plugins that read app.someDecorator without declaring it, or plugins pinned to \"*\" with no version guard.",
+      "prefer": "explicit fastify-plugin metadata on every published plugin and on every internal plugin that requires a decorator.",
+      "checklist": [
+        "fastify-plugin options set name and fastify range",
+        "Required decorators are listed per target (fastify/request/reply)",
+        "Inter-plugin dependencies are listed as an array of plugin names",
+        "app.printPlugins() output is reviewed during boot troubleshooting"
+      ],
+      "example": "import fp from 'fastify-plugin'\n\nexport default fp(async function auth (app, opts) {\n  if (!app.hasDecorator('db')) throw new Error('auth needs dbPlugin')\n  // ...\n}, {\n  name: 'auth',\n  fastify: '5.x',\n  dependencies: ['db'],\n  decorators: { fastify: ['db'], request: [], reply: [] }\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Write-Plugin",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/plugin-utils.js#L65-L129"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-010",
+      "topic": "plugins-and-encapsulation",
+      "title": "Use register() options for prefix and per-scope configuration, and read them from opts",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Registering a route module with a URL prefix, or making a plugin configurable per scope.",
+      "guidance": "app.register(plugin, { prefix: \"/v1\", ...custom }) passes everything except the Fastify-recognized keys through as the plugin`s second argument. Read configuration from `opts` instead of closure variables so the same plugin can be registered twice with different settings, and rely on prefix for versioned route groups: it applies to every route registered in that scope, including child plugins, without rewriting paths. Prefixing a route declared as \"/\" has edge semantics — choose prefixTrailingSlash (\"both\" | \"slash\" | \"no-slash\") explicitly when it matters. Remember that a prefixed plugin is still encapsulated, so sibling plugins do not inherit its hooks or decorators.",
+      "avoid": "hard-coding URL prefixes inside route modules, or reading options from module-level constants that prevent re-use in tests.",
+      "prefer": "a plugin that reads all configuration from opts and lets the caller supply { prefix } and custom options.",
+      "checklist": [
+        "Route modules never hard-code their mount path",
+        "All configuration is read from the opts argument",
+        "prefixTrailingSlash chosen explicitly when a \"/\" route is prefixed",
+        "The same plugin is reusable with two different prefixes"
+      ],
+      "example": "export async function routes (app, opts) {\n  app.get('/', async () => ({ version: opts.apiVersion }))\n  app.get('/items', async () => itemService.list())\n}\n\napp.register(routes, { prefix: '/v1', apiVersion: '1' })\napp.register(routes, { prefix: '/v2', apiVersion: '2' })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Routes",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Plugins",
+        "https://fastify.dev/docs/v5.12.x/Guides/Plugins-Guide"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-011",
+      "topic": "plugins-and-encapsulation",
+      "title": "Keep the decorate surface small, additive and dependency-ordered",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "A plugin adds instance, request or reply decorators.",
+      "guidance": "decorate(name, value[, dependencies]) throws FST_ERR_DEC_ALREADY_PRESENT when a property already exists in the scope and FST_ERR_DEC_MISSING_DEPENDENCY when a declared dependency is absent; the dependencies argument must be an array (FST_ERR_DEC_DEPENDENCY_INVALID_TYPE). Prefer one namespaced decorator per plugin (app.db, app.cache) over many loose properties, and never overwrite a core Fastify property. getter/setter objects are supported for lazily initialised values. For request/reply decorators, arrays and plain objects are rejected in v5 (FST_ERR_DEC_REFERENCE_TYPE) because the reference would be shared across requests — declare the name with a null/factory value and assign per request in a hook instead.",
+      "avoid": "decorating generic names such as `user`, `config` or `version`, and giving request/reply decorators shared object literals.",
+      "prefer": "namespaced instance decorators with an explicit dependency list, and request/reply decorators assigned per request in a hook.",
+      "checklist": [
+        "One namespaced decorator per plugin with an explicit dependency array",
+        "No array/object literal passed to decorateRequest/decorateReply",
+        "No overwriting of built-in Fastify properties",
+        "TypeScript module augmentation covers every decorator"
+      ],
+      "example": "declare module 'fastify' {\n  interface FastifyInstance { db: Pool }\n  interface FastifyRequest { currentUser: User | null }\n}\n\nexport const dbPlugin = fp(async function db (app, opts) {\n  app.decorate('db', await createPool(opts.url), ['config'])  // dependencies must be an array\n  app.decorateRequest('currentUser', null)                    // per-request, not shared\n  app.addHook('preHandler', async (request) => {\n    request.currentUser = await authenticate(request.headers.authorization)\n  })\n}, { name: 'db', dependencies: ['config'] })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Decorators",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/decorate.js#L19-L34",
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-012",
+      "topic": "lifecycle-and-hooks",
+      "title": "Place cross-cutting logic in the correct lifecycle phase",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Adding authentication, tracing, payload transformation or post-response work.",
+      "guidance": "The request lifecycle is fixed: routing → onRequest → preParsing → body parsing → preValidation → validation → preHandler → handler → preSerialization → onSend → onResponse. request.body is undefined in onRequest and preParsing because parsing happens after them, so read bodies in preValidation/preHandler. preSerialization is skipped when the payload is a string, Buffer, stream or null. Errors thrown anywhere in the chain go to onError hooks and then the scoped error handler (setErrorHandler), so authenticate in preHandler/preValidation and simply throw; onError must not send a reply — calling reply.send() inside it throws FST_ERR_SEND_INSIDE_ONERR. reply.hijack() stops the remaining hooks and the automatic response.",
+      "avoid": "doing body inspection in onRequest, replying from onError, or performing auth in a place that runs after preSerialization.",
+      "prefer": "auth in preValidation/preHandler, payload shaping in preSerialization/onSend, metrics in onResponse.",
+      "checklist": [
+        "No hook reads request.body before parsing (onRequest/preParsing)",
+        "Authentication/authorisation runs in preValidation or preHandler",
+        "onError hooks never call reply.send()",
+        "onSend/preSerialization payload replacements use supported types"
+      ],
+      "example": "app.addHook('onRequest', async (request) => {\n  request.startTime = performance.now()        // body not parsed yet\n})\n\napp.addHook('preValidation', async (request) => {\n  request.user = await verifyToken(request.headers.authorization)\n})\n\napp.addHook('onSend', async (request, reply, payload) => {\n  reply.header('x-response-time', String(performance.now() - request.startTime))\n  return payload                                 // must stay string|Buffer|stream|null\n})\n\napp.addHook('onError', async (request, reply, error) => {\n  request.log.error({ err: error }, 'request failed')   // never reply.send here\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Lifecycle",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/reply.js#L173"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-013",
+      "topic": "lifecycle-and-hooks",
+      "title": "Register hooks before the routes they must cover, and remember hooks are encapsulated",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Installing a hook from a plugin, module or factory that also registers routes.",
+      "guidance": "addHook attaches to the current encapsulation context and applies only to routes registered in that context and its descendants; a hook added after its routes still runs for requests (hooks are collected per route context at registration), but a hook registered in a sibling or child scope never reaches the parent. Except onClose, every hook is encapsulated. Application hooks (onReady, onListen, onRoute, onRegister, preClose, onClose) fire at boot/shutdown rather than per request. Route-level hooks declared in the route options always execute last within their category, which makes them the right place for route-specific auth. Hooks are bound to the Fastify instance, so use regular functions when you need `this`.",
+      "avoid": "adding a global auth hook after registering public routes in the same scope, or expecting a hook added inside a child plugin to protect the parent.",
+      "prefer": "hooks added at the top of the plugin that owns the routes, with route-level hooks for per-route concerns.",
+      "checklist": [
+        "Each hook lives in the scope that owns the routes it protects",
+        "Route-level hooks are used for per-route auth or shaping",
+        "Application hooks are registered once during boot",
+        "Regular functions (not arrow functions) are used when `this` is needed"
+      ],
+      "example": "app.register(async function protectedScope (api) {\n  api.addHook('preHandler', requireSession)      // applies to this scope only\n\n  api.get('/me', async (request) => request.session.user)\n  api.get('/orders', {\n    preHandler: requireRole('admin')             // route-level hooks run last\n  }, async () => orderService.list())\n})\n\napp.get('/health', async () => ({ ok: true }))   // not covered by requireSession",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Encapsulation"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-014",
+      "topic": "lifecycle-and-hooks",
+      "title": "Match hook arity to the async/callback contract or Fastify rejects the hook",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Writing hooks with async/await, especially onSend, preSerialization, onError, preParsing, onReady, onListen or onRequestAbort.",
+      "guidance": "Fastify inspects the declared parameter count of async hooks at registration: onSend/preSerialization/onError/preParsing async functions must not declare the callback (4 args), onReady/onListen must declare none, onRequestAbort must declare exactly one, and the remaining lifecycle hooks must not declare 3 — violations throw FST_ERR_HOOK_INVALID_ASYNC_HANDLER. Callback-style hooks must accept and call done(err, value). An unknown hook name throws FST_ERR_HOOK_NOT_SUPPORTED (the set is closed: 16 names) and a null/undefined handler throws FST_ERR_HOOK_INVALID_HANDLER. onClose is the exception: it accepts a function or a disposable object exposing Symbol.asyncDispose / Symbol.dispose. The same arity rules apply to route-level hook arrays.",
+      "avoid": "async (request, reply, payload, done) => {} on onSend, or async (done) => {} on onReady, and free-form hook names.",
+      "prefer": "async hooks that declare only the arguments they use, and callback hooks that explicitly call done().",
+      "checklist": [
+        "Async hook signatures omit the done parameter",
+        "Callback hooks accept and call done on every path",
+        "Hook names come from the supported set",
+        "onClose uses a function or a disposable object"
+      ],
+      "example": "// async: declare only what you use\napp.addHook('onSend', async (request, reply, payload) => payload)\n\n// callback: accept and call done\napp.addHook('preParsing', (request, reply, payload, done) => done(null, payload))\n\n// disposable object (onClose only)\napp.addHook('onClose', { async [Symbol.asyncDispose] () { await pool.end() } })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L616-L649",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/hooks.js#L64-L70"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-015",
+      "topic": "lifecycle-and-hooks",
+      "title": "Release resources in onClose and use preClose only for things that block server shutdown",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "A plugin opens pools, sockets, websocket servers or SSE streams that must be torn down gracefully.",
+      "guidance": "app.close() marks the instance as closing, runs preClose hooks while the server is still listening and in-flight requests are draining, stops accepting connections (forceCloseConnections controls socket handling), then runs onClose hooks. onClose hooks execute child plugins before parents, so a database plugin closes its pool before root-level onClose hooks run — declare resource teardown in the plugin that owns the resource. By the time onClose runs the HTTP server has stopped listening and connections are drained, making it the safe place for flush/close work. preClose is only needed to terminate things that keep server.close() from completing (open websockets, SSE).",
+      "avoid": "closing pools in process signal handlers instead of onClose, or doing request-dependent work in onClose.",
+      "prefer": "onClose hooks colocated with the resource they release, and preClose only for long-lived connections holding the server open.",
+      "checklist": [
+        "Every pool/client/socket created by a plugin is closed in that plugin`s onClose",
+        "Shutdown order (child before parent) is relied on knowingly",
+        "preClose is used only for connections that block server.close()",
+        "Tests call app.close() so teardown paths are exercised"
+      ],
+      "example": "export const dbPlugin = fp(async function db (app, opts) {\n  const pool = await createPool(opts.url)\n  app.decorate('db', pool)\n\n  app.addHook('onClose', async (instance) => {\n    await instance.db.end()          // child plugin hook: runs before root onClose\n  })\n}, { name: 'db' })\n\n// only when a streaming endpoint keeps the server open\napp.addHook('preClose', async () => streamRegistry.closeAll())",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L409-L449"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-016",
+      "topic": "lifecycle-and-hooks",
+      "title": "Pass request state through dedicated decorated properties, not shared objects",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "A hook derives data (user, tenant, request id, timing) that handlers or later hooks need.",
+      "guidance": "Prefer a dedicated request decorator over mutating existing properties or shared module state: decorateRequest(\"currentUser\", null) once, then assign in preValidation/preHandler. Hooks receive the Fastify instance as `this` when declared as regular functions, so arrow functions lose that binding. Read static per-route metadata from request.routeOptions.config (v5 removed request.context, request.routeSchema, request.routeConfig, request.routerPath, request.routerMethod and reply.context), and keep mutable per-request values on the request/reply object rather than on the plugin scope, which is shared by concurrent requests.",
+      "avoid": "storing per-request data on module-level variables or on the plugin instance, and adding ad-hoc properties to request.headers.",
+      "prefer": "a declared request decorator assigned by a hook, and request.routeOptions.* for route metadata.",
+      "checklist": [
+        "Per-request state is stored on a decorated request property",
+        "No module-level mutable state is used to carry request data",
+        "Route metadata is read from request.routeOptions.config/schema",
+        "Hooks that need `this` are regular functions"
+      ],
+      "example": "app.decorateRequest('tenant', null)\n\napp.addHook('onRequest', function (request, reply, done) {\n  request.tenant = resolveTenant(request.headers.host, this.tenantMap)\n  done()\n})\n\napp.get('/items', { config: { feature: 'items' } }, async (request) => {\n  const feature = request.routeOptions.config.feature   // v5 route metadata access\n  return itemService.list({ tenant: request.tenant, feature })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Decorators",
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-017",
+      "topic": "validation-and-serialization",
+      "title": "Write complete JSON Schema objects for querystring, params, body and response in Fastify 5",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Migrating v4 route schemas, or adding new schemas with the default Ajv validator.",
+      "guidance": "Fastify 5 requires a full JSON Schema for querystring, params, body and response, including the `type` property; the v4 shorthand form and the jsonShortHand option are gone, and a shorthand-shaped schema silently fails validation or is rejected at compile time (FST_ERR_SCH_VALIDATION_BUILD). The default validator is Ajv with coerceTypes, so \"42\" is coerced to a declared integer/boolean. Ajv formats from the updated ajv-formats require a timezone for time and date-time — use iso-time/iso-date-time if you need the old permissive behaviour. Validation failures return 400 with the Ajv message by default, so pair this rule with a custom error envelope for production.",
+      "avoid": "{ querystring: { name: { type: \"string\" } } } (v4 shorthand) and relying on undeclared `type` inference.",
+      "prefer": "{ querystring: { type: \"object\", properties: { name: { type: \"string\" } }, required: [\"name\"] } } on every schema part.",
+      "checklist": [
+        "querystring, params, body and response schemas all declare `type`",
+        "No reliance on removed shorthand/jsonShortHand behaviour",
+        "required arrays are explicit where fields are mandatory",
+        "time/date-time formats account for the stricter timezone rule"
+      ],
+      "example": "app.get('/route', {\n  schema: {\n    querystring: {\n      type: 'object',\n      properties: { name: { type: 'string' }, limit: { type: 'integer', default: 20 } },\n      required: ['name'],\n      additionalProperties: false\n    },\n    response: {\n      200: { type: 'object', properties: { hello: { type: 'string' } } }\n    }\n  }\n}, async (request) => ({ hello: request.query.name }))",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-018",
+      "topic": "validation-and-serialization",
+      "title": "Share schemas by $id with addSchema and reference them with $ref",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Several routes reuse the same schema shape, or a schema is large enough to deserve its own module.",
+      "guidance": "app.addSchema(definition) requires a top-level `$id` — without it Fastify throws FST_ERR_SCH_MISSING_ID — and throws FST_ERR_SCH_ALREADY_PRESENT for a duplicate id. Route schemas then reference it with { $ref: \"mySchema#\" }. Register shared schemas in a plugin that runs before the routes that use them (encapsulation applies). Header schemas are the exception: an external $ref inside a headers schema is not reached by header case normalisation and emits FSTSEC002, and a $ref inside propertyNames emits FSTSEC003 — inline header schemas instead of referencing them, otherwise required/dependencies assertions silently stop matching lowercased request headers.",
+      "avoid": "external $refs inside schema.headers or its propertyNames, and schemas without $id passed to addSchema().",
+      "prefer": "addSchema({ $id, ... }) in a shared bootstrap plugin, with inline schemas for headers.",
+      "checklist": [
+        "Every addSchema() definition has a unique $id",
+        "Shared schemas are registered before the routes that $ref them",
+        "Headers schemas are inlined rather than $ref`d",
+        "FSTSEC002/FSTSEC003 warnings are absent from boot logs"
+      ],
+      "example": "app.addSchema({\n  $id: 'User#',\n  type: 'object',\n  properties: { id: { type: 'string' }, name: { type: 'string' } },\n  required: ['id', 'name']\n})\n\napp.get('/users/:id', {\n  schema: {\n    params: { type: 'object', properties: { id: { type: 'string' } } },\n    response: { 200: { $ref: 'User#' } },\n    headers: {                       // inline: external $refs break header case normalisation\n      type: 'object',\n      properties: { 'x-tenant': { type: 'string' } },\n      required: ['x-tenant']\n    }\n  }\n}, async (request) => userRepo.find(request.params.id))",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/schemas.js#L21-L38",
+        "https://fastify.dev/docs/v5.12.x/Reference/Warnings"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-019",
+      "topic": "validation-and-serialization",
+      "title": "Customise validation failures with a synchronous schemaErrorFormatter or attachValidation",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Clients need a stable error envelope, or a handler wants to render validation errors itself.",
+      "guidance": "setSchemaErrorFormatter(fn) must be synchronous: a non-function throws FST_ERR_SCHEMA_ERROR_FORMATTER_NOT_FN and so does an async function (Fastify reports the constructor name \"AsyncFunction\"). The formatter receives (errors, dataVar) and returns an Error carrying the response payload; the same formatter is used for request.validationError. For in-route handling set the route option `attachValidation: true` and inspect request.validationError, which exposes message (formatted), validation (raw Ajv output), validationContext (body/params/querystring/headers), code FST_ERR_VALIDATION and statusCode 400. A route-level schemaErrorFormatter overrides the instance one. Both hooks are the right place to drop schema details from production responses.",
+      "avoid": "async formatters (rejected at set time), and leaking raw Ajv output to untrusted clients.",
+      "prefer": "a synchronous formatter returning a curated error, plus attachValidation where the handler can recover.",
+      "checklist": [
+        "schemaErrorFormatter is a plain (non-async) function",
+        "Validation error responses do not expose internal schema details",
+        "Routes that recover from validation use attachValidation",
+        "request.validationError fields are used rather than rebuilding messages"
+      ],
+      "example": "app.setSchemaErrorFormatter((errors, dataVar) => {\n  const err = new Error(`invalid ${dataVar}`)\n  err.statusCode = 400\n  err.validation = errors\n  return err\n})\n\napp.post('/import', {\n  attachValidation: true,\n  schema: { body: { type: 'object', properties: { rows: { type: 'array' } }, required: ['rows'] } }\n}, async (request, reply) => {\n  if (request.validationError) {\n    return reply.code(422).send({ error: 'invalid payload', part: request.validationError.validationContext })\n  }\n  return importer.run(request.body.rows)\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L1053-L1059"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-020",
+      "topic": "validation-and-serialization",
+      "title": "Plug in a validator/serializer compiler per scope instead of hand-rolling validation in handlers",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Adopting Zod, TypeBox, Valibot or another schema dialect, or replacing fast-json-stringify.",
+      "guidance": "setValidatorCompiler(({ schema, method, url, httpPart }) => fn) must return a validation function that either returns the (coerced) value or throws; setSerializerCompiler(({ schema, method, url, httpStatus, contentType }) => fn) must return a function producing a string. Registering them inside a plugin scopes the compiler to that context. Compilation happens at route registration: a compiler that throws surfaces as FST_ERR_SCH_VALIDATION_BUILD or FST_ERR_SCH_SERIALIZATION_BUILD, so a bad schema fails boot instead of request time. Response schemas must be nested under status codes, ranges (\"2xx\") or \"default\" — other keys throw FST_ERR_SCH_RESPONSE_SCHEMA_NOT_NESTED_2XX.",
+      "avoid": "validating request bodies manually inside handlers while schemas exist, and mixing two validators in one scope without intent.",
+      "prefer": "one validator compiler and one serializer compiler registered in a bootstrap plugin, with typed schemas.",
+      "checklist": [
+        "Validator/serializer compilers are registered before routes are added",
+        "Compilers return sync functions (or are awaited inside them)",
+        "Response schema keys are status codes, ranges or \"default\"",
+        "Bad schemas fail at boot with a build error, not at request time"
+      ],
+      "example": "app.setValidatorCompiler(({ schema }) => {\n  const validate = ajv.compile(schema)\n  return (data) => {\n    if (validate(data)) return data\n    throw new Error(ajv.errorsText(validate.errors))\n  }\n})\n\napp.setSerializerCompiler(({ schema }) => (data) => JSON.stringify(schema.parse(data)))\n\napp.post('/orders', {\n  schema: {\n    body: { type: 'object', properties: { sku: { type: 'string' } }, required: ['sku'] },\n    response: { 201: { type: 'object', properties: { id: { type: 'string' } } }, default: { type: 'object' } }\n  }\n}, async (request, reply) => reply.code(201).send(await orders.create(request.body)))",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L440-L456",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/validation.js#L18-L29"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-021",
+      "topic": "validation-and-serialization",
+      "title": "Register content-type parsers with valid arguments and anchored RegExp patterns",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Accepting non-JSON payloads (text, XML, binary, vendor +json types) or replacing the default JSON parser.",
+      "guidance": "addContentTypeParser(contentType, [options,] handler) validates its arguments strictly: an empty (or whitespace-only) content type string throws FST_ERR_CTP_EMPTY_TYPE after trimming, a non-string non-RegExp throws FST_ERR_CTP_INVALID_TYPE, a missing handler throws FST_ERR_CTP_INVALID_HANDLER, a duplicate registration throws FST_ERR_CTP_ALREADY_PRESENT, and parseAs must be \"string\" or \"buffer\" (FST_ERR_CTP_INVALID_PARSE_TYPE). contentType may be an array to register several at once. A RegExp content type must start with ^ or contain ;? — otherwise Fastify emits the FSTSEC001 security warning because an unanchored pattern can be exploited for a CORS bypass. Parsers are registered before start only (FST_ERR_CTP_INSTANCE_ALREADY_STARTED afterwards).",
+      "avoid": "addContentTypeParser(\"\", fn), unbounded wildcards like /json/, and registering parsers from request handlers.",
+      "prefer": "explicit media-type strings or anchored RegExps, registered once during boot.",
+      "checklist": [
+        "Content type strings are non-empty and parsed as expected",
+        "RegExp patterns start with ^ or contain ;?",
+        "parseAs is \"string\" or \"buffer\" when provided",
+        "Parsers are registered during boot, before ready()"
+      ],
+      "example": "app.addContentTypeParser('application/vnd.api+json', { parseAs: 'string' }, (request, body, done) => {\n  try { done(null, JSON.parse(body)) } catch (err) { err.statusCode = 400; done(err, undefined) }\n})\n\n// anchored: avoids the FSTSEC001 CORS-bypass warning\napp.addContentTypeParser(/^application\\/(.+\\+)?json(;?.*)?$/, { parseAs: 'string' }, (request, body, done) => {\n  done(null, body.length === 0 ? undefined : JSON.parse(body))\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/ContentTypeParser",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L44-L66",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L470-L477"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-022",
+      "topic": "error-handling",
+      "title": "Install one error handler per scope with setErrorHandler and never reply from onError",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Standardising the error response envelope, or mapping domain errors to HTTP status codes.",
+      "guidance": "setErrorHandler(fn) requires a function — anything else throws FST_ERR_ERROR_HANDLER_NOT_FN. Calling it twice in the same scope throws FST_ERR_ERROR_HANDLER_ALREADY_SET unless the factory option allowErrorHandlerOverride is true, and in that case Fastify emits FSTWRN004. A handler registered inside a plugin only covers that plugin`s encapsulation context and its children, so install the global one in a root plugin wrapped with fastify-plugin. TypeScript augment FastifyError to type custom error fields. onError hooks run before the error handler and exist only for logging/headers: reply.send() inside onError throws FST_ERR_SEND_INSIDE_ONERR.",
+      "avoid": "calling setErrorHandler more than once per scope, and sending responses from onError hooks.",
+      "prefer": "one global handler in a root fp() plugin plus route-level errorHandler options for special cases.",
+      "checklist": [
+        "Exactly one setErrorHandler call per scope",
+        "The global handler is registered in an fp()-wrapped root plugin",
+        "onError hooks only log or set headers",
+        "Custom error properties and statusCode are typed and documented"
+      ],
+      "example": "app.setErrorHandler(function (error, request, reply) {\n  const statusCode = error.statusCode ?? 500\n  if (statusCode >= 500) request.log.error({ err: error }, 'unhandled error')\n  reply.code(statusCode).send({\n    statusCode,\n    error: http.STATUS_CODES[statusCode],\n    message: statusCode >= 500 ? 'Internal Server Error' : error.message\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L816-L833"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-023",
+      "topic": "error-handling",
+      "title": "Give custom errors an explicit statusCode and let Fastify serialise them",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Throwing domain errors from handlers, hooks or services.",
+      "guidance": "Throwing in a sync/async handler, passing an error to done(err), and reply.send(err) all funnel through onError hooks into the scoped error handler, which serialises { statusCode, error, message }. Set err.statusCode (400-599) on your custom errors to control the HTTP status, and validate/coerce user input before it reaches that point. If serialising an error itself throws, Fastify replies 500 with FST_ERR_FAILED_ERROR_SERIALIZATION; an error payload that is neither string nor Buffer produces FST_ERR_REP_INVALID_PAYLOAD_TYPE. Keep error classes transport-agnostic and attach statusCode in the mapping layer.",
+      "avoid": "reply.code(500).send(error) everywhere, or error payloads that are arbitrary objects with circular references.",
+      "prefer": "throwing typed errors carrying statusCode and letting the error handler format them.",
+      "checklist": [
+        "Custom error classes carry statusCode and a stable code",
+        "Handlers throw instead of building error responses inline",
+        "Error payloads serialise deterministically (string/Buffer)",
+        "Errors never leak stack traces to clients"
+      ],
+      "example": "export class NotFoundError extends Error {\n  statusCode = 404\n  code = 'NOT_FOUND'\n}\n\napp.get('/orders/:id', async (request) => {\n  const order = await orders.find(request.params.id)\n  if (!order) throw new NotFoundError('order not found')   // -> 404 via the error handler\n  return order\n})\n\napp.setErrorHandler((error, request, reply) => {\n  const statusCode = error.statusCode ?? 500\n  reply.code(statusCode).send({ statusCode, code: error.code, message: error.message })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/error-handler.js#L123-L134"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-024",
+      "topic": "error-handling",
+      "title": "Handle 404s and router-level failures explicitly instead of shipping the defaults",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "The service is public-facing, or you must control the body returned for unknown routes and malformed URLs.",
+      "guidance": "setNotFoundHandler([options,] handler) replaces the default 404 (which replies with FST_ERR_NOT_FOUND); it can be registered per prefix inside a plugin and accepts route-like options such as preValidation. Note handlerTimeout does not apply to not-found handlers because they bypass the route lifecycle. Router-level failures — FST_ERR_BAD_URL, FST_ERR_MAX_PARAM_LENGTH, FST_ERR_ASYNC_CONSTRAINT — are produced before routing completes; supply the factory option frameworkErrors(request, reply, error) to customise them, otherwise Fastify writes its own JSON body. Unhandled frameworkErrors keep the 400/414/500 defaults.",
+      "avoid": "the stock 404/400 bodies (they reveal framework internals) and try/catch around app.inject() to imitate a not-found handler.",
+      "prefer": "setNotFoundHandler with the same envelope as the error handler, plus frameworkErrors for malformed URLs.",
+      "checklist": [
+        "A custom not-found handler returns the standard error envelope",
+        "frameworkErrors is set for malformed URL handling",
+        "Scoped not-found handlers are understood to be prefix-bound",
+        "404 responses are covered by inject() tests"
+      ],
+      "example": "app.setNotFoundHandler({\n  preValidation: async (request) => { request.log.warn({ url: request.url }, 'route not found') }\n}, (request, reply) => {\n  reply.code(404).send({ statusCode: 404, error: 'Not Found', message: 'route not found' })\n})\n\nconst app = Fastify({\n  frameworkErrors (error, request, reply) {\n    reply.code(error.statusCode ?? 400).send({ statusCode: error.statusCode ?? 400, code: error.code })\n  }\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/four-oh-four.js#L174-L177",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L703-L712"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-025",
+      "topic": "error-handling",
+      "title": "Bound handler execution with handlerTimeout and cancel work via request.signal",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Routes call slow dependencies, or the service must not let a hung handler hold resources.",
+      "guidance": "handlerTimeout (milliseconds, integer 1..2147483647, default 0 = disabled) bounds the full route lifecycle from routing through serialization. When it fires, Fastify aborts request.signal and replies 503 with FST_ERR_HANDLER_TIMEOUT through the route error handler, which can be customised per route. The timeout is cooperative: pass request.signal to fetch(), database drivers or stream.pipeline so work really stops; a payload already in preSerialization/onSend is discarded. Route-level handlerTimeout (validated as an integer, FST_ERR_ROUTE_HANDLER_TIMEOUT_OPTION_NOT_INT) overrides the server value and cannot opt out — only choose another positive integer. reply.hijack() clears the timer.",
+      "avoid": "relying on handlerTimeout to kill work without propagating request.signal, and socket-level timeouts for per-route limits.",
+      "prefer": "a server-wide handlerTimeout plus per-route overrides and signal-aware downstream calls.",
+      "checklist": [
+        "handlerTimeout is a positive integer within 1..2147483647",
+        "Downstream calls receive request.signal",
+        "The timeout error is mapped to an appropriate status/body",
+        "Streaming or hijacked routes account for the timer behaviour"
+      ],
+      "example": "const app = Fastify({ handlerTimeout: 10_000 })\n\napp.get('/report', {\n  handlerTimeout: 120_000,\n  errorHandler: (error, request, reply) => {\n    if (error.code === 'FST_ERR_HANDLER_TIMEOUT') return reply.code(504).send({ error: 'Gateway Timeout' })\n    reply.send(error)\n  }\n}, async (request) => {\n  const data = await db.query(longQuery, { signal: request.signal })\n  return data\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L693-L698",
+        "https://fastify.dev/docs/v5.12.x/Reference/Lifecycle"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-026",
+      "topic": "error-handling",
+      "title": "Never reply twice: check reply.sent and use reply.hijack() instead of touching reply.sent",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Sending responses from timers, event callbacks, streams, or after handing the raw response to another library.",
+      "guidance": "A second send is ignored and logged as FST_ERR_REP_ALREADY_SENT; guard async side paths with reply.sent or structure code so exactly one path replies. Mutating reply.sent is forbidden in Fastify 5 — call reply.hijack() to take full ownership of reply.raw, which skips the remaining lifecycle steps and clears any handlerTimeout timer. Sending an unsupported payload type throws FST_ERR_REP_INVALID_PAYLOAD_TYPE, a consumed Response body throws FST_ERR_REP_RESPONSE_BODY_CONSUMED, and a locked web stream throws FST_ERR_REP_READABLE_STREAM_LOCKED, so validate payload shapes before sending from fallback paths.",
+      "avoid": "reply.sent = true (removed in v5), and sending twice from a callback plus a returned value.",
+      "prefer": "reply.hijack() for raw-stream takeovers and explicit single-owner reply logic everywhere else.",
+      "checklist": [
+        "Every code path replies exactly once",
+        "reply.hijack() is used instead of assigning reply.sent",
+        "Payload types (string, Buffer, stream, Response) are validated",
+        "Web streams handed to reply.send() are not locked elsewhere"
+      ],
+      "example": "app.get('/export', async (request, reply) => {\n  if (request.headers['x-internal'] === '1') {\n    reply.hijack()                              // raw takeover: clears handlerTimeout timer\n    reply.raw.writeHead(200, { 'content-type': 'text/csv' })\n    buildCsvStream().pipe(reply.raw)\n    return\n  }\n  if (reply.sent) return                        // never reply twice\n  return reply.send({ rows: await count() })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Reply",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/reply.js#L173",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/reply.js#L176-L180",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/reply.js#L744-L746"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-027",
+      "topic": "logging-and-observability",
+      "title": "Enable logging at construction, and pass an existing logger through loggerInstance",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Setting up logging for an application, or sharing a pino instance with other parts of the process.",
+      "guidance": "Logging is off by default (fastify uses abstract-logging) and cannot be enabled at runtime, so decide it in the factory. Use `logger: true` or `logger: { level, redact, serializers, stream|file, transport }` to build a pino logger, or `loggerInstance` to reuse an existing one — Fastify 5 no longer accepts a logger instance as `logger`: passing one there throws FST_ERR_LOG_INVALID_LOGGER_CONFIG, and passing both logger and loggerInstance throws FST_ERR_LOG_LOGGER_AND_LOGGER_INSTANCE_PROVIDED. A custom instance must expose info/error/debug/fatal/warn/trace/child plus level (FST_ERR_LOG_INVALID_LOGGER). A custom logController option must be a LogController instance (FST_ERR_LOG_INVALID_LOG_CONTROLLER). Setting both `stream` and `file` throws FST_ERR_LOG_INVALID_DESTINATION.",
+      "avoid": "logger: pino() (v4 style), enabling logging after construction, and defining both stream and file destinations.",
+      "prefer": "logger: { level } for pino options, loggerInstance for an externally created logger.",
+      "checklist": [
+        "Logging is configured in the factory options only",
+        "A reused logger is passed via loggerInstance",
+        "Custom logger instances implement the required pino surface",
+        "Only one of stream/file is set"
+      ],
+      "example": "import Fastify from 'fastify'\nimport pino from 'pino'\n\n// option A: let Fastify build the pino logger\nconst app = Fastify({ logger: { level: 'info', stream: process.stdout } })\n\n// option B: reuse an existing logger\nconst log = pino({ level: 'info' })\nconst app2 = Fastify({ loggerInstance: log })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Logging",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/logger-factory.js#L82-L112",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/logger-pino.js#L15-L18",
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-028",
+      "topic": "logging-and-observability",
+      "title": "Redact secrets in logs and never log raw headers or bodies by default",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Configuring logger serializers, or adding request logging in production.",
+      "guidance": "Pino log redaction is the only safe way to keep credentials out of logs: redact req.headers.authorization, cookies, tokens and any password fields. The default req/res serializers log method, url and statusCode; adding headers, bodies or query parameters can violate privacy rules and leak secrets. Request bodies are not available when the child logger is created, so log them explicitly from a preHandler hook rather than from the req serializer. Serializers must never throw — an exception inside a serializer can terminate the Node.js process. A custom res serializer must check that properties other than statusCode exist before reading them, because the Reply is not always fully constructed when serialization happens.",
+      "avoid": "dumping request.headers or request.body into logs, and serializers that call methods without existence checks.",
+      "prefer": "pino `redact` allow-lists plus a minimal req serializer and body logging from preHandler.",
+      "checklist": [
+        "redact covers authorization header, cookies and tokens",
+        "Serializers emit only the fields needed for diagnosis",
+        "Request bodies are logged explicitly from preHandler",
+        "Serializer functions cannot throw"
+      ],
+      "example": "const app = Fastify({\n  logger: {\n    level: 'info',\n    redact: ['req.headers.authorization', 'req.headers.cookie', 'password', '*.token'],\n    serializers: {\n      req (request) { return { method: request.method, url: request.url, ip: request.ip } },\n      res (reply) { return { statusCode: reply.statusCode } }\n    }\n  }\n})\n\napp.addHook('preHandler', function (request, reply, done) {\n  if (process.env.LOG_BODIES === '1') request.log.info({ body: request.body }, 'parsed body')\n  done()\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Logging",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Server"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-029",
+      "topic": "logging-and-observability",
+      "title": "Propagate a request id and log through request.log inside handlers and hooks",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Correlating logs across services, or running behind a proxy/gateway that already assigns a request id.",
+      "guidance": "Fastify creates a child logger per request with an auto-incrementing reqId. Set requestIdHeader (\"request-id\" or a header name, true for the default) to reuse an inbound id, and genReqId to customise generation; be aware that requestIdHeader trusts caller-supplied values without validation, so sanitise or constrain it before using it as a trace key. Use request.log inside handlers/hooks and app.log at boot, and set per-route logLevel/logSerializers to reduce noise or add fields. requestIdLogLabel and disableRequestLogging still work but are deprecated in favour of the logController option (FSTDEP023, FSTDEP024) and emit deprecation warnings at boot.",
+      "avoid": "logging with console.* inside handlers, and letting callers control log fields through an unvalidated request id header.",
+      "prefer": "request.log with a validated requestIdHeader/genReqId, and per-route logLevel for verbose endpoints.",
+      "checklist": [
+        "requestIdHeader is set only when the deployment gateway provides trustworthy ids",
+        "genReqId produces unique, log-safe identifiers",
+        "Handlers log via request.log, never console",
+        "Per-route logLevel is used for noisy or sensitive endpoints"
+      ],
+      "example": "const app = Fastify({\n  logger: { level: 'info' },\n  requestIdHeader: 'x-request-id',          // values come straight from the caller: sanitise\n  genReqId (req) {\n    return req.headers['x-request-id']?.match(/^[\\w-]{8,64}$/)?.[0] ?? crypto.randomUUID()\n  }\n})\n\napp.get('/orders', { logLevel: 'warn' }, async (request) => {\n  request.log.info({ userId: request.user?.id }, 'listing orders')   // includes reqId\n  return orders.list()\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Logging",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Warnings",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L932-L940"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-030",
+      "topic": "logging-and-observability",
+      "title": "Instrument the lifecycle with diagnostics_channel and dedicated observability plugins",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Emitting traces/metrics for requests, hooks or plugin boot without coupling APM code into business logic.",
+      "guidance": "Fastify 5 publishes request-lifecycle events on Node.js diagnostics_channel TracingChannels (for example tracing:fastify.request.handler:start, :end and :error, plus per-hook channels), so an APM agent can subscribe without registering hooks. For in-process metrics, onResponse is the post-response point — it cannot change the reply and, when disableRequestLogging is true, errors inside it are not logged, so wrap its body in try/catch. Use onListen/onReady for startup probes and onClose for shutdown markers. Keep instrumentation in one plugin wrapped with fastify-plugin and avoid per-request closures that allocate on the hot path.",
+      "avoid": "scattering metrics code across handlers, throwing inside onResponse, and relying on request logging being enabled for metrics.",
+      "prefer": "a diagnostics_channel subscriber for tracing plus one observability plugin for metrics and lifecycle markers.",
+      "checklist": [
+        "Tracing uses diagnostics_channel subscriptions, not ad-hoc hooks",
+        "onResponse work is wrapped so it cannot throw",
+        "Instrumentation lives in a single fp()-wrapped plugin",
+        "Startup/shutdown markers are emitted from onListen/onClose"
+      ],
+      "example": "import dc from 'node:diagnostics_channel'\n\ndc.subscribe('tracing:fastify.request.handler:start', (msg) => {\n  tracer.startSpan(`${msg.route.method} ${msg.route.url}`)\n})\ndc.subscribe('tracing:fastify.request.handler:error', (msg) => {\n  tracer.recordError(msg.error)\n})\n\nexport const metricsPlugin = fp(async function metrics (app) {\n  app.addHook('onResponse', async (request, reply) => {\n    try {\n      httpRequestDuration.observe({ route: request.routeOptions.url, status: reply.statusCode },\n        reply.elapsedTime / 1000)\n    } catch (err) { request.log.warn({ err }, 'metrics failed') }\n  })\n}, { name: 'metrics' })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Hooks",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+        "https://fastify.dev/docs/v5.12.x/Reference/Reply"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-031",
+      "topic": "security-and-cors",
+      "title": "Keep prototype-poisoning protection enabled and stop relying on prototype lookups",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Accepting JSON bodies or query strings from untrusted clients, or reading request.params in Fastify 5.",
+      "guidance": "onProtoPoisoning and onConstructorPoisoning default to \"error\" and accept only \"error\" | \"remove\" | \"ignore\"; they are enforced by secure-json-parse on every JSON body. Leave them at \"error\" (or \"remove\") in production — \"ignore\" re-enables prototype pollution through request bodies. Fastify 5 additionally creates request.params with a null prototype, so inherited members such as hasOwnProperty/toString are gone: use Object.hasOwn(request.params, \"name\") and never call methods on params. Apply the same discipline to query strings and to objects built from user input; object spread and Object.assign are safe, keyed assignment into a shared object is not.",
+      "avoid": "setting onProtoPoisoning: \"ignore\", and calling request.params.hasOwnProperty(...) or request.params.toString().",
+      "prefer": "the default \"error\" action, Object.hasOwn() for membership checks, and null-prototype or Map containers for user-keyed data.",
+      "checklist": [
+        "onProtoPoisoning/onConstructorPoisoning are not set to \"ignore\"",
+        "request.params is accessed without prototype methods",
+        "User-supplied keys never index into shared objects",
+        "A malicious __proto__ payload is rejected with 400 in tests"
+      ],
+      "example": "const app = Fastify({\n  onProtoPoisoning: 'error',\n  onConstructorPoisoning: 'error'\n})\n\napp.get('/route/:name', (request) => {\n  if (!Object.hasOwn(request.params, 'name')) throw new Error('missing name')  // v5: no prototype\n  return { hello: request.params.name }\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Prototype-Poisoning",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Server",
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-032",
+      "topic": "security-and-cors",
+      "title": "Anchor custom content-type patterns and treat parser rejections as security controls",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Registering RegExp content-type parsers, or exposing endpoints that accept non-JSON payloads.",
+      "guidance": "Fastify emits FSTSEC001 when a RegExp Content-Type is not anchored, because an unanchored pattern can match a crafted media type and bypass origin/CORS assumptions. Start the RegExp with ^ or include ;? so the essence MIME type is detected correctly, and prefer exact media-type strings over wildcards. Rejections are already part of your defence: an unparseable Content-Type gets 415 FST_ERR_CTP_INVALID_MEDIA_TYPE, an empty JSON body gets 400 FST_ERR_CTP_EMPTY_JSON_BODY, invalid JSON gets 400 FST_ERR_CTP_INVALID_JSON_BODY, an over-limit payload gets 413 FST_ERR_CTP_BODY_TOO_LARGE, and a mismatched Content-Length gets FST_ERR_CTP_INVALID_CONTENT_LENGTH — do not weaken them in custom parsers or error handlers.",
+      "avoid": "unanchored RegExp parsers, wildcard \"*\" parsers in authenticated APIs, and custom parsers that ignore body limits.",
+      "prefer": "exact media types or anchored RegExps, with the default 400/413/415 behaviour preserved.",
+      "checklist": [
+        "No FSTSEC001 warnings are emitted at boot",
+        "RegExp content types start with ^ or contain ;?",
+        "400/413/415 parser errors are preserved and logged",
+        "Custom parsers honour the bodyLimit passed to them"
+      ],
+      "example": "// triggers FSTSEC001: unanchored, can match a crafted media type\napp.addContentTypeParser(/json/, { parseAs: 'string' }, jsonHandler)\n\n// anchored: essence MIME type is detected correctly\napp.addContentTypeParser(/^application\\/([\\w.+-]+\\+)?json(;?.*)?$/, { parseAs: 'string' }, jsonHandler)\n\napp.setErrorHandler((error, request, reply) => {\n  // keep 415/413 statuses visible to clients and security logs\n  const statusCode = error.statusCode ?? 500\n  reply.code(statusCode).send({ statusCode, code: error.code, message: error.message })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Warnings",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/ContentTypeParser",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L470-L477",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/handle-request.js#L76-L79"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-033",
+      "topic": "security-and-cors",
+      "title": "Configure trustProxy explicitly and never trust client-supplied headers for origin or identity",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Deploying behind a reverse proxy, CDN or load balancer, or enforcing host/origin based rules.",
+      "guidance": "trustProxy decides whether X-Forwarded-* headers influence request.ip, request.protocol and request.host: enable it only for trusted proxies (a boolean for \"trust everything\", an address list, or a hop count) — a blanket true lets clients spoof their source IP and protocol for rate limiting and audit logs. requestIdHeader likewise accepts arbitrary inbound values. Host-based behaviour belongs in route constraints ({ constraints: { host } }) rather than header reflection, and versioned/host-constrained responses must set Vary (e.g. Vary: Accept-Version) to prevent cache poisoning. CORS is not built into core: use @fastify/cors with an explicit origin allow-list instead of reflecting the Origin header yourself.",
+      "avoid": "trustProxy: true in front of an untrusted edge, reflecting the request Origin header, and skipping Vary on constrained responses.",
+      "prefer": "trustProxy limited to known proxy addresses, explicit host constraints, Vary headers, and @fastify/cors with an allow-list.",
+      "checklist": [
+        "trustProxy names the proxy addresses/hops rather than blind true",
+        "Host-based routing uses route constraints",
+        "Constrained or versioned responses send Vary",
+        "CORS is configured through @fastify/cors with an explicit allow-list"
+      ],
+      "example": "const app = Fastify({\n  trustProxy: ['10.0.0.0/8', '192.168.0.0/16']    // only the internal load balancer tier\n})\n\napp.register(cors, { origin: [process.env.PUBLIC_ORIGIN], credentials: true })\n\napp.route({\n  method: 'GET',\n  url: '/',\n  constraints: { host: 'api.example.com' },\n  handler: async (request, reply) => {\n    reply.header('Vary', 'Accept-Version, Host')\n    return { ip: request.ip, protocol: request.protocol }\n  }\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Routes",
+        "https://fastify.dev/docs/v5.12.x/Reference/Logging"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-034",
+      "topic": "security-and-cors",
+      "title": "Set bodyLimit and socket timeouts as denial-of-service controls and tighten them per route",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Exposing any endpoint that accepts a payload, or deploying without a reverse proxy in front.",
+      "guidance": "bodyLimit defaults to 1048576 bytes (1 MiB); exceeding it replies 413 FST_ERR_CTP_BODY_TOO_LARGE. It is enforced against both the declared Content-Length and the bytes actually received, and when a preParsing hook is present it applies to the stream the hook returns (protecting against zip bombs via receivedEncodedLength). Route-level bodyLimit must be a positive integer or FST_ERR_ROUTE_BODY_LIMIT_OPTION_NOT_INT is thrown. requestTimeout, connectionTimeout and maxRequestsPerSocket all default to 0 (no limit) and must be set explicitly to protect against slowloris-style attacks when no proxy terminates them; keepAliveTimeout defaults to 72000 ms and forceCloseConnections defaults to \"idle\" where supported.",
+      "avoid": "inheriting the defaults (unlimited requestTimeout/connectionTimeout), and per-route bodyLimit values that are not positive integers.",
+      "prefer": "a conservative server-wide bodyLimit plus smaller per-route limits, with explicit requestTimeout/connectionTimeout.",
+      "checklist": [
+        "bodyLimit is set deliberately and per-route overrides are positive integers",
+        "requestTimeout/connectionTimeout are set when no proxy sits in front",
+        "preParsing hooks return streams that report receivedEncodedLength",
+        "Oversized payloads return 413 in tests"
+      ],
+      "example": "const app = Fastify({\n  bodyLimit: 1_048_576,        // 1 MiB global default\n  requestTimeout: 120_000,     // cover the whole request, not just the handler\n  connectionTimeout: 60_000\n})\n\napp.post('/uploads', { bodyLimit: 16 * 1_048_576 }, async (request) => uploads.store(request.body))\napp.post('/webhooks', { bodyLimit: 8192 }, async (request) => webhooks.verify(request))",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Server",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/route.js#L686-L691",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/content-type-parser.js#L271-L279"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-035",
+      "topic": "security-and-cors",
+      "title": "Return a sanitised, uniform error surface and lock down error-handler overrides",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Hardening a public API, or shipping a plugin ecosystem where several modules may set error handlers.",
+      "guidance": "Default validation responses embed the Ajv message and default 404/400 bodies expose Fastify internals, so define one envelope (statusCode, error, message, optional requestId) in setErrorHandler and setNotFoundHandler and never forward stack traces. Set the factory option allowErrorHandlerOverride: false in production so a plugin cannot silently replace your hardened handler — the second setErrorHandler call then throws FST_ERR_ERROR_HANDLER_ALREADY_SET instead of emitting FSTWRN004. Log the underlying error at error level with the request logger and reply with a generic message for 5xx while keeping precise messages for 4xx.",
+      "avoid": "returning raw error objects or stacks, and leaving allowErrorHandlerOverride at its permissive default in a plugin-heavy app.",
+      "prefer": "one curated error envelope, allowErrorHandlerOverride: false in production, and detailed server-side logs.",
+      "checklist": [
+        "Validation and 404 responses use the same envelope",
+        "5xx responses never include internal details",
+        "allowErrorHandlerOverride is false in production configs",
+        "Server-side logs retain the original error and stack"
+      ],
+      "example": "const app = Fastify({\n  allowErrorHandlerOverride: false,   // a second setErrorHandler throws FST_ERR_ERROR_HANDLER_ALREADY_SET\n  logger: { level: 'info' }\n})\n\napp.setErrorHandler((error, request, reply) => {\n  const statusCode = error.statusCode ?? 500\n  request.log.error({ err: error, reqId: request.id }, 'request failed')\n  reply.code(statusCode).send({\n    statusCode,\n    error: http.STATUS_CODES[statusCode],\n    message: statusCode >= 500 ? 'Internal Server Error' : error.message,\n    requestId: request.id\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Validation-and-Serialization",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Reference/Server",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/warnings.js#L35-L41"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-036",
+      "topic": "v5-migration",
+      "title": "Replace the APIs Fastify 5 removed: route version, getResponseTime, default-route methods, request.connection",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Upgrading a Fastify 4 codebase to Fastify 5.",
+      "guidance": "Fastify 5 removed the v4 deprecations outright: the top-level route `version` and server `versioning` options (use `constraints: { version }`), reply.getResponseTime() (use reply.elapsedTime), getDefaultRoute()/setDefaultRoute() (use setNotFoundHandler and explicit routes), request.connection (use request.socket), the route-definition properties request.context/routeSchema/routeConfig/routerPath/routerMethod and reply.context (use request.routeOptions.* / reply.routeOptions.*), the variadic listen(port, host) form (use listen({ port, host })), assigning reply.sent (use reply.hijack()), direct trailer returns (the trailer callback must be async or callback-based), and the non-standard HTTP methods PROPFIND/PROPPATCH/MKCOL/COPY/MOVE/LOCK/UNLOCK/SEARCH (re-add them with addHttpMethod). request.host now equals the old request.hostname, which no longer includes the port; request.port is separate. Decorating request/reply with reference types is prohibited.",
+      "avoid": "keeping v4 shims such as app.decorateReply(\"getResponseTime\", ...) or reassigning request.connection.",
+      "prefer": "the v5 replacements above, applied before removing the v4 deprecation shims.",
+      "checklist": [
+        "No top-level route version option; constraints.version is used",
+        "reply.elapsedTime replaces reply.getResponseTime()",
+        "request.socket replaces request.connection",
+        "listen() is called with a single options object"
+      ],
+      "example": "// v4 -> v5 replacements\napp.route({\n  method: 'GET',\n  url: '/items',\n  constraints: { version: '1.2.0' },        // was: version: '1.2.0'\n  handler: async (request, reply) => {\n    request.log.info({ ip: request.socket.remoteAddress })   // was request.connection\n    return { elapsed: reply.elapsedTime }                    // was reply.getResponseTime()\n  }\n})\n\napp.setNotFoundHandler((request, reply) => reply.code(404).send({ statusCode: 404 }))  // was setDefaultRoute\nawait app.listen({ port: 8000 })                                                       // was listen(8000)",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L285-L294",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L538-L540",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L348-L350"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-037",
+      "topic": "v5-migration",
+      "title": "Move plugin and handler code to the single-control-flow model Fastify 5 enforces",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "must",
+      "when": "Upgrading plugins, hooks or route handlers that mix callbacks and promises.",
+      "guidance": "Fastify 5 forbids mixing the callback and promise APIs in a plugin: `async function (instance, opts, done)` now throws FST_ERR_PLUGIN_INVALID_ASYNC_HANDLER, and other mixed shapes emit FSTWRN003. Rewrite async plugins to drop the done parameter and return, and callback plugins to call done(err). The same discipline applies to handlers and hooks: an async handler that calls reply.send() must return reply, and an async hook must not declare the done callback. Also re-check logger usage: a pino instance passed as `logger` is rejected in v5 — pass it as loggerInstance. Run with --throw-deprecation during the upgrade so remaining FSTDEP/FSTWRN warnings fail fast.",
+      "avoid": "async (instance, opts, done) => { done() }, async handlers that reply.send() without returning reply, and logger: pino().",
+      "prefer": "async plugins/handlers that return values and callback plugins that call done(err), with pino passed via loggerInstance.",
+      "checklist": [
+        "No async plugin declares a done parameter",
+        "Async hooks declare no done callback",
+        "Logger instances are passed as loggerInstance",
+        "The test suite runs with --throw-deprecation during migration"
+      ],
+      "example": "// v4 (rejected in v5)\n// fastify.register(async function plugin (instance, opts, done) { done() })\n\n// v5: promise style\nfastify.register(async function plugin (instance, opts) {\n  instance.decorate('ready', true)\n})\n\n// v5: callback style\nfastify.register(function plugin (instance, opts, done) {\n  instance.decorate('ready', true)\n  done()\n})",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L499-L518",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/plugin-utils.js#L141-L145",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/logger-factory.js#L82-L112"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-038",
+      "topic": "v5-migration",
+      "title": "Update TypeScript setups for the split validator/serializer types and Node.js 20+",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Using @fastify/type-provider-* or a custom FastifyTypeProvider after the upgrade.",
+      "guidance": "Fastify 5 splits type providers into distinct validator and serializer schemas, so a custom provider must expose `validator` and `serializer` members instead of the single v4 `output`, and the official providers (@fastify/type-provider-typebox, @fastify/type-provider-json-schema-to-ts) must be upgraded. Fastify 5 only supports Node.js 20+ (v4 is end-of-life), so set engines accordingly. Behavioural typing also changed: request.hostname excludes the port (request.host/request.port added), hasRoute() requires the literal route definition including parameters, and the parameter object has no prototype — type-level helpers that rely on v4 semantics will mislead.",
+      "avoid": "leaving a v4 type provider in place, and pinning engines to Node 18.",
+      "prefer": "upgraded type providers showing validator/serializer, engines >= 20, and module augmentation for decorators.",
+      "checklist": [
+        "Type providers expose validator/serializer schemas",
+        "package.json engines requires Node.js 20 or newer",
+        "request.hostname/host/port usages are re-checked",
+        "hasRoute() calls pass the literal route definition"
+      ],
+      "example": "// custom type provider, v5 shape\nimport type { FastifyTypeProvider } from 'fastify'\n\nexport interface MyProvider extends FastifyTypeProvider {\n  validator: this['schema'] extends true ? unknown : unknown\n  serializer: this['schema'] extends true ? unknown : unknown\n}\n\n// package.json\n// \"engines\": { \"node\": \">=20\" }",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Type-Providers",
+      "sources": [
+        "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+        "https://fastify.dev/docs/v5.12.x/Reference/TypeScript"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-039",
+      "topic": "v5-migration",
+      "title": "Clear v4 deprecations before upgrading, then track the new v5 deprecation codes",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Planning the upgrade path from v4, and keeping the codebase ready for Fastify 6.",
+      "guidance": "All v4 deprecations (FSTDEP001–FSTDEP021) were removed in v5 and no longer work, so fix them first with node --trace-deprecation / --throw-deprecation. Fastify 5 introduces its own deprecation and security codes: FSTDEP022 (top-level router options — use options.routerOptions), FSTDEP023 (disableRequestLogging — use the logController option), FSTDEP024 (requestIdLogLabel — same), FSTDEP025 (addHttpMethod for an existing method without { overrideExisting: true }), plus FSTWRN004 for overriding an error handler in the same scope. Do not silence warnings in CI; warning codes are the upgrade contract for v6.",
+      "avoid": "NODE_NO_WARNINGS=1 / --no-warnings in CI, and ignoring FSTDEP022–025 because \"they still work\".",
+      "prefer": "a clean warning-free boot on 5.12.x, with the replacements applied as the warnings appear.",
+      "checklist": [
+        "Zero FSTDEP/FSTWRN warnings at boot on the pinned release",
+        "Router options are passed via options.routerOptions",
+        "addHttpMethod overrides pass { overrideExisting: true }",
+        "CI surfaces warnings instead of suppressing them"
+      ],
+      "example": "bash\n# see exactly where deprecations come from\nnode --trace-deprecation --trace-warnings server.js | jq -r 'select(.level >= 40)'\n\n# FSTDEP022: top-level router options -> options.routerOptions\nFastify({ routerOptions: { ignoreTrailingSlash: true, maxParamLength: 100 } })\n\n# FSTDEP025: making an override explicit\napp.addHttpMethod('GET', { overrideExisting: true })",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Reference/Warnings",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/lib/warnings.js#L63-L101",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L932-L940",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/fastify.js#L884-L886"
+      ]
+    },
+    {
+      "id": "FASTIFY-BP-040",
+      "topic": "v5-migration",
+      "title": "Re-validate HEAD/GET ordering, query parsing, schema shapes and parameters prototype after upgrading",
+      "appliesTo": "Fastify 5.12.x",
+      "severity": "should",
+      "when": "Upgrading an existing codebase whose behaviour depended on v4 defaults.",
+      "guidance": "Several v5 changes are silent rather than throwing, so re-test them explicitly with inject(): with exposeHeadRoutes: true (the default) a custom HEAD route must be registered before the GET or the GET must set exposeHeadRoutes: false; useSemicolonDelimiter now defaults to false so query strings with \";\" no longer split; request.params has a null prototype; the time/date-time Ajv formats require a timezone (use iso-time/iso-date-time for legacy payloads); a DELETE request with Content-Type: application/json and an empty body is rejected instead of accepted; and routes still declaring a top-level version option will never match, because only constraints.version is honoured (the reference page still lists `version`, so verify against the router, not only the docs).",
+      "avoid": "assuming v4 defaults for query separators, HEAD registration order, schema shorthand or parameter prototypes.",
+      "prefer": "inject()-based contract tests that pin the v5 behaviour for each of these cases.",
+      "checklist": [
+        "Custom HEAD routes are registered before GET, or exposeHeadRoutes is disabled",
+        "Query parsing is retested with useSemicolonDelimiter at its new default",
+        "All schemas are full JSON Schema with type",
+        "Versioned routes use constraints.version and are covered by tests"
+      ],
+      "example": "const app = Fastify({ /* useSemicolonDelimiter now defaults to false */ })\n\n// exposeHeadRoutes defaults to true: declare the custom HEAD first\napp.head('/route', (request, reply) => reply.code(204).send())\napp.get('/route', async () => ({ hello: 'world' }))\n\n// v5: only constraints.version is honoured\napp.route({ method: 'GET', url: '/v2', constraints: { version: '2.0.0' }, handler: async () => ({}) })\n\nconst res = await app.inject({ method: 'GET', url: '/v2', headers: { 'accept-version': '2.0.0' } })\n// assert res.statusCode === 200 in a test",
+      "exampleLang": "ts",
+      "source": "https://fastify.dev/docs/v5.12.x/Guides/Migration-Guide-V5",
+      "sources": [
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L296-L307",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L107-L127",
+        "https://github.com/fastify/fastify/blob/b6effe0d948fc048c6e24fb98e9c3be5655e73e8/docs/Guides/Migration-Guide-V5.md#L446-L450"
+      ]
     }
   ]
 }

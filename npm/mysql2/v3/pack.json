@@ -1,0 +1,928 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "mysql2",
+  "dependency": "mysql2",
+  "version": "3.27.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/test/unit/connection/test-connection_config.test.mts#L7-L20",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/test/unit/connection/test-connection_config.test.mts#L169-L178",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/create_connection.js#L6-L8",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31",
+    "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21"
+  ],
+  "selectors": [
+    {
+      "feature": "sslProfileShape",
+      "kind": "call",
+      "from": [
+        "mysql2",
+        "mysql2/promise"
+      ],
+      "names": [
+        "createConnection",
+        "createPool",
+        "default.createConnection",
+        "default.createPool"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "ssl"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "plainObject",
+            "nonEmptyString",
+            "oneOf"
+          ],
+          "values": [
+            false
+          ],
+          "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "MYSQL2-002",
+            "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212",
+            "requirement": "The ssl option must be an object, a named SSL profile string, or false; any other value throws \"SSL profile must be an object, instead it's a <type>\".",
+            "fix": "Pass an object such as { rejectUnauthorized: true, ca }, a profile name such as 'Amazon RDS', or omit the option.",
+            "test": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/test/unit/connection/test-connection_config.test.mts#L7-L20"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "maxPreparedStatementsOption",
+      "kind": "call",
+      "from": [
+        "mysql2",
+        "mysql2/promise"
+      ],
+      "names": [
+        "createConnection",
+        "createPool",
+        "default.createConnection",
+        "default.createPool"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "maxPreparedStatements"
+          ],
+          "expect": "number",
+          "integer": true,
+          "min": 1,
+          "allowMissing": true,
+          "objectOnly": true,
+          "rule": {
+            "id": "MYSQL2-003",
+            "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L239-L242",
+            "requirement": "maxPreparedStatements must be a positive integer; 0, negative numbers, floats, NaN, Infinity, strings and null throw a TypeError instead of falling back to the default.",
+            "fix": "Pass a positive integer such as maxPreparedStatements: 500, or omit it to use the default of 16000.",
+            "test": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/test/unit/connection/test-connection_config.test.mts#L169-L178"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "promiseQueryInterpolation",
+      "kind": "instance",
+      "from": "mysql2/promise",
+      "names": [
+        "createConnection",
+        "createPool",
+        "Connection",
+        "Pool",
+        "default.createConnection",
+        "default.createPool",
+        "default.Connection",
+        "default.Pool"
+      ],
+      "members": [
+        "query",
+        "execute"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
+        "rule": {
+          "id": "MYSQL2-004",
+          "advisory": true,
+          "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31",
+          "requirement": "mysql2/promise query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.",
+          "fix": "Bind values with placeholders: await conn.execute('SELECT * FROM t WHERE id = ?', [id]), or escape identifiers with escapeId()."
+        }
+      }
+    },
+    {
+      "feature": "callbackQueryInterpolation",
+      "kind": "instance",
+      "from": "mysql2",
+      "names": [
+        "createConnection",
+        "createPool",
+        "Connection",
+        "Pool",
+        "default.createConnection",
+        "default.createPool",
+        "default.Connection",
+        "default.Pool"
+      ],
+      "members": [
+        "query",
+        "execute"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
+        "rule": {
+          "id": "MYSQL2-005",
+          "advisory": true,
+          "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/base/connection.js#L940",
+          "requirement": "Callback-style query() and execute() send the SQL text verbatim, so interpolating runtime values bypasses placeholder binding.",
+          "fix": "Bind values with placeholders: connection.query('SELECT * FROM t WHERE id = ?', [id], cb), or use mysql.escape() for values that cannot be a placeholder."
+        }
+      }
+    },
+    {
+      "feature": "promiseQueryAwait",
+      "kind": "instance",
+      "from": "mysql2/promise",
+      "names": [
+        "createConnection",
+        "createPool",
+        "Connection",
+        "Pool",
+        "default.createConnection",
+        "default.createPool",
+        "default.Connection",
+        "default.Pool"
+      ],
+      "members": [
+        "query",
+        "execute",
+        "end",
+        "beginTransaction",
+        "commit",
+        "rollback"
+      ],
+      "requireAwait": {
+        "id": "MYSQL2-006",
+        "advisory": true,
+        "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L31",
+        "requirement": "Every mysql2/promise method returns a promise; a bare statement leaves the rejection unhandled and the transaction state unknown.",
+        "fix": "Await, return or assign the promise: await conn.execute('SELECT 1'), await conn.commit(), await pool.end()."
+      }
+    },
+    {
+      "feature": "promisePoolConnectionRelease",
+      "kind": "instance",
+      "from": "mysql2/promise",
+      "names": [
+        "createPool",
+        "default.createPool"
+      ],
+      "members": [
+        "getConnection"
+      ],
+      "requireChain": {
+        "after": [
+          "getConnection"
+        ],
+        "mustCall": [
+          "release"
+        ],
+        "awaitedResult": true,
+        "rule": {
+          "id": "MYSQL2-007",
+          "advisory": true,
+          "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/pool.js#L21",
+          "requirement": "A connection acquired with await pool.getConnection() must be released with connection.release(); a leaked handle exhausts the pool.",
+          "fix": "Release the connection in a finally block: const conn = await pool.getConnection(); try { ... } finally { conn.release(); }."
+        }
+      }
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "mysql2",
+      "receivers": [
+        "Connection",
+        "Pool"
+      ],
+      "methods": [
+        "query",
+        "execute"
+      ]
+    },
+    {
+      "from": "mysql2/promise",
+      "receivers": [
+        "Connection",
+        "Pool"
+      ],
+      "methods": [
+        "query",
+        "execute"
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=8.0.0",
+          "rule": {
+            "id": "MYSQL2-001",
+            "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of mysql2.",
+            "fix": "Set engines.node to a range that allows Node.js 8.0.0 or newer, or select a mysql2 release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "MYSQL2-BP-001",
+      "topic": "core",
+      "title": "Pick one entry point per module and never mix callback and promise APIs",
+      "appliesTo": "mysql2 3.x",
+      "severity": "must",
+      "when": "Importing mysql2 in a module",
+      "guidance": "mysql2 ships two entry points: `mysql2` with callback-style methods and `mysql2/promise` whose methods return promises. Mixing them in one module makes error handling ambiguous — a `pool.query(sql, cb)` next to `await pool.query(sql)` invites an un-awaited promise. Choose the promise entry for new code and keep it consistent; a callback connection can be converted deliberately with `.promise()` when a library hands you one.",
+      "avoid": "awaiting a callback-style connection.query(...) that returns a Query object, not a promise",
+      "prefer": "import { createPool } from 'mysql2/promise' everywhere in the module",
+      "checklist": [
+        "One entry point per module",
+        "Callback results are wrapped with `.promise()` deliberately",
+        "No promise/thenable assumption on a callback connection"
+      ],
+      "example": "import { createPool } from 'mysql2/promise'\n\nconst pool = createPool({ host, user, password, database })\nconst [rows] = await pool.query('SELECT 1')",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/promise-wrapper"
+    },
+    {
+      "id": "MYSQL2-BP-002",
+      "topic": "core",
+      "title": "Create one pool (or connection) per process and close it on shutdown",
+      "appliesTo": "All deployments",
+      "severity": "must",
+      "when": "Wiring mysql2 into an application",
+      "guidance": "createPool opens connections lazily and keeps them for reuse. Creating a pool per request multiplies connections until the server refuses new ones. Build a single pool at startup, share it through your module boundary, and call `await pool.end()` on shutdown so in-flight queries drain and the sockets close.",
+      "avoid": "createPool(...) inside a request handler",
+      "prefer": "One module-level pool closed with await pool.end() on SIGTERM",
+      "checklist": [
+        "One pool per database per process",
+        "pool.end() is awaited during shutdown",
+        "Tests close their pool in an after hook"
+      ],
+      "example": "export const pool = createPool({ connectionLimit: 10, host, user, password, database })\n\nprocess.on('SIGTERM', async () => {\n  await pool.end()\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/connections/create-pool"
+    },
+    {
+      "id": "MYSQL2-BP-003",
+      "topic": "core",
+      "title": "Prefer createPool over createConnection in servers",
+      "appliesTo": "Long-running services",
+      "severity": "should",
+      "when": "The process handles more than one request at a time",
+      "guidance": "A single connection serialises every query on the socket: concurrent requests queue behind each other and a dropped socket fails everything at once. A pool gives each concurrent unit of work its own connection, replaces dead ones and bounds concurrency with connectionLimit. Use createConnection only for scripts, migrations or tests.",
+      "avoid": "One createConnection shared by all HTTP handlers",
+      "prefer": "createPool with an explicit connectionLimit sized to the database's max_connections",
+      "checklist": [
+        "Servers use createPool",
+        "connectionLimit is explicit and sized with the DB limit in mind",
+        "Scripts that use createConnection close it in a finally block"
+      ],
+      "example": "const pool = createPool({ connectionLimit: 10, host, user, password, database })",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/connections/create-pool"
+    },
+    {
+      "id": "MYSQL2-BP-004",
+      "topic": "core",
+      "title": "Set connectTimeout and a per-query timeout instead of hanging forever",
+      "appliesTo": "All deployments",
+      "severity": "should",
+      "when": "The database can be slow or unreachable",
+      "guidance": "connectTimeout bounds how long mysql2 waits for the TCP/TLS handshake. Query-level timeouts are not built in, so either configure the server's max_execution_time/wait_timeout or wrap calls in Promise.race/AbortController with your own budget. Without either, a lock wait or a network black hole holds a pooled connection until the OS gives up.",
+      "avoid": "Default timeouts and an unbounded await on every query",
+      "prefer": "Explicit connectTimeout plus a query budget enforced by the caller",
+      "checklist": [
+        "connectTimeout is set",
+        "Queries run under a caller-enforced time budget",
+        "Server-side wait_timeout/max_execution_time are documented"
+      ],
+      "example": "const pool = createPool({ connectTimeout: 5000, host, user, password, database })",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/timeouts"
+    },
+    {
+      "id": "MYSQL2-BP-005",
+      "topic": "core",
+      "title": "Read connection settings from the environment in one config module",
+      "appliesTo": "All deployments",
+      "severity": "should",
+      "when": "Configuring host, credentials, TLS and pool size",
+      "guidance": "mysql2 accepts a URL string, an options object, or both. Build the options object in one module from validated environment variables so the pool, the migrations script and the tests agree. Keep credentials out of source and out of logs, and remember that options passed as an object take precedence over the URL parts you set.",
+      "avoid": "Credentials hard-coded in createPool({...}) calls scattered across modules",
+      "prefer": "A single buildPoolConfig(env) module shared by app, scripts and tests",
+      "checklist": [
+        "Configuration is built once from validated env values",
+        "No credentials in source or logs",
+        "The same config builder is used by scripts and tests"
+      ],
+      "example": "export const pool = createPool({\n  uri: process.env.DATABASE_URL,\n  waitForConnections: true,\n  connectionLimit: Number(process.env.DB_POOL ?? 10),\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/api-and-configurations"
+    },
+    {
+      "id": "MYSQL2-BP-006",
+      "topic": "connections-and-pools",
+      "title": "Set connectionLimit and waitForConnections from the server's max_connections",
+      "appliesTo": "Pooled applications",
+      "severity": "must",
+      "when": "Configuring a pool",
+      "guidance": "connectionLimit caps how many sockets one process opens. Multiply it by the number of replicas and compare with max_connections on the server: exceeding it produces `ER_CON_COUNT_ERROR` and the app sees connect failures instead of queueing. `waitForConnections: true` (the default) queues requests when the pool is exhausted; with false, callers get an immediate error.",
+      "avoid": "Default connectionLimit in a service with dozens of replicas",
+      "prefer": "A computed limit with waitForConnections: true and a queueLimit",
+      "checklist": [
+        "connectionLimit × replicas stays under max_connections",
+        "waitForConnections and queueLimit are explicit",
+        "Pool saturation is observable in metrics"
+      ],
+      "example": "const pool = createPool({\n  connectionLimit: 10,\n  waitForConnections: true,\n  queueLimit: 0,\n  host, user, password, database,\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/api-and-configurations"
+    },
+    {
+      "id": "MYSQL2-BP-007",
+      "topic": "connections-and-pools",
+      "title": "Always release a pooled connection in a finally block",
+      "appliesTo": "mysql2/promise and callback pools",
+      "severity": "must",
+      "when": "Calling pool.getConnection()",
+      "guidance": "A connection checked out with getConnection() is removed from the pool's free list until release() is called. An exception thrown between getConnection() and the query leaves the connection checked out forever; after connectionLimit such leaks the pool never hands out another connection. Put the work in try/finally and release in the finally branch. For single statements prefer pool.query/pool.execute, which release automatically.",
+      "avoid": "const conn = await pool.getConnection() followed by code that can throw before conn.release()",
+      "prefer": "try { ... } finally { conn.release() }, or pool.query/pool.execute for single statements",
+      "checklist": [
+        "Every getConnection() has a matching release()",
+        "release() runs in finally",
+        "Single-statement queries use pool.query/pool.execute"
+      ],
+      "example": "const conn = await pool.getConnection()\ntry {\n  const [rows] = await conn.query('SELECT 1')\n} finally {\n  conn.release()\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/tests/pool"
+    },
+    {
+      "id": "MYSQL2-BP-008",
+      "topic": "connections-and-pools",
+      "title": "Use pool.query for single statements and pool.getConnection only for multi-step work",
+      "appliesTo": "Pooled applications",
+      "severity": "should",
+      "when": "Sending a query through a pool",
+      "guidance": "pool.query() and pool.execute() acquire a connection, run the statement and release it in one call. Reaching for getConnection() to run one statement adds a failure mode (a leak) without benefit. Use getConnection() when several statements must share the same session — a transaction, temporary tables, session variables or `SET` statements that must survive the next statement.",
+      "avoid": "getConnection() + one query + release() for every request",
+      "prefer": "pool.query/pool.execute for one statement, a checked-out connection for a multi-statement session",
+      "checklist": [
+        "Single-statement call sites use the pool directly",
+        "Session-scoped statements reuse one connection",
+        "Transaction and session-variable logic share the same connection"
+      ],
+      "example": "const [rows] = await pool.query('SELECT * FROM users WHERE id = ?', [id])",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/queries/simple-queries"
+    },
+    {
+      "id": "MYSQL2-BP-009",
+      "topic": "connections-and-pools",
+      "title": "Close every connection and pool you create",
+      "appliesTo": "Scripts, CLI jobs, tests",
+      "severity": "must",
+      "when": "A script or test creates its own connection or pool",
+      "guidance": "An open connection keeps the Node.js event loop alive: a script that forgets end() never exits, and a test suite that leaks pools runs out of connections. end() closes the connection after queued queries finish; destroy() closes it immediately. Use end() in normal shutdown and destroy() only when you must abort.",
+      "avoid": "A CLI script that exits with an open connection or hangs after its work is done",
+      "prefer": "await conn.end() in a finally block, or after() in tests",
+      "checklist": [
+        "Every createConnection/createPool has a matching end()",
+        "end() is awaited",
+        "Tests close the pool in an after hook"
+      ],
+      "example": "const conn = await createConnection({ host, user, password })\ntry {\n  await conn.query('SELECT 1')\n} finally {\n  await conn.end()\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/promise/connection.js#L71-L82"
+    },
+    {
+      "id": "MYSQL2-BP-010",
+      "topic": "connections-and-pools",
+      "title": "Handle connection-level 'error' events so a dropped socket does not crash the process",
+      "appliesTo": "Long-lived pools and connections",
+      "severity": "must",
+      "when": "The server can restart, fail over or close idle connections",
+      "guidance": "A connection that loses its socket emits an 'error' event. Without a listener, Node.js treats it as an unhandled error and terminates the process. Pools emit 'error' too for the same reasons. Attach a listener that logs and lets the pool replace the connection, and keep wait_timeout shorter than the server's idle timeout so idle sockets are not reused after the server closed them.",
+      "avoid": "No 'error' listener on a pool in a long-running process",
+      "prefer": "pool.on('error', log) plus keepalive/wait_timeout tuning",
+      "checklist": [
+        "Pools have an 'error' listener",
+        "Server wait_timeout and client idle behaviour are aligned",
+        "A dropped connection is visible in logs and metrics"
+      ],
+      "example": "pool.on('error', (err) => {\n  logger.error({ err }, 'mysql pool error')\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/faq/how-to-handle-errors"
+    },
+    {
+      "id": "MYSQL2-BP-011",
+      "topic": "prepared-statements-and-security",
+      "title": "Bind every value with placeholders instead of string interpolation",
+      "appliesTo": "All query APIs",
+      "severity": "must",
+      "when": "Building a SQL statement that contains a runtime value",
+      "guidance": "query() and execute() send the SQL text and the values separately when you pass an array: the driver escapes each value according to its type, so a value can never change the statement's structure. Interpolating a runtime value — including with template literals — inlines it into the SQL and creates a SQL injection path. Placeholders are `?` for mysql2.",
+      "avoid": "pool.query(`SELECT * FROM users WHERE id = ${id}`)",
+      "prefer": "pool.query('SELECT * FROM users WHERE id = ?', [id])",
+      "checklist": [
+        "Runtime values are passed in the values array",
+        "Template literals never carry request data into SQL",
+        "Reviews reject string concatenation in query text"
+      ],
+      "example": "const [rows] = await pool.execute('SELECT id, email FROM users WHERE id = ?', [id])",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+    },
+    {
+      "id": "MYSQL2-BP-012",
+      "topic": "prepared-statements-and-security",
+      "title": "Use execute() for repeated statements so the server prepares them once",
+      "appliesTo": "mysql2 execute() vs query()",
+      "severity": "should",
+      "when": "The same statement shape runs many times with different values",
+      "guidance": "execute() uses the MySQL prepared-statement protocol: the server parses and plans the statement once and mysql2 caches the prepared statement per connection (bounded by maxPreparedStatements). query() re-sends the full text every time. Prepared statements also avoid client-side escaping, which removes a class of encoding bugs. Reserve query() for statements that cannot be prepared (some DDL, or `SET` with unusual syntax).",
+      "avoid": "query() in a hot loop for the same statement shape",
+      "prefer": "execute() with an array of placeholders",
+      "checklist": [
+        "Hot-path statements use execute()",
+        "maxPreparedStatements is sized for the number of distinct statements",
+        "Statements that cannot be prepared use query() deliberately"
+      ],
+      "example": "const [rows] = await pool.execute('SELECT id FROM users WHERE email = ?', [email])",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+    },
+    {
+      "id": "MYSQL2-BP-013",
+      "topic": "prepared-statements-and-security",
+      "title": "Escape identifiers with escapeId and never bind them as values",
+      "appliesTo": "Dynamic table/column names",
+      "severity": "must",
+      "when": "A column, table or alias name comes from code or configuration",
+      "guidance": "Placeholders only bind values; a table or column name cannot be a `?`. mysql2 exports escapeId() (and format's `??` placeholder) to quote identifiers correctly for the dialect. Even so, identifiers must come from an allow-list in your code — a request-supplied column name is a SQL injection even when quoted.",
+      "avoid": "pool.query(`SELECT * FROM ${table} WHERE ${column} = ?`, [value])",
+      "prefer": "escapeId(allowListedName) plus ? placeholders for values",
+      "checklist": [
+        "Identifier values come from a fixed allow-list",
+        "escapeId() is used for any dynamic identifier",
+        "No request data reaches the SQL text"
+      ],
+      "example": "const [rows] = await pool.query(\n  `SELECT * FROM ${mysql.escapeId(table)} WHERE ${mysql.escapeId(column)} = ?`,\n  [value],\n)",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/promise-wrapper"
+    },
+    {
+      "id": "MYSQL2-BP-014",
+      "topic": "prepared-statements-and-security",
+      "title": "Do not use mysql.escape() as a substitute for placeholders",
+      "appliesTo": "All query APIs",
+      "severity": "should",
+      "when": "Legacy code builds SQL strings with escape()/format()",
+      "guidance": "escape() depends on the connection's charset and sql_mode; a mismatch between the escaping time and the executing connection is a classic injection bug. Placeholders send the value out of band, so the charset cannot break the quoting. Keep escape()/format() for logging a human-readable statement, never for the SQL you execute.",
+      "avoid": "pool.query(`SELECT * FROM t WHERE a = ${mysql.escape(v)}`)",
+      "prefer": "pool.query('SELECT * FROM t WHERE a = ?', [v])",
+      "checklist": [
+        "escape()/format() are not used to build executed SQL",
+        "All request data travels through placeholders",
+        "Legacy string-built queries are migrated"
+      ],
+      "example": "// do not build the SQL with escape()\nawait pool.query('SELECT * FROM t WHERE a = ?', [a])",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+    },
+    {
+      "id": "MYSQL2-BP-015",
+      "topic": "prepared-statements-and-security",
+      "title": "Allow-list sort columns and direction instead of binding them",
+      "appliesTo": "APIs with sorting or filtering parameters",
+      "severity": "must",
+      "when": "A request chooses which column to sort by",
+      "guidance": "ORDER BY placeholders do not work: `ORDER BY ?` sorts by a constant. The accepted keys have to map to fixed SQL fragments in your code, and unknown values must be rejected before the query is built. Limit direction to the two literals ASC and DESC.",
+      "avoid": "pool.query(`... ORDER BY ${sort} ${dir}`)",
+      "prefer": "A static map from accepted key to a quoted column plus a literal direction",
+      "checklist": [
+        "Sort/filter keys come from a map in code",
+        "Unknown keys return 400 before any query",
+        "Direction is one of ASC/DESC literals"
+      ],
+      "example": "const SORT = { name: 'u.name', age: 'u.age' } as const\nconst column = SORT[key]\nif (!column) throw new BadRequest('sort')\nconst dir = order === 'desc' ? 'DESC' : 'ASC'\nawait pool.query(`SELECT * FROM users u ORDER BY ${column} ${dir}`)",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/api-and-configurations"
+    },
+    {
+      "id": "MYSQL2-BP-016",
+      "topic": "transactions-and-release",
+      "title": "Run a transaction on one checked-out connection, not on the pool",
+      "appliesTo": "mysql2 pools",
+      "severity": "must",
+      "when": "Several statements must succeed or fail together",
+      "guidance": "BEGIN, the statements and COMMIT must run on the same connection. pool.query('START TRANSACTION') checks out one connection, releases it, then the next pool.query() may run on a different connection where no transaction is open. Acquire a connection with getConnection(), run BEGIN, the work and COMMIT/ROLLBACK on it, and release it in a finally block.",
+      "avoid": "await pool.query('START TRANSACTION') followed by pool.query(...) statements",
+      "prefer": "const conn = await pool.getConnection(); try { await conn.beginTransaction() ... } finally { conn.release() }",
+      "checklist": [
+        "Every transaction statement uses the same connection",
+        "The connection is released in finally",
+        "No pool.query call appears inside a transaction block"
+      ],
+      "example": "const conn = await pool.getConnection()\ntry {\n  await conn.beginTransaction()\n  await conn.execute('UPDATE accounts SET balance = balance - ? WHERE id = ?', [amount, from])\n  await conn.execute('UPDATE accounts SET balance = balance + ? WHERE id = ?', [amount, to])\n  await conn.commit()\n} catch (err) {\n  await conn.rollback()\n  throw err\n} finally {\n  conn.release()\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/queries/prepared-statements/update"
+    },
+    {
+      "id": "MYSQL2-BP-017",
+      "topic": "transactions-and-release",
+      "title": "Await beginTransaction, commit and rollback so failures surface",
+      "appliesTo": "mysql2/promise",
+      "severity": "must",
+      "when": "Working with transactions",
+      "guidance": "Each transaction method returns a promise. An un-awaited commit() lets the next statement run before the commit resolves, and a rejected commit (deadlock, lost connection) becomes an unhandled rejection while your code reports success. Await every one of them and let the error propagate out of the try block so the catch can roll back.",
+      "avoid": "conn.commit() without await inside a successful path",
+      "prefer": "await conn.commit() with the rollback in catch and release in finally",
+      "checklist": [
+        "beginTransaction/commit/rollback are awaited",
+        "commit failures are logged and surfaced",
+        "Rollback runs only when the transaction is still open"
+      ],
+      "example": "await conn.beginTransaction()\ntry {\n  await conn.execute('INSERT INTO ledger (amount) VALUES (?)', [amount])\n  await conn.commit()\n} catch (err) {\n  await conn.rollback()\n  throw err\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/promise-wrapper"
+    },
+    {
+      "id": "MYSQL2-BP-018",
+      "topic": "transactions-and-release",
+      "title": "Retry deadlocks and lock-wait timeouts, not every error",
+      "appliesTo": "InnoDB transactions",
+      "severity": "should",
+      "when": "A transaction updates more than one row or table",
+      "guidance": "InnoDB aborts transactions with ER_LOCK_DEADLOCK (1213) and ER_LOCK_WAIT_TIMEOUT (1205) under concurrency; both are safe to retry because the transaction was rolled back. Retrying every error (including constraint violations) hides bugs and repeats work. Retry only those two codes, with a bounded number of attempts and jittered backoff.",
+      "avoid": "Retrying all errors in a loop around a transaction",
+      "prefer": "Retry only 1213/1205 with backoff and a cap on attempts",
+      "checklist": [
+        "Only deadlock and lock-wait errors are retried",
+        "The retry loop is bounded",
+        "Each attempt uses a fresh transaction"
+      ],
+      "example": "for (let attempt = 0; ; attempt++) {\n  try {\n    return await withTransaction(pool, fn)\n  } catch (err) {\n    const code = (err as { errno?: number }).errno\n    if (attempt >= 3 || (code !== 1213 && code !== 1205)) throw err\n    await sleep(50 * 2 ** attempt)\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/faq/how-to-handle-errors"
+    },
+    {
+      "id": "MYSQL2-BP-019",
+      "topic": "transactions-and-release",
+      "title": "Set the isolation level explicitly when the default is not enough",
+      "appliesTo": "InnoDB transactions",
+      "severity": "info",
+      "when": "A workflow depends on a specific isolation guarantee",
+      "guidance": "MySQL's default isolation level is REPEATABLE READ. For read-modify-write workflows that need the strongest isolation, run `SET TRANSACTION ISOLATION LEVEL SERIALIZABLE` (or READ COMMITTED for reduced gap locking) on the same connection before BEGIN. Session-scoped settings only affect the connection they are set on, which is another reason the whole unit of work shares one connection.",
+      "avoid": "Assuming READ COMMITTED semantics without setting the level",
+      "prefer": "Explicit SET TRANSACTION ISOLATION LEVEL on the transaction connection",
+      "checklist": [
+        "The isolation level is set on the transaction connection",
+        "The chosen level matches the locking expectations",
+        "Tests cover the concurrent case the level protects"
+      ],
+      "example": "await conn.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED')\nawait conn.beginTransaction()",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/queries/simple-queries/update"
+    },
+    {
+      "id": "MYSQL2-BP-020",
+      "topic": "transactions-and-release",
+      "title": "Keep transactions short and free of network calls",
+      "appliesTo": "InnoDB transactions",
+      "severity": "should",
+      "when": "A transaction waits on anything but the database",
+      "guidance": "An open transaction holds row locks and a pooled connection. Calling an external service while the transaction is open multiplies lock hold time and pool pressure, and a slow third party can stall every writer on the affected rows. Do the external work before or after the transaction and pass the results in.",
+      "avoid": "await fetch(...) between beginTransaction() and commit()",
+      "prefer": "External calls outside the transaction, database writes inside",
+      "checklist": [
+        "No network or filesystem calls inside a transaction",
+        "Lock hold time is bounded by a timeout",
+        "Batch jobs commit in small chunks"
+      ],
+      "example": "const price = await fetchPrice(sku)\nconst conn = await pool.getConnection()\ntry {\n  await conn.beginTransaction()\n  await conn.execute('UPDATE orders SET price = ? WHERE id = ?', [price, orderId])\n  await conn.commit()\n} finally {\n  conn.release()\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/examples/queries/prepared-statements/update"
+    },
+    {
+      "id": "MYSQL2-BP-021",
+      "topic": "types-and-dates",
+      "title": "Decide timezone handling once and store timestamps consistently",
+      "appliesTo": "DATETIME and TIMESTAMP columns",
+      "severity": "must",
+      "when": "A table stores dates and times",
+      "guidance": "mysql2 converts DATETIME/TIMESTAMP values to JavaScript Date using the `timezone` option ('local', 'Z', or an offset) — the default is 'local', which makes the same row deserialize differently on hosts in different timezones. Store UTC (TIMESTAMP columns or DATETIME written as UTC) and set `timezone: 'Z'` in the connection options so conversions are explicit.",
+      "avoid": "Relying on the default 'local' timezone in a service that runs in several regions",
+      "prefer": "timezone: 'Z' on the pool plus UTC-stored timestamps",
+      "checklist": [
+        "The pool sets timezone explicitly",
+        "Timestamps are stored in UTC",
+        "dateStrings is used where the raw string is needed"
+      ],
+      "example": "const pool = createPool({ timezone: 'Z', host, user, password, database })",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/api-and-configurations"
+    },
+    {
+      "id": "MYSQL2-BP-022",
+      "topic": "types-and-dates",
+      "title": "Know which MySQL types arrive as strings and BigInt",
+      "appliesTo": "LARGE columns and DECIMAL",
+      "severity": "should",
+      "when": "A table has BIGINT, DECIMAL or BIT columns",
+      "guidance": "By default mysql2 returns BIGINT and DECIMAL as JavaScript numbers, which silently loses precision beyond 2^53. Set `supportBigNumbers: true` with `bigNumberStrings: true` so they arrive as strings you convert explicitly (for example to BigInt), and `decimalNumbers: false` (the default) to keep DECIMAL as a string for exact arithmetic. Never do money arithmetic in floating point.",
+      "avoid": "Assuming DECIMAL/BIGINT values arrive as exact JS numbers",
+      "prefer": "supportBigNumbers + bigNumberStrings, then explicit BigInt/Decimal conversion",
+      "checklist": [
+        "Big number handling options are explicit",
+        "Monetary values are not computed as floats",
+        "Types are reflected in the row interface"
+      ],
+      "example": "const pool = createPool({\n  supportBigNumbers: true,\n  bigNumberStrings: true,\n  host, user, password, database,\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/mariadb-data-types"
+    },
+    {
+      "id": "MYSQL2-BP-023",
+      "topic": "types-and-dates",
+      "title": "Use typed-parameters or explicit casts when the driver cannot infer a type",
+      "appliesTo": "Prepared statements",
+      "severity": "should",
+      "when": "A prepared statement sends null, arrays or JSON",
+      "guidance": "The server needs to know the parameter types in some statements (LIMIT inside some expressions, JSON functions, temporal comparisons). mysql2 exposes typed parameters so you can force a type when inference is wrong, and arrays are expanded for `IN (?)` by query() but not by execute(). Test each statement against the real server rather than assuming the client-side expansion applies.",
+      "avoid": "Passing an array to execute('... WHERE id IN (?)') and expecting expansion",
+      "prefer": "Explicit placeholders per element for execute(), or a JSON column with JSON.stringify",
+      "checklist": [
+        "IN lists build one placeholder per value",
+        "JSON values are stringified before binding",
+        "Typed parameters are used where inference fails"
+      ],
+      "example": "const ids = [1, 2, 3]\nconst placeholders = ids.map(() => '?').join(', ')\nconst [rows] = await pool.execute(`SELECT * FROM users WHERE id IN (${placeholders})`, ids)",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/typed-parameters"
+    },
+    {
+      "id": "MYSQL2-BP-024",
+      "topic": "types-and-dates",
+      "title": "Type your row shapes instead of depending on any",
+      "appliesTo": "TypeScript projects",
+      "severity": "should",
+      "when": "Consuming query results in TypeScript",
+      "guidance": "query()/execute() return a ResultSetHeader and a rows array typed as any/RowDataPacket unless you supply a row type. Declare interfaces for the rows you select and use the generic form (`pool.query<UserRow[]>(...)`) so column names are checked at the call site. Column names in the interface must match the SELECT aliases, not the TS property names of any ORM mapping.",
+      "avoid": "Treating rows as any and accessing columns by guesswork",
+      "prefer": "A row interface per query plus ResultSetHeader for mutations",
+      "checklist": [
+        "Row interfaces exist for every query",
+        "Mutation results are typed as ResultSetHeader",
+        "Column names in SQL match the interface"
+      ],
+      "example": "interface UserRow { id: number; email: string }\nconst [rows] = await pool.query<UserRow[]>('SELECT id, email FROM users')\nrows.forEach((r) => log(r.email))",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/typescript-examples"
+    },
+    {
+      "id": "MYSQL2-BP-025",
+      "topic": "types-and-dates",
+      "title": "Handle JSON columns explicitly instead of relying on implicit parsing",
+      "appliesTo": "JSON columns",
+      "severity": "info",
+      "when": "A column stores JSON documents",
+      "guidance": "MySQL returns JSON columns as strings unless `jsonStrings` or a typeParser changes that. Relying on implicit parsing makes a driver upgrade change the shape of your data. Choose one approach — either parse the string yourself with a validator, or register a `typeParser` for the column type — and make sure stringified JSON is produced with JSON.stringify on write.",
+      "avoid": "Letting JSON arrive as a string in one code path and an object in another",
+      "prefer": "One documented policy (manual parse with validation, or a registered typeParser)",
+      "checklist": [
+        "The JSON read policy is the same everywhere",
+        "Writes use JSON.stringify",
+        "Parsed values are validated before use"
+      ],
+      "example": "const [rows] = await pool.execute<RowDataPacket[]>('SELECT payload FROM events WHERE id = ?', [id])\nconst payload = JSON.parse(rows[0].payload)",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/typescript-examples"
+    },
+    {
+      "id": "MYSQL2-BP-026",
+      "topic": "streaming-and-performance",
+      "title": "Stream large result sets instead of buffering them in memory",
+      "appliesTo": "Exports, ETL, large scans",
+      "severity": "should",
+      "when": "A query can return thousands of rows",
+      "guidance": "By default query() buffers every row into an array before resolving, which for a big table is a memory spike proportional to the result size. The callback entry point supports `connection.query(sql).stream()` and `pool.query(sql).stream()` with a row/end event pair; the promise entry point does not expose streaming, so use the callback API (or `.promise()` on a single call) for exports.",
+      "avoid": "SELECT * on a large table and awaiting the whole array",
+      "prefer": "stream() with a row handler and a LIMIT-less paged scan",
+      "checklist": [
+        "Large scans use stream() or paged LIMIT/OFFSET",
+        "'end' and 'error' events are both handled",
+        "Row handlers do not buffer the whole result"
+      ],
+      "example": "const stream = pool.query('SELECT * FROM events').stream()\nstream.on('data', (row) => write(row))\nstream.on('end', () => finish())\nstream.on('error', (err) => fail(err))",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/promise-wrapper"
+    },
+    {
+      "id": "MYSQL2-BP-027",
+      "topic": "streaming-and-performance",
+      "title": "Enable SSL with a proper profile instead of ssl: true",
+      "appliesTo": "Remote databases",
+      "severity": "must",
+      "when": "Connecting over an untrusted network",
+      "guidance": "The ssl option accepts an object with TLS settings, a named profile (for example 'Amazon RDS' or 'Azure Database for MySQL') or false. Any other value throws `SSL profile must be an object, instead it's a <type>` at connect time. For managed databases pass the profile name; for your own CA pass `{ rejectUnauthorized: true, ca }` — never disable verification in production.",
+      "avoid": "ssl: true or ssl: 1 in the connection options",
+      "prefer": "ssl: 'Amazon RDS' or ssl: { rejectUnauthorized: true, ca }",
+      "checklist": [
+        "ssl is an object or a named profile",
+        "Certificate verification stays enabled in production",
+        "The TLS configuration is covered by a connection test"
+      ],
+      "example": "const pool = createPool({\n  host, user, password, database,\n  ssl: { rejectUnauthorized: true, ca: process.env.DB_CA },\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/ssl"
+    },
+    {
+      "id": "MYSQL2-BP-028",
+      "topic": "streaming-and-performance",
+      "title": "Enable pipelining only for many independent read-mostly statements",
+      "appliesTo": "High-throughput single connections",
+      "severity": "info",
+      "when": "Latency of many small round trips dominates",
+      "guidance": "With `pipelining` set, mysql2 sends multiple statements before reading the replies, which trades latency for throughput on a connection that is not already saturated. It requires server support (MySQL 8.0.17+ / MariaDB with pipelining) and interacts badly with prepared statements that depend on each other's results. Measure before enabling it and keep it off unless the workload is proven latency-bound.",
+      "avoid": "Enabling pipelining globally on a pool that runs dependent or transactional statements",
+      "prefer": "pipelining depth configured per workload after measuring",
+      "checklist": [
+        "The server version supports pipelining",
+        "The workload is independent and latency-bound",
+        "Transactions and prepared-statement chains stay off pipelining"
+      ],
+      "example": "const pool = createPool({ pipelining: 4, host, user, password, database })",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/pipelining"
+    },
+    {
+      "id": "MYSQL2-BP-029",
+      "topic": "streaming-and-performance",
+      "title": "Measure queries through the diagnostics channel instead of ad-hoc timers",
+      "appliesTo": "Observability",
+      "severity": "info",
+      "when": "You need query-level latency or trace context",
+      "guidance": "mysql2 publishes query events on a Node.js diagnostics channel, which lets an APM agent or a small subscriber capture duration and SQL shape without patching the driver. Timers wrapped around every call site miss pool wait time and add boilerplate; the channel sees the actual execution path. Redact parameter values before they reach a log.",
+      "avoid": "Wrapping every query call site in manual performance.now() timers",
+      "prefer": "A diagnostics_channel subscriber that records duration and statement shape",
+      "checklist": [
+        "Query duration is captured centrally",
+        "Parameters are redacted",
+        "Traces link database spans to the request"
+      ],
+      "example": "import dc from 'node:diagnostics_channel'\ndc.subscribe('mysql2:query', (message) => {\n  metrics.observe('mysql.query', message)\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/tracing-channels"
+    },
+    {
+      "id": "MYSQL2-BP-030",
+      "topic": "streaming-and-performance",
+      "title": "Batch multi-row statements instead of one round trip per row",
+      "appliesTo": "Bulk writes",
+      "severity": "should",
+      "when": "Inserting or updating many rows",
+      "guidance": "One multi-row INSERT with an array of value rows is a single round trip and a single prepared statement, instead of N round trips. Chunk large arrays so the statement stays below max_allowed_packet and the server's placeholder limit (65535 for prepared statements). For updates, batch inside one transaction rather than committing per row.",
+      "avoid": "for (const row of rows) await pool.execute('INSERT ...', [...])",
+      "prefer": "A multi-row INSERT in chunks plus a transaction around the batches",
+      "checklist": [
+        "Bulk inserts use one multi-row statement per chunk",
+        "Chunk size respects max_allowed_packet",
+        "Batches run inside a transaction"
+      ],
+      "example": "const values = rows.map((r) => [r.id, r.name])\nawait pool.query('INSERT INTO users (id, name) VALUES ?', [values])",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/prepared-statements"
+    },
+    {
+      "id": "MYSQL2-BP-031",
+      "topic": "error-handling-and-ssl",
+      "title": "Branch on errno/code rather than on error message text",
+      "appliesTo": "All error handling",
+      "severity": "must",
+      "when": "Catching a database error",
+      "guidance": "mysql2 errors carry `code` (for example 'ER_DUP_ENTRY'), `errno` (1062) and `sqlState`. Messages are localised and can change between server versions. Map the codes you handle to domain errors (duplicate key to 409, deadlock to a retry, unknown column to a 500 with a log) and let everything else propagate.",
+      "avoid": "if (err.message.includes('Duplicate'))",
+      "prefer": "if (err.code === 'ER_DUP_ENTRY') throw new ConflictError()",
+      "checklist": [
+        "Handled errors are matched by code/errno",
+        "Each mapped code produces a domain error",
+        "Unhandled codes are logged with code, sqlState and query shape"
+      ],
+      "example": "try {\n  await pool.execute('INSERT INTO users (email) VALUES (?)', [email])\n} catch (err) {\n  if ((err as { code?: string }).code === 'ER_DUP_ENTRY') throw new ConflictError('email')\n  throw err\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/faq/how-to-handle-errors"
+    },
+    {
+      "id": "MYSQL2-BP-032",
+      "topic": "error-handling-and-ssl",
+      "title": "Never let a rejected promise escape a request handler",
+      "appliesTo": "mysql2/promise",
+      "severity": "must",
+      "when": "Using the promise entry point",
+      "guidance": "Every promise-API call rejects on connection, SQL and constraint errors. An un-awaited call turns a database error into an unhandled rejection, which crashes modern Node.js. Await every call inside a try/catch (or let it propagate to the framework's error boundary) and make sure the catch path still releases checked-out connections.",
+      "avoid": "pool.query(sql) with no await and no .catch()",
+      "prefer": "await inside try/catch or an async handler the framework awaits",
+      "checklist": [
+        "Every promise-API call is awaited or returned",
+        "The catch path releases connections",
+        "Unhandled rejections are logged and fail fast"
+      ],
+      "example": "try {\n  const [rows] = await pool.query('SELECT 1')\n  return rows\n} catch (err) {\n  logger.error({ err }, 'query failed')\n  throw err\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/promise-wrapper"
+    },
+    {
+      "id": "MYSQL2-BP-033",
+      "topic": "error-handling-and-ssl",
+      "title": "Detect a lost connection and let the pool replace it",
+      "appliesTo": "Long-running services",
+      "severity": "should",
+      "when": "The database restarts or fails over",
+      "guidance": "Errors with `fatal: true` and codes such as PROTOCOL_CONNECTION_LOST mean the socket is gone. The pooled connection is discarded and the pool replaces it on the next request, so the request should fail (or be retried if idempotent) rather than reaching for the same connection object. For a raw connection from createConnection, you must reconnect yourself — another reason to use a pool in servers.",
+      "avoid": "Reusing a connection object after a fatal error",
+      "prefer": "pool.query/pool.execute plus idempotent retry at the edge",
+      "checklist": [
+        "Fatal errors are detected via the fatal flag or code",
+        "Connections with fatal errors are never reused",
+        "Idempotent reads are retried once on a fresh pooled connection"
+      ],
+      "example": "if ((err as { fatal?: boolean }).fatal) {\n  logger.warn({ err }, 'mysql connection lost')\n}",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/faq/how-to-handle-errors"
+    },
+    {
+      "id": "MYSQL2-BP-034",
+      "topic": "error-handling-and-ssl",
+      "title": "Keep authentication plugins explicit in managed environments",
+      "appliesTo": "MySQL 8 caching_sha2_password, MariaDB ed25519",
+      "severity": "info",
+      "when": "Connecting to MySQL 8+ with caching_sha2_password",
+      "guidance": "MySQL 8 defaults to caching_sha2_password, which over a non-TLS connection requires either a server public key or an authentication switch handler. Over TLS it works transparently. If you connect without TLS, set `allowPublicKeyRetrieval: true` only together with a trusted network, or register an authSwitchHandler; the built-in auth plugins are exported from mysql2 for custom flows.",
+      "avoid": "Disabling TLS and enabling allowPublicKeyRetrieval on an untrusted network",
+      "prefer": "TLS in production; explicit auth plugin options only where TLS is impossible",
+      "checklist": [
+        "TLS is enabled for caching_sha2_password",
+        "Public key retrieval is limited to trusted networks",
+        "Auth plugin configuration is covered by a connection test"
+      ],
+      "example": "const pool = createPool({\n  host, user, password, database,\n  ssl: 'Amazon RDS',\n  authPlugins: {}, // only when a custom auth switch handler is needed\n})",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/documentation/authentication-switch"
+    },
+    {
+      "id": "MYSQL2-BP-035",
+      "topic": "error-handling-and-ssl",
+      "title": "Log statement shape, not parameters, when a query fails",
+      "appliesTo": "All logging",
+      "severity": "must",
+      "when": "An error handler logs the failing statement",
+      "guidance": "mysql2 errors include the SQL text and, for some failures, the bound parameters. Logging the full error object at info level can leak credentials, tokens and PII into the log stream. Log the statement shape, the error code and sqlState, and keep the parameter values out of production logs or redact them behind an explicit debug flag.",
+      "avoid": "logger.error({ err }) with a full mysql2 error object in production",
+      "prefer": "logger.error({ code: err.code, sqlState: err.sqlState, statement: shape })",
+      "checklist": [
+        "Production logs exclude bound values",
+        "Error logs include code and sqlState",
+        "Redaction is covered by a log-review checklist"
+      ],
+      "example": "logger.error({\n  code: (err as { code?: string }).code,\n  sqlState: (err as { sqlState?: string }).sqlState,\n  statement: 'INSERT INTO users (email) VALUES (?)',\n}, 'mysql statement failed')",
+      "exampleLang": "ts",
+      "source": "https://sidorares.github.io/node-mysql2/docs/faq/how-to-handle-errors"
+    }
+  ]
+}

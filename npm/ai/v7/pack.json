@@ -1,0 +1,1278 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "ai",
+  "dependency": "ai",
+  "version": "7.1.15",
+  "requires": {},
+  "evidence": [
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/index.ts#L41-L75",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L258-L267",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/agent.ts#L206-L218",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.ts#L42-L60",
+    "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/index.ts#L66-L76",
+    "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+    "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22",
+          "rule": {
+            "id": "AI-SDK-001",
+            "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93",
+            "requirement": "ai 7.1.15 declares engines.node \">=22\" in packages/ai/package.json (lines 91-93) and ships ESM only. A consumer package.json engines.node range that does not overlap Node.js 22+ misstates the runtime the SDK needs.",
+            "fix": "Set the consumer package.json engines.node range to \">=22\" (or any range that includes 22 and newer) and run Node.js 22 LTS or newer in CI and production."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "removedExperimentalGenerateImage",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "experimental_generateImage",
+        "default.experimental_generateImage"
+      ],
+      "prohibit": {
+        "id": "AI-SDK-002",
+        "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "requirement": "experimental_generateImage was removed from the ai package in AI SDK 7. packages/ai/src has no such symbol in 7.1.15 (the export surface in packages/ai/src/index.ts only re-exports ./generate-image, which exposes generateImage), so the import and the call both fail.",
+        "fix": "Import generateImage from 'ai' and call it with the same image model, prompt, size and providerOptions; drop the experimental_ prefix."
+      }
+    },
+    {
+      "feature": "removedExperimentalCustomProvider",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "experimental_customProvider",
+        "default.experimental_customProvider"
+      ],
+      "prohibit": {
+        "id": "AI-SDK-003",
+        "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "requirement": "experimental_customProvider was removed from the ai package in AI SDK 7; customProvider is the only exported factory for custom providers in 7.1.15 (packages/ai/src/registry/custom-provider.ts).",
+        "fix": "Import customProvider from 'ai' and pass the same languageModel / embeddingModel / imageModel / transcriptionModel factories it accepted before."
+      }
+    },
+    {
+      "feature": "removedDataStreamHelpers",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "createDataStream",
+        "formatDataStreamPart",
+        "default.createDataStream",
+        "default.formatDataStreamPart"
+      ],
+      "prohibit": {
+        "id": "AI-SDK-004",
+        "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0",
+        "requirement": "The proprietary data-stream protocol was removed in AI SDK 5: createDataStream and formatDataStreamPart no longer exist in the ai package (no hits in packages/ai/src for 7.1.15). UI streaming now uses UI message streams over Server-Sent Events.",
+        "fix": "Build the stream with createUIMessageStream({ execute({ writer }) { writer.write({ type: 'data-...', id, data }); writer.merge(streamText(...).stream); } }) and return createUIMessageStreamResponse({ stream })."
+      }
+    },
+    {
+      "feature": "removedExperimentalToToolResultContent",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "experimental_toToolResultContent",
+        "default.experimental_toToolResultContent"
+      ],
+      "prohibit": {
+        "id": "AI-SDK-005",
+        "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0",
+        "requirement": "experimental_toToolResultContent was renamed to toModelOutput in AI SDK 5 and the experimental name is absent from packages/ai/src in 7.1.15; it survives only as a per-tool property, never as a module export.",
+        "fix": "Set toModelOutput on the tool definition (tool({ inputSchema, execute, toModelOutput: ({ output }) => ({ type: 'text', value: String(output) }) })) instead of importing a helper from 'ai'."
+      }
+    },
+    {
+      "feature": "awaitCoreAsyncCalls",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "generateText",
+        "generateObject",
+        "generateImage",
+        "generateSpeech",
+        "transcribe",
+        "embed",
+        "embedMany",
+        "rerank",
+        "convertToModelMessages",
+        "validateUIMessages"
+      ],
+      "requireAwait": {
+        "id": "AI-SDK-006",
+        "advisory": true,
+        "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L258-L267",
+        "requirement": "Every core ai entry point is an async function returning a Promise (generateText: generate-text.ts lines 258-267 returns Promise<GenerateTextResult>; convertToModelMessages and validateUIMessages are async too, and generateObject/generateImage/generateSpeech/transcribe/embed/embedMany/rerank follow the same shape). An un-awaited call yields a Promise instead of results and moves provider errors outside try/catch.",
+        "fix": "await the call (or return/chain the Promise) and read result.text / result.output / result.embeddings after the await; keep the await inside the try/catch that handles the failure."
+      }
+    },
+    {
+      "feature": "awaitToolLoopAgentCalls",
+      "kind": "instance",
+      "from": "ai",
+      "names": [
+        "ToolLoopAgent",
+        "Experimental_Agent"
+      ],
+      "members": [
+        "generate",
+        "stream"
+      ],
+      "requireAwait": {
+        "id": "AI-SDK-007",
+        "advisory": true,
+        "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/agent.ts#L206-L218",
+        "requirement": "The Agent interface declares generate() and stream() as returning PromiseLike<GenerateTextResult> and PromiseLike<StreamTextResult> (agent.ts lines 209-218), i.e. both resolve asynchronously; an un-awaited agent.stream() gives a Promise, not a stream to pipe.",
+        "fix": "await agent.generate({ prompt }) or await agent.stream({ prompt }) before reading result.text / result.stream; wrap the await in try/catch to catch provider and tool errors."
+      }
+    },
+    {
+      "feature": "toolParametersOptionRemoved",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "tool",
+        "default.tool"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "parameters"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "AI-SDK-008",
+            "advisory": true,
+            "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-5-0",
+            "requirement": "tool() accepts inputSchema (the v4 `parameters` property was renamed in AI SDK 5). Because tool() is an identity function (packages/provider-utils/src/types/tool.ts returns the object unchanged), a stray `parameters` key is not rejected at runtime - the tool is sent to the model without any input schema instead.",
+            "fix": "Rename the property to inputSchema: tool({ description, inputSchema: z.object({ ... }), execute })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "promptOrMessagesExclusive",
+      "kind": "call",
+      "from": "ai",
+      "names": [
+        "generateText",
+        "streamText",
+        "generateObject",
+        "streamObject"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "prompt",
+            "messages"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "AI-SDK-009",
+            "advisory": true,
+            "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201",
+            "requirement": "The prompt contract is \"You can either use `prompt` or `messages` but not both\" (generate-text.ts lines 200-201). standardizePrompt() keeps `prompt` and silently discards `messages` when both are present (standardize-prompt.ts lines 35-40), so a call carrying both loses the message history without any error.",
+            "fix": "Pass exactly one of prompt or messages to generateText/streamText/generateObject/streamObject, and move system text to the instructions option."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "AI-SDK-BP-001",
+      "topic": "core",
+      "title": "Resolve every model from one module: gateway model-id strings or a provider registry",
+      "appliesTo": "Any server module that passes a `model` to an AI SDK Core call",
+      "severity": "should",
+      "when": "You pick how a language, embedding, image, speech or transcription model is identified for generateText, streamText, embed, rerank or ToolLoopAgent.",
+      "guidance": "A string `model` is resolved by resolveLanguageModel(), which uses `globalThis.AI_SDK_DEFAULT_PROVIDER` when it is set and otherwise falls back to the AI Gateway provider, so `model: 'anthropic/claude-sonnet-5.5'` needs no provider package. A non-string value must be a model object whose `specificationVersion` is 'v2', 'v3' or 'v4'; anything else throws UnsupportedModelVersionError before a request is sent. Keep the choice in one module - exported model-id strings, or a single createProviderRegistry({...}, { separator: ':' }) instance addressed as 'provider:model-id' - so switching providers or adding registry-wide languageModelMiddleware is a one-line change instead of an edit at every call site.",
+      "avoid": "Hard-coding a provider SDK import and model instance in twenty route handlers, so provider swaps and middleware changes require touching every file.",
+      "prefer": "Export model ids or one registry instance from `lib/models.ts` and pass it into generateText/streamText/embed.",
+      "checklist": [
+        "Create one `lib/models.ts` that exports model ids (gateway strings) or a createProviderRegistry instance.",
+        "Pass `model: 'anthropic/claude-sonnet-5.5'` (or `registry.languageModel('gateway:...')`) at every call site.",
+        "Read provider-specific settings from config, not from branching on the provider import.",
+        "Keep embedding, image and transcription model ids in the same module so all call sites change together."
+      ],
+      "example": "import { generateText, gateway, createProviderRegistry } from 'ai';\n\n// 1) Gateway model-id strings need no provider package import.\nconst summary = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'Summarize in one sentence.',\n  prompt: article,\n});\n\n// 2) Or register providers once and address them as '<provider>:<model-id>'.\nconst registry = createProviderRegistry({ gateway });\nconst reply = await generateText({\n  model: registry.languageModel('gateway:anthropic/claude-sonnet-5.5'),\n  prompt: 'ping',\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/model/resolve-model.ts#L39-L58",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/provider-management",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/registry/provider-registry.ts#L200-L239"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-002",
+      "topic": "core",
+      "title": "Send system instructions with `instructions`, not the deprecated `system` option",
+      "appliesTo": "generateText, streamText, generateObject, streamObject, streamUI and prepareStep results",
+      "severity": "should",
+      "when": "You need to pass a system prompt or system message to a generation call.",
+      "guidance": "AI SDK 7 renames the top-level prompt option from `system` to `instructions` for every function that accepts `prompt` or `messages`, and the same rename applies to the object returned by prepareStep. standardizePrompt() still accepts `system` as a deprecated fallback (`instructions = system`), and when both are present `instructions` wins, so mixed code silently prefers the new key. `instructions` also accepts a full SystemModelMessage ({ role: 'system', content }) when you need providerOptions on the system message. Lifecycle callbacks and the repairToolCall argument expose `instructions` instead of `system`.",
+      "avoid": "`generateText({ model, system: 'You are...', prompt })` - it still runs but is deprecated, and `instructions` silently wins when both are present.",
+      "prefer": "`generateText({ model, instructions: 'You are...', prompt })` and `prepareStep: () => ({ instructions })`.",
+      "checklist": [
+        "Replace every `system:` option with `instructions:` in generateText/streamText/generateObject/streamObject calls.",
+        "Replace `system` in prepareStep return values and in repairToolCall arguments.",
+        "Read `instructions` (not `system`) in onStart/onStepStart callbacks.",
+        "Keep the instruction text in one constant so prompt changes are reviewable in one place."
+      ],
+      "example": "import { generateText, streamText } from 'ai';\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'You are a terse support assistant.',\n  prompt: 'How do I reset my password?',\n});\n\nconst stream = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: { role: 'system', content: 'You are terse.' },\n  prompt: 'And my API key?',\n  prepareStep: ({ initialInstructions }) => ({ instructions: initialInstructions }),\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.ts#L27-L33",
+      "sources": [
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "https://ai-sdk.dev/docs/foundations/prompts"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-003",
+      "topic": "core",
+      "title": "Never accept system messages inside `messages` or `prompt` from untrusted input",
+      "appliesTo": "Any call that passes persisted or client-provided message arrays",
+      "severity": "must",
+      "when": "You pass stored chat history or user-editable messages to generateText, streamText, generateObject, streamObject, streamUI or a ToolLoopAgent.",
+      "guidance": "AI SDK 7 rejects system messages inside `prompt` or `messages` by default: standardizePrompt() throws InvalidPromptError with the message 'System messages are not allowed in the prompt or messages fields. Use the instructions option instead.' whenever `allowSystemInMessages` is not true and any message has role 'system'. An empty message array throws InvalidPromptError('messages must not be empty') first. The opt-in flag `allowSystemInMessages: true` permits all system messages, including instruction text, so enabling it on user-supplied history lets a client replace your system prompt. Keep instructions in server-side code and only enable the flag for trusted, server-owned transcripts, for example a ToolLoopAgent that stores its own history.",
+      "avoid": "`allowSystemInMessages: true` on a request body that a browser can edit, or replaying persisted chats that contain `{ role: 'system' }` without stripping them.",
+      "prefer": "Pass instructions server-side and strip or reject `role: 'system'` entries before the call.",
+      "checklist": [
+        "Grep stored conversations for `role: 'system'` entries and migrate them to the instructions option.",
+        "Do not forward request-body `messages` straight into generateText/streamText.",
+        "Use `allowSystemInMessages: true` only for transcripts your own server wrote.",
+        "Catch InvalidPromptError and return a 400 instead of a 500."
+      ],
+      "example": "import { generateText } from 'ai';\n\nconst SYSTEM_INSTRUCTIONS = 'You are a terse support assistant.';\n\n// Reject client-supplied system messages before they reach the SDK.\nconst untrusted = await req.json();\nconst messages = untrusted.messages.filter(\n  (m: { role: string }) => m.role !== 'system',\n);\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: SYSTEM_INSTRUCTIONS,\n  messages,\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.ts#L42-L60",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.test.ts#L6-L30",
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-004",
+      "topic": "core",
+      "title": "Pass exactly one of `prompt` or `messages` - both together silently drops the history",
+      "appliesTo": "generateText, streamText, generateObject, streamObject and ToolLoopAgent call parameters",
+      "severity": "should",
+      "when": "You build the request object from shared defaults, spreads a config object, or refactors from a single prompt to a conversation.",
+      "guidance": "The prompt contract is documented as 'You can either use `prompt` or `messages` but not both'. standardizePrompt() resolves it by keeping `prompt` and discarding `messages` whenever `prompt != null`, so a call that carries both - typically a base object with a default `prompt` plus an `messages` override - sends only the prompt and no error is raised. Model the two shapes as a discriminated union in your own wrapper (`{ prompt: string } | { messages: ModelMessage[] }`) so TypeScript rejects the mixed object at compile time.",
+      "avoid": "`generateText({ model, prompt: 'Hi', messages: history })` - the history is dropped without a warning.",
+      "prefer": "One wrapper function per shape, or a discriminated union, and never both keys in one object literal.",
+      "checklist": [
+        "Give your own helper a `{ prompt: string } | { messages: ModelMessage[] }` parameter type.",
+        "Delete default `prompt` values from objects that are spread into calls that also set `messages`.",
+        "Add a unit test that asserts the `messages` variant keeps its history."
+      ],
+      "example": "import { generateText, type ModelMessage } from 'ai';\n\ntype Input = { prompt: string } | { messages: ModelMessage[] };\n\nasync function ask(input: Input) {\n  return generateText({\n    model: 'anthropic/claude-sonnet-5.5',\n    instructions: 'You are a terse support assistant.',\n    ...input, // exactly one of prompt | messages\n  });\n}\n\nconst r1 = await ask({ prompt: 'How do I reset my password?' });\nconst r2 = await ask({\n  messages: [{ role: 'user', content: 'And my API key?' }],\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L199-L201",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.ts#L34-L40"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-005",
+      "topic": "core",
+      "title": "Set `stopWhen` explicitly for multi-step tool loops - the default is a single step",
+      "appliesTo": "generateText and streamText calls that pass `tools`, and ToolLoopAgent settings",
+      "severity": "must",
+      "when": "A generation call provides tools and you expect the model to call them and then continue, or you need a hard cap on steps.",
+      "guidance": "generateText and streamText default to `stopWhen: isStepCount(1)`, so a call with tools performs one model step and stops even if the model requested a tool call. Pass `stopWhen: isStepCount(n)` or an array of stop conditions to continue: `isStepCount`, `hasToolCall('finalAnswer')` and `isLoopFinished` are exported from 'ai' and are OR-ed when given as an array. ToolLoopAgent instead defaults to a 20-step condition created by its own default stop condition, and `stepCountIs` is only a deprecated alias of `isStepCount`. Always cap the loop so a tool-calling cycle cannot run unbounded.",
+      "avoid": "`stopWhen` omitted on a tool-using generateText call, or an unbounded loop with no isStepCount cap.",
+      "prefer": "`stopWhen: [isStepCount(5), hasToolCall('finalAnswer')]`.",
+      "checklist": [
+        "Add `stopWhen: isStepCount(n)` to every tool-using generateText/streamText call.",
+        "Use `isStepCount` (not the deprecated `stepCountIs`) and array syntax for OR-ed conditions.",
+        "Add `hasToolCall('finalAnswer')` when the loop should end on a specific terminal tool.",
+        "Remember ToolLoopAgent's default is 20 steps and override it in the constructor for tighter caps."
+      ],
+      "example": "import { generateText, hasToolCall, isStepCount, tool } from 'ai';\nimport { z } from 'zod';\n\nconst lookup = tool({\n  description: 'Look up an order by id.',\n  inputSchema: z.object({ id: z.string() }),\n  execute: async ({ id }) => ({ id, status: 'shipped' }),\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { lookup },\n  stopWhen: [isStepCount(5), hasToolCall('finalAnswer')],\n  prompt: 'Where is order 1234?',\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L371-L377",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/index.ts#L66-L76",
+        "https://ai-sdk.dev/docs/agents/loop-control"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-006",
+      "topic": "core",
+      "title": "Treat `temperature`/`topP`, `maxOutputTokens`, `maxRetries` and `timeout` as per-call policy",
+      "appliesTo": "generateText, streamText, embed, embedMany, rerank and agent settings",
+      "severity": "should",
+      "when": "You are choosing sampling settings, output limits and retry/timeout behaviour for a production call path.",
+      "guidance": "The documented call options are `maxOutputTokens`, `temperature`, `topP`, `topK`, `presencePenalty`, `frequencyPenalty`, `stopSequences` and `seed`; the docs recommend setting either `temperature` or `topP`, not both. `maxRetries` defaults to 2 and `0` disables retries, `timeout` aborts a call in milliseconds and `abortSignal` cancels it externally. These are call-level settings in AI SDK 7, not model-construction settings: put the defaults in one wrapper and let each feature override them, so a slow or expensive route cannot accidentally lower the timeout or retries for the whole app.",
+      "avoid": "Omitting `maxOutputTokens` on user-facing paths, or setting both `temperature` and `topP` in the same call.",
+      "prefer": "A small `chatDefaults` object spread into calls, with per-route overrides for temperature and maxOutputTokens.",
+      "checklist": [
+        "Define `maxOutputTokens` for every user-facing generation to bound cost.",
+        "Pick either `temperature` or `topP` per call, never both.",
+        "Set `maxRetries: 0` on non-idempotent side-effect paths and keep the default elsewhere.",
+        "Pass `timeout` or `abortSignal` from the request so cancelled requests stop costing tokens."
+      ],
+      "example": "import { generateText } from 'ai';\n\nconst callDefaults = {\n  maxRetries: 2,\n  timeout: 30_000,\n} as const;\n\nconst result = await generateText({\n  ...callDefaults,\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Draft a release note.',\n  maxOutputTokens: 512,\n  temperature: 0.2,\n  abortSignal: request.signal,\n});\n\nconsole.log(result.text, result.usage.totalTokens);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L204-L228",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/settings",
+        "https://ai-sdk.dev/docs/agents/configuring-call-options"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-007",
+      "topic": "core",
+      "title": "Put provider-specific parameters in `providerOptions`, keyed by provider id",
+      "appliesTo": "generateText, streamText, embed, embedMany, rerank, generateImage and tool definitions",
+      "severity": "should",
+      "when": "You need a provider-only feature such as reasoning effort, caching, safety settings or embedding task types.",
+      "guidance": "Anything a provider needs beyond the portable options goes in `providerOptions`, a record keyed by provider id, and is passed through to that provider untouched; tools carry their own `providerOptions` for the same purpose. This is the portability boundary: portable settings (model, prompt, tools, stopWhen, temperature) stay top-level, while everything else lives under the provider key so a model swap degrades gracefully instead of failing on an unknown top-level option. The same record shape is accepted by embed/embedMany/rerank, and for embeddings an explicit dimension inside providerOptions takes precedence over the top-level `dimensions` value.",
+      "avoid": "Inventing top-level options or branching on the model id to pass provider-only flags through cast objects.",
+      "prefer": "`providerOptions: { anthropic: { thinking: { type: 'enabled', budgetTokens: 2048 } } }` alongside portable options.",
+      "checklist": [
+        "Move every provider-only flag under `providerOptions.<providerId>`.",
+        "Keep model, prompt, tools, stopWhen and sampling options at the top level.",
+        "Give each call site only the provider keys whose model it actually uses.",
+        "Type the record with the model's provider-options input type so a wrong key fails type-check."
+      ],
+      "example": "import { generateText, tool } from 'ai';\nimport { z } from 'zod';\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Plan a two-day trip to Lisbon.',\n  providerOptions: {\n    anthropic: { thinking: { type: 'enabled', budgetTokens: 2048 } },\n  },\n  tools: {\n    lookup: tool({\n      description: 'Look up a flight.',\n      inputSchema: z.object({ code: z.string() }),\n      execute: async ({ code }) => ({ code }),\n    }),\n  },\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L394-L399",
+      "sources": [
+        "https://ai-sdk.dev/docs/foundations/provider-options",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/embed/embed-many.ts#L140-L153"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-008",
+      "topic": "core",
+      "title": "Target Node.js 22+ and ESM: ai 7.1.15 refuses older runtimes and CommonJS",
+      "appliesTo": "package.json, tsconfig.json, bundler config and CI matrix for the consuming app",
+      "severity": "must",
+      "when": "You install or upgrade to ai 7.x, or you run the code in a Lambda, container, Jest/CJS test runner or bundler pipeline.",
+      "guidance": "ai 7.1.15 declares `engines.node: \">=22\"` in packages/ai/package.json and ships as `\"type\": \"module\"` with ESM-only export conditions (`./dist/index.js` for the `.`, `./ui`, `./test` and `./internal` subpaths), and AI SDK 7 removed CommonJS support. A project pinned to Node 20 or compiled/tested as CommonJS can install the package but fails at runtime or at import resolution. Align engines.node, the tsconfig `module` setting, and the test runner with ESM, and pin the same Node major in CI and production so provider streams behave the same everywhere.",
+      "avoid": "`\"engines\": { \"node\": \">=18\" }` with a CommonJS Jest setup, or a `require('ai')` entry point.",
+      "prefer": "`\"engines\": { \"node\": \">=22\" }`, `\"type\": \"module\"`, `moduleResolution: \"bundler\"`/`\"nodenext\"`, and Node 22+ in CI.",
+      "checklist": [
+        "Set the app's engines.node to `>=22` and pin Node 22 LTS in CI and deployment images.",
+        "Switch require('ai') call sites and the test runner to ESM imports.",
+        "Verify every subpath import (ai, ai/ui, ai/test, ai/internal) resolves under the bundler.",
+        "Run the build once with the production Node version, not only locally."
+      ],
+      "example": "{\n  \"name\": \"support-agent\",\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=22\" },\n  \"dependencies\": {\n    \"ai\": \"7.1.15\",\n    \"zod\": \"^4.1.8\"\n  },\n  \"scripts\": { \"build\": \"tsc -p tsconfig.json\", \"test\": \"node --test\" }\n}\n",
+      "exampleLang": "json",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93",
+      "sources": [
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "https://ai-sdk.dev/docs/getting-started"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-009",
+      "topic": "core",
+      "title": "Test generation code against `ai/test` mock models instead of live providers",
+      "appliesTo": "Unit and integration tests for generateText, streamText, ToolLoopAgent and structured output",
+      "severity": "should",
+      "when": "You need deterministic tests for prompt wiring, tool loops, streamed parts or structured-output parsing without network calls.",
+      "guidance": "The `ai/test` subpath exports MockLanguageModelV4, MockEmbeddingModelV4, MockRerankingModelV4, MockProviderV4, mockValues, mockId and the stream helpers convertArrayToReadableStream/convertArrayToAsyncIterable/convertReadableStreamToArray. MockLanguageModelV4 records every request in `doGenerateCalls`/`doStreamCalls`, so you can assert the exact prompt, tools and settings your code sent. Pass a mock's `doGenerate` a single result object or an array indexed by call number to script multi-step loops. Use `simulateReadableStream` from 'ai' rather than from 'ai/test', whose re-export is deprecated.",
+      "avoid": "Hitting a real provider in unit tests, or stubbing global fetch to fake an LLM response.",
+      "prefer": "`new MockLanguageModelV4({ doStream: async () => ({ stream: convertArrayToReadableStream([...]) }) })` passed as `model`.",
+      "checklist": [
+        "Create the mock model in a shared test helper that returns both model and call log.",
+        "Script the exact stream parts (stream-start, text-start, text-delta, text-end, finish) for streaming tests.",
+        "Assert `model.doGenerateCalls[0]` for prompt, instructions, tools and stopWhen.",
+        "Import `simulateReadableStream` from 'ai' and mocks from 'ai/test'."
+      ],
+      "example": "import { streamText } from 'ai';\nimport { MockLanguageModelV4, convertArrayToReadableStream } from 'ai/test';\n\nconst model = new MockLanguageModelV4({\n  doStream: async () => ({\n    stream: convertArrayToReadableStream([\n      { type: 'stream-start', warnings: [] },\n      { type: 'text-start', id: '1' },\n      { type: 'text-delta', id: '1', delta: 'Hello' },\n      { type: 'text-end', id: '1' },\n      {\n        type: 'finish',\n        finishReason: { unified: 'stop', raw: 'stop' },\n        usage: {\n          inputTokens: { total: 1, noCache: 1, cacheRead: undefined, cacheWrite: undefined },\n          outputTokens: { total: 1, text: 1, reasoning: undefined },\n        },\n      },\n    ]),\n  }),\n});\n\nconst result = streamText({ model, prompt: 'Hi' });\nfor await (const delta of result.textStream) console.log(delta);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/test/index.ts#L5-L36",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/testing",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/test/mock-language-model-v4.ts#L9-L56"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-010",
+      "topic": "text-and-streaming",
+      "title": "Read `result.textStream` for text and `result.stream` for events - `fullStream` is deprecated",
+      "appliesTo": "streamText result handling in route handlers, job processors and server components",
+      "severity": "should",
+      "when": "You consume a streamText result in application code.",
+      "guidance": "StreamTextResult exposes `textStream` (text deltas only) and `stream` (all TextStreamPart events: text, reasoning, tool-call, tool-result, error, finish) as AsyncIterableStream, so both `for await` and `getReader()` work. `fullStream` is now a deprecated alias of `stream` and `experimental_partialOutputStream` a deprecated alias of `partialOutputStream`; they will be removed in the next major. `result.stream` only throws for errors that terminate the stream such as network failures - in-band errors arrive as parts, so switch on `part.type` rather than relying on try/catch alone.",
+      "avoid": "`result.fullStream` in new code, or catching every error on the stream consumer while ignoring `error` parts.",
+      "prefer": "`for await (const delta of result.textStream)` for plain text and `for await (const part of result.stream)` with a `part.type` switch for tools and errors.",
+      "checklist": [
+        "Rename `fullStream` to `stream` and `experimental_partialOutputStream` to `partialOutputStream`.",
+        "Switch on `part.type` for at least text-delta, tool-call, tool-result, error and finish.",
+        "Read `result.text` once the stream is done instead of concatenating deltas yourself.",
+        "Keep a consumer that drains the stream even when the client disconnects (see consumeStream)."
+      ],
+      "example": "import { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Explain vector search in three lines.',\n});\n\nfor await (const part of result.stream) {\n  switch (part.type) {\n    case 'text-delta':\n      process.stdout.write(part.text);\n      break;\n    case 'error':\n      console.error('stream error', part.error);\n      break;\n    case 'finish':\n      console.log('\\nfinish:', part.finishReason);\n      break;\n  }\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text-result.ts#L362-L394",
+      "sources": [
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "https://ai-sdk.dev/docs/foundations/streaming"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-011",
+      "topic": "text-and-streaming",
+      "title": "Always consume a streamText result so `onEnd` callbacks and telemetry actually fire",
+      "appliesTo": "streamText results that are returned, forwarded or only partially read",
+      "severity": "should",
+      "when": "You create a streamText result but do not read it to the end, or you hand a stream off to a response body.",
+      "guidance": "A streamText result is lazy: onEnd, onStepEnd, telemetry spans and the `result.text`/`result.output` promises only resolve after the stream is drained. `consumeStream()` consumes the stream without processing parts; its documented purpose is to force the stream to finish, remove backpressure and trigger the onEnd callback and promise resolution, and it routes errors to an optional onError callback. Call it when you return a response early, when you only need the side effects, or in a `finally`/`tee` path after sending partial output. When you pipe the stream into a Response, the runtime drains it, but an un-piped result keeps the provider connection open.",
+      "avoid": "Awaiting `result.text` (or nothing at all) after starting a stream you never read - the call hangs and callbacks never run.",
+      "prefer": "`await result.consumeStream({ onError })` when nothing consumes the parts, or pipe `result.stream` into a Response.",
+      "checklist": [
+        "Pipe the stream into a Response/createUIMessageStreamResponse, or call consumeStream().",
+        "Pass an onError callback to consumeStream so stream failures are logged.",
+        "Await consumeStream before reading result.text or result.usage in tests and jobs.",
+        "Add a test that asserts onEnd ran for the non-piped path."
+      ],
+      "example": "import { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Summarize this audit log.',\n  onEnd: async ({ text }) => {\n    await persistSummary(text);\n  },\n});\n\n// Nothing else reads the parts: drain it so onEnd and usage resolve.\nawait result.consumeStream({\n  onError: error => console.error('stream failed', error),\n});\n\nconsole.log(result.usage.totalTokens);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text-result.ts#L407-L415",
+      "sources": [
+        "https://ai-sdk.dev/docs/advanced/backpressure",
+        "https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-012",
+      "topic": "text-and-streaming",
+      "title": "Use the v7 lifecycle callbacks: `onStart`, `onStepEnd`, `onEnd` and `onError`",
+      "appliesTo": "generateText, streamText, generateObject, streamObject and ToolLoopAgent callbacks",
+      "severity": "should",
+      "when": "You log, persist or meter generations through callbacks instead of inspecting results afterwards.",
+      "guidance": "AI SDK 7 renames the lifecycle callbacks: `onFinish` is now an alias of `onEnd`, `onStepFinish` of `onStepEnd`, and the `experimental_onStart`/`experimental_onStepStart`/`experimental_onToolCallStart`/`experimental_onToolCallFinish` options map to `onStart`, `onStepStart`, `onToolExecutionStart` and `onToolExecutionEnd`. streamText additionally accepts `onChunk` (called for every stream part), `onStepError` (a step that fails before producing a step result) and `onError` (stream errors). Callback payloads expose `instructions` instead of `system`, and the multi-step result properties are available through `steps` - prefer reading results in the calling code and keeping callbacks for side effects.",
+      "avoid": "New code that uses `onFinish`/`onStepFinish`/`experimental_*` callbacks, or callbacks whose return value is expected to change the generation.",
+      "prefer": "`onEnd: async ({ text, usage }) => { ... }` plus `onError` for failures, in a dedicated observability helper.",
+      "checklist": [
+        "Rename onFinish/onStepFinish/experimental_on* callbacks to onEnd/onStepEnd/onStart/onToolExecutionEnd.",
+        "Read `instructions` rather than `system` inside onStart/onStepStart.",
+        "Attach onError to streamText so stream failures are logged once.",
+        "Never mutate state that the loop depends on inside callbacks - use prepareStep for that."
+      ],
+      "example": "import { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'You are terse.',\n  prompt: 'List three caching mistakes.',\n  onStart: ({ instructions }) => console.log('starting with', instructions),\n  onStepEnd: ({ stepNumber }) => console.log('step', stepNumber, 'done'),\n  onEnd: async ({ text, usage }) => {\n    await record({ text, tokens: usage.totalTokens });\n  },\n  onError: ({ error }) => console.error('generation failed', error),\n});\n\nconsole.log(result.text);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L338-L355",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/lifecycle-callbacks",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text.ts#L761-L839"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-013",
+      "topic": "text-and-streaming",
+      "title": "Prefer the stateless stream response helpers over the deprecated streamText result methods",
+      "appliesTo": "Route handlers that return a UI message stream or a plain text stream",
+      "severity": "should",
+      "when": "You convert a streamText result into an HTTP Response for a chat UI or a text endpoint.",
+      "guidance": "In AI SDK 7 the methods on the streamText result - toUIMessageStream, toUIMessageStreamResponse, pipeUIMessageStreamToResponse, toTextStreamResponse and pipeTextStreamToResponse - are deprecated and will be removed in the next major. The standalone helpers exported from 'ai' are the replacement: toUIMessageStream({ stream: result.stream, originalMessages, generateMessageId, onEnd }) together with createUIMessageStreamResponse({ stream }) for chat, pipeUIMessageStreamToResponse for a Node response, and toTextStream + createTextStreamResponse for plain text. Because the helpers take any ReadableStream of TextStreamPart, the same code composes over transformed streams and over merged agent streams.",
+      "avoid": "`return result.toUIMessageStreamResponse()` in new code, or mixing the result methods with the stateless helpers in one handler.",
+      "prefer": "`createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream, originalMessages }) })`.",
+      "checklist": [
+        "Replace result.toUIMessageStreamResponse(...) with toUIMessageStream({ stream: result.stream, ... }) + createUIMessageStreamResponse.",
+        "Pass originalMessages and generateMessageId so message ids stay stable across turns.",
+        "Use toTextStream + createTextStreamResponse for non-chat text endpoints.",
+        "Keep onError in the helper options to redact provider errors from the client."
+      ],
+      "example": "import { streamText, toUIMessageStream, createUIMessageStreamResponse } from 'ai';\n\nexport async function POST(req: Request) {\n  const { messages } = await req.json();\n\n  const result = streamText({\n    model: 'anthropic/claude-sonnet-5.5',\n    instructions: 'You are a helpful assistant.',\n    messages,\n  });\n\n  const stream = toUIMessageStream({\n    stream: result.stream,\n    originalMessages: messages,\n    generateMessageId: () => crypto.randomUUID(),\n  });\n\n  return createUIMessageStreamResponse({ stream });\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text-result.ts#L417-L482",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/ui-message-stream/to-ui-message-stream.ts#L15-L45",
+        "https://ai-sdk.dev/docs/ai-sdk-ui/reading-ui-message-streams"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-014",
+      "topic": "text-and-streaming",
+      "title": "Smooth token delivery with `smoothStream` and custom transforms via `experimental_transform`",
+      "appliesTo": "streamText calls that forward deltas to a UI",
+      "severity": "info",
+      "when": "Raw deltas arrive in chunky bursts and the UI renders jittery text, or you need to reshape parts before they reach the client.",
+      "guidance": "streamText accepts `experimental_transform` (one StreamTextTransform or an array) which rewrites the stream inside the SDK, and the `smoothStream` helper from 'ai' builds such a transform that re-chunks text with a chosen delay and chunking strategy. Applying smoothing server-side keeps the transport stream intact for tools and reasoning parts instead of buffering in the browser. Transforms must preserve the stream structure (streamText warns about this in its docs), so prefer the built-in helpers over hand-written stream mapping, and remember that a transform only affects delivered chunks - usage and callbacks are unaffected.",
+      "avoid": "Manually re-chunking deltas in the client, or concatenating all deltas before rendering.",
+      "prefer": "`experimental_transform: smoothStream({ delayInMs: 20, chunking: 'word' })` next to the other streamText options.",
+      "checklist": [
+        "Add `experimental_transform: smoothStream({ delayInMs, chunking })` to streaming routes that render text.",
+        "Verify tool-call and tool-result parts still arrive intact after the transform.",
+        "Keep delayInMs small (10-30ms) so total latency stays acceptable.",
+        "Inspect the transform output in a test using MockLanguageModelV4."
+      ],
+      "example": "import { streamText, smoothStream, createTextStreamResponse, toTextStream } from 'ai';\n\nexport async function POST(req: Request) {\n  const { prompt } = await req.json();\n\n  const result = streamText({\n    model: 'anthropic/claude-sonnet-5.5',\n    prompt,\n    experimental_transform: smoothStream({ delayInMs: 20, chunking: 'word' }),\n  });\n\n  return createTextStreamResponse({\n    stream: toTextStream({ stream: result.stream }),\n  });\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/index.ts#L54-L54",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text.ts#L735-L735",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-015",
+      "topic": "text-and-streaming",
+      "title": "Stream structured output with `partialOutputStream`, not the old experimental alias",
+      "appliesTo": "streamText calls that pass `output` and render partial objects",
+      "severity": "should",
+      "when": "You show an object filling in progressively while the model streams.",
+      "guidance": "When streamText is called with an `output` specification it exposes `partialOutputStream` (a stream of DeepPartial values parsed from the in-flight JSON) and the final `output` promise; `experimental_partialOutputStream` is only a deprecated alias. For `Output.array` the result also exposes `elementStream`, which emits each element as soon as it is complete. Partial values are incomplete by construction, so render them defensively (optional chaining, skeleton states) and only treat `await result.output` as validated data - a parse or schema failure rejects that promise with NoObjectGeneratedError.",
+      "avoid": "`result.experimental_partialOutputStream`, or rendering partial values as if they were validated.",
+      "prefer": "`for await (const partial of result.partialOutputStream)` for progressive UI plus `await result.output` for the final object.",
+      "checklist": [
+        "Rename experimental_partialOutputStream to partialOutputStream everywhere.",
+        "Render partials with optional access and never persist them.",
+        "Await `result.output` for the validated value and handle NoObjectGeneratedError.",
+        "Use `elementStream` with Output.array to render finished list items one by one."
+      ],
+      "example": "import { streamText, Output } from 'ai';\nimport { z } from 'zod';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Extract the company, products and risks.',\n  output: Output.object({\n    schema: z.object({\n      company: z.string(),\n      products: z.array(z.string()),\n      risks: z.array(z.string()),\n    }),\n  }),\n});\n\nfor await (const partial of result.partialOutputStream) {\n  render(partial?.company ?? 'analyzing...');\n}\n\nconst final = await result.output; // validated object\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text-result.ts#L382-L405",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/output"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-016",
+      "topic": "structured-output",
+      "title": "Use `generateText` with `output: Output.object` instead of the deprecated `generateObject`",
+      "appliesTo": "Server code that extracts typed objects from a language model",
+      "severity": "should",
+      "when": "You need a validated object from the model and are choosing between generateObject and generateText + output.",
+      "guidance": "generateObject (and streamObject) are marked @deprecated in 7.1.15 with the guidance 'Use generateText with an output setting instead'. The replacement is `output: Output.object({ schema, name, description })` on generateText, which returns the parsed value on `result.output` while keeping the normal result surface (text, steps, usage, tool calls). Output is exported as a namespace from 'ai' and offers Output.object, Output.array and Output.text. Output.object sends a JSON responseFormat built from the schema, parses the response text, and validates it against the schema - both failures throw NoObjectGeneratedError rather than returning unvalidated data.",
+      "avoid": "New code that imports generateObject, or manually JSON.parse-ing result.text into a schema you never validate.",
+      "prefer": "`const { output } = await generateText({ model, prompt, output: Output.object({ schema }) })`.",
+      "checklist": [
+        "Replace generateObject calls with generateText + output: Output.object({ schema }).",
+        "Read `result.output` (already validated) instead of parsing `result.text`.",
+        "Give the output a `name` and `description` so providers can guide the model.",
+        "Keep the Zod schema as the single source of truth for the returned type."
+      ],
+      "example": "import { generateText, Output } from 'ai';\nimport { z } from 'zod';\n\nconst TicketSchema = z.object({\n  summary: z.string(),\n  priority: z.enum(['low', 'normal', 'urgent']),\n  tags: z.array(z.string()),\n});\n\nconst { output } = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: ticketBody,\n  output: Output.object({\n    schema: TicketSchema,\n    name: 'ticket',\n    description: 'A triaged support ticket',\n  }),\n});\n\nconsole.log(output.priority, output.tags);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-object/generate-object.ts#L119-L124",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/output.ts#L118-L157",
+        "https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-017",
+      "topic": "structured-output",
+      "title": "Handle `NoObjectGeneratedError` - it carries the raw text, response and usage",
+      "appliesTo": "Any structured-output call: generateText/streamText with output, or legacy generateObject/streamObject",
+      "severity": "must",
+      "when": "The model output may be truncated, refused, or not match the schema, and you need a recovery path.",
+      "guidance": "Output.object and Output.array throw NoObjectGeneratedError when the response text cannot be parsed ('No object generated: could not parse the response.') or does not validate ('No object generated: response did not match schema.'), attaching the raw `text`, the `response` metadata, `usage` and `finishReason` plus the underlying cause. Catch it explicitly: a truncated response (finishReason 'length') should be retried with a larger maxOutputTokens, while a schema mismatch on a small schema usually means the prompt needs clarifying. Do not fall back to `JSON.parse(result.text)` without validation - that reintroduces the failure the SDK already detected.",
+      "avoid": "A bare try/catch that returns null on any error, or casting `result.text` to the expected type after a failure.",
+      "prefer": "`NoObjectGeneratedError.isInstance(error)` with a branch per cause, logging error.text and error.finishReason.",
+      "checklist": [
+        "Catch NoObjectGeneratedError around every structured-output call.",
+        "Branch on finishReason 'length' (raise maxOutputTokens) vs a schema mismatch (clarify the prompt).",
+        "Log error.text and error.usage for the failed attempt so regressions are visible.",
+        "Return a typed error to the caller instead of a partially parsed object."
+      ],
+      "example": "import { generateText, Output, NoObjectGeneratedError } from 'ai';\nimport { z } from 'zod';\n\nconst OrderSchema = z.object({ id: z.string(), total: z.number() });\n\ntry {\n  const { output } = await generateText({\n    model: 'anthropic/claude-sonnet-5.5',\n    prompt: 'Extract the order from: ' + emailBody,\n    maxOutputTokens: 1024,\n    output: Output.object({ schema: OrderSchema }),\n  });\n  return output;\n} catch (error) {\n  if (NoObjectGeneratedError.isInstance(error)) {\n    console.error('unparsed:', error.text, 'reason:', error.finishReason);\n    if (error.finishReason === 'length') {\n      // retry with a larger maxOutputTokens\n    }\n  }\n  throw error;\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/output.ts#L159-L193",
+      "sources": [
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-object-generated-error",
+        "https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-018",
+      "topic": "structured-output",
+      "title": "Model lists with `Output.array({ element, minItems, maxItems })` and stream items with `elementStream`",
+      "appliesTo": "Extraction of repeated records (line items, entities, search results)",
+      "severity": "should",
+      "when": "You need an array of homogeneous records rather than a wrapper object.",
+      "guidance": "Output.array takes an `element` schema plus optional `minItems`, `maxItems`, `name` and `description`, and wraps the element schema in an outer `{ elements: [...] }` JSON document that the SDK unwraps for you. The length constraints are enforced after parsing: a response whose elements count violates minItems/maxItems throws NoObjectGeneratedError with the schema-mismatch message. With streamText this output mode also populates `elementStream`, which emits each element as soon as it is complete, so you can render list items before the whole array finishes.",
+      "avoid": "Asking for a free-form list in prose and splitting the text on newlines, or leaving minItems/maxItems unset when the count matters.",
+      "prefer": "`output: Output.array({ element: ItemSchema, minItems: 1, maxItems: 20, description })` with `result.elementStream`.",
+      "checklist": [
+        "Define an element schema instead of a wrapper object with one array field.",
+        "Set minItems/maxItems so an empty or runaway list fails fast.",
+        "Consume `result.elementStream` for progressive list rendering.",
+        "Still await `result.output` for the complete validated array."
+      ],
+      "example": "import { streamText, Output } from 'ai';\nimport { z } from 'zod';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'List the action items in this meeting transcript.',\n  output: Output.array({\n    element: z.object({ owner: z.string(), task: z.string() }),\n    minItems: 1,\n    maxItems: 20,\n    description: 'Action items',\n  }),\n});\n\nfor await (const item of result.elementStream) {\n  renderRow(item.owner, item.task);\n}\n\nconst items = await result.output;\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/output.ts#L243-L274",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text-result.ts#L396-L405",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/output"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-019",
+      "topic": "structured-output",
+      "title": "Keep output schemas small, flat and described so the model can satisfy them",
+      "appliesTo": "Zod or JSON schemas passed to Output.object / Output.array / tool inputSchema",
+      "severity": "should",
+      "when": "Your structured-output call fails validation intermittently or the model invents fields.",
+      "guidance": "The schema is converted to a JSON Schema and sent to the provider as the response format, so every field the model must produce costs output tokens and every nullable/optional nesting is another chance for a mismatch. Give the object a `name` and `description`, describe non-obvious fields with `.describe()`, prefer small flat objects and enums over deeply nested unions, and split a large extraction into several calls with their own schemas. Optional fields make no field truly required, so mark the keys you need as required and validate that they exist before persisting.",
+      "avoid": "One giant schema with nested unions, free-form `z.record(...)`, and unlabelled enum values.",
+      "prefer": "Small objects with `.describe()` on each field, explicit enums, and separate calls per sub-object.",
+      "checklist": [
+        "Give the output a name and description.",
+        "Add `.describe()` to every field whose meaning is not obvious.",
+        "Replace deep nesting with either flat fields or a second call.",
+        "Prefer `z.enum([...])` over `z.string()` for closed sets."
+      ],
+      "example": "import { generateText, Output } from 'ai';\nimport { z } from 'zod';\n\nconst InvoiceSchema = z.object({\n  vendor: z.string().describe('Legal name of the vendor'),\n  currency: z.enum(['EUR', 'USD', 'GBP']).describe('ISO currency code'),\n  total: z.number().describe('Total amount including tax'),\n  dueOn: z.string().describe('Due date as YYYY-MM-DD'),\n});\n\nconst { output } = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: invoiceText,\n  output: Output.object({\n    schema: InvoiceSchema,\n    name: 'invoice',\n    description: 'Key fields of an invoice',\n  }),\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/output.ts#L101-L137",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/generating-structured-data",
+        "https://ai-sdk.dev/docs/foundations/tools"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-020",
+      "topic": "structured-output",
+      "title": "Use `jsonSchema()` for non-Zod schemas instead of casting to `any`",
+      "appliesTo": "Projects that describe schemas with JSON Schema, Valibot or another validator",
+      "severity": "should",
+      "when": "Your schemas already exist as JSON Schema objects or come from another validation library.",
+      "guidance": "The SDK accepts FlexibleSchema values everywhere a schema is expected. `jsonSchema()` from 'ai' wraps a raw JSON Schema object (with an optional validate function) so it can be passed to Output.object, a tool inputSchema or embed options without losing validation; `zodSchema()` adapts a Zod schema when a library boundary needs the generic Schema type. Casting a plain object with `as any` skips validation entirely, so a model response that does not match the contract flows straight into your domain code.",
+      "avoid": "`schema: myJsonSchema as any` in Output.object or tool(), which disables response validation.",
+      "prefer": "`schema: jsonSchema(myJsonSchema, { validate: value => ... })` and `zodSchema(zodSchemaObject)` at library boundaries.",
+      "checklist": [
+        "Wrap raw JSON Schema objects with jsonSchema() before passing them as a schema.",
+        "Provide a validate function when the JSON Schema comes from an external source.",
+        "Remove `as any` / `@ts-expect-error` casts around schema arguments.",
+        "Share one schema constant between the model call and the runtime validator."
+      ],
+      "example": "import { generateText, Output, jsonSchema } from 'ai';\n\nconst personJsonSchema = {\n  type: 'object',\n  properties: {\n    name: { type: 'string' },\n    age: { type: 'number' },\n  },\n  required: ['name', 'age'],\n  additionalProperties: false,\n} as const;\n\nconst { output } = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Who is Ada Lovelace?',\n  output: Output.object({\n    schema: jsonSchema(personJsonSchema),\n  }),\n});\n\nconsole.log(output.name, output.age);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/index.ts#L12-L39",
+      "sources": [
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/json-schema",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/zod-schema"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-021",
+      "topic": "tools-and-agents",
+      "title": "Define tools with `tool({ description, inputSchema, execute })` - `parameters` is gone",
+      "appliesTo": "Every tool passed in a `tools` map to generateText, streamText, ToolLoopAgent or an MCP adapter",
+      "severity": "must",
+      "when": "You define a function tool the model can call.",
+      "guidance": "A function tool in AI SDK 7 takes `inputSchema` (a Zod schema or jsonSchema()) plus an optional `outputSchema`, `contextSchema`, `execute`, `toModelOutput`, `onInputStart`/`onInputDelta`/`onInputAvailable`, `providerOptions` and `metadata`. The v4 `parameters` property is not read any more, and because `tool()` is an identity function (`export function tool(tool: any): any { return tool; }`) a leftover `parameters` key is silently ignored instead of throwing - the tool reaches the model with no input schema. `execute` receives the parsed input and an options object with `toolCallId`, `messages`, `abortSignal`, `context` and `experimental_sandbox`.",
+      "avoid": "`tool({ parameters: z.object({...}), execute })`, or omitting inputSchema on a tool the model must call with arguments.",
+      "prefer": "`tool({ description, inputSchema: z.object({...}), execute: async (input, { abortSignal }) => ... })`.",
+      "checklist": [
+        "Rename `parameters` to `inputSchema` in every tool definition.",
+        "Describe the tool and its fields for the model; use `.describe()` on arguments.",
+        "Pass `abortSignal` from execute options into downstream fetches.",
+        "Add `outputSchema` when the tool output shape matters to the model."
+      ],
+      "example": "import { generateText, tool, isStepCount } from 'ai';\nimport { z } from 'zod';\n\nconst weather = tool({\n  description: 'Get the current weather for a city.',\n  inputSchema: z.object({\n    city: z.string().describe('City name, e.g. Lisbon'),\n  }),\n  execute: async ({ city }, { abortSignal }) => {\n    const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}`, {\n      signal: abortSignal,\n    });\n    return res.json();\n  },\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { weather },\n  stopWhen: isStepCount(3),\n  prompt: 'Do I need a jacket in Lisbon?',\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider-utils/src/types/tool.ts#L109-L116",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider-utils/src/types/tool-execute-function.ts#L8-L44",
+        "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-022",
+      "topic": "tools-and-agents",
+      "title": "Control a tool loop with `stopWhen`, `prepareStep` and `activeTools` instead of one giant prompt",
+      "appliesTo": "Multi-step generateText/streamText calls and ToolLoopAgent settings",
+      "severity": "should",
+      "when": "A tool loop must change tools or instructions per step, or must stop on a condition other than step count.",
+      "guidance": "`stopWhen` accepts one or an array of StopCondition values - isStepCount(n), hasToolCall('toolName') and isLoopFinished - which are OR-ed. `prepareStep` runs before each step and can return `activeTools` (or use filterActiveTools from 'ai'), `instructions`, `messages`, `toolChoice` and `providerOptions` for that step; in AI SDK 7 the instructions and messages it returns carry forward into later steps, so return `initialInstructions` explicitly if you only meant to override one step. `activeTools` also exists as a top-level option to restrict which tools are offered, and `toolOrder`/`toolCallConcurrency` control ordering and parallel execution.",
+      "avoid": "A prompt that tries to enforce a fixed pipeline, or per-step behaviour implemented by mutating shared state inside onStepEnd.",
+      "prefer": "`prepareStep: ({ stepNumber, initialInstructions }) => ({ activeTools: [...], instructions: stepNumber === 0 ? ... : initialInstructions })`.",
+      "checklist": [
+        "Move per-step tool selection into prepareStep's `activeTools` return value.",
+        "Reset instructions explicitly with `initialInstructions` when you only want a one-step override.",
+        "Combine stop conditions in an array instead of nesting them manually.",
+        "Cap the loop with isStepCount in every tool-using call."
+      ],
+      "example": "import { generateText, tool, isStepCount, isLoopFinished } from 'ai';\nimport { z } from 'zod';\n\nconst search = tool({\n  description: 'Search the knowledge base.',\n  inputSchema: z.object({ q: z.string() }),\n  execute: async ({ q }) => ({ q, hits: [] }),\n});\nconst draft = tool({\n  description: 'Write the final answer.',\n  inputSchema: z.object({ text: z.string() }),\n  execute: async ({ text }) => ({ text }),\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { search, draft },\n  stopWhen: [isStepCount(6), isLoopFinished()],\n  prompt: 'Answer using the knowledge base.',\n  prepareStep: ({ stepNumber, initialInstructions }) => ({\n    activeTools: stepNumber === 0 ? ['search'] : ['search', 'draft'],\n    instructions: stepNumber === 0 ? 'Search first.' : initialInstructions,\n  }),\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L312-L325",
+      "sources": [
+        "https://ai-sdk.dev/docs/agents/loop-control",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/prepare-step.ts#L145-L160"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-023",
+      "topic": "tools-and-agents",
+      "title": "Package a reusable loop in `ToolLoopAgent` - `Experimental_Agent` is only an alias",
+      "appliesTo": "Agent definitions shared by several routes, jobs or UI streams",
+      "severity": "should",
+      "when": "You want one object bundling model, instructions, tools, stop condition and callbacks.",
+      "guidance": "ToolLoopAgent is the concrete Agent implementation in 7.1.15; Experimental_Agent and Experimental_AgentSettings are deprecated aliases of the same class, so new code should import ToolLoopAgent. It implements the Agent interface: `version: 'agent-v1'`, read-only `id`/`tools`/`settings` getters, and promise-returning `generate()` / `stream()` methods that accept the usual call parameters plus `options` for typed call options. The constructor accepts the same settings as generateText (instructions, tools, stopWhen, callbacks) plus `prepareCall`, and when no stopWhen is given it applies its own default 20-step condition. Use one exported instance per agent so routes and jobs cannot drift.",
+      "avoid": "Repeating the same model + tools + stopWhen block in every route, or importing the deprecated Experimental_Agent name.",
+      "prefer": "`export const supportAgent = new ToolLoopAgent({ model, instructions, tools, stopWhen })` then `await supportAgent.generate({ prompt })`.",
+      "checklist": [
+        "Define each agent once in a module with its model, instructions, tools and stopWhen.",
+        "Import ToolLoopAgent instead of Experimental_Agent.",
+        "await agent.generate(...) / await agent.stream(...) and catch provider errors.",
+        "Use prepareCall for per-request overrides instead of rebuilding the agent per request."
+      ],
+      "example": "import { ToolLoopAgent, tool, isStepCount, createAgentUIStreamResponse } from 'ai';\nimport { z } from 'zod';\n\nconst lookup = tool({\n  description: 'Look up a customer.',\n  inputSchema: z.object({ email: z.string() }),\n  execute: async ({ email }) => ({ email, plan: 'pro' }),\n});\n\nexport const supportAgent = new ToolLoopAgent({\n  id: 'support',\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'You answer billing questions from the lookup tool.',\n  tools: { lookup },\n  stopWhen: isStepCount(8),\n});\n\nconst answer = await supportAgent.generate({ prompt: 'Is ada@example.com on pro?' });\nconsole.log(answer.text);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/index.ts#L6-L21",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/agent.ts#L177-L219",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-loop-agent"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-024",
+      "topic": "tools-and-agents",
+      "title": "Gate destructive tools with call-level `toolApproval`, not the deprecated per-tool `needsApproval`",
+      "appliesTo": "generateText/streamText calls and ToolLoopAgent settings that run side-effecting tools",
+      "severity": "must",
+      "when": "A tool can refund, send, delete or otherwise change state and a human or policy must approve it first.",
+      "guidance": "Tool approval is now configured on the call: pass `toolApproval` to generateText/streamText or in ToolLoopAgent settings. The approval function returns a ToolApprovalStatus - `approved`, `denied`, `user-approval` or `not-applicable` (or an object form with a `reason`); `undefined` behaves like not-applicable. A step that hits a tool in `user-approval` stops with an approval request that your UI answers, and the next request resumes with the approval response in the message history. `needsApproval` on the tool definition is deprecated ('Tool approval is handled on a generateText / streamText level now'), so a per-tool flag alone no longer expresses policy.",
+      "avoid": "Relying on `needsApproval` in tool() to protect a destructive tool, or auto-approving everything to avoid a UI round trip.",
+      "prefer": "A `toolApproval` function that returns `user-approval` with a reason for destructive tools and `approved` for read-only ones.",
+      "checklist": [
+        "Move approval decisions out of `needsApproval` into the call-level `toolApproval` option.",
+        "Return `user-approval` with a reason for any tool that mutates external state.",
+        "Persist the approval request and send the approval response back in the next request.",
+        "Reject unknown approval ids in the resume path instead of defaulting to approved."
+      ],
+      "example": "import { generateText, tool, isStepCount } from 'ai';\nimport { z } from 'zod';\n\nconst refund = tool({\n  description: 'Refund an order.',\n  inputSchema: z.object({ orderId: z.string(), amount: z.number() }),\n  execute: async ({ orderId, amount }) => ({ orderId, amount, refunded: true }),\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { refund },\n  stopWhen: isStepCount(4),\n  prompt: 'Refund order 1234 for 20 EUR.',\n  toolApproval: async ({ toolCall }) => {\n    if (toolCall.toolName === 'refund') {\n      return { type: 'user-approval', reason: 'Refunds need a human decision' };\n    }\n    return 'approved';\n  },\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/tool-approval-configuration.ts#L27-L57",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider-utils/src/types/tool.ts#L125-L135",
+        "https://ai-sdk.dev/docs/agents/tool-approvals"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-025",
+      "topic": "tools-and-agents",
+      "title": "Pass per-tool data with `contextSchema`/`toolsContext` and shared run data with `runtimeContext`",
+      "appliesTo": "Tools that need tenant, user or request context, and callbacks that need run-level metadata",
+      "severity": "should",
+      "when": "A tool needs the tenant id or another per-tool value, or callbacks/telemetry need run-level metadata.",
+      "guidance": "Two distinct channels exist in AI SDK 7. `contextSchema` on a tool declares the tool context whose value comes from the call's `toolsContext` and arrives in `execute` as `options.context`; it is validated per tool and intended to be immutable inside execute (mutate it in prepareStep instead, because parallel tool calls share it). `runtimeContext` is a single run-level object passed to generateText/streamText/agents that flows into callbacks (`onStart`, `onStepEnd`, `onEnd`, tool approval) and, when explicitly included with telemetry's includeRuntimeContext, into telemetry - it is not sent to the model. Neither replaces the other: tenant ids belong in tool context, request/trace metadata in runtimeContext.",
+      "avoid": "Closing over module-level mutable state in execute, or smuggling run metadata into the prompt so the model can echo it back.",
+      "prefer": "`tool({ contextSchema, execute: async (input, { context }) => ... })` plus `toolsContext: { lookup: { tenantId } }` and `runtimeContext: { userId }`.",
+      "checklist": [
+        "Declare `contextSchema` on tools that need tenant or user data.",
+        "Pass the matching `toolsContext` on every call (and in ToolLoopAgent settings).",
+        "Never mutate `context` inside execute; update it from prepareStep.",
+        "Keep request/trace metadata in `runtimeContext` and read it in callbacks."
+      ],
+      "example": "import { generateText, tool, isStepCount } from 'ai';\nimport { z } from 'zod';\n\nconst lookup = tool({\n  description: 'Look up an order for the current tenant.',\n  contextSchema: z.object({ tenantId: z.string() }),\n  inputSchema: z.object({ orderId: z.string() }),\n  execute: async ({ orderId }, { context, toolCallId }) => ({\n    tenantId: context.tenantId,\n    orderId,\n    toolCallId,\n  }),\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { lookup },\n  toolsContext: { lookup: { tenantId: 'acme' } },\n  runtimeContext: { userId: 'u_123', requestId: 'req_9' },\n  stopWhen: isStepCount(3),\n  prompt: 'Where is order 1234?',\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider-utils/src/types/tool-execute-function.ts#L27-L44",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider-utils/src/types/tool.ts#L118-L123",
+        "https://ai-sdk.dev/docs/ai-sdk-core/runtime-and-tool-context"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-026",
+      "topic": "tools-and-agents",
+      "title": "Stream an agent to the UI with `createAgentUIStreamResponse` and await `convertToModelMessages`",
+      "appliesTo": "Chat route handlers backed by a ToolLoopAgent and UIMessage history",
+      "severity": "should",
+      "when": "You expose an agent through HTTP to a chat UI that sends UIMessage arrays.",
+      "guidance": "createAgentUIStreamResponse({ agent, uiMessages, ... }) runs the agent and returns a Response with a UI message stream, accepting the same knobs as streamText (abortSignal, timeout, headers, status, keepAliveMs, onStepEnd, onUIMessageStepEnd, experimental_transform) and handling the UIMessage -> ModelMessage conversion for you. When you need the conversion yourself, `convertToModelMessages` is async since AI SDK 6 (it returns a Promise), so a missing await passes a Promise where ModelMessage[] is expected. Validate untrusted client history with validateUIMessages (also async) or safeValidateUIMessages before converting, and pass the same tools to the conversion and the generation so toModelOutput behaves identically on both sides.",
+      "avoid": "`const modelMessages = convertToModelMessages(uiMessages)` without await, or piping raw request JSON into the agent.",
+      "prefer": "`return createAgentUIStreamResponse({ agent, uiMessages })` in the route, or await validateUIMessages + await convertToModelMessages + await streamText.",
+      "checklist": [
+        "Return createAgentUIStreamResponse({ agent, uiMessages }) from the route.",
+        "await convertToModelMessages(...) when converting by hand.",
+        "await validateUIMessages(...) (or safeValidateUIMessages) on client-supplied history first.",
+        "Pass the same tools object to convertToModelMessages and the generation call."
+      ],
+      "example": "import { createAgentUIStreamResponse } from 'ai';\nimport { supportAgent } from './agents/support-agent';\n\nexport async function POST(req: Request) {\n  const { messages } = await req.json();\n\n  return createAgentUIStreamResponse({\n    agent: supportAgent,\n    uiMessages: messages,\n    abortSignal: req.signal,\n    onStepEnd: ({ stepNumber }) => console.log('agent step', stepNumber),\n    onUIMessageStepEnd: ({ responseMessage }) => {\n      console.log('ui parts so far:', responseMessage.parts.length);\n    },\n  });\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/create-agent-ui-stream-response.ts#L21-L67",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/ui/convert-to-model-messages.ts#L39-L59",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-agent-ui-stream-response"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-027",
+      "topic": "embeddings-and-rag",
+      "title": "Batch with `embedMany` and let the SDK chunk - control concurrency with `maxParallelCalls`",
+      "appliesTo": "Indexing pipelines and query embedding in RAG systems",
+      "severity": "should",
+      "when": "You embed more than a handful of strings, or you hit per-request limits on an embedding provider.",
+      "guidance": "`embed` embeds a single `value`, `embedMany` embeds a `values` array. embedMany reads the model's `maxEmbeddingsPerCall` and UTF-8 input byte limit and splits the request into smaller model calls automatically, then reassembles the results in order - so you do not need to hand-roll batching to stay under provider limits. `maxParallelCalls` (default Infinity) bounds how many of those split calls run concurrently; set it to 2-5 to respect rate limits. Both functions accept `dimensions`, `providerOptions`, `maxRetries`, `abortSignal`, `headers`, `telemetry` and `onStart`/`onEnd` callbacks.",
+      "avoid": "Chunking values into fixed batches of 100 by hand and looping sequentially, or firing hundreds of embedMany calls at once.",
+      "prefer": "`await embedMany({ model, values, dimensions: 512, maxParallelCalls: 4 })` on the whole batch.",
+      "checklist": [
+        "Pass the full array to embedMany instead of manual batches.",
+        "Set maxParallelCalls to a value your provider quota tolerates.",
+        "Zip `embeddings` back onto the original rows by index; the order is preserved.",
+        "Pass abortSignal from the job so a cancelled backfill stops burning tokens."
+      ],
+      "example": "import { embedMany } from 'ai';\n\nconst chunks = ['chunk one', 'chunk two', 'chunk three'];\n\nconst { embeddings, usage } = await embedMany({\n  model: 'openai/text-embedding-3-small',\n  values: chunks,\n  dimensions: 512,\n  maxParallelCalls: 4,\n  maxRetries: 2,\n});\n\nconst rows = chunks.map((text, i) => ({ text, embedding: embeddings[i] }));\nconsole.log(rows.length, usage.tokens);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/embed/embed-many.ts#L239-L256",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/embeddings",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/embed-many"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-028",
+      "topic": "embeddings-and-rag",
+      "title": "Pin `dimensions` consistently for indexing and querying",
+      "appliesTo": "Embedding calls whose vectors live in a vector store or a similarity index",
+      "severity": "must",
+      "when": "You store embeddings and later compare them with a query vector.",
+      "guidance": "embed and embedMany accept a top-level `dimensions` (a positive integer validated by the SDK); the value is forwarded to the provider unchanged and the SDK neither truncates nor resizes the returned vectors, so a mismatching vector store column or index dimension fails at write or query time. When `providerOptions` also sets a provider dimension (for example providerOptions.openai.dimensions), the provider option takes precedence over the top-level `dimensions`, which is an easy way to index one width and query another. Store the model id and dimension next to each vector so a later model change cannot silently compare vectors from different spaces. Negative or non-integer dimensions are rejected before the provider call.",
+      "avoid": "Setting dimensions in providerOptions for the index job and top-level `dimensions` in the query path, or changing embedding models in place.",
+      "prefer": "One EMBEDDING_CONFIG { model, dimensions } constant used by indexing, querying and the vector-store schema.",
+      "checklist": [
+        "Declare model and dimensions once and reuse the same constant for index and query.",
+        "Never mix providerOptions dimension keys with the top-level `dimensions` option.",
+        "Persist modelId and dimensions alongside each stored vector.",
+        "Re-index into a new table/collection when switching models."
+      ],
+      "example": "import { embedMany, embed } from 'ai';\n\nexport const EMBEDDING = {\n  model: 'openai/text-embedding-3-small',\n  dimensions: 512,\n} as const;\n\nconst { embeddings } = await embedMany({\n  model: EMBEDDING.model,\n  values: chunks,\n  dimensions: EMBEDDING.dimensions,\n});\n\nconst { embedding } = await embed({\n  model: EMBEDDING.model,\n  value: question,\n  dimensions: EMBEDDING.dimensions,\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/embed/embed-many.ts#L96-L110",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/embeddings",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/embed/embed-many.ts#L189-L198"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-029",
+      "topic": "embeddings-and-rag",
+      "title": "Rank vectors with `cosineSimilarity` and re-rank retrieved documents with `rerank`",
+      "appliesTo": "In-process similarity search and second-stage retrieval",
+      "severity": "should",
+      "when": "You need to score vectors locally, or improve recall by reordering candidates with a reranking model.",
+      "guidance": "`cosineSimilarity(a, b)` from 'ai' scores two equal-length vectors and throws if their lengths differ, which makes it a good runtime guard against mixed embedding spaces; it is intended for ranking small candidate sets, not for scanning a large corpus (use a vector store for that). For a second stage, `rerank({ model, documents, query, topN })` returns `ranking` entries with `originalIndex`, `score` and `document` sorted by descending score, plus `rerankedDocuments` and `originalDocuments`; a JSONObject or string can be a document. Like embed, rerank accepts providerOptions, maxRetries, abortSignal and telemetry, and it is async so it must be awaited.",
+      "avoid": "Comparing vectors of different models or dimensions, or using cosineSimilarity in a loop over thousands of rows per request.",
+      "prefer": "`cosineSimilarity(queryVec, rowVec)` for small sets and `await rerank({ model, documents, query, topN: 5 })` after retrieval.",
+      "checklist": [
+        "Check vector length before calling cosineSimilarity.",
+        "Use a vector store for corpus-scale search and cosineSimilarity only for re-scoring candidates.",
+        "await rerank(...) and read `ranking` for original indices and scores.",
+        "Set topN to bound the context you pass to the model."
+      ],
+      "example": "import { cosineSimilarity, embed, rerank } from 'ai';\n\nconst { embedding } = await embed({ model: 'openai/text-embedding-3-small', value: query });\n\nconst scored = candidates\n  .map(candidate => ({ candidate, score: cosineSimilarity(embedding, candidate.embedding) }))\n  .sort((a, b) => b.score - a.score)\n  .slice(0, 20);\n\nconst { ranking } = await rerank({\n  model: 'cohere/rerank-v3.5',\n  documents: scored.map(s => s.candidate.text),\n  query,\n  topN: 5,\n});\n\nfor (const item of ranking) console.log(item.originalIndex, item.score);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/util/cosine-similarity.ts#L1-L25",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/rerank/rerank.ts#L30-L88",
+        "https://ai-sdk.dev/docs/ai-sdk-core/reranking"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-030",
+      "topic": "embeddings-and-rag",
+      "title": "Centralise embedding provider options with `wrapEmbeddingModel` + `defaultEmbeddingSettingsMiddleware`",
+      "appliesTo": "Teams that set provider-specific embedding options (task type, output dimensionality)",
+      "severity": "should",
+      "when": "Every embed/embedMany call must carry the same providerOptions or you risk inconsistent embeddings.",
+      "guidance": "wrapEmbeddingModel({ model, middleware }) and the defaultEmbeddingSettingsMiddleware({ settings }) helper let you bake provider options into a model instance once, so every embed and embedMany call that uses that instance sends the same settings. This is how you keep a provider task type (for example providerOptions.google.taskType) or output dimensionality identical between the indexing job and the query path without repeating the object. The wrapped model is still an embedding model, so it can be stored in the same one-module registry used for language models, and the explicit dimension inside providerOptions still wins over the call-level `dimensions` option.",
+      "avoid": "Copy-pasting providerOptions into every embed call, or setting them in the index job but not in the query path.",
+      "prefer": "One exported wrapped embedding model built with wrapEmbeddingModel + defaultEmbeddingSettingsMiddleware.",
+      "checklist": [
+        "Create the embedding model once with wrapEmbeddingModel and defaultEmbeddingSettingsMiddleware.",
+        "Export it from the models module and use it for both indexing and querying.",
+        "Keep task-type/dimension settings out of individual call sites.",
+        "Add a test that asserts the wrapped model received the expected providerOptions."
+      ],
+      "example": "import {\n  embedMany,\n  embed,\n  gateway,\n  wrapEmbeddingModel,\n  defaultEmbeddingSettingsMiddleware,\n} from 'ai';\n\nconst embeddingModel = wrapEmbeddingModel({\n  model: gateway.embeddingModel('google/gemini-embedding-001'),\n  middleware: defaultEmbeddingSettingsMiddleware({\n    settings: {\n      providerOptions: {\n        google: { outputDimensionality: 256, taskType: 'CLASSIFICATION' },\n      },\n    },\n  }),\n});\n\nawait embedMany({ model: embeddingModel, values: chunks });\nawait embed({ model: embeddingModel, value: question });\n",
+      "exampleLang": "ts",
+      "source": "https://ai-sdk.dev/docs/ai-sdk-core/embeddings",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/middleware/index.ts#L1-L11",
+        "https://ai-sdk.dev/docs/ai-sdk-core/middleware"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-031",
+      "topic": "embeddings-and-rag",
+      "title": "Meter embedding usage and handle provider limits instead of assuming a single call",
+      "appliesTo": "Backfills, ingestion jobs and per-tenant embedding pipelines",
+      "severity": "info",
+      "when": "You need to attribute embedding cost, or a large batch must survive provider rate limits and transient failures.",
+      "guidance": "embedMany returns `usage.tokens` for the whole batch and reports `warnings` and `providerMetadata`, and it accepts `maxRetries` (default 2) plus `abortSignal`, so a backfill can be metered and cancelled. Retries wrap provider failures in RetryError (reason 'maxRetriesExceeded' | 'errorNotRetryable' | 'abort'), and a per-call failure inside a split batch propagates - so record progress per chunk in your own store rather than re-embedding everything after one failure. Because the SDK splits batches by the model's per-call limits, the number of provider requests is not the same as the number of embedMany calls; do not enforce rate limits by counting calls.",
+      "avoid": "Assuming one embedMany call equals one provider request, or restarting a 100k-row backfill from scratch after a single failure.",
+      "prefer": "Small resumable batches you persist per chunk, with usage recorded and abortSignal wired to the job.",
+      "checklist": [
+        "Record usage.tokens per batch for cost attribution.",
+        "Persist progress after each batch so a failure resumes instead of restarting.",
+        "Pass abortSignal from the job runner.",
+        "Handle RetryError.reason to distinguish exhausted retries from non-retryable errors."
+      ],
+      "example": "import { embedMany, RetryError } from 'ai';\n\nconst BATCH = 200;\n\nfor (let offset = 0; offset < rows.length; offset += BATCH) {\n  const slice = rows.slice(offset, offset + BATCH);\n  try {\n    const { embeddings, usage } = await embedMany({\n      model: 'openai/text-embedding-3-small',\n      values: slice.map(r => r.text),\n      maxParallelCalls: 2,\n      abortSignal: job.signal,\n    });\n    await store.upsert(slice.map((r, i) => ({ id: r.id, embedding: embeddings[i] })));\n    await meter.add(usage.tokens);\n  } catch (error) {\n    if (RetryError.isInstance(error)) console.error('retries failed:', error.reason);\n    throw error;\n  }\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/embed/embed-many.ts#L35-L58",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/util/retry-error.ts#L7-L18",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-retry-error"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-032",
+      "topic": "error-handling-and-abort",
+      "title": "Discriminate SDK errors with the static `isInstance` helpers, then inspect APICallError fields",
+      "appliesTo": "Any try/catch around generateText, streamText, embed, rerank, generateImage or ToolLoopAgent calls",
+      "severity": "must",
+      "when": "You log, classify or convert SDK failures into HTTP responses or retries.",
+      "guidance": "Every AI SDK error extends AISDKError and exposes a static `isInstance(error)` type guard, so `APICallError.isInstance(error)` works even across ESM/CJS boundaries where `instanceof` fails. `ai` re-exports the core set from @ai-sdk/provider (AISDKError, APICallError, InvalidPromptError, NoSuchModelError, TypeValidationError, TooManyEmbeddingValuesForCallError, ...) plus its own (NoObjectGeneratedError, NoSuchToolError, InvalidToolInputError, RetryError, InvalidArgumentError, UIMessageStreamError, ...). For provider failures read `APICallError` fields - `url`, `statusCode`, `requestBodyValues`, `responseHeaders`, `responseBody`, `isRetryable` - instead of string-matching the message, and never return responseBody or requestBodyValues to a client.",
+      "avoid": "`err.message.includes('rate limit')`, `instanceof Error` handling only, or serialising the whole APICallError into an HTTP response.",
+      "prefer": "`if (APICallError.isInstance(error)) { if (error.isRetryable) ...; log(error.statusCode, error.url); }`",
+      "checklist": [
+        "Import the specific error classes from 'ai' and use their `isInstance` guards.",
+        "Branch on `APICallError.statusCode`/`isRetryable` rather than on message text.",
+        "Log statusCode, url and a redacted body; return an opaque error id to the client.",
+        "Add one test per handled error class using the mock models."
+      ],
+      "example": "import { generateText, APICallError, NoObjectGeneratedError, RetryError } from 'ai';\n\ntry {\n  const result = await generateText({ model: 'anthropic/claude-sonnet-5.5', prompt });\n  return Response.json({ text: result.text });\n} catch (error) {\n  if (APICallError.isInstance(error)) {\n    console.error('provider call failed', { status: error.statusCode, url: error.url, retryable: error.isRetryable });\n    return Response.json({ error: 'upstream_model_error' }, { status: error.isRetryable ? 503 : 502 });\n  }\n  if (RetryError.isInstance(error)) {\n    console.error('retries exhausted', error.reason, error.lastError);\n    return Response.json({ error: 'upstream_unavailable' }, { status: 503 });\n  }\n  if (NoObjectGeneratedError.isInstance(error)) {\n    return Response.json({ error: 'unparsable_output' }, { status: 422 });\n  }\n  throw error;\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/error/index.ts#L3-L48",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/provider/src/errors/api-call-error.ts#L30-L58",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-033",
+      "topic": "error-handling-and-abort",
+      "title": "Thread `abortSignal` and `timeout` through every call and react to `onAbort` on streams",
+      "appliesTo": "Request-scoped generation in route handlers, streaming endpoints and agent runs",
+      "severity": "must",
+      "when": "A user can navigate away, a request can be cancelled, or a call must not outlive a deadline.",
+      "guidance": "`abortSignal` and `timeout` (milliseconds) are accepted by generateText, streamText, embed, embedMany, rerank, image/speech/transcription calls and ToolLoopAgent call parameters. Aborting stops the provider request and marks the run aborted instead of letting it keep streaming; streamText and ToolLoopAgent also accept `onAbort`, which in the ToolLoopAgent tests is called when stream() is aborted or times out but not when generate() is aborted. Pass `request.signal` from the HTTP request and a `timeout` for server-side deadlines, and remember that aborting a response stream also cancels any resumable stream that depends on it, so resume logic needs its own lifecycle.",
+      "avoid": "No abortSignal on request-scoped calls, or a single global timeout that ignores the client disconnect.",
+      "prefer": "`abortSignal: req.signal` plus `timeout: 30_000` on every call, and onAbort handlers that record the cancellation.",
+      "checklist": [
+        "Pass `abortSignal: req.signal` into every SDK call in a route handler.",
+        "Set an explicit `timeout` for background jobs and server actions.",
+        "Handle `onAbort` on streamText/agents to distinguish cancellation from failure.",
+        "Do not treat an aborted run as an error in metrics; record it separately."
+      ],
+      "example": "import { streamText, toUIMessageStream, createUIMessageStreamResponse } from 'ai';\n\nexport async function POST(req: Request) {\n  const { messages } = await req.json();\n\n  const result = streamText({\n    model: 'anthropic/claude-sonnet-5.5',\n    messages,\n    abortSignal: req.signal,\n    timeout: 60_000,\n    onAbort: () => console.log('client cancelled the generation'),\n    onError: ({ error }) => console.error('stream error', error),\n  });\n\n  return createUIMessageStreamResponse({\n    stream: toUIMessageStream({ stream: result.stream, originalMessages: messages }),\n  });\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text.ts#L814-L839",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/tool-loop-agent.test.ts#L2205-L2241",
+        "https://ai-sdk.dev/docs/advanced/stopping-streams"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-034",
+      "topic": "error-handling-and-abort",
+      "title": "Choose `maxRetries` per call and read `RetryError.reason` instead of retrying blindly",
+      "appliesTo": "Calls that reach a provider over the network, especially in queues and webhooks",
+      "severity": "should",
+      "when": "You decide retry policy for model calls, or a failure surfaces as RetryError.",
+      "guidance": "`maxRetries` defaults to 2 for generateText, streamText, embed, embedMany and rerank; set it to 0 to disable retries. When the retries are exhausted or the error is not retryable, the SDK throws RetryError, whose `reason` is 'maxRetriesExceeded', 'errorNotRetryable' or 'abort', with `errors` (every attempt) and `lastError` (the final one) attached. Distinguish those cases: 'abort' means the caller cancelled and must not be retried, 'errorNotRetryable' usually means a 4xx such as a bad request or invalid key that a retry cannot fix, and only 'maxRetriesExceeded' justifies an outer retry or queue redelivery.",
+      "avoid": "Wrapping a call in your own retry loop on top of the default maxRetries of 2, which multiplies provider requests.",
+      "prefer": "`maxRetries: 0` inside a queue worker that owns redelivery, and `RetryError.isInstance(error)` to branch on `reason`.",
+      "checklist": [
+        "Read `reason` from RetryError before any outer retry.",
+        "Set `maxRetries: 0` where an external queue already retries.",
+        "Never retry reason 'abort' or 'errorNotRetryable'.",
+        "Log `error.errors.length` to observe how many attempts were made."
+      ],
+      "example": "import { generateText, RetryError } from 'ai';\n\ntry {\n  const result = await generateText({\n    model: 'anthropic/claude-sonnet-5.5',\n    prompt: 'Classify this ticket.',\n    maxRetries: 0, // the queue owns redelivery\n  });\n  return result.text;\n} catch (error) {\n  if (RetryError.isInstance(error)) {\n    if (error.reason === 'maxRetriesExceeded') {\n      throw new Error('redeliver later'); // transient\n    }\n    console.error('non-retryable:', error.reason, error.lastError);\n  }\n  throw error;\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/util/retry-error.ts#L7-L40",
+      "sources": [
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-retry-error",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/rerank/rerank.ts#L90-L96"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-035",
+      "topic": "error-handling-and-abort",
+      "title": "Repair invalid tool calls with `repairToolCall` and keep the loop recoverable",
+      "appliesTo": "generateText, streamText and ToolLoopAgent calls with model-called tools",
+      "severity": "should",
+      "when": "A model emits a tool call with an unknown tool name or arguments that fail the inputSchema.",
+      "guidance": "AI SDK 7 renamed the repair hook: `repairToolCall` is the option (the old `experimental_repairToolCall` spelling is a deprecated alias), and the repair function now receives `instructions` rather than `system`. Invalid tool calls surface as NoSuchToolError or InvalidToolInputError; without a repair function the SDK feeds an error tool-result back to the model so it can retry on the next step, which only happens if `stopWhen` allows another step. Typical repairs are re-prompting a cheaper model with the tool schemas and the original messages, or fixing obvious JSON mistakes. Keep repair deterministic and logged - a repair that silently invents arguments turns a validation error into a wrong action.",
+      "avoid": "`experimental_repairToolCall`, or repairing arguments for tools that perform writes without recording the change.",
+      "prefer": "`repairToolCall: async ({ toolCall, tools, instructions, messages, error }) => ...` that logs and returns a repaired ToolCall or null.",
+      "checklist": [
+        "Rename experimental_repairToolCall to repairToolCall.",
+        "Use `instructions` (not `system`) inside the repair function.",
+        "Return null when the repair cannot be made confidently, so the model gets the error instead.",
+        "Ensure `stopWhen` permits another step after an invalid tool call."
+      ],
+      "example": "import { generateText, tool, isStepCount } from 'ai';\nimport { z } from 'zod';\n\nconst lookup = tool({\n  description: 'Look up an order.',\n  inputSchema: z.object({ id: z.string() }),\n  execute: async ({ id }) => ({ id }),\n});\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  tools: { lookup },\n  stopWhen: isStepCount(4),\n  prompt: 'Where is order 1234?',\n  repairToolCall: async ({ toolCall, tools, instructions, messages, error }) => {\n    console.warn('repairing tool call', toolCall.toolName, error.message);\n    if (!(toolCall.toolName in tools)) return null; // let the model see the error\n    return { ...toolCall, input: JSON.stringify({ id: String(toolCall.input).replace(/\\D/g, '') }) };\n  },\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L325-L326",
+      "sources": [
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-no-such-tool-error",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-invalid-tool-input-error"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-036",
+      "topic": "error-handling-and-abort",
+      "title": "Redact provider errors before they reach the browser with the stream `onError` options",
+      "appliesTo": "UI message streams built with toUIMessageStream / createAgentUIStreamResponse",
+      "severity": "must",
+      "when": "You stream a generation to a client that should not see raw provider responses.",
+      "guidance": "toUIMessageStream accepts an `onError` callback that maps an error to the string sent to the client, and a `redactToolErrors` flag that defaults to true when a custom onError is supplied; the same options are available through createAgentUIStreamResponse and the deprecated result helpers. Without them, provider error text - often including the request body, key hints or internal URLs - can end up in the UI. Log the full error server-side (with `error` parts from result.stream or the onError callback), return a stable generic message plus an error id to the client, and keep server logs as the only place that sees APICallError.responseBody.",
+      "avoid": "Passing the error object through to the client, or setting redactToolErrors: false on a user-facing stream.",
+      "prefer": "`onError: error => { logServer(error); return 'Something went wrong. Reference: ' + id; }`",
+      "checklist": [
+        "Pass an `onError` mapper to toUIMessageStream / createAgentUIStreamResponse.",
+        "Log the real error server-side with a correlation id.",
+        "Return a generic message and the id to the client.",
+        "Leave redactToolErrors at its default for user-facing streams."
+      ],
+      "example": "import { streamText, toUIMessageStream, createUIMessageStreamResponse } from 'ai';\n\nexport async function POST(req: Request) {\n  const { messages } = await req.json();\n  const requestId = crypto.randomUUID();\n\n  const result = streamText({\n    model: 'anthropic/claude-sonnet-5.5',\n    messages,\n  });\n\n  const stream = toUIMessageStream({\n    stream: result.stream,\n    originalMessages: messages,\n    onError: error => {\n      console.error('stream failure', requestId, error);\n      return `Something went wrong. Reference: ${requestId}`;\n    },\n  });\n\n  return createUIMessageStreamResponse({ stream });\n}\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/ui-message-stream/to-ui-message-stream.ts#L21-L53",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-ui/reading-ui-message-streams",
+        "https://ai-sdk.dev/docs/reference/ai-sdk-core/create-agent-ui-stream-response"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-037",
+      "topic": "telemetry-and-middleware",
+      "title": "Register telemetry once at startup - once registered, calls emit telemetry by default",
+      "appliesTo": "Server bootstrap for apps that export AI SDK spans, events or metrics",
+      "severity": "should",
+      "when": "You want observability across all AI SDK calls without passing options to every call site.",
+      "guidance": "AI SDK 7 replaced the per-call tracer wiring with telemetry integrations: `registerTelemetry(...integrations)` stores the integration globally (on globalThis.AI_SDK_TELEMETRY_INTEGRATIONS), and once an integration is registered, supported calls - text and object generation, embeddings, reranking, speech and transcription, streaming and non-streaming - emit telemetry by default. Per-call `telemetry.integrations` takes precedence over the global ones, and `telemetry: { isEnabled: false }` opts a single call out (including tracing-channel events). Registration only affects delivery to global integrations; it does not disable per-call integrations or tracing-channel subscribers.",
+      "avoid": "Passing `experimental_telemetry: { isEnabled: true }` to every call, or registering integrations inside a request handler.",
+      "prefer": "`registerTelemetry(new OpenTelemetry())` in the instrumentation/bootstrap module, plus `telemetry: { isEnabled: false }` on sensitive calls.",
+      "checklist": [
+        "Call registerTelemetry once in the app bootstrap or instrumentation file.",
+        "Opt out explicitly with `telemetry: { isEnabled: false }` on calls that must not be traced.",
+        "Use per-call `telemetry.integrations` when one route needs a different sink.",
+        "Verify that spans appear for streaming as well as non-streaming calls."
+      ],
+      "example": "import { registerTelemetry, generateText } from 'ai';\nimport { OpenTelemetry } from '@ai-sdk/otel';\n\n// Instrumentation/bootstrap module - runs once per process.\nregisterTelemetry(new OpenTelemetry());\n\n// Telemetry is now emitted by default; opt out per call when needed.\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Summarize this ticket.',\n  telemetry: { functionId: 'ticket-summary', recordInputs: false },\n});\n\nawait generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Classify this PII document.',\n  telemetry: { isEnabled: false },\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/telemetry/telemetry-registry.ts#L3-L15",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/telemetry/telemetry-options.ts#L24-L76",
+        "https://ai-sdk.dev/docs/ai-sdk-core/telemetry"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-038",
+      "topic": "telemetry-and-middleware",
+      "title": "Control telemetry payloads with `functionId`, `recordInputs`/`recordOutputs` and explicit context inclusion",
+      "appliesTo": "Calls that handle customer content, plus runtimeContext/toolsContext used in telemetry",
+      "severity": "must",
+      "when": "Prompts or outputs contain personal data, or you need runtime context attributes in spans.",
+      "guidance": "The `telemetry` option (renamed from `experimental_telemetry` in AI SDK 7) carries `functionId` to group telemetry by feature, `recordInputs` and `recordOutputs` (both enabled by default) to control whether prompts and completions are recorded, and `includeRuntimeContext`/`includeToolsContext` maps that must explicitly set a property to true before it appears in telemetry. Because inputs and outputs are recorded by default once telemetry is enabled, any PII-bearing call needs `recordInputs: false` (and usually `recordOutputs: false`) or a call-level opt-out. Keep runtimeContext keys listed in `includeRuntimeContext` so identifiers you want are traced while everything else stays out.",
+      "avoid": "Leaving the defaults on PII prompts, or dumping an entire runtimeContext object into telemetry because it looked convenient.",
+      "prefer": "`telemetry: { functionId: 'ticket-summary', recordInputs: false, recordOutputs: false, includeRuntimeContext: { userId: true } }`.",
+      "checklist": [
+        "Set `functionId` for every telemetry-enabled call path.",
+        "Set recordInputs/recordOutputs to false on calls that touch customer content.",
+        "List only the runtimeContext/toolsContext keys that may be traced.",
+        "Audit exported spans once for unexpected prompt or document text."
+      ],
+      "example": "import { generateText } from 'ai';\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: buildPrompt(record), // contains customer text\n  runtimeContext: { userId: record.userId, internalSecret: 'nope' },\n  telemetry: {\n    functionId: 'claim-summary',\n    recordInputs: false,\n    recordOutputs: false,\n    includeRuntimeContext: { userId: true },\n  },\n});\n\nconsole.log(result.text);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/telemetry/telemetry-options.ts#L28-L67",
+      "sources": [
+        "https://ai-sdk.dev/docs/ai-sdk-core/telemetry",
+        "https://ai-sdk.dev/docs/ai-sdk-core/runtime-and-tool-context"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-039",
+      "topic": "telemetry-and-middleware",
+      "title": "Apply cross-cutting model behaviour with `wrapLanguageModel` and the built-in middleware",
+      "appliesTo": "Model instances shared by many call sites (defaults, reasoning extraction, simulated streaming)",
+      "severity": "should",
+      "when": "You need the same model settings, reasoning extraction or JSON extraction everywhere without repeating options.",
+      "guidance": "wrapLanguageModel({ model, middleware, modelId, providerId }) returns a wrapped LanguageModelV4; the built-in middleware exported from 'ai' are defaultSettingsMiddleware, defaultInstructionsMiddleware, extractReasoningMiddleware, extractJsonMiddleware, simulateStreamingMiddleware, addToolInputExamplesMiddleware, plus defaultEmbeddingSettingsMiddleware and the wrapEmbeddingModel/wrapImageModel/wrapProvider helpers. When an array of middleware is given, the first middleware transforms the input first and the last is wrapped directly around the model, so ordering matters: input-rewriting middleware should come before behaviour that inspects the transformed request. createProviderRegistry accepts the same middleware arrays for every model of every registered provider.",
+      "avoid": "Copying the same providerOptions or JSON-extraction logic into each route, or relying on undocumented middleware ordering.",
+      "prefer": "`wrapLanguageModel({ model, middleware: [defaultSettingsMiddleware({ settings }), extractReasoningMiddleware({ tagName: 'think' })] })` exported from the models module.",
+      "checklist": [
+        "Move repeated model settings into defaultSettingsMiddleware.",
+        "Order middleware so input transforms run before response transforms.",
+        "Export the wrapped model from one module and use it everywhere.",
+        "Override modelId/providerId on the wrapper when telemetry should attribute a different name."
+      ],
+      "example": "import {\n  generateText,\n  wrapLanguageModel,\n  defaultSettingsMiddleware,\n  extractReasoningMiddleware,\n} from 'ai';\n\nconst model = wrapLanguageModel({\n  model: 'anthropic/claude-sonnet-5.5',\n  middleware: [\n    defaultSettingsMiddleware({\n      settings: { temperature: 0.2, providerOptions: { anthropic: { thinking: { type: 'enabled' } } } },\n    }),\n    extractReasoningMiddleware({ tagName: 'think' }),\n  ],\n});\n\nconst result = await generateText({ model, prompt: 'Solve 17 * 24.' });\nconsole.log(result.text);\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/middleware/wrap-language-model.ts#L13-L42",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/middleware/index.ts#L1-L11",
+        "https://ai-sdk.dev/docs/ai-sdk-core/middleware"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-040",
+      "topic": "telemetry-and-middleware",
+      "title": "Write custom middleware with `transformParams`/`wrapGenerate`/`wrapStream` and keep it side-effect free",
+      "appliesTo": "Custom middleware passed to wrapLanguageModel or createProviderRegistry",
+      "severity": "should",
+      "when": "You need to inject or redact prompt content, add headers, or record model calls in a provider-agnostic way.",
+      "guidance": "A LanguageModelMiddleware has three optional hooks: `transformParams({ params, type, model })` to rewrite the request before it is sent, `wrapGenerate({ doGenerate, params, model })` and `wrapStream({ doStream, params, model })` to wrap the provider call, plus `overrideProvider`/`overrideModelId`/`overrideSupportedUrls`. Implement only the hooks you need; wrapGenerate/wrapStream must return the provider result unchanged apart from what you intend to change. Middleware runs for every request through the wrapped model, so it must be pure and fast: no per-request state stored on the middleware object, no unbounded logging of prompt bodies, and no swallowing of provider errors.",
+      "avoid": "Middleware that mutates the shared params object, buffers full streams in memory, or catches provider errors silently.",
+      "prefer": "A small object with `transformParams` for redaction and `wrapGenerate`/`wrapStream` for timing, returning the provider results untouched.",
+      "checklist": [
+        "Implement only transformParams / wrapGenerate / wrapStream as needed.",
+        "Return new objects instead of mutating params or results.",
+        "Never swallow provider errors; rethrow after logging.",
+        "Add a unit test with MockLanguageModelV4 that asserts the transformed params."
+      ],
+      "example": "import { generateText, wrapLanguageModel, type LanguageModelMiddleware } from 'ai';\n\nconst redactEmails: LanguageModelMiddleware = {\n  transformParams: async ({ params }) => ({\n    ...params,\n    prompt: params.prompt.map(message => ({\n      ...message,\n      content:\n        typeof message.content === 'string'\n          ? message.content.replace(/[\\w.]+@[\\w.]+/g, '[email]')\n          : message.content,\n    })),\n  }),\n  wrapGenerate: async ({ doGenerate, params }) => {\n    const started = Date.now();\n    const result = await doGenerate();\n    console.log('generate took', Date.now() - started, 'ms', params.modelId);\n    return result;\n  },\n};\n\nconst model = wrapLanguageModel({ model: 'anthropic/claude-sonnet-5.5', middleware: redactEmails });\nconst result = await generateText({ model, prompt: 'Contact ada@example.com about the invoice.' });\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/types/language-model-middleware.ts#L1-L15",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/middleware/wrap-language-model.ts#L44-L72",
+        "https://ai-sdk.dev/docs/ai-sdk-core/middleware"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-041",
+      "topic": "telemetry-and-middleware",
+      "title": "Migrate OpenTelemetry tracing to `@ai-sdk/otel` - the `tracer` option is gone",
+      "appliesTo": "Apps that wired an OpenTelemetry tracer into AI SDK calls before v7",
+      "severity": "must",
+      "when": "You upgrade from AI SDK 6 and your tracing relied on experimental_telemetry with a tracer instance.",
+      "guidance": "AI SDK 7 moved OpenTelemetry collection out of the core package into `@ai-sdk/otel`, removed the `tracer` property from the telemetry option, and renamed `experimental_telemetry` to `telemetry`. The supported wiring is `registerTelemetry(new OpenTelemetry(options))` from '@ai-sdk/otel' at startup; per-call options are then limited to functionId, recordInputs, recordOutputs, includeRuntimeContext, includeToolsContext, integrations and isEnabled. Because telemetry turns on by default once an integration is registered, an upgrade can suddenly start exporting prompts - pair the code change with a review of recordInputs/recordOutputs defaults.",
+      "avoid": "Passing `experimental_telemetry: { isEnabled: true, tracer }` after the upgrade, or leaving @ai-sdk/otel uninstalled while expecting spans.",
+      "prefer": "`registerTelemetry(new OpenTelemetry({ ... }))` in the instrumentation module and per-call `telemetry: { functionId }`.",
+      "checklist": [
+        "Install @ai-sdk/otel and register the integration once at startup.",
+        "Remove the `tracer` property and rename experimental_telemetry to telemetry.",
+        "Re-check recordInputs/recordOutputs now that telemetry is on by default.",
+        "Confirm span names and attributes in your tracing backend after the upgrade."
+      ],
+      "example": "import { registerTelemetry, generateText } from 'ai';\nimport { OpenTelemetry } from '@ai-sdk/otel';\n\n// Replaces experimental_telemetry: { isEnabled: true, tracer } from AI SDK 6.\nregisterTelemetry(new OpenTelemetry({ agentSpanName: 'functionId' }));\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Draft the incident summary.',\n  telemetry: { functionId: 'incident-summary', recordOutputs: false },\n});\n\nconsole.log(result.text);\n",
+      "exampleLang": "ts",
+      "source": "https://ai-sdk.dev/docs/ai-sdk-core/telemetry",
+      "sources": [
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/telemetry/telemetry-options.ts#L24-L76"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-042",
+      "topic": "v7-migration",
+      "title": "Drop the deprecated option aliases: `onFinish` to `onEnd`, `experimental_telemetry` to `telemetry`, `experimental_include` to `include`",
+      "appliesTo": "generateText, streamText, generateObject, streamObject, embed, embedMany, rerank and ToolLoopAgent options",
+      "severity": "should",
+      "when": "You are upgrading an AI SDK 6 codebase and want the deprecated aliases gone before they are removed in the next major.",
+      "guidance": "AI SDK 7 keeps the old option names as deprecated aliases, so a migration can land in two steps. The renames are mechanical: `onFinish` -> `onEnd`, `onStepFinish` -> `onStepEnd`, `experimental_onStart` -> `onStart`, `experimental_onStepStart` -> `onStepStart`, `experimental_onToolCallStart`/`experimental_onToolCallFinish` -> `onToolExecutionStart`/`onToolExecutionEnd`, `experimental_onLanguageModelCallStart`/`End` -> `onLanguageModelCallStart`/`End`, `experimental_telemetry` -> `telemetry`, `experimental_include` -> `include`, `experimental_repairToolCall` -> `repairToolCall`, `experimental_onEmbedStart`/`Finish` -> `onStart`/`onEnd` and `onRerankFinish` -> `onRerankEnd`. Removing them by codemod in one pass keeps the code compiling and makes the later major upgrade a no-op.",
+      "avoid": "Mixing `onFinish` and `onEnd` in the same repo, which makes it hard to see which callbacks actually run.",
+      "prefer": "One mechanical rename pass over all call sites (optionally with the official codemods) plus a type-check.",
+      "checklist": [
+        "Codemod onFinish/onStepFinish/experimental_on* to onEnd/onStepEnd/onStart/onStepStart.",
+        "Rename experimental_telemetry to telemetry and experimental_include to include.",
+        "Rename experimental_repairToolCall to repairToolCall.",
+        "Run type-check and the test suite after the rename pass."
+      ],
+      "example": "import { streamText } from 'ai';\n\n// AI SDK 6 style: onFinish, experimental_telemetry, experimental_include.\nconst migrated = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'You are terse.',\n  prompt: 'Summarize the changelog.',\n  telemetry: { functionId: 'changelog-summary' },\n  include: { requestBody: false },\n  onStepEnd: ({ stepNumber }) => console.log('step', stepNumber),\n  onEnd: async ({ text }) => { await save(text); },\n  onError: ({ error }) => console.error(error),\n});\n",
+      "exampleLang": "ts",
+      "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text.ts#L338-L355",
+      "sources": [
+        "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/stream-text.ts#L855-L976"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-043",
+      "topic": "v7-migration",
+      "title": "Replace renamed and removed exports: `stepCountIs`, `experimental_generateImage` and friends",
+      "appliesTo": "Import statements from 'ai' in an upgraded codebase",
+      "severity": "must",
+      "when": "Your build fails after upgrading because an import from 'ai' no longer exists or is deprecated.",
+      "guidance": "AI SDK 7 removed several exports outright - experimental_generateImage (use generateImage) and experimental_customProvider (use customProvider) are gone from the ai package - and replaced others with deprecated aliases: stepCountIs -> isStepCount, experimental_generateSpeech -> generateSpeech, experimental_transcribe -> transcribe, Experimental_Agent -> ToolLoopAgent, Experimental_AgentSettings -> ToolLoopAgentSettings, experimental_createProviderRegistry -> createProviderRegistry, experimental_filterActiveTools -> filterActiveTools. Still older names were already removed in AI SDK 5 and never return: convertToCoreMessages, toDataStreamResponse, createDataStream, formatDataStreamPart and the StreamData class. Search the whole repo for the prefix and rename in one pass.",
+      "avoid": "Leaving `experimental_*` imports in the codebase or adding new ones, and importing removed helpers from a shim.",
+      "prefer": "Grep for `experimental_`, `stepCountIs`, `CoreMessage` and `toDataStreamResponse` and rename each hit to its v7 equivalent.",
+      "checklist": [
+        "Grep for `experimental_` imports from 'ai' and rename each to the stable export.",
+        "Replace stepCountIs with isStepCount and Experimental_Agent with ToolLoopAgent.",
+        "Replace generateImage/transcribe/generateSpeech calls that still use the experimental prefix.",
+        "Delete any remaining convertToCoreMessages, CoreMessage, maxSteps or toDataStreamResponse usage."
+      ],
+      "example": "import {\n  generateText,\n  generateImage,\n  customProvider,\n  isStepCount,\n  ToolLoopAgent,\n} from 'ai';\nimport { z } from 'zod';\n\nconst agent = new ToolLoopAgent({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'You are terse.',\n  stopWhen: isStepCount(5),\n  tools: {},\n});\n\nconst { text } = await agent.generate({ prompt: 'hi' });\n\nconst { image } = await generateImage({\n  model: 'openai/gpt-image-1',\n  prompt: 'A lighthouse at dusk',\n});\n\nconst provider = customProvider({\n  languageModels: { fast: 'anthropic/claude-sonnet-5.5' },\n});\n",
+      "exampleLang": "ts",
+      "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/index.ts#L66-L76",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/agent/index.ts#L14-L21"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-044",
+      "topic": "v7-migration",
+      "title": "Re-read results after the v7 shape change: `usage` and tool fields now span all steps",
+      "appliesTo": "Code that reads usage, toolCalls, toolResults, files, sources, reasoning, request or response from generateText/streamText results",
+      "severity": "must",
+      "when": "You upgrade from AI SDK 6 and your telemetry dashboards, billing or UI read result properties.",
+      "guidance": "In AI SDK 7 `usage` on generateText/streamText results is the total across all steps (what `totalUsage` used to be) and `content`, `toolCalls`, `staticToolCalls`, `dynamicToolCalls`, `toolResults`, `staticToolResults`, `dynamicToolResults`, `files`, `sources` and `warnings` are accumulated across every step; use `result.finalStep.usage` / `result.finalStep` for the previous final-step behaviour. The top-level `reasoning`, `reasoningText`, `request`, `response` and `providerMetadata` properties are deprecated in favour of `result.finalStep`, and `LanguageModelUsage` dropped `cachedInputTokens` and `reasoningTokens` in favour of `inputTokenDetails.cacheReadTokens` and `outputTokenDetails.reasoningTokens`. Billing code that silently switches from per-step to total usage will double-count unless it is updated in the same change.",
+      "avoid": "Reading `result.usage` for a single step's tokens, or `usage.cachedInputTokens` / `usage.reasoningTokens` which no longer exist.",
+      "prefer": "`result.usage` for run totals, `result.finalStep.usage` for the last step, and `inputTokenDetails`/`outputTokenDetails` for the breakdown.",
+      "checklist": [
+        "Audit every `result.usage` read and decide total vs `finalStep.usage`.",
+        "Replace cachedInputTokens/reasoningTokens with inputTokenDetails/outputTokenDetails.",
+        "Move reasoningText/request/response/providerMetadata reads to `result.finalStep`.",
+        "Update dashboards and tests that asserted per-step token counts."
+      ],
+      "example": "import { generateText, isStepCount } from 'ai';\n\nconst result = await generateText({\n  model: 'anthropic/claude-sonnet-5.5',\n  prompt: 'Draft, then tighten, the release note.',\n  stopWhen: isStepCount(2),\n});\n\n// Totals across every step.\nconsole.log('total tokens', result.usage.totalTokens);\nconsole.log('cached reads', result.usage.inputTokenDetails.cacheReadTokens);\nconsole.log('reasoning', result.usage.outputTokenDetails.reasoningTokens);\n\n// Final step only.\nconsole.log('last step tokens', result.finalStep.usage.totalTokens);\nconsole.log('last step response', result.finalStep.response.modelId);\nconsole.log('all tool calls', result.toolCalls.map(call => call.toolName));\n",
+      "exampleLang": "ts",
+      "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/types/usage.ts#L10-L68",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/generate-text-result.ts#L53-L167"
+      ]
+    },
+    {
+      "id": "AI-SDK-BP-045",
+      "topic": "v7-migration",
+      "title": "Re-check `prepareStep` carry-forward and stored system prompts when upgrading",
+      "appliesTo": "Multi-step streamText/generateText pipelines and persisted conversations from AI SDK 6",
+      "severity": "must",
+      "when": "Your prepareStep returned instructions or messages, or your database stores prompts containing system messages.",
+      "guidance": "Two behavioural changes bite during the 6.x to 7.0 upgrade. First, instructions returned from prepareStep now carry forward to later steps until prepareStep returns another `instructions` (or the deprecated `system`) override, matching how returned messages behave; in AI SDK 6 an instruction override applied only to the current step. Return `initialInstructions` explicitly for a one-step override, and remember prepareStep receives both `instructions` and `initialInstructions`. Second, system messages inside `prompt` or `messages` are rejected by default with InvalidPromptError, so stored conversations that contain `{ role: 'system' }` must be migrated to the `instructions` option before they can be replayed.",
+      "avoid": "Assuming a prepareStep instruction override is step-local, or replaying v6 chat logs that contain system messages.",
+      "prefer": "`prepareStep: ({ stepNumber, initialInstructions }) => ({ instructions: stepNumber === 0 ? special : initialInstructions })` plus a one-time data migration.",
+      "checklist": [
+        "Review every prepareStep that returns instructions or messages.",
+        "Return initialInstructions when the override must not persist.",
+        "Migrate stored conversations: move role 'system' entries into the instructions option.",
+        "Add a regression test for a two-step run that asserts the second step's instructions."
+      ],
+      "example": "import { streamText } from 'ai';\n\nconst result = streamText({\n  model: 'anthropic/claude-sonnet-5.5',\n  instructions: 'Default behaviour.',\n  prompt: 'Diagnose the failing build.',\n  prepareStep: ({ stepNumber, initialInstructions }) => ({\n    instructions:\n      stepNumber === 0\n        ? 'Use the diagnostic checklist for the first step.'\n        : initialInstructions, // reset to the top-level instructions\n  }),\n});\n\nfor await (const part of result.stream) {\n  if (part.type === 'text-delta') process.stdout.write(part.text);\n}\n",
+      "exampleLang": "ts",
+      "source": "https://ai-sdk.dev/docs/migration-guides/migration-guide-7-0",
+      "sources": [
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/generate-text/prepare-step.ts#L145-L160",
+        "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/prompt/standardize-prompt.ts#L49-L60"
+      ]
+    }
+  ]
+}

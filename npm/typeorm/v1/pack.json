@@ -1,0 +1,1157 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "typeorm",
+  "dependency": "typeorm",
+  "version": "1.1.4",
+  "requires": {},
+  "evidence": [
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/find-methods/repostiory-find-methods.test.ts#L690-L696",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/increment/repository-increment.test.ts#L200-L204",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L385-L403",
+    "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L326-L346"
+  ],
+  "selectors": [
+    {
+      "feature": "removedGlobalFunctions",
+      "kind": "call",
+      "from": "typeorm",
+      "names": [
+        "createConnection",
+        "createConnections",
+        "getConnection",
+        "getConnectionManager",
+        "getConnectionOptions",
+        "getManager",
+        "getSqljsManager",
+        "getRepository",
+        "getTreeRepository",
+        "createQueryBuilder",
+        "getCustomRepository",
+        "getMongoRepository",
+        "getMongoManager"
+      ],
+      "prohibit": {
+        "id": "TYPEORM-002",
+        "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L385-L403",
+        "requirement": "TypeORM 1.0 removed the deprecated global connection/repository helpers; they are no longer exported from the package root.",
+        "fix": "Use the DataSource instance instead: dataSource.getRepository(Entity), dataSource.manager, dataSource.createQueryBuilder(Entity, 'alias')."
+      }
+    },
+    {
+      "feature": "removedContainerHelpers",
+      "kind": "call",
+      "from": "typeorm",
+      "names": [
+        "useContainer",
+        "getFromContainer"
+      ],
+      "prohibit": {
+        "id": "TYPEORM-003",
+        "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L1003-L1010",
+        "requirement": "TypeORM 1.0 removed the built-in IoC container integration (useContainer/getFromContainer).",
+        "fix": "Register the DataSource (or its repositories) in your own DI container and inject them instead of relying on a TypeORM container."
+      }
+    },
+    {
+      "feature": "removedConnectionClasses",
+      "kind": "new",
+      "from": "typeorm",
+      "names": [
+        "Connection",
+        "ConnectionManager",
+        "AbstractRepository",
+        "ConnectionOptionsEnvReader",
+        "LegacyOracleNamingStrategy"
+      ],
+      "prohibit": {
+        "id": "TYPEORM-004",
+        "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L326-L346",
+        "requirement": "TypeORM 1.0 removed the Connection alias, ConnectionManager, AbstractRepository and the legacy env/ORM naming helpers from the package root.",
+        "fix": "Construct a DataSource (new DataSource(options)) and manage instances directly; import legacy naming strategies from @typeorm/legacy-naming-strategies."
+      }
+    },
+    {
+      "feature": "removedDecorators",
+      "kind": "decorator",
+      "from": "typeorm",
+      "names": [
+        "EntityRepository",
+        "RelationCount"
+      ],
+      "prohibit": {
+        "id": "TYPEORM-005",
+        "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L650-L655",
+        "requirement": "@EntityRepository and @RelationCount were removed in TypeORM 1.0.",
+        "fix": "Use dataSource.getRepository(Entity).extend({ ... }) for custom repositories and @VirtualColumn or a subquery for relation counts."
+      }
+    },
+    {
+      "feature": "removedRepositoryMembers",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource.getRepository",
+        "DataSource.manager",
+        "Repository",
+        "EntityManager",
+        "DataSource.getTreeRepository"
+      ],
+      "members": [
+        "findOneById",
+        "findByIds",
+        "exist",
+        "printSql",
+        "loadRelationCountAndMap"
+      ],
+      "prohibit": {
+        "id": "TYPEORM-006",
+        "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L582-L624",
+        "requirement": "findOneById, findByIds, exist(), printSql() and loadRelationCountAndMap() were removed in TypeORM 1.0.",
+        "fix": "Use findOneBy({ id }), findBy({ id: In(ids) }), exists(), getSql()/getQueryAndParameters(), and @VirtualColumn instead."
+      }
+    },
+    {
+      "feature": "repositoryFindOneCriteria",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource.getRepository",
+        "Repository"
+      ],
+      "members": [
+        "findOne"
+      ],
+      "checks": [
+        {
+          "member": "findOne",
+          "argument": 0,
+          "fields": [
+            "where"
+          ],
+          "expect": "present",
+          "objectOnly": true,
+          "rule": {
+            "id": "TYPEORM-007",
+            "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321",
+            "requirement": "Repository.findOne() throws \"You must provide selection conditions in order to find a single row.\" when the options object has no where.",
+            "fix": "Pass selection conditions, for example repository.findOne({ where: { id } }), or use repository.findOneBy({ id }).",
+            "test": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/find-methods/repostiory-find-methods.test.ts#L690-L696"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "managerFindOneCriteria",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource",
+        "EntityManager"
+      ],
+      "members": [
+        "manager.findOne",
+        "findOne"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "where"
+          ],
+          "expect": "present",
+          "objectOnly": true,
+          "rule": {
+            "id": "TYPEORM-008",
+            "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321",
+            "requirement": "EntityManager.findOne() throws \"You must provide selection conditions in order to find a single row.\" when the options object has no where.",
+            "fix": "Pass selection conditions, for example manager.findOne(User, { where: { id } }), or use manager.findOneBy(User, { id }).",
+            "test": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/find-methods/repostiory-find-methods.test.ts#L690-L696"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "repositoryEmptyWriteCriteria",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource.getRepository",
+        "Repository"
+      ],
+      "members": [
+        "update",
+        "delete",
+        "increment",
+        "decrement"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "nonEmpty": true,
+              "allowMissing": true
+            },
+            {
+              "kind": "number",
+              "allowMissing": true
+            },
+            {
+              "kind": "nonEmptyString",
+              "allowMissing": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true,
+              "allowMissing": true
+            }
+          ]
+        },
+        "rule": {
+          "id": "TYPEORM-009",
+          "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848",
+          "requirement": "Repository.update()/delete()/increment()/decrement() throw \"Empty criteria(s) are not allowed for the <method> method.\" for an empty criteria object.",
+          "fix": "Pass a non-empty criteria object or a primitive/array of ids, for example repository.update({ id }, { title }).",
+          "test": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/increment/repository-increment.test.ts#L200-L204"
+        }
+      }
+    },
+    {
+      "feature": "managerEmptyWriteCriteria",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource",
+        "EntityManager"
+      ],
+      "members": [
+        "manager.update",
+        "manager.delete",
+        "manager.increment",
+        "manager.decrement",
+        "update",
+        "delete",
+        "increment",
+        "decrement"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "nonEmpty": true,
+              "allowMissing": true
+            },
+            {
+              "kind": "number",
+              "allowMissing": true
+            },
+            {
+              "kind": "nonEmptyString",
+              "allowMissing": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true,
+              "allowMissing": true
+            }
+          ]
+        },
+        "rule": {
+          "id": "TYPEORM-010",
+          "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848",
+          "requirement": "EntityManager.update()/delete()/increment()/decrement() throw \"Empty criteria(s) are not allowed for the <method> method.\" for an empty criteria object.",
+          "fix": "Pass a non-empty criteria object or a primitive/array of ids, for example manager.update(Post, { id }, { title }).",
+          "test": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/increment/repository-increment.test.ts#L200-L204"
+        }
+      }
+    },
+    {
+      "feature": "dataSourceQueryInterpolation",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource"
+      ],
+      "members": [
+        "query",
+        "manager.query"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
+        "rule": {
+          "id": "TYPEORM-011",
+          "advisory": true,
+          "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535",
+          "requirement": "DataSource.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.",
+          "fix": "Use parameters: dataSource.query('SELECT * FROM users WHERE id = $1', [id]), or express the query with the query builder."
+        }
+      }
+    },
+    {
+      "feature": "queryRunnerQueryInterpolation",
+      "kind": "instance",
+      "from": "typeorm",
+      "names": [
+        "DataSource.createQueryRunner"
+      ],
+      "members": [
+        "query"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
+        "rule": {
+          "id": "TYPEORM-012",
+          "advisory": true,
+          "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131",
+          "requirement": "QueryRunner.query() forwards the SQL text to the driver verbatim, so interpolated runtime values bypass parameter binding.",
+          "fix": "Pass parameters as the second argument: queryRunner.query('SELECT 1 FROM t WHERE id = $1', [id])."
+        }
+      }
+    },
+    {
+      "feature": "dataSourceOptions",
+      "kind": "new",
+      "from": "typeorm",
+      "names": [
+        "DataSource"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TYPEORM-013",
+          "advisory": true,
+          "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155",
+          "requirement": "new DataSource() reads options.logger and the driver type synchronously, so constructing it without an options object throws.",
+          "fix": "Pass the data source options, for example new DataSource({ type: 'postgres', url: process.env.DATABASE_URL })."
+        }
+      }
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "typeorm",
+      "receivers": [
+        "DataSource"
+      ],
+      "methods": [
+        "query"
+      ]
+    },
+    {
+      "from": "typeorm",
+      "receivers": [
+        "DataSource"
+      ],
+      "chains": [
+        "createQueryRunner"
+      ],
+      "methods": [
+        "query"
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^20.19.0 || ^22.13.0 || >=24.11.0",
+          "rule": {
+            "id": "TYPEORM-001",
+            "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of typeorm.",
+            "fix": "Set engines.node to a range inside ^20.19.0 || ^22.13.0 || >=24.11.0, or select a typeorm release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "TYPEORM-BP-001",
+      "topic": "core",
+      "title": "Keep one DataSource per database and manage its lifecycle explicitly",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Wiring TypeORM into an application or server process",
+      "guidance": "A DataSource owns the driver, the connection pool and the metadata for one database. Construct it once at startup, call await dataSource.initialize() before the first query, and await dataSource.destroy() on shutdown. TypeORM 1.x removed ConnectionManager and named connections, so multiple databases are multiple DataSource instances that your own code registers and disposes.",
+      "avoid": "new DataSource(options) inside a request handler or a per-service helper",
+      "prefer": "One module-level DataSource initialized at boot and destroyed on SIGTERM",
+      "checklist": [
+        "One DataSource per physical database",
+        "initialize() is awaited before the first query",
+        "destroy() is awaited in the shutdown path",
+        "Tests create and destroy their own DataSource"
+      ],
+      "example": "export const appDataSource = new DataSource({\n  type: 'postgres',\n  url: process.env.DATABASE_URL,\n  entities: [User, Post],\n})\nawait appDataSource.initialize()",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/data-source/data-source.md"
+    },
+    {
+      "id": "TYPEORM-BP-002",
+      "topic": "core",
+      "title": "Run the @typeorm/codemod before upgrading 0.3 code to 1.x",
+      "appliesTo": "Projects migrating from 0.3.x",
+      "severity": "must",
+      "when": "Upgrading a codebase from TypeORM 0.3 to 1.x",
+      "guidance": "TypeORM 1.0 removed Connection, createConnection, getRepository, createQueryBuilder, findOneById, findByIds, exist(), the container helpers and the string-based find options. The official @typeorm/codemod rewrites imports, accessor chains and find options in place, leaving TODO comments for the parts it cannot automate. Run it with --dry first, review every TODO, and keep the 0.3->1.0 upgrading guide open as the reference.",
+      "avoid": "Hand-editing hundreds of call sites from memory",
+      "prefer": "npx @typeorm/codemod v1 src/ then review the remaining TODOs",
+      "checklist": [
+        "Codemod runs in dry mode first and the diff is reviewed",
+        "Every TODO comment it leaves is resolved by hand",
+        "Legacy naming strategy users add @typeorm/legacy-naming-strategies"
+      ],
+      "example": "npx @typeorm/codemod v1 src/\n# preview without writing\nnpx @typeorm/codemod v1 src/ --dry",
+      "exampleLang": "bash",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L9-L19"
+    },
+    {
+      "id": "TYPEORM-BP-003",
+      "topic": "core",
+      "title": "Run TypeORM 1.1 on a Node.js release inside its published engines range",
+      "appliesTo": "Node.js runtime",
+      "severity": "must",
+      "when": "Choosing the runtime for a service that depends on typeorm 1.1",
+      "guidance": "typeorm 1.1.4 declares engines.node ^20.19.0 || ^22.13.0 || >=24.11.0 and targets ES2023. The gaps matter: Node 22.0-22.12 and Node 21 are outside the range, so a container pinned to an old 22.x minor is not supported even though 22 is allowed. Pin package.json engines and the container image to the same supported version.",
+      "avoid": "Deploying on Node 20.11 or Node 22.5 because 20 and 22 are 'supported'",
+      "prefer": "engines.node ^20.19.0 || ^22.13.0 || >=24.11.0 plus a matching base image",
+      "checklist": [
+        "engines.node matches one of the published ranges",
+        "CI and container images use the same Node.js version",
+        "The build target is ES2023 or newer"
+      ],
+      "example": "{\n  \"engines\": { \"node\": \"^20.19.0 || ^22.13.0 || >=24.11.0\" }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201"
+    },
+    {
+      "id": "TYPEORM-BP-004",
+      "topic": "core",
+      "title": "Register entities explicitly in the DataSource options",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Configuring entities for a production DataSource",
+      "guidance": "Entity discovery by glob is convenient in development and fragile in production: bundles relocate files, and a glob that matches nothing produces an empty metadata set instead of an error. Import the entity classes and list them in the entities array so the metadata is built the same way in tests, local runs and the deployed build.",
+      "avoid": "entities: ['src/**/*.entity.ts'] in a bundled production build",
+      "prefer": "entities: [User, Post, Profile] imported from the entity modules",
+      "checklist": [
+        "Entities are imported and listed, not globbed, in production configs",
+        "Tests build metadata from the same entity list",
+        "A missing entity fails at boot instead of at the first query"
+      ],
+      "example": "export const appDataSource = new DataSource({\n  type: 'postgres',\n  url: process.env.DATABASE_URL,\n  entities: [User, Post, Profile],\n  migrations: [InitialSchema1700000000000],\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/data-source/data-source-options.md"
+    },
+    {
+      "id": "TYPEORM-BP-005",
+      "topic": "core",
+      "title": "Express the null and undefined policy once in the DataSource options",
+      "appliesTo": "TypeORM 1.x",
+      "severity": "must",
+      "when": "Queries pass user-supplied filters that may contain null or undefined",
+      "guidance": "In TypeORM 1.x the default invalidWhereValuesBehavior is throw for both null and undefined: findBy({ id: undefined }) and find({ where: { text: null } }) raise instead of silently returning every row. Decide the policy once — throw for strictness, or set ignore for the legacy behaviour — and make callers use IsNull()/Not(IsNull()) when they really mean NULL. The setting guards find APIs, repository/manager mutations and queryBuilder.setFindOptions(), not raw .where() strings.",
+      "avoid": "Passing request filters straight into find options and hoping undefined is skipped",
+      "prefer": "Explicit IsNull()/Not(IsNull()) predicates plus an explicit invalidWhereValuesBehavior policy",
+      "checklist": [
+        "The policy is set once in DataSource options and documented",
+        "Callers use IsNull()/Not(IsNull()) for NULL comparisons",
+        "Query-builder .where() strings that pass null are reviewed separately"
+      ],
+      "example": "// strict default: this throws at runtime\nawait repo.find({ where: { text: undefined } })\n\n// explicit NULL match\nawait repo.find({ where: { text: IsNull() } })",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L428-L452"
+    },
+    {
+      "id": "TYPEORM-BP-006",
+      "topic": "datasource-and-connections",
+      "title": "Drive the driver through an existing pool instead of one connection per request",
+      "appliesTo": "MySQL, PostgreSQL, MariaDB",
+      "severity": "must",
+      "when": "Configuring connection options for a service",
+      "guidance": "TypeORM's mysql/postgres/better-sqlite3 drivers accept a pre-built pool or database object. Passing one keeps pool sizing, TLS, statement timeouts and metrics in a single place owned by your infrastructure code, and avoids TypeORM opening a second pool next to yours. Configure poolSize/extra on the pool, not in two places.",
+      "avoid": "Letting TypeORM create a pool while the HTTP client layer creates another one",
+      "prefer": "Pass driver/extra options once, or hand TypeORM a pool you already own",
+      "checklist": [
+        "Exactly one pool per database exists at runtime",
+        "Pool size, timeouts and TLS are configured in one place",
+        "Connection exhaustion is measurable from pool metrics"
+      ],
+      "example": "export const appDataSource = new DataSource({\n  type: 'mysql',\n  poolSize: 10,\n  connectTimeout: 5000,\n  url: process.env.DATABASE_URL,\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/drivers/mysql.md"
+    },
+    {
+      "id": "TYPEORM-BP-007",
+      "topic": "datasource-and-connections",
+      "title": "Enable synchronize only for throwaway development databases",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Configuring a DataSource for any shared environment",
+      "guidance": "synchronize: true makes TypeORM diff your entities against the schema and issue DDL on boot, which can drop columns and indexes on a shared database. Keep it true at most in tests or a local SQLite file, and manage every shared schema with migrations (migrationsRun or the CLI) so a deploy cannot silently rewrite tables.",
+      "avoid": "synchronize: true in a DataSource that connects to staging or production",
+      "prefer": "synchronize: false everywhere shared, with migrations applied in the deploy step",
+      "checklist": [
+        "synchronize is false outside local/test environments",
+        "Schema changes ship as migrations",
+        "Codemod for loadRelationCountAndMap was applied (it was removed)"
+      ],
+      "example": "new DataSource({\n  type: 'better-sqlite3',\n  database: ':memory:',\n  synchronize: true, // tests only\n  entities: [User, Post],\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/help/faq.md"
+    },
+    {
+      "id": "TYPEORM-BP-008",
+      "topic": "datasource-and-connections",
+      "title": "Read connection settings from the environment in one config module",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Building DataSource options for several environments",
+      "guidance": "TypeORM 1.0 removed the TYPEORM_* environment reader and ormconfig.env support, so the configuration is yours. Export a typed options object from one config module that reads process.env (validation included), and import it from the app, the migrations CLI and tests. One module means one source of truth for type, url and pool settings.",
+      "avoid": "Scattered process.env reads and ormconfig.env files that no longer load",
+      "prefer": "A typed buildDataSourceOptions(env) module reused by app, CLI and tests",
+      "checklist": [
+        "Options are built in one module from validated env values",
+        "The CLI and the application use the same options builder",
+        "Secrets are never committed in ormconfig files"
+      ],
+      "example": "export function options(env = process.env): DataSourceOptions {\n  return {\n    type: 'postgres',\n    url: env.DATABASE_URL,\n    entities: [User, Post],\n    migrations: [InitialSchema1700000000000],\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L411-L424"
+    },
+    {
+      "id": "TYPEORM-BP-009",
+      "topic": "datasource-and-connections",
+      "title": "Check isInitialized before using a DataSource in jobs and scripts",
+      "appliesTo": "Workers, CLI scripts, serverless handlers",
+      "severity": "should",
+      "when": "Code runs outside the request path that initialized the DataSource",
+      "guidance": "dataSource.isInitialized replaces the removed connection.isConnected. A script, cron worker or serverless cold start that queries before initialize() fails with a not-connected error. Guard the entry point or wrap initialization in a promise that is awaited once and reused, so parallel cold starts cannot initialize the same instance twice.",
+      "avoid": "Querying a DataSource that only the HTTP bootstrap initialized",
+      "prefer": "An ensureInitialized() helper awaited by every entry point",
+      "checklist": [
+        "Every entry point awaits initialization",
+        "isInitialized is checked in long-lived workers",
+        "A second initialize() call cannot happen concurrently"
+      ],
+      "example": "let ready: Promise<void> | undefined\nexport function ensureInitialized() {\n  if (appDataSource.isInitialized) return Promise.resolve()\n  ready ??= appDataSource.initialize().then(() => undefined)\n  return ready\n}",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/data-source/data-source-api.md"
+    },
+    {
+      "id": "TYPEORM-BP-010",
+      "topic": "datasource-and-connections",
+      "title": "Observe connections and queries through a custom Logger",
+      "appliesTo": "All drivers",
+      "severity": "info",
+      "when": "Adding query logging or slow-query detection",
+      "guidance": "The logger option accepts a custom Logger implementation or the built-in names. A custom logger receives the query, the parameters and the execution time, which is what slow-query metrics need. Keep 'query' logging off in production unless you redact parameters, because TypeORM passes them to logQuerySlow/logQuery as plain values.",
+      "avoid": "logging: 'all' in production with parameter values in the log stream",
+      "prefer": "A custom logger that records duration and redacts parameters outside development",
+      "checklist": [
+        "Query logging is environment-gated",
+        "Parameters are redacted before leaving the process",
+        "Slow queries are reported with duration and statement shape"
+      ],
+      "example": "new DataSource({\n  type: 'postgres',\n  url: process.env.DATABASE_URL,\n  logging: ['error', 'warn'],\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/logging.md"
+    },
+    {
+      "id": "TYPEORM-BP-011",
+      "topic": "entities-and-relations",
+      "title": "Declare the primary key and its generation strategy explicitly",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Defining an entity",
+      "guidance": "Every entity needs a @PrimaryGeneratedColumn (or @PrimaryColumn for application-assigned ids). TypeORM infers the column type from the decorator and the driver, and a missing primary key makes repository.save() unable to decide between insert and update. Use the driver-native generation strategy (identity, uuid, or a generated id) so migrations and the runtime agree.",
+      "avoid": "Entities without a primary key, or ids generated in application code with @PrimaryColumn",
+      "prefer": "@PrimaryGeneratedColumn('uuid') or @PrimaryGeneratedColumn() with the driver default",
+      "checklist": [
+        "Every entity has exactly one primary key declaration",
+        "The generation strategy matches the migration",
+        "Composite keys use @PrimaryColumn on each column"
+      ],
+      "example": "@Entity('user')\nexport class User {\n  @PrimaryGeneratedColumn('uuid')\n  id: string\n\n  @Column()\n  email: string\n}",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/entity/entities.md"
+    },
+    {
+      "id": "TYPEORM-BP-012",
+      "topic": "entities-and-relations",
+      "title": "Mark nullable columns with the type and keep strict property initialization honest",
+      "appliesTo": "TypeScript strict mode",
+      "severity": "should",
+      "when": "A column can store NULL or is filled by the database",
+      "guidance": "The nullable column option must match the TypeScript type: a nullable column is T | null, a database-defaulted column is @Column({ default: ... }) and can be typed T with a definite assignment. Mismatches are the most common source of 'undefined is not assignable' workarounds and of queries that compare a column against undefined. Use @Column({ select: false }) for secrets so they are opt-in on read.",
+      "avoid": "Declaring nullable: true while typing the property as string and passing '' placeholders",
+      "prefer": "Column options, TypeScript nullability and the migration all saying the same thing",
+      "checklist": [
+        "nullable: true columns are typed T | null",
+        "Columns with defaults are typed non-optional with a default value",
+        "Sensitive columns use select: false"
+      ],
+      "example": "@Column({ type: 'varchar', nullable: true })\nmiddleName: string | null\n\n@Column({ select: false })\npasswordHash: string",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/entity/entities.md"
+    },
+    {
+      "id": "TYPEORM-BP-013",
+      "topic": "entities-and-relations",
+      "title": "Choose eager or lazy loading deliberately and default to neither",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Defining relations between entities",
+      "guidance": "eager: true makes every find() of the entity join the relation, which is convenient for a small lookup table and expensive for a wide graph. lazy: true returns Promises and requires awaiting each access, which hides N+1 queries. Leaving both off and loading relations explicitly in the query that needs them keeps the cost visible at the call site.",
+      "avoid": "eager: true on a relation that most queries never use",
+      "prefer": "Explicit relations: { profile: true } in find options or join in the query builder",
+      "checklist": [
+        "eager is limited to small, always-needed lookups",
+        "lazy relations are awaited everywhere they are read",
+        "API responses select only the relations they serialize"
+      ],
+      "example": "const user = await repo.findOne({\n  where: { id },\n  relations: { profile: true },\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/relations/eager-and-lazy-relations.md"
+    },
+    {
+      "id": "TYPEORM-BP-014",
+      "topic": "entities-and-relations",
+      "title": "Set onDelete and cascade policies that match the data model",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Defining a ManyToOne, OneToMany, OneToOne or ManyToMany relation",
+      "guidance": "Cascade options decide what TypeORM does in memory on save()/remove(); onDelete decides what the database does when a referenced row is deleted. Leaving both at their defaults means a delete fails with a foreign-key error or orphans rows depending on the driver. Choose the policy per relation (CASCADE for owned children, SET NULL for optional links, RESTRICT for references) and mirror it in the migration.",
+      "avoid": "Relying on database defaults after TypeORM created the foreign key",
+      "prefer": "Explicit onDelete plus cascade only where the parent owns the child",
+      "checklist": [
+        "Every relation states its onDelete behaviour",
+        "Cascade is limited to owned children",
+        "The migration declares the same foreign-key action"
+      ],
+      "example": "@ManyToOne(() => User, (user) => user.posts, { onDelete: 'CASCADE' })\nowner: User",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/relations/relations.md"
+    },
+    {
+      "id": "TYPEORM-BP-015",
+      "topic": "entities-and-relations",
+      "title": "Load the relation before remove() when orphanedRowAction is nullify",
+      "appliesTo": "TypeORM 1.x relation persistence",
+      "severity": "should",
+      "when": "Removing a parent that has orphanable children",
+      "guidance": "In TypeORM 1.x orphanedRowAction: 'nullify' with a non-nullable foreign key deletes orphaned children instead of failing on the constraint. TypeORM only traverses relation values that are already loaded on the instance, so a parent fetched without relations removes nothing. Load the relation before remove()/save(), or set orphanedRowAction: 'disable' if you want the old throwing behaviour.",
+      "avoid": "manager.remove(parent) on a parent whose children relation was never loaded",
+      "prefer": "Load the relation in the find call before mutating the parent",
+      "checklist": [
+        "The relation is loaded before remove()/save()",
+        "orphanedRowAction is explicit on relations with non-nullable FKs",
+        "Tests assert the child rows after the parent is removed"
+      ],
+      "example": "const parent = await manager.findOne(Parent, { where: { id }, relations: { children: true } })\nawait manager.remove(parent)",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L490-L506"
+    },
+    {
+      "id": "TYPEORM-BP-016",
+      "topic": "queries-and-querybuilder",
+      "title": "Always pass where criteria to findOne()",
+      "appliesTo": "Repository, EntityManager, TreeRepository",
+      "severity": "must",
+      "when": "Fetching a single entity",
+      "guidance": "findOne() requires selection conditions: without options.where TypeORM throws 'You must provide selection conditions in order to find a single row.'. For an id lookup prefer findOneBy({ id }), which makes the criteria explicit and cannot be forgotten. If you genuinely need any row, say so with an explicit orderBy and a where clause you can defend in review.",
+      "avoid": "repository.findOne({ order: { id: 'ASC' } }) without a where clause",
+      "prefer": "repository.findOneBy({ id }) or findOne({ where: { id } })",
+      "checklist": [
+        "Every findOne call passes where or uses findOneBy",
+        "queryBuilder.getOne() paths build a where clause",
+        "Tests cover the not-found branch returning null"
+      ],
+      "example": "const user = await repo.findOneBy({ id })\nif (!user) throw new NotFoundError('user')",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1310-L1321"
+    },
+    {
+      "id": "TYPEORM-BP-017",
+      "topic": "queries-and-querybuilder",
+      "title": "Use find options for reads and the query builder for everything else",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Deciding how to express a query",
+      "guidance": "Find options (where, relations, select, order, take/skip) cover single-entity reads and keep the criteria typed. Once the query needs a join with a condition, an aggregate, a subquery or locking on a joined table, switch to the query builder: find options only express LEFT JOIN and nested relations, and mixing the two styles in one feature makes the generated SQL harder to reason about.",
+      "avoid": "Forcing an inner join, aggregate or FOR UPDATE into find options",
+      "prefer": "findOneBy/find for simple reads; createQueryBuilder for joins, aggregates and locks",
+      "checklist": [
+        "Simple reads use find options",
+        "Joins with conditions use the query builder",
+        "Each repository method chooses one style consistently"
+      ],
+      "example": "const rows = await repo\n  .createQueryBuilder('post')\n  .innerJoinAndSelect('post.categories', 'category')\n  .where('post.published = :published', { published: true })\n  .getMany()",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/query-builder/select-query-builder.md"
+    },
+    {
+      "id": "TYPEORM-BP-018",
+      "topic": "queries-and-querybuilder",
+      "title": "Select only the columns a response needs",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A query feeds an API response or a projection",
+      "guidance": "select: { id: true, name: true } (the object form — the string-array form was removed in 1.0) keeps wide tables and select: false columns out of the result. In the query builder the equivalent is .select(['post.id', 'post.title']). Fewer columns means smaller rows, a chance to use a covering index, and entity types that cannot silently include a column you did not intend to expose.",
+      "avoid": "Loading whole entities and mapping down in the controller",
+      "prefer": "Object-form select in find options or explicit .select() in the query builder",
+      "checklist": [
+        "API reads do not select select:false columns",
+        "Adding a column does not widen existing responses",
+        "Projections are typed with Pick<> or a DTO"
+      ],
+      "example": "const rows = await repo.find({\n  select: { id: true, name: true },\n  where: { active: true },\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/working-with-entity-manager/find-options.md"
+    },
+    {
+      "id": "TYPEORM-BP-019",
+      "topic": "queries-and-querybuilder",
+      "title": "Paginate with take/skip and a deterministic order",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Returning a page of rows",
+      "guidance": "take/skip translates to a LIMIT/OFFSET for a single entity query, while skip/take on a join query paginates in memory. Always add an ORDER BY on a unique or indexed column so pages are stable between requests, and prefer keyset pagination (where id < :lastId order by id desc) for large offsets.",
+      "avoid": "Paging without an ORDER BY, or offset paging over a joined query",
+      "prefer": "find({ take, skip, order: { id: 'DESC' } }) or keyset pagination",
+      "checklist": [
+        "Every paginated query has a stable ORDER BY",
+        "Large offsets are replaced with keyset pagination",
+        "Page size is capped by the caller's contract"
+      ],
+      "example": "const page = await repo.find({\n  take: 50,\n  skip: offset,\n  order: { createdAt: 'DESC', id: 'DESC' },\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/performance-optimization/pagination.md"
+    },
+    {
+      "id": "TYPEORM-BP-020",
+      "topic": "queries-and-querybuilder",
+      "title": "Use exists() and countBy() instead of loading rows to answer a boolean",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Checking whether a row exists or how many rows match",
+      "guidance": "exist() was renamed exists() in 1.0. exists() issues a small query and returns a boolean; countBy/count return the number of matching rows. Loading entities with getMany() and then checking .length transfers every row for a single bit of information and, on a large table, turns a fast query into a slow one.",
+      "avoid": "const rows = await repo.find({ where }); if (rows.length > 0) ...",
+      "prefer": "await repo.exists({ where }) or await repo.countBy({ ... })",
+      "checklist": [
+        "Boolean checks use exists()",
+        "Counts use count/countBy",
+        "No code path counts rows by loading them"
+      ],
+      "example": "if (await repo.exists({ where: { email } })) {\n  throw new ConflictError('email taken')\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/repository/Repository.ts#L530-L545"
+    },
+    {
+      "id": "TYPEORM-BP-021",
+      "topic": "transactions-and-locking",
+      "title": "Run transactions through dataSource.transaction() or a query runner",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Several statements must succeed or fail together",
+      "guidance": "dataSource.transaction(async (manager) => ...) begins a transaction, hands you a transactional EntityManager, commits when the callback resolves and rolls back when it throws. The callback parameter is the only manager bound to that connection; the repositories you want inside must be obtained from it (manager.getRepository(Entity)), not from the global dataSource.",
+      "avoid": "Calling dataSource.getRepository(...) inside a transaction callback",
+      "prefer": "Use the manager passed to the callback for every statement in the unit of work",
+      "checklist": [
+        "Transaction bodies use the manager argument",
+        "Errors propagate out of the callback so the transaction rolls back",
+        "No repository captured outside the callback is used inside it"
+      ],
+      "example": "await dataSource.transaction(async (manager) => {\n  const user = await manager.save(User, { email })\n  await manager.save(Post, { title, author: user })\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/transactions.md"
+    },
+    {
+      "id": "TYPEORM-BP-022",
+      "topic": "transactions-and-locking",
+      "title": "Release every query runner you create",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Using createQueryRunner() directly",
+      "guidance": "createQueryRunner() checks out a connection from the pool. You are responsible for connect(), startTransaction(), commitTransaction()/rollbackTransaction() and then release() — in a finally block. A runner that is never released holds a connection until the pool is exhausted, and TypeORM throws QueryRunnerProviderAlreadyReleasedError if it is used afterwards.",
+      "avoid": "Returning from a function that created a query runner without release()",
+      "prefer": "A try/finally around the runner that always releases it",
+      "checklist": [
+        "Every createQueryRunner has a matching release()",
+        "release() runs in finally",
+        "No statement uses the runner after release()"
+      ],
+      "example": "const qr = dataSource.createQueryRunner()\nawait qr.connect()\nawait qr.startTransaction()\ntry {\n  await qr.manager.save(User, { email })\n  await qr.commitTransaction()\n} catch (err) {\n  await qr.rollbackTransaction()\n  throw err\n} finally {\n  await qr.release()\n}",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/query-runner.md"
+    },
+    {
+      "id": "TYPEORM-BP-023",
+      "topic": "transactions-and-locking",
+      "title": "Choose the lock mode that matches the read pattern",
+      "appliesTo": "PostgreSQL, MySQL, MariaDB, MSSQL, Oracle",
+      "severity": "should",
+      "when": "A transaction must prevent concurrent writers",
+      "guidance": "setLock('pessimistic_write') emits SELECT ... FOR UPDATE and blocks other writers until commit; pessimistic_read allows shared locks; optimistic locking uses a @VersionColumn and fails on concurrent update. The deprecated pessimistic_partial_write and pessimistic_write_or_fail modes were removed — use pessimistic_write with setOnLocked('skip_locked' | 'nowait'). Rows locked in PostgreSQL are only returned from the main table, so locking joined tables needs a query builder with inner joins.",
+      "avoid": "pessimistic_partial_write / pessimistic_write_or_fail mode names that no longer exist",
+      "prefer": "setLock('pessimistic_write').setOnLocked('skip_locked') or an optimistic @VersionColumn",
+      "checklist": [
+        "Lock mode matches the concurrency requirement",
+        "Deprecated lock mode names are replaced",
+        "Locking a joined table uses innerJoinAndSelect in the query builder"
+      ],
+      "example": "await dataSource\n  .createQueryBuilder(Post, 'post')\n  .setLock('pessimistic_write')\n  .setOnLocked('skip_locked')\n  .where('post.id = :id', { id })\n  .getOne()",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L939-L971"
+    },
+    {
+      "id": "TYPEORM-BP-024",
+      "topic": "transactions-and-locking",
+      "title": "Never pass empty criteria to update, delete, increment or decrement",
+      "appliesTo": "Repository and EntityManager",
+      "severity": "must",
+      "when": "Writing a bulk mutation",
+      "guidance": "Repository/EntityManager update(), delete(), increment() and decrement() throw 'Empty criteria(s) are not allowed for the <method> method.' when the criteria resolves to an empty object, so a mutation can never accidentally run unfiltered. Build the criteria object only from values you actually have and return a 400 when nothing is set, instead of passing {} through.",
+      "avoid": "repository.update({}, { title }) built from an empty request body",
+      "prefer": "A validated non-empty criteria object, or the query builder when the filter is dynamic",
+      "checklist": [
+        "Bulk mutations validate their criteria before calling the manager",
+        "Empty request filters are rejected at the edge",
+        "Dynamic filters use the query builder, not empty criteria objects"
+      ],
+      "example": "const criteria = pickDefined({ id, email })\nif (Object.keys(criteria).length === 0) throw new BadRequestError('criteria')\nawait repo.update(criteria, { active: true })",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L843-L848"
+    },
+    {
+      "id": "TYPEORM-BP-025",
+      "topic": "transactions-and-locking",
+      "title": "Keep transactions short and free of network calls",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A transaction callback performs more than database work",
+      "guidance": "A transaction holds a pooled connection, row locks and — under pessimistic locking — the rows it read. Doing HTTP calls, file I/O or waiting for user input inside the callback keeps those locks while the network is slow. Do the external work before or after the transaction and pass the results in.",
+      "avoid": "await fetch(...) inside dataSource.transaction(async (manager) => ...)",
+      "prefer": "External calls before the transaction, database writes inside it",
+      "checklist": [
+        "No network or filesystem calls inside transaction callbacks",
+        "Lock hold time is bounded by a timeout",
+        "Long-running jobs batch their work into small transactions"
+      ],
+      "example": "const price = await fetchPrice(sku) // outside the transaction\nawait dataSource.transaction(async (manager) => {\n  await manager.update(Order, { id }, { price })\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/transactions.md"
+    },
+    {
+      "id": "TYPEORM-BP-026",
+      "topic": "migrations-and-schema",
+      "title": "Generate migrations from the entity diff and review the SQL",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "An entity changes in a way that affects the schema",
+      "guidance": "TypeORM can diff entity metadata against the database and emit a timestamped MigrationInterface. The diff is a starting point: it can choose DROP+ADD for a rename, reorder indexes or miss data backfills. Review the generated up()/down(), fix destructive steps, and add a recode step when a column changes type or name.",
+      "avoid": "Letting the generated migration drop a column that should be renamed",
+      "prefer": "Generated migration reviewed and edited with explicit data steps",
+      "checklist": [
+        "Generated migrations are reviewed before commit",
+        "Renames are written as ALTER + backfill, not DROP + ADD",
+        "down() actually reverses up()"
+      ],
+      "example": "export class AddUserEmail1700000000000 implements MigrationInterface {\n  async up(q: QueryRunner) {\n    await q.query('ALTER TABLE \"user\" ADD COLUMN \"email\" varchar')\n  }\n  async down(q: QueryRunner) {\n    await q.query('ALTER TABLE \"user\" DROP COLUMN \"email\"')\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/migrations/generating.md"
+    },
+    {
+      "id": "TYPEORM-BP-027",
+      "topic": "migrations-and-schema",
+      "title": "Apply migrations in a deploy step, not on every process start",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Deploying a version that ships migrations",
+      "guidance": "migrationsRun: true makes every instance of the application try to migrate at boot; concurrent instances race for the same migration table. Run the migrations CLI (or migrationsRun on a single migration job) as its own deploy step, then start the application. Keep the migration transactions enabled for drivers that support transactional DDL so a failed migration leaves no half-applied schema.",
+      "avoid": "migrationsRun: true with several replicas starting at once",
+      "prefer": "A dedicated migrate step using the same DataSource options module",
+      "checklist": [
+        "Migrations run once per deploy, before the app starts",
+        "The CLI and the app share one options module",
+        "A failed migration stops the deploy"
+      ],
+      "example": "npm run typeorm -- migration:run -d dist/data-source.js\nnpm run start",
+      "exampleLang": "bash",
+      "source": "https://typeorm.io/docs/migrations/executing.md"
+    },
+    {
+      "id": "TYPEORM-BP-028",
+      "topic": "migrations-and-schema",
+      "title": "Never edit an executed migration; add a new one",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Fixing a migration that already ran in any shared environment",
+      "guidance": "The migrations table records which classes ran. Editing an executed migration leaves environments that already applied the old version permanently different from fresh databases, and TypeORM will not re-run it. Treat migrations as append-only: a correction is a new migration with a later timestamp, and a destructive fix is guarded by an existence check where the driver allows it.",
+      "avoid": "Editing an applied migration to 'fix a typo' in the column type",
+      "prefer": "A new timestamped migration that alters what the old one created",
+      "checklist": [
+        "Executed migrations are immutable",
+        "Corrections ship as new migrations",
+        "Fresh-database and upgraded-database schemas are compared in CI"
+      ],
+      "example": "export class FixUserEmailLength1700000001000 implements MigrationInterface {\n  async up(q: QueryRunner) {\n    await q.query('ALTER TABLE \"user\" ALTER COLUMN \"email\" TYPE varchar(320)')\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/migrations/creating.md"
+    },
+    {
+      "id": "TYPEORM-BP-029",
+      "topic": "migrations-and-schema",
+      "title": "Use the migrations CLI against the built output",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Running migrations from CI or a container",
+      "guidance": "The TypeORM CLI loads the DataSource file at a path given with -d and runs on the compiled JavaScript, because decorators and entity imports must resolve without a TypeScript loader. Build first, point the CLI at the built data-source module, and keep the same file for migration:generate so generated migrations compile with the rest of the app.",
+      "avoid": "Running the CLI against TypeScript sources with ts-node in production",
+      "prefer": "npm run build && typeorm migration:run -d dist/data-source.js",
+      "checklist": [
+        "The CLI is pointed at compiled output in CI and production",
+        "The DataSource module exports the initialized-ready instance",
+        "generate/show commands use the same DataSource file"
+      ],
+      "example": "npx typeorm migration:show -d dist/data-source.js",
+      "exampleLang": "bash",
+      "source": "https://typeorm.io/docs/migrations/setup.md"
+    },
+    {
+      "id": "TYPEORM-BP-030",
+      "topic": "migrations-and-schema",
+      "title": "Keep the migration table and its ownership separate from the ORM schema",
+      "appliesTo": "All drivers",
+      "severity": "info",
+      "when": "Designing the database schema for a TypeORM application",
+      "guidance": "The migrations table is written by TypeORM, not by your entities — keep it out of entity metadata and out of synchronize. Give the migration user the right DDL permissions it needs and let the application's runtime user have DML only, so a request can never alter the schema it is running on.",
+      "avoid": "Granting the runtime database user DDL permissions for all queries",
+      "prefer": "A migration user for DDL and a runtime user limited to DML",
+      "checklist": [
+        "migrationsTableName lives outside entity metadata",
+        "The runtime user has no DDL privileges",
+        "Migration credentials are injected only into the migrate step"
+      ],
+      "example": "new DataSource({\n  type: 'postgres',\n  url: process.env.MIGRATE_DATABASE_URL,\n  migrationsTableName: 'typeorm_migrations',\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/migrations/extra.md"
+    },
+    {
+      "id": "TYPEORM-BP-031",
+      "topic": "raw-sql-and-security",
+      "title": "Parameterise every value in query() and queryBuilder.where()",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Running raw SQL or writing a where condition",
+      "guidance": "dataSource.query(sql, parameters), queryRunner.query(sql, parameters) and queryBuilder.where('post.id = :id', { id }) all send the SQL text and the values separately. Interpolating a runtime value into the SQL string — including template literals — inlines it into the statement and opens a SQL injection path. Use driver placeholders ($1, ?) for query() and named parameters for the builder.",
+      "avoid": "query(`SELECT * FROM post WHERE id = ${id}`)",
+      "prefer": "query('SELECT * FROM post WHERE id = $1', [id])",
+      "checklist": [
+        "Every query() call passes its values as the parameter argument",
+        "Builder where clauses use :named parameters",
+        "Reviews reject template literals that inline request data"
+      ],
+      "example": "await dataSource.query('SELECT * FROM post WHERE author_id = $1 LIMIT $2', [authorId, limit])\nawait repo\n  .createQueryBuilder('post')\n  .where('post.author_id = :authorId', { authorId })",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535"
+    },
+    {
+      "id": "TYPEORM-BP-032",
+      "topic": "raw-sql-and-security",
+      "title": "Express the query with the builder before reaching for raw SQL",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A feature needs a query that is not a plain find",
+      "guidance": "Almost everything can be expressed with the query builder: joins with conditions, subqueries, aggregates, window functions, CTEs and upserts (orIgnore/orUpdate). Raw query() calls lose the alias and parameter typing and the column-name validation the builder provides, and a raw string is the usual place injections appear.",
+      "avoid": "dataSource.query('SELECT ...') for an ordinary filtered join",
+      "prefer": "createQueryBuilder with parameters, or a small helper that wraps the builder",
+      "checklist": [
+        "Joins, aggregates and upserts use the query builder",
+        "Raw SQL is limited to statements the builder cannot express",
+        "Builder expressions are reused instead of raw strings"
+      ],
+      "example": "const [{ total }] = await repo\n  .createQueryBuilder('post')\n  .select('count(*)', 'total')\n  .where('post.published = true')\n  .getRawMany()",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/query-builder/select-query-builder.md"
+    },
+    {
+      "id": "TYPEORM-BP-033",
+      "topic": "raw-sql-and-security",
+      "title": "Allow-list identifiers; never take a column, table or direction from a request",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "A sort or filter API accepts a field name",
+      "guidance": "Entity column names, order directions and table names cannot be bound as parameters. Anywhere a request chooses which column to sort or filter by, map the accepted keys to fixed code and reject unknown values with a 400 before touching the builder. Never paste a field name into orderBy/where/select strings.",
+      "avoid": "repository.createQueryBuilder('post').orderBy(`post.${sort}`, order)",
+      "prefer": "A static map from accepted key to a fixed expression",
+      "checklist": [
+        "Sort/filter keys come from an allow-list map",
+        "Unknown keys are rejected at the edge",
+        "Order direction is limited to ASC/DESC literals"
+      ],
+      "example": "const SORTS = {\n  title: 'post.title',\n  created: 'post.createdAt',\n} as const\nconst column = SORTS[key]\nif (!column) throw new BadRequestError('sort')\nconst qb = repo.createQueryBuilder('post').orderBy(column, order === 'desc' ? 'DESC' : 'ASC')",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/working-with-entity-manager/find-options.md"
+    },
+    {
+      "id": "TYPEORM-BP-034",
+      "topic": "raw-sql-and-security",
+      "title": "Use QueryRunner for the raw statements that must share a transaction",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Raw SQL has to run inside a transaction",
+      "guidance": "queryRunner.query() executes on the query runner's connection, so raw statements issued through it take part in the runner's transaction. Calling dataSource.query() inside a transaction callback borrows another connection and runs outside the transaction. If you only need the manager's query(), the one bound to the transaction from dataSource.transaction(async (manager) => ...) is the right one.",
+      "avoid": "dataSource.query(...) inside a transaction callback",
+      "prefer": "manager.query(...) from the callback, or queryRunner.query(...) with its own runner",
+      "checklist": [
+        "Raw statements inside transactions use the transactional manager or runner",
+        "No dataSource.query() call appears inside a transaction callback",
+        "Parameters are passed for every raw statement"
+      ],
+      "example": "await dataSource.transaction(async (manager) => {\n  await manager.query('UPDATE post SET views = views + 1 WHERE id = $1', [id])\n})",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/query-runner.md"
+    },
+    {
+      "id": "TYPEORM-BP-035",
+      "topic": "raw-sql-and-security",
+      "title": "Keep sensitive columns out of logs and select-by-default",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "An entity contains password hashes, tokens or PII",
+      "guidance": "A select: false column is excluded from find() unless it is requested explicitly, and TypeORM never logs values that are not selected. Combined with a logger that redacts parameters, this keeps secrets out of the log stream and out of accidental API responses. Nothing prevents an insertion value from being logged by a custom subscriber, so review those too.",
+      "avoid": "Logging query parameters for entities that carry credentials",
+      "prefer": "select: false on sensitive columns plus a redacting logger",
+      "checklist": [
+        "Sensitive columns use select: false",
+        "Loggers redact parameter values outside development",
+        "Serialisation of entities excludes sensitive fields explicitly"
+      ],
+      "example": "@Column({ select: false })\npasswordHash: string\n\nconst user = await repo\n  .createQueryBuilder('user')\n  .addSelect('user.passwordHash')\n  .where('user.email = :email', { email })\n  .getOne()",
+      "exampleLang": "ts",
+      "source": "https://typeorm.io/docs/logging.md"
+    },
+    {
+      "id": "TYPEORM-BP-036",
+      "topic": "v1-migration",
+      "title": "Replace every removed global helper with a DataSource instance call",
+      "appliesTo": "TypeORM 1.x",
+      "severity": "must",
+      "when": "Porting 0.3 code that used createConnection/getRepository/getManager",
+      "guidance": "TypeORM 1.0 deleted the global helpers: createConnection, createConnections, getConnection, getConnectionManager, getConnectionOptions, getManager, getSqljsManager, getRepository, getTreeRepository, createQueryBuilder, getCustomRepository, getMongoRepository and getMongoManager. The DataSource instance carries every replacement: getRepository, getTreeRepository, manager, createQueryBuilder, getMongoRepository. Nothing shorthand exists any more — the instance is the entry point.",
+      "avoid": "import { getRepository } from 'typeorm' left over from 0.3",
+      "prefer": "dataSource.getRepository(User), dataSource.manager, dataSource.createQueryBuilder(Entity, 'alias')",
+      "checklist": [
+        "No removed global helper is imported anywhere",
+        "Repositories are obtained from the DataSource instance",
+        "Bootstrap code uses new DataSource(...).initialize()"
+      ],
+      "example": "// 0.3\n// const repo = getRepository(User)\n// 1.x\nconst repo = dataSource.getRepository(User)",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L385-L403"
+    },
+    {
+      "id": "TYPEORM-BP-037",
+      "topic": "v1-migration",
+      "title": "Use findOneBy/findBy/exists after the repository API renames",
+      "appliesTo": "TypeORM 1.x",
+      "severity": "must",
+      "when": "Porting findOneById, findByIds, exist or the string-based find options",
+      "guidance": "findOneById and findByIds were removed in favour of findOneBy/findBy (use In([...]) for id lists). exist() was renamed exists(). String arrays for select and relations were removed: use the object form. The join option on FindOptions was removed too — leftJoinAndSelect becomes relations: { x: true }, everything else moves to the query builder.",
+      "avoid": "repo.findOneById(id) / repo.findByIds(ids) / repo.exist({ where })",
+      "prefer": "findOneBy({ id }), findBy({ id: In(ids) }), exists({ where }), object find options",
+      "checklist": [
+        "No findOneById/findByIds/exist calls remain",
+        "select and relations use the object syntax",
+        "Joins other than left-join-select use the query builder"
+      ],
+      "example": "const user = await repo.findOneBy({ id })\nconst users = await repo.findBy({ id: In([1, 2, 3]) })\nconst has = await repo.exists({ where: { email } })",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L582-L624"
+    },
+    {
+      "id": "TYPEORM-BP-038",
+      "topic": "v1-migration",
+      "title": "Replace the removed container integration with your own DI wiring",
+      "appliesTo": "TypeORM 1.x with an IoC container",
+      "severity": "must",
+      "when": "Porting useContainer/getFromContainer or typeorm-typedi-extensions",
+      "guidance": "useContainer, getFromContainer and the container interfaces are gone, along with typeorm-typedi-extensions and typeorm-routing-controllers-extensions. NestJS users keep working through @nestjs/typeorm v11.0.1 or later; everybody else registers the DataSource or its repositories in their own container and injects them. Subscribers and migrations always use a zero-argument constructor, so pass dependencies through queryRunner.dataSource.",
+      "avoid": "import { useContainer } from 'typeorm' or the typeorm-typedi-extensions decorators",
+      "prefer": "Constructor-injected DataSource/repositories from your own container",
+      "checklist": [
+        "No container helper is imported from typeorm",
+        "Services receive DataSource or repositories from the DI container",
+        "Migrations read dependencies from queryRunner.dataSource",
+        "@nestjs/typeorm is at least 11.0.1"
+      ],
+      "example": "export class UserService {\n  constructor(private readonly dataSource: DataSource) {}\n  list() {\n    return this.dataSource.getRepository(User).find()\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L1003-L1086"
+    },
+    {
+      "id": "TYPEORM-BP-039",
+      "topic": "v1-migration",
+      "title": "Audit column options that 1.x removed or redefined",
+      "appliesTo": "TypeORM 1.x entities",
+      "severity": "should",
+      "when": "Porting entities from TypeORM 0.3",
+      "guidance": "The readonly column option was removed (use update: false), unsigned was removed from numeric column overloads, MySQL width/zerofill options were dropped, the sqlite3 driver was dropped in favour of better-sqlite3, and MySQL's legacySpatialSupport now defaults to false. Each of these fails type checking or at migration time, so sweep the entity files before running the first migration.",
+      "avoid": "@Column({ readonly: true }) or @Column({ type: 'int', width: 9, zerofill: true })",
+      "prefer": "update: false, better-sqlite3 with timeout instead of flags, and spatial functions for MySQL 8+",
+      "checklist": [
+        "No readonly/unsigned/width/zerofill column options remain",
+        "sqlite configs use type 'better-sqlite3' with timeout/readonly/enableWAL",
+        "MySQL spatial columns no longer need legacySpatialSupport"
+      ],
+      "example": "// 0.3\n// @Column({ readonly: true }) authorName: string\n// 1.x\n@Column({ update: false })\nauthorName: string",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L536-L555"
+    },
+    {
+      "id": "TYPEORM-BP-040",
+      "topic": "v1-migration",
+      "title": "Expect a cold query-result cache after the hashing change",
+      "appliesTo": "Projects using TypeORM's query result cache",
+      "severity": "info",
+      "when": "Upgrading to TypeORM 1.x with cache: true on a shared Redis or database cache",
+      "guidance": "TypeORM 1.x hashes cache keys without the URI-encoding step that 0.3 applied, so every previously cached entry is now a miss. Caches rebuild automatically, but plan for a burst of load right after the upgrade and check that the Redis client used by the cache is v4 or later — 1.0 dropped the legacy v3 client support in RedisQueryResultCache.",
+      "avoid": "Assuming a warm cache survives the upgrade",
+      "prefer": "A planned cache warm-up after deploy, with a v4+ Redis client",
+      "checklist": [
+        "Cache stampede protection exists for the post-deploy window",
+        "The Redis client for the cache is v4 or later",
+        "Cache invalidation paths are covered by tests"
+      ],
+      "example": "new DataSource({\n  type: 'postgres',\n  url: process.env.DATABASE_URL,\n  cache: { duration: 30_000 },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L468-L488"
+    }
+  ]
+}

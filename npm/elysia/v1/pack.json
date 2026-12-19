@@ -1,0 +1,1079 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "elysia",
+  "dependency": "elysia",
+  "version": "1.4.33",
+  "requires": {},
+  "evidence": [
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L196-L196",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/test/response/stream.test.ts#L405-L417",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L704-L710",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/test/cookie/plugin-config.test.ts#L8-L30",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L1121-L1121",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L678-L678",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L52-L58",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L59-L61",
+    "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L62-L64"
+  ],
+  "selectors": [
+    {
+      "feature": "elysiaClassConstruction",
+      "kind": "call",
+      "from": "elysia",
+      "names": [
+        "Elysia",
+        "default.Elysia"
+      ],
+      "prohibit": {
+        "id": "ELYSIA-001",
+        "advisory": true,
+        "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L196-L196",
+        "requirement": "Elysia is an ES class exported as both the default and the named Elysia export; calling it as a function without new throws a native TypeError.",
+        "fix": "Construct the app with new Elysia()."
+      }
+    },
+    {
+      "feature": "sseRetryValue",
+      "kind": "call",
+      "from": "elysia",
+      "names": [
+        "sse"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "retry"
+          ],
+          "expect": "number",
+          "min": 0,
+          "integer": true,
+          "allowMissing": true,
+          "rule": {
+            "id": "ELYSIA-002",
+            "advisory": true,
+            "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276",
+            "test": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/test/response/stream.test.ts#L405-L417",
+            "requirement": "sse() retry must be a non-negative safe integer; a negative or fractional retry makes the returned payload throw a TypeError when serialized to SSE.",
+            "fix": "Omit retry or pass a non-negative integer; 0 is valid."
+          },
+          "objectOnly": true
+        }
+      ]
+    },
+    {
+      "feature": "signCookieSecret",
+      "kind": "call",
+      "from": "elysia/utils",
+      "names": [
+        "signCookie"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "ELYSIA-003",
+          "advisory": true,
+          "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L704-L710",
+          "requirement": "signCookie(value, secret) throws a TypeError('Secret key must be provided') when secret is null or undefined.",
+          "fix": "Pass the signing secret string, or sign cookies through the app when cookie.secrets is configured."
+        }
+      }
+    },
+    {
+      "feature": "cookieSignSecrets",
+      "kind": "new",
+      "from": "elysia",
+      "names": [
+        "Elysia",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "cookie.secrets"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "nonEmptyString",
+            "array"
+          ],
+          "when": {
+            "field": "cookie.sign",
+            "truthy": true
+          },
+          "rule": {
+            "id": "ELYSIA-004",
+            "advisory": true,
+            "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664",
+            "test": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/test/cookie/plugin-config.test.ts#L8-L30",
+            "requirement": "Enabling cookie.sign without a usable cookie.secrets value makes signed-cookie handling throw at runtime ('cookie secret must be defined' or \"cookie secret can't be an empty string\").",
+            "fix": "Configure cookie.secrets as a non-empty string or an array of secrets whenever cookie.sign is enabled."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedOnResponseHook",
+      "kind": "instance",
+      "from": "elysia",
+      "names": [
+        "Elysia",
+        "default"
+      ],
+      "members": [
+        "onResponse"
+      ],
+      "prohibit": {
+        "id": "ELYSIA-005",
+        "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L1121-L1121",
+        "requirement": "Elysia 1.1 renamed the onResponse lifecycle hook to onAfterResponse; the Elysia instance no longer defines onResponse, so calling app.onResponse(...) throws a TypeError.",
+        "fix": "Register the hook with app.onAfterResponse(...) (or .on('afterResponse', ...))."
+      },
+      "allowDeferred": true
+    },
+    {
+      "feature": "asScopeArgument",
+      "kind": "instance",
+      "from": "elysia",
+      "names": [
+        "Elysia",
+        "default"
+      ],
+      "members": [
+        "as"
+      ],
+      "argumentContract": {
+        "member": "as",
+        "argument": 0,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "global",
+            "scoped"
+          ]
+        },
+        "rule": {
+          "id": "ELYSIA-006",
+          "advisory": true,
+          "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L678-L678",
+          "requirement": "Elysia 1.2 removed as('plugin') in favour of as('scoped'); as() only handles 'scoped' and treats every other value as 'global', silently promoting local hooks to global scope.",
+          "fix": "Use as('scoped') for plugin-scoped hooks or as('global') to promote them."
+        }
+      },
+      "allowDeferred": true
+    },
+    {
+      "feature": "replaceSchemaRootOnlyExcludeRoot",
+      "kind": "call",
+      "from": "elysia",
+      "names": [
+        "replaceSchemaType"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "exclusiveTruthy",
+          "fields": [
+            "rootOnly",
+            "excludeRoot"
+          ]
+        },
+        "rule": {
+          "id": "ELYSIA-007",
+          "advisory": true,
+          "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L52-L58",
+          "requirement": "replaceSchemaType(schema, { rootOnly: true, excludeRoot: true }) throws \"Can't set both rootOnly and excludeRoot\".",
+          "fix": "Use either rootOnly or excludeRoot, never both."
+        }
+      }
+    },
+    {
+      "feature": "replaceSchemaRootOnlyOnlyFirst",
+      "kind": "call",
+      "from": "elysia",
+      "names": [
+        "replaceSchemaType"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "exclusiveTruthy",
+          "fields": [
+            "rootOnly",
+            "onlyFirst"
+          ]
+        },
+        "rule": {
+          "id": "ELYSIA-008",
+          "advisory": true,
+          "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L59-L61",
+          "requirement": "replaceSchemaType(schema, { rootOnly: true, onlyFirst: 'object' }) throws \"Can't set both rootOnly and onlyFirst\".",
+          "fix": "Use either rootOnly or onlyFirst, never both."
+        }
+      }
+    },
+    {
+      "feature": "replaceSchemaRootOnlyUntilObjectFound",
+      "kind": "call",
+      "from": "elysia",
+      "names": [
+        "replaceSchemaType"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "exclusiveTruthy",
+          "fields": [
+            "rootOnly",
+            "untilObjectFound"
+          ]
+        },
+        "rule": {
+          "id": "ELYSIA-009",
+          "advisory": true,
+          "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L62-L64",
+          "requirement": "replaceSchemaType(schema, { rootOnly: true, untilObjectFound: true }) throws \"Can't set both rootOnly and untilObjectFound\".",
+          "fix": "Use either rootOnly or untilObjectFound, never both."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "ELYSIA-BP-001",
+      "topic": "core",
+      "title": "Always construct the Elysia app with new Elysia()",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Creating an Elysia instance for a server, plugin, feature module or test app.",
+      "guidance": "Elysia is an ES class exported both as a default and as the named Elysia export, so the class is the single construction API. Calling it as a function (Elysia() instead of new Elysia()) is a plain call on a class constructor: JavaScript throws a native TypeError before any Elysia code runs, which makes the failure easy to misdiagnose as a bundler or import problem. Use new Elysia() everywhere, including inside plugin factories and test helpers, and pass options through the constructor rather than mutating an existing instance. Do not use Elysia.call / Elysia.apply / Reflect constructs that skip new, and do not wrap the constructor in a helper that may be invoked without the keyword.",
+      "avoid": "const app = Elysia(); plugin helpers that return Elysia(options); Elysia.call(null, options).",
+      "prefer": "const app = new Elysia(); export const plugin = (opts) => new Elysia({ name: 'p', seed: opts })",
+      "checklist": [
+        "No call to Elysia( ) without a preceding new",
+        "Plugin factories return new Elysia({ name, seed })",
+        "One construction site per instance, options passed to the constructor"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\n// Correct: the exported Elysia is a class\nconst app = new Elysia({ prefix: '/v1' })\n  .get('/health', () => 'ok')\n  .listen(3000)\n\n// Wrong: calling a class without new throws a native TypeError\nconst broken = Elysia()",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L196-L196",
+      "sources": [
+        "https://elysiajs.com/quick-start.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-002",
+      "topic": "core",
+      "title": "Chain every registration on one expression so the inferred instance type survives",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Registering state, decorate, derive, resolve, model, macro, guard or routes on an instance that tests or Eden will consume.",
+      "guidance": "Every registration method returns a new instance type that carries the added store, decorators, models and schemas. Splitting the calls (const app = new Elysia(); app.state('build', 1); app.get('/', ...)) discards each returned type, so later handlers see the original context and Eden or treaty inference collapses. Keep one chained expression per instance (re-assigning app = app.state(...) is equivalent), export the final instance, and call .listen() only at the end of the chain. This is also why a method-chaining style is required for end-to-end type safety and for fast Eden inference.",
+      "avoid": "const app = new Elysia() followed by separate app.state(...) / app.get(...) statements, or exporting a type from the un-chained variable.",
+      "prefer": "new Elysia().state('v', 1).decorate('db', db).get('/', ({ store }) => store.v)",
+      "checklist": [
+        "Each instance is built with one method chain",
+        "Handlers see store/decorators/models registered earlier in the chain",
+        "export type App is taken from the final chained instance"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\n// Correct: the chain carries the type forward\nconst app = new Elysia()\n  .state('build', 1)\n  .decorate('now', () => Date.now())\n  .get('/', ({ store: { build } }) => build)\n  .listen(3000)\n\n// Wrong: method calls on a bare variable lose the inferred type\nconst broken = new Elysia()\nbroken.state('build', 1)\nbroken.get('/', ({ store }) => store.build) // store is untyped",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/eden/installation.md",
+      "sources": [
+        "https://elysiajs.com/patterns/typescript.md",
+        "https://elysiajs.com/essential/plugin.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-003",
+      "topic": "core",
+      "title": "Treat one Elysia instance as one controller and keep services and models framework-free",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Structuring a feature module (routes, business logic, DTOs) in a feature-based folder layout.",
+      "guidance": "Do not build controller classes that accept Elysia's Context: Context is a dynamic type inferred from the instance, so a class signature either loses strictness or drifts from runtime behaviour. Recommended structure: one feature folder with index.ts (an Elysia instance acting as the controller), service.ts (plain functions or an abstract class with static methods that take already-destructured values) and model.ts (t.Object schemas). Request-dependent services such as auth can themselves be Elysia instances with a name so they deduplicate and keep their types; non-request services stay decoupled from HTTP. Decorate only request-dependent values (requestIP, requestTime, session) and avoid overusing state/decorate so code stays testable and swappable.",
+      "avoid": "class Controller { static root(context: Context) { ... } } registered directly as a route handler.",
+      "prefer": "Routes on the instance; handlers destructure ({ body, cookie }) and call Service.signIn(body).",
+      "checklist": [
+        "No controller function typed with the full Context",
+        "Business logic lives in plain functions or static methods",
+        "DTOs declared once as t.Object schemas",
+        "Only request-dependent values are decorated"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\n// model.ts\nexport const SignInBody = t.Object({ username: t.String(), password: t.String() })\n\n// service.ts - no HTTP or Elysia dependency\nexport abstract class Auth {\n  static async signIn(input: typeof SignInBody['static']) {\n    return { username: input.username, token: 'tok' }\n  }\n}\n\n// index.ts - the instance is the controller\nexport const auth = new Elysia({ prefix: '/auth' }).post(\n  '/sign-in',\n  ({ body }) => Auth.signIn(body),\n  { body: SignInBody }\n)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/best-practice.md",
+      "sources": [
+        "https://elysiajs.com/patterns/extends-context.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-004",
+      "topic": "core",
+      "title": "Derive TypeScript types from Elysia schemas instead of declaring a parallel interface",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Sharing request or response DTOs between handlers, services, OpenAPI and clients.",
+      "guidance": "Elysia infers request and response types from the route schema, so a hand-written interface duplicates the runtime validator and drifts from it. Declare the model once with t.Object and extract its static type with typeof Model['static'] (or UnwrapSchema<typeof Model>), then pass the same schema to body/response and the handler parameters and OpenAPI output are both typed from it. Do not declare class instances as models. Keep models in a model.ts or a .model({...}) registry and import them into controllers so the server and Eden read one source of truth.",
+      "avoid": "interface SignInBody { username: string } declared next to a separate t.Object literal; class instances used as models.",
+      "prefer": "type SignInBody = typeof SignInBodySchema['static'] and the same schema passed to body and response.",
+      "checklist": [
+        "No interface duplicating a TypeBox schema",
+        "Types extracted with typeof schema['static'] or UnwrapSchema",
+        "The same schema constant used for validation, typing and OpenAPI",
+        "Models are plain schemas, never class instances"
+      ],
+      "example": "import { Elysia, t, type UnwrapSchema } from 'elysia'\n\nexport const AuthModel = {\n  signInBody: t.Object({ username: t.String(), password: t.String() })\n} as const\n\nexport type AuthModel = {\n  [k in keyof typeof AuthModel]: UnwrapSchema<(typeof AuthModel)[k]>\n}\n\nnew Elysia().post('/sign-in', ({ body }) => body, {\n  body: AuthModel.signInBody, // body is typed from the schema\n  response: AuthModel.signInBody\n})",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/best-practice.md",
+      "sources": [
+        "https://elysiajs.com/patterns/typescript.md",
+        "https://elysiajs.com/patterns/typebox.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-005",
+      "topic": "core",
+      "title": "Test routes with app.handle(new Request(...)) and absolute URLs",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Writing unit tests for routes, validation, hooks or error handling.",
+      "guidance": "Being WinterTC compliant, Elysia can run a Web Standard Request through the full lifecycle via app.handle(request) and returns a Response without opening a socket. The URL must be a complete absolute URL (http://localhost/user); a bare path such as /user is not a valid Request target and fails. Await the response, then read it with .text() or .json(). For type-level end-to-end tests call treaty(app) with the instance itself (no port). If the app uses async or lazy plugins, await app.modules before asserting so deferred registrations have completed.",
+      "avoid": "Binding a port with .listen(3000) in a unit test and calling fetch() against it, or passing '/user' to new Request.",
+      "prefer": "await app.handle(new Request('http://localhost/')).then((r) => r.text())",
+      "checklist": [
+        "Requests built from an absolute http:// URL",
+        "app.handle() awaited and the Response read explicitly",
+        "await app.modules before asserting when deferred plugins exist",
+        "treaty(app) used for type-level route tests"
+      ],
+      "example": "import { describe, expect, it } from 'bun:test'\nimport { Elysia } from 'elysia'\n\nconst app = new Elysia().get('/', () => 'hi')\n\ndescribe('app', () => {\n  it('replies without a socket', async () => {\n    const res = await app\n      .handle(new Request('http://localhost/'))\n      .then((r) => r.text())\n    expect(res).toBe('hi')\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/unit-test.md",
+      "sources": [
+        "https://elysiajs.com/eden/treaty/config.md",
+        "https://elysiajs.com/essential/plugin.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-006",
+      "topic": "core",
+      "title": "Pin Elysia 1.4.33 once per graph and satisfy its TypeScript and TypeBox peer ranges",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Installing or upgrading elysia, @elysia/* plugins or Eden in an app or monorepo.",
+      "guidance": "Elysia's type safety is structural: a second copy of elysia (or a different minor) resolves to a different class type, so context properties and Eden inference silently degrade to unknown or any. Keep exactly one elysia version in the dependency graph and match the @elysia/* plugin peers to it (verify with npm why elysia). The pinned release declares peer ranges typescript >= 5.0.0, @sinclair/typebox >= 0.34.0 < 1, exact-mirror >= 0.2.9 < 1, openapi-types >= 12.0.0, file-type >= 20.0.0 and optional @types/bun; it publishes no engines field, so runtime support comes from the adapter or Bun runtime, not from an engine range. Enable compilerOptions.strict so type inference errors surface instead of turning into any.",
+      "avoid": "Nested duplicate elysia copies, TypeScript 4.x on the server or client, assuming package.json enforces a Node engine range.",
+      "prefer": "One elysia@1.4.33 at the root, typescript >= 5, strict: true, and npm why elysia listing a single version.",
+      "checklist": [
+        "npm why elysia shows a single version",
+        "typescript >= 5.0 on server and client",
+        "@sinclair/typebox within >= 0.34.0 < 1 when installed directly",
+        "tsconfig has strict: true"
+      ],
+      "example": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"target\": \"ESNext\",\n    \"moduleResolution\": \"bundler\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/package.json#L218-L225",
+      "sources": [
+        "https://elysiajs.com/eden/installation.md",
+        "https://elysiajs.com/patterns/typescript.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-007",
+      "topic": "lifecycle-and-scoping",
+      "title": "Register interceptor hooks and plugins before the routes they must cover",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Adding onError, onBeforeHandle, an auth guard, CORS or any interceptor hook to an instance.",
+      "guidance": "Interceptor hooks (.on*, derive, resolve, guard) attach only to routes registered after them on the instance and to plugins used after them; the documented exception is onRequest, which runs before routing and is global. Registering onError after routes leaves those routes unhandled, and registering auth before .use(plugin) does not protect the plugin's routes. Keep the section order deliberate: plugins, then guards and hooks, then routes. Use the generic app.on('afterHandle', ...) form when you need to pick the phase dynamically, and remember that a plugin's hooks reach the parent only when their scope was raised with as.",
+      "avoid": "app.get('/x', handler).onError(mapper) or expecting .onBeforeHandle registered after .use(router) to cover router's routes.",
+      "prefer": "app.use(cors()).onError(mapper).guard(authGuard, (app) => app.get(...))",
+      "checklist": [
+        "Global hooks declared before any route is registered",
+        "Plugins used before the hooks that must cover their routes",
+        "onRequest treated as global, everything else as order-sensitive",
+        "onError registered at the top of the chain"
+      ],
+      "example": "import { Elysia } from 'elysia'\nimport { cors } from '@elysia/cors'\nimport { router } from './router'\n\nnew Elysia()\n  .use(router) // hooks below reach router routes only if registered first\n  .onError(({ code, error }) => ({ code, message: error.message }))\n  .get('/health', () => 'ok')\n\n// Correct order: cross-cutting concerns first, routes last\nnew Elysia()\n  .use(cors())\n  .onError(({ code, error }) => ({ code, message: error.message }))\n  .use(router)\n  .get('/health', () => 'ok')",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/life-cycle.md",
+      "sources": [
+        "https://elysiajs.com/essential/plugin.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L3581-L3585"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-008",
+      "topic": "lifecycle-and-scoping",
+      "title": "Place logic in the right lifecycle phase and rely on short-circuit semantics",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Deciding where parsing, authentication, transformation, response shaping or cleanup belongs.",
+      "guidance": "Order per request: onRequest, onParse, onTransform (later derive), schema validation, onBeforeHandle (later resolve), the route handler, onAfterHandle, response validation, mapResponse, the response is sent, then onAfterResponse. Returning a value from onRequest, onParse, beforeHandle or mapResponse short-circuits the phases after it; returning from onAfterHandle does NOT stop the remaining afterHandle hooks, it replaces the response value unless the returned value is undefined. set.headers mutations are only honoured before the response starts (headers are flushed with the first streamed chunk). onAfterResponse receives responseValue and set, not a Web Standard Response. Any error thrown in any phase is routed to onError.",
+      "avoid": "Mutating set.headers after the first yield of a stream, or expecting afterHandle iteration to stop when a hook returns a value.",
+      "prefer": "Authenticate in beforeHandle or resolve, shape the response in mapResponse, clean up in onAfterResponse.",
+      "checklist": [
+        "Parse/body concerns in onParse or explicit parse option",
+        "Validation-dependent work in resolve rather than derive",
+        "Response transformation in mapResponse, not afterHandle",
+        "Post-response logging or cleanup in onAfterResponse",
+        "Headers set before the response starts"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nnew Elysia()\n  .onRequest(() => { /* rate limit / early response */ })\n  .onBeforeHandle(({ set }) => {\n    set.headers['x-served-by'] = 'elysia'\n  })\n  .get('/text', () => 'hi')\n  .mapResponse(({ responseValue }) => new Response(String(responseValue)))\n  .onAfterResponse(({ set }) => console.log(set.status))",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/life-cycle.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L1668-L1669",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L2404-L2419"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-009",
+      "topic": "lifecycle-and-scoping",
+      "title": "Build trusted request values in resolve (after validation), not in derive",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Adding per-request values such as the current user, tenant or parsed bearer token to the context.",
+      "guidance": "derive shares the onTransform queue, which runs before schema validation, so request properties read there are only unknown and cannot be validated by Elysia. resolve shares the beforeHandle queue, runs after validation, and keeps type integrity, which makes it the right place to derive values from validated input. Both are request-local (unlike state and decorate, which are assigned at registration time). Returning status(...) from derive or resolve ends the request with that status, which is why macro resolve is the recommended auth-rejection pattern. To type the input of resolve, wrap the routes in a guard that declares the headers/body/query schema.",
+      "avoid": "derive(({ headers }) => ({ bearer: headers.authorization.slice(7) })) where authorization is untrusted and untyped.",
+      "prefer": "guard({ headers: t.Object({ authorization: t.String() }) }, (app) => app.resolve(...).get(...))",
+      "checklist": [
+        "Auth-derived context built in resolve, not derive",
+        "Guard declares the schema resolve depends on",
+        "Rejections return status(...) from resolve",
+        "No state/decorate for per-request values"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nnew Elysia()\n  .guard(\n    { headers: t.Object({ authorization: t.String() }) },\n    (app) =>\n      app\n        .resolve(({ headers: { authorization }, status }) => {\n          const token = authorization.replace('Bearer ', '')\n          if (!token) return status(401, 'Unauthorized')\n          return { bearer: token }\n        })\n        .get('/me', ({ bearer }) => bearer)\n  )",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/extends-context.md",
+      "sources": [
+        "https://elysiajs.com/essential/life-cycle.md",
+        "https://elysiajs.com/patterns/macro.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-010",
+      "topic": "lifecycle-and-scoping",
+      "title": "Raise hook scope explicitly with as and rely on default-local encapsulation",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Writing a plugin whose hooks, schemas or derived values must (or must not) reach the consuming instance.",
+      "guidance": "Lifecycle hooks, schemas and derive/resolve values are encapsulated: the default local scope applies only to the registering instance and its descendants. scoped reaches the parent and descendants; global reaches every instance that uses the plugin. Raise scope deliberately: per hook with { as: 'scoped' }, per guard with guard({ as: 'scoped', ... }), or for the whole instance with .as('scoped') / .as('global'). Keep global scope for cross-cutting concerns such as logging, tracing, CORS or error mapping, and leave business logic local so a plugin cannot silently protect or expose unrelated routes. A guard cannot carry derive or resolve; wrap routes with .resolve inside the guard callback, or move the values into a named plugin.",
+      "avoid": "A plugin whose auth beforeHandle leaks globally by default; expecting a plugin's local hook to guard the parent's routes.",
+      "prefer": "plugin.derive({ as: 'scoped' }, ...) plus .as('scoped') only where the parent needs the values.",
+      "checklist": [
+        "Each hook's scope is explicit where it crosses an instance boundary",
+        "Global scope reserved for cross-cutting concerns",
+        "derive/resolve not placed inside guard options",
+        "Instance-level as() applied at the end of the plugin chain"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nconst profile = new Elysia({ name: 'profile' })\n  .derive({ as: 'scoped' }, ({ headers }) => ({\n    tenant: headers['x-tenant'] ?? 'public'\n  }))\n  .get('/profile', ({ tenant }) => tenant)\n\nnew Elysia()\n  .use(profile)\n  .get('/rename', ({ tenant }) => tenant) // scoped: visible to the parent",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/plugin.md",
+      "sources": [
+        "https://elysiajs.com/essential/life-cycle.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L575-L601"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-011",
+      "topic": "lifecycle-and-scoping",
+      "title": "Replace the removed onResponse hook with onAfterResponse",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Migrating code written for Elysia 1.0 or earlier, or copying hook examples from older documentation.",
+      "guidance": "Elysia 1.1 renamed onResponse to onAfterResponse and the old method no longer exists on the instance: app.onResponse(...) is a TypeError at registration time (TypeScript reports the missing member first). Use app.onAfterResponse(...) or the generic app.on('afterResponse', ...). The hook runs after the response has been sent and receives responseValue plus set; responseValue is the value returned from the handler, not a Web Standard Response, so read headers and status from set. For work that must see or rewrite the actual Response before it is sent, use mapResponse instead. Rename per-route hooks in the same pass.",
+      "avoid": "app.onResponse(({ response }) => log(response)) on any Elysia 1.4 instance.",
+      "prefer": "app.onAfterResponse(({ responseValue, set }) => log(responseValue, set.status))",
+      "checklist": [
+        "No .onResponse call remains in the codebase",
+        "Post-response logging uses onAfterResponse",
+        "Response rewriting uses mapResponse, not onAfterResponse"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nnew Elysia()\n  .get('/', () => 'Hello')\n  // Removed in 1.1 - calling it throws a TypeError\n  // .onResponse(({ response }) => console.log(response))\n  .onAfterResponse(({ responseValue, set }) => {\n    console.log(set.status, responseValue)\n  })",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L1121-L1121",
+      "sources": [
+        "https://elysiajs.com/essential/life-cycle.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L2865-L2868"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-012",
+      "topic": "lifecycle-and-scoping",
+      "title": "Use as('scoped') or as('global'); the removed as('plugin') falls through to global",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Lifting a plugin's registrations to its parent on Elysia 1.2 or newer.",
+      "guidance": "Elysia 1.2 removed as('plugin') in favour of as('scoped'). The as() method passes its argument straight to promoteEvent, which only special-cases the literal 'scoped' and treats every other value as 'global'. That makes as('plugin'), as('local') and as(someVariable) silent hazards: no error and no warning, but local hooks and schemas are promoted to every instance that uses the plugin. Replace as('plugin') with as('scoped'), and write as('global') explicitly when you truly want all consumers covered. Per-hook { as } options follow the same rule and accept only 'local', 'scoped' and 'global'.",
+      "avoid": ".as('plugin'), .as('local'), or .as(value) where value is not one of the two supported literals.",
+      "prefer": ".as('scoped') to lift one level up and .as('global') to cover every consumer.",
+      "checklist": [
+        "No .as('plugin') remains",
+        "as() called only with the 'scoped' or 'global' literals",
+        "Instance-level as() placed at the end of the plugin chain"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nconst plugin = new Elysia({ name: 'guard' })\n  .derive(() => ({ hi: 'ok' }))\n  .get('/child', ({ hi }) => hi)\n  // .as('plugin') // removed in 1.2: silently promotes to global\n  .as('scoped') // the parent sees hi\n\nnew Elysia().use(plugin).get('/parent', ({ hi }) => hi)",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L678-L678",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1099-L1114",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L3792-L3793"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-013",
+      "topic": "plugins-and-deduplication",
+      "title": "Give any plugin that registers lifecycle a unique name",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Publishing or reusing a plugin whose derive, resolve, hooks or schema would otherwise be applied once per consumer.",
+      "guidance": "By default a plugin is re-executed every time it is passed to .use(), so a shared plugin used by two sub-routers registers its lifecycle twice. Supplying name makes the instance a singleton: at .use() time Elysia computes a checksum (the constant 0 when seed is undefined, otherwise checksum(name + JSON.stringify(seed))) and returns early from the merge when that checksum was already recorded for the same name. Names are global identifiers, so namespace them (auth.session, db.client) and never reuse a name for differently behaving code: the first registration wins and later ones are skipped. Hooks merged into an instance are also deduplicated by checksum, which is what makes a named plugin safe to use from many modules.",
+      "avoid": "new Elysia() plugins that derive context or register beforeHandle/onError hooks without a name.",
+      "prefer": "new Elysia({ name: 'auth.session' }) with a namespaced, globally unique name.",
+      "checklist": [
+        "Every plugin that registers hooks, derive, resolve or schema has a name",
+        "Names are namespaced and not reused for different behaviour",
+        "Repeated .use(samePlugin) registers the plugin's lifecycle once"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nconst ip = new Elysia({ name: 'ip' })\n  .derive({ as: 'global' }, ({ server, request }) => ({\n    ip: server?.requestIP(request)?.address\n  }))\n  .get('/ip', ({ ip }) => ip)\n\n// Both routers use the same named plugin; derive runs once per request\nconst router1 = new Elysia().use(ip).get('/ip-1', ({ ip }) => ip)\nconst router2 = new Elysia().use(ip).get('/ip-2', ({ ip }) => ip)\n\nnew Elysia().use(router1).use(router2)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/plugin.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L5289-L5300",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L454-L460"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-014",
+      "topic": "plugins-and-deduplication",
+      "title": "Use seed so differently configured plugins are not collapsed into one",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "A named plugin factory is instantiated more than once with different options.",
+      "guidance": "Deduplication compares only name plus seed: with seed undefined the checksum is the constant 0, so two instances created from the same name with different options collapse into whichever was used first. Put the configuration that changes behaviour into seed (any JSON-serialisable value: string, number, object) so seed { max: 100 } and seed { max: 10 } remain distinct while identical configurations still deduplicate. Do not put secrets or large objects in seed: it is passed through JSON.stringify and hashed into every dependency checksum. The same idea applies to macros, which use checksum(key + JSON.stringify(macroHook.seed ?? value)) and can override the value with an explicit seed.",
+      "avoid": "new Elysia({ name: 'rate-limit' }) reused with different limits, or a seed containing credentials.",
+      "prefer": "new Elysia({ name: 'rate-limit', seed: { max: 100, window: 60 } })",
+      "checklist": [
+        "Every option that changes plugin behaviour is part of seed",
+        "Identical configurations still deduplicate",
+        "seed holds no secrets and stays small/JSON-serialisable"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nconst rateLimit = (max: number) =>\n  new Elysia({ name: 'rate-limit', seed: { max } })\n    .derive({ as: 'global' }, () => ({ limit: max }))\n\nconst strict = rateLimit(10)\nconst relaxed = rateLimit(1000)\n\n// Different seeds => both plugins are applied, not collapsed\nnew Elysia().use(strict).use(relaxed)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/configuration.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L5292-L5300",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L5558-L5559"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-015",
+      "topic": "plugins-and-deduplication",
+      "title": "Prefer explicit .use() dependencies for type-adding plugins and keep global for cross-cutting concerns",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Deciding whether a plugin (cors, jwt, openapi, auth, database, feature module) should be a global dependency or an explicit one.",
+      "guidance": "Elysia instances are independent: properties, models and routes contributed by a plugin become available only where you explicitly .use() it, which keeps the dependency graph auditable and the types narrow. Use explicit dependencies for plugins that add types or business logic (macro, state, model, auth, database, feature modules) so both the compiler and the reader can see the dependency. Reserve global-scoped plugins for concerns that carry no types and must affect every route: CORS, compression, OpenAPI documents, tracing, logging, OpenTelemetry. Avoid advertising business plugins as global — a global hook cannot be opted out of by a consumer, and every extra global derive costs every request.",
+      "avoid": "Making an auth, database or model plugin global so other files can read its types without .use(); adding global hooks per feature.",
+      "prefer": ".use(auth) in the modules that need auth; global scope only for cors, logging and telemetry.",
+      "checklist": [
+        "Type-adding plugins are explicit dependencies of the modules that use them",
+        "Global scope limited to type-free cross-cutting concerns",
+        "No feature module installs its own global hook"
+      ],
+      "example": "import { Elysia } from 'elysia'\nimport { cors } from '@elysia/cors'\nimport { auth } from './modules/auth'\nimport { db } from './modules/db'\n\nexport const app = new Elysia()\n  .use(cors()) // global: no types, applies everywhere\n  .use(db) // explicit: contributes types\n  .use(auth) // explicit: contributes types and hooks\n  .get('/me', ({ user }) => user)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/plugin.md",
+      "sources": [
+        "https://elysiajs.com/plugins/overview.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1099-L1114"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-016",
+      "topic": "plugins-and-deduplication",
+      "title": "Share schemas and hooks across routes with guard() and grouped guards instead of copy-paste",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Several routes in the same module need identical validation, headers or authorization.",
+      "guidance": "guard(schema, app => ...) applies the given schema and hooks to every route registered inside the callback, and the three-argument form group('/prefix', guardSchema, app => ...) combines a prefix with a guard. Guards accept the same fields as inline route hooks but do not support derive or resolve: put .resolve() inside the callback, or move the values into a named plugin. When a guard and a route (or two guards) define the same field, the default override mode lets the newest/local schema win; set schema: 'standalone' on the guard to keep both validators and run them independently so no inherited constraint is silently dropped. A route's own schema always takes precedence over an inherited one.",
+      "avoid": "Repeating { body: CreateUserDTO } and the same auth beforeHandle literal on every route of a module.",
+      "prefer": ".guard({ body: CreateUserDTO, beforeHandle: requireAdmin }, (app) => app.post(...).get(...))",
+      "checklist": [
+        "Shared validation declared once per module with guard()",
+        "No derive/resolve inside guard options",
+        "schema: 'standalone' used when guards must not override each other",
+        "group(prefix, guardSchema, cb) used for prefixed guarded modules"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nconst CreateUserDTO = t.Object({ name: t.String() })\n\nexport const users = new Elysia({ prefix: '/users' }).guard(\n  { body: CreateUserDTO, schema: 'standalone' },\n  (app) =>\n    app\n      .post('/', ({ body }) => body)\n      .post('/bulk', ({ body }) => [body])\n)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/plugin.md",
+      "sources": [
+        "https://elysiajs.com/essential/validation.md",
+        "https://elysiajs.com/tutorial/patterns/standalone-schema.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-017",
+      "topic": "plugins-and-deduplication",
+      "title": "Build reusable plugins as a factory that returns a new named instance",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Writing a plugin that accepts options, or choosing between a functional callback and a plugin instance.",
+      "guidance": "Export const plugin = (opts) => new Elysia({ name, seed: opts }).… instead of mutating the caller's app. Creating Elysia instances is cheap (thousands per millisecond) and a fresh instance keeps encapsulation and type inference intact. Functional-callback plugins (app => app.state(...)) still work, but they assign directly to the main instance, which makes scope harder to reason about and discards the plugin boundary. Async/deferred plugins (async (app) => ...) and import() lazy plugins are registered after startup: await the promise or await app.modules in tests before asserting, and never rely on a lazy plugin being registered before listen().",
+      "avoid": "A module-level mutable Elysia instance configured by setters, or a callback plugin that rewrites the parent's store.",
+      "prefer": "export const plugin = (opts) => new Elysia({ name: 'x', seed: opts }).…; consumers call .use(plugin(opts)).",
+      "checklist": [
+        "Plugins are factory functions returning a new instance",
+        "Factory result carries name (and seed when configurable)",
+        "await app.modules before assertions when a plugin is async or lazy"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nexport const withVersion = (version = 1) =>\n  new Elysia({ name: 'with-version', seed: version })\n    .get('/version', () => version)\n\nexport const app = new Elysia()\n  .use(withVersion(2))\n  .get('/counter', () => 0)",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/plugin.md",
+      "sources": [
+        "https://elysiajs.com/patterns/configuration.md",
+        "https://elysiajs.com/essential/life-cycle.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-018",
+      "topic": "plugins-and-deduplication",
+      "title": "Use macros for repeatable per-route lifecycle and schema, and named macros when types must flow",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Many routes share the same auth/schema/side-effect combination that must stay type-checked.",
+      "guidance": "macro({ name: (value) => hookObject }) defines a hook a route activates with { name: value }. A macro may return lifecycle hooks, a schema (body, response, ...) or a resolve; returning status(...) from a macro resolve is the recommended way to reject while keeping Eden and OpenAPI inference. Since 1.2.10 a macro entry may be an object (isAuth: { resolve }) as shorthand for (enabled) => enabled ? hook : undefined; a false value disables an object-form macro. Macro lifecycle is deduplicated with checksum(key + JSON.stringify(seed ?? value)) and recursion is capped at 16 iterations to prevent loops, so pass an explicit seed when two different values must not collide, and prefer the named single form macro('name', {...}) when a macro must infer its own schema into its own lifecycle (a TypeScript limitation of stacked macros).",
+      "avoid": "Unnamed value macros whose values differ but hash identically, or copy-pasted beforeHandle + schema blocks on every route.",
+      "prefer": "new Elysia({ name: 'auth' }).macro('requireRole', { resolve: ... }) activated with { requireRole: 'admin' }.",
+      "checklist": [
+        "Repeated auth/schema logic expressed as a macro",
+        "Explicit seed where the macro value is not the full configuration",
+        "Named single macro used when lifecycle inside the macro needs schema types",
+        "Macro rejections return status(...) rather than throwing"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nconst auth = new Elysia({ name: 'auth' }).macro('requireRole', {\n  resolve: ({ headers, status }) => {\n    const role = headers['x-role']\n    if (!role) return status(401, 'Unauthorized')\n    return { role }\n  }\n})\n\nnew Elysia()\n  .use(auth)\n  .get('/admin', ({ role }) => role, { requireRole: true })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/macro.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L5541-L5559",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L5518-L5521"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-019",
+      "topic": "validation-and-typebox",
+      "title": "Declare body, query, params, headers, cookie and response schemas on the route",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Adding a route that reads request data or returns a shape other modules and clients depend on.",
+      "guidance": "Schema fields are the single source of truth: Elysia validates the input, infers the handler types (body, query, params, headers, cookie) and generates OpenAPI from the same declaration. Query, params and headers arrive as strings, so use t.Numeric(), t.BooleanString() or t.ObjectString() (or a Standard Schema with coercion) instead of casting inside the handler. Unknown fields are removed (or rejected when normalize is false) according to normalize, which defaults to true and uses exact-mirror; Standard Schema validators are not normalised. GET and HEAD bodies are not parsed, following HTTP semantics. A local route schema takes precedence over an inherited guard schema, so declare the extra constraints where the route needs them.",
+      "avoid": "Casting params.id as unknown as number, or validating in the handler with if (!body.name).",
+      "prefer": "{ params: t.Object({ id: t.Numeric() }), body: t.Object({...}), response: { 200: ... } }",
+      "checklist": [
+        "Each request part the handler reads has a schema",
+        "String-typed parts use t.Numeric/t.BooleanString/t.ObjectString coercion",
+        "Response schema declared alongside the request schema",
+        "No manual validation or casts inside handlers"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nnew Elysia().post('/users/:id', ({ params, body, query }) => body, {\n  params: t.Object({ id: t.Numeric() }), // '1' -> 1\n  query: t.Object({ dryRun: t.Optional(t.BooleanString()) }),\n  body: t.Object({ name: t.String() }),\n  response: {\n    200: t.Object({ name: t.String() }),\n    422: t.String()\n  }\n})",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/validation.md",
+      "sources": [
+        "https://elysiajs.com/patterns/typebox.md",
+        "https://elysiajs.com/patterns/configuration.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-020",
+      "topic": "validation-and-typebox",
+      "title": "Never combine rootOnly with excludeRoot, onlyFirst or untilObjectFound in replaceSchemaType",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Calling replaceSchemaType(schema, options) (or its array form) to rewrite schema types.",
+      "guidance": "replaceSchemaType rejects mutually exclusive traversal options with a throwing Error at call time: { rootOnly: true, excludeRoot: true } throws \"Can't set both rootOnly and excludeRoot\", { rootOnly: true, onlyFirst: 'object' } throws \"Can't set both rootOnly and onlyFirst\", and { rootOnly: true, untilObjectFound: true } throws \"Can't set both rootOnly and untilObjectFound\". The options describe different traversal strategies (rootOnly rewrites only the root type, the others walk the tree), so pick one strategy per option object. The many-options form (an array) validates each entry separately, so the same exclusivity applies to every element. Valid shapes are rootOnly alone, or any combination of excludeRoot, onlyFirst and untilObjectFound without rootOnly.",
+      "avoid": "replaceSchemaType(schema, { from, to, rootOnly: true, excludeRoot: true }) or an array entry that mixes them.",
+      "prefer": "replaceSchemaType(schema, { from, to, rootOnly: true }) or { from, to, excludeRoot: true, onlyFirst: 'object' }.",
+      "checklist": [
+        "No option object sets rootOnly together with excludeRoot/onlyFirst/untilObjectFound",
+        "Every element of an options array obeys the same rule",
+        "Custom replacements built on replaceSchemaType have a test that calls it"
+      ],
+      "example": "import { Elysia, t, replaceSchemaType } from 'elysia'\n\n// Correct: one traversal strategy only\nconst objectString = replaceSchemaType(t.Object({ a: t.String() }), {\n  from: t.Object({}),\n  to: (s) => t.ObjectString(s.properties ?? {}, s),\n  rootOnly: true\n})\n\n// Wrong: throws \"Can't set both rootOnly and excludeRoot\"\nreplaceSchemaType(t.Object({ a: t.String() }), {\n  from: t.Object({}),\n  to: (s) => t.ObjectString(s.properties ?? {}, s),\n  rootOnly: true,\n  excludeRoot: true\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L52-L58",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L59-L61",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/replace-schema.ts#L62-L64"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-021",
+      "topic": "validation-and-typebox",
+      "title": "Register reusable DTOs with .model() and reference them by name",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "The same schema is used by more than one route, or is published in OpenAPI.",
+      "guidance": ".model({ sign: t.Object(...) }) registers schemas that can then be referenced as strings in body, response, query, params, headers and cookie. Named models give autocompletion, cached type inference (faster TypeScript for large apps) and named components in OpenAPI output. Namespace the names per module (auth.sign, user.sign) or apply .prefix('model', 'auth.') on the controller so two modules cannot collide, and remember models registered on a plugin become available after .use(plugin). Keep models pure schemas: a class instance or a parallel interface defeats the purpose; extract types with typeof model['static'] or UnwrapSchema<typeof model>.",
+      "avoid": "Re-declaring the same t.Object literal in every route, or bare model names like 'sign' in a large app.",
+      "prefer": "new Elysia().model({ 'auth.sign': SignSchema }).post('/sign-in', h, { body: 'auth.sign', response: 'auth.sign' })",
+      "checklist": [
+        "Shared DTOs registered once with .model()",
+        "Model names namespaced per module or prefixed with .prefix('model', ...)",
+        "Routes reference the model by name instead of re-declaring literals"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nconst authModel = new Elysia({ name: 'auth.model' }).model({\n  sign: t.Object({ username: t.String(), password: t.String() })\n})\n\nnew Elysia()\n  .use(authModel)\n  .prefix('model', 'auth.')\n  .post('/sign-in', ({ body }) => body, {\n    body: 'auth.sign',\n    response: 'auth.sign'\n  })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/validation.md",
+      "sources": [
+        "https://elysiajs.com/essential/best-practice.md",
+        "https://elysiajs.com/patterns/typebox.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-022",
+      "topic": "validation-and-typebox",
+      "title": "Validate the response shape too, not just the request",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Handlers return objects whose shape clients, OpenAPI and Eden depend on.",
+      "guidance": "A response schema (a single schema or a per-status map such as { 200: ..., 400: ... }) is validated after the handler and raises a VALIDATION error (422) when the returned value does not match; it also narrows Eden's inferred response types and documents the contract. Prefer per-status maps so every branch (return status(400, ...)) gets its own type, and keep the schema next to the request schema so they evolve together. With normalize at its default (true) fields not declared in the response schema are stripped rather than leaked; set normalize: false if unknown output fields should raise an error instead of being silently dropped. A per-status response also tells Eden which branch returns what.",
+      "avoid": "response: t.Any() on every route, or returning a raw database row straight to the client.",
+      "prefer": "response: { 200: UserDTO, 400: t.Literal('Invalid') } with the same DTO used by the client.",
+      "checklist": [
+        "Every public route declares a response schema",
+        "Branches that return status() have their own response entry",
+        "normalize setting matches whether unknown output fields should error or be stripped"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nconst UserDTO = t.Object({ id: t.Numeric(), name: t.String() })\n\nnew Elysia().get('/user/:id', ({ params, status }) => {\n  if (params.id < 1) return status(400, 'Invalid' as const)\n  return { id: params.id, name: 'Skadi', secretHash: 'never-sent' }\n}, {\n  params: t.Object({ id: t.Numeric() }),\n  response: { 200: UserDTO, 400: t.Literal('Invalid') }\n  // normalize (default) strips secretHash from the 200 body\n})",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/validation.md",
+      "sources": [
+        "https://elysiajs.com/patterns/configuration.md",
+        "https://elysiajs.com/patterns/error-handling.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-023",
+      "topic": "validation-and-typebox",
+      "title": "Choose the body parser explicitly when the schema cannot imply it",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Accepting custom content types, raw text or binary bodies, or delegating the raw Request to another library.",
+      "guidance": "Elysia picks a parser ahead of time from the body schema: t.Object means JSON, a one-level object containing t.File means multipart, t.URLEncoded means urlencoded, other primitives mean text. When the body is not described by a schema or the shape is ambiguous, set parse explicitly: 'json', 'text', 'formdata', 'urlencoded', 'arrayBuffer', 'none', a full ContentType such as 'application/json', or an array of them, or register a custom parser with .parser('name', fn) / onParse. Use parse: 'none' when a third-party handler reads the request itself, because a Web Standard Request body can be consumed only once and double parsing fails with 'Body is already used'.",
+      "avoid": "A webhook route that lets Elysia parse JSON and then also calls request.json(), or a text route without parse: 'text'.",
+      "prefer": ".post('/webhook', ({ request }) => lib.handle(request), { parse: 'none' })",
+      "checklist": [
+        "Every route with a non-JSON body sets parse (or declares a schema that implies it)",
+        "Custom content types registered once with .parser()/onParse",
+        "parse: 'none' used where a library owns the raw Request"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nnew Elysia()\n  .post('/text', ({ body }) => body, { parse: 'text' })\n  .post('/tri', ({ body }) => body, { parse: ['json', 'formdata'] })\n  .post('/trpc', ({ request }) => new Response(request.url), {\n    parse: 'none' // the library reads the body itself\n  })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/essential/life-cycle.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/types.ts#L657-L669"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-024",
+      "topic": "error-handling",
+      "title": "Map failures in one onError hook registered before the routes",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Adding error handling, logging or a JSON error envelope to an app or plugin.",
+      "guidance": "Every thrown error is caught by Elysia and dispatched to onError with { code, error }: ValidationError (VALIDATION, 422), ParseError (PARSE, 400), NotFoundError (NOT_FOUND, 404), InvalidCookieSignature (INVALID_COOKIE_SIGNATURE, 400), InvalidFileType (INVALID_FILE_TYPE, 422), InternalServerError (INTERNAL_SERVER_ERROR, 500) and custom classes registered with .error({ MyError }), whose code is the class name. Anything else is UNKNOWN (500); a thrown status(code) arrives with a numeric code. Because hooks attach to routes registered after them, register onError before the routes and plugins it must cover, and use { as: 'global' } in a plugin that installs a shared mapper. Returning a Response or status(...) from onError controls the body; returning nothing falls back to error.name, so provide a branch per expected code.",
+      "avoid": "try/catch in every handler, or registering onError after .use(router) so router routes are unmapped.",
+      "prefer": "app.onError(({ code, error, status }) => { ... }) at the top of the chain, with { as: 'global' } for shared mappers.",
+      "checklist": [
+        "One onError per app/plugin instead of per-handler try/catch",
+        "onError registered before routes and plugins it must cover",
+        "Branches cover VALIDATION, NOT_FOUND, PARSE and a default",
+        "Returned value is a Response or status(...) with a stable envelope"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nnew Elysia()\n  .onError(({ code, error, status }) => {\n    if (code === 'VALIDATION') return status(422, { type: code, message: error.message })\n    if (code === 'NOT_FOUND') return status(404, 'Not Found')\n    if (code === 'PARSE') return status(400, 'Bad Request')\n    console.error(error)\n    return status(500, 'Internal Server Error')\n  })\n  .get('/boom', () => { throw new Error('unexpected') })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/error-handling.md",
+      "sources": [
+        "https://elysiajs.com/essential/life-cycle.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L120-L162"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-025",
+      "topic": "error-handling",
+      "title": "Return status() for expected HTTP outcomes and throw only to reach onError",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "A handler needs to answer with an error status such as 400, 401, 403 or 404.",
+      "guidance": "status(code, value) returns an ElysiaCustomStatusResponse marker: returning it sends that status and value, while throwing it routes through onError with code set to the numeric status. Return status(...) for expected outcomes rather than throwing a plain Error, because a thrown Error becomes 500 INTERNAL_SERVER_ERROR and loses its branch in the inferred response type, whereas a returned status(400, ...) is part of the type that Eden and OpenAPI read. Throwing status(401) is still useful when you want the central onError mapper to reshape the response, but the branch is then not inferred for clients. Empty-status codes are normalised (for example status(204) carries no body).",
+      "avoid": "throw new Error('Unauthorized') (becomes a 500 with an unknown type) or returning a plain object with a status field.",
+      "prefer": "if (!user) return status(401, 'Unauthorized') so the 401 branch is typed for Eden.",
+      "checklist": [
+        "Expected failures return status(...), not throw",
+        "Only unexpected failures throw plain Error",
+        "Thrown status() only where onError intentionally reshapes it"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nnew Elysia()\n  .post('/user', ({ body: { name }, status }) => {\n    if (name === 'Otto') return status(400, 'Reserved name')\n    return name\n  }, {\n    body: t.Object({ name: t.String() }),\n    response: { 200: t.String(), 400: t.Literal('Reserved name') }\n  })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/error-handling.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L79-L106",
+        "https://elysiajs.com/patterns/macro.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-026",
+      "topic": "error-handling",
+      "title": "Register custom error classes with .error() to get typed code branches",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Application errors (conflict, payment failed, quota exceeded) need their own HTTP status and message.",
+      "guidance": ".error({ MyError }) registers a custom Error subclass so onError's code narrows to the class name and error is typed as that class, giving autocompletion and narrowing in the switch. Give the class a status field (for example status = 418) and Elysia uses it as the response status automatically, or call status(code, ...) inside onError to set it manually. Implement toResponse() on the class when you need a bespoke Response including headers. Register the class before the routes that throw it, keep the constructor free of side effects, and do not register the same class twice.",
+      "avoid": "throw new Error('conflict') and matching on message strings inside onError.",
+      "prefer": "class ConflictError extends Error { status = 409 } registered with .error({ ConflictError }).",
+      "checklist": [
+        "Custom errors are Error subclasses with a status field",
+        ".error({ ... }) registered before the routes that throw them",
+        "onError switches on code with no string matching",
+        "toResponse() used only when a custom Response shape is required"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nclass ConflictError extends Error {\n  status = 409\n  toResponse() {\n    return Response.json({ error: this.message }, { status: 409 })\n  }\n}\n\nnew Elysia()\n  .error({ ConflictError })\n  .onError(({ code, error }) => {\n    if (code === 'ConflictError') return error.toResponse()\n  })\n  .get('/conflict', () => { throw new ConflictError('already exists') })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/error-handling.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L149-L162"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-027",
+      "topic": "error-handling",
+      "title": "Tune validation error output deliberately: per-field error messages, detail and production redaction",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Returning validation failures to clients, or shipping validation errors to production.",
+      "guidance": "A schema field can carry error: 'message' (returned as-is) or validationDetail('message') to include field name and expected type. In production (NODE_ENV=production) Elysia omits validation detail by default and returns only { type: 'validation', on: <part>, found } plus any custom message, to avoid leaking schema shape; allowUnsafeValidationDetails: true re-enables detail and should be limited to public APIs. In onError, code === 'VALIDATION' gives a ValidationError with .detail(message) (throws-free helper), .all and error.message; error output is bounded (MAX_ERRORS 64, depth 16, capped nodes and string length) so a hostile payload cannot inflate the response.",
+      "avoid": "Returning raw error.message JSON for validation failures in production, or enabling allowUnsafeValidationDetails globally.",
+      "prefer": "Per-field error strings plus a generic VALIDATION branch in onError, with production redaction left on.",
+      "checklist": [
+        "Per-field error messages are set on user-facing schemas",
+        "NODE_ENV=production is set where redaction is expected",
+        "allowUnsafeValidationDetails only on public APIs",
+        "onError handles code === 'VALIDATION' explicitly"
+      ],
+      "example": "import { Elysia, t, validationDetail } from 'elysia'\n\nnew Elysia()\n  .onError(({ error, code }) => {\n    if (code === 'VALIDATION') return error.detail(error.message)\n  })\n  .get('/:id', ({ params }) => params.id, {\n    params: t.Object({\n      id: t.Number({ error: validationDetail('id must be a number') })\n    })\n  })",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/error-handling.md",
+      "sources": [
+        "https://elysiajs.com/patterns/configuration.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L244-L251",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L767-L772"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-028",
+      "topic": "eden-and-types",
+      "title": "Export type App = typeof app from the chained instance and keep one Elysia version on both sides",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Connecting a client or an end-to-end test to an Elysia server with Eden.",
+      "guidance": "Eden infers everything from the exported instance type, so export type App = typeof app from the file that owns the chained instance; the type must come from the final chained/`.listen()` result, because a bare new Elysia() variable has already lost the inferred type. The client project must resolve the same elysia version (Eden imports the Elysia types), TypeScript >= 5.0, strict: true, and Bun types if handlers return Bun-specific values such as Bun.file. In monorepos make path aliases resolve to the same files on both sides and namespace them (@backend/*, @frontend/*). For very large apps export a sub-app type instead of the whole tree to keep inference fast.",
+      "avoid": "const app = new Elysia(); app.get(...); export type App = typeof app, or mismatched elysia versions between client and server.",
+      "prefer": "export type App = typeof app after the final chain, and treaty<App>('localhost:3000') on the client.",
+      "checklist": [
+        "export type App = typeof app emitted from the final chained instance",
+        "npm why elysia lists a single version for server and client",
+        "typescript >= 5 and strict: true on both sides",
+        "Path aliases resolve identically on both sides in a monorepo"
+      ],
+      "example": "// server.ts\nimport { Elysia, t } from 'elysia'\n\nexport const app = new Elysia()\n  .get('/', () => 'Hi Elysia')\n  .post('/mirror', ({ body }) => body, {\n    body: t.Object({ id: t.Number(), name: t.String() })\n  })\n  .listen(3000)\n\nexport type App = typeof app\n\n// client.ts\n// import { treaty } from '@elysia/eden'\n// import type { App } from './server'\n// const client = treaty<App>('localhost:3000')",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/eden/installation.md",
+      "sources": [
+        "https://elysiajs.com/patterns/typescript.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/package.json#L218-L225"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-029",
+      "topic": "eden-and-types",
+      "title": "Prefer Eden Treaty, and call treaty(app) directly in tests",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Consuming an Elysia API from TypeScript, or writing end-to-end typed tests.",
+      "guidance": "Eden Treaty is the recommended client: treaty<App>('localhost:3000') creates a network client and treaty(app) creates an in-process client that builds a Request and calls Elysia.handle with no socket, which is recommended for unit tests and type-safe proxies. The URL form infers the protocol (http for localhost outside production, https otherwise; ws/wss for WebSocket) and accepts options: fetch defaults (for example credentials: 'include'), a custom fetcher, default headers, onRequest/onResponse interceptors, parseDate and throwHttpError. Eden Fetch (edenFetch<App>) is the fetch-shaped alternative, but it provides no WebSocket support, so use Treaty when the API has subscriptions.",
+      "avoid": "Hand-written fetch wrappers with duplicated response types, or binding a port in tests just to use Treaty.",
+      "prefer": "const api = treaty(app) in tests and treaty<App>('localhost:3000') in the browser client.",
+      "checklist": [
+        "Eden Treaty used instead of hand-written fetch typing",
+        "treaty(app) used for in-process tests",
+        "Fetch defaults (credentials, headers) passed through treaty options"
+      ],
+      "example": "import { treaty } from '@elysia/eden'\nimport { app } from './server'\n\n// In-process client: no socket, full types\nconst api = treaty(app)\nconst { data, error } = await api.mirror.post({ id: 1895, name: 'Skadi' })\n\n// Network client with fetch options\nconst remote = treaty('localhost:3000', {\n  fetch: { credentials: 'include' },\n  headers: { 'x-client': 'web' }\n})\nconst { data: hi } = await remote.get()",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/eden/treaty/config.md",
+      "sources": [
+        "https://elysiajs.com/eden/overview.md",
+        "https://elysiajs.com/eden/fetch.md",
+        "https://elysiajs.com/eden/treaty/overview.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-030",
+      "topic": "eden-and-types",
+      "title": "Narrow the { data, error } union before using data",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Calling an Eden Treaty endpoint that can answer with a non-2xx status.",
+      "guidance": "Eden Treaty resolves to { data, error, response, status, headers }. data holds the 2xx value and error holds anything with status >= 300, typed from the response schema declared for that status, so switch (error.status) narrows error.value. Until the error is handled the data type stays nullable, so guard with if (error) and return or throw there. Streams and SSE responses are typed as AsyncGenerator, so consume them with for await. Treat 3xx/4xx/5xx uniformly: the tip in the official docs is that any status >= 300 puts the value in error and leaves data null.",
+      "avoid": "const { data } = await api.user.post(...); data.name without checking error first.",
+      "prefer": "const { data, error } = await api.user.post(...); if (error) { switch (error.status) { ... } } return data",
+      "checklist": [
+        "Every call destructures both data and error",
+        "error is narrowed by status before data is used",
+        "Stream and SSE results consumed with for await"
+      ],
+      "example": "const { data, error } = await api.user.post({ name })\n\nif (error) {\n  switch (error.status) {\n    case 400:\n      throw error.value // narrowed by the 400 response schema\n    default:\n      throw error.value\n  }\n}\n\n// error handled: data is now unwrapped\nreturn data",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/eden/treaty/response.md",
+      "sources": [
+        "https://elysiajs.com/eden/overview.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-031",
+      "topic": "eden-and-types",
+      "title": "Keep the server type narrow: per-status response schemas, returned status() and named models",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Choosing how handlers return data and errors so the client type stays precise.",
+      "guidance": "Eden reads the same inference Elysia computes, so anything that widens the server type widens the client's. Give routes per-status response schemas, return status(code, value) rather than throwing for expected branches so they join the inferred union, and reference named models instead of inline literals so generated types are stable. Avoid as any and @ts-ignore inside handlers: they erase the very types the client consumes. When inference becomes slow, split the app into sub-instances and export the sub-app type for the client instead of suppressing types; the TypeScript guide documents this sub-app pattern for Eden performance.",
+      "avoid": "return new Response(JSON.stringify(x)) (no type for the client) or @ts-ignore inside route handlers.",
+      "prefer": "Schema-declared responses with return status(400, 'Invalid') and named models for shared shapes.",
+      "checklist": [
+        "Each handler's success and failure branches have response schemas",
+        "No as any / @ts-ignore in handlers or plugin definitions",
+        "Sub-app type exported when client inference is slow",
+        "Named models used for shapes shared with the client"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nconst ErrorDTO = t.Union([t.Object({ code: t.Literal('BAD_NAME') })])\n\nexport const app = new Elysia()\n  .model({ 'user.signIn': t.Object({ name: t.String() }) })\n  .post('/user', ({ body, status }) => {\n    if (body.name === 'Otto') return status(400, { code: 'BAD_NAME' as const })\n    return { name: body.name }\n  }, {\n    body: 'user.signIn',\n    response: { 200: t.Object({ name: t.String() }), 400: ErrorDTO }\n  })\n\nexport type App = typeof app",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/eden/treaty/response.md",
+      "sources": [
+        "https://elysiajs.com/patterns/typescript.md",
+        "https://elysiajs.com/patterns/macro.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-032",
+      "topic": "security-and-deployment",
+      "title": "Configure cookie.secrets whenever cookie signing is enabled",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Using new Elysia({ cookie: { sign: [...] } }) or t.Cookie(..., { secrets, sign }).",
+      "guidance": "Enabling signing without a usable secret fails at runtime: route compilation throws 'cookie secret must be defined' when cookie.secrets is missing and \"cookie secret can't be an empty string\" when it is '', and reading a signed cookie without secrets throws 'No secret is provided to cookie plugin'. Set cookie.secrets to a non-empty string or an array of strings on the same instance or cookie schema that enables sign; cookie config is merged into consuming plugins, so a signed cookie's policy reaches nested plugins. For rotation list the newest secret first and add null as the last array entry only during a migration window to accept unsigned cookies. Sign through the app config instead of calling signCookie(value, null), which throws TypeError('Secret key must be provided').",
+      "avoid": "cookie: { sign: ['session'] } without secrets, an empty-string secret, or deleting the old secret on rotation.",
+      "prefer": "new Elysia({ cookie: { secrets: [newSecret, oldSecret], sign: ['session'] } })",
+      "checklist": [
+        "Every cookie.sign configuration has a non-empty cookie.secrets",
+        "Secrets are rotated by prepending the new one, not by replacing",
+        "null in the secrets array removed once migration completes",
+        "No manual signCookie(value, null) calls"
+      ],
+      "example": "import { Elysia, t } from 'elysia'\n\nnew Elysia({\n  cookie: {\n    // newest first; add null as the last entry only during migration\n    secrets: [process.env.COOKIE_SECRET!, 'previous-secret', null],\n    sign: ['session']\n  }\n})\n  .get('/', ({ cookie: { session } }) => session.value, {\n    cookie: t.Cookie({ session: t.Optional(t.String()) })\n  })",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/compose.ts#L649-L664",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/cookies.ts#L403-L412",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L704-L710",
+        "https://elysiajs.com/patterns/cookie.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-033",
+      "topic": "security-and-deployment",
+      "title": "Validate SSE payloads: non-negative integer retry and single-line id/event",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Streaming Server-Sent Events with sse(...) from a generator or async generator.",
+      "guidance": "sse(payload) returns a marker whose toSSE() serialises the event. retry must be a non-negative safe integer (Number.isSafeInteger(retry) && retry >= 0): a negative, fractional, Infinity or unsafe value makes serialisation throw TypeError('SSE retry must be a non-negative safe integer') while the stream is already open. id and event are stringified and must not contain CR or LF (they throw 'SSE id must not contain newlines' / 'SSE event must not contain newlines'); data is split on newlines into multiple data: lines automatically. Set headers before the first yield because set.headers mutations after the first chunk are ignored, and yield sse({ event: 'end' }) to close a subscription.",
+      "avoid": "sse({ retry: 1.5, data }) or interpolating user input into event/id; mutating set.headers after the first yield.",
+      "prefer": "yield sse({ retry: 3000, event: 'message', data }) with a whitelisted event name.",
+      "checklist": [
+        "retry is omitted or a non-negative integer (0 is valid)",
+        "event and id never contain CR/LF and are not raw user input",
+        "Headers set before the first yield",
+        "A terminating event is yielded before returning"
+      ],
+      "example": "import { Elysia, sse } from 'elysia'\n\nnew Elysia().get('/sse', function* ({ set }) {\n  set.headers['x-stream'] = '1' // only honoured before the first yield\n  yield sse({ event: 'message', data: { ok: true }, retry: 3000 })\n  yield sse({ event: 'end' })\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1255-L1278",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/test/response/stream.test.ts#L405-L417",
+        "https://elysiajs.com/essential/handler.md"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-034",
+      "topic": "security-and-deployment",
+      "title": "Keep production validation output redacted and bound request sizes and timeouts",
+      "appliesTo": "Elysia 1.4",
+      "severity": "must",
+      "when": "Deploying with NODE_ENV=production, or terminating TLS and requests in Bun.",
+      "guidance": "In production Elysia omits validation detail ({ type: 'validation', on, found } only) unless allowUnsafeValidationDetails: true is set; leave the default off for anything that is not a public API and make sure NODE_ENV=production is actually set in the deployed process. Configure the server through serve: maxRequestBodySize (default 128MB) bounds uploads, idleTimeout (default 30s) aborts stalled requests, serve.tls.{cert,key} enables TLS, hostname defaults to 0.0.0.0 and reusePort defaults to true. Pin the 1.4.x patch line: 1.4.33 is a security-hardening release whose changelog lists GHSA advisories for generated code, signed-cookie decoding, path handling and streamed responses.",
+      "avoid": "Shipping allowUnsafeValidationDetails: true, leaving the default 128MB body limit on a public upload route, or running an unpinned older 1.4.x.",
+      "prefer": "NODE_ENV=production with default redaction, tuned serve limits, and Elysia pinned to 1.4.33.",
+      "checklist": [
+        "NODE_ENV=production is set in the deployed process",
+        "allowUnsafeValidationDetails is not enabled globally",
+        "serve.maxRequestBodySize and serve.idleTimeout tuned for the surface",
+        "Elysia pinned to the current 1.4.x security patch"
+      ],
+      "example": "import { Elysia } from 'elysia'\n\nnew Elysia({\n  serve: {\n    maxRequestBodySize: 1024 * 1024, // 1MB instead of the 128MB default\n    idleTimeout: 60,\n    tls: { cert: Bun.file('cert.pem'), key: Bun.file('key.pem') }\n  }\n}).get('/', () => 'ok')",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/configuration.md",
+      "sources": [
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L24-L24",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/error.ts#L767-L772",
+        "https://elysiajs.com/patterns/error-handling.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/CHANGELOG.md#L1-L19"
+      ]
+    },
+    {
+      "id": "ELYSIA-BP-035",
+      "topic": "security-and-deployment",
+      "title": "Pick the runtime adapter deliberately and harden the deployment artefact",
+      "appliesTo": "Elysia 1.4",
+      "severity": "should",
+      "when": "Deploying to Bun, Node.js, Deno or Cloudflare Workers, or building a container image.",
+      "guidance": "adapter selects the runtime integration: it defaults to BunAdapter when Bun is defined and the Web Standard adapter otherwise, and @elysia/node or elysia/adapter/cloudflare-worker are opt-in. On Cloudflare Workers pass CloudflareAdapter and call .compile() before exporting the app, and accept the documented limitations (no Elysia.file/static plugin, no OpenAPI type gen, no inlined responses). For production prefer a compiled single binary (bun build --compile --target bun-linux-x64 with --minify-whitespace --minify-syntax; avoid --minify when using OpenTelemetry because it shreds function names) or a bundled JS file run with NODE_ENV=production, inside a distroless image. Elysia is single-threaded: fork os.availableParallelism() workers with node:cluster, since Bun's SO_REUSEPORT lets them share the port on Linux.",
+      "avoid": "Shipping unbundled TypeScript to production, or assuming a default adapter works on Node/Workers without one.",
+      "prefer": "adapter per runtime, .compile() on edge runtimes, compiled binary in a distroless image, cluster mode for CPU-bound load.",
+      "checklist": [
+        "The runtime adapter is chosen explicitly for non-Bun targets",
+        ".compile() is called before exporting a Cloudflare Worker app",
+        "The production artefact is a compiled binary or bundled JS with NODE_ENV=production",
+        "Cluster mode enabled when a single process cannot use the CPU budget",
+        "Known edge-runtime limitations (file/static/OpenAPI typegen) are not relied on"
+      ],
+      "example": "import { Elysia } from 'elysia'\nimport { CloudflareAdapter } from 'elysia/adapter/cloudflare-worker'\n\nexport default new Elysia({ adapter: CloudflareAdapter })\n  .get('/', () => 'Hello Cloudflare Worker!')\n  // Required on edge runtimes: compile before exporting\n  .compile()",
+      "exampleLang": "ts",
+      "source": "https://elysiajs.com/patterns/deploy.md",
+      "sources": [
+        "https://elysiajs.com/integrations/cloudflare-worker.md",
+        "https://elysiajs.com/integrations/node.md",
+        "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L413-L415"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1435 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "trpc-server",
+  "dependency": "@trpc/server",
+  "version": "11.37.2",
+  "requires": {},
+  "evidence": [
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/package.json#L26-L177",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/index.ts#L1-L1",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/@trpc/server/index.ts#L1-L153",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/@trpc/server/http.ts#L1-L27",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L35-L55",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L135-L163",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/rootConfig.ts#L75-L146",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/rpc/codes.ts#L11-L44",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L331-L342",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L510-L576",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L592-L661",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/http/resolveResponse.ts#L356-L358",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/v11/docs/migrate-from-v10-to-v11.md#L252-L256",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/v11/docs/migrate-from-v10-to-v11.md#L266-L277",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/v11/docs/migrate-from-v10-to-v11.md#L423-L425",
+    "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/blog/announcing-trpc-v11.md#L167-L168",
+    "https://trpc.io/docs/server/routers.md",
+    "https://trpc.io/docs/server/procedures.md",
+    "https://trpc.io/docs/server/error-handling.md",
+    "https://trpc.io/docs/server/server-side-calls.md",
+    "https://trpc.io/docs/server/merging-routers.md"
+  ],
+  "selectors": [
+    {
+      "feature": "removedResolveHttpResponse",
+      "kind": "call",
+      "from": [
+        "@trpc/server/http",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "resolveHTTPResponse"
+      ],
+      "prohibit": {
+        "id": "TRPC-001",
+        "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/v11/docs/migrate-from-v10-to-v11.md#L252-L256",
+        "requirement": "v11 replaced resolveHTTPResponse with a Fetch based resolveResponse; @trpc/server/http exports resolveResponse, getHTTPStatusCode and getHTTPStatusCodeFromError, and no resolveHTTPResponse symbol exists in the package source.",
+        "fix": "Call resolveResponse({ req, router, createContext, endpoint }) from '@trpc/server/http' with a Fetch Request and return the Response it resolves to."
+      }
+    },
+    {
+      "feature": "removedFormDataHelpers",
+      "kind": "call",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "experimental_parseMultipartFormData",
+        "experimental_isMultipartFormDataRequest",
+        "experimental_composeUploadHandlers",
+        "experimental_createMemoryUploadHandler",
+        "experimental_contentTypeHandlers"
+      ],
+      "prohibit": {
+        "id": "TRPC-002",
+        "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/v11/docs/migrate-from-v10-to-v11.md#L266-L277",
+        "requirement": "All experimental form-data entry points were removed in v11 (experimental_parseMultipartFormData, experimental_isMultipartFormDataRequest, experimental_composeUploadHandlers, experimental_createMemoryUploadHandler, experimental_contentTypeHandlers); none of them are exported anywhere in the package source.",
+        "fix": "Send FormData through a normal httpLink request, or use octetInputParser from '@trpc/server/http' for raw binary bodies."
+      }
+    },
+    {
+      "feature": "reservedRouterKeys",
+      "kind": "instance",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.create",
+        "initTRPC.context",
+        "initTRPC.meta",
+        "initTRPC.context.meta",
+        "initTRPC.meta.context"
+      ],
+      "members": [
+        "router"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "then",
+            "call",
+            "apply"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TRPC-003",
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L331-L342",
+            "test": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.test.ts#L7-L15",
+            "requirement": "Router records may not use the reserved top-level keys then, call or apply: t.router({ then: ... }) throws 'Reserved words used in `router({})` call: then' because routers and callers are returned inside promises and proxies.",
+            "fix": "Rename the top-level key (for example callbacks) or move the procedure into a sub-router, where the reserved-word check does not apply."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "initTRPCCreateOptions",
+      "kind": "call",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.create"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "transformer",
+            "errorFormatter",
+            "allowOutsideOfServer",
+            "isServer",
+            "isDev",
+            "defaultMeta",
+            "sse",
+            "jsonl",
+            "pathSeparator",
+            "experimental"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TRPC-004",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L35-L55",
+            "requirement": "initTRPC.create() takes only the runtime config keys declared by RuntimeConfigOptions: transformer, errorFormatter, allowOutsideOfServer, isServer, isDev, defaultMeta, sse, jsonl, pathSeparator and experimental. Any other key is silently ignored at runtime.",
+            "fix": "Keep only supported option keys on the create() call; move anything else into context, middleware or metadata."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "errorFormatter"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "TRPC-006",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L173-L186",
+            "requirement": "errorFormatter is called as a function of { shape, error, ... } for every error response; passing a non-function (for example a preset name or an object) is stored as the formatter and breaks error serialisation.",
+            "fix": "Pass a function: errorFormatter({ shape, error }) { return shape; }."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "transformer"
+          ],
+          "expect": "plainObject",
+          "allowMissing": true,
+          "rule": {
+            "id": "TRPC-008",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/transformer.ts#L80-L87",
+            "requirement": "The transformer option is read with the 'input' in transformer check inside getDataTransformer, which throws a TypeError for primitives; it must be an object with serialize/deserialize or with input/output transformers.",
+            "fix": "Pass the imported transformer object (for example superjson) rather than its name or a string."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "initTRPCBuilderCreateOptions",
+      "kind": "instance",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.context",
+        "initTRPC.meta",
+        "initTRPC.context.meta",
+        "initTRPC.meta.context"
+      ],
+      "members": [
+        "create"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "transformer",
+            "errorFormatter",
+            "allowOutsideOfServer",
+            "isServer",
+            "isDev",
+            "defaultMeta",
+            "sse",
+            "jsonl",
+            "pathSeparator",
+            "experimental"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TRPC-005",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L135-L163",
+            "requirement": "The create() call at the end of the initTRPC.context<T>() / .meta<T>() chain takes the same RuntimeConfigOptions object as initTRPC.create(): transformer, errorFormatter, allowOutsideOfServer, isServer, isDev, defaultMeta, sse, jsonl, pathSeparator and experimental. Other keys are ignored.",
+            "fix": "Keep only supported option keys on the chained create() call."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "errorFormatter"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "TRPC-007",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L173-L186",
+            "requirement": "The chained create() stores opts.errorFormatter directly as the root config's errorFormatter and calls it for every error; a non-function value breaks error serialisation.",
+            "fix": "Pass a function to errorFormatter on the chained create() call."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "transformer"
+          ],
+          "expect": "plainObject",
+          "allowMissing": true,
+          "rule": {
+            "id": "TRPC-009",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/transformer.ts#L80-L87",
+            "requirement": "The chained create() passes opts.transformer to getDataTransformer, whose 'input' in transformer probe throws a TypeError when the value is not an object.",
+            "fix": "Pass the imported transformer object to the chained create() call."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "trpcErrorOptions",
+      "kind": "new",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "TRPCError"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "code"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "PARSE_ERROR",
+            "BAD_REQUEST",
+            "INTERNAL_SERVER_ERROR",
+            "NOT_IMPLEMENTED",
+            "BAD_GATEWAY",
+            "SERVICE_UNAVAILABLE",
+            "GATEWAY_TIMEOUT",
+            "UNAUTHORIZED",
+            "PAYMENT_REQUIRED",
+            "FORBIDDEN",
+            "NOT_FOUND",
+            "METHOD_NOT_SUPPORTED",
+            "TIMEOUT",
+            "CONFLICT",
+            "PRECONDITION_FAILED",
+            "PAYLOAD_TOO_LARGE",
+            "UNSUPPORTED_MEDIA_TYPE",
+            "UNPROCESSABLE_CONTENT",
+            "PRECONDITION_REQUIRED",
+            "TOO_MANY_REQUESTS",
+            "CLIENT_CLOSED_REQUEST"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "TRPC-010",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/rpc/codes.ts#L11-L44",
+            "requirement": "TRPCError.code must be one of the 21 keys of TRPC_ERROR_CODES_BY_KEY (PARSE_ERROR, BAD_REQUEST, INTERNAL_SERVER_ERROR, NOT_IMPLEMENTED, BAD_GATEWAY, SERVICE_UNAVAILABLE, GATEWAY_TIMEOUT, UNAUTHORIZED, PAYMENT_REQUIRED, FORBIDDEN, NOT_FOUND, METHOD_NOT_SUPPORTED, TIMEOUT, CONFLICT, PRECONDITION_FAILED, PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, UNPROCESSABLE_CONTENT, PRECONDITION_REQUIRED, TOO_MANY_REQUESTS, CLIENT_CLOSED_REQUEST).",
+            "fix": "Use a code from TRPC_ERROR_CODES_BY_KEY; an unrecognised code falls back to HTTP 500 and an unstable JSON-RPC number."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "code"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "TRPC-011",
+            "advisory": true,
+            "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122",
+            "requirement": "The TRPCError constructor always assigns this.code = opts.code, so an options object without a code produces an error whose code is undefined and which serialises as an unknown 500.",
+            "fix": "Always pass code in the options object: new TRPCError({ code: 'NOT_FOUND', message, cause })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "trpcErrorOptionsObject",
+      "kind": "new",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "TRPCError"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TRPC-012",
+          "advisory": true,
+          "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122",
+          "requirement": "The TRPCError constructor destructures its single options argument (getCauseFromUnknown(opts.cause)); calling new TRPCError() with no argument throws a TypeError instead of producing a TRPCError.",
+          "fix": "Pass an options object: new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message, cause })."
+        }
+      }
+    },
+    {
+      "feature": "createCallerFactoryRouter",
+      "kind": "instance",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.create",
+        "initTRPC.context",
+        "initTRPC.meta",
+        "initTRPC.context.meta",
+        "initTRPC.meta.context"
+      ],
+      "members": [
+        "createCallerFactory"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "TRPC-013",
+          "advisory": true,
+          "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L510-L576",
+          "requirement": "t.createCallerFactory is the factory factory: t.createCallerFactory(router) returns the createCaller function for that router, and the returned function destructures router._def. Calling t.createCallerFactory() with no router throws on the first caller invocation.",
+          "fix": "Call t.createCallerFactory(appRouter) once, then createCaller(ctx) per request."
+        }
+      }
+    },
+    {
+      "feature": "routerRecordArgument",
+      "kind": "instance",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.create",
+        "initTRPC.context",
+        "initTRPC.meta",
+        "initTRPC.context.meta",
+        "initTRPC.meta.context"
+      ],
+      "members": [
+        "router"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TRPC-014",
+          "advisory": true,
+          "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L331-L342",
+          "requirement": "t.router() reads its argument with Object.keys(input) to find reserved words and then walks the record, so a router must be created from an object of procedures, routers or nested records; a missing or non-object argument throws a TypeError.",
+          "fix": "Always call t.router({ ... }) with an object literal or a record constant."
+        }
+      }
+    },
+    {
+      "feature": "mergeRoutersArguments",
+      "kind": "instance",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "initTRPC.create",
+        "initTRPC.context",
+        "initTRPC.meta",
+        "initTRPC.context.meta",
+        "initTRPC.meta.context"
+      ],
+      "members": [
+        "mergeRouters"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TRPC-015",
+          "advisory": true,
+          "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L592-L661",
+          "requirement": "t.mergeRouters(...routers) is variadic over router objects; it reads _def._config from every argument and throws 'You seem to have several transformers' or 'You seem to have several error formatters' when two routers carry different non-default config, so it must be given routers built from one initTRPC instance (the mismatch itself cannot be proven statically).",
+          "fix": "Pass router objects produced by the same initTRPC instance, for example t.mergeRouters(postRouter, userRouter)."
+        }
+      }
+    },
+    {
+      "feature": "trackedId",
+      "kind": "call",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "tracked"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "TRPC-016",
+          "advisory": true,
+          "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/stream/tracked.ts#L46-L66",
+          "requirement": "tracked(id, data) throws when id is an empty string ('`id` must not be an empty string as empty string is the same as not setting the id at all') and when it contains line breaks or null characters; the id must be a usable Server-Sent Events id so a client can resume with lastEventId.",
+          "fix": "Pass a stable non-empty id such as post.id or a sequence number, never an empty string."
+        }
+      }
+    },
+    {
+      "feature": "resolveResponseAwaited",
+      "kind": "call",
+      "from": [
+        "@trpc/server/http",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "resolveResponse"
+      ],
+      "requireAwait": {
+        "id": "TRPC-017",
+        "advisory": true,
+        "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/http/resolveResponse.ts#L356-L358",
+        "requirement": "resolveResponse is an async function returning Promise<Response>; dropping the promise leaves the request unanswered.",
+        "fix": "await resolveResponse(...) (or return it) and send the resulting Response."
+      }
+    },
+    {
+      "feature": "callTRPCProcedureAwaited",
+      "kind": "call",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "callTRPCProcedure"
+      ],
+      "requireAwait": {
+        "id": "TRPC-018",
+        "advisory": true,
+        "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L471-L508",
+        "requirement": "callTRPCProcedure (exported as callProcedure) is an async function that resolves the procedure at the path and returns its result; an unawaited call swallows the procedure result and its errors.",
+        "fix": "await callTRPCProcedure({ router, type, path, ctx, getRawInput }) or return it."
+      }
+    },
+    {
+      "feature": "deprecatedSseAlias",
+      "kind": "call",
+      "from": [
+        "@trpc/server",
+        "@trpc/server/unstable-core-do-not-import"
+      ],
+      "names": [
+        "sse"
+      ],
+      "prohibit": {
+        "id": "TRPC-019",
+        "advisory": true,
+        "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/stream/tracked.ts#L24-L31",
+        "requirement": "sse({ id, data }) is a deprecated wrapper that forwards to tracked(id, data); the v11 docs and source both point at tracked() as the supported way to tag subscription events.",
+        "fix": "Replace sse({ id, data }) with tracked(id, data)."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "TRPC-BP-001",
+      "topic": "core",
+      "title": "Initialize tRPC exactly once in a shared trpc.ts module",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Any backend with more than one router file or more than one entry point",
+      "guidance": "Call initTRPC once, export the resulting builders from a single module, and import them everywhere. A second initTRPC instance produces routers with a different _config, and t.mergeRouters() then throws 'You seem to have several transformers' or 'You seem to have several error formatters'. Keeping one instance also guarantees that context and metadata types line up across every router.",
+      "avoid": "Calling initTRPC.create() in each router file and merging the results",
+      "prefer": "One trpc.ts that exports t, router, publicProcedure and any shared middlewares",
+      "checklist": [
+        "Create trpc.ts and call initTRPC exactly once",
+        "Export t.router, t.procedure and shared middlewares from trpc.ts",
+        "Import those exports everywhere instead of re-initializing",
+        "Treat a second initTRPC call as a review blocker"
+      ],
+      "example": "import { initTRPC } from \"@trpc/server\";\n\nconst t = initTRPC.context<Context>().create();\n\nexport const router = t.router;\nexport const publicProcedure = t.procedure;\nexport const middleware = t.middleware;",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/routers.md",
+      "sources": [
+        "https://trpc.io/docs/server/overview.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-002",
+      "topic": "core",
+      "title": "Declare context and meta types before calling create()",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "You call initTRPC.create() and want typed ctx or meta inside procedures",
+      "guidance": "initTRPC returns a builder. Chain context<TContext>() and meta<TMeta>() (in either order) and only then call create(). The chain is type-only: it costs nothing at runtime and it is the single place where the context and metadata types enter every procedure, middleware, caller and error formatter.",
+      "avoid": "Casting ctx inside resolvers because initTRPC.create() produced an untyped object",
+      "prefer": "initTRPC.context<Context>().meta<Meta>().create() once, in trpc.ts",
+      "checklist": [
+        "Type the context with context<Context>() (or context<typeof createContext>())",
+        "Type metadata with meta<Meta>() when procedures use .meta()",
+        "Call create() last in the chain",
+        "Never re-declare the context type at the call site"
+      ],
+      "example": "import { initTRPC } from \"@trpc/server\";\nimport type { Context } from \"./context\";\n\ntype Meta = { requiresAuth?: boolean };\n\nconst t = initTRPC.context<Context>().meta<Meta>().create();",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/context.md",
+      "sources": [
+        "https://trpc.io/docs/server/metadata.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-003",
+      "topic": "core",
+      "title": "Keep the root config to the documented initTRPC.create() options",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Passing options to initTRPC.create(), such as transformer or errorFormatter",
+      "guidance": "The runtime config accepts transformer, errorFormatter, isDev, isServer, allowOutsideOfServer, defaultMeta, sse, jsonl, pathSeparator and experimental. Unknown keys are silently ignored at runtime, so the mistake surfaces later as a deceptively default configuration. Keep the object literal at the create() call so reviewers can see every runtime switch in one place.",
+      "avoid": "Passing ad-hoc keys through initTRPC.create({ ... }) and expecting them to work",
+      "prefer": "An inline options literal containing only documented keys",
+      "checklist": [
+        "Only use documented runtime config keys",
+        "Keep errorFormatter and transformer as objects/functions, not strings",
+        "Set allowOutsideOfServer only for tests",
+        "Prefer one options literal over spreading unknown config objects"
+      ],
+      "example": "const t = initTRPC.context<Context>().create({\n  transformer: superjson,\n  errorFormatter({ shape }) {\n    return shape;\n  },\n  sse: { ping: { enabled: true, intervalMs: 10000 } },\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/routers.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L35-L55"
+      ]
+    },
+    {
+      "id": "TRPC-BP-004",
+      "topic": "core",
+      "title": "Serve tRPC through the Fetch adapter and resolveResponse",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Deploying to Node, Bun, Deno, edge runtimes, Next.js or a serverless platform",
+      "guidance": "v11 adapters are built on the Fetch API. The fetch adapter (fetchRequestHandler) and the express/fastify/standalone/aws-lambda helpers all call resolveResponse, which takes { req, router, createContext, ... } and returns a Response. Reaching for resolveResponse directly is the portable option when your runtime already hands you a Request; importing resolveHTTPResponse from v10 will fail to resolve.",
+      "avoid": "Building your own HTTP layer on the removed resolveHTTPResponse helper",
+      "prefer": "The published adapter for your platform, or fetchRequestHandler on a plain Request",
+      "checklist": [
+        "Pick the published adapter for your runtime",
+        "Pass createContext through adapter options, not per procedure",
+        "Use resolveResponse (Fetch Request/Response), never resolveHTTPResponse",
+        "Reuse one router instance across requests"
+      ],
+      "example": "import { fetchRequestHandler } from \"@trpc/server/adapters/fetch\";\nimport { appRouter } from \"./router\";\nimport { createContext } from \"./context\";\n\nexport function handle(req: Request) {\n  return fetchRequestHandler({ endpoint: \"/api/trpc\", req, router: appRouter, createContext });\n}",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/adapters/fetch.md",
+      "sources": [
+        "https://trpc.io/docs/server/adapters.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-005",
+      "topic": "core",
+      "title": "Never import @trpc/server/unstable-core-do-not-import in application code",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Importing internal tRPC helpers, types or the router internals",
+      "guidance": "The package publishes an unstable-core-do-not-import entry point whose own header says not to import from it: it exists so TypeScript can name inferred types and so the official @trpc/* packages can glue themselves together. Everything you actually need is exported from @trpc/server or @trpc/server/http, and the unstable surface moves without a breaking-change note.",
+      "avoid": "Importing internal helpers such as createRouterFactory or getProcedureAtPath from the unstable entry",
+      "prefer": "Import from @trpc/server (root) or @trpc/server/http",
+      "checklist": [
+        "Import public symbols from @trpc/server or @trpc/server/http only",
+        "Treat an unstable-core import as a code-review blocker",
+        "Ask upstream for a public export instead of reaching into internals",
+        "Keep type-only imports of internal markers out of app code"
+      ],
+      "example": "// bad\nimport { getProcedureAtPath } from \"@trpc/server/unstable-core-do-not-import\";\n\n// good\nimport { initTRPC, TRPCError, tracked } from \"@trpc/server\";\nimport { getHTTPStatusCodeFromError } from \"@trpc/server/http\";",
+      "exampleLang": "ts",
+      "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import.ts#L1-L10",
+      "sources": [
+        "https://trpc.io/docs/server/overview.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-006",
+      "topic": "core",
+      "title": "Derive every client and server type from the router, never re-declare shapes",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Typing inputs, outputs, context or error shapes that already exist in the router",
+      "guidance": "The router is the single source of truth. Export the router type once (export type AppRouter = typeof appRouter) and derive everything else: inferRouterInputs, inferRouterOutputs, inferRouterContext, inferRouterError and inferProcedureInput/Output. Hand-written DTOs drift from the validators the moment a schema changes, and tRPC will happily keep both compiling.",
+      "avoid": "interface UserDto { ... } duplicated on the client because the router type was not exported",
+      "prefer": "inferRouterInputs<AppRouter> / inferRouterOutputs<AppRouter> and friends",
+      "checklist": [
+        "Export the router type from the server entry",
+        "Derive client and server types with the infer* helpers",
+        "Delete duplicated DTO declarations",
+        "Import the router type with import type so no server code is bundled"
+      ],
+      "example": "import type { inferRouterInputs, inferRouterOutputs } from \"@trpc/server\";\nimport type { AppRouter } from \"./server/router\";\n\ntype Inputs = inferRouterInputs<AppRouter>;\ntype Outputs = inferRouterOutputs<AppRouter>;\n\ntype PostId = Inputs[\"post\"][\"byId\"][\"id\"];",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/concepts.md",
+      "sources": [
+        "https://trpc.io/docs/server/procedures.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-007",
+      "topic": "routers-and-procedures",
+      "title": "Group procedures into small domain routers and nest them",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A router file grows past a handful of procedures or is owned by several features",
+      "guidance": "t.router({...}) accepts procedures, sub-routers and plain objects, so nesting can be expressed either with router(...) or with shorthand object literals. Small domain routers keep diffs local and let you merge them at the edge. Keep one root router that only composes others; a flat 100-procedure router becomes unmergeable in review.",
+      "avoid": "One giant router({...}) file where every feature touches every line",
+      "prefer": "postRouter, userRouter and a root appRouter that composes them",
+      "checklist": [
+        "One router per domain, named after the domain",
+        "Nest sub-routers under a key instead of prefixing procedure names",
+        "Keep the root router to composition only",
+        "Share procedures via a layer of base procedures, not copy-paste"
+      ],
+      "example": "import { router } from \"./trpc\";\nimport { postRouter } from \"./post\";\nimport { userRouter } from \"./user\";\n\nexport const appRouter = router({\n  post: postRouter,\n  user: userRouter,\n  health: {\n    ping: publicProcedure.query(() => \"ok\" as const),\n  },\n});\n\nexport type AppRouter = typeof appRouter;",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/routers.md",
+      "sources": [
+        "https://trpc.io/docs/server/merging-routers.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-008",
+      "topic": "routers-and-procedures",
+      "title": "Never name a router key then, call or apply",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Naming the top-level keys of a t.router({...}) call",
+      "guidance": "tRPC returns routers inside promises and proxies, so 'then', 'call' and 'apply' are reserved at the top level of a router record: t.router({ then: ... }) throws 'Reserved words used in router({}) call: then' when the router is built, and the same names collide with Function.prototype.call/apply on callers. Use a domain name such as callbacks or applications and put the reserved word deeper if you must.",
+      "avoid": "t.router({ then: myProcedure }) or a top-level 'call'/'apply' key",
+      "prefer": "A renamed top-level key, with the reserved word nested inside a sub-router",
+      "checklist": [
+        "Scan router keys for then, call and apply",
+        "Rename the key or wrap it in a sub-router",
+        "Remember the rule only bites at the top level of the router record",
+        "Cover it in a unit test that builds the router"
+      ],
+      "example": "// throws at router creation time\nt.router({ then: publicProcedure.query(() => \"x\") });\n\n// fine: renamed key, or nested inside a sub-router\nt.router({ callbacks: { then: publicProcedure.query(() => \"x\") } });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/routers.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L256-L271",
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L337-L342"
+      ]
+    },
+    {
+      "id": "TRPC-BP-009",
+      "topic": "routers-and-procedures",
+      "title": "Compose routers with t.mergeRouters, and keep their root config identical",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Merging routers that come from different files or packages",
+      "guidance": "t.mergeRouters(...routers) is variadic and flattens the procedures of every router into one namespace. It takes its root config from the first router and throws when two of them carry different error formatters, different transformers or different pathSeparators. Merging is only safe when every router descends from the same initTRPC instance, and when none of them sets a per-router override by accident.",
+      "avoid": "Merging routers produced by two initTRPC.create() calls that both set a transformer",
+      "prefer": "t.mergeRouters(a, b, c) over routers built from the one shared t",
+      "checklist": [
+        "Build every merged router from the same initTRPC instance",
+        "Check for a second errorFormatter or transformer before merging",
+        "Merge late, at the root, and export only the merged type",
+        "Expect the first router's root options to win"
+      ],
+      "example": "import { t } from \"./trpc\";\nimport { postRouter } from \"./post\";\nimport { userRouter } from \"./user\";\n\nexport const appRouter = t.mergeRouters(postRouter, userRouter);\nexport type AppRouter = typeof appRouter;",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/merging-routers.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L592-L661"
+      ]
+    },
+    {
+      "id": "TRPC-BP-010",
+      "topic": "routers-and-procedures",
+      "title": "Layer reusable procedures instead of repeating .use() chains",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Several procedures share the same middleware, validator or metadata",
+      "guidance": "A procedure builder is immutable and chainable, so publicProcedure.use(auth).input(schema).meta({ requiresAuth: true }) can be assigned to a named constant and reused. Layer them: public, authed (auth middleware), then feature procedure (input/output). Every layer stays greppable and the auth guarantee becomes a type, because the middleware narrows the context and the derived builder inherits the narrowed type.",
+      "avoid": "Copy-pasting the same .use(auth).input(z.object(...)) chain into every resolver",
+      "prefer": "authedProcedure = publicProcedure.use(authMiddleware) and per-feature builders on top",
+      "checklist": [
+        "Define publicProcedure once",
+        "Derive authedProcedure from publicProcedure with .use()",
+        "Derive per-feature procedures with .input()/.meta()",
+        "Never mutate a builder; assign the result to a new const"
+      ],
+      "example": "const publicProcedure = t.procedure;\nconst authedProcedure = publicProcedure.use(requireUser);\n\nconst createPost = authedProcedure\n  .input(z.object({ title: z.string().min(1) }))\n  .mutation(async ({ ctx, input }) => ctx.db.post.create({ data: { ...input, authorId: ctx.user.id } }));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/procedures.md",
+      "sources": [
+        "https://trpc.io/docs/server/middlewares.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-011",
+      "topic": "routers-and-procedures",
+      "title": "Create server-side callers with createCallerFactory once per router",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Calling procedures from a server component, route handler, cron job or test",
+      "guidance": "t.createCallerFactory(appRouter) returns a factory; the factory takes a context object (or a function returning one) and returns a caller whose procedures run directly, without HTTP and with the same middleware, validators and transformer as the wire path. Build the factory once at module scope and call it per request with a real context. appRouter.createCaller(ctx) still works for one-off scripts, but the factory keeps the context type explicit.",
+      "avoid": "Re-creating the caller factory on every request, or bypassing the caller with raw DB access",
+      "prefer": "const createCaller = t.createCallerFactory(appRouter) at module scope, then createCaller(await createContext(...))",
+      "checklist": [
+        "Build the factory once with t.createCallerFactory(appRouter)",
+        "Pass a real context (or a context factory) per request",
+        "Await the caller's procedure results",
+        "Use the caller in tests to avoid booting an HTTP server"
+      ],
+      "example": "import { t } from \"./trpc\";\nimport { appRouter } from \"./router\";\nimport { createContext } from \"./context\";\n\nexport const createCaller = t.createCallerFactory(appRouter);\n\nexport async function runCron() {\n  const caller = createCaller(await createContext({ req: new Request(\"http://localhost/cron\") }));\n  return caller.post.publishDue();\n}",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/server-side-calls.md",
+      "sources": [
+        "https://trpc.io/docs/server/routers.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-012",
+      "topic": "routers-and-procedures",
+      "title": "Lazy-load routers that pull in heavy dependencies",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "A router imports a large module or a cold-start-sensitive dependency",
+      "guidance": "The exported lazy() helper defers importing a router until a procedure inside it is actually called: lazy(() => import('./slow').then((m) => m.slowRouter)). The loader must resolve to a router or to a module with exactly one exported router, otherwise tRPC throws 'Invalid router module'. Lazy routers keep cold starts small; they do not change the client-facing type.",
+      "avoid": "Static imports of every router in the root router when one of them pulls in a heavy SDK",
+      "prefer": "lazy(() => import('./slow').then((m) => m.slowRouter)) inside the parent router record",
+      "checklist": [
+        "Import lazy from @trpc/server",
+        "Return the router directly from the loader, or a module with exactly one router export",
+        "Keep lazily loaded routers on the same initTRPC instance",
+        "Do not await the loader yourself; tRPC resolves it on demand"
+      ],
+      "example": "import { lazy } from \"@trpc/server\";\n\nexport const appRouter = router({\n  post: postRouter,\n  slow: lazy(() => import(\"./slow\").then((m) => m.slowRouter)),\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/merging-routers.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/router.ts#L128-L158"
+      ]
+    },
+    {
+      "id": "TRPC-BP-013",
+      "topic": "context-and-middleware",
+      "title": "Build the context once per request in createContext",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Handling a request in any adapter",
+      "guidance": "createContext is called once per request with { req, res, info } (adapter-dependent) and its result is what every procedure receives as ctx. Use it for dependency injection and request-scoped values (database handle, session, logger), not for business logic. Keep it side-effect free apart from reading the request: it also runs for batched calls, and it cannot see the procedure input in v11.",
+      "avoid": "Querying the database or parsing the body eagerly inside createContext",
+      "prefer": "A thin createContext that wires { db, session, req } and nothing else",
+      "checklist": [
+        "Create createContext in its own module and export it",
+        "Read headers/cookies, construct a db client and a session; do nothing else",
+        "Never rely on the procedure input inside createContext",
+        "Pass createContext through adapter options"
+      ],
+      "example": "import type { CreateNextContextOptions } from \"@trpc/server/adapters/next\";\nimport { db } from \"./db\";\nimport { getSession } from \"./auth\";\n\nexport async function createContext({ req }: CreateNextContextOptions) {\n  return { db, session: await getSession(req) };\n}\n\nexport type Context = Awaited<ReturnType<typeof createContext>>;",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/context.md",
+      "sources": [
+        "https://trpc.io/docs/server/adapters.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-014",
+      "topic": "context-and-middleware",
+      "title": "Type the root context from createContext, not from a duplicate interface",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Declaring the Context type used by initTRPC.context<Context>()",
+      "guidance": "initTRPC.context<T>() accepts either the context type or the type of the createContext function itself, and inferRouterContext<AppRouter> recovers it from a router. Deriving Context = Awaited<ReturnType<typeof createContext>> keeps the type and the function in sync; a hand-written interface silently diverges the moment createContext starts returning an extra field.",
+      "avoid": "export interface Context { ... } hand-maintained beside createContext",
+      "prefer": "export type Context = Awaited<ReturnType<typeof createContext>>",
+      "checklist": [
+        "Derive Context from createContext's return type",
+        "Or pass the function type directly: initTRPC.context<typeof createContext>()",
+        "Use inferRouterContext<AppRouter> on the client side",
+        "Re-check the type after adding a field to createContext"
+      ],
+      "example": "export type Context = Awaited<ReturnType<typeof createContext>>;\n\nconst t = initTRPC.context<Context>().create();\n// equivalent: initTRPC.context<typeof createContext>().create();",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/context.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/initTRPC.ts#L135-L163"
+      ]
+    },
+    {
+      "id": "TRPC-BP-015",
+      "topic": "context-and-middleware",
+      "title": "Authorize in middleware and narrow the context type",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Some procedures require a session, role or tenant",
+      "guidance": "Write the check once in t.middleware(async (opts) => { ... }) and pass the resolved values on with opts.next({ ctx: { user } }). The ctx you pass is merged into the existing context, and the derived procedure builder carries the narrowed type, so the resolver can use ctx.user without an assertion. Throw TRPCError with UNAUTHORIZED or FORBIDDEN from the middleware so the client sees the right HTTP status.",
+      "avoid": "Checking the session inside individual resolvers and casting ctx.user!",
+      "prefer": "One auth middleware that throws UNAUTHORIZED/FORBIDDEN and returns opts.next({ ctx: { user } })",
+      "checklist": [
+        "Throw TRPCError({ code: 'UNAUTHORIZED' }) when there is no session",
+        "Throw TRPCError({ code: 'FORBIDDEN' }) when the session lacks the role",
+        "Return opts.next({ ctx: { user } }) so the type narrows downstream",
+        "Derive authedProcedure from publicProcedure with .use()"
+      ],
+      "example": "const requireUser = t.middleware(async ({ ctx, next }) => {\n  if (!ctx.session) throw new TRPCError({ code: \"UNAUTHORIZED\" });\n  if (!ctx.session.user) throw new TRPCError({ code: \"FORBIDDEN\" });\n  return next({ ctx: { user: ctx.session.user } });\n});\n\nconst authedProcedure = publicProcedure.use(requireUser);",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/authorization.md",
+      "sources": [
+        "https://trpc.io/docs/server/middlewares.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-016",
+      "topic": "context-and-middleware",
+      "title": "Always call and return opts.next() in middleware",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Writing any middleware",
+      "guidance": "A middleware wraps the rest of the chain and must call opts.next() and return its result. Dropping the return value loses the resolver's data; calling next() twice runs the resolver twice; awaiting the result to log or transform is fine as long as you return it (or return a modified ok result). Short-circuiting on purpose (returning without calling next) is allowed, but then say so in a comment and return a well-typed value.",
+      "avoid": "An async middleware that calls opts.next() and forgets to return it",
+      "prefer": "const result = await opts.next(); ...; return result;",
+      "checklist": [
+        "Call opts.next() exactly once on the normal path",
+        "Return the result of opts.next() (possibly awaited first)",
+        "Return early without next() only for intentional short-circuits",
+        "Never call next() twice in a loop"
+      ],
+      "example": "const timing = t.middleware(async (opts) => {\n  const start = Date.now();\n  const result = await opts.next();\n  logger.debug({ path: opts.path, ms: Date.now() - start, ok: result.ok });\n  return result;\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/middlewares.md",
+      "sources": [
+        "https://trpc.io/docs/server/overview.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-017",
+      "topic": "context-and-middleware",
+      "title": "Mind the position of .input() in the middleware chain",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A middleware runs before an .input() validator",
+      "guidance": "Middlewares run in the order they are chained, and the parser you pass to .input() runs at its own position in that chain. A middleware chained before .input() gets opts.input as undefined; it must read the unvalidated value with await opts.getRawInput() (rawInput in v10 was replaced by this function). Put .input() before the middlewares that need validated input, or move them after it.",
+      "avoid": "Reading opts.input in a middleware that sits before the validator",
+      "prefer": "Chain .input() first, or use await opts.getRawInput() for the unparsed value",
+      "checklist": [
+        "Decide which middlewares need validated input",
+        "Place .input() before those middlewares in the chain",
+        "Use await opts.getRawInput() when you need the unparsed value",
+        "Remember a batched request can carry several calls"
+      ],
+      "example": "const rateLimit = t.middleware(async (opts) => {\n  const raw = await opts.getRawInput();\n  await limiter.check(opts.ctx.ip, opts.path);\n  return opts.next();\n});\n\nexport const createPost = t.procedure\n  .input(createPostSchema) // parser runs here\n  .use(rateLimit)        // so opts.input is already valid\n  .mutation(handler);",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/middlewares.md",
+      "sources": [
+        "https://trpc.io/docs/migrate-from-v10-to-v11.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-018",
+      "topic": "context-and-middleware",
+      "title": "Use typed per-procedure metadata instead of ad-hoc flags in the path",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "Middlewares, formatters or tooling need to know something about a procedure",
+      "guidance": "Declare the metadata type once with initTRPC.meta<T>(), attach it with .meta({...}) on a procedure or builder, and read it as opts.meta in middlewares, error formatters and server-side callers. A defaultMeta option on initTRPC.create() provides the base value that .meta() shallow-merges over. Metadata is typed, greppable and survives router merging, unlike a naming convention on the procedure path.",
+      "avoid": "Encoding flags in procedure names or inferring them from the path string",
+      "prefer": "initTRPC.meta<Meta>().create() plus .meta({ requiresAuth: true })",
+      "checklist": [
+        "Type metadata with initTRPC.meta<Meta>()",
+        "Attach metadata to procedure builders, not individual resolvers",
+        "Read it as opts.meta in middlewares and formatters",
+        "Use defaultMeta for values shared by every procedure"
+      ],
+      "example": "type Meta = { requiresAuth?: boolean; rateLimit?: number };\nconst t = initTRPC.meta<Meta>().context<Context>().create({\n  defaultMeta: { requiresAuth: true },\n});\n\nconst publicProcedure = t.procedure.meta({ requiresAuth: false });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/metadata.md",
+      "sources": [
+        "https://trpc.io/docs/server/middlewares.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-019",
+      "topic": "validation-and-transformers",
+      "title": "Validate every input with .input(schema) at the procedure boundary",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A procedure reads anything from the client",
+      "guidance": "Procedure.input() accepts any Standard Schema validator (Zod, Valibot, ArkType, Yup, Superstruct, ...) or a plain function. The schema does three jobs at once: it rejects bad input with BAD_REQUEST before the resolver runs, it strips unknown keys, and it is the type the client sees. Validate at the boundary only; the resolver then receives already-proven data.",
+      "avoid": "Reading ctx-less raw JSON in the resolver and checking fields with if-statements",
+      "prefer": "t.procedure.input(z.object({...})).query/mutation(...)",
+      "checklist": [
+        "Give every procedure that takes input an .input() validator",
+        "Prefer a Standard Schema library over hand-written checks",
+        "Let unknown keys be stripped rather than passed through",
+        "Never re-validate the same payload inside the resolver"
+      ],
+      "example": "import * as z from \"zod\";\n\nexport const byId = publicProcedure\n  .input(z.object({ id: z.string().min(1) }))\n  .query(async ({ ctx, input }) => ctx.db.post.findUniqueOrThrow({ where: { id: input.id } }));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/validators.md",
+      "sources": [
+        "https://trpc.io/docs/server/procedures.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-020",
+      "topic": "validation-and-transformers",
+      "title": "Only stack .input() calls with object schemas",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A middleware or base procedure already adds an .input() and the procedure adds another",
+      "guidance": "Stacked .input() calls merge by spreading object properties, so every layer must be an object type; a non-object schema such as z.string() cannot be merged and produces a type error. When two layers define the same property, the later one wins, and an optional input can only be chained after another optional input. Design the layers so each one owns a distinct set of keys.",
+      "avoid": ".input(z.string()) on a builder that already has an object .input()",
+      "prefer": "Object schemas at every layer, with disjoint keys",
+      "checklist": [
+        "Keep every stacked .input() an object schema",
+        "Do not redefine a key in two layers unless overriding on purpose",
+        "Chain optional inputs only after optional inputs",
+        "Prefer one complete object schema when there is no middleware-level input"
+      ],
+      "example": "const withPagination = publicProcedure.input(\n  z.object({ cursor: z.string().optional(), limit: z.number().min(1).max(100).default(20) }),\n);\n\nexport const listPosts = withPagination\n  .input(z.object({ tag: z.string().optional() })) // merged into one object\n  .query(async ({ input }) => ctx.db.post.findMany({ take: input.limit }));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/validators.md",
+      "sources": [
+        "https://trpc.io/docs/server/middlewares.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-021",
+      "topic": "validation-and-transformers",
+      "title": "Lock the response contract with .output(schema)",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A procedure returns data that a client or another service depends on",
+      "guidance": "Procedure.output() runs the schema against the resolver's return value and throws an internal error when the shape does not match, so a refactor can no longer silently change the wire contract. Output validators also work on subscriptions in v11. Use them on public boundaries, and use them to serialize Date/Decimal values explicitly rather than relying on the transformer.",
+      "avoid": "Returning whatever the ORM hands you and letting the client discover the shape",
+      "prefer": "A .output() schema on every public procedure",
+      "checklist": [
+        "Declare .output() on procedures others depend on",
+        "Fail loudly on a mismatch instead of shipping a surprise shape",
+        "Use .output() on subscriptions too",
+        "Convert Dates/Decimals explicitly when you do not use a transformer"
+      ],
+      "example": "export const byId = publicProcedure\n  .input(z.object({ id: z.string() }))\n  .output(z.object({ id: z.string(), title: z.string(), createdAt: z.date() }))\n  .query(async ({ ctx, input }) => ctx.db.post.findUniqueOrThrow({ where: { id: input.id } }));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/validators.md",
+      "sources": [
+        "https://trpc.io/docs/server/subscriptions.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-022",
+      "topic": "validation-and-transformers",
+      "title": "Configure the data transformer on the server root and on every client link",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Payloads contain Dates, Maps, Sets, BigInts, or anything JSON cannot carry",
+      "guidance": "The server declares the transformer once with initTRPC.create({ transformer: superjson }). In v11 the client no longer takes a transformer at its root: each HTTP link takes it (httpBatchLink({ url, transformer: superjson })), and the two sides must use the same transformer. A mismatch turns every Date into a string on one side and an error on the other, and it is invisible to the type checker.",
+      "avoid": "Setting the transformer only on the server, or only on the client root as in v10",
+      "prefer": "transformer on initTRPC.create() and on each client link",
+      "checklist": [
+        "Pass transformer to initTRPC.create() on the server",
+        "Pass the same transformer to every link on the client",
+        "Use the identical transformer instance/package on both sides",
+        "Cover the round trip with an integration test"
+      ],
+      "example": "// server\nconst t = initTRPC.context<Context>().create({ transformer: superjson });\n\n// client\nhttpBatchLink({\n  url: \"/api/trpc\",\n  transformer: superjson,\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/data-transformers.md",
+      "sources": [
+        "https://trpc.io/docs/migrate-from-v10-to-v11.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-023",
+      "topic": "validation-and-transformers",
+      "title": "Do not treat .input((value: T) => ...) as a runtime validator",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "You annotate a plain function passed to .input() or .output()",
+      "guidance": "A typed function passed to .input((value: MyInput) => ...) checks nothing at runtime: it trusts whatever the client sent and only coerces the type. The docs call this out explicitly. Use a Standard Schema validator for untrusted input, and reserve function parsers for trusted transforms whose input has already been validated by a schema chained earlier.",
+      "avoid": ".input((value: { id: string }) => ({ id: Number(value.id) })) as the only guard",
+      "prefer": "Chained object schema first, then a function transform",
+      "checklist": [
+        "Annotate .input() with a schema, not with a TypeScript parameter type",
+        "If you use a function parser, chain it after a schema",
+        "Same rule for .output() function parsers",
+        "Search the codebase for `.input((value:` parameter-typed function parsers during review"
+      ],
+      "example": "// checks nothing at runtime\npublicProcedure.input((value: { id: string }) => value);\n\n// validated, then transformed\npublicProcedure\n  .input(z.object({ id: z.string() }))\n  .input((value) => ({ id: Number(value.id) }));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/validators.md",
+      "sources": [
+        "https://trpc.io/docs/server/procedures.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-024",
+      "topic": "validation-and-transformers",
+      "title": "Use the http helpers for non-JSON content types",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "A procedure receives files, blobs, octet-streams or FormData",
+      "guidance": "For binary payloads, import octetInputParser from @trpc/server/http and pass it to .input(); the raw request body then arrives as an OctetInput instead of JSON. For multipart forms, build a FormData on the client and read it with formDataToObject-style parsing on the server; the v10 experimental_* form-data helpers were removed in v11 and are not coming back under those names.",
+      "avoid": "Base64-encoding megabytes of binary data into a JSON input",
+      "prefer": "octetInputParser for streams and FormData for multipart",
+      "checklist": [
+        "Import octetInputParser from @trpc/server/http",
+        "Send the body as an octet-stream from the client",
+        "Use FormData for multipart forms",
+        "Never reference experimental_* form-data helpers in v11 code"
+      ],
+      "example": "import { octetInputParser } from \"@trpc/server/http\";\n\nexport const upload = authedProcedure\n  .input(octetInputParser)\n  .mutation(async ({ input }) => store.write(await input.arrayBuffer()));",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/non-json-content-types.md",
+      "sources": [
+        "https://trpc.io/docs/migrate-from-v10-to-v11.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-025",
+      "topic": "error-handling",
+      "title": "Throw TRPCError with a code from the published code list",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A resolver or middleware needs to fail with a specific HTTP status",
+      "guidance": "TRPCError takes { code, message, cause }. The code must be one of the keys of TRPC_ERROR_CODES_BY_KEY (NOT_FOUND, FORBIDDEN, UNAUTHORIZED, CONFLICT, TOO_MANY_REQUESTS, ...), because that key is what maps to the JSON-RPC code and HTTP status the client sees. Anything else thrown becomes INTERNAL_SERVER_ERROR with the original error as its cause, so an unrecognized code is a silent 500.",
+      "avoid": "throw new Error('not found') or an invented code string",
+      "prefer": "throw new TRPCError({ code: 'NOT_FOUND', message: 'Post not found' })",
+      "checklist": [
+        "Pick the code from TRPC_ERROR_CODES_BY_KEY",
+        "Write a message that is safe to show to the client",
+        "Keep the original error in cause, not in message",
+        "Never invent a code string"
+      ],
+      "example": "import { TRPCError } from \"@trpc/server\";\n\nconst post = await ctx.db.post.findUnique({ where: { id: input.id } });\nif (!post) {\n  throw new TRPCError({ code: \"NOT_FOUND\", message: \"Post not found\" });\n}",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/error-handling.md",
+      "sources": [
+        "https://trpc.io/docs/rpc.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-026",
+      "topic": "error-handling",
+      "title": "Wrap unexpected errors with TRPCError({ cause }) instead of flattening them",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A third-party call or database driver throws",
+      "guidance": "TRPCError's cause keeps the original error — whatever is not an Error is wrapped in one — and the formatter, onError handler and per-procedure .errors() handlers can all inspect it. Flattening the cause into the message loses the stack and the instance checks, and it usually leaks internals to the client. Catch, add a code and a safe message, and hand the original error over as cause.",
+      "avoid": "throw new TRPCError({ code: 'INTERNAL_SERVER_ERROR', message: String(err) })",
+      "prefer": "throw new TRPCError({ code: 'BAD_GATEWAY', cause: err })",
+      "checklist": [
+        "Pass the original error as cause",
+        "Keep the message free of stack traces and SQL",
+        "Inspect cause instanceof MyError in formatters/handlers",
+        "Let unknown errors bubble and become INTERNAL_SERVER_ERROR"
+      ],
+      "example": "try {\n  return await payments.charge(input.amount);\n} catch (cause) {\n  throw new TRPCError({ code: \"BAD_GATEWAY\", message: \"Payment provider failed\", cause });\n}",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/error-handling.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/error/TRPCError.ts#L95-L122"
+      ]
+    },
+    {
+      "id": "TRPC-BP-027",
+      "topic": "error-handling",
+      "title": "Decide what the client sees with errorFormatter",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "Your app is not comfortable with the default error shape",
+      "guidance": "initTRPC.create({ errorFormatter({ shape, error }) { ... } }) controls the payload the client receives. Return only the fields you are willing to expose, and replace the message of INTERNAL_SERVER_ERRORs before they leave the server. The full error, with its cause, still reaches the onError handler, so logging does not have to move into the formatter. Validation errors arrive as BAD_REQUEST with the validator's message, so redact them too if you do not want to reveal your schema.",
+      "avoid": "return shape on INTERNAL_SERVER_ERROR when the message may contain secrets or SQL",
+      "prefer": "A formatter that whitelists fields and redacts internal messages",
+      "checklist": [
+        "Whitelist the fields that go to the client",
+        "Redact INTERNAL_SERVER_ERROR messages in production",
+        "Redact BAD_REQUEST messages if the schema must stay private",
+        "Log the full error in onError instead of the formatter"
+      ],
+      "example": "const t = initTRPC.context<Context>().create({\n  errorFormatter({ shape, error }) {\n    return {\n      ...shape,\n      message:\n        error.code === \"INTERNAL_SERVER_ERROR\" ? \"Something went wrong\" : shape.message,\n      data: { ...shape.data, code: error.code },\n    };\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/error-formatting.md",
+      "sources": [
+        "https://trpc.io/docs/server/error-handling.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-028",
+      "topic": "error-handling",
+      "title": "Use per-procedure .errors() handlers for localized error shapes",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "A procedure can fail in a domain-specific way the client must handle",
+      "guidance": "v11 adds .errors() to procedures and middlewares. Errors bubble upward through the chained .errors() handlers until one returns a shape or the global errorFormatter is reached, and chaining them produces a union of possible error shapes for that procedure. Put .errors() before .input() so it also covers validator failures, and switch on error.cause to give a typed shape to a known domain error.",
+      "avoid": "Encoding every domain error as a generic INTERNAL_SERVER_ERROR and parsing messages on the client",
+      "prefer": "A chained .errors((opts) => ...) handler that maps a known cause to a typed shape",
+      "checklist": [
+        "Chain .errors() on the shared procedure builder",
+        "Switch on opts.error.cause instanceof YourError",
+        "Return a shape with the same envelope as the default one",
+        "Place .errors() before .input() to cover validation errors"
+      ],
+      "example": "export const rateLimited = publicProcedure\n  .errors((opts) => {\n    if (opts.error.cause instanceof RateLimitError) {\n      return { ...opts.shape, message: \"Slow down\", data: { ...opts.shape.data, amountDue: opts.error.cause.amountDue } };\n    }\n    return opts.shape;\n  })\n  .input(publishSchema)\n  .mutation(publish);",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/error-formatting.md",
+      "sources": [
+        "https://trpc.io/docs/server/error-handling.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-029",
+      "topic": "error-handling",
+      "title": "Log in onError, not in the formatter",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "You want server-side logs of failed procedures",
+      "guidance": "Adapter options take an onError({ error, path, type, input, ctx, req }) hook that fires for every failed procedure with the untransformed error. The formatter runs for every response, is called with only the shape, and may be invoked in contexts where logging is unhelpful. Report from onError, and keep the formatter pure so the same unit test covers both success and failure payloads.",
+      "avoid": "console.error inside errorFormatter",
+      "prefer": "onError on the adapter options, with the full error and its cause",
+      "checklist": [
+        "Attach onError in the adapter options",
+        "Log the error code, path, type and cause",
+        "Keep the errorFormatter free of side effects",
+        "Do not log request bodies/secrets"
+      ],
+      "example": "export const handler = (req: Request) =>\n  fetchRequestHandler({\n    endpoint: \"/api/trpc\",\n    req,\n    router: appRouter,\n    createContext,\n    onError({ error, path, type }) {\n      logger.error({ path, type, code: error.code, cause: error.cause }, \"trpc failed\");\n    },\n  });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/error-handling.md",
+      "sources": [
+        "https://trpc.io/docs/server/adapters/fetch.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-030",
+      "topic": "error-handling",
+      "title": "Map HTTP statuses with the server helpers instead of hard-coding numbers",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "A non-tRPC route handler or middleware needs the status of a TRPCError",
+      "guidance": "getHTTPStatusCodeFromError(error) and getHTTPStatusCode(response) from @trpc/server/http implement the code-to-status table (NOT_FOUND to 404, TOO_MANY_REQUESTS to 429, ...) and return 207 for a batch whose responses disagree. Recomputing that table by hand drifts from the version you are running, and note that several codes share the JSON-RPC number -32603, so the status cannot always be recovered from the response alone.",
+      "avoid": "switch (error.code) { case 'NOT_FOUND': return 404; ... } hand-written in your route",
+      "prefer": "getHTTPStatusCodeFromError(error) for errors and getHTTPStatusCode(response) for encoded responses",
+      "checklist": [
+        "Import the helpers from @trpc/server/http",
+        "Use getHTTPStatusCodeFromError on a TRPCError",
+        "Use getHTTPStatusCode on a TRPCResponse (handles batches and 207)",
+        "Do not hard-code the status table"
+      ],
+      "example": "import { getHTTPStatusCodeFromError } from \"@trpc/server/http\";\nimport { isTRPCError } from \"./errors\";\n\nexport function toResponse(error: unknown) {\n  if (isTRPCError(error)) {\n    return new Response(null, { status: getHTTPStatusCodeFromError(error) });\n  }\n  return new Response(null, { status: 500 });\n}",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/rpc.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/http/getHTTPStatusCode.ts#L7-L63"
+      ]
+    },
+    {
+      "id": "TRPC-BP-031",
+      "topic": "subscriptions-and-streaming",
+      "title": "Write subscriptions as async generators and honour opts.signal",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A procedure streams more than one value to the client",
+      "guidance": "In v11 a subscription is an async generator: t.procedure.subscription(async function* (opts) { ... yield value; }). The result type is an AsyncGenerator, and returning an Observable is deprecated. Pass opts.signal to every listener you register and check opts.signal.aborted in loops, otherwise the generator keeps waiting with its listeners attached after the client disconnects.",
+      "avoid": "Returning an Observable or ignoring opts.signal",
+      "prefer": "async function* with an event listener that takes { signal: opts.signal }",
+      "checklist": [
+        "Declare subscriptions with async function* (opts)",
+        "Pass opts.signal to event emitters and fetchers",
+        "Check opts.signal.aborted in while loops",
+        "Yield values instead of pushing them into a subject"
+      ],
+      "example": "export const onPostAdd = publicProcedure.subscription(async function* (opts) {\n  const iterable = on(eventEmitter, \"post:add\", { signal: opts.signal });\n  for await (const [post] of iterable) {\n    yield tracked(post.id, post);\n  }\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/subscriptions.md",
+      "sources": [
+        "https://trpc.io/docs/server/websockets.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-032",
+      "topic": "subscriptions-and-streaming",
+      "title": "Wrap resumable events with tracked(id, data) and stable ids",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A client must resume a subscription after a reconnect",
+      "guidance": "yield tracked(id, data) attaches the id that the client sends back as input.lastEventId when it reconnects, so the server can resume from where it stopped. The id must be a non-empty string and must not contain newlines or null characters — tracked() throws for both, because those break Server-Sent Events framing. Use a stable ordered value such as a row id, a timestamp or a sequence number, and use isTrackedEnvelope to test the value in a validator.",
+      "avoid": "yield tracked('', post) or an id built from user-controlled text with newlines",
+      "prefer": "yield tracked(post.id, post) with a stable, non-empty id",
+      "checklist": [
+        "Import tracked (and isTrackedEnvelope) from @trpc/server",
+        "Give every resumable event a stable non-empty id",
+        "Never build the id from text containing newlines",
+        "Read input.lastEventId in the subscription resolver"
+      ],
+      "example": "import { isTrackedEnvelope, tracked } from \"@trpc/server\";\n\nexport const onNewPost = authedProcedure\n  .subscription(async function* (opts) {\n    const from = opts.input?.lastEventId ?? \"0\";\n    for await (const post of ctx.db.streamSince(from, { signal: opts.signal })) {\n      yield tracked(post.id, post);\n    }\n  });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/subscriptions.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/server/src/unstable-core-do-not-import/stream/tracked.ts#L46-L66"
+      ]
+    },
+    {
+      "id": "TRPC-BP-033",
+      "topic": "subscriptions-and-streaming",
+      "title": "Configure SSE on the server root and pair it with httpSubscriptionLink",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "Subscriptions are delivered over HTTP instead of WebSockets",
+      "guidance": "Server-sent events are the v11 default transport for subscriptions. Tune them through initTRPC.create({ sse: { ... } }): enabled, ping: { enabled, intervalMs }, emitAndEndImmediately, maxDurationMs and client options. The option also accepts a function of { path, ctx, meta } so a single root can degrade one procedure. On the client, use httpSubscriptionLink (or httpBatchStreamLink for batch streaming) with the same endpoint as your HTTP link.",
+      "avoid": "Leaving the SSE defaults in place on a platform that buffers responses or caps request duration",
+      "prefer": "Explicit sse options on initTRPC.create() plus httpSubscriptionLink on the client",
+      "checklist": [
+        "Set sse options on initTRPC.create()",
+        "Keep SSE pings enabled for proxy keep-alive",
+        "Bound long streams with maxDurationMs",
+        "Use httpSubscriptionLink on the client for SSE"
+      ],
+      "example": "const t = initTRPC.context<Context>().create({\n  sse: { ping: { enabled: true, intervalMs: 10000 }, maxDurationMs: 55000 },\n});\n\n// client\nhttpSubscriptionLink({ url: \"/api/trpc\" });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/client/links/httpSubscriptionLink.md",
+      "sources": [
+        "https://trpc.io/docs/server/subscriptions.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-034",
+      "topic": "subscriptions-and-streaming",
+      "title": "Release listeners and timers in finally inside the generator",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "The subscription registers listeners, intervals or subscriptions to an external feed",
+      "guidance": "An async generator is closed when the client disconnects or opts.signal aborts, which runs the generator's finally blocks. Put cleanup there — remove the listener, clear the interval, unsubscribe from the upstream feed — instead of relying on the code after the loop. Cleanup in finally also runs when the client stops the stream from the server side, which v11 supports.",
+      "avoid": "Cleanup code placed after the while loop, where an abort skips it",
+      "prefer": "try { ... } finally { cleanup() } inside the generator body",
+      "checklist": [
+        "Register listeners inside the generator",
+        "Remove them in a finally block",
+        "Clear intervals and timers in the same block",
+        "Test a client-side abort and assert the cleanup ran"
+      ],
+      "example": "export const onTick = publicProcedure.subscription(async function* (opts) {\n  const queue: string[] = [];\n  const onEvent = (e: string) => queue.push(e);\n  source.on(\"event\", onEvent);\n  try {\n    while (!opts.signal?.aborted) {\n      await waitForNext(queue);\n      yield queue.shift();\n    }\n  } finally {\n    source.off(\"event\", onEvent);\n  }\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/subscriptions.md",
+      "sources": [
+        "https://trpc.io/docs/client/links/httpSubscriptionLink.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-035",
+      "topic": "subscriptions-and-streaming",
+      "title": "Validate subscription output and keep the generator typed",
+      "appliesTo": "@trpc/server v11",
+      "severity": "info",
+      "when": "A subscription yields domain objects",
+      "guidance": "Subscriptions accept .output() validators in v11, so every yielded value can be checked against a schema before it is serialized. Remember the yield type of tracked() is a tuple envelope, so the output schema must describe the envelope (or the raw value if you do not use tracked). Validating the yield catches the classic mistake of yielding a promise or an ORM entity that the transformer cannot serialize.",
+      "avoid": "Yielding raw ORM entities or promises from a subscription",
+      "prefer": "yield plain objects and declare an .output() schema that matches",
+      "checklist": [
+        "Await values before yielding them",
+        "Declare .output() on subscriptions that ship domain objects",
+        "Use a custom schema with isTrackedEnvelope when you yield tracked envelopes",
+        "Return plain JSON-friendly objects"
+      ],
+      "example": "import { isTrackedEnvelope, tracked, type TrackedEnvelope } from \"@trpc/server\";\n\nconst envelope = z.custom<TrackedEnvelope<{ id: string; title: string }>>(isTrackedEnvelope);\n\nexport const onPost = publicProcedure\n  .output(envelope)\n  .subscription(async function* () {\n    yield tracked(\"1\", { id: \"1\", title: \"hello\" });\n  });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/server/subscriptions.md",
+      "sources": [
+        "https://trpc.io/docs/server/validators.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-036",
+      "topic": "v11-migration",
+      "title": "Repoint a v10 root-level client transformer to the terminating links and the hydrator",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A v10 client passed `transformer` to `createTRPCClient` (or `createTRPCReact().createClient`) and no longer compiles",
+      "guidance": "v10 accepted the transformer once, as a root option of the client. v11 removed it and left a typed placeholder: `transformer?: TypeError<'The transformer property has moved to httpLink/httpBatchLink/wsLink'>`. The old call therefore still fails at compile time, with a message naming the new home, so the migration is: delete the root option and repeat the transformer on each terminating link. Two mechanics are easy to miss. First, a `splitLink` has one terminating link per branch and every branch serialises its own calls, so `httpBatchLink` and `httpSubscriptionLink`/`wsLink` each need it. Second, hydrated state never travels through a link: an app on `@trpc/tanstack-react-query` (or the `@trpc/react-query` hydration helpers) must also set `dehydrate.serializeData` and `hydrate.deserializeData` on its `QueryClient`. `@trpc/next`'s pages-router `createTRPCNext` still reads a root-level transformer for SSR, so leave that one in place.",
+      "avoid": "Removing the root option without adding the transformer to every splitLink branch and to the QueryClient dehydrate/hydrate options",
+      "prefer": "Root option deleted, transformer on each terminating link, and serializeData/deserializeData wired on the QueryClient",
+      "checklist": [
+        "Delete the root `transformer` option from `createTRPCClient` and let the `TypeError` hint point at the links",
+        "Add the transformer to every terminating link, including each `splitLink` branch (`httpBatchLink` and `httpSubscriptionLink`/`wsLink`)",
+        "If the app hydrates with `@trpc/tanstack-react-query`, set `dehydrate.serializeData` and `hydrate.deserializeData` on the `QueryClient`",
+        "Keep the root-level transformer on `@trpc/next`'s `createTRPCNext`, which still reads it for SSR",
+        "Search tests, storybook and `.js` configs for root options that TypeScript cannot see"
+      ],
+      "example": "// v11 dropped the root option and left a type that names the new home:\n// createTRPCClient({ transformer: superjson, links: [...] });\n//   TypeError<'The transformer property has moved to httpLink/httpBatchLink/wsLink'>\n\ncreateTRPCClient<AppRouter>({\n  router: routerType<AppRouter>(),\n  links: [\n    splitLink({\n      condition: (op) => op.type === 'subscription',\n      true: httpSubscriptionLink({ url: '/api/trpc', transformer: superjson }),\n      false: httpBatchLink({ url: '/api/trpc', transformer: superjson }),\n    }),\n  ],\n});\n\n// hydrated state skips the links, so it needs the same transformer\nnew QueryClient({\n  defaultOptions: {\n    dehydrate: { serializeData: superjson.serialize },\n    hydrate: { deserializeData: superjson.deserialize },\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/client/src/internals/TRPCUntypedClient.ts#L100-L108",
+      "sources": [
+        "https://trpc.io/docs/migrate-from-v10-to-v11.md",
+        "https://trpc.io/docs/client/links.md",
+        "https://trpc.io/docs/client/vanilla/setup.md",
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/react-query/src/rsc.tsx#L82-L93",
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/packages/next/src/withTRPC.tsx#L166-L169"
+      ]
+    },
+    {
+      "id": "TRPC-BP-037",
+      "topic": "v11-migration",
+      "title": "Replace resolveHTTPResponse with the Fetch-based resolveResponse",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "You maintain a custom adapter or call the HTTP handler directly",
+      "guidance": "resolveHTTPResponse was replaced by resolveResponse, which takes a Fetch Request and returns a Response. @trpc/server/http no longer exports resolveHTTPResponse, so the old import fails to resolve. The built-in adapters (fetch, express, fastify, standalone, aws-lambda, node-http) already use it; if you own an adapter, port it to Request/Response and read the status helpers from the same module.",
+      "avoid": "import { resolveHTTPResponse } from '@trpc/server/http'",
+      "prefer": "resolveResponse({ req, router, createContext, ... }) with Fetch types",
+      "checklist": [
+        "Search for resolveHTTPResponse imports",
+        "Port to resolveResponse with a Fetch Request",
+        "Return the Response object instead of writing to res",
+        "Use the shipped adapters where possible"
+      ],
+      "example": "import { resolveResponse } from \"@trpc/server/http\";\nimport { appRouter } from \"./router\";\nimport { createContext } from \"./context\";\n\nexport const handle = (req: Request) =>\n  resolveResponse({ req, router: appRouter, createContext, endpoint: \"/api/trpc\" });",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/migrate-from-v10-to-v11.md",
+      "sources": [
+        "https://trpc.io/docs/server/adapters.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-038",
+      "topic": "v11-migration",
+      "title": "Read raw input with getRawInput() instead of rawInput",
+      "appliesTo": "@trpc/server v11",
+      "severity": "should",
+      "when": "A middleware or createContext needs the unvalidated request input",
+      "guidance": "v11 materializes inputs lazily, so opts.rawInput in middleware became await opts.getRawInput(), and the adapter-level TRPCRequestInfo exposes info.calls[index].getRawInput(). The procedure type and input are no longer available when createContext runs. Any middleware that inspects the request body before validation must await the function.",
+      "avoid": "opts.rawInput or reading info.calls[index].input inside createContext",
+      "prefer": "await opts.getRawInput() in middleware and info.calls[i].getRawInput() in createContext",
+      "checklist": [
+        "Replace opts.rawInput with await opts.getRawInput()",
+        "Use info.calls[index].getRawInput() for batched requests",
+        "Do not read input inside createContext",
+        "Make the middleware async when it reads raw input"
+      ],
+      "example": "const audit = t.middleware(async (opts) => {\n  const raw = await opts.getRawInput();\n  logger.info({ path: opts.path, raw });\n  return opts.next();\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/migrate-from-v10-to-v11.md",
+      "sources": [
+        "https://trpc.io/docs/server/middlewares.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-039",
+      "topic": "v11-migration",
+      "title": "Drop the removed experimental form-data helpers",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A v10 codebase imported experimental_parseMultipartFormData or friends",
+      "guidance": "v11 removed the experimental form-data entry points: experimental_parseMultipartFormData, experimental_isMultipartFormDataRequest, experimental_composeUploadHandlers, experimental_createMemoryUploadHandler, experimental_contentTypeHandlers and experimental_formDataLink. None of them are exported any more. Multipart uploads now go through a normal link with a FormData body, and binary uploads through octetInputParser; experimental_NodeOnDiskFile is not supported in v11.",
+      "avoid": "Importing any experimental_*FormData helper from @trpc/server",
+      "prefer": "FormData + httpLink on the client, zod/validator parsing on the server",
+      "checklist": [
+        "Grep the codebase for experimental_formData and experimental_parseMultipartFormData",
+        "Re-implement the upload with FormData and httpLink",
+        "Use octetInputParser for raw binary bodies",
+        "Remove disk-based upload helpers"
+      ],
+      "example": "// v11: no experimental helpers needed\nconst client = createTRPCClient<AppRouter>({ links: [httpLink({ url: \"/api/trpc\" })] });\n\nconst form = new FormData();\nform.set(\"file\", file);\nawait client.upload.mutate(form);",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/migrate-from-v10-to-v11.md",
+      "sources": [
+        "https://trpc.io/docs/server/non-json-content-types.md"
+      ]
+    },
+    {
+      "id": "TRPC-BP-040",
+      "topic": "v11-migration",
+      "title": "Finish the v9 interop transition: interop() and the v9 router entry are gone",
+      "appliesTo": "@trpc/server v11",
+      "severity": "must",
+      "when": "A codebase still relies on .interop() or the v9 trpc.router() entry point",
+      "guidance": "The v9 compatibility layer was removed in v11: there is no interop() method and @trpc/server no longer exports a v9-style router() entry, so both fail to resolve. Port the remaining legacy routers to the modern API — initTRPC.create(), procedures built with .input()/.query()/.mutation() — and keep the migration incremental by moving one router at a time behind the same appRouter.",
+      "avoid": "trpc.router().interop() left over from a paused v9 to v10 migration",
+      "prefer": "initTRPC.create() plus t.router() and t.procedure for every router",
+      "checklist": [
+        "Grep for .interop() and v9-style trpc.router() calls",
+        "Port each legacy router to procedures and t.router()",
+        "Delete the interop type shims",
+        "Verify the HTTP contract with a client round trip"
+      ],
+      "example": "// removed in v11\n// const appRouter = trpc.router<Context>().query(\"ping\", { resolve: () => \"pong\" }).interop();\n\n// v11\nconst t = initTRPC.context<Context>().create();\nexport const appRouter = t.router({\n  ping: t.procedure.query(() => \"pong\"),\n});",
+      "exampleLang": "ts",
+      "source": "https://trpc.io/docs/migrate-from-v10-to-v11.md",
+      "sources": [
+        "https://github.com/trpc/trpc/blob/cc244082da130563811707d8d3bd0bbfef1c99dd/www/blog/announcing-trpc-v11.md#L167-L168"
+      ]
+    }
+  ]
+}

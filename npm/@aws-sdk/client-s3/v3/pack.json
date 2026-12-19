@@ -1,0 +1,1237 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "aws-sdk-client-s3",
+  "dependency": "@aws-sdk/client-s3",
+  "version": "3.1194.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/package.json#L80-L82",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L68-L83",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L103-L141",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3Client.ts#L767-L770",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3Client.ts#L831-L842",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3Client.ts#L1003-L1010",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/runtimeConfig.ts#L62-L73",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3.ts#L725-L735",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/auth/httpAuthSchemeProvider.ts#L120-L130",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/schemas/schemas_0.ts#L2033-L2037",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/errors.ts#L148-L163",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/S3ServiceException.ts#L16-L25",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/protocol/S3RestXmlProtocol.ts#L12-L50",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/middleware-sdk-s3.integ.spec.ts#L99-L128",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-validate-bucket-name/validate-bucket-name.ts#L21-L34",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-s3-configuration/s3Configuration.ts#L10-L55",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/checksums/src/submodules/flexible-checksums/constants.ts#L5-L31",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/credential-provider-node/README.md#L8-L23",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L11-L23",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/src/presigner.ts#L42-L47",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L28-L64",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L504-L506",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L185-L248",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L78-L139",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L532-L555",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L645-L670",
+    "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L698-L722"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.0.0",
+          "rule": {
+            "id": "AWS-S3-001",
+            "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/package.json#L80-L82",
+            "requirement": "@aws-sdk/client-s3 3.1194.0 declares engines.node \">=20.0.0\" (clients/client-s3/package.json lines 80-82). The consuming project must install and run this client on a Node.js runtime the package supports, so its package.json engines.node range must overlap \">=20.0.0\".",
+            "fix": "Set the consumer package.json engines.node to a range that overlaps \">=20.0.0\" (for example \">=20\" or \">=22\") and run CI, containers and serverless runtimes on Node.js 20 or newer."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "s3ClientV2UploadAndPresignMethods",
+      "kind": "instance",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "S3Client",
+        "S3",
+        "default"
+      ],
+      "members": [
+        "upload",
+        "getSignedUrl",
+        "getSignedUrlPromise"
+      ],
+      "prohibit": {
+        "id": "AWS-S3-002",
+        "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L532-L555",
+        "requirement": "The AWS SDK for JavaScript v2 helper methods client.upload(), client.getSignedUrl() and client.getSignedUrlPromise() do not exist on the v3 S3Client or the aggregate S3 class (neither member is present in clients/client-s3/src/S3.ts or src/S3Client.ts); calling them fails at runtime with a TypeError because the property is undefined.",
+        "fix": "Use `new Upload({ client, params }).done()` from @aws-sdk/lib-storage for managed multipart uploads, and `await getSignedUrl(client, new GetObjectCommand(input), { expiresIn })` from @aws-sdk/s3-request-presigner for presigned URLs."
+      }
+    },
+    {
+      "feature": "s3ClientV2WaitForMethod",
+      "kind": "instance",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "S3Client",
+        "S3",
+        "default"
+      ],
+      "members": [
+        "waitFor"
+      ],
+      "prohibit": {
+        "id": "AWS-S3-003",
+        "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L645-L670",
+        "requirement": "The v2 client method client.waitFor(state, params) does not exist on the v3 S3Client or S3 class; v3 exports standalone waiter functions (waitUntilBucketExists, waitUntilBucketNotExists, waitUntilObjectExists, waitUntilObjectNotExists) instead of waiter methods.",
+        "fix": "Import the waiter from @aws-sdk/client-s3 and pass the client: `await waitUntilObjectExists({ client, maxWaitTime: 60 }, { Bucket, Key })`."
+      }
+    },
+    {
+      "feature": "s3CommandRequiredBucket",
+      "kind": "new",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "GetObjectCommand",
+        "PutObjectCommand",
+        "HeadObjectCommand",
+        "DeleteObjectCommand",
+        "DeleteObjectsCommand",
+        "CopyObjectCommand",
+        "ListObjectsV2Command",
+        "ListObjectsCommand",
+        "ListObjectVersionsCommand",
+        "CreateBucketCommand",
+        "DeleteBucketCommand",
+        "HeadBucketCommand",
+        "CreateMultipartUploadCommand",
+        "UploadPartCommand",
+        "UploadPartCopyCommand",
+        "CompleteMultipartUploadCommand",
+        "AbortMultipartUploadCommand",
+        "ListPartsCommand",
+        "ListMultipartUploadsCommand",
+        "GetObjectTaggingCommand",
+        "PutObjectTaggingCommand",
+        "DeleteObjectTaggingCommand",
+        "GetObjectAttributesCommand",
+        "GetObjectAclCommand",
+        "PutObjectAclCommand",
+        "GetObjectTorrentCommand",
+        "RestoreObjectCommand",
+        "GetBucketVersioningCommand",
+        "PutBucketVersioningCommand",
+        "SelectObjectContentCommand"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "Bucket"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "AWS-S3-004",
+            "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/protocol/S3RestXmlProtocol.ts#L12-L50",
+            "test": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/middleware-sdk-s3.integ.spec.ts#L99-L128",
+            "requirement": "S3RestXmlProtocol.serializeRequest throws Error(\"No value provided for input HTTP label: Bucket.\") whenever Bucket is falsy on a command that models Bucket as a required top-level member. An upstream integration test asserts this exact error for client.headBucket({}) through a real S3 client.",
+            "fix": "Pass a non-empty bucket name string, e.g. `await client.send(new GetObjectCommand({ Bucket: \"my-bucket\", Key }))`; read it from configuration instead of omitting the field."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "s3ObjectCommandRequiredKey",
+      "kind": "new",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "GetObjectCommand",
+        "PutObjectCommand",
+        "HeadObjectCommand",
+        "DeleteObjectCommand",
+        "CopyObjectCommand",
+        "CreateMultipartUploadCommand",
+        "UploadPartCommand",
+        "UploadPartCopyCommand",
+        "CompleteMultipartUploadCommand",
+        "AbortMultipartUploadCommand",
+        "ListPartsCommand",
+        "GetPartCommand",
+        "GetObjectTaggingCommand",
+        "PutObjectTaggingCommand",
+        "DeleteObjectTaggingCommand",
+        "GetObjectAttributesCommand",
+        "GetObjectAclCommand",
+        "PutObjectAclCommand",
+        "RestoreObjectCommand",
+        "SelectObjectContentCommand"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "Key"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "AWS-S3-005",
+            "advisory": true,
+            "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/schemas/schemas_0.ts#L2033-L2037",
+            "requirement": "Key is part of the required-member prefix of these object command input structures (GetObjectRequest$ declares required count 2 with members Bucket, Key) and is bound as the {Key+} HTTP label of the request path; omitting it cannot produce a valid request to S3.",
+            "fix": "Pass the object key as a non-empty string: `new PutObjectCommand({ Bucket, Key: \"reports/2026/q1.csv\", Body })`. Key is used verbatim, so do not prefix it with a leading \"/\"."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "s3SendRequiresAwait",
+      "kind": "instance",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "S3Client",
+        "S3",
+        "default"
+      ],
+      "members": [
+        "send"
+      ],
+      "requireAwait": {
+        "id": "AWS-S3-006",
+        "advisory": true,
+        "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L68-L83",
+        "requirement": "client.send(command) returns a Promise for the parsed command output; the client README consumes it with await (or .then) and wraps it in try/catch. An unawaited send discards both the parsed output and any S3ServiceException it rejects with.",
+        "fix": "Await the call and handle rejection: `try { const out = await client.send(new GetObjectCommand({ Bucket, Key })); } catch (e) { /* S3ServiceException */ }`."
+      }
+    },
+    {
+      "feature": "s3ClientV2ConfigKeys",
+      "kind": "new",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "S3Client",
+        "S3",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "s3ForcePathStyle",
+            "s3BucketEndpoint",
+            "s3UseArnRegion",
+            "maxRetries",
+            "signatureVersion",
+            "httpOptions",
+            "computeChecksums",
+            "sslEnabled",
+            "convertResponseTypes",
+            "correctClockSkew",
+            "hostPrefixEnabled",
+            "endpointDiscoveryEnabled"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "AWS-S3-007",
+            "advisory": true,
+            "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L17-L235",
+            "requirement": "These AWS SDK v2 client configuration keys are not part of the v3 S3ClientConfig (none of them occurs in clients/client-s3/src, @aws-sdk/middleware-sdk-s3 or @aws-sdk/checksums). JavaScript callers get no error when they pass them, the options are simply never read, so path-style access, retry counts or HTTP options are silently not applied.",
+            "fix": "Use the v3 names: forcePathStyle (was s3ForcePathStyle), bucketEndpoint (was s3BucketEndpoint), useArnRegion (was s3UseArnRegion), maxAttempts = maxRetries + 1, requestHandler for httpOptions; signatureVersion, sslEnabled, computeChecksums and correctClockSkew have no v3 equivalent."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "s3RetryStrategyExclusiveWithMaxAttempts",
+      "kind": "new",
+      "from": "@aws-sdk/client-s3",
+      "names": [
+        "S3Client",
+        "S3",
+        "default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "maxAttempts",
+            "retryMode"
+          ],
+          "expect": "absent",
+          "when": {
+            "field": "retryStrategy",
+            "present": true
+          },
+          "rule": {
+            "id": "AWS-S3-008",
+            "advisory": true,
+            "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L504-L506",
+            "requirement": "When a retryStrategy is passed to the S3 client constructor, the maxAttempts and retryMode options are ignored because the strategy already carries the attempt count and backoff, per supplemental-docs/CLIENTS.md. Setting both configures a value that never takes effect.",
+            "fix": "Pick one: `new S3Client({ maxAttempts: 5, retryMode: \"STANDARD\" })` or `new S3Client({ retryStrategy: new StandardRetryStrategy(5) })` from @aws-sdk/config/retryStrategy."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "AWS-S3-BP-001",
+      "topic": "core",
+      "title": "Create one S3Client per region and credential set and reuse it for every command",
+      "appliesTo": "@aws-sdk/client-s3 S3Client / S3 in long-lived Node.js processes",
+      "severity": "should",
+      "when": "You send more than one S3 operation, or send operations in a loop, from a server, worker or Lambda container.",
+      "guidance": "Constructing S3Client resolves the region, the credential provider chain, endpoint rules and middleware each time. The SDK team's Effective Practices doc shows a loop that builds `new S3Client({ region, credentials })` per item and recommends the opposite: create one client per distinct region + credentials pair and reuse it for every command. Reuse is also why the client keeps a warm HTTP connection pool, and a single S3Client is safe to share across concurrent sends. If one client becomes a throughput bottleneck, add clients deliberately for parallelism rather than one per request. Call `client.destroy()` only at process shutdown.",
+      "avoid": "Creating `new S3Client({...})` inside a loop or inside every request handler that calls PutObject/GetObject.",
+      "prefer": "A module-level or dependency-injected S3Client singleton per region + credential set, reused for all commands.",
+      "checklist": [
+        "Hoist S3Client construction out of loops and request handlers",
+        "Keep exactly one client per (region, credentials) pair and share it",
+        "Add extra clients only for a different region/credential set or deliberate parallelism",
+        "Call client.destroy() once, when the client is no longer needed"
+      ],
+      "example": "import { S3Client, PutObjectCommand, ListObjectsV2Command } from \"@aws-sdk/client-s3\";\n\n// created once for the whole process\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(new PutObjectCommand({ Bucket, Key: \"a.txt\", Body: \"hello\" }));\n\nfor (const item of items) {\n  await client.send(new PutObjectCommand({ Bucket, Key: item.key, Body: item.body }));\n}\n\nconst listed = await client.send(new ListObjectsV2Command({ Bucket, Prefix: \"a\" }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L33-L72",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3Client.ts#L1003-L1010"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-002",
+      "topic": "core",
+      "title": "Never read or mutate client.config after an S3Client has been constructed",
+      "appliesTo": "@aws-sdk/client-s3 S3Client.config, S3ClientResolvedConfig",
+      "severity": "avoid",
+      "when": "You are tempted to switch region, swap credentials, or discover the service endpoint of a client that already exists.",
+      "guidance": "`client.config` holds the resolved configuration: `region` is wrapped into a provider function and `credentials`/`signer` get further transforms, so it is a different shape from the S3ClientConfig you pass in. Assigning a plain value such as `client.config.region = \"us-west-2\"` makes the next send fail with `TypeError: config.region is not a function`, and `await client.config.endpoint()` fails for the same reason because the endpoint is only computed per operation from the command and its input (the bucket name decides the host). To use a different region, build another S3Client; per-region clients can share one credential provider. To learn the endpoint an operation would use, call getEndpointFromInstructions with the same command and input.",
+      "avoid": "client.config.region = \"us-west-2\" or await client.config.endpoint() in application code.",
+      "prefer": "A second S3Client per region, and getEndpointFromInstructions(params, XCommand, config) when the resolved endpoint is needed.",
+      "checklist": [
+        "Search for `client.config.` writes and remove them",
+        "Create one S3Client per region instead of reconfiguring a live client",
+        "Share a single credential provider across the per-region clients",
+        "Use getEndpointFromInstructions(params, Command, config) to inspect endpoint URLs"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { getEndpointFromInstructions } from \"@smithy/middleware-endpoint\";\n\nconst config = { region: \"us-west-2\" };\nconst client = new S3Client(config);\n\n// resolve the endpoint for one operation instead of reading client.config.endpoint\nconst endpoint = await getEndpointFromInstructions(\n  { Bucket: \"my-bucket\", Key: \"k.txt\" },\n  GetObjectCommand,\n  config\n);\nconsole.log(endpoint.url.toString());\n\n// different region -> a different client, not a mutated config\nconst east = new S3Client({ ...config, region: \"us-east-1\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L74-L184"
+    },
+    {
+      "id": "AWS-S3-BP-003",
+      "topic": "core",
+      "title": "Consume or discard every streaming response body returned by S3",
+      "appliesTo": "@aws-sdk/client-s3 GetObjectCommand and other byte-stream outputs",
+      "severity": "must",
+      "when": "You call GetObject or any operation whose output has a byte-stream field such as Body.",
+      "guidance": "GetObjectCommand resolves with the HTTP status and headers while `Body` is still an unread stream, so the connection stays checked out of the agent's socket pool until the stream is read or discarded. The SDK's Effective Practices doc calls this socket exhaustion and warns it can slow the application, leak memory and deadlock; the SDK will not read the stream for you because intent is application-specific. Do exactly one of: buffer it (`await res.Body.transformToByteArray()` or `transformToString()`), pipe it somewhere (a file, another PutObject), or destroy it (`res.Body.destroy()` on Node.js Readable, `.cancel()` on Web streams). Streams can only be read once, so the three options are mutually exclusive. UPGRADING.md reminds that v2 getObject buffered the payload while v3 returns a stream.",
+      "avoid": "Awaiting send(new GetObjectCommand(...)) and then using only $metadata, leaving Body unread.",
+      "prefer": "transformToByteArray()/transformToString(), a pipeline() into a writable, or an explicit destroy() on the early-return path.",
+      "checklist": [
+        "Find every GetObjectCommand send and confirm Body is consumed",
+        "Buffer small payloads with transformToByteArray()/transformToString()",
+        "Stream large payloads with pipeline() into a file or another sink",
+        "Destroy or cancel Body on error and early-return branches",
+        "Never read the same Body twice"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { createWriteStream } from \"node:fs\";\nimport { pipeline } from \"node:stream/promises\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst res = await client.send(new GetObjectCommand({ Bucket, Key }));\nconst body = res.Body;\nif (!body) throw new Error(\"GetObject returned no Body\");\n\nif (isSmall) {\n  const bytes = await body.transformToByteArray(); // buffer\n} else if (notNeeded) {\n  body.destroy?.(); // discard (Node.js Readable); .cancel() for Web streams\n} else {\n  await pipeline(body as unknown as NodeJS.ReadableStream, createWriteStream(\"/tmp/object.bin\"));\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L185-L248",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L698-L722"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-004",
+      "topic": "core",
+      "title": "Send Command instances through S3Client, and use the aggregate S3 class deliberately",
+      "appliesTo": "@aws-sdk/client-s3 S3Client.send and the aggregate S3 class",
+      "severity": "should",
+      "when": "You choose between `client.send(new XCommand(input))` and the v2-style aggregate methods such as s3.getObject(input).",
+      "guidance": "In v3 every operation is a Command class: construct it with the input object and pass it to `client.send(command)`. The package also exports an aggregate `S3` class that extends S3Client and adds one method per operation plus waiters and paginators as methods; the v3 README documents it as the v2-familiar style and recommends the bare-bones S3Client when you bundle the SDK, because the aggregate pulls in every operation. Choose S3Client + explicit Commands for Lambda and bundled apps, and the aggregate for scripts or servers where convenience beats bundle size. Both styles accept the same input objects, but `send()` expects a Command instance, not a plain params object.",
+      "avoid": "client.send({ Bucket, Key }) with a plain params object, or calling s3.getObject() on a client created with new S3Client().",
+      "prefer": "await client.send(new GetObjectCommand(input)) for bundled code; new S3({...}) + s3.getObject(input) only where bundle size is not a constraint.",
+      "checklist": [
+        "Import each Command class you use from @aws-sdk/client-s3",
+        "Construct the command with the typed input object and pass it to client.send()",
+        "Use S3Client (not S3) in bundled or serverless code paths",
+        "Keep one style per module so input types are not confused"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst out = await client.send(\n  new GetObjectCommand({ Bucket: \"my-bucket\", Key: \"reports/q1.csv\" })\n);\nconsole.log(out.$metadata.httpStatusCode, out.ContentLength);\n\n// aggregate style, for scripts where bundle size does not matter:\n// import { S3 } from \"@aws-sdk/client-s3\";\n// const s3 = new S3({ region: \"us-east-1\" });\n// const out2 = await s3.getObject({ Bucket: \"my-bucket\", Key: \"reports/q1.csv\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L103-L141",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L51-L66"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-005",
+      "topic": "core",
+      "title": "Install every AWS SDK v3 client package at the same version line",
+      "appliesTo": "package.json dependencies on @aws-sdk/client-s3 and other @aws-sdk/* packages",
+      "severity": "should",
+      "when": "Your application depends on more than one @aws-sdk/client-* package or on @aws-sdk packages that share @smithy/types.",
+      "guidance": "The SDK's ERROR_HANDLING doc names `TS2345: Argument of type 'X' is not assignable to parameter of type 'Y'` as the most common compilation error, caused by npm nesting duplicate copies of `@smithy/types` or `@aws-sdk/types` at different versions. The documented remedy is to install all `@aws-sdk/client-*` packages at or around the same version, using the `<=` prefix when needed because the monorepo bumps its version daily while each package is only published when it changes. Keep @aws-sdk/client-s3, @aws-sdk/lib-storage and @aws-sdk/s3-request-presigner on compatible lines, and let a single lockfile entry exist per package.",
+      "avoid": "Mixing @aws-sdk/client-s3@3.1194.0 with an @aws-sdk/lib-storage or @aws-sdk/client-* that resolves an older @smithy/types.",
+      "prefer": "All @aws-sdk/client-* packages pinned to the same version range, installed with one package manager and one lockfile.",
+      "checklist": [
+        "List every @aws-sdk/* dependency and compare versions",
+        "Pin them to the same version (or `<=` the same ceiling)",
+        "Deduplicate with `npm ls @smithy/types` and remove nested copies",
+        "Re-run tsc after the version alignment"
+      ],
+      "example": "{\n  \"name\": \"your-app\",\n  \"dependencies\": {\n    \"@aws-sdk/client-s3\": \"<=3.1194.0\",\n    \"@aws-sdk/lib-storage\": \"<=3.1194.0\",\n    \"@aws-sdk/s3-request-presigner\": \"<=3.1194.0\",\n    \"@aws-sdk/client-dynamodb\": \"<=3.1194.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L3-L36"
+    },
+    {
+      "id": "AWS-S3-BP-006",
+      "topic": "core",
+      "title": "Make the region explicit or confirm the ambient region resolves before the first send",
+      "appliesTo": "@aws-sdk/client-s3 S3Client region resolution (AWS_REGION, shared config, IMDS)",
+      "severity": "should",
+      "when": "The client is constructed without a region, for example `new S3Client({})` in a new environment.",
+      "guidance": "The region is optional in the constructor: runtimeConfig computes `config.region ?? loadNodeConfig(NODE_REGION_CONFIG_OPTIONS, ...)`, which reads AWS_REGION/AWS_DEFAULT_REGION, then the shared config file, then instance metadata. When nothing resolves, the first send fails inside the sigv4 auth-scheme parameters provider with `Error: expected 'region' to be configured for 'aws.auth#sigv4'` — a runtime failure on a hot path rather than a startup error. Pass a region string or an async provider (`region: async () => process.env.AWS_REGION!`) or set AWS_REGION in the runtime. If the bucket lives in a different region than the configured one, S3 answers 301 PermanentRedirect; followRegionRedirects is the escape hatch, not a substitute for knowing the region.",
+      "avoid": "Shipping code that relies on an undocumented ambient region and only discovers it is missing on the first PutObject.",
+      "prefer": "Explicit `region` in the client config (or a verified AWS_REGION in the environment) plus a startup assertion.",
+      "checklist": [
+        "Decide where the region comes from: config, AWS_REGION, or a provider",
+        "Assert the resolved region is set during startup, not on the first request",
+        "Match the bucket's region; for a different region build a separate client",
+        "Avoid followRegionRedirects unless the bucket region is genuinely unknown"
+      ],
+      "example": "import { S3Client, ListBucketsCommand } from \"@aws-sdk/client-s3\";\n\nconst region = process.env.AWS_REGION ?? \"us-east-1\";\nconst client = new S3Client({ region });\n\n// or a provider, resolved per request:\n// const client = new S3Client({ region: async () => process.env.AWS_REGION! });\n\nconst { Buckets } = await client.send(new ListBucketsCommand({}));\nconsole.log(Buckets?.map((b) => b.Name));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/S3Client.ts#L767-L770",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/runtimeConfig.ts#L67-L70",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/auth/httpAuthSchemeProvider.ts#L120-L130"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-007",
+      "topic": "core",
+      "title": "Raise Node's autoSelectFamilyAttemptTimeout for cross-region S3 connections",
+      "appliesTo": "Node.js >= 20 runtimes making cross-region S3 requests",
+      "severity": "info",
+      "when": "Requests between your runtime and the bucket cross long network paths and intermittently fail with AggregateError and code ETIMEDOUT.",
+      "guidance": "Node.js 20+ tries the addresses of a host in parallel and waits 250 ms per attempt before moving on. The SDK's Effective Practices doc warns that this default is too short for some cross-region pairs inside AWS, and the symptom is an `AggregateError` with code `ETIMEDOUT` rather than an S3 service error. Raise the threshold with the node launch flag `--network-family-autoselection-attempt-timeout=500` or from code with `net.setDefaultAutoSelectFamilyAttemptTimeout(500)`. This is outside the SDK's own configuration surface, so it applies to the whole process, including the S3 client's HTTP handler.",
+      "avoid": "Treating recurring ETIMEDOUT AggregateErrors from a far-away bucket region as S3 throttling.",
+      "prefer": "A higher autoSelectFamilyAttemptTimeout (via flag or node:net) alongside the default retry strategy.",
+      "checklist": [
+        "Check whether failing calls are cross-region",
+        "Raise autoSelectFamilyAttemptTimeout with the node flag or net API",
+        "Compare error types: ETIMEDOUT AggregateError vs S3 SlowDown",
+        "Re-measure after the change"
+      ],
+      "example": "import net from \"node:net\";\n\n// node:net equivalent of --network-family-autoselection-attempt-timeout=500\nnet.setDefaultAutoSelectFamilyAttemptTimeout(500);\n\nimport { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\nconst client = new S3Client({ region: \"eu-west-1\" });\nawait client.send(new PutObjectCommand({ Bucket, Key: \"k.txt\", Body: \"hello\" }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L250-L276"
+    },
+    {
+      "id": "AWS-S3-BP-008",
+      "topic": "core",
+      "title": "Use the exported paginators and waiters instead of hand-rolled continuation loops",
+      "appliesTo": "@aws-sdk/client-s3 paginateListObjectsV2, paginateListParts, waitUntilObjectExists and friends",
+      "severity": "should",
+      "when": "You list more than one page of objects/parts or wait for a bucket or object to exist or disappear.",
+      "guidance": "Listings are paginated: ListObjectsV2 returns at most 1000 keys plus NextContinuationToken, and the SDK ships ready-made paginators created with createPaginator(S3Client, ListObjectsV2Command, \"ContinuationToken\", \"NextContinuationToken\", \"MaxKeys\") — paginateListObjectsV2, paginateListParts, paginateListBuckets, paginateListDirectoryBuckets and paginateListObjectAnnotations — that are async iterables. For eventual consistency use the standalone waiters rather than a sleep loop: waitUntilObjectExists and waitUntilObjectNotExists poll HeadObjectCommand with service defaults of minDelay 5s / maxDelay 120s, and take `{ client, maxWaitTime }` as the waiter configuration. Both APIs accept the S3Client (or the aggregate S3) and do not exist as methods on S3Client.",
+      "avoid": "while (token) { send(ListObjectsV2Command) } loops and setTimeout polling after a PutObject.",
+      "prefer": "for await (const page of paginateListObjectsV2({ client }, { Bucket })) and waitUntilObjectExists({ client, maxWaitTime: 60 }, { Bucket, Key }).",
+      "checklist": [
+        "Replace manual ContinuationToken loops with the exported paginator",
+        "Iterate pages with for await and flatten Contents",
+        "Replace sleep loops after PutObject with waitUntilObjectExists",
+        "Set maxWaitTime explicitly on waiters and handle the timeout result"
+      ],
+      "example": "import {\n  S3Client,\n  paginateListObjectsV2,\n  waitUntilObjectExists,\n} from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nfor await (const page of paginateListObjectsV2({ client }, { Bucket, Prefix: \"logs/\" })) {\n  for (const obj of page.Contents ?? []) {\n    console.log(obj.Key, obj.Size);\n  }\n}\n\nawait waitUntilObjectExists({ client, maxWaitTime: 60, minDelay: 1 }, { Bucket, Key });",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/pagination/ListObjectsV2Paginator.ts#L16-L24",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/waiters/waitForObjectExists.ts#L40-L55",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ListingKeysUsingAPIs.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-009",
+      "topic": "client-and-credentials",
+      "title": "Let the Node.js default credential provider chain supply credentials for new S3Client({})",
+      "appliesTo": "@aws-sdk/client-s3 S3Client constructor, credentialDefaultProvider, @aws-sdk/credential-provider-node",
+      "severity": "should",
+      "when": "Your code runs where credentials are available from the environment, a shared profile, SSO, web identity or an instance role.",
+      "guidance": "The S3Client constructor does not require credentials. In Node.js runtimeConfig wires `credentialDefaultProvider` to `defaultProvider` from @aws-sdk/credential-provider-node, which looks for credentials in this order of precedence: process.env variables, SSO credentials from the token cache, web identity token credentials, shared credentials and config ini files, then the EC2/ECS instance metadata service. The chain invokes one provider at a time and stops at the first source that yields credentials, so a Lambda role or ECS task role just works. Invalid configuration (for example a profile whose source_profile does not exist) rejects the chain instead of silently falling through. Do not add validation that throws when `credentials` was not passed explicitly.",
+      "avoid": "Failing the request with \"missing credentials\" in application code when new S3Client({ region }) receives no credentials option.",
+      "prefer": "new S3Client({ region }) in role-based environments and an explicit provider only where you need a specific source.",
+      "checklist": [
+        "Do not require an inline credentials object in the S3Client constructor",
+        "Verify the runtime identity has S3 permissions (role, profile or env vars)",
+        "Use an explicit provider only when the desired source is ambiguous",
+        "Document the credential source for each environment"
+      ],
+      "example": "import { S3Client, HeadBucketCommand } from \"@aws-sdk/client-s3\";\n\n// credentials come from the Node.js default chain:\n// env vars -> SSO token cache -> web identity -> shared ini files -> EC2/ECS metadata\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst { $metadata } = await client.send(new HeadBucketCommand({ Bucket: \"my-bucket\" }));\nconsole.log($metadata.httpStatusCode);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/credential-provider-node/README.md#L8-L23",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/runtimeConfig.ts#L62-L62",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L101-L110"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-010",
+      "topic": "client-and-credentials",
+      "title": "Use a shared, caching credential provider when you need explicit control over credential sources",
+      "appliesTo": "@aws-sdk/client-s3 S3Client credentials option with @aws-sdk/credential-providers factories",
+      "severity": "should",
+      "when": "You must pin a profile, assume a role, or build several clients that should share one credential source.",
+      "guidance": "The `credentials` option accepts either a literal object or an async function that resolves to `{ accessKeyId, secretAccessKey, sessionToken?, expiration? }`; every provider in @aws-sdk/credential-providers is such a function. CLIENTS.md notes that when you pass an async function, returning an `expiration` makes the SDK call it again when expiry approaches, while omitting it means the function is invoked at most once, and that literal credentials should only be used in tests. Reuse one provider instance across per-region clients so temporary credentials are cached and refreshed once, and prefer role assumption (`fromTemporaryCredentials`, `fromIni({ profile })`, `fromNodeProviderChain`) over long-lived keys checked into configuration.",
+      "avoid": "Hard-coded accessKeyId/secretAccessKey literals in production, or a new provider closure per request.",
+      "prefer": "One provider instance (fromIni, fromTemporaryCredentials, fromNodeProviderChain) shared by every S3Client in the process.",
+      "checklist": [
+        "Pick the provider factory that matches the credential source",
+        "Create the provider once and pass the same instance to each client",
+        "Return an expiration from custom providers so refresh can happen",
+        "Never commit access keys; keep literals for tests only"
+      ],
+      "example": "import { S3Client, ListObjectsV2Command } from \"@aws-sdk/client-s3\";\nimport { fromTemporaryCredentials } from \"@aws-sdk/credential-providers\";\n\nconst credentials = fromTemporaryCredentials({\n  params: { RoleArn: \"arn:aws:iam::111122223333:role/s3-reader\", RoleSessionName: \"app\" },\n  clientConfig: { region: \"us-east-1\" },\n});\n\n// the same provider instance is shared by both regional clients\nconst us = new S3Client({ region: \"us-east-1\", credentials });\nconst eu = new S3Client({ region: \"eu-west-1\", credentials });\n\nawait us.send(new ListObjectsV2Command({ Bucket: \"my-bucket\", MaxKeys: 10 }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L101-L151"
+    },
+    {
+      "id": "AWS-S3-BP-011",
+      "topic": "client-and-credentials",
+      "title": "Give EKS IRSA and web-identity workloads a roleAssumerWithWebIdentity",
+      "appliesTo": "@aws-sdk/client-s3 S3Client in EKS pods using IAM Roles for Service Accounts",
+      "severity": "must",
+      "when": "Credentials come from a web identity token file (EKS IRSA, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN).",
+      "guidance": "The default credential provider reads AWS_WEB_IDENTITY_TOKEN_FILE and AWS_ROLE_ARN, but the @aws-sdk/credential-provider-node README is explicit: to exchange that token you must supply `roleAssumerWithWebIdentity`, for example with `getDefaultRoleAssumerWithWebIdentity({ region })` from @aws-sdk/client-sts, and you must pass the STS region when it is not us-east-1. Without it the web-identity step cannot assume the role. The simpler alternative is `fromNodeProviderChain()` from @aws-sdk/credential-providers, which wraps the same chain and the STS helpers, then pass the result as `credentials`.",
+      "avoid": "Relying on the ambient chain inside EKS pods without any role assumer, then failing the AssumeRoleWithWebIdentity step.",
+      "prefer": "fromNodeProviderChain() from @aws-sdk/credential-providers, or defaultProvider({ roleAssumerWithWebIdentity }) from @aws-sdk/credential-provider-node.",
+      "checklist": [
+        "Confirm AWS_ROLE_ARN and AWS_WEB_IDENTITY_TOKEN_FILE are set in the pod",
+        "Supply roleAssumerWithWebIdentity with the STS region",
+        "Or use fromNodeProviderChain() as the credentials provider",
+        "Verify the assumed role has the required s3 actions"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { fromNodeProviderChain } from \"@aws-sdk/credential-providers\";\n\nconst credentials = fromNodeProviderChain({\n  clientConfig: { region: \"eu-west-1\" }, // STS region for the web identity call\n});\n\nconst client = new S3Client({ region: \"eu-west-1\", credentials });\nconst out = await client.send(new GetObjectCommand({ Bucket: \"my-bucket\", Key: \"k.txt\" }));\nconsole.log(out.$metadata.httpStatusCode);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/credential-provider-node/README.md#L30-L46"
+    },
+    {
+      "id": "AWS-S3-BP-012",
+      "topic": "client-and-credentials",
+      "title": "Keep the region inside a credential provider consistent with the S3Client region",
+      "appliesTo": "@aws-sdk/client-s3 S3Client with credential providers that create their own clients (Cognito, STS, SSO)",
+      "severity": "should",
+      "when": "The credentials option is a provider that calls another AWS service, such as fromCognitoIdentity, fromSSO or fromTemporaryCredentials.",
+      "guidance": "Many credential providers construct a second client internally and expose its configuration as `clientConfig`. CLIENTS.md recommends passing a consistent region to both your S3Client and the credential provider, because the inner client resolves its region independently: an S3Client in eu-west-1 with a Cognito or STS client defaulting to us-east-1 will authenticate against the wrong regional endpoint, or fail when no region resolves at all. Set `clientConfig.region` (or rely on the same AWS_REGION), and remember that the provider's region also decides where AssumeRole calls are sent.",
+      "avoid": "fromCognitoIdentity({ ... }) or fromTemporaryCredentials({ ... }) with no clientConfig.region while the S3Client uses a non-default region.",
+      "prefer": "The same region literal or environment variable passed to both `region` and the provider's clientConfig.region.",
+      "checklist": [
+        "List each credential provider in use and whether it creates an inner client",
+        "Pass the same region to the S3Client and the provider clientConfig",
+        "Check CROSS-region STS/Cognito endpoints in logs when auth fails",
+        "Keep the region in one config constant to avoid drift"
+      ],
+      "example": "import { S3Client, ListBucketsCommand } from \"@aws-sdk/client-s3\";\nimport { fromCognitoIdentity } from \"@aws-sdk/credential-providers\";\n\nconst region = \"us-west-2\";\n\nconst client = new S3Client({\n  region, // region for S3\n  credentials: fromCognitoIdentity({\n    identityId: \"us-west-2:00000000-0000-0000-0000-000000000000\",\n    clientConfig: { region }, // region for the inner Cognito client\n  }),\n});\n\nawait client.send(new ListBucketsCommand({}));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L78-L99"
+    },
+    {
+      "id": "AWS-S3-BP-013",
+      "topic": "client-and-credentials",
+      "title": "Configure S3-compatible endpoints with endpoint + forcePathStyle and understand bucketEndpoint",
+      "appliesTo": "@aws-sdk/client-s3 S3Client endpoint, forcePathStyle, bucketEndpoint for MinIO/LocalStack/custom domains",
+      "severity": "should",
+      "when": "You point S3Client at a non-AWS endpoint such as MinIO, LocalStack or a bucket CNAME.",
+      "guidance": "`endpoint` replaces the resolved AWS endpoint; the S3InputConfig docs define `forcePathStyle` to switch from virtual-hosted (bucket as a subdomain of s3.amazonaws.com) to path-style (the bucket name placed in the URL path) URLs, which most S3-compatible servers require for non-DNS-safe bucket names. `bucketEndpoint: true` goes further: the endpoint is treated as the bucket URL itself and the `Bucket` operation parameter is ignored (CLIENTS.md shows `new S3({ endpoint, bucketEndpoint: true })` where the endpoint is a single bucket URL), so do not combine it with normal bucket-based calls. `useAccelerateEndpoint` is a different knob for AWS Transfer Acceleration endpoints and is unrelated to custom endpoints.",
+      "avoid": "Passing endpoint without forcePathStyle to MinIO, then debugging SignatureDoesNotMatch or DNS failures on <bucket>.localhost.",
+      "prefer": "new S3Client({ endpoint, forcePathStyle: true, region, credentials }) for S3-compatible servers; bucketEndpoint only for single-bucket custom domains.",
+      "checklist": [
+        "Set endpoint to the full service URL including scheme and port",
+        "Enable forcePathStyle when the server is not AWS S3",
+        "Leave bucketEndpoint false unless the endpoint is one bucket",
+        "Use fixed test credentials only for local endpoints"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\n\n// MinIO / LocalStack style endpoint\nconst client = new S3Client({\n  region: \"us-east-1\",\n  endpoint: \"http://localhost:9000\",\n  forcePathStyle: true,\n  credentials: { accessKeyId: \"test\", secretAccessKey: \"test\" },\n});\n\nawait client.send(new PutObjectCommand({ Bucket: \"my-bucket\", Key: \"k.txt\", Body: \"hello\" }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-s3-configuration/s3Configuration.ts#L10-L55",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L968-L980",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-014",
+      "topic": "client-and-credentials",
+      "title": "Use followRegionRedirects only when the bucket region is genuinely unknown",
+      "appliesTo": "@aws-sdk/client-s3 S3Client followRegionRedirects (the former S3 Global Client)",
+      "severity": "avoid",
+      "when": "You are considering followRegionRedirects to paper over an unknown or wrong bucket region.",
+      "guidance": "With `followRegionRedirects: true` the client retries a failed request against the region reported in the `x-amz-bucket-region` header when S3 answers 301 PermanentRedirect, or 400 IllegalLocationConstraintException, so every mis-targeted call costs an extra round trip. UPGRADING.md and CLIENTS.md both describe it as the last resort for callers that cannot know the bucket region ahead of time. The predictable alternative is one S3Client per known region. Because the redirect retry re-runs the request, latency and request counts increase, and errors other than the region mismatch are rethrown unchanged.",
+      "avoid": "Setting followRegionRedirects: true globally to avoid resolving the bucket region at configuration time.",
+      "prefer": "Region-aware client selection (one S3Client per region) and followRegionRedirects only as a fallback for unknown buckets.",
+      "checklist": [
+        "Determine the bucket region once and cache it",
+        "Create an S3Client per known region",
+        "Reserve followRegionRedirects for user-supplied bucket names",
+        "Watch request latency after enabling it"
+      ],
+      "example": "import { S3Client, HeadBucketCommand } from \"@aws-sdk/client-s3\";\n\n// last-resort client for buckets whose region is not known up front\nconst globalClient = new S3Client({\n  region: \"us-east-1\",\n  followRegionRedirects: true,\n});\n\nawait globalClient.send(new HeadBucketCommand({ Bucket: \"unknown-region-bucket\" }));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L556-L564",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L935-L944",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-region-redirect/region-redirect-middleware.ts#L29-L62"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-015",
+      "topic": "uploads-and-multipart",
+      "title": "Use Upload from @aws-sdk/lib-storage for large or unknown-length bodies",
+      "appliesTo": "@aws-sdk/client-s3 PutObjectCommand vs @aws-sdk/lib-storage Upload",
+      "severity": "should",
+      "when": "The object is bigger than a few MB, or the body is a stream whose length you cannot know up front.",
+      "guidance": "PutObjectCommand issues one PUT whose payload must be fully measured by the SDK. For larger objects and streams, UPGRADING.md points v2's `S3.upload()` users at `Upload` from @aws-sdk/lib-storage, which performs a real multipart upload: it splits the body into `partSize` chunks (default 1024*1024*5, minimum 5 MB), keeps up to `queueSize` (default 4) parts in flight, emits `httpUploadProgress` events and calls AbortMultipartUpload for you when a part fails unless `leavePartsOnError: true`. Completion is signalled by `await upload.done()`, which resolves with the final upload result or rejects. Pass an existing client as `client: new S3Client({...})` so many uploads share one client instead of each creating a client from a config object.",
+      "avoid": "Buffering a whole multi-hundred-MB file in memory and sending it with PutObjectCommand, or streaming an unknown-length body through PutObject.",
+      "prefer": "new Upload({ client, params: { Bucket, Key, Body }, queueSize, partSize }).done() for large objects and streams.",
+      "checklist": [
+        "Use Upload from @aws-sdk/lib-storage whenever size is unknown or large",
+        "Share one S3Client across Upload instances",
+        "Tune partSize (>= 5 MB) and queueSize for throughput",
+        "Await upload.done() and handle its rejection",
+        "Wire httpUploadProgress if you report progress"
+      ],
+      "example": "import { S3Client } from \"@aws-sdk/client-s3\";\nimport { Upload } from \"@aws-sdk/lib-storage\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst upload = new Upload({\n  client,\n  params: { Bucket, Key: \"big/archive.tar\", Body: readableStream },\n  queueSize: 4,\n  partSize: 1024 * 1024 * 8,\n  leavePartsOnError: false,\n});\n\nupload.on(\"httpUploadProgress\", (p) => console.log(p.loaded, p.total));\nconst result = await upload.done();\nconsole.log(result);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L28-L64",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/UPGRADING.md#L532-L541",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L6-L26"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-016",
+      "topic": "uploads-and-multipart",
+      "title": "Use multipart upload for objects of 100 MB or larger and a single PutObject for small objects",
+      "appliesTo": "@aws-sdk/client-s3 PutObjectCommand, CreateMultipartUploadCommand/UploadPartCommand/CompleteMultipartUploadCommand",
+      "severity": "should",
+      "when": "You choose the upload strategy for an object whose approximate size is known.",
+      "guidance": "The S3 User Guide's multipart overview states it is best practice to use multipart upload for objects that are 100 MB or larger, because parts upload in parallel, a failed part is retransmitted without restarting the object, and you can begin uploading before the final size is known. Each part can be numbered 1 to 10,000, and one part may not be smaller than 5 MB except the last one. For small objects keep a single PutObject (or Upload, which falls back to a single PUT for bodies below the part size) to avoid the extra CreateMultipartUpload/CompleteMultipartUpload round trips and per-part billing.",
+      "avoid": "Sending a 1 GB object in a single PutObject request.",
+      "prefer": "Upload/multipart for >= 100 MB, single PutObject below that, with partSize tuned to the object size.",
+      "checklist": [
+        "Classify the object by expected size before uploading",
+        "Use Upload (lib-storage) or the CreateMultipartUpload flow above 100 MB",
+        "Keep part sizes at or above the 5 MB minimum and below 5 GB",
+        "Stay under 10,000 parts per upload"
+      ],
+      "example": "import { S3Client } from \"@aws-sdk/client-s3\";\nimport { Upload } from \"@aws-sdk/lib-storage\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\n// 1 GiB object -> multipart with 8 MiB parts (well under 10,000 parts)\nconst upload = new Upload({\n  client,\n  params: { Bucket, Key: \"datasets/1gb.parquet\", Body: bodyStream },\n  partSize: 8 * 1024 * 1024,\n});\nawait upload.done();",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.md",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L28-L50"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-017",
+      "topic": "uploads-and-multipart",
+      "title": "Make sure incomplete multipart uploads are aborted, both in code and with a lifecycle rule",
+      "appliesTo": "@aws-sdk/client-s3 AbortMultipartUploadCommand, ListMultipartUploadsCommand, @aws-sdk/lib-storage leavePartsOnError",
+      "severity": "should",
+      "when": "Your application starts multipart uploads or can fail midway through one.",
+      "guidance": "Once a multipart upload is initiated S3 keeps and bills the uploaded parts until the upload is completed or aborted; the parts of an incomplete upload are stored in the storage class they were uploaded with. `Upload` from @aws-sdk/lib-storage aborts the upload automatically on error because `leavePartsOnError` defaults to false; if you set it to true you own the cleanup and must call AbortMultipartUploadCommand with the UploadId yourself. Independently of the code path, the User Guide recommends a bucket lifecycle rule with the `AbortIncompleteMultipartUpload` action (DaysAfterInitiation) to delete uploads that were never completed, which also covers crashes and killed processes.",
+      "avoid": "Setting leavePartsOnError: true without any cleanup, or using raw CreateMultipartUpload without an abort path.",
+      "prefer": "Default leavePartsOnError: false plus a bucket lifecycle AbortIncompleteMultipartUpload rule as the safety net.",
+      "checklist": [
+        "Keep leavePartsOnError at its default false, or add explicit abort handling",
+        "Persist the UploadId if an upload can span processes",
+        "Call AbortMultipartUploadCommand in the failure path",
+        "Add a lifecycle rule with AbortIncompleteMultipartUpload",
+        "Audit leftovers with ListMultipartUploadsCommand"
+      ],
+      "example": "{\n  \"Rules\": [\n    {\n      \"ID\": \"abort-incomplete-multipart-uploads\",\n      \"Status\": \"Enabled\",\n      \"Filter\": { \"Prefix\": \"\" },\n      \"AbortIncompleteMultipartUpload\": { \"DaysAfterInitiation\": 7 }\n    }\n  ]\n}",
+      "exampleLang": "json",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.md",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L36-L56",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-018",
+      "topic": "uploads-and-multipart",
+      "title": "Know the CRC32 request-checksum default and set ChecksumAlgorithm explicitly when you need another algorithm",
+      "appliesTo": "@aws-sdk/client-s3 S3Client requestChecksumCalculation, PutObjectCommand/UploadPartCommand ChecksumAlgorithm",
+      "severity": "should",
+      "when": "Uploads are CPU-sensitive, must interoperate with tooling that expects a specific checksum, or need full-object integrity checking.",
+      "guidance": "The flexible-checksums middleware defaults `requestChecksumCalculation` to WHEN_SUPPORTED and picks `DEFAULT_CHECKSUM_ALGORITHM = CRC32`, so an S3 upload computes and sends a CRC32 unless you say otherwise; `responseChecksumValidation` also defaults to WHEN_SUPPORTED. Either set a per-command `ChecksumAlgorithm` (CRC32, CRC32C, CRC64NVME, SHA1, SHA256, SHA512, XXHASH64/3/128 in the generated enum) or set the client to `requestChecksumCalculation: \"WHEN_REQUIRED\"` to skip checksums for operations that do not require one. Both are configurable from the environment (AWS_REQUEST_CHECKSUM_CALCULATION / AWS_RESPONSE_CHECKSUM_VALIDATION) and the shared config file (request_checksum_calculation / response_checksum_validation). For multipart uploads with checksums, part numbers must be consecutive starting at 1.",
+      "avoid": "Assuming uploads are checksum-free, or mixing checksum algorithms between CreateMultipartUpload and UploadPart for the same upload.",
+      "prefer": "One explicit ChecksumAlgorithm (or WHEN_REQUIRED) chosen per workload and kept consistent across parts.",
+      "checklist": [
+        "Decide whether uploads need a checksum and which algorithm",
+        "Set ChecksumAlgorithm per command or requestChecksumCalculation on the client",
+        "Keep the algorithm identical for CreateMultipartUpload and UploadPart",
+        "Number parts consecutively from 1 when checksums are used",
+        "Verify stored checksums with ListParts/HeadObject"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({\n  region: process.env.AWS_REGION,\n  requestChecksumCalculation: \"WHEN_SUPPORTED\", // default\n});\n\nawait client.send(\n  new PutObjectCommand({\n    Bucket,\n    Key: \"data.bin\",\n    Body: bytes,\n    ChecksumAlgorithm: \"SHA256\",\n  })\n);\n\n// opt out of automatic checksums for a throughput-sensitive client:\n// new S3Client({ requestChecksumCalculation: \"WHEN_REQUIRED\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/checksums/src/submodules/flexible-checksums/constants.ts#L5-L31",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/checksums/src/submodules/flexible-checksums/getChecksumAlgorithmForRequest.ts#L26-L46",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L946-L949",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-019",
+      "topic": "uploads-and-multipart",
+      "title": "Do not PutObject a stream of unknown length: use Upload or set ContentLength",
+      "appliesTo": "@aws-sdk/client-s3 PutObjectCommand with a stream Body",
+      "severity": "avoid",
+      "when": "The Body of a PutObjectCommand is a Readable stream whose length is not known in advance.",
+      "guidance": "When PutObject receives a body whose length the SDK cannot measure, it logs the warning \"Are you using a Stream of unknown length as the Body of a PutObject request? Consider using Upload instead from @aws-sdk/lib-storage.\" (asserted by the middleware-sdk-s3 integration test). Without a Content-Length the request cannot be signed as a plain payload and must fall back to chunked transfer with trailing checksums, and the whole body is one PUT so a failure means starting over. Provide the size yourself (set `ContentLength` or wrap the stream so length is known) or hand the stream to `Upload` from @aws-sdk/lib-storage, which splits it into parts.",
+      "avoid": "client.send(new PutObjectCommand({ Bucket, Key, Body: fs.createReadStream(path) })) with no ContentLength.",
+      "prefer": "Upload from @aws-sdk/lib-storage, or PutObject with a measured body / explicit ContentLength.",
+      "checklist": [
+        "Identify PutObject calls whose Body is a stream",
+        "Either pass ContentLength/Body as a measured buffer",
+        "Or migrate the call to Upload from @aws-sdk/lib-storage",
+        "Watch the client logger for the unknown-length warning in tests"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\nimport { statSync, createReadStream } from \"node:fs\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst path = \"/var/data/report.csv\";\n\n// length is known, so a single PUT is fine\nawait client.send(\n  new PutObjectCommand({\n    Bucket,\n    Key: \"reports/report.csv\",\n    Body: createReadStream(path),\n    ContentLength: statSync(path).size,\n    ContentType: \"text/csv\",\n  })\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/middleware-sdk-s3.integ.spec.ts#L36-L65",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/lib/lib-storage/README.md#L28-L64"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-020",
+      "topic": "uploads-and-multipart",
+      "title": "Set content type, metadata and conditional-write preconditions on the upload that creates the object",
+      "appliesTo": "@aws-sdk/client-s3 PutObjectCommand / CreateMultipartUploadCommand ContentType, Metadata, IfNoneMatch",
+      "severity": "should",
+      "when": "Objects must not be overwritten silently, or downstream consumers depend on Content-Type and user metadata.",
+      "guidance": "S3 stores the metadata you send with the request that creates the object; for multipart uploads the metadata is fixed at CreateMultipartUpload, not at CompleteMultipartUpload, so set `ContentType`, `Metadata`, `ServerSideEncryption`, tags and storage class when the upload starts. To stop two writers from overwriting the same key, the User Guide's conditional writes page documents using a conditional write on PutObject or CompleteMultipartUpload (`IfNoneMatch: \"*\"` fails the request when the key already exists) instead of a read-then-write check that races. Conditional writes make retries safe: a duplicate upload attempt fails with a 412 precondition error rather than replacing data.",
+      "avoid": "Read HeadObject then PutObject as an existence check, or setting Metadata only on later requests.",
+      "prefer": "IfNoneMatch: \"*\" on PutObject/CompleteMultipartUpload, and all object attributes on the initiating request.",
+      "checklist": [
+        "Set ContentType and Metadata on the creating request",
+        "Use IfNoneMatch: \"*\" when overwrites must be impossible",
+        "Treat 412 PreconditionFailed as expected on retry",
+        "Set SSE and tags at CreateMultipartUpload, not later"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\ntry {\n  await client.send(\n    new PutObjectCommand({\n      Bucket,\n      Key: `reports/${id}.json`,\n      Body: JSON.stringify(report),\n      ContentType: \"application/json\",\n      Metadata: { generator: \"billing-v2\" },\n      IfNoneMatch: \"*\", // fail instead of overwriting an existing object\n    })\n  );\n} catch (e: any) {\n  if (e.$metadata?.httpStatusCode === 412) console.log(\"already exists\");\n  else throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-021",
+      "topic": "downloads-and-streams",
+      "title": "Bound what you buffer and stream large GetObject payloads to a sink",
+      "appliesTo": "@aws-sdk/client-s3 GetObjectCommand Body consumption",
+      "severity": "should",
+      "when": "An object may be larger than a few MB and your handler converts Body to a string or byte array.",
+      "guidance": "`await res.Body.transformToByteArray()` and `transformToString()` read the entire object into memory, which is fine for config, JSON and thumbnails but turns a 2 GB video into a 2 GB buffer per concurrent request. For large objects pipe the stream to a destination with `node:stream/promises` pipeline (file, response, another upload) so memory stays flat and backpressure is respected, and prefer `Upload` from @aws-sdk/lib-storage when the destination is another S3 key. Whatever path you take, the stream must be consumed or destroyed (see the streaming-responses practice): an error thrown mid-pipeline must not leave Body unread.",
+      "avoid": "const text = await res.Body.transformToString() on user-supplied objects of unknown size.",
+      "prefer": "pipeline(res.Body, sink) for large or unknown sizes; transformToByteArray() only behind an explicit size check.",
+      "checklist": [
+        "Compare ContentLength against a max-in-memory threshold before buffering",
+        "Pipe large bodies with pipeline() to a file or HTTP response",
+        "Propagate backpressure by not piping into an unbounded sink",
+        "Destroy Body in the catch path of the pipeline"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { createWriteStream } from \"node:fs\";\nimport { pipeline } from \"node:stream/promises\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst res = await client.send(new GetObjectCommand({ Bucket, Key: \"video.mp4\" }));\n\nconst MAX_IN_MEMORY = 5 * 1024 * 1024;\nif ((res.ContentLength ?? 0) <= MAX_IN_MEMORY) {\n  const bytes = await res.Body!.transformToByteArray();\n} else {\n  await pipeline(res.Body as unknown as NodeJS.ReadableStream, createWriteStream(\"/tmp/video.mp4\"));\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.md",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L185-L248"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-022",
+      "topic": "downloads-and-streams",
+      "title": "Use Range GETs to download large objects in parallel and to resume transfers",
+      "appliesTo": "@aws-sdk/client-s3 GetObjectCommand Range, ContentRange",
+      "severity": "should",
+      "when": "You download objects of hundreds of MB or more, resume an interrupted download, or only need a slice of an object.",
+      "guidance": "GetObject accepts a `Range` header such as `bytes=0-1048575` and answers 206 Partial Content with the served slice described in `ContentRange`; the model exposes `Range` on GetObjectRequest next to Bucket and Key. Downloading fixed-size ranges over several concurrent GetObject calls (or several processes) is the documented way to parallelise large downloads and to resume after a network failure without re-reading the whole object, and it also lets you read only the tail of a large log file. Remember that every range is a billable request, so pick segment sizes (typically 8-64 MB) rather than thousands of tiny ranges, and validate ETag consistency across segments if the object may change.",
+      "avoid": "One sequential GetObject stream for a multi-GB object when throughput matters, or re-downloading from byte 0 after a failure.",
+      "prefer": "Parallel GetObject calls with disjoint byte ranges, each writing at its offset, plus ETag/IfMatch validation.",
+      "checklist": [
+        "Read ContentLength from HeadObject first",
+        "Split into fixed-size byte ranges",
+        "Send GetObject with Range and write each part at its offset",
+        "Verify ETag or use IfMatch so a replaced object fails loudly",
+        "Handle 416 Range Not Satisfiable when the object is smaller than expected"
+      ],
+      "example": "import { S3Client, HeadObjectCommand, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst head = await client.send(new HeadObjectCommand({ Bucket, Key }));\nconst size = head.ContentLength ?? 0;\nconst SEGMENT = 16 * 1024 * 1024;\n\nfor (let start = 0; start < size; start += SEGMENT) {\n  const end = Math.min(start + SEGMENT - 1, size - 1);\n  const part = await client.send(\n    new GetObjectCommand({ Bucket, Key, Range: `bytes=${start}-${end}`, IfMatch: head.ETag })\n  );\n  console.log(part.ContentRange, part.$metadata.httpStatusCode); // 206\n  await part.Body?.transformToByteArray();\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Quotas.md",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/models_0.ts#L9074-L9074"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-023",
+      "topic": "downloads-and-streams",
+      "title": "Use conditional reads (IfNoneMatch/IfMatch) for cache revalidation and consistent reads",
+      "appliesTo": "@aws-sdk/client-s3 GetObjectCommand IfNoneMatch, IfMatch, IfModifiedSince",
+      "severity": "should",
+      "when": "You cache objects, poll for changes, or must not read a half-updated object.",
+      "guidance": "The S3 User Guide documents conditional requests for reads: sending `IfNoneMatch` with a cached ETag returns 304 Not Modified with no body when the object is unchanged, which avoids re-transferring a payload, while `IfMatch` with a known ETag makes the read fail with 412 Precondition Failed if another writer replaced the object, preventing torn reads across a cache refresh. GetObjectRequest models `IfMatch`, `IfNoneMatch`, `IfModifiedSince` and `IfUnmodifiedSince` alongside Bucket and Key, and HeadObject supports the same set so you can revalidate metadata cheaply. Combining If-Match and If-Unmodified-Since is redundant; pick one validator per request.",
+      "avoid": "Downloading the full object on every poll just to compare ETags, or accepting any version of the object during a cache refresh.",
+      "prefer": "IfNoneMatch: cachedEtag on GetObject (expect 304) and IfMatch: etag when a specific version must be read.",
+      "checklist": [
+        "Store the ETag with every cached object",
+        "Revalidate with IfNoneMatch and treat 304 as a cache hit",
+        "Use IfMatch when reading a version you already observed",
+        "Send only one validator condition per request"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\ntry {\n  const res = await client.send(\n    new GetObjectCommand({ Bucket, Key, IfNoneMatch: cachedEtag })\n  );\n  const bytes = await res.Body!.transformToByteArray();\n  cache.set(Key, { etag: res.ETag, bytes });\n} catch (e: any) {\n  if (e.$metadata?.httpStatusCode === 304) console.log(\"cache still valid\");\n  else throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-reads.md",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/models_0.ts#L9020-L9045"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-024",
+      "topic": "downloads-and-streams",
+      "title": "Validate stored checksums on download with ChecksumMode ENABLED",
+      "appliesTo": "@aws-sdk/client-s3 GetObjectCommand/HeadObjectCommand ChecksumMode, S3Client responseChecksumValidation",
+      "severity": "should",
+      "when": "Objects were uploaded with a checksum algorithm and the consumer must detect corruption end to end.",
+      "guidance": "Uploads compute a checksum by default (CRC32 unless overridden) and S3 stores it with the object. To make the SDK verify it while downloading, set `ChecksumMode: \"ENABLED\"` on GetObject (the model exposes ChecksumMode on the request), which makes S3 return the stored checksum headers and lets the flexible-checksums response middleware compare them with the received bytes; the client option `responseChecksumValidation` (default WHEN_SUPPORTED, or AWS_RESPONSE_CHECKSUM_VALIDATION / `response_checksum_validation` in the shared config) controls whether that validation runs for operations that model response algorithms. Validation failures reject the send, so treat them as data-integrity incidents rather than retryable errors, and use ListParts/HeadObject when you need to inspect the recorded checksum values.",
+      "avoid": "Downloading integrity-critical data with a single unvalidated stream and no checksum comparison.",
+      "prefer": "ChecksumMode: \"ENABLED\" plus the default responseChecksumValidation, with integrity failures surfaced separately from retries.",
+      "checklist": [
+        "Ensure uploads set a checksum algorithm (the default CRC32 is fine)",
+        "Pass ChecksumMode: \"ENABLED\" on GetObject for verified downloads",
+        "Keep responseChecksumValidation at WHEN_SUPPORTED unless you have a reason",
+        "Alert on checksum mismatch errors instead of retrying blindly"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({\n  region: process.env.AWS_REGION,\n  responseChecksumValidation: \"WHEN_SUPPORTED\", // default\n});\n\nconst res = await client.send(\n  new GetObjectCommand({ Bucket, Key: \"data.bin\", ChecksumMode: \"ENABLED\" })\n);\nconsole.log(res.ChecksumCRC32, res.ChecksumType);\nconst bytes = await res.Body!.transformToByteArray();",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/models_0.ts#L9230-L9235",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/checksums/src/submodules/flexible-checksums/constants.ts#L33-L60",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-025",
+      "topic": "downloads-and-streams",
+      "title": "Copy objects with CopyObject or UploadPartCopy instead of downloading and re-uploading",
+      "appliesTo": "@aws-sdk/client-s3 CopyObjectCommand, UploadPartCopyCommand",
+      "severity": "should",
+      "when": "You need the same bytes under another key, bucket, storage class or encryption setting.",
+      "guidance": "S3 can copy an object server-side with CopyObjectCommand (`CopySource` is the source `bucket/key` path, URL-encoded) and the User Guide documents multipart copy with UploadPartCopyCommand for objects too large for a single copy: the S3 multipart copy page describes initiating an upload of the destination key and copying bytes range by range from the source with UploadPartCopy before completing it. Server-side copy avoids transferring the payload through your process and avoids paying for a download plus an upload. CopyObject, UploadPartCopy and CompleteMultipartUpload can return HTTP 200 with an empty or error-preamble body on internal failure, which the SDK turns into a thrown error, so always check the returned ETag/CopyObjectResult.",
+      "avoid": "GetObject into memory followed by PutObject to duplicate an object inside S3.",
+      "prefer": "CopyObjectCommand for small objects, CreateMultipartUpload + UploadPartCopyCommand for objects above the single-copy limit.",
+      "checklist": [
+        "URL-encode the CopySource bucket/key path",
+        "Use UploadPartCopy for objects above the single PUT copy limit",
+        "Set the destination metadata/SSE explicitly (MetadataDirective)",
+        "Verify the returned CopyObjectResult/ETag"
+      ],
+      "example": "import { S3Client, CopyObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst out = await client.send(\n  new CopyObjectCommand({\n    Bucket: \"archive-bucket\",\n    Key: `2026/${key}`,\n    CopySource: `${sourceBucket}/${encodeURIComponent(sourceKey)}`,\n    ServerSideEncryption: \"AES256\",\n    MetadataDirective: \"COPY\",\n  })\n);\nconsole.log(out.CopyObjectResult?.ETag);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/CopyingObjectsMPUapi.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/copy-object.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-026",
+      "topic": "downloads-and-streams",
+      "title": "Navigate buckets with Prefix and Delimiter instead of listing every key",
+      "appliesTo": "@aws-sdk/client-s3 ListObjectsV2Command Prefix, Delimiter, StartAfter",
+      "severity": "should",
+      "when": "You emulate folder navigation or look for a small set of keys inside a bucket with millions of objects.",
+      "guidance": "ListObjectsV2 returns at most 1000 keys per response and counts every returned key, so listing a large bucket without a prefix is slow and expensive. The User Guide's listing page shows using `Prefix` to restrict the scan to a key prefix, `Delimiter` to collapse deeper keys into `CommonPrefixes` (folder-like navigation) and continuation tokens to page through the rest. Combine a narrow Prefix with the exported paginator, keep MaxKeys small for interactive listings, and never rely on the listing order beyond lexicographic ordering by key. Use HeadObject/GetObject when you already know the key instead of searching for it.",
+      "avoid": "Listing the whole bucket and filtering keys in application memory to find objects under a folder.",
+      "prefer": "ListObjectsV2 with Prefix + Delimiter for navigation and paginateListObjectsV2 for full scans of a prefix.",
+      "checklist": [
+        "Derive the narrowest possible Prefix from the UI path",
+        "Use Delimiter: \"/\" to render CommonPrefixes",
+        "Page with paginateListObjectsV2 rather than manual token loops",
+        "Avoid key-existence scans when the key is already known"
+      ],
+      "example": "import { S3Client, ListObjectsV2Command } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst page = await client.send(\n  new ListObjectsV2Command({\n    Bucket,\n    Prefix: \"customers/42/\",\n    Delimiter: \"/\",\n    MaxKeys: 100,\n  })\n);\nconsole.log(page.CommonPrefixes?.map((p) => p.Prefix));\nconsole.log(page.Contents?.map((o) => o.Key));",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ListingKeysUsingAPIs.md",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/pagination/ListObjectsV2Paginator.ts#L16-L24"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-027",
+      "topic": "presigned-urls-and-cors",
+      "title": "Generate presigned URLs with getSignedUrl from @aws-sdk/s3-request-presigner and a short expiresIn",
+      "appliesTo": "@aws-sdk/s3-request-presigner getSignedUrl with @aws-sdk/client-s3 S3Client and Commands",
+      "severity": "must",
+      "when": "A browser, mobile app or third party must access one S3 object without AWS credentials.",
+      "guidance": "Presigning lives in a separate package, @aws-sdk/s3-request-presigner: `await getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn })`. UPGRADING.md notes it replaces both v2 getSignedUrl() and getSignedUrlPromise(). `expiresIn` is in seconds and defaults to 900 (15 minutes) inside S3RequestPresigner; the User Guide caps SDK/CLI-generated URLs at 7 days (604800 seconds) while the S3 console allows 1 minute to 12 hours. Pass the S3Client you already reuse, sign the narrowest possible operation (GetObject for downloads, PutObject for uploads), and keep expiry short because the URL is a bearer token that works for anyone who obtains it.",
+      "avoid": "Hand-building SigV4 query strings, or using expiresIn above 604800, or the 900-second default for long-running transfers.",
+      "prefer": "getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn: 300 }) from @aws-sdk/s3-request-presigner.",
+      "checklist": [
+        "Install @aws-sdk/s3-request-presigner alongside @aws-sdk/client-s3",
+        "Pass an existing S3Client and a Command with the exact Bucket/Key",
+        "Set expiresIn explicitly and keep it as short as the flow allows",
+        "Sign GetObject for reads and PutObject for uploads, not both in one URL"
+      ],
+      "example": "import { S3Client, GetObjectCommand, PutObjectCommand } from \"@aws-sdk/client-s3\";\nimport { getSignedUrl } from \"@aws-sdk/s3-request-presigner\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nconst downloadUrl = await getSignedUrl(\n  client,\n  new GetObjectCommand({ Bucket: \"my-bucket\", Key: \"reports/q1.pdf\" }),\n  { expiresIn: 300 } // seconds; default is 900, maximum 7 days for SDK-generated URLs\n);\n\nconst uploadUrl = await getSignedUrl(\n  client,\n  new PutObjectCommand({ Bucket: \"uploads-bucket\", Key: `incoming/${id}.png`, ContentType: \"image/png\" }),\n  { expiresIn: 600 }\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L11-L23",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/src/presigner.ts#L42-L47",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-028",
+      "topic": "presigned-urls-and-cors",
+      "title": "Sign the headers a presigned upload must enforce using unhoistableHeaders and signableHeaders",
+      "appliesTo": "@aws-sdk/s3-request-presigner getSignedUrl options unhoistableHeaders, signableHeaders, hoistableHeaders",
+      "severity": "should",
+      "when": "The presigned PutObject must force a Content-Type, a checksum, an SSE header or any other header on the uploader's request.",
+      "guidance": "By default getSignedUrl can move headers out of the signature into query parameters, so a client could upload with a different Content-Type or algorithm than you signed for. The presigner README documents the three controls: headers starting with `x-amz-*` (for example an SSE or checksum header) must be listed in `unhoistableHeaders` so they stay in the signature and are required on the request; non-`x-amz-*` headers such as `content-type` are enforced by listing them in `signableHeaders`; and `hoistableHeaders` overrides the default that refuses to hoist `x-amz-*` names. Use these together with the same header values in the Command input (for example ServerSideEncryption + SSEKMSKeyId, or ChecksumSHA256).",
+      "avoid": "Signing a PutObject with ContentType in the input but no signableHeaders, then trusting the uploader to send the same type.",
+      "prefer": "unhoistableHeaders: new Set([\"x-amz-server-side-encryption\"]) and signableHeaders: new Set([\"content-type\"]) alongside the same values on the command.",
+      "checklist": [
+        "List every header the upload must be forced to send",
+        "Put x-amz-* headers in unhoistableHeaders",
+        "Put content-type and other standard headers in signableHeaders",
+        "Mirror the same values in the Command input",
+        "Test that an upload with a different header is rejected"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\nimport { getSignedUrl } from \"@aws-sdk/s3-request-presigner\";\n\nconst client = new S3Client({ region: \"us-east-1\" });\n\nconst command = new PutObjectCommand({\n  Bucket,\n  Key: \"uploads/a.png\",\n  ContentType: \"image/png\",\n  ServerSideEncryption: \"aws:kms\",\n  SSEKMSKeyId: kmsKeyArn,\n});\n\nconst url = await getSignedUrl(client, command, {\n  expiresIn: 600,\n  signableHeaders: new Set([\"content-type\"]),\n  unhoistableHeaders: new Set([\n    \"x-amz-server-side-encryption\",\n    \"x-amz-server-side-encryption-aws-kms-key-id\",\n  ]),\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L56-L98",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L102-L123"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-029",
+      "topic": "presigned-urls-and-cors",
+      "title": "Treat presigned URLs as bearer tokens and constrain them with bucket policy conditions",
+      "appliesTo": "S3 bucket policies for presigned URL requests (s3:signatureAge, aws:SourceIp)",
+      "severity": "must",
+      "when": "Presigned URLs are handed to browsers, partners or untrusted clients.",
+      "guidance": "The S3 User Guide states that a presigned URL's capabilities are exactly the permissions of the principal that created it, and calls the URL a bearer token that grants access to whoever possesses it. Two documented restraints are worth adding at the bucket: a bucket policy statement that denies requests whose signature is older than a threshold using the `s3:signatureAge` condition key (the guide's example denies once the signature is more than 10 minutes old), and a network restriction via IAM conditions (`aws:SourceIp` for public endpoints, `aws:SourceVpc`/`aws:SourceVpce` for VPC endpoints). Pair this with short expiresIn values, Generate only for the exact key needed, and never log full signed URLs.",
+      "avoid": "Long-lived presigned URLs for arbitrary keys with no bucket-level age or network condition.",
+      "prefer": "Short expiresIn plus a bucket policy Deny on s3:signatureAge and, where possible, network conditions.",
+      "checklist": [
+        "Scope the presigning role to the specific bucket/prefix it serves",
+        "Add a Deny statement on s3:signatureAge above the maximum intended age",
+        "Restrict network paths with aws:SourceIp or aws:SourceVpc where applicable",
+        "Keep expiresIn at or below the policy threshold",
+        "Redact signed query strings in logs and telemetry"
+      ],
+      "example": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"DenyPresignedUrlsOlderThanTenMinutes\",\n      \"Effect\": \"Deny\",\n      \"Principal\": { \"AWS\": \"*\" },\n      \"Action\": \"s3:*\",\n      \"Resource\": \"arn:aws:s3:::amzn-s3-demo-bucket/*\",\n      \"Condition\": {\n        \"NumericGreaterThan\": { \"s3:signatureAge\": \"600000\" }\n      }\n    }\n  ]\n}",
+      "exampleLang": "json",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-030",
+      "topic": "presigned-urls-and-cors",
+      "title": "Remember that temporary credentials bound the lifetime of a presigned URL",
+      "appliesTo": "@aws-sdk/client-s3 S3Client credentials used with @aws-sdk/s3-request-presigner getSignedUrl",
+      "severity": "should",
+      "when": "The client that presigns uses STS temporary credentials, assumed roles, Lambda/ECS task roles or SSO sessions.",
+      "guidance": "The User Guide's expiration section is explicit: a presigned URL created with temporary credentials expires when the token expires, and in general the URL stops working as soon as the signing credentials are revoked, deleted or deactivated, even if expiresIn asked for a longer window. Role sessions therefore cap the effective lifetime no matter what you pass to getSignedUrl. Size the assumed-role session (DurationSeconds) to cover the intended validity window, mint a fresh URL from fresh credentials for each consumer, and expect 403 ExpiredToken/SignatureDoesNotMatch style failures when the credentials rotate mid-transfer.",
+      "avoid": "Presigning with a short-lived role session and advertising a 7-day expiry on the URL.",
+      "prefer": "expiresIn <= the credential session lifetime, and re-issue URLs from a long-enough role session for each consumer.",
+      "checklist": [
+        "Find the credential source that presigns your URLs",
+        "Set the role session duration to cover the URL lifetime",
+        "Keep expiresIn at or below the remaining credential lifetime",
+        "Re-issue URLs for consumers instead of caching one long-lived URL",
+        "Log the credential principal/session used for auditing"
+      ],
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { getSignedUrl } from \"@aws-sdk/s3-request-presigner\";\nimport { fromTemporaryCredentials } from \"@aws-sdk/credential-providers\";\n\n// the role session duration (not only expiresIn) caps the URL lifetime\nconst credentials = fromTemporaryCredentials({\n  params: { RoleArn: roleArn, RoleSessionName: \"presigner\", DurationSeconds: 3600 },\n});\nconst client = new S3Client({ region: \"us-east-1\", credentials });\n\nconst url = await getSignedUrl(\n  client,\n  new GetObjectCommand({ Bucket, Key }),\n  { expiresIn: 900 } // well inside the 1-hour session\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-031",
+      "topic": "presigned-urls-and-cors",
+      "title": "Configure bucket CORS rules that match the exact origins and request headers browsers will use",
+      "appliesTo": "@aws-sdk/client-s3 PutBucketCorsCommand / GetBucketCorsCommand, S3 bucket CORS configuration",
+      "severity": "should",
+      "when": "A browser page uploads to or downloads from the bucket with presigned URLs, XHR or fetch.",
+      "guidance": "Browsers send a pre-flight OPTIONS request before a cross-origin PUT or a GET with custom headers, and S3 answers it from the bucket's `cors` subresource. The PutBucketCors documentation explains that S3 evaluates the rules and uses the first CORSRule that matches, where a rule matches only when the request Origin matches an AllowedOrigin, the method (or Access-Control-Request-Method) is one of AllowedMethods, and every header in Access-Control-Request-Headers matches an AllowedHeader; the whole configuration is limited to 64 KB. So list the exact origins instead of a blanket wildcard where possible, include PUT/GET/HEAD as needed, echo the headers your client actually sends (such as content-type or x-amz-*), and expose the response headers the browser must read via ExposeHeaders.",
+      "avoid": "AllowedOrigins: [\"*\"] with AllowedMethods: [\"*\"] on a production bucket when only one app origin needs access.",
+      "prefer": "One CORSRule per app origin with explicit AllowedMethods, AllowedHeaders (echoing Access-Control-Request-Headers) and ExposeHeaders.",
+      "checklist": [
+        "List the exact origins that need access (use https origins in production)",
+        "Allow only the methods the app uses (PUT/GET/HEAD)",
+        "Include every header the browser sends, mirrored in AllowedHeaders",
+        "Expose ETag and other headers the app reads",
+        "Verify with an OPTIONS request from the browser"
+      ],
+      "example": "import { S3Client, PutBucketCorsCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(\n  new PutBucketCorsCommand({\n    Bucket: \"uploads-bucket\",\n    CORSConfiguration: {\n      CORSRules: [\n        {\n          ID: \"browser-uploads\",\n          AllowedOrigins: [\"http://www.example.com\"],\n          AllowedMethods: [\"PUT\", \"GET\", \"HEAD\"],\n          AllowedHeaders: [\"content-type\", \"x-amz-checksum-sha256\", \"x-amz-server-side-encryption\"],\n          ExposeHeaders: [\"ETag\"],\n          MaxAgeSeconds: 3000,\n        },\n      ],\n    },\n  })\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/commands/PutBucketCorsCommand.ts#L37-L52",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/commands/PutBucketCorsCommand.ts#L25-L32"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-032",
+      "topic": "security-and-encryption",
+      "title": "Keep Block Public Access on and Object Ownership at Bucket owner enforced unless public access is the requirement",
+      "appliesTo": "@aws-sdk/client-s3 PutPublicAccessBlockCommand, PutBucketOwnershipControlsCommand",
+      "severity": "must",
+      "when": "You create or harden a bucket that application code writes to.",
+      "guidance": "The User Guide states that Amazon S3 blocks public access by default: new buckets have Block Public Access turned on and Object Ownership set to Bucket owner enforced, which disables ACLs. Public access requires turning Block Public Access off at both the bucket and the account level, so keep `BlockPublicAcls`, `IgnorePublicAcls`, `BlockPublicPolicy` and `RestrictPublicBuckets` enabled on data buckets and set `OwnershipControls.Rules[].ObjectOwnership` to `BucketOwnerEnforced` (the generated enum also offers BucketOwnerPreferred and ObjectWriter). When an application needs to expose objects, prefer time-limited presigned URLs or a narrowly scoped bucket policy instead of disabling these controls, and never emit ACL grants (ACL, GrantRead, ...) from code.",
+      "avoid": "Calling PutPublicAccessBlock with all four flags false, or passing ACL: \"public-read\" on PutObject.",
+      "prefer": "All four Block Public Access flags true plus BucketOwnerEnforced, with presigned URLs or a scoped bucket policy for sharing.",
+      "checklist": [
+        "Assert Block Public Access is enabled on every data bucket",
+        "Set ObjectOwnership to BucketOwnerEnforced so ACLs cannot grant access",
+        "Remove ACL/Grant* parameters from PutObject and CreateBucket calls",
+        "Use presigned URLs or scoped bucket policies for sharing",
+        "Audit account-level public access block settings too"
+      ],
+      "example": "import {\n  S3Client,\n  PutPublicAccessBlockCommand,\n  PutBucketOwnershipControlsCommand,\n} from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(\n  new PutPublicAccessBlockCommand({\n    Bucket,\n    PublicAccessBlockConfiguration: {\n      BlockPublicAcls: true,\n      IgnorePublicAcls: true,\n      BlockPublicPolicy: true,\n      RestrictPublicBuckets: true,\n    },\n  })\n);\n\nawait client.send(\n  new PutBucketOwnershipControlsCommand({\n    Bucket,\n    OwnershipControls: { Rules: [{ ObjectOwnership: \"BucketOwnerEnforced\" }] },\n  })\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-033",
+      "topic": "security-and-encryption",
+      "title": "Set default bucket encryption server-side and state the encryption on sensitive writes",
+      "appliesTo": "@aws-sdk/client-s3 PutBucketEncryptionCommand, PutObjectCommand ServerSideEncryption/SSEKMSKeyId",
+      "severity": "should",
+      "when": "A bucket may hold sensitive data, or a regulator requires SSE-KMS instead of SSE-S3.",
+      "guidance": "The User Guide's default encryption page documents setting a bucket-level rule so every new object is encrypted without relying on each caller: `PutBucketEncryptionCommand` takes `ServerSideEncryptionConfiguration.Rules[]` where `ApplyServerSideEncryptionByDefault.SSEAlgorithm` is one of the ServerSideEncryption enum values (`AES256`, `aws:kms`, `aws:kms:dsse`) and `KMSMasterKeyID` names the key for KMS modes. Because default encryption is a bucket setting, code should still send `ServerSideEncryption` (and `SSEKMSKeyId`, `SSEKMSEncryptionContext` when relevant) on writes that require KMS so the intent is explicit in the API call and independent of bucket drift. KMS modes also require key policies that allow S3 to use the key.",
+      "avoid": "Assuming every bucket has KMS default encryption, or relying on anonymous default encryption for regulated data.",
+      "prefer": "A bucket-level default encryption rule plus explicit ServerSideEncryption/SSEKMSKeyId on sensitive PutObject and CreateMultipartUpload calls.",
+      "checklist": [
+        "Decide the algorithm per bucket: AES256 or aws:kms/aws:kms:dsse",
+        "Apply it with PutBucketEncryptionCommand and read it back with GetBucketEncryptionCommand",
+        "Pass ServerSideEncryption + SSEKMSKeyId on sensitive writes",
+        "Grant the KMS key policy permissions S3 needs",
+        "Verify with HeadObject that the object reports the expected encryption"
+      ],
+      "example": "import { S3Client, PutBucketEncryptionCommand, PutObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(\n  new PutBucketEncryptionCommand({\n    Bucket,\n    ServerSideEncryptionConfiguration: {\n      Rules: [\n        {\n          ApplyServerSideEncryptionByDefault: {\n            SSEAlgorithm: \"aws:kms\",\n            KMSMasterKeyID: kmsKeyArn,\n          },\n          BucketKeyEnabled: true,\n        },\n      ],\n    },\n  })\n);\n\nawait client.send(\n  new PutObjectCommand({\n    Bucket,\n    Key: \"pii/export.csv\",\n    Body: csv,\n    ServerSideEncryption: \"aws:kms\",\n    SSEKMSKeyId: kmsKeyArn,\n  })\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-encryption.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-034",
+      "topic": "security-and-encryption",
+      "title": "Scope IAM policies to the access pattern and keep traffic on TLS",
+      "appliesTo": "IAM and bucket policies for principals that call @aws-sdk/client-s3, S3Client endpoint/TLS",
+      "severity": "must",
+      "when": "You define the permissions a service or user uses to call S3, or the endpoint the client talks to.",
+      "guidance": "The S3 security and data-protection guides recommend least-privilege IAM policies that name the exact actions on the bucket and prefix the code uses (`s3:GetObject`, `s3:PutObject` on `arn:aws:s3:::bucket/prefix/*` and `s3:ListBucket` on the bucket ARN with a `s3:prefix` condition), plus TLS for data in transit. In practice that means the client keeps the default HTTPS endpoint and does not pass a plain `http://` custom endpoint for production data, and the role used by the S3Client is not granted `s3:*` on `*`. Because presigned URLs inherit the signer's permissions, narrowing the role also narrows every URL it issues.",
+      "avoid": "A policy with Action: \"s3:*\" and Resource: \"*\", or an http:// endpoint in production.",
+      "prefer": "One policy per workload naming the required actions on specific bucket/prefix ARNs, and HTTPS endpoints only.",
+      "checklist": [
+        "List the S3 API calls the code actually makes",
+        "Grant only those s3 actions on the narrowest resource ARNs",
+        "Split object-level and bucket-level actions into separate statements",
+        "Keep endpoints https:// in production",
+        "Review the policy whenever new operations are added"
+      ],
+      "example": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"ReadWriteReportsPrefix\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::my-bucket/reports/*\"\n    },\n    {\n      \"Sid\": \"ListOnlyThatPrefix\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::my-bucket\",\n      \"Condition\": { \"StringLike\": { \"s3:prefix\": [\"reports/\", \"reports/*\"] } }\n    }\n  ]\n}",
+      "exampleLang": "json",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/data-protection.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-035",
+      "topic": "security-and-encryption",
+      "title": "Enable S3 Bucket Keys for SSE-KMS workloads instead of calling KMS per object",
+      "appliesTo": "@aws-sdk/client-s3 PutObjectCommand BucketKeyEnabled, bucket-level ServerSideEncryptionRule.BucketKeyEnabled",
+      "severity": "should",
+      "when": "Millions of objects are encrypted with SSE-KMS and AWS KMS request costs or throttling are a concern.",
+      "guidance": "The S3 User Guide's bucket key page explains that without an S3 Bucket Key Amazon S3 uses a separate AWS KMS data key for every object and calls AWS KMS on every request against a KMS-encrypted object; enabling a bucket-level key lets S3 derive per-object keys from a bucket key and can reduce KMS request costs by up to 99 percent. Turn it on in the bucket's default encryption rule (`BucketKeyEnabled: true`) and, for writes that specify encryption explicitly, set `BucketKeyEnabled: true` on PutObject/CreateMultipartUpload as well. Bucket Keys are not supported for dual-layer encryption (`aws:kms:dsse`), and enabling them narrows the scope of KMS CloudTrail events to the bucket, which matters for audit designs.",
+      "avoid": "Per-object SSE-KMS at scale with no bucket key, then paying for and throttling on per-object KMS calls.",
+      "prefer": "BucketKeyEnabled: true on the encryption rule and on explicit SSE-KMS writes.",
+      "checklist": [
+        "Confirm the workload uses SSE-KMS rather than SSE-S3",
+        "Set BucketKeyEnabled: true in the bucket encryption rule",
+        "Set BucketKeyEnabled: true on explicit SSE-KMS writes",
+        "Check that aws:kms:dsse is not in use (bucket keys unsupported)",
+        "Review KMS key policies and CloudTrail expectations"
+      ],
+      "example": "import { S3Client, PutObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(\n  new PutObjectCommand({\n    Bucket,\n    Key: \"events/2026/01/01.json\",\n    Body: payload,\n    ServerSideEncryption: \"aws:kms\",\n    SSEKMSKeyId: kmsKeyArn,\n    BucketKeyEnabled: true, // reuse a bucket-level key instead of a KMS call per object\n  })\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.md",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/models_0.ts#L5359-L5404"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-036",
+      "topic": "security-and-encryption",
+      "title": "Protect against accidental deletion with versioning, and use Object Lock for immutability",
+      "appliesTo": "@aws-sdk/client-s3 PutBucketVersioningCommand, PutObjectLockConfigurationCommand, delete operations",
+      "severity": "should",
+      "when": "Data must survive overwrites, mistaken Deletes or ransomware-style deletion.",
+      "guidance": "With S3 Versioning enabled a DeleteObject without a VersionId only adds a delete marker and the previous version stays recoverable, which also means your code must pass `VersionId` when it truly intends to destroy a version. Versioning is enabled per bucket with `PutBucketVersioningCommand` (`VersioningConfiguration.Status` is `Enabled` or `Suspended`). For stronger guarantees the Object Lock page documents enabling Object Lock on a bucket and applying retention in governance or compliance mode with an optional default retention rule; Object Lock requires versioning and prevents deletion of protected versions until the retain-until date passes. Treat delete paths as two-step: soft-delete (delete marker) by default, hard-delete only with an explicit VersionId and an audited reason.",
+      "avoid": "Issue DeleteObjects across a production prefix with no versioning, or delete versions programmatically without an audit trail.",
+      "prefer": "Versioning on data buckets, delete markers for normal deletes, Object Lock retention for compliance data.",
+      "checklist": [
+        "Enable versioning on buckets that hold recoverable data",
+        "Pass VersionId only in deliberate hard-delete paths",
+        "Enable Object Lock and a default retention rule where required",
+        "Verify object ownership/ACL independence (BucketOwnerEnforced)",
+        "Log every hard delete with the requester and reason"
+      ],
+      "example": "import {\n  S3Client,\n  PutBucketVersioningCommand,\n  DeleteObjectCommand,\n} from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nawait client.send(\n  new PutBucketVersioningCommand({\n    Bucket,\n    VersioningConfiguration: { Status: \"Enabled\" },\n  })\n);\n\n// soft delete: adds a delete marker, previous versions stay recoverable\nawait client.send(new DeleteObjectCommand({ Bucket, Key: \"reports/q1.pdf\" }));\n\n// hard delete of one version only, when that is truly intended\nawait client.send(\n  new DeleteObjectCommand({ Bucket, Key: \"reports/q1.pdf\", VersionId: versionIdToRemove })\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.md",
+      "sources": [
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/data-protection.md"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-037",
+      "topic": "errors-and-retries",
+      "title": "Catch S3 failures as S3ServiceException and branch on name, class and $metadata",
+      "appliesTo": "@aws-sdk/client-s3 S3ServiceException, modeled error classes, $metadata/$response",
+      "severity": "must",
+      "when": "You wrap an S3 send() call in try/catch and need to distinguish failure causes.",
+      "guidance": "Non-2xx responses are thrown JavaScript Errors extending S3ServiceException, which carries `name`, `$fault`, `$metadata` (with httpStatusCode, requestId, attempts, extendedRequestId) and `$response` (the raw HTTP response). ERROR_HANDLING.md recommends typing the unknown error to the service base exception so `$metadata` is reachable, then switching on `error.name`, on `instanceof` against modeled classes (the SDK overrides Symbol.hasInstance, so it works across duplicated packages), on `$metadata.httpStatusCode`, or on additional `$response.headers`. Unmodeled service errors are instances of the base S3ServiceException, so a final catch on the base class prevents unexpected exception shapes from escaping. Always include `$metadata.requestId` in logs when contacting AWS support.",
+      "avoid": "catch (e) { console.log(e.message) } — losing name, status code and request id.",
+      "prefer": "A type guard on $metadata plus a switch over error.name / instanceof with requestId logging.",
+      "checklist": [
+        "Write an isSdkServiceError type guard based on $metadata",
+        "Switch on error.name or instanceof for modeled S3 errors",
+        "Use $metadata.httpStatusCode for transport-level classification",
+        "Log $metadata.requestId and $metadata.httpStatusCode",
+        "Keep a default branch for unmodeled S3ServiceException"
+      ],
+      "example": "import { S3Client, NoSuchKey, S3ServiceException, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nfunction isS3Error(e: unknown): e is S3ServiceException {\n  return !!(e as S3ServiceException)?.$metadata;\n}\n\ntry {\n  const out = await client.send(new GetObjectCommand({ Bucket, Key }));\n  return await out.Body?.transformToByteArray();\n} catch (e: unknown) {\n  if (isS3Error(e)) {\n    console.error(e.name, e.$metadata.httpStatusCode, e.$metadata.requestId);\n    if (e instanceof NoSuchKey || e.$metadata.httpStatusCode === 404) return undefined;\n    if (e.name === \"AccessDenied\") throw new Error(\"missing s3:GetObject permission\");\n  }\n  throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L78-L139"
+    },
+    {
+      "id": "AWS-S3-BP-038",
+      "topic": "errors-and-retries",
+      "title": "Tune maxAttempts/retryMode instead of hand-rolling retries, and expect 200 responses to throw",
+      "appliesTo": "@aws-sdk/client-s3 S3Client maxAttempts, retryMode, retryStrategy; CopyObject/UploadPartCopy/CompleteMultipartUpload 200 responses",
+      "severity": "should",
+      "when": "Calls to S3 fail transiently, or a CopyObject/UploadPartCopy/CompleteMultipartUpload call rejects even though the HTTP status was 200.",
+      "guidance": "The default retry strategy already retries transient failures with exponential backoff; CLIENTS.md documents `maxAttempts` (default strategy) and `retryMode: \"STANDARD\" | \"ADAPTIVE\"`, and warns that supplying a `retryStrategy` makes `maxAttempts`/`retryMode` ignored. For S3 specifically, a 200 response is not always success: CopyObject, UploadPartCopy and CompleteMultipartUpload can answer 200 with an empty body or an XML error preamble when an internal error or terminated connection occurs. The throw-200 middleware turns an empty body on those three commands into `Error(\"S3 aborted request\")` with `$metadata.httpStatusCode = 503` and `name = \"InternalError\"`, and rewrites a 200 body ending in `</Error>` to a synthetic 503 so the retry strategy retries it. Treat `InternalError` and 5xx as retryable and check the returned result object as well as the exception.",
+      "avoid": "Retry loops around send() plus maxAttempts (double retrying), or treating a resolved CopyObject promise as proof the copy worked.",
+      "prefer": "maxAttempts (or one retryStrategy) on the client, and a 503/InternalError branch for the throw-on-200 cases.",
+      "checklist": [
+        "Set maxAttempts (or retryStrategy) once on the client",
+        "Use retryMode ADAPTIVE only for rate-limited workloads",
+        "Catch InternalError / 503 from CopyObject, UploadPartCopy and CompleteMultipartUpload",
+        "Verify CopyObjectResult/ETag rather than only the promise resolution",
+        "Do not wrap send() in an extra retry loop"
+      ],
+      "example": "import { S3Client, CopyObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({\n  region: process.env.AWS_REGION,\n  maxAttempts: 5, // maxAttempts = maxRetries + 1\n  retryMode: \"standard\",\n});\n\ntry {\n  const out = await client.send(\n    new CopyObjectCommand({\n      Bucket: \"archive-bucket\",\n      Key: \"2026/a.bin\",\n      CopySource: `${srcBucket}/${encodeURIComponent(srcKey)}`,\n    })\n  );\n  if (!out.CopyObjectResult?.ETag) throw new Error(\"copy did not report an ETag\");\n} catch (e: any) {\n  // throw-on-200 middleware: Error(\"S3 aborted request\"), name InternalError, status 503\n  if (e?.name === \"InternalError\" || e?.$metadata?.httpStatusCode === 503) {\n    console.warn(\"transient S3 failure, retried by the client\", e.$metadata?.requestId);\n  }\n  throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-throw-200-exceptions/throw-200-exceptions.ts#L22-L68",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L496-L530",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/test/unit/S3.spec.ts#L160-L200"
+      ]
+    },
+    {
+      "id": "AWS-S3-BP-039",
+      "topic": "errors-and-retries",
+      "title": "Account for automatic clock-skew correction when you disable retries",
+      "appliesTo": "@aws-sdk/client-s3 S3Client maxAttempts: 1, systemClockOffset",
+      "severity": "info",
+      "when": "You set maxAttempts: 1, or the runtime's clock is skewed and every new S3Client fails its first request.",
+      "guidance": "CLIENTS.md explains that the SDK corrects a skewed local clock by reading the server's `Date` header, including from failed SigV4 requests, and retries with the corrected timestamp — so setting `maxAttempts: 1` removes the retry that performs the correction and a skewed host will fail every request instead of self-healing. The correction is also scoped to the client instance: each newly constructed S3Client retries its first request when the host clock is off. If you cannot fix the host clock (or create clients per request), pass `systemClockOffset` in milliseconds once instead of paying a correction round trip per client.",
+      "avoid": "maxAttempts: 1 on a fleet whose clocks drift, or creating a new S3Client for every request on such a host.",
+      "prefer": "Keep at least two attempts, fix host time via NTP, or pass systemClockOffset explicitly.",
+      "checklist": [
+        "Check whether maxAttempts is set to 1 anywhere",
+        "Ensure NTP/chrony keeps the host clock in sync",
+        "Pass systemClockOffset when the clock cannot be corrected",
+        "Reuse one S3Client so correction is not repeated per client"
+      ],
+      "example": "import { S3Client, ListBucketsCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({\n  region: process.env.AWS_REGION,\n  maxAttempts: 3,\n  // only when the host clock cannot be fixed: local clock is 10 minutes behind\n  systemClockOffset: 10 * 60 * 1000,\n});\n\nawait client.send(new ListBucketsCommand({}));",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/CLIENTS.md#L596-L616"
+    },
+    {
+      "id": "AWS-S3-BP-040",
+      "topic": "errors-and-retries",
+      "title": "Use error.$responseBodyText to debug unparseable S3 error responses without logging secrets",
+      "appliesTo": "@aws-sdk/client-s3 S3ServiceException.$responseBodyText, $response",
+      "severity": "info",
+      "when": "An S3 call fails with a deserialization hint instead of a modeled error.",
+      "guidance": "ERROR_HANDLING.md documents `error.$responseBodyText` as an untyped field populated only when the SDK could not parse the error response, for example when a proxy or front-end layer returns plaintext or HTML instead of the XML error document the S3 model expects. The thrown message then includes the hint \"Deserialization error: to see the raw response, inspect the hidden field {error}.$response on this object.\" The SDK does not log the body automatically because it can contain sensitive data, so inspect `$responseBodyText` deliberately in a debug branch and keep it out of general-purpose error logging or metrics tags.",
+      "avoid": "Logging the whole error object (including $responseBodyText) at info level in production.",
+      "prefer": "A debug-only branch that reads e.$responseBodyText, plus structured logging of name/status/requestId.",
+      "checklist": [
+        "Detect the deserialization hint in the error message",
+        "Read $responseBodyText (or $response) only in debug paths",
+        "Never ship raw error bodies to metrics or third-party log sinks",
+        "Report the requestId when escalating to AWS support"
+      ],
+      "example": "import { S3Client, ListBucketsCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\ntry {\n  await client.send(new ListBucketsCommand({}));\n} catch (e: any) {\n  console.error(e.name, e.$metadata?.httpStatusCode, e.$metadata?.requestId);\n  if (process.env.S3_DEBUG && e.$responseBodyText) {\n    console.debug(\"raw S3 error body:\", e.$responseBodyText);\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L140-L172"
+    },
+    {
+      "id": "AWS-S3-BP-041",
+      "topic": "errors-and-retries",
+      "title": "Handle the modeled S3 exception classes and the client-side InvalidBucketName check",
+      "appliesTo": "@aws-sdk/client-s3 models/errors.ts classes, InvalidBucketName middleware error",
+      "severity": "should",
+      "when": "Your code distinguishes \"object missing\", \"bucket missing\", \"upload gone\", \"archived object\" or a malformed Bucket parameter.",
+      "guidance": "clients/client-s3/src/models/errors.ts exports the modeled S3 exceptions as classes extending S3ServiceException, each with a fixed `name` and `$fault`: NoSuchKey, NoSuchBucket, NoSuchUpload, AccessDenied, InvalidObjectState, BucketAlreadyExists, BucketAlreadyOwnedByYou, NoSuchPart, InvalidRequest and others such as annotation-related errors. Server error codes that are not modeled (for example SlowDown or EntityTooSmall, which only appear in the model documentation) surface as the base S3ServiceException with `name` set from the XML error code, so match those by name or `$metadata.httpStatusCode`. One error is produced entirely client-side: the validate-bucket-name middleware throws `Error(\"Bucket name shouldn't contain '/', received '<bucket>'\")` with `name = \"InvalidBucketName\"` when Bucket contains a slash and is not an ARN, before any request is sent.",
+      "avoid": "String-matching error messages instead of using the exported classes / name values.",
+      "prefer": "instanceof against the exported classes (or switch on error.name) plus a guard for InvalidBucketName on user-supplied bucket input.",
+      "checklist": [
+        "Import the specific exception classes you branch on",
+        "Use instanceof or error.name, not message text",
+        "Validate user-supplied bucket names before calling S3",
+        "Handle InvalidObjectState (archived objects) separately from NoSuchKey",
+        "Test each error branch with mocked responses"
+      ],
+      "example": "import {\n  S3Client,\n  HeadObjectCommand,\n  InvalidObjectState,\n  NoSuchBucket,\n  NoSuchKey,\n  NoSuchUpload,\n} from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\ntry {\n  await client.send(new HeadObjectCommand({ Bucket, Key }));\n} catch (e: any) {\n  if (e instanceof NoSuchKey || e instanceof NoSuchBucket) return \"missing\";\n  if (e instanceof NoSuchUpload) return \"upload gone\";\n  if (e instanceof InvalidObjectState) return \"archived, restore first\";\n  if (e.name === \"InvalidBucketName\") return \"bucket parameter contains '/'\";\n  if (e.name === \"SlowDown\") return \"throttled, retry with backoff\";\n  throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/errors.ts#L148-L163",
+      "sources": [
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/models/S3ServiceException.ts#L16-L25",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/middleware-sdk-s3/src/submodules/s3/middleware-validate-bucket-name/validate-bucket-name.ts#L21-L34",
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L58-L77"
+      ]
+    }
+  ]
+}

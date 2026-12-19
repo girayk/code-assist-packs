@@ -1,0 +1,1177 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "sentry-node",
+  "dependency": "@sentry/node",
+  "version": "11.28.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L9-L11",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L19-L80",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L1-L268",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L96-L110",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L101-L110",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L128-L134",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L227-L242",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L271-L297",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L305-L311",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/api.ts#L11-L23",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L14-L24",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L44-L60",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/logs/exports.ts#L81-L84",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L190-L221",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L226-L234",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/client.ts#L192-L196",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/types/options.ts#L386-L392",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/utils/data-collection/resolveDataCollectionOptions.ts#L9-L24",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/sdk.ts#L46-L58",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/metrics/public-api.ts#L145-L148",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/profiling.ts#L74-L79",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/tracing/trace.ts#L53-L60",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/currentScopes.ts#L64-L76",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1543-L1544",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1642-L1655",
+    "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1652-L1654"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0",
+          "rule": {
+            "id": "SENTRY-NODE-001",
+            "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L9-L11",
+            "requirement": "@sentry/node 11.28.0 declares engines.node \">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0\". Node.js 18 is no longer supported, Node 22 needs 22.12+ and Node 23 needs 23.2+. The consumer package.json engines.node range must overlap a supported version.",
+            "fix": "Set package.json engines.node to a supported range such as \">=22.12.0\", and run the same supported Node.js version in Dockerfiles, CI images, .nvmrc and serverless runtime settings."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "sentryLegacyTracingAndScopeApis",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "startTransaction",
+        "configureScope"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-002",
+        "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v7-to-v8/",
+        "requirement": "startTransaction() was removed in 8.x in favor of startSpan()/startSpanManual()/startInactiveSpan(), and Sentry.configureScope() was removed in 8.x in favor of getCurrentScope(). Neither is exported by @sentry/node 11.x, so the call throws TypeError: Sentry.startTransaction is not a function.",
+        "fix": "Use Sentry.startSpan({ name, op }, () => ...) (or startSpanManual/startInactiveSpan) for manual tracing, and Sentry.getCurrentScope() / Sentry.withScope() to read or mutate scope data."
+      }
+    },
+    {
+      "feature": "sentryRemovedHubApis",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "getCurrentHub",
+        "getCurrentHubShim"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-003",
+        "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v8-to-v9/",
+        "requirement": "getCurrentHub() and getCurrentHubShim() were removed in 9.x (together with the Hub class) and are not exported by @sentry/node 11.x, so calling them throws TypeError: Sentry.getCurrentHub is not a function.",
+        "fix": "Replace hub access with the scope API: Sentry.getCurrentScope(), Sentry.getIsolationScope(), Sentry.getGlobalScope() and Sentry.getClient() for client/option checks."
+      }
+    },
+    {
+      "feature": "sentryRemovedHandlersNamespace",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "Handlers.requestHandler",
+        "Handlers.errorHandler",
+        "Handlers.trpcMiddleware"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-004",
+        "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L1-L268",
+        "requirement": "The Sentry.Handlers facade is not part of the @sentry/node 11.x export surface (verified absent from packages/node/src/index.ts), so Sentry.Handlers.requestHandler() throws TypeError: Cannot read properties of undefined (reading 'requestHandler').",
+        "fix": "Drop the Handlers middleware: expressIntegration()/koaIntegration()/hapiIntegration() and trpcMiddleware() instrument requests and capture route errors automatically."
+      }
+    },
+    {
+      "feature": "sentryRemovedV11ServerExports",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "otlpIntegration",
+        "inboundFiltersIntegration",
+        "instrumentLangGraph",
+        "connectIntegration",
+        "generateInstrumentOnce",
+        "preloadOpenTelemetry"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-005",
+        "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+        "requirement": "v11 removed or renamed these @sentry/node exports: otlpIntegration->openTelemetryIntegration, inboundFiltersIntegration->eventFiltersIntegration, instrumentLangGraph->instrumentStateGraph; connectIntegration, generateInstrumentOnce and preloadOpenTelemetry were deleted. Calling them throws TypeError: Sentry.<name> is not a function.",
+        "fix": "Use openTelemetryIntegration(), eventFiltersIntegration() and instrumentStateGraph(); delete connectIntegration(), generateInstrumentOnce() and preloadOpenTelemetry() because instrumentation is channel-based in v11."
+      }
+    },
+    {
+      "feature": "sentryRemovedNodeSubpathEntryPoints",
+      "kind": "import",
+      "from": [
+        "@sentry/node/init",
+        "@sentry/node/preload",
+        "@sentry/node/loader"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-006",
+        "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1652-L1654",
+        "requirement": "The @sentry/node/init, @sentry/node/preload and @sentry/node/loader entry points were removed in v11 and are absent from the package exports map, so importing them fails with ERR_PACKAGE_PATH_NOT_EXPORTED.",
+        "fix": "Create an instrument file that calls Sentry.init() and load it with `node --import ./instrument.mjs app.js`, or use the remaining `node --import @sentry/node/import` hook when init has to happen later."
+      }
+    },
+    {
+      "feature": "sentryInitRemovedV11Options",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "init",
+        "initWithoutDefaultIntegrations"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "sendDefaultPii",
+            "skipOpenTelemetrySetup",
+            "enableLogs",
+            "enableMetrics"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "SENTRY-NODE-007",
+            "advisory": true,
+            "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1543-L1544",
+            "requirement": "sendDefaultPii, skipOpenTelemetrySetup, enableLogs and enableMetrics were removed in v11 and are no longer read (they are absent from the v11 Options/NodeOptions types), so passing them is silently ignored while the v11 defaults collect more data than v10 did.",
+            "fix": "Replace sendDefaultPii with dataCollection, replace skipOpenTelemetrySetup with enableOpenTelemetrySetup (inverted meaning), and delete enableLogs/enableMetrics: logs and metrics are sent whenever you use the APIs."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sentryFlushAndCloseAwait",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "flush",
+        "close"
+      ],
+      "requireAwait": {
+        "id": "SENTRY-NODE-008",
+        "advisory": true,
+        "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L190-L221",
+        "requirement": "Sentry.flush(timeout?) and Sentry.close(timeout?) both return Promise<boolean>; an unawaited call leaves buffered envelopes in flight, so events, logs and metrics are lost when the process or serverless invocation ends.",
+        "fix": "Await the call (for example `await Sentry.flush(2000)` before returning from a handler, or `await Sentry.close(2000)` during graceful shutdown) and check the boolean result."
+      }
+    },
+    {
+      "feature": "sentryDeprecatedFrameworkErrorHandlers",
+      "kind": "call",
+      "from": "@sentry/node",
+      "names": [
+        "setupExpressErrorHandler",
+        "setupFastifyErrorHandler",
+        "setupKoaErrorHandler",
+        "setupHapiErrorHandler",
+        "expressErrorHandler"
+      ],
+      "prohibit": {
+        "id": "SENTRY-NODE-009",
+        "advisory": true,
+        "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79",
+        "requirement": "The framework error-handler setup helpers are deprecated in v11: expressIntegration(), fastifyIntegration(), koaIntegration() and hapiIntegration() capture route errors themselves. They still work but are documented for removal in the next major version.",
+        "fix": "Remove the setup*ErrorHandler call and configure expressIntegration({ shouldHandleError }) or fastifyIntegration({ shouldHandleError }) instead; keep your own middleware only for non-Sentry error responses."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "SENTRY-NODE-BP-001",
+      "topic": "core",
+      "title": "Call Sentry.init() once from a dedicated instrument file loaded before your app",
+      "appliesTo": "@sentry/node 11.x Node.js servers and serverless functions",
+      "severity": "must",
+      "when": "Setting up @sentry/node in any Node.js process",
+      "guidance": "The SDK can only instrument libraries that are loaded after it initializes, so put Sentry.init() in instrument.(js|mjs) and start the process with `node --import ./instrument.mjs app.mjs`. init() is synchronous and returns the NodeClient; it reads the DSN from SENTRY_DSN when the dsn option is omitted (options.dsn ?? process.env.SENTRY_DSN), so keep credentials in the environment. Calling init() again while a client is still active prints '[Sentry] `Sentry.init()` was called more than once...' because state from both clients can mix. Keep exactly one init call per process at the top of the instrument file.",
+      "avoid": "Calling Sentry.init() lazily inside a route handler, or after your server modules have already been imported",
+      "prefer": "One instrument.mjs calling Sentry.init({}) loaded with `node --import ./instrument.mjs app.mjs`",
+      "checklist": [
+        "Create instrument.mjs at the project root and call Sentry.init() at its top level",
+        "Leave dsn out of the source and provide SENTRY_DSN per environment",
+        "Start the app with `node --import ./instrument.mjs app.mjs`",
+        "Confirm exactly one Sentry.init() call exists outside tests"
+      ],
+      "example": "// instrument.mjs\nimport * as Sentry from '@sentry/node';\n\nSentry.init({\n  // dsn is read from process.env.SENTRY_DSN when omitted\n  environment: process.env.NODE_ENV,\n  tracesSampleRate: 0.1,\n});\n\n// package.json: \"start\": \"node --import ./instrument.mjs app.mjs\"",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/install/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L227-L242",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/sdk.ts#L46-L58"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-002",
+      "topic": "core",
+      "title": "Keep every @sentry package on the same exact version",
+      "appliesTo": "@sentry/node, @sentry/profiling-node and other @sentry server packages",
+      "severity": "should",
+      "when": "Installing, upgrading or adding a Sentry add-on package",
+      "guidance": "All server-side Sentry packages ship from one release train (11.28.0 for @sentry/node, @sentry/core, @sentry/opentelemetry and @sentry/server-utils), and @sentry/profiling-node must match the main SDK version exactly. v11 also folded @sentry/node-core back into @sentry/node and stopped publishing @sentry/types, so there is no longer a separate package to depend on for those. Pin exact versions or use one shared version range so a partial upgrade cannot mix incompatible internals.",
+      "avoid": "Upgrading @sentry/node while @sentry/profiling-node (or a framework wrapper) stays on a different major/minor",
+      "prefer": "One pinned version for all @sentry/* packages, upgraded together in a single change",
+      "checklist": [
+        "List every @sentry/* dependency in the project and its version",
+        "Align @sentry/node, @sentry/profiling-node and framework wrappers to the same version",
+        "Drop @sentry/node-core and @sentry/types from package.json if present",
+        "Re-run the app and confirm the SDK version in a captured event"
+      ],
+      "example": "npm install --save-exact @sentry/node@11.28.0 @sentry/profiling-node@11.28.0\nnpm ls @sentry/node @sentry/profiling-node @sentry/core",
+      "exampleLang": "bash",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/profiling/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L19-L80",
+        "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-003",
+      "topic": "core",
+      "title": "Drive DSN, release, environment and sampling from environment variables",
+      "appliesTo": "@sentry/node 11.x configuration in 12-factor deployments",
+      "severity": "must",
+      "when": "Running the same build in more than one environment (dev, staging, production)",
+      "guidance": "init() resolves several options from the environment when the option is absent: SENTRY_DSN for dsn, SENTRY_ENVIRONMENT for environment, SENTRY_RELEASE (read by getSentryRelease before a bundler-injected SENTRY_RELEASE.id) for release, SENTRY_TRACES_SAMPLE_RATE for tracesSampleRate, SENTRY_TRACE_LIFECYCLE for traceLifecycle, SENTRY_DEBUG for debug, SENTRY_NAME for serverName, and SENTRY_TRACE/SENTRY_BAGGAGE for incoming propagation context unless SENTRY_USE_ENVIRONMENT is false. Explicit options always win, so keep non-secret overrides in code and environment-specific values in the environment.",
+      "avoid": "Hard-coding a DSN or release string in source, or duplicating per-environment config files",
+      "prefer": "One instrument file plus SENTRY_DSN / SENTRY_ENVIRONMENT / SENTRY_RELEASE injected by the platform",
+      "checklist": [
+        "Set SENTRY_DSN in every environment that should report to a project",
+        "Inject SENTRY_RELEASE from the build/commit id so source maps and release health line up",
+        "Set SENTRY_ENVIRONMENT (or pass environment in code) per deployment",
+        "Leave tracesSampleRate unset in code if SENTRY_TRACES_SAMPLE_RATE should control it"
+      ],
+      "example": "# SENTRY_DSN comes from your platform secret manager\nexport SENTRY_DSN=\"<provided-by-secret-manager>\"\nexport SENTRY_ENVIRONMENT=\"production\"\nexport SENTRY_RELEASE=\"checkout@$(git rev-parse --short HEAD)\"\nexport SENTRY_TRACES_SAMPLE_RATE=\"0.1\"\nnode --import ./instrument.mjs app.mjs",
+      "exampleLang": "bash",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L227-L242",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/api.ts#L11-L23",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L271-L297"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-004",
+      "topic": "core",
+      "title": "Tune the default integration set with instances and the integrations callback",
+      "appliesTo": "@sentry/node 11.x default integrations",
+      "severity": "should",
+      "when": "Changing an integration option or turning a single default integration off",
+      "guidance": "getDefaultIntegrations() adds the base error integrations (eventFiltersIntegration, functionToStringIntegration, linkedErrorsIntegration, dedupeIntegration, requestDataIntegration, systemErrorIntegration, conversationIdIntegration, consoleIntegration, httpIntegration, nativeNodeFetchIntegration, onUncaughtExceptionIntegration, onUnhandledRejectionIntegration, contextLinesIntegration, localVariablesIntegration, awsLambdaWebIntegration, nodeContextIntegration, childProcessIntegration, workerThreadsIntegration, processSessionIntegration, modulesIntegration plus framework error integrations) and appends tracing integrations only when spans are enabled. To change one, pass a configured instance such as httpIntegration({ breadcrumbs: false }); to remove one, use the callback form and filter by integration.name (for example 'WorkerThreads'). Set defaultIntegrations: false only for a real conflict, because it also removes automatic error capture.",
+      "avoid": "Setting defaultIntegrations: false to get an errors-only setup, or re-listing every default integration by hand",
+      "prefer": "Sentry.init({ integrations: (defaults) => defaults.filter(i => i.name !== 'WorkerThreads') })",
+      "checklist": [
+        "Decide whether you need to configure, remove or add an integration",
+        "Configure by passing the integration factory with options in `integrations`",
+        "Remove by filtering on integration.name in the callback form",
+        "Avoid defaultIntegrations: false unless another tool installs conflicting global handlers"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  integrations: (defaults) => [\n    // configure a default integration\n    Sentry.httpIntegration({ breadcrumbs: false }),\n    // keep every other default except worker thread error capture\n    ...defaults.filter((integration) => integration.name !== 'WorkerThreads'),\n  ],\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/configuration/integrations/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L51-L96"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-005",
+      "topic": "core",
+      "title": "Attach process-wide context with initialScope at startup",
+      "appliesTo": "@sentry/node 11.x scope initialization",
+      "severity": "should",
+      "when": "Adding tags, user or attributes that describe the whole process (region, deployment, version)",
+      "guidance": "init() applies initialScope to the current scope right after the client is created (scope.update(clientOptions.initialScope)), so anything set there is present on every later event without repeating it per request. Prefer initialScope for stable process metadata and keep per-request values in the request's own isolation scope. Note that scope tags and extra no longer reach streamed spans in v11, so use setAttributes for values that must be searchable on spans, logs and metrics as well.",
+      "avoid": "Re-setting the same service-wide tags inside every request or middleware",
+      "prefer": "initialScope: { tags: { region }, attributes: { 'app.version': version } } on the init call",
+      "checklist": [
+        "Collect stable process metadata (region, version, deployment id)",
+        "Pass it once through initialScope in the init call",
+        "Use attributes (not tags) for values you want on spans, logs and metrics",
+        "Keep request-scoped data in withScope/withIsolationScope instead"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  initialScope: {\n    tags: { region: process.env.AWS_REGION ?? 'local' },\n    attributes: { 'service.version': process.env.APP_VERSION ?? 'dev' },\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L170-L171",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L122-L147"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-006",
+      "topic": "core",
+      "title": "Check isInitialized()/isEnabled() and turn on debug when nothing arrives",
+      "appliesTo": "@sentry/node 11.x runtime diagnostics",
+      "severity": "should",
+      "when": "Diagnosing a deployment that reports no events, or gating Sentry calls in shared libraries",
+      "guidance": "isInitialized() is !!getClient() and isEnabled() additionally requires that the client was not disabled and has a transport, so both are cheap guards before capturing. When a deploy sends nothing, enable debug (or SENTRY_DEBUG=1) and read the SDK log; on a non-debug bundle the SDK prints '[Sentry] Cannot initialize SDK with `debug` option using a non-debug bundle.' and drops the option. A missing SENTRY_DSN simply leaves no client, so isInitialized() stays false.",
+      "avoid": "Guessing why events are missing while debug is off, or calling capture APIs before init in library code",
+      "prefer": "Sentry.init({ debug: process.env.SENTRY_DEBUG === '1' }) and an isInitialized() guard",
+      "checklist": [
+        "Turn on debug logging in the failing environment and reproduce",
+        "Confirm SENTRY_DSN is present in that process and isInitialized() returns true",
+        "Guard optional capture calls in shared libraries with isInitialized()",
+        "Re-check the SDK log for a missing-transport or DSN parse warning"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nif (!Sentry.isInitialized()) {\n  Sentry.init({ debug: process.env.SENTRY_DEBUG === '1' });\n}\n\nif (Sentry.isEnabled()) {\n  Sentry.captureMessage('queue drained', 'info');\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L226-L234",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/troubleshooting/",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L143-L152"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-007",
+      "topic": "core",
+      "title": "Know that v11 owns its spans and does not register an OpenTelemetry provider by default",
+      "appliesTo": "@sentry/node 11.x architecture decisions",
+      "severity": "info",
+      "when": "Deciding whether the SDK may coexist with your own OpenTelemetry or APM setup",
+      "guidance": "In v11 the SDK manages the full span lifecycle itself: enableOpenTelemetrySetup defaults to false, so no tracer provider is registered and spans created through @opentelemetry/api are ignored. Instrumentation runs through Node diagnostics channels rather than import-in-the-middle, which is why no loader hooks or --require preloads are needed. init() also returns undefined when it detects the module loader thread it spawns (no parentPort), so a preloaded instrument file cannot double-initialize.",
+      "avoid": "Assuming @opentelemetry/api spans appear in Sentry without enabling enableOpenTelemetrySetup",
+      "prefer": "Keep enableOpenTelemetrySetup false unless you specifically want @opentelemetry/api spans captured",
+      "checklist": [
+        "List the span sources your service uses (Sentry instrumentation vs @opentelemetry/api)",
+        "Leave enableOpenTelemetrySetup false for a Sentry-only tracing pipeline",
+        "Set enableOpenTelemetrySetup true only when @opentelemetry/api spans must reach Sentry",
+        "Remove assumptions about import-in-the-middle loader hooks"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  // Sentry emits its own spans through diagnostics-channel instrumentation\n  tracesSampleRate: 0.1,\n  enableOpenTelemetrySetup: false,\n});\n\n// Spans from @opentelemetry/api are ignored unless enableOpenTelemetrySetup is true.\nSentry.startSpan({ name: 'sync-invoices', op: 'task' }, () => {\n  // ...\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L14-L24",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L119-L126",
+        "https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-008",
+      "topic": "initialization-and-preload",
+      "title": "Load the instrument file with --import instead of --require",
+      "appliesTo": "@sentry/node 11.x process startup",
+      "severity": "must",
+      "when": "Starting a Node.js process that must be instrumented from the first module load",
+      "guidance": "Node re-runs --require preloads on the internal module loader thread that the SDK triggers when it installs instrumentation hooks, so a --required instrument file ran Sentry.init() a second time on a thread that never executes app code. The SDK now skips initialization there and warns '[Sentry] Initializing the SDK via the Node `--require` flag is no longer supported'. Use `node --import`, which works for both ESM and CommonJS apps. The @sentry/node/init, @sentry/node/preload and @sentry/node/loader entry points were removed in v11.",
+      "avoid": "`node --require ./instrument.js app.js` or `node -r @sentry/node/init app.js`",
+      "prefer": "`node --import ./instrument.mjs app.mjs` (or ./instrument.js for CommonJS)",
+      "checklist": [
+        "Replace every --require/-r Sentry preload with --import",
+        "Point --import at your own instrument file, not a removed @sentry/node subpath",
+        "Update package.json scripts, Dockerfile CMD and process managers",
+        "Watch startup logs for the --require warning to confirm the change"
+      ],
+      "example": "# package.json \"scripts\"\n# before\nnode --require ./instrument.js app.js\n# after\nnode --import ./instrument.js app.js",
+      "exampleLang": "bash",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L128-L134",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/install/",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1652-L1654"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-009",
+      "topic": "initialization-and-preload",
+      "title": "Use the @sentry/node/import hook for late initialization",
+      "appliesTo": "@sentry/node 11.x with runtime-resolved configuration",
+      "severity": "should",
+      "when": "The DSN or other config is fetched at runtime and Sentry.init() cannot run at process start",
+      "guidance": "When you cannot call Sentry.init() before the app loads (for example the DSN comes from a secret manager or a remote config call), start the process with `node --import @sentry/node/import main.mjs`, which prepares instrumentation, and call Sentry.init() later when the configuration is available. @sentry/node/import is the only preload entry point left in v11: @sentry/node/init, @sentry/node/preload and @sentry/node/loader were removed and resolve to ERR_PACKAGE_PATH_NOT_EXPORTED.",
+      "avoid": "Importing @sentry/node/preload or @sentry/node/init, or initializing after the instrumented libraries were required",
+      "prefer": "`node --import @sentry/node/import main.mjs` plus a later Sentry.init() in code",
+      "checklist": [
+        "Start the process with --import @sentry/node/import",
+        "Fetch config first, then call Sentry.init() with the resolved options",
+        "Remove any import of the removed /init, /preload or /loader subpaths",
+        "Verify spans still show up for libraries loaded before init"
+      ],
+      "example": "node --import @sentry/node/import main.mjs",
+      "exampleLang": "bash",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/install/late-initialization/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1652-L1654",
+        "https://docs.sentry.io/platforms/javascript/guides/node/install/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-010",
+      "topic": "initialization-and-preload",
+      "title": "Use a deferred dynamic import when you cannot pass --import",
+      "appliesTo": "@sentry/node 11.x ESM applications without a bundler",
+      "severity": "should",
+      "when": "Your runtime or process manager gives you no way to add a Node flag",
+      "guidance": "ESM evaluates every static import in a file before the first statement runs, so `import './instrument.mjs'` at the top of your entry file is not equivalent to --import when both the instrument file and your app are imported from the same module. Split the entrypoint: statically import the instrument file, then dynamically `await import('./app.mjs')` so application modules load after Sentry.init(). Your application code stays unchanged.",
+      "avoid": "A single entry file that statically imports the instrument file and the app side by side",
+      "prefer": "main.mjs = `import './instrument.mjs'; await import('./app.mjs');`",
+      "checklist": [
+        "Move application startup out of the entry file into app.mjs",
+        "Statically import ./instrument.mjs first in main.mjs",
+        "Dynamically import ./app.mjs afterwards with await import()",
+        "Start the app with plain `node main.mjs`"
+      ],
+      "example": "// main.mjs\nimport './instrument.mjs';\n\nawait import('./app.mjs');",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/install/esm-without-import/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/install/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-011",
+      "topic": "initialization-and-preload",
+      "title": "Instrument dependencies at build time when you bundle the server",
+      "appliesTo": "@sentry/node 11.x bundled Node.js servers",
+      "severity": "should",
+      "when": "Building the server with esbuild, Vite, Rollup or webpack",
+      "guidance": "@sentry/node ships bundler plugins on its subpaths (./esbuild, ./vite, ./rollup, ./webpack) that bake the diagnostics-channel instrumentation into the bundle; with a plugin in place a top-level import of the instrument file is enough and no Node flag is required. The plugin option buildTimeInstrumentation defaults to true. If every dependency is instrumented at build time you can set enableRuntimeChannelInjection: false so the SDK does not install runtime module hooks.",
+      "avoid": "Adding --import to production while also relying on a bundler plugin that already instruments at build time",
+      "prefer": "sentryEsbuildPlugin() in the build config plus a top-level import of instrument.mjs",
+      "checklist": [
+        "Add the matching bundler plugin to the build configuration",
+        "Import the instrument file at the top of the bundle entry",
+        "Keep source maps uploading in the same build pipeline",
+        "Set enableRuntimeChannelInjection: false once build-time instrumentation covers all dependencies"
+      ],
+      "example": "// build.mjs (esbuild)\nimport { sentryEsbuildPlugin } from '@sentry/node/esbuild';\n\nexport default {\n  entryPoints: ['src/server.ts'],\n  bundle: true,\n  platform: 'node',\n  plugins: [sentryEsbuildPlugin({ org: 'my-org', project: 'my-api' })],\n};",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/install/bundler/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L19-L80",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L26-L36"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-012",
+      "topic": "initialization-and-preload",
+      "title": "Close the client before re-initializing, and never rely on double init",
+      "appliesTo": "@sentry/node 11.x initialization lifecycle",
+      "severity": "should",
+      "when": "Re-creating the SDK after config reload, in fixtures, or in test teardown",
+      "guidance": "Calling init() while a client is bound does not clean up the old one: the SDK warns that the new client replaces the active client while state from both can mix. close(timeout) flushes, disables the client and unbinds it from the current scope so a later init() starts clean; it resolves to true when the queue drained. In tests, await Sentry.close() in afterEach and re-init in beforeAll. init() itself returns undefined on the internal module loader thread, so a preload that runs there does nothing.",
+      "avoid": "Calling Sentry.init() twice in one process without awaiting Sentry.close() in between",
+      "prefer": "await Sentry.close() before the next Sentry.init(), and in test teardown",
+      "checklist": [
+        "Find every code path that can call Sentry.init() (including tests and hot reload)",
+        "Await Sentry.close() before re-initializing",
+        "In tests, add afterEach(() => Sentry.close())",
+        "Confirm no '[Sentry] `Sentry.init()` was called more than once' warning at startup"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nexport async function reinitialize(options) {\n  await Sentry.close(2000);\n  return Sentry.init(options);\n}\n\n// tests: afterEach(async () => { await Sentry.close(); });",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/sdk.ts#L46-L58",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L208-L221",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L119-L126"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-013",
+      "topic": "error-capturing-and-scopes",
+      "title": "Pass real Error objects to captureException()",
+      "appliesTo": "@sentry/node 11.x manual error capture",
+      "severity": "must",
+      "when": "Reporting a handled failure from a catch block",
+      "guidance": "captureException(error) accepts any value, but a plain object or string produces an event titled 'Non-Error exception captured with keys: ...' whose payload is buried in __serialized__, which makes grouping and stack traces useless. Always catch and pass an Error instance; if a library throws a plain object, wrap it (new Error(String(err))) or convert it at the boundary. Send detection with captureException(error) and add the extra fields as context, not as the error itself.",
+      "avoid": "Sentry.captureException({ code: 500, reason: 'failed' }) or captureException('something broke')",
+      "prefer": "Sentry.captureException(err instanceof Error ? err : new Error(String(err)))",
+      "checklist": [
+        "Search for captureException calls that pass object or string literals",
+        "Normalize non-Error throws to Error instances before capturing",
+        "Attach structured fields with setContext/setExtra or the hint argument instead",
+        "Confirm the resulting event has a real stack trace"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\ntry {\n  await chargeInvoice(invoiceId);\n} catch (err) {\n  const error = err instanceof Error ? err : new Error(String(err));\n  Sentry.setContext('invoice', { invoiceId });\n  Sentry.captureException(error);\n  throw error;\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/usage/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/troubleshooting/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-014",
+      "topic": "error-capturing-and-scopes",
+      "title": "Use captureMessage only for real issues; prefer Sentry.logger for information",
+      "appliesTo": "@sentry/node 11.x error vs log routing",
+      "severity": "should",
+      "when": "Deciding whether a message belongs in Issues or in Logs",
+      "guidance": "In v11 attachStacktrace defaults to true, so captureMessage() events carry a synthetic stack trace pointing at the call site. That changes issue grouping and, because events with a stack trace count as errors, a captureMessage() call marks the current session as errored (crash-free session rate is unaffected). For purely informational output use Sentry.logger.info/warn/error instead, and pass attachStacktrace: false if you intentionally want v10-style stackless message events.",
+      "avoid": "captureMessage() for progress logs, retries or debug output",
+      "prefer": "Sentry.logger.warn('retrying webhook', { attempt }) for operational messages",
+      "checklist": [
+        "Classify each captureMessage() call as an issue or as informational output",
+        "Move informational messages to Sentry.logger.*",
+        "Keep captureMessage() only where an issue should be created",
+        "Set attachStacktrace: false if stackless message events are required"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\n// informational: goes to Logs, not Issues\nSentry.logger.warn('webhook retry scheduled', { attempt: 2, provider: 'stripe' });\n\n// a real issue worth grouping:\nSentry.captureMessage('ledger reconciliation mismatch', 'error');",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/client.ts#L192-L196",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-015",
+      "topic": "error-capturing-and-scopes",
+      "title": "Scope data with withScope / withIsolationScope, not global mutation",
+      "appliesTo": "@sentry/node 11.x scope API",
+      "severity": "should",
+      "when": "Attaching tags, context or user to a single operation or background job",
+      "guidance": "withScope(callback) forks the current scope for the duration of the callback, so data set inside it never leaks to later captures; withIsolationScope(callback) forks the isolation scope, which is what you want for background jobs and queue workers. In Node the isolation scope already forks around each request automatically through AsyncLocalStorage, which is why per-request tags and breadcrumbs stay isolated. configureScope() and scope.clear() were removed in v11: to reset scope state, re-initialize the SDK or run the code in a fresh withScope/withIsolationScope.",
+      "avoid": "Sentry.setTag()/setUser() at module level or on a shared object that outlives the request",
+      "prefer": "Sentry.withIsolationScope(() => { Sentry.setTag('jobId', id); ... }) for background work",
+      "checklist": [
+        "Move per-operation tags and context inside withScope/withIsolationScope",
+        "Use withIsolationScope for queue consumers, cron jobs and workers",
+        "Replace any configureScope() or scope.clear() call",
+        "Verify two concurrent requests no longer share tags in Sentry"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nexport async function processJob(jobId: string) {\n  return Sentry.withIsolationScope(async () => {\n    Sentry.setTag('jobId', jobId);\n    await runJob(jobId);\n  });\n}\n\nSentry.withScope((scope) => {\n  scope.setLevel('warning');\n  Sentry.captureException(new Error('slow consumer'));\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/enriching-events/scopes/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/enriching-events/request-isolation/",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/currentScopes.ts#L64-L76"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-016",
+      "topic": "error-capturing-and-scopes",
+      "title": "Use attributes, not tags, for data that must appear on spans, logs and metrics",
+      "appliesTo": "@sentry/node 11.x streamed spans, logs and metrics",
+      "severity": "should",
+      "when": "Adding searchable business context (order id, tenant, flow) to telemetry",
+      "guidance": "Streamed spans only carry attributes, so in v11 scope tags and extra no longer reach any span, including the service span that replaced the transaction; they still apply to error events. Use Sentry.setAttribute(key, value) or Sentry.setAttributes({...}) for values that must be searchable on spans, logs and metrics; attributes accept strings, numbers, booleans and arrays of those, so numbers no longer have to be stringified. Attributes can also be set on a specific scope, for example inside withScope or via getGlobalScope().",
+      "avoid": "Relying on Sentry.setTag() to make a value searchable on spans",
+      "prefer": "Sentry.setAttributes({ 'order.id': orderId, 'tenant.tier': tier }) next to (not instead of) tags",
+      "checklist": [
+        "List the fields you filter traces and logs by",
+        "Set them with setAttribute/setAttributes (numbers and booleans as-is)",
+        "Keep tags for issue-level filtering",
+        "Re-check dashboards and saved searches after the change"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.setAttributes({\n  'order.id': 'order_456',\n  'tenant.tier': 'enterprise',\n  'cart.items': 3,\n});\n\nSentry.withScope((scope) => {\n  scope.setAttribute('checkout.step', 'payment');\n  Sentry.captureException(new Error('vault timeout'));\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L122-L147",
+        "https://docs.sentry.io/platforms/javascript/guides/node/enriching-events/attributes/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-017",
+      "topic": "error-capturing-and-scopes",
+      "title": "Let the framework integration capture route errors instead of Sentry middleware",
+      "appliesTo": "@sentry/node 11.x with Express, Fastify, Koa or Hapi",
+      "severity": "should",
+      "when": "Wiring error handling in an HTTP framework",
+      "guidance": "In v11 expressIntegration(), fastifyIntegration(), koaIntegration() and hapiIntegration() capture errors thrown in routes and middleware themselves, so the setup*ErrorHandler helpers (still exported) are deprecated and documented for removal in the next major version. Express captures 5xx errors and errors without a resolvable status code by default and skips 3xx/4xx; the status is read from error.status, statusCode, status_code or output.statusCode. If you capture errors yourself, pass shouldHandleError: false so you do not create duplicate events.",
+      "avoid": "Registering Sentry.setupExpressErrorHandler(app) and also calling captureException for the same error",
+      "prefer": "Sentry.expressIntegration({ shouldHandleError: (error) => Number(error.statusCode ?? 500) >= 500 })",
+      "checklist": [
+        "Remove setupExpressErrorHandler/setupFastifyErrorHandler calls",
+        "Move any shouldHandleError logic into expressIntegration()/fastifyIntegration()",
+        "Decide which 4xx errors (401, 403, ...) should be captured",
+        "If you keep your own error middleware, set shouldHandleError: false"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  integrations: [\n    Sentry.expressIntegration({\n      shouldHandleError(error) {\n        const status = Number(error.status ?? error.statusCode ?? 500);\n        return status === 401 || status === 403 || status >= 500;\n      },\n    }),\n  ],\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/configuration/integrations/express/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79",
+        "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-018",
+      "topic": "tracing-and-performance",
+      "title": "Enable tracing with tracesSampleRate or tracesSampler, never with a 0 rate",
+      "appliesTo": "@sentry/node 11.x tracing configuration",
+      "severity": "must",
+      "when": "Turning tracing on or off for a service",
+      "guidance": "Tracing is active only when tracesSampleRate or tracesSampler is defined; the two are mutually exclusive and tracesSampler wins when both are set. Setting tracesSampleRate to 0 does not disable tracing: the SDK still creates spans and instrumentation but never sends them, which costs CPU while producing nothing. To disable tracing, leave both options unset. If the rate comes from the environment, init() already reads SENTRY_TRACES_SAMPLE_RATE when tracesSampleRate is undefined.",
+      "avoid": "tracesSampleRate: 0 as a way to switch tracing off",
+      "prefer": "Omit tracesSampleRate and tracesSampler entirely to disable tracing",
+      "checklist": [
+        "Find every tracesSampleRate: 0 in the codebase and delete the option",
+        "Set a real rate (0 < rate <= 1) or a tracesSampler when tracing is wanted",
+        "Keep only one of tracesSampleRate / tracesSampler",
+        "Confirm SENTRY_TRACES_SAMPLE_RATE is not injecting a rate you did not intend"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  // 10% of traces, or leave tracesSampleRate out to disable tracing\n  tracesSampleRate: 0.1,\n});\n\n// wrong: Sentry.init({ tracesSampleRate: 0 }); // tracing stays on, nothing is sent",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/tracing/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L271-L283",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-019",
+      "topic": "tracing-and-performance",
+      "title": "Use tracesSampler with inheritOrSampleWith for per-route sampling",
+      "appliesTo": "@sentry/node 11.x dynamic sampling",
+      "severity": "should",
+      "when": "Different routes or operations need different sample rates",
+      "guidance": "tracesSampler receives { name, attributes, parentSampled, parentSampleRate, inheritOrSampleWith } and must return a number between 0 and 1 or a boolean; return 0 to drop a trace entirely. Always use inheritOrSampleWith(fallbackRate) for the default branch so an incoming distributed trace keeps its sampling decision. Also remember that ignoreSpans and tracesSampler run when a span starts, before the final name is known, so match on attributes such as url.path, sentry.op or db.query.text rather than on names.",
+      "avoid": "Returning a bare 0.1 instead of inheritOrSampleWith(0.1) and breaking upstream sampling",
+      "prefer": "tracesSampler: ({ attributes, name, inheritOrSampleWith }) => ...inheritOrSampleWith(0.1)",
+      "checklist": [
+        "Move sample rates from tracesSampleRate into tracesSampler",
+        "Match health checks and static paths on attributes (url.path, sentry.op)",
+        "Return inheritOrSampleWith(rate) for everything else",
+        "Return 0 to drop noisy routes instead of filtering them later"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampler: ({ attributes, inheritOrSampleWith }) => {\n    if (attributes['url.path'] === '/health') return 0;\n    if (attributes['sentry.op'] === 'http.server') return inheritOrSampleWith(0.25);\n    return inheritOrSampleWith(0.05);\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/tracing/configure-sampling/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-020",
+      "topic": "tracing-and-performance",
+      "title": "Instrument your own operations with startSpan and startSpanManual",
+      "appliesTo": "@sentry/node 11.x custom instrumentation",
+      "severity": "should",
+      "when": "Measuring a business operation that no integration covers",
+      "guidance": "Sentry.startSpan({ name, op, attributes }, (span) => ...) creates a span, makes it the active span so nested spans and instrumentation become children, and ends it when the callback returns or throws; async callbacks work and the caller awaits the returned promise. startSpanManual passes a finish() callback for manual ending, and startInactiveSpan returns a span that is not set active. You always get a span object, but it may be non-recording when the trace is not sampled or tracing is disabled, so the code stays safe in both cases. Use onlyIfParent: true when a span should exist only inside an existing trace.",
+      "avoid": "Wrapping operations in manual timers and sending custom events to represent durations",
+      "prefer": "Sentry.startSpan({ name: 'invoice.total', op: 'function' }, () => compute())",
+      "checklist": [
+        "Pick the business operation worth measuring and give it a low-cardinality name and op",
+        "Wrap it in startSpan so nested work becomes children",
+        "Use startSpanManual when the span must end on a separate event",
+        "Add attributes for ids that should stay searchable"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nawait Sentry.startSpan(\n  { name: 'invoice.total', op: 'function', attributes: { 'invoice.id': invoiceId } },\n  async () => {\n    const total = await computeTotal(invoiceId);\n    return total;\n  },\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/tracing/instrumentation/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/tracing/trace.ts#L53-L60"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-021",
+      "topic": "tracing-and-performance",
+      "title": "Account for stream-mode tracing (traceLifecycle defaults to 'stream')",
+      "appliesTo": "@sentry/node 11.x span export model",
+      "severity": "info",
+      "when": "Designing span filters or dashboards after upgrading to v11",
+      "guidance": "In v11 spans are sent in small batches as they finish; transactions no longer exist and what used to be a transaction event is a service span with is_segment set. Because of that beforeSendTransaction and ignoreTransactions no longer do anything in the default stream mode, and beforeSendSpan can only modify spans, not drop them. Set traceLifecycle: 'static' (or SENTRY_TRACE_LIFECYCLE=static) to keep the v10 transaction model temporarily, and wrap beforeSendSpan with Sentry.withStaticSpan() so it receives SpanJSON in that mode.",
+      "avoid": "depend on beforeSendTransaction or ignoreTransactions while traceLifecycle is 'stream'",
+      "prefer": "ignoreSpans for dropping and beforeSendSpan for rewriting, with is_segment to target the root",
+      "checklist": [
+        "Inventory every use of beforeSendTransaction and ignoreTransactions",
+        "Port them to beforeSendSpan plus ignoreSpans",
+        "Leave traceLifecycle unset unless you need the temporary static mode",
+        "If you opt into 'static', wrap beforeSendSpan with Sentry.withStaticSpan()"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  ignoreSpans: [{ name: 'GET /health', attributes: { 'sentry.op': 'http.server' } }],\n  beforeSendSpan(span) {\n    if (span.is_segment) {\n      span.name = span.name.replace(/\\d+/g, ':id');\n    }\n    return span;\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L285-L297",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/tracing/spans/beforeSendSpan.ts#L7-L38"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-022",
+      "topic": "tracing-and-performance",
+      "title": "Keep span names low-cardinality and move detail onto attributes",
+      "appliesTo": "@sentry/node 11.x span naming conventions",
+      "severity": "should",
+      "when": "Writing custom spans or updating filters, dashboards and alerts after the v11 upgrade",
+      "guidance": "In stream mode span names follow the Sentry span name conventions: http.server becomes the route (GET /users/:id) or the method alone, http.client becomes the method and domain, db.query becomes a summarized statement, and cache keys, URLs and ids are no longer part of the name. The detail stays on attributes such as url.full, url.path, db.query.text and cache.key. Name your own spans with a static operation name and put identifiers in attributes, and re-check any dashboard or alert that matched the old names.",
+      "avoid": "Naming spans after request data, for example `startSpan({ name: `GET /users/${id}` })`",
+      "prefer": "startSpan({ name: 'load-user', op: 'function', attributes: { 'user.id': id } })",
+      "checklist": [
+        "Grep for span names built from ids, URLs or query text",
+        "Replace them with static names and attributes for the variable parts",
+        "Update dashboards, alerts and ignoreSpans that matched old names",
+        "Match spans on attributes in tracesSampler and ignoreSpans"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.startSpan(\n  { name: 'load-user', op: 'function', attributes: { 'user.id': userId } },\n  async () => loadUser(userId),\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/tracing/streamed-spans/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-023",
+      "topic": "profiling-and-logs",
+      "title": "Configure profiling through @sentry/profiling-node and profileSessionSampleRate",
+      "appliesTo": "@sentry/node 11.x CPU profiling",
+      "severity": "must",
+      "when": "Enabling CPU profiles for a Node.js service",
+      "guidance": "nodeProfilingIntegration is exported by the separate @sentry/profiling-node package, not by @sentry/node, and its version must match @sentry/node exactly. Enable profiling with profileSessionSampleRate (default 0, so profiling is off until you set it) plus profileLifecycle: 'trace' or 'manual'; there is no per-transaction profiling option left, the legacy ones were removed in v11. The profiler is a native addon built on V8's CPU profiler, so it only runs on Node.js and needs prebuilt binaries or a local toolchain.",
+      "avoid": "importing nodeProfilingIntegration from '@sentry/node', or enabling profiling without profileSessionSampleRate",
+      "prefer": "nodeProfilingIntegration() from '@sentry/profiling-node' plus profileSessionSampleRate: 1.0 and profileLifecycle: 'trace'",
+      "checklist": [
+        "Install @sentry/profiling-node at the exact @sentry/node version",
+        "Add nodeProfilingIntegration() to the integrations array",
+        "Set profileSessionSampleRate above 0 and choose profileLifecycle",
+        "Verify the native addon loads in the deployment image (no musl/Alpine mismatch)"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\nimport { nodeProfilingIntegration } from '@sentry/profiling-node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  profileSessionSampleRate: 0.25,\n  profileLifecycle: 'trace',\n  integrations: [nodeProfilingIntegration()],\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/profiling/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L44-L60",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-024",
+      "topic": "profiling-and-logs",
+      "title": "Choose between manual and trace profiler lifecycles deliberately",
+      "appliesTo": "@sentry/node 11.x profileLifecycle",
+      "severity": "should",
+      "when": "Deciding when profiling data should be collected in a long-running server",
+      "guidance": "profileLifecycle defaults to 'manual': the profiler only runs between Sentry.profiler.startProfiler() and Sentry.profiler.stopProfiler(), and a session is only profiled when profileSessionSampleRate sampled it once at init. With 'trace' the profiler starts and stops itself while there is at least one active sampled root span (capped at 5 minutes per root span), and it is then affected by both profileSessionSampleRate and your trace sample rate. The two modes are mutually exclusive; pick one per process.",
+      "avoid": "Calling Sentry.profiler.startProfiler() while profileLifecycle is 'trace'",
+      "prefer": "profileLifecycle: 'trace' for continuous server profiling, 'manual' for scoped profiling windows",
+      "checklist": [
+        "Decide whether profiles should follow traces or an explicit start/stop window",
+        "Set profileLifecycle to match that decision",
+        "If manual, wrap the interesting code in startProfiler()/stopProfiler()",
+        "Confirm profileSessionSampleRate is above 0 in the environment you profile"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\nimport { nodeProfilingIntegration } from '@sentry/profiling-node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  profileSessionSampleRate: 1.0,\n  profileLifecycle: 'manual',\n  integrations: [nodeProfilingIntegration()],\n});\n\nSentry.profiler.startProfiler();\nawait runBatchJob();\nSentry.profiler.stopProfiler();",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/profiling.ts#L74-L79",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/profiling/",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-025",
+      "topic": "profiling-and-logs",
+      "title": "Emit structured logs with Sentry.logger and searchable attributes",
+      "appliesTo": "@sentry/node 11.x Sentry Logs",
+      "severity": "must",
+      "when": "Adding application logging that should be queryable in Sentry",
+      "guidance": "Sentry.logger exposes trace, debug, info, warn, error and fatal; a message is required for a log to be sent and the second argument is a bag of attributes that become searchable columns. Use Sentry.logger.fmt as a template tag for parameterized messages, which extracts the interpolated values as attributes for you. v11 removed the enableLogs option: logs are captured whenever you call Sentry.logger.* or add a logging integration, so there is nothing to enable, and beforeSendLog is the place to scrub or drop individual logs.",
+      "avoid": "String-concatenating ids into the log message, or looking for an enableLogs option",
+      "prefer": "Sentry.logger.fmt`user ${userId} upgraded to ${plan}` plus an attributes object",
+      "checklist": [
+        "Replace concatenated log strings with an attributes object or logger.fmt",
+        "Remove enableLogs from the init options",
+        "Add beforeSendLog if some logs must be scrubbed or dropped",
+        "Confirm the attributes you log are searchable in Sentry Logs"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.logger.info('Order created', { orderId: 'order_456', items: 3 });\nSentry.logger.fmt`User ${userId} upgraded to ${plan}`;\nSentry.logger.error('Payment failed', { reason: 'card_declined' });",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/logs/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/logs/exports.ts#L169-L176",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1565"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-026",
+      "topic": "profiling-and-logs",
+      "title": "Bridge your existing logger into Sentry instead of logging twice",
+      "appliesTo": "@sentry/node 11.x with console, Pino, Winston or Consola",
+      "severity": "should",
+      "when": "The service already logs through console, Pino, Winston or Consola",
+      "guidance": "consoleLoggingIntegration({ levels: [...] }) turns console calls into Sentry logs; extra arguments become message.parameter.0, .1 and so on, so they stay searchable. For Pino add pinoIntegration() to the integrations array, for Winston wrap winston-transport with Sentry.createSentryWinstonTransport(Transport) and add it to your logger, and for Consola call consola.addReporter(Sentry.createConsolaReporter()). Pick one path per logger and filter through beforeSendLog rather than duplicating log statements.",
+      "avoid": "Calling Sentry.logger.* next to every existing logger.info() call",
+      "prefer": "consoleLoggingIntegration({ levels: ['warn', 'error'] }) or pinoIntegration()",
+      "checklist": [
+        "Identify the logging library or libraries each service uses",
+        "Add the matching integration or transport and remove duplicate Sentry.logger calls",
+        "Limit captured levels so debug noise does not flood Sentry",
+        "Verify log attributes arrive with the right names"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  integrations: [\n    Sentry.consoleLoggingIntegration({ levels: ['log', 'info', 'warn', 'error'] }),\n    Sentry.pinoIntegration(),\n  ],\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/logs/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L51-L51",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/integrations/pino/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-027",
+      "topic": "profiling-and-logs",
+      "title": "Use Sentry.metrics.count/gauge/distribution only",
+      "appliesTo": "@sentry/node 11.x application metrics",
+      "severity": "should",
+      "when": "Emitting counters, gauges or distributions from a service",
+      "guidance": "Sentry.metrics exposes exactly count(name, value = 1, options), gauge(name, value, options) and distribution(name, value, options); options carries unit and attributes (and an optional scope). There is no setup step and no option to turn metrics on or off in v11 because enableMetrics was removed: metrics are captured whenever you call the API, and returning null from beforeSendMetric is how you drop them. Metrics are buffered and sent periodically, so flush before an invocation or process ends.",
+      "avoid": "Calling Sentry.metrics.increment() or other names that do not exist on the metrics object",
+      "prefer": "Sentry.metrics.count('orders_created', 1, { attributes: { plan } })",
+      "checklist": [
+        "Pick count, gauge or distribution for each metric you emit",
+        "Pass unit and attributes through the options argument",
+        "Remove enableMetrics and _experiments.enableMetrics from the init options",
+        "Await Sentry.flush() where buffered metrics must be delivered"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.metrics.count('orders_created', 1, { attributes: { plan: 'pro' } });\nSentry.metrics.gauge('active_connections', 42);\nSentry.metrics.distribution('api_latency', 187, { unit: 'millisecond' });\n\nawait Sentry.flush(2000);",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/metrics/public-api.ts#L145-L148",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/metrics/",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1543-L1544"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-028",
+      "topic": "pii-and-scrubbing",
+      "title": "Replace sendDefaultPii with an explicit dataCollection policy",
+      "appliesTo": "@sentry/node 11.x data collection defaults",
+      "severity": "must",
+      "when": "Reviewing what the SDK sends after moving to v11, or handling a privacy review",
+      "guidance": "v11 replaced sendDefaultPii with dataCollection, which is a behavior change: an unset dataCollection now collects everything by default (userInfo true, cookies true, request and response httpHeaders, all four httpBodies targets, urlQueryParams, GraphQL document and variables, genAI inputs and outputs, mcp inputs and outputs, databaseQueryData, queues, stackFrameVariables, and 5 frameContextLines). sendDefaultPii itself is removed and silently ignored. Set the categories you must not send to false (or an allow/deny list), and run the config with the ExhaustiveDataCollection type so a future SDK category cannot slip through.",
+      "avoid": "Leaving dataCollection unset and assuming the restrictive v10 defaults still apply",
+      "prefer": "An explicit dataCollection object in Sentry.init() reviewed with your security team",
+      "checklist": [
+        "List the data categories your policy forbids (bodies, cookies, query params, stack variables)",
+        "Turn those categories off in dataCollection",
+        "Remove any leftover sendDefaultPii option",
+        "Optionally type the object with ExhaustiveDataCollection so new categories fail the build"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\nimport type { ExhaustiveDataCollection } from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  dataCollection: {\n    cookies: false,\n    httpBodies: [],\n    stackFrameVariables: false,\n  } satisfies ExhaustiveDataCollection,\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/utils/data-collection/resolveDataCollectionOptions.ts#L9-L24",
+        "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-029",
+      "topic": "pii-and-scrubbing",
+      "title": "Treat the built-in sensitive denylist as best effort and extend it",
+      "appliesTo": "@sentry/node 11.x dataCollection allow/deny lists",
+      "severity": "must",
+      "when": "Header, cookie, query parameter or local variable values could identify a user or carry credentials",
+      "guidance": "The SDK replaces values whose key matches a built-in denylist (auth, token, secret, password, passwd, pwd, key, jwt, bearer, sso, saml, csrf, xsrf, credentials, session, sid, identity) with [Filtered], matching partially and case-insensitively on the key name. That is best effort: a credential in a field that is not named like one still reaches Sentry. cookies, httpHeaders, urlQueryParams and stackFrameVariables accept false, { allow: [...] } or { deny: [...] }; add terms such as forwarded, -ip, remote-, via and -user to drop user-identifying headers instead of relying on IP scrubbing.",
+      "avoid": "Assuming a field named sessionBlob or x-api is scrubbed because the denylist looks broad",
+      "prefer": "dataCollection: { httpHeaders: { request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] }, response: true } }",
+      "checklist": [
+        "Enumerate header, cookie and query parameter names your service receives",
+        "Add deny terms for any that identify users",
+        "Use allow lists where only a few keys should ever be sent",
+        "Re-test an event payload after the change"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  dataCollection: {\n    cookies: false,\n    urlQueryParams: { deny: ['token', 'email'] },\n    httpHeaders: {\n      request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },\n      response: true,\n    },\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/data-management/sensitive-data/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-030",
+      "topic": "pii-and-scrubbing",
+      "title": "Scrub sensitive data in beforeSend, beforeSendSpan, beforeSendLog and beforeSendMetric",
+      "appliesTo": "@sentry/node 11.x event scrubbing hooks",
+      "severity": "must",
+      "when": "Data that must never leave the process is already attached to events, spans, logs or metrics",
+      "guidance": "Each telemetry type has its own hook: beforeSend(event, hint) for error and message events, beforeSendSpan(span) for every finished span (it can only modify, never drop; use ignoreSpans to drop), beforeSendLog(log) and beforeSendMetric(metric) which may return null to skip the item. Note that the sanitized query text in db.query.text is not controlled by dataCollection.databaseQueryData, so database statements and URLs need explicit scrubbing in beforeSendSpan. Hashing identifiers in the hook keeps them correlatable without exposing them.",
+      "avoid": "Sending raw user emails, tokens or SQL text straight through and scrubbing only in the Sentry UI",
+      "prefer": "beforeSend for events plus beforeSendSpan for db.query.text and url.full, with hashing where correlation is needed",
+      "checklist": [
+        "List the fields that must never reach Sentry (emails, tokens, query text, URLs)",
+        "Implement one hook per telemetry type and delete or hash those fields",
+        "Use ignoreSpans for spans that should not exist at all",
+        "Capture a test event and inspect the payload in Sentry"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  beforeSend(event) {\n    if (event.user) delete event.user.email;\n    return event;\n  },\n  beforeSendSpan(span) {\n    if (span.attributes['db.query.text']) {\n      span.attributes['db.query.text'] = '[Filtered]';\n    }\n    return span;\n  },\n  beforeSendLog: (log) => (log.attributes?.email ? null : log),\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/data-management/sensitive-data/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-031",
+      "topic": "pii-and-scrubbing",
+      "title": "Send an internal identifier with setUser() instead of PII",
+      "appliesTo": "@sentry/node 11.x user context",
+      "severity": "should",
+      "when": "Associating events with a user for impact analysis",
+      "guidance": "Data you set with Sentry.setUser() is always sent, independent of dataCollection.userInfo, which only gates data the SDK infers on its own such as the client IP address. Prefer { id: user.id } (or a username) so user-impact views still work without shipping email addresses; hash values when you need correlation without disclosure. If your policy forbids IP inference but some integrations still need the address, set dataCollection.userInfo: false and add requestDataIntegration({ include: { ip: true } }) explicitly.",
+      "avoid": "Sentry.setUser({ email, ip_address, name, phone }) on every request",
+      "prefer": "Sentry.setUser({ id: user.id }) inside the request's scope",
+      "checklist": [
+        "Replace user context fields with an internal id or username",
+        "Hash any value that is needed only for correlation",
+        "Disable dataCollection.userInfo if inferred IP addresses are out of policy",
+        "Check that user impact still resolves for a sample event"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.setUser({ id: user.id });\n// instead of: Sentry.setUser({ email: user.email, ip_address: req.ip });",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/data-management/sensitive-data/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/",
+        "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-032",
+      "topic": "pii-and-scrubbing",
+      "title": "Filter events with ignoreErrors, denyUrls/allowUrls and beforeSend — and use the EventFilters name",
+      "appliesTo": "@sentry/node 11.x inbound event filtering",
+      "severity": "should",
+      "when": "Noisy or expected errors should not create issues",
+      "guidance": "Event filtering is performed by eventFiltersIntegration, which was renamed from InboundFilters in v11, so client.getIntegrationByName('InboundFilters') and filters on integration.name === 'InboundFilters' no longer match. ignoreErrors accepts strings and RegExps matched against the event message and exception values, denyUrls and allowUrls match stack-frame filenames, and beforeSend is the last hook that can modify or drop an event. Prefer narrow patterns (a specific message plus a URL) so real failures of the same class are not silently dropped.",
+      "avoid": "Broad ignoreErrors patterns such as 'timeout' that hide unrelated failures",
+      "prefer": "ignoreErrors with the exact message plus beforeSend for contextual decisions",
+      "checklist": [
+        "Collect the top noisy issues from the last week",
+        "Filter them with narrow ignoreErrors or denyUrls patterns",
+        "Update any reference to the InboundFilters integration name",
+        "Re-check after a week that no real error disappeared"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  ignoreErrors: [/^AbortError: The operation was aborted$/],\n  denyUrls: [/node_modules\\/.*\\/tests?\\//],\n  beforeSend(event) {\n    if (event.request?.url?.includes('/health')) return null;\n    return event;\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/configuration/filtering/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L2166-L2171",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-033",
+      "topic": "flush-and-serverless",
+      "title": "Await Sentry.flush() before a serverless invocation or process exit",
+      "appliesTo": "@sentry/node 11.x in Lambda, Cloud Functions, container jobs and CLI scripts",
+      "severity": "must",
+      "when": "The process may freeze or exit right after the work finishes",
+      "guidance": "Events, logs and metrics are queued and sent asynchronously, so a frozen invocation or an exiting process drops whatever is still in memory. Sentry.flush(timeout) returns Promise<boolean> that resolves true when the queue drained before the timeout and false when it did not or when no client is defined; without a timeout it waits until everything is sent, which can hang on a bad network. Call await Sentry.flush(2000) at the end of the handler or before process.exit(), and log the boolean so silent drops become visible.",
+      "avoid": "Calling Sentry.flush() without await, or returning from a Lambda handler right after captureException()",
+      "prefer": "await Sentry.flush(2000) as the last step of the handler, with the result logged",
+      "checklist": [
+        "Find every handler, job and script that can exit right after capturing",
+        "Add await Sentry.flush(2000) (or a timeout that fits the invocation limit)",
+        "Log when the returned boolean is false",
+        "Keep the timeout below the platform's invocation timeout"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nexport async function handler(event) {\n  try {\n    await doWork(event);\n    return { ok: true };\n  } catch (err) {\n    Sentry.captureException(err);\n    throw err;\n  } finally {\n    const flushed = await Sentry.flush(2000);\n    if (!flushed) console.warn('[sentry] flush timed out');\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L190-L197",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/metrics/",
+        "https://docs.sentry.io/platforms/javascript/guides/node/tracing/streamed-spans/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-034",
+      "topic": "flush-and-serverless",
+      "title": "Close the SDK on shutdown with await Sentry.close(timeout)",
+      "appliesTo": "@sentry/node 11.x graceful shutdown",
+      "severity": "should",
+      "when": "The process receives SIGTERM/SIGINT, or a test suite tears down",
+      "guidance": "close(timeout) flushes pending events, disables the client and then unbinds it from the current scope, so a later init() starts from a clean client; it resolves to true when the queue drained. The shutdownTimeout option (default 2000 ms) controls how long the SDK may wait for its background queue during shutdown, so raise it only when a command-line tool legitimately needs longer. Wire close() into your SIGTERM handler before the server stops accepting requests, and into test teardown.",
+      "avoid": "Calling process.exit(0) on SIGTERM without awaiting Sentry.close()",
+      "prefer": "A shutdown hook that stops the server, then awaits Sentry.close()",
+      "checklist": [
+        "Add a SIGTERM/SIGINT handler that stops accepting new work",
+        "Await Sentry.close() in that handler before exiting",
+        "Revisit shutdownTimeout if legitimate events are still being dropped",
+        "Use await Sentry.close() in test teardown"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nprocess.on('SIGTERM', async () => {\n  await server.close();\n  const closed = await Sentry.close(2000);\n  console.log('[sentry] closed', closed);\n  process.exit(0);\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L199-L221",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-035",
+      "topic": "flush-and-serverless",
+      "title": "Treat flush() === false as a signal that the SDK is not configured in this isolate",
+      "appliesTo": "@sentry/node 11.x serverless and container diagnostics",
+      "severity": "should",
+      "when": "You rely on flush() and want to detect cold-start misconfiguration",
+      "guidance": "flush() resolves false in two very different cases: the timeout expired, or there is no client at all (in debug builds the SDK logs 'Cannot flush events. No client defined.'). Since a missing SENTRY_DSN simply leaves no client bound, a false result in a fresh isolate is a strong hint that init() never ran there or the DSN was not injected. Combine the flush result with Sentry.isInitialized() when logging, and remember that sendClientReports defaults to true so dropped-event client reports are sent when a client does exist.",
+      "avoid": "Ignoring the boolean returned by flush() and debugging blind when events are missing",
+      "prefer": "if (!(await Sentry.flush(2000))) log { initialized: Sentry.isInitialized() }",
+      "checklist": [
+        "Log the flush boolean in one place per service",
+        "Log Sentry.isInitialized() alongside it",
+        "Assert SENTRY_DSN exists in the serverless environment configuration",
+        "Add a startup self-check that sends one test event in staging"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nconst flushed = await Sentry.flush(2000);\nif (!flushed) {\n  console.warn('[sentry] flush incomplete', { initialized: Sentry.isInitialized() });\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L182-L197",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/sdk/index.ts#L227-L242",
+        "https://docs.sentry.io/platforms/javascript/guides/node/troubleshooting/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-036",
+      "topic": "flush-and-serverless",
+      "title": "Monitor scheduled and cron-triggered work with withMonitor()",
+      "appliesTo": "@sentry/node 11.x cron jobs, queue consumers and scheduled functions",
+      "severity": "should",
+      "when": "A job runs on a schedule and silence means a missed or stuck run",
+      "guidance": "Sentry.withMonitor(slug, callback, monitorConfig) wraps a periodic task, sends check-ins around it, and lets Sentry alert when the job is missed, fails, or exceeds its maximum runtime; passing the monitor config as the third argument lets Sentry create or update the monitor from code. The SDK also ships integrations for the common schedulers (cronJobIntegration, nodeCronIntegration, nodeScheduleIntegration) that send the schedule with each check-in. For serverless scheduled functions, make sure the SDK flushes before the invocation returns.",
+      "avoid": "Relying only on error capture for jobs that can silently stop running",
+      "prefer": "Sentry.withMonitor('nightly-invoice-sync', run, { schedule: { type: 'crontab', value: '0 3 * * *' } })",
+      "checklist": [
+        "List scheduled jobs whose silence should page someone",
+        "Wrap each one with withMonitor and give it a stable slug",
+        "Pass the crontab schedule so the monitor is upserted from code",
+        "Confirm check-ins arrive and the monitor shows the expected schedule"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nawait Sentry.withMonitor(\n  'nightly-invoice-sync',\n  async () => {\n    await syncInvoices();\n  },\n  { schedule: { type: 'crontab', value: '0 3 * * *' } },\n);\nawait Sentry.flush(2000);",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/crons/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L121-L122"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-037",
+      "topic": "v11-migration",
+      "title": "Set enableOpenTelemetrySetup explicitly; skipOpenTelemetrySetup no longer exists",
+      "appliesTo": "@sentry/node 11.x when @opentelemetry/api spans or your own OTel pipeline are involved",
+      "severity": "must",
+      "when": "Migrating an OpenTelemetry configuration from v10 to v11, or adding @opentelemetry/api usage",
+      "guidance": "v11 inverted and renamed the option: skipOpenTelemetrySetup became enableOpenTelemetrySetup, which defaults to false on @sentry/node, and passing the old name is silently ignored. With false the SDK registers no tracer provider and spans created through @opentelemetry/api are ignored; with true the SDK registers its own SentryTracerProvider and propagator so those spans become Sentry spans; if another provider already occupies the global slot the registration simply fails and the existing registry is left untouched, while a registry created by a different @opentelemetry/api version is recreated with a debug warning. If you run your own OpenTelemetry pipeline, keep it false, leave tracesSampleRate unset, and add openTelemetryIntegration() to link errors and logs to your traces.",
+      "avoid": "Leaving skipOpenTelemetrySetup: true in the config or expecting OTel spans to appear without enableOpenTelemetrySetup",
+      "prefer": "enableOpenTelemetrySetup: true only when @opentelemetry/api spans must reach Sentry",
+      "checklist": [
+        "Replace skipOpenTelemetrySetup with enableOpenTelemetrySetup (inverted value)",
+        "Decide whether Sentry or your own pipeline owns spans",
+        "If Sentry owns them, set enableOpenTelemetrySetup: true and keep tracesSampleRate",
+        "If OTel owns them, keep it false, unset tracesSampleRate and use openTelemetryIntegration()"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\n// Sentry captures spans created through @opentelemetry/api\nSentry.init({\n  tracesSampleRate: 0.1,\n  enableOpenTelemetrySetup: true,\n});\n\n// Own OpenTelemetry pipeline: Sentry owns errors/logs only\n// Sentry.init({ integrations: [Sentry.openTelemetryIntegration()] });",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/types.ts#L14-L24",
+        "https://docs.sentry.io/platforms/javascript/guides/node/opentelemetry/custom-setup/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-038",
+      "topic": "v11-migration",
+      "title": "Rewrite beforeSendSpan for the StreamedSpanJSON payload",
+      "appliesTo": "@sentry/node 11.x span filtering",
+      "severity": "must",
+      "when": "You scrub or rename spans in beforeSendSpan",
+      "guidance": "beforeSendSpan now receives and returns a serialized StreamedSpanJSON per finished span: name replaces description, attributes replaces data, the op lives in attributes['sentry.op'], end_timestamp replaces timestamp, and status is only 'ok' or 'error' with the original value kept on sentry.status.message. spanToJSON() returns the same shape and spanToStreamedSpanJSON was removed; withStreamedSpan() is a deprecated no-op. A callback that does not match your traceLifecycle is never invoked: an unwrapped callback is ignored in transaction mode, a withStaticSpan-wrapped one is ignored in stream mode.",
+      "avoid": "Reading span.description or span.data in beforeSendSpan (both are undefined in v11)",
+      "prefer": "beforeSendSpan(span) { if (span.attributes['sentry.op'] === 'db.query') ...; return span; }",
+      "checklist": [
+        "Find every beforeSendSpan implementation and its tests",
+        "Rename description/data/op/timestamp accesses to name/attributes/attributes['sentry.op']/end_timestamp",
+        "Drop withStreamedSpan() wrappers and replace spanToStreamedSpanJSON with spanToJSON",
+        "If traceLifecycle is 'static', wrap the callback with Sentry.withStaticSpan()"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  beforeSendSpan(span) {\n    if (span.attributes['sentry.op'] === 'db.query') {\n      span.name = 'db.query';\n      span.attributes['db.query.text'] = '[Filtered]';\n    }\n    return span;\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/tracing/spans/beforeSendSpan.ts#L7-L38",
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-039",
+      "topic": "v11-migration",
+      "title": "Update span ops and attribute keys to the v11 conventions",
+      "appliesTo": "@sentry/node 11.x dashboards, alerts and ignoreSpans/ignoreTransactions rules",
+      "severity": "should",
+      "when": "After upgrading, existing filters or dashboards show empty results",
+      "guidance": "v11 consolidated span ops: request_handler.<framework> and handler.nestjs became handler, middleware.* became middleware, router.* became router, message ops became queue.publish/queue.receive/queue.process, function.aws.lambda became function.aws and db.redis became db.query. Attributes follow the current semantic conventions: http.method became http.request.method, http.status_code became http.response.status_code, db.statement became db.query.text, db.system became db.system.name, net.peer.name became server.address. TypeScript does not flag any of these, so grep your code, dashboards and dynamic sampling rules.",
+      "avoid": "Leaving dashboards, alerts and ignoreSpans keyed on v10 op names and attribute keys",
+      "prefer": "Grep for the old names and rewrite filters onto handler, middleware, router, db.query and the new attribute keys",
+      "checklist": [
+        "Grep the codebase for middleware., router., request_handler., function.aws.lambda and db.redis",
+        "Grep for http.method, http.status_code, db.statement and db.system",
+        "Update dashboards, alerts and dynamic sampling rules",
+        "Verify a new trace contains the expected op and attribute names"
+      ],
+      "example": "import * as Sentry from '@sentry/node';\n\nSentry.init({\n  tracesSampleRate: 0.1,\n  ignoreSpans: [\n    { attributes: { 'sentry.op': 'middleware', 'url.path': '/health' } },\n    { attributes: { 'db.query.text': 'SELECT NOW()' } },\n  ],\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-040",
+      "topic": "v11-migration",
+      "title": "Import everything from @sentry/node, not @sentry/core, @sentry/node-core or @sentry/types",
+      "appliesTo": "@sentry/node 11.x import paths",
+      "severity": "should",
+      "when": "Your code imports helpers or types from internal Sentry packages",
+      "guidance": "In v11 @sentry/core exports only isomorphic code: server-only helpers live on @sentry/core/server and browser-only ones on @sentry/core/browser, so an import such as trpcMiddleware from '@sentry/core' now fails with 'has no exported member'. @sentry/node-core was merged back into @sentry/node and @sentry/types is no longer published at all, while @sentry/node itself still re-exports the server helpers. Import from '@sentry/node'; if you genuinely need @sentry/core, use '@sentry/core/server' for server helpers and import attribute constants from @sentry/core itself (the semanticAttributes re-export was removed).",
+      "avoid": "import { trpcMiddleware } from '@sentry/core' or import type { Event } from '@sentry/types'",
+      "prefer": "import * as Sentry from '@sentry/node' and Sentry.trpcMiddleware(...) / Sentry.Event types",
+      "checklist": [
+        "Grep for '@sentry/core', '@sentry/node-core' and '@sentry/types' imports",
+        "Move them to '@sentry/node' (or '@sentry/core/server' when unavoidable)",
+        "Remove @sentry/node-core and @sentry/types from package.json",
+        "Rebuild and fix any 'has no exported member' errors"
+      ],
+      "example": "// before\n// import { trpcMiddleware } from '@sentry/core';\n// after\nimport * as Sentry from '@sentry/node';\n\nexport const middleware = Sentry.trpcMiddleware({ attachRpcInput: true });",
+      "exampleLang": "ts",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/src/index.ts#L194-L204"
+      ]
+    },
+    {
+      "id": "SENTRY-NODE-BP-041",
+      "topic": "v11-migration",
+      "title": "Inventory the removed and renamed APIs before upgrading to v11",
+      "appliesTo": "@sentry/node 11.x upgrade from v10",
+      "severity": "should",
+      "when": "Planning or executing the v10 to v11 upgrade",
+      "guidance": "Upgrade to the latest 10.x first, then work through the v11 removals: sendDefaultPii and the enableLogs/enableMetrics options are gone, Scope.clear() is gone, inboundFiltersIntegration became eventFiltersIntegration (and the integration reports itself as EventFilters), instrumentLangGraph became instrumentStateGraph, otlpIntegration became openTelemetryIntegration, connectIntegration, generateInstrumentOnce, SentryHttpInstrumentation and SentryNodeFetchInstrumentation were removed, the @sentry/node/init, /preload and /loader entry points were removed, registerEsmLoaderHooks no longer exists, and the legacy per-transaction profiling options were replaced by profileSessionSampleRate/profileLifecycle. Also expect TypeScript 5.0.4+, Node 20.19+/22.12+/23.2+, and Fastify 3.21+.",
+      "avoid": "Upgrading straight from v9/v10 with the old config and discovering removals in production",
+      "prefer": "A checklist pass over removed options, renamed exports, entry points and minimum runtime versions",
+      "checklist": [
+        "Upgrade to the newest 10.x release and clear its deprecation warnings first",
+        "Grep for each removed option, export and entry point listed in the migration guide",
+        "Bump Node, TypeScript and Fastify minimums in package.json, Dockerfiles and CI",
+        "Smoke-test error capture, tracing, logs, metrics and profiling after the upgrade"
+      ],
+      "example": "grep -rn \"sendDefaultPii\\|skipOpenTelemetrySetup\\|enableLogs\\|enableMetrics\\|inboundFiltersIntegration\\|otlpIntegration\\|instrumentLangGraph\\|Sentry.Handlers\\|@sentry/node/preload\" src/ package.json Dockerfile",
+      "exampleLang": "bash",
+      "source": "https://docs.sentry.io/platforms/javascript/guides/node/migration/v10-to-v11/",
+      "sources": [
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1642-L1655",
+        "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/MIGRATION.md#L1543-L1544"
+      ]
+    }
+  ]
+}

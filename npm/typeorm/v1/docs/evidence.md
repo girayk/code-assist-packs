@@ -1,0 +1,41 @@
+# Release evidence for 1.1.4
+
+The npm release [1.1.4](https://registry.npmjs.org/typeorm/1.1.4) publishes `gitHead` `a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5`, which is the pinned commit. `packages/typeorm/package.json` at that commit declares version 1.1.4 and `engines.node: "^20.19.0 || ^22.13.0 || >=24.11.0"`. Note the repository layout is a monorepo: the published package lives under `packages/typeorm/`.
+
+| Rule | Status | Detail |
+| --- | --- | --- |
+| TYPEORM-001 | Hold (blocking) | [`packages/typeorm/package.json`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201) declares the engines range the manifest check compares against. |
+| TYPEORM-002 | Hold (blocking) | The 1.0 upgrading guide [lists every removed global](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L385-L403): `createConnection`, `createConnections`, `getConnection`, `getConnectionManager`, `getConnectionOptions`, `getManager`, `getSqljsManager`, `getRepository`, `getTreeRepository`, `createQueryBuilder`, `getCustomRepository`, `getMongoRepository`, `getMongoManager`. None of them appears in `packages/typeorm/src/index.ts` or `globals.ts` at the pinned commit. A `prohibit` selector only matches call sites whose identifier resolves to the `typeorm` module, so an unrelated local function with the same name is never flagged. |
+| TYPEORM-003 | Hold (blocking) | [`useContainer`/`getFromContainer`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L1003-L1010) were removed with the container system; no definition remains in the package source. |
+| TYPEORM-004 | Hold (blocking) | [`Connection`, `ConnectionManager`, `AbstractRepository`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L326-L346) and the legacy env/naming helpers are absent from the package source. The selector is scoped to `new <Name>()` so a local class with the same name is not flagged. |
+| TYPEORM-005 | Hold (blocking) | [`@EntityRepository` and `@RelationCount`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L650-L667) are removed; the decorator selector only matches decorators imported from `typeorm`. |
+| TYPEORM-006 | Hold (blocking) | [`findOneById`/`findByIds`/`exist()`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L582-L624) and [`printSql`/`loadRelationCountAndMap`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/apps/website/docs/releases/1.0/02-upgrading-from-0.3.md#L826-L859) are absent from `Repository`, `EntityManager` and `BaseEntity` at the pinned commit. The instance selector only fires when the receiver resolves to a `DataSource` construction chain; an annotated `Repository<T>` parameter stays unresolved and never produces a finding. |
+| TYPEORM-007 | Hold (blocking) | [`EntityManager.findOne`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L1317-L1321) throws `You must provide selection conditions in order to find a single row.` when `options.where` is absent. Paired test: [repository-find-methods.test.ts](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/find-methods/repostiory-find-methods.test.ts#L690-L696) asserts the exact message for `userRepository.findOne({ order: { id: 'ASC' } })`. `findOne()` with no argument is not flagged (no argument object to inspect); an opaque options variable is reported as unresolved. |
+| TYPEORM-008 | Hold (blocking) | Same throw for `dataSource.manager.findOne(Entity, options)` at argument 1. Paired with the same rejection test. Verified only for the `dataSource.manager.*` receiver shape; see the limitations below. |
+| TYPEORM-009 | Hold (blocking) | [`EntityManager.normalizeAndValidateWhereCriteria`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/entity-manager/EntityManager.ts#L844-L848) throws `Empty criteria(s) are not allowed for the <method> method.` Paired test: [repository-increment.test.ts](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/test/functional/repository/increment/repository-increment.test.ts#L200-L204) asserts `/Empty criteria/` for `getRepository(Post).increment({}, "counter", 5)`. The `anyOf` union accepts a non-empty object, a number, a non-empty string or a non-empty array, so primitive id criteria stay clean. |
+| TYPEORM-010 | Hold (blocking) | Same throw for `dataSource.manager.update/delete/increment/decrement(target, criteria, ...)` at argument 1. |
+| TYPEORM-011 | Hold (advisory) | [`DataSource.query`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L531-L535) forwards the SQL text verbatim; `noInterpolatedString` flags template interpolation on the first argument of `dataSource.query()` and `dataSource.manager.query()`. SQL injection is not a crash and no upstream rejection exists, so the rule is advisory. |
+| TYPEORM-012 | Hold (advisory) | [`QueryRunner.query`](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/query-runner/QueryRunner.ts#L131) has the same interpolation risk for a runner obtained from `dataSource.createQueryRunner()`. Advisory for the same reason. |
+| TYPEORM-013 | Hold (advisory) | [`DataSource` constructor](https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/data-source/DataSource.ts#L137-L155) reads `options.logger` immediately, so `new DataSource()` throws a `TypeError`. Advisory: no upstream test asserts the failure. |
+
+The `rawSql` entries mark `dataSource.query()` and `dataSource.createQueryRunner().query()` for the raw SQL policy check.
+
+## Synthetic examples
+
+| API | Violation | Valid neighbor | Unresolved |
+| --- | --- | --- | --- |
+| `findOne` (repository) | `repo.findOne({ order: { id: 'ASC' } })` | `repo.findOne({ where: { id } })` | `repo.findOne(opts)` |
+| `findOne` (manager) | `dataSource.manager.findOne('User', { order: { id: 'ASC' } })` | `dataSource.manager.findOne('User', { where: { id } })` | `dataSource.manager.findOne('User', opts)` |
+| empty criteria | `repo.update({}, { a: 1 })` | `repo.update(1, { a: 1 })`, `repo.update('id', { a: 1 })`, `repo.update([1], { a: 1 })` | `repo.update(criteria, { a: 1 })` |
+| raw SQL | `dataSource.query(\`... ${id}\`)` | `dataSource.query('... $1', [id])` | `dataSource.query(text)` |
+| removed globals | `getRepository(User)` | `dataSource.getRepository(User)` | n/a (syntactic) |
+| removed members | `repo.findOneById(1)` | `repo.findOneBy({ id: 1 })` | `repo.findOneById(input() ? 1 : 2)` |
+
+## Known limitations (false negatives only)
+
+| Case | Behaviour |
+| --- | --- |
+| `dataSource.manager.*` rules when the DataSource binding is referenced only once in the module | The construction gate reports the call as unresolved instead of evaluating the argument, so no finding is produced. With any additional use of the same binding (the usual case in a real module) the rules evaluate normally. No false positive is possible. |
+| `Repository<T>` typed parameters, `EntityManager` injected by a container | Receivers reached through a type annotation cannot authorize a finding by design, so member prohibitions and argument checks stay unresolved. |
+| `User.findOneById(1)` (ActiveRecord style) | `BaseEntity` statics are not resolved to the `typeorm` origin, so the removed-member prohibition does not fire. |
+| `invalidWhereValuesBehavior: ignore` | The null/undefined find-option policy is not enforced deterministically because the runtime behaviour depends on a DataSource option; documented as `TYPEORM-BP-005`. |

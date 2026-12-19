@@ -1,0 +1,1449 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "graphql",
+  "dependency": "graphql",
+  "version": "17.1.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/index.ts#L44-L56",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/index.ts#L370-L392",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/index.ts#L430-L494",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/index.ts#L496-L575",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/index.ts#L8-L18",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L40-L59",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L36-L50",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L232-L258",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L85-L164",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L31-L46",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L129-L141",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/specifiedRules.ts#L88-L131",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L61-L62",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L645-L652",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/__tests__/subscribe-test.ts#L208-L227",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/buildASTSchema.ts#L63-L69",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/buildASTSchema.ts#L150-L159",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/findSchemaChanges.ts#L243-L246",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L67-L90",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/schema.ts#L84-L89",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/graphql-errors.mdx",
+    "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/advanced-execution-pipelines.mdx"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^22.0.0 || ^24.0.0 || >=26.0.0",
+          "rule": {
+            "id": "GRAPHQL-001",
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30",
+            "requirement": "graphql 17.1.0 declares engines.node ^22.0.0 || ^24.0.0 || >=26.0.0; the consumer package.json engines.node range must overlap a Node.js line the package supports.",
+            "fix": "Raise the consumer package.json engines.node range to one that intersects ^22.0.0 || ^24.0.0 || >=26.0.0, and run graphql 17 on Node.js 22, 24 or 26+."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "removedSubscriptionSubpath",
+      "kind": "import",
+      "from": [
+        "graphql/subscription",
+        "graphql/subscription/index"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-002",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L244-L251",
+        "requirement": "graphql 17 dropped the deprecated `graphql/subscription` compatibility subpath; the published package has no subscription module file, so this specifier fails to resolve at build or load time.",
+        "fix": "Import `subscribe`, `createSourceEventStream` and friends from `graphql` or `graphql/execution`."
+      }
+    },
+    {
+      "feature": "movedFindBreakingChangesModule",
+      "kind": "import",
+      "from": [
+        "graphql/utilities/findBreakingChanges"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-003",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L1054-L1057",
+        "requirement": "graphql 17 folded the schema-change utilities into `graphql/utilities/findSchemaChanges`; there is no `findBreakingChanges` module file left to import.",
+        "fix": "Import `findSchemaChanges()` (or the deprecated `findBreakingChanges()` / `findDangerousChanges()` bridges) from `graphql` or `graphql/utilities`."
+      }
+    },
+    {
+      "feature": "removedAssertValidNameModule",
+      "kind": "import",
+      "from": [
+        "graphql/utilities/assertValidName"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-004",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L1058-L1061",
+        "requirement": "graphql 17 removed the `graphql/utilities/assertValidName` file together with `assertValidName()` and `isValidNameError()`; the file-level import no longer resolves.",
+        "fix": "Use `assertName()` from `graphql` or `graphql/type` (or `graphql/type/assertName` if a file-level import is unavoidable)."
+      }
+    },
+    {
+      "feature": "foldedSubscribeModule",
+      "kind": "import",
+      "from": [
+        "graphql/execution/subscribe"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-005",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L1048-L1050",
+        "requirement": "graphql 17 folded `graphql/execution/subscribe` into `graphql/execution/execute`; the old file-level specifier no longer resolves.",
+        "fix": "Import `subscribe` and `createSourceEventStream` from `graphql` or `graphql/execution`."
+      }
+    },
+    {
+      "feature": "removedErrorHelperModules",
+      "kind": "import",
+      "from": [
+        "graphql/error/formatError",
+        "graphql/error/printError"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-006",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/index.ts#L8-L18",
+        "requirement": "graphql 17 removed `formatError()` and `printError()`; the error barrel now exports only GraphQLError, syntaxError and locatedError, so these file-level specifiers no longer resolve.",
+        "fix": "Use `error.toJSON()` for the formatted error and `error.toString()` for the printable message."
+      }
+    },
+    {
+      "feature": "removedFormatError",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/error"
+      ],
+      "names": [
+        "formatError"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-007",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L861-L864",
+        "requirement": "`formatError()` was removed in graphql 17 and is no longer exported by the package; calling it can only happen against a stale v16 import.",
+        "fix": "Serialize with `error.toJSON()` (or `JSON.stringify(error)`) and read `error.toString()` for the message plus locations."
+      }
+    },
+    {
+      "feature": "removedPrintError",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/error"
+      ],
+      "names": [
+        "printError"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-008",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L861-L864",
+        "requirement": "`printError()` was removed in graphql 17 and is no longer exported by the package.",
+        "fix": "Use `error.toString()`, which prints the message with its source locations."
+      }
+    },
+    {
+      "feature": "removedAssertValidExecutionArguments",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/execution"
+      ],
+      "names": [
+        "assertValidExecutionArguments"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-009",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L858-L859",
+        "requirement": "`assertValidExecutionArguments()` was removed in graphql 17; execution argument checking now lives in `validateExecutionArgs()` and schema checking in `assertValidSchema()`.",
+        "fix": "Call `assertValidSchema(schema)` for the schema and `validateExecutionArgs(args)` for the execution arguments."
+      }
+    },
+    {
+      "feature": "removedGetOperationRootType",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/utilities"
+      ],
+      "names": [
+        "getOperationRootType"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-010",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L860-L860",
+        "requirement": "`getOperationRootType()` was removed in graphql 17; the schema now resolves root types itself.",
+        "fix": "Use `schema.getRootType(operation)` (for example `schema.getRootType('query')`)."
+      }
+    },
+    {
+      "feature": "removedIsValidNameError",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/utilities",
+        "graphql/type"
+      ],
+      "names": [
+        "isValidNameError"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-011",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L857-L857",
+        "requirement": "`isValidNameError()` was removed in graphql 17; the name helpers are gone and there is no direct replacement.",
+        "fix": "Validate names with `assertName()` inside a try/catch, or pre-check the `/^[_A-Za-z][_0-9A-Za-z]*$/` rule yourself."
+      }
+    },
+    {
+      "feature": "removedGetVisitFn",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/language"
+      ],
+      "names": [
+        "getVisitFn"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-012",
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L768-L775",
+        "requirement": "`getVisitFn()` was removed in graphql 17 and replaced by `getEnterLeaveForKind()`, which is the only visitor lookup exported by the package.",
+        "fix": "Use `const { enter, leave } = getEnterLeaveForKind(visitor, Kind.FIELD)`."
+      }
+    },
+    {
+      "feature": "createSourceEventStreamNeedsValidatedArgs",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/execution"
+      ],
+      "names": [
+        "createSourceEventStream"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "operation"
+          ],
+          "expect": "present",
+          "whenArg": {
+            "argument": 0,
+            "present": true
+          },
+          "rule": {
+            "id": "GRAPHQL-013",
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L645-L652",
+            "test": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/__tests__/subscribe-test.ts#L208-L227",
+            "requirement": "createSourceEventStream() accepts only the ValidatedSubscriptionArgs returned by validateSubscriptionArgs(); an ExecutionArgs object ({ schema, document }) throws `Passing ExecutionArgs to createSourceEventStream() was removed in graphql-js@17.0.0`.",
+            "fix": "Call `validateSubscriptionArgs({ schema, document })`, handle the returned GraphQLError array, then pass the validated result to createSourceEventStream(); or use `subscribe()` for the full pipeline."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "graphQLErrorOptionsObject",
+      "kind": "new",
+      "from": [
+        "graphql",
+        "graphql/error"
+      ],
+      "names": [
+        "GraphQLError"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "GRAPHQL-014",
+          "advisory": true,
+          "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175",
+          "requirement": "graphql 17 removed the positional GraphQLError constructor: the second parameter is destructured as a GraphQLErrorOptions object, so a positional nodes array is silently dropped (and an explicit null throws a destructuring TypeError).",
+          "fix": "Pass metadata as an options object: new GraphQLError(message, { nodes, source, positions, path, cause, extensions })."
+        }
+      }
+    },
+    {
+      "feature": "graphQLErrorCauseInsteadOfOriginalError",
+      "kind": "new",
+      "from": [
+        "graphql",
+        "graphql/error"
+      ],
+      "names": [
+        "GraphQLError"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "originalError"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-015",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L49-L56",
+            "requirement": "`GraphQLErrorOptions.originalError` is deprecated in graphql 17 in favour of the standard Error `cause` option; it is kept only as a migration bridge and is removed in v18.",
+            "fix": "Pass `cause` instead: new GraphQLError(message, { cause }). `error.originalError` still resolves for Error causes."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "parseMaxTokensAlias",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/language"
+      ],
+      "names": [
+        "parse"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "maxTokens"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-016",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107",
+            "requirement": "`maxTokens` is a deprecated alias of the `maxLexicalTokens` parser option (removed in v18); when both are set `maxLexicalTokens` wins, so the alias is dead weight.",
+            "fix": "Rename `maxTokens` to `maxLexicalTokens` in the parse options object (the same option is accepted by graphql(), graphqlSync() and buildSchema())."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "parseNoLocationBoolean",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/language"
+      ],
+      "names": [
+        "parse"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "noLocation"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "allowNull": true,
+          "rule": {
+            "id": "GRAPHQL-017",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L1861-L1867",
+            "requirement": "The parser only honours `noLocation` when it is exactly `true` (`this._options.noLocation !== true`), so a truthy non-boolean value silently keeps AST locations.",
+            "fix": "Pass a real boolean: `parse(source, { noLocation: true })`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "parseAllowEmptySelectionSetsDeprecated",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/language"
+      ],
+      "names": [
+        "parse"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "allowEmptySelectionSets"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-018",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L142-L156",
+            "requirement": "`allowEmptySelectionSets` is deprecated: empty selection sets are now always accepted by the parser, so the flag no longer changes behaviour.",
+            "fix": "Delete the `allowEmptySelectionSets` parser option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "validateAllowEmptySelectionSetsDeprecated",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/validation"
+      ],
+      "names": [
+        "validate"
+      ],
+      "checks": [
+        {
+          "argument": 3,
+          "fields": [
+            "allowEmptySelectionSets"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-019",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L36-L45",
+            "requirement": "`ValidationOptions.allowEmptySelectionSets` is deprecated in graphql 17: validation now always accepts a selection set on an object, interface or union type.",
+            "fix": "Delete `allowEmptySelectionSets` from the validate() options object."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "validateRulesArray",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/validation"
+      ],
+      "names": [
+        "validate"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "array",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "GRAPHQL-020",
+          "advisory": true,
+          "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L171-L173",
+          "requirement": "validate() maps the third argument as a rule array (`rules.map((rule) => rule(context))`); a single rule function or an object throws a TypeError, and an explicit null overrides the `specifiedRules` default.",
+          "fix": "Pass an array, e.g. `validate(schema, document, [FieldsOnCorrectTypeRule, ...specifiedRules])`, or omit the argument to use specifiedRules."
+        }
+      }
+    },
+    {
+      "feature": "executionArgsNeedSchemaAndDocument",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/execution"
+      ],
+      "names": [
+        "execute",
+        "executeSync",
+        "subscribe"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "schema",
+            "document"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "GRAPHQL-021",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L725-L745",
+            "requirement": "execute(), executeSync() and subscribe() take one ExecutionArgs object and validate it with validateExecutionArgs(); a missing `schema` throws `Expected undefined to be a GraphQL schema.` from assertValidSchema() and a missing `document` throws a TypeError inside validateExecutionArgs() when it iterates `document.definitions`.",
+            "fix": "Pass `{ schema, document }` where `document` is a parsed DocumentNode, e.g. `parse(source)`."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "executionArgsSourceInsteadOfDocument",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/execution"
+      ],
+      "names": [
+        "execute",
+        "executeSync",
+        "subscribe"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "source"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-022",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/ExecutionArgs.ts#L23-L27",
+            "requirement": "ExecutionArgs has no `source` member: execute(), executeSync() and subscribe() read `document` only, so a source string is ignored while `document` stays undefined.",
+            "fix": "Parse first and pass the AST: `execute({ schema, document: parse(source) })`, or use graphql({ schema, source }) for the full pipeline."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "graphqlArgsNeedSchemaAndSource",
+      "kind": "call",
+      "from": [
+        "graphql"
+      ],
+      "names": [
+        "graphql",
+        "graphqlSync"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "schema",
+            "source"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "GRAPHQL-023",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L232-L248",
+            "requirement": "graphql() and graphqlSync() parse `source` (string or Source) and validate `schema` on every call; GraphQLArgs omits `document`, so passing only a document leaves the parser with an undefined source.",
+            "fix": "Pass `{ schema, source }`; use execute({ schema, document }) when the document is already parsed and validated."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "valueFromASTDeprecated",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/utilities"
+      ],
+      "names": [
+        "valueFromAST"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-024",
+        "advisory": true,
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L67-L76",
+        "requirement": "`valueFromAST()` is deprecated in graphql 17 in favour of `coerceInputLiteral()` and is removed in v18; it also cannot resolve variables the way execution does.",
+        "fix": "Call `coerceInputLiteral(valueNode, type)` (after `replaceVariables()` when the literal may contain variables)."
+      }
+    },
+    {
+      "feature": "astFromValueDeprecated",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/utilities"
+      ],
+      "names": [
+        "astFromValue"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-025",
+        "advisory": true,
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L79-L89",
+        "requirement": "`astFromValue()` is deprecated in graphql 17 in favour of `valueToLiteral()` and is removed in v18.",
+        "fix": "Call `valueToLiteral(externalValue, type)` and pass external values rather than already-coerced internal ones."
+      }
+    },
+    {
+      "feature": "schemaChangeDiffDeprecated",
+      "kind": "call",
+      "from": [
+        "graphql",
+        "graphql/utilities"
+      ],
+      "names": [
+        "findBreakingChanges",
+        "findDangerousChanges"
+      ],
+      "prohibit": {
+        "id": "GRAPHQL-026",
+        "advisory": true,
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/findSchemaChanges.ts#L157-L159",
+        "requirement": "`findBreakingChanges()` and `findDangerousChanges()` are deprecated in graphql 17 and removed in v18; both are thin filters over `findSchemaChanges()`.",
+        "fix": "Call `findSchemaChanges(oldSchema, newSchema)` once and handle the breaking, dangerous and safe change categories."
+      }
+    },
+    {
+      "feature": "scalarLegacyCoercionHooks",
+      "kind": "new",
+      "from": [
+        "graphql",
+        "graphql/type"
+      ],
+      "names": [
+        "GraphQLScalarType"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "serialize",
+            "parseValue",
+            "parseLiteral"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "GRAPHQL-027",
+            "advisory": true,
+            "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2332",
+            "requirement": "The GraphQLScalarType config hooks `serialize`, `parseValue` and `parseLiteral` are deprecated in graphql 17 (removed in v18) in favour of the coercion-model names.",
+            "fix": "Configure `coerceOutputValue`, `coerceInputValue` and `coerceInputLiteral` (plus `valueToLiteral`) on the scalar config instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "graphqlUnawaitedPromise",
+      "kind": "call",
+      "from": [
+        "graphql"
+      ],
+      "names": [
+        "graphql"
+      ],
+      "requireAwait": {
+        "id": "GRAPHQL-028",
+        "advisory": true,
+        "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L164-L167",
+        "requirement": "graphql() always returns a Promise (`new Promise((resolve) => resolve(graphqlImpl(args)))`), so a call statement that discards the result can never surface parse, validation or resolver errors.",
+        "fix": "Await or return the call: `const result = await graphql({ schema, source })`, or use graphqlSync() when everything is synchronous."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "GRAPHQL-BP-001",
+      "topic": "core",
+      "title": "Run graphql 17 on Node.js 22, 24 or 26+ and resolve it through its package exports",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "must",
+      "when": "Adding graphql to a project, or bumping a v16 dependency to v17",
+      "guidance": "graphql 17.1.0 declares engines.node as ^22.0.0 || ^24.0.0 || >=26.0.0, so Node 18 and 20 are no longer supported and TypeScript definitions target TS 4.4+. The package ships an exports map with default and __dev__ builds selected by package conditions, so import bare specifiers (graphql, graphql/execution, graphql/language, graphql/type, graphql/utilities, graphql/validation, graphql/error) and let Node or the bundler pick the build. Only the root package and the package-module entry points are covered by semver; file-level paths exist but are not a stable boundary.",
+      "avoid": "Running graphql 17 on Node 18/20 or deep-importing files such as graphql/execution/execute",
+      "prefer": "engines.node ^22.0.0 || ^24.0.0 || >=26.0.0 plus bare graphql and graphql/<module> imports",
+      "checklist": [
+        "Set the application package.json engines.node to a range that overlaps ^22.0.0 || ^24.0.0 || >=26.0.0",
+        "Keep TypeScript at 4.4 or newer",
+        "Import from graphql or graphql/<module> instead of file paths",
+        "Select the development build with the `development` package condition, not NODE_ENV"
+      ],
+      "example": "{\n  \"dependencies\": { \"graphql\": \"^17.1.0\" },\n  \"engines\": { \"node\": \">=22.0.0\" }\n}\n\n// src/server.ts\nimport { parse } from \"graphql/language\";\nimport { buildSchema } from \"graphql/utilities\";\nimport { execute } from \"graphql/execution\";",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L200-L235",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L1043-L1047"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-002",
+      "topic": "core",
+      "title": "Use one graphql module instance and turn on development mode explicitly",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "should",
+      "when": "Setting up a new GraphQL.js process or debugging duplicate-realm errors",
+      "guidance": "Development mode is off by default in v17 and no longer looks at NODE_ENV; enable it with the `development` package condition or by calling enableDevMode() at startup and inspect it with isDevModeEnabled(). It exists mainly to diagnose accidental loading of more than one copy of graphql, which breaks `instanceof`-style checks inside the library. Keep dev mode off in production, and avoid mixing a bundled copy of graphql with a server library copy: anything comparing type identities across two copies (schema validation, isSchema, scalar identity) will misbehave.",
+      "avoid": "Calling enableDevMode() unconditionally, or relying on NODE_ENV to switch graphql into a dev build",
+      "prefer": "A single hoisted graphql dependency plus an explicit enableDevMode() call in development entry points",
+      "checklist": [
+        "Import graphql from exactly one location in the dependency graph",
+        "Call enableDevMode() behind an environment check in development only",
+        "Log isDevModeEnabled() at boot to confirm the expected mode"
+      ],
+      "example": "import { enableDevMode, isDevModeEnabled } from \"graphql\";\n\nif (process.env.NODE_ENV === \"development\") {\n  enableDevMode();\n}\n\nconsole.log({ devMode: isDevModeEnabled() });",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L253-L271",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L237-L242"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-003",
+      "topic": "core",
+      "title": "Use graphql()/graphqlSync() only for single-result requests; take the manual pipeline elsewhere",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "should",
+      "when": "Choosing the entry point for a GraphQL request handler",
+      "guidance": "graphql(args) parses, validates and executes one operation and always resolves to a single ExecutionResult; graphqlSync(args) throws `GraphQL execution failed to complete synchronously.` if any resolver is asynchronous. Both accept ParseOptions, ValidationOptions and ExecutionArgs in one object (rules, hideSuggestions, maxErrors, noLocation, maxLexicalTokens, abortSignal, harness) and never support @defer or @stream. Servers that persist documents, cache validation results, need incremental delivery or want fine-grained error reporting should call parse(), validate() and execute() themselves, and use experimentalExecuteIncrementally() when an operation may defer or stream.",
+      "avoid": "Building production request handlers on graphql() and expecting @defer, custom rule pipelines or per-phase caching",
+      "prefer": "graphql() for scripts and tests; parse + validate + execute (or experimentalExecuteIncrementally) for servers",
+      "checklist": [
+        "Pass schema and source (string or Source) to graphql()",
+        "Use graphqlSync() only when every resolver is synchronous",
+        "Switch to parse/validate/execute when you need cached documents or custom rules",
+        "Use experimentalExecuteIncrementally() for @defer or @stream"
+      ],
+      "example": "import { graphql } from \"graphql\";\n\nconst result = await graphql({\n  schema,\n  source: \"query Viewer($id: ID!) { node(id: $id) { id } }\",\n  variableValues: { id: \"1\" },\n  operationName: \"Viewer\",\n  maxErrors: 5,\n  hideSuggestions: true,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L36-L50",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L221-L248",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L275-L295"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-004",
+      "topic": "core",
+      "title": "Build the schema once and reuse it: validateSchema() caches its result on the schema",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "should",
+      "when": "Creating a schema inside a request handler or repeated per-request validation",
+      "guidance": "GraphQLSchema instances are immutable value objects; build them once at module load and share them. validateSchema(schema) stores its outcome on the schema (__validationErrors) so repeated calls are cheap, but constructing the schema or calling buildSchema() per request is not. graphql() runs validateSchema() before parsing, so a schema that fails validation produces an errors-only response instead of data; assertValidSchema(schema) throws the first validation error, which is what you want in a boot check or a test.",
+      "avoid": "Calling buildSchema() or new GraphQLSchema(...) inside the request handler",
+      "prefer": "A module-level schema constant validated once at startup with assertValidSchema()",
+      "checklist": [
+        "Define the schema once at module scope",
+        "Run validateSchema() (or assertValidSchema()) at startup and fail fast",
+        "Reuse the same GraphQLSchema instance across requests and tests"
+      ],
+      "example": "import assert from \"node:assert/strict\";\nimport { assertValidSchema } from \"graphql/type\";\nimport { buildSchema } from \"graphql/utilities\";\n\nexport const schema = buildSchema(\n  \"type Query { greeting: String }\",\n);\n\nassertValidSchema(schema); // throws once at boot if the schema is invalid",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/validate.ts#L92-L99",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/graphql.ts#L236-L240",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/validate.ts#L134-L138"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-005",
+      "topic": "core",
+      "title": "Import from package-module entry points instead of internal file paths",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "should",
+      "when": "Organising graphql imports in application or library code",
+      "guidance": "Every public symbol is available from the root `graphql` package and from its module entry point (graphql/language, graphql/type, graphql/execution, graphql/validation, graphql/utilities, graphql/error). v17 also resolves file-level paths through its exports map, but those are file-level access, not a semver-stable API boundary, and v17 already moved several of them (graphql/subscription is gone, execution/subscribe folded into execute, utilities/findBreakingChanges became utilities/findSchemaChanges). Choose one style, keep it consistent, and prefer the module entry points.",
+      "avoid": "Deep importing graphql/utilities/findBreakingChanges or graphql/subscription",
+      "prefer": "graphql/utilities, graphql/execution and friends for module-scoped imports, graphql for the root surface",
+      "checklist": [
+        "Replace graphql/subscription imports with graphql or graphql/execution",
+        "Replace graphql/utilities/findBreakingChanges with graphql/utilities or graphql",
+        "Audit any remaining file-level graphql/... import against the v17 deep-import moves"
+      ],
+      "example": "// before\nimport { subscribe } from \"graphql/subscription\";\n\n// after\nimport { subscribe, createSourceEventStream } from \"graphql/execution\";",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L1043-L1061",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L219-L235"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-006",
+      "topic": "core",
+      "title": "Enable v17 runtime integrations deliberately: abort signals, hooks and tracing channels",
+      "appliesTo": "graphql 17 package setup and the request pipeline",
+      "severity": "info",
+      "when": "Adopting v17 runtime features in a server or APM integration",
+      "guidance": "v17 adds three opt-in host integration surfaces. Pass abortSignal to graphql(), execute(), subscribe() or experimentalExecuteIncrementally() and read the resolver-scoped signal with info.getAbortSignal(); an external abort rejects with AbortedGraphQLExecutionError that carries the abort cause and any partial result. Execution hooks (hooks.asyncWorkFinished) fire after GraphQL.js stops producing payloads and tracked work settles, and info.getAsyncHelpers() lets resolvers register extra work. Node.js tracing channels (graphql:parse, graphql:validate, graphql:execute, graphql:resolve, graphql:subscribe, ...) are published on node:diagnostics_channel for APM tools without changing application code.",
+      "avoid": "Adding custom timing wrappers around parse/validate/execute while an APM channel subscriber would do",
+      "prefer": "abortSignal from the HTTP request plus diagnostics_channel subscribers for telemetry",
+      "checklist": [
+        "Forward the HTTP request abort signal into graphql() or execute()",
+        "Read info.getAbortSignal() inside long-running resolvers and pass it downstream",
+        "Handle AbortedGraphQLExecutionError distinctly from resolver errors",
+        "Use asyncWorkFinished for cleanup instead of guessing when work settled"
+      ],
+      "example": "import { shouldTrace, resolveChannel } from \"node:diagnostics_channel\";\nimport { execute } from \"graphql/execution\";\n\ndiagnostics.subscribe(\"graphql:execute\", ({ schema }) => {\n  metrics.count(\"graphql.execute\");\n});\n\nconst result = await execute({\n  schema,\n  document,\n  abortSignal: request.signal,\n  hooks: { asyncWorkFinished: () => metrics.flush() },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L496-L561",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/diagnostics.ts",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/execution-hooks.mdx"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-007",
+      "topic": "schema-design",
+      "title": "Use schema-first SDL with buildSchema() and reserve programmatic types for circular references",
+      "appliesTo": "GraphQL schema authoring on graphql 17",
+      "severity": "should",
+      "when": "Deciding how to author a GraphQLSchema",
+      "guidance": "buildSchema(source, options) parses SDL and returns a schema with no resolvers, so execution falls back to defaultFieldResolver and reads properties off rootValue; attach behaviour through context, fieldResolver or a separate resolver map. buildASTSchema(documentAST, options) does the same for an already parsed document, and both throw on invalid SDL through assertValidSDL() unless assumeValid or assumeValidSDL is true. Use new GraphQLObjectType(...) with thunked fields and interfaces when types reference each other before initialisation, or when a field type is generated from code.",
+      "avoid": "Calling buildSchema() per request, or disabling SDL validation with assumeValidSDL in production to silence errors",
+      "prefer": "A single buildSchema()/buildASTSchema() call at module load with validation left on",
+      "checklist": [
+        "Keep SDL in .graphql files or template strings parsed once",
+        "Pass assumeValidSDL only in build or test tooling where the SDL is already validated",
+        "Use thunks for mutually recursive programmatic types",
+        "Attach resolvers via fieldResolver/typeResolver or a resolver map keyed by type and field"
+      ],
+      "example": "import { buildASTSchema } from \"graphql/utilities\";\nimport { parse } from \"graphql/language\";\n\nconst document = parse(\n  \"type Query { greeting: String greeting: String }\",\n);\n\nbuildASTSchema(document); // throws: duplicate field\nbuildASTSchema(document, { assumeValidSDL: true }); // skips SDL validation",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/buildASTSchema.ts#L63-L69",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/buildASTSchema.ts#L150-L159",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L734-L753"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-008",
+      "topic": "schema-design",
+      "title": "Choose nullability per field from real failure modes, not by default",
+      "appliesTo": "GraphQL schema authoring on graphql 17",
+      "severity": "should",
+      "when": "Declaring field and argument types in SDL or code",
+      "guidance": "A non-null field (String!) is a promise to clients: if its resolver throws, or returns null, GraphQL nulls out the nearest nullable ancestor, which can wipe out sibling data for the whole selection set. Mark a field non-null only when it can always be resolved (an identifier, a required relation), keep fields nullable when the underlying source may be missing, and remember that nullable fields force clients to write null checks. Start nullable and tighten only once production data shows the field is always present. Arguments and input fields use `= default` values instead of nullable workarounds.",
+      "avoid": "Marking every field GraphQLNonNull to get \"stronger typing\" without knowing the data source",
+      "prefer": "Nullable by default, non-null for identifiers, with documented failure modes",
+      "checklist": [
+        "Reserve `!` for identifiers and fields whose resolver cannot fail",
+        "Give arguments explicit defaults (`= \"short\"`) instead of nullable-plus-check",
+        "Remember that an error in a `!` chain nulls the parent object",
+        "Review error propagation tests when tightening nullability"
+      ],
+      "example": "type User {\n  id: ID!             # always present\n  nickname: String    # may be absent\n  posts(limit: Int = 20): [Post!]!\n}\n\ntype Post {\n  id: ID!\n  title: String!\n  summary: String\n}",
+      "exampleLang": "graphql",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/nullability.mdx",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L700-L732",
+        "https://graphql.org/learn/schema-design/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-009",
+      "topic": "schema-design",
+      "title": "Model mutations as verbs with a single input object and a payload type",
+      "appliesTo": "GraphQL schema authoring on graphql 17",
+      "severity": "should",
+      "when": "Adding a mutation to the schema",
+      "guidance": "Define one mutation field per behaviour (createPost, publishPost) that accepts a single non-null argument of a dedicated input type, and return a payload object type rather than the bare entity. That keeps argument evolution backwards compatible (new optional input fields are additive), lets the payload grow (errors, edge, nested data) without breaking clients, and keeps the schema readable. Use enums or custom scalars for constrained values instead of free-form strings.",
+      "avoid": "mutation updateUser(id: ID, name: String, nickname: String, avatar: String, ...)",
+      "prefer": "updateUser(input: UpdateUserInput!): UpdateUserPayload!",
+      "checklist": [
+        "One argument per mutation, typed as a dedicated `*Input!` type",
+        "Return a `*Payload` object type containing the entity and any error or edge data",
+        "Add new optional input fields instead of new arguments",
+        "Model constrained values as enums or custom scalars"
+      ],
+      "example": "input PublishPostInput {\n  postId: ID!\n  visibility: Visibility = PUBLIC\n}\n\ntype PublishPostPayload {\n  post: Post\n  userErrors: [UserError!]!\n}\n\ntype Mutation {\n  publishPost(input: PublishPostInput!): PublishPostPayload!\n}",
+      "exampleLang": "graphql",
+      "source": "https://graphql.org/learn/mutations/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L575-L597",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/mutations-and-input-types.mdx"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-010",
+      "topic": "schema-design",
+      "title": "Expose a single node(id: ID!) entry point for globally unique objects",
+      "appliesTo": "GraphQL schema authoring on graphql 17",
+      "severity": "should",
+      "when": "Clients need to refetch any object from an id they already hold",
+      "guidance": "When clients cache objects, give them one way to refetch by a globally unique id: a Node interface with an `id: ID!` field, a `node(id: ID!): Node` field on the query root, and __typename in every selection so clients can disambiguate. Implement typeResolver (or per-type isTypeOf) so abstract types resolve, and keep ids opaque: clients must not parse them. GraphQL.js exposes defaultTypeResolver and schema.getField(parentType, fieldName) to help implement the lookup.",
+      "avoid": "Per-type lookup fields only (user(id:), post(id:)) with ids that leak database internals",
+      "prefer": "node(id: ID!): Node plus a Node interface and __typename in selections",
+      "checklist": [
+        "Give every entity type a non-null `id: ID!` field",
+        "Implement the Node interface on all fetchable types",
+        "Return __typename from every abstract-type selection",
+        "Keep ids opaque; resolve them server-side"
+      ],
+      "example": "interface Node { id: ID! }\n\ntype Post implements Node {\n  id: ID!\n  title: String!\n}\n\ntype Query {\n  node(id: ID!): Node\n}",
+      "exampleLang": "graphql",
+      "source": "https://graphql.org/learn/global-object-identification/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L924-L930"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-011",
+      "topic": "schema-design",
+      "title": "Gate schema changes with findSchemaChanges() and deprecation instead of removing fields",
+      "appliesTo": "GraphQL schema authoring on graphql 17",
+      "severity": "should",
+      "when": "Evolving a published schema or reviewing a schema diff in CI",
+      "guidance": "Schema evolution should be additive: add fields and arguments, make required arguments nullable or give them defaults, and mark fields with @deprecated(reason: \"...\") before removing them. Compare the old and new schema with findSchemaChanges(oldSchema, newSchema) in CI and fail the build on breaking categories; the deprecated findBreakingChanges()/findDangerousChanges() helpers are thin filters over the same call and are removed in v18. Note that v17 validates argument and input-field defaults during validateSchema(), so an invalid default now makes the schema invalid instead of failing later at execution time.",
+      "avoid": "Renaming or deleting a field in one release, or shipping an invalid default that validateSchema() now rejects",
+      "prefer": "Additive changes, @deprecated with a reason, and a findSchemaChanges() check in CI",
+      "checklist": [
+        "Run findSchemaChanges() between the published and candidate schema in CI",
+        "Deprecate before removing, with a reason and a replacement field",
+        "Prefer `default: { value | literal }` over the deprecated defaultValue",
+        "Re-run validateSchema() after every schema edit"
+      ],
+      "example": "import { findSchemaChanges } from \"graphql/utilities\";\n\nconst changes = findSchemaChanges(previousSchema, nextSchema);\nconst breaking = changes.filter((change) => change.type in BreakingChangeType);\nif (breaking.length > 0) throw new Error(`Breaking: ${breaking.length}`);",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/findSchemaChanges.ts#L243-L246",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L565-L570",
+        "https://graphql.org/learn/schema-review/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-012",
+      "topic": "parsing-and-validation",
+      "title": "Bound parser work with maxSourceLength, maxLexicalTokens and maxComments",
+      "appliesTo": "parse() and validate() calls on graphql 17",
+      "severity": "should",
+      "when": "Parsing documents that arrive from untrusted clients",
+      "guidance": "Parsing happens before validation, so a huge or deeply tokenised document burns CPU and memory before any rule runs. graphql 17 exposes maxSourceLength (UTF-16 code units, rejected before lexing), maxLexicalTokens (throws `Document contains more than N tokens. Parsing aborted.`) and maxComments (bounds retained comment tokens). maxTokens still works but is a deprecated alias of maxLexicalTokens and is removed in v18, and maxLexicalTokens wins when both are supplied. Set the limits on the parse call or on graphql()/buildSchema(), which forward ParseOptions.",
+      "avoid": "Calling parse(source) on unbounded client input with no token or length limit",
+      "prefer": "parse(source, { maxSourceLength, maxLexicalTokens, maxComments }) with limits sized to your largest real operation",
+      "checklist": [
+        "Set maxLexicalTokens rather than the deprecated maxTokens",
+        "Set maxSourceLength to a limit comfortably above the largest legitimate document",
+        "Raise maxComments only if clients legitimately send commented documents",
+        "Return the syntaxError as a 400-class request error"
+      ],
+      "example": "import { parse } from \"graphql/language\";\n\ntry {\n  const document = parse(source, {\n    maxSourceLength: 65_536,\n    maxLexicalTokens: 15_000,\n    maxComments: 500,\n  });\n} catch (error) {\n  // GraphQLError with locations for the offending token\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L93-L121",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L388-L401",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L2043-L2059"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-013",
+      "topic": "parsing-and-validation",
+      "title": "Parse once per document and reuse the DocumentNode or a persisted document hash",
+      "appliesTo": "parse() and validate() calls on graphql 17",
+      "severity": "should",
+      "when": "Serving repeated operations from the same clients",
+      "guidance": "parse() is deterministic and returns an immutable AST; validating and executing the same document repeatedly only needs the AST once. Cache the parsed DocumentNode (and, when your rule set is fixed, the validation result) keyed by a document hash, or adopt trusted documents/persisted queries so clients send an id or hash and the server looks up the stored document. Keep the cache bounded, and remember that AST collections such as arguments or directives may be absent rather than empty arrays in v17.",
+      "avoid": "Re-parsing and re-validating the identical operation string on every request",
+      "prefer": "A parsed document cache keyed by SHA-256 of the source, or persisted documents",
+      "checklist": [
+        "Hash the source and cache the parsed DocumentNode",
+        "Re-validate only when the schema version changes",
+        "Treat optional AST collections as possibly undefined",
+        "Bound the cache size and expire entries"
+      ],
+      "example": "import { createHash } from \"node:crypto\";\nimport { parse } from \"graphql/language\";\nimport { validate } from \"graphql/validation\";\n\nconst key = createHash(\"sha256\").update(source).digest(\"hex\");\nconst document = documentCache.get(key) ?? parse(source);\ndocumentCache.set(key, document);\n\nconst errors = errorsCache.get(key) ?? validate(schema, document);\nerrorsCache.set(key, errors);",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L212-L219",
+      "sources": [
+        "https://graphql.org/learn/performance/",
+        "https://graphql.org/learn/security/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-014",
+      "topic": "parsing-and-validation",
+      "title": "When you pass custom rules, start from specifiedRules and keep recommendedRules",
+      "appliesTo": "parse() and validate() calls on graphql 17",
+      "severity": "should",
+      "when": "Providing a custom rule list to validate() or to the graphql() rules option",
+      "guidance": "validate(schema, documentAST, rules, options) uses specifiedRules only when the third argument is omitted; any array you pass replaces the default list entirely. specifiedRules already covers the specification rules plus the incremental-delivery rules and spreads in recommendedRules (currently MaxIntrospectionDepthRule), a non-spec rule that protects against expensive introspection. Build custom lists as [...specifiedRules, MyRule] or [...specifiedRules, ...recommendedRules, MyRule] rather than a bare array of one rule.",
+      "avoid": "validate(schema, document, [MyCustomRule]) which silently disables every spec rule",
+      "prefer": "validate(schema, document, [...specifiedRules, MyCustomRule])",
+      "checklist": [
+        "Spread specifiedRules into any custom rule array",
+        "Keep recommendedRules (MaxIntrospectionDepthRule) unless you have a reason",
+        "Export your rule set as a frozen constant and reuse it",
+        "Re-check the rule list when upgrading major versions"
+      ],
+      "example": "import { specifiedRules, FieldsOnCorrectTypeRule, validate } from \"graphql/validation\";\n\nconst rules = [...specifiedRules, FieldsOnCorrectTypeRule];\nconst errors = validate(schema, document, rules, { maxErrors: 20 });",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/specifiedRules.ts#L88-L131",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L129-L141",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/index.ts#L15-L15"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-015",
+      "topic": "parsing-and-validation",
+      "title": "Cap validation with maxErrors and strip suggestions on public APIs",
+      "appliesTo": "parse() and validate() calls on graphql 17",
+      "severity": "should",
+      "when": "Validating documents from clients you do not control",
+      "guidance": "Validation stops early once maxErrors is reached: the default is 100 and the last error pushed is `Too many validation errors, error limit reached. Validation aborted.`. Lower it for public endpoints so a hostile document cannot generate thousands of error objects. hideSuggestions: true removes the \"Did you mean ...\" text that FieldsOnCorrectTypeRule and friends add, which keeps error messages from leaking schema shape; it is available on validate() options and on graphql()/graphqlSync(). hideSuggestions also propagates into execution errors through the same option on ExecutionArgs.",
+      "avoid": "Returning the default 100 errors with full schema suggestions to anonymous clients",
+      "prefer": "validate(schema, document, undefined, { maxErrors: 10, hideSuggestions: true })",
+      "checklist": [
+        "Set maxErrors to a small number for public traffic",
+        "Set hideSuggestions: true when error text is visible to untrusted clients",
+        "Log the full error list server-side, return the truncated list to clients"
+      ],
+      "example": "const errors = validate(schema, document, undefined, {\n  maxErrors: 10,\n  hideSuggestions: true,\n});\n\nif (errors.length > 0) {\n  return { status: 400, body: { errors: errors.map((e) => e.toJSON()) } };\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L31-L46",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L149-L169",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L827-L833"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-016",
+      "topic": "parsing-and-validation",
+      "title": "Treat validateSDL/assertValidSDL and buildASTSchema as build-time checks",
+      "appliesTo": "parse() and validate() calls on graphql 17",
+      "severity": "info",
+      "when": "Validating SDL documents in tooling, tests or a schema registry",
+      "guidance": "validateSDL(documentAST, schemaToExtend, rules) runs the SDL-specific validation rules and returns errors; assertValidSDL(documentAST) throws when any are found, which is what buildASTSchema()/buildSchema()/extendSchema() call unless you pass assumeValid or assumeValidSDL. Both are internal-style helpers (`assertValidSDL` is marked @internal) meant for build tooling, not for the request path. In v17 SDL validation also validates argument, input-field and directive-argument defaults, and enforces directive locations consistently inside type extensions.",
+      "avoid": "Shutting up buildASTSchema() errors with assumeValidSDL: true instead of fixing the SDL",
+      "prefer": "Failing the build on SDL validation errors, and reserving assumeValidSDL for generated schemas that are validated elsewhere",
+      "checklist": [
+        "Let buildSchema()/buildASTSchema() validate the SDL by default",
+        "Use assumeValidSDL only for schemas you have already validated",
+        "Run validateSchema() after building to catch type-system errors"
+      ],
+      "example": "import { buildASTSchema } from \"graphql/utilities\";\nimport { printSchema } from \"graphql/utilities\";\n\n// Build-time: fail loudly on invalid SDL.\nconst schema = buildASTSchema(document);\nconsole.log(printSchema(schema));",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/buildASTSchema.ts#L63-L69",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L193-L210",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L730-L732"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-017",
+      "topic": "execution-and-resolvers",
+      "title": "Use execute() for single-result operations and experimentalExecuteIncrementally() for @defer/@stream",
+      "appliesTo": "execute() and subscribe() resolvers on graphql 17",
+      "severity": "must",
+      "when": "Executing an operation that may contain @defer or @stream",
+      "guidance": "In v17 execute() is the stable single-result executor and it throws `The provided schema unexpectedly contains experimental directives (@defer or @stream)...` when the schema declares the defer or stream directive. Use experimentalExecuteIncrementally(args) when incremental delivery is wanted: it returns either a plain ExecutionResult or { initialResult, subsequentResults } where subsequentResults is an async iterator. legacyExecuteIncrementally() keeps the older payload shape from earlier v17 alphas (the old `singleResult` discriminator is gone). Neither graphql() nor graphqlSync() nor subscribe() supports incremental delivery.",
+      "avoid": "Returning execute() results for a schema that declares @defer or @stream",
+      "prefer": "experimentalExecuteIncrementally() for incremental schemas, execute() for everything else",
+      "checklist": [
+        "Keep @defer/@stream out of schemas executed with execute()",
+        "Branch on `\"initialResult\" in result` for incremental results",
+        "Send the initial result, then for-await the subsequentResults stream",
+        "Remove any `singleResult` discriminator checks from earlier alphas"
+      ],
+      "example": "import { experimentalExecuteIncrementally } from \"graphql/execution\";\n\nconst result = await experimentalExecuteIncrementally({ schema, document });\n\nif (\"initialResult\" in result) {\n  send(result.initialResult);\n  for await (const subsequent of result.subsequentResults) send(subsequent);\n} else {\n  send(result);\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L151-L164",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L317-L369",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/__tests__/incremental-test.ts#L21-L54"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-018",
+      "topic": "execution-and-resolvers",
+      "title": "Batch per-field data access with a loader in contextValue to avoid N+1",
+      "appliesTo": "execute() and subscribe() resolvers on graphql 17",
+      "severity": "should",
+      "when": "Resolvers that read from a database or remote service per object",
+      "guidance": "GraphQL executes each field of each object independently, so a list of N objects with a nested field turns into N+1 backend calls. Create request-scoped loaders (for example DataLoader) in contextValue, and have resolvers call loader.load(id) instead of hitting the data source directly. Because contextValue is created per request, the loader cache is per request too, which keeps both batching and permissions consistent. Pair batching with a smaller depth limit for list fields, since batching only removes the N+1 cost, not the cost of deeply nested selections.",
+      "avoid": "Calling the database from every field resolver with the id of the parent object",
+      "prefer": "request-scoped loaders stored on contextValue and awaited in resolvers",
+      "checklist": [
+        "Create loaders per request and put them on contextValue",
+        "Resolve by id through the loader, never by re-querying per field",
+        "Keep the loader cache request-scoped so authorization stays correct",
+        "Measure query depth and field counts alongside batching"
+      ],
+      "example": "import DataLoader from \"dataloader\";\nimport { execute } from \"graphql/execution\";\n\nconst contextValue = { userLoader: new DataLoader(async (ids) => batchUsers(ids)) };\n\nawait execute({\n  schema,\n  document,\n  contextValue,\n});\n\n// user field resolver\nconst user = (parent, _args, ctx) => ctx.userLoader.load(parent.userId);",
+      "exampleLang": "ts",
+      "source": "https://graphql.org/learn/performance/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/n1-dataloader.mdx"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-019",
+      "topic": "execution-and-resolvers",
+      "title": "Handle subscribe() returning PromiseOrValue and validate before createSourceEventStream()",
+      "appliesTo": "execute() and subscribe() resolvers on graphql 17",
+      "severity": "must",
+      "when": "Implementing subscriptions with graphql 17",
+      "guidance": "subscribe(args) returns PromiseOrValue<AsyncGenerator<ExecutionResult> | ExecutionResult>: it may return a value synchronously when everything resolves synchronously, so always await it and then check whether the result is an async generator (`'next' in result`) or an error result. subscribe() runs validateSubscriptionArgs() internally and throws `Expected subscription operation.` when the selected operation is not a subscription. createSourceEventStream() only accepts ValidatedSubscriptionArgs: passing ExecutionArgs throws the v17 removal error, so call validateSubscriptionArgs() first and handle its error array, or just use subscribe(). Use mapSourceToResponseEvent() instead of the removed perEventExecutor option to customize event execution.",
+      "avoid": "Calling createSourceEventStream({ schema, document }) directly, or assuming subscribe() always returns a promise",
+      "prefer": "await subscribe({ schema, document, contextValue, rootValue }) and check for the async iterator",
+      "checklist": [
+        "await subscribe(...) even though it can return synchronously",
+        "Ask validateSubscriptionArgs() first when you need createSourceEventStream()",
+        "Use mapSourceToResponseEvent(args, stream, executor) to customize event execution",
+        "Restrict subscriptions to a single root field"
+      ],
+      "example": "import { subscribe } from \"graphql/execution\";\n\nconst result = await subscribe({\n  schema,\n  document: parse(\"subscription { greeting }\"),\n  contextValue,\n});\n\nif (\"next\" in result) {\n  for await (const payload of result) send(payload);\n} else {\n  send(result); // errors-only ExecutionResult\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L536-L579",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L645-L652",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L459-L494"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-020",
+      "topic": "execution-and-resolvers",
+      "title": "Return async iterables from list fields only when the host opts into @stream",
+      "appliesTo": "execute() and subscribe() resolvers on graphql 17",
+      "severity": "info",
+      "when": "Streaming list values that arrive over time",
+      "guidance": "v17 lets a list field resolve to an async iterable, which streams naturally into a response when the host executes with experimentalExecuteIncrementally() and the client used @stream. Outside incremental delivery the executor collects the iterable into an array, so the field still resolves, just later. Use async generators for paginated or event-driven sources, keep them cancellable, and remember that field errors inside an async iterable propagate as field errors at the field path.",
+      "avoid": "Wrapping a finite array in an async generator when there is no streaming consumer",
+      "prefer": "async generator resolvers for genuinely streaming sources, plain arrays otherwise",
+      "checklist": [
+        "Return an async generator only when the host supports incremental delivery",
+        "Handle cancellation in the generator (abortSignal or iterator.return)",
+        "Keep list items non-null only when every yielded item is guaranteed"
+      ],
+      "example": "async function* friends(parent, { limit }) {\n  for await (const user of userCursor(parent.id, limit)) {\n    yield user;\n  }\n}\n\n// field config\nexport const friendsField = {\n  type: new GraphQLList(UserType),\n  args: { limit: { type: GraphQLInt, default: { value: 20 } } },\n  resolve: friends,\n};",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L427-L431",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/execute.ts#L644-L666",
+        "https://graphql.org/learn/subscriptions/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-021",
+      "topic": "execution-and-resolvers",
+      "title": "Propagate cancellation with abortSignal and info.getAbortSignal()",
+      "appliesTo": "execute() and subscribe() resolvers on graphql 17",
+      "severity": "should",
+      "when": "Resolvers that perform long or cancellable I/O",
+      "guidance": "graphql 17 accepts an external abortSignal on graphql(), execute(), subscribe() and experimentalExecuteIncrementally(). Resolvers read the resolver-scoped signal with info.getAbortSignal() and forward it to fetch, database clients and other cancellation-aware APIs; resolvers in one operation share that signal. When an external abort stops execution after partial data exists, GraphQL.js rejects with AbortedGraphQLExecutionError, which exposes the abort cause and the partial result so the host can decide whether to log, discard or surface it. GraphQL.js does not currently expose per-field cancellation.",
+      "avoid": "Ignoring request aborts so abandoned queries keep hitting the database",
+      "prefer": "request.signal passed into execute() and info.getAbortSignal() forwarded downstream",
+      "checklist": [
+        "Pass the transport's AbortSignal into graphql() or execute()",
+        "Forward info.getAbortSignal() to every cancellable downstream call",
+        "Catch AbortedGraphQLExecutionError and map it to a client-visible abort"
+      ],
+      "example": "import { execute } from \"graphql/execution\";\n\nexport const viewer = {\n  type: UserType,\n  async resolve(_parent, _args, context, info) {\n    return fetchUser(context.userId, { signal: info.getAbortSignal() });\n  },\n};\n\nawait execute({ schema, document, abortSignal: request.signal });",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L496-L528",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/abort-signals.mdx",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/AbortedGraphQLExecutionError.ts"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-022",
+      "topic": "errors-and-extensions",
+      "title": "Build GraphQLError with an options object and use cause for the underlying error",
+      "appliesTo": "GraphQLError construction and error formatting on graphql 17",
+      "severity": "must",
+      "when": "Throwing or returning a GraphQLError from a resolver, rule or schema check",
+      "guidance": "The positional GraphQLError constructor is gone in v17: the signature is new GraphQLError(message, options) where options can hold nodes, source, positions, path, cause and extensions. Passing nodes or a source lets GraphQL.js compute locations; passing path attaches the response path of a field error. Use the standard `cause` option for the underlying error: `cause` sets error.cause and, when the cause is an Error, GraphQL.js also exposes it as error.originalError for compatibility. originalError as an input option is deprecated and removed in v18, and unlike it, cause does not copy the cause stack onto the GraphQLError.",
+      "avoid": "new GraphQLError(message, nodes, source, positions, path, originalError)",
+      "prefer": "new GraphQLError(message, { nodes, path, extensions, cause })",
+      "checklist": [
+        "Pass metadata as the second options object",
+        "Include nodes or source+positions so clients get locations",
+        "Use cause, not originalError, for the underlying Error",
+        "Attach path only for execution field errors"
+      ],
+      "example": "throw new GraphQLError(\"Post is not published.\", {\n  nodes: fieldNode,\n  path: info.path,\n  extensions: { code: \"POST_NOT_PUBLISHED\" },\n  cause: underlyingError,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L161-L175",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L865-L888",
+        "https://graphql.org/learn/debug-errors/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-023",
+      "topic": "errors-and-extensions",
+      "title": "Put a machine-readable code in extensions and keep the extension map small",
+      "appliesTo": "GraphQLError construction and error formatting on graphql 17",
+      "severity": "should",
+      "when": "Designing the error contract of a GraphQL API",
+      "guidance": "extensions is the only place the GraphQL specification leaves free for implementations, and GraphQLError.toJSON() emits it only when it has keys. Keep one namespaced extension field per library or application (for example { code, retryable }) rather than scattering top-level keys, so different layers do not collide. Clients should branch on extension codes, not on message text, which is meant to be human-readable and may be localized. GraphQLErrorExtensions is an open index signature, so the shape is untyped at the library level: define your own type and keep it in one module.",
+      "avoid": "Parsing error.message strings in clients, or stuffing large payloads into extensions",
+      "prefer": "A stable extensions.code enum documented alongside the schema",
+      "checklist": [
+        "Define one namespaced extension shape for the whole API",
+        "Branch on codes in clients, never on message text",
+        "Keep extensions small; they travel on every error",
+        "Document codes in the schema or developer docs"
+      ],
+      "example": "export const ErrorCode = {\n  UNAUTHENTICATED: \"UNAUTHENTICATED\",\n  POST_NOT_FOUND: \"POST_NOT_FOUND\",\n} as const;\n\nnew GraphQLError(\"Post not found.\", {\n  extensions: { code: ErrorCode.POST_NOT_FOUND },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L15-L25",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L298-L320",
+        "https://graphql.org/learn/response/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-024",
+      "topic": "errors-and-extensions",
+      "title": "Serialize errors with toJSON()/toString() instead of the removed formatError()/printError()",
+      "appliesTo": "GraphQLError construction and error formatting on graphql 17",
+      "severity": "must",
+      "when": "Writing an error formatter or HTTP response for graphql 17",
+      "guidance": "GraphQLError.toJSON() returns the spec-shaped formatted error ({ message, locations?, path?, extensions? }) and is what JSON.stringify(error) uses; error.toString() returns the message with source locations rendered for logs. formatError() and printError() no longer exist in v17, so a formatter imported from a v16 example will not resolve. Format a whole result by mapping result.errors through toJSON() (or pass the result straight to JSON.stringify, since errors are enumerable with only spec properties).",
+      "avoid": "import { formatError } from \"graphql\" and mapping errors through it",
+      "prefer": "Mapping result.errors with error.toJSON() when you need to transform the payload",
+      "checklist": [
+        "Use error.toJSON() for the wire shape",
+        "Use error.toString() for human-readable logs",
+        "Do not expose nodes, positions, source or originalError to clients",
+        "Keep error.message generic and log details server-side"
+      ],
+      "example": "const payload = {\n  ...result,\n  errors: result.errors?.map((error) => error.toJSON()),\n};\n\nlogger.error(result.errors?.map(String).join(\"\\n\"));",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L283-L320",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L861-L864",
+        "https://graphql.org/learn/debug-errors/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-025",
+      "topic": "errors-and-extensions",
+      "title": "Keep internal errors out of responses and log them with their cause chain",
+      "appliesTo": "GraphQLError construction and error formatting on graphql 17",
+      "severity": "should",
+      "when": "Resolvers that call databases, HTTP services or anything that can throw",
+      "guidance": "An unexpected error thrown inside a resolver is located into a field error at the response path; its message is sent to the client, so raw database or library messages leak internals. Throw GraphQLError with a client-safe message and attach the underlying error through cause, then log the cause chain server-side. In production, run a custom error formatter that replaces unknown messages and keeps only extensions.code. Request errors (parse and validation) are different: they never include data and should be returned as a 400-class response.",
+      "avoid": "Letting a driver or fetch error message reach the client",
+      "prefer": "A safe message plus extensions.code in the response, with the real cause logged",
+      "checklist": [
+        "Map unexpected errors to a generic message plus a code",
+        "Attach the real error with cause",
+        "Log message, cause chain, path and operation name server-side",
+        "Return request errors (parse/validate) without data"
+      ],
+      "example": "export const publishPost = {\n  type: PostType,\n  async resolve(_parent, args, ctx, info) {\n    try {\n      return await ctx.posts.publish(args.input.postId);\n    } catch (error) {\n      throw new GraphQLError(\"Could not publish the post.\", {\n        path: info.path,\n        extensions: { code: \"PUBLISH_FAILED\" },\n        cause: error,\n      });\n    }\n  },\n};",
+      "exampleLang": "ts",
+      "source": "https://graphql.org/learn/debug-errors/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/error/GraphQLError.ts#L165-L175",
+        "https://graphql.org/learn/response/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-026",
+      "topic": "security-and-dos",
+      "title": "Limit operation depth, breadth and list nesting before execution",
+      "appliesTo": "public graphql 17 endpoints",
+      "severity": "must",
+      "when": "Exposing a schema with cyclic relationships to untrusted clients",
+      "guidance": "GraphQL lets clients traverse relationships, so nested selections can be arbitrarily deep and aliased fields let one operation trigger hundreds of root fields. Apply demand control before execution: limit total depth, apply a smaller limit to nested list fields (nesting lists multiplies response size), cap the number of top-level fields and aliases, and consider query complexity or cost analysis keyed off your schema. None of this is built into graphql itself, so it belongs in a validation rule or a pre-execution check, and it should run on trusted documents too.",
+      "avoid": "Relying on HTTP timeouts alone to stop a deeply nested cyclic query",
+      "prefer": "An explicit depth/breadth/complexity check before validate/execute",
+      "checklist": [
+        "Set a maximum operation depth and a smaller maximum list nesting depth",
+        "Count top-level fields and aliases per operation",
+        "Add a per-request complexity budget if depth limits are too blunt",
+        "Cover the checks with tests using cyclic fragments and alias bombs"
+      ],
+      "example": "query DepthBomb {\n  hero {\n    friends {\n      friends {\n        friends {\n          friends { name }\n        }\n      }\n    }\n  }\n}\n\nquery AliasBomb {\n  f1: friends(limit: 1) { name }\n  f2: friends(limit: 2) { name }\n  f3: friends(limit: 3) { name }\n}",
+      "exampleLang": "graphql",
+      "source": "https://graphql.org/learn/security/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/docs/operation-complexity-controls.mdx",
+        "https://graphql.org/learn/performance/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-027",
+      "topic": "security-and-dos",
+      "title": "Paginate every list field that can grow and never expose unbounded lists",
+      "appliesTo": "public graphql 17 endpoints",
+      "severity": "should",
+      "when": "Adding a list-returning field to the schema",
+      "guidance": "An unbounded list is both a performance and a security problem: a single field can return millions of rows. Add a required or defaulted limit argument, or better a cursor-based connection (edges/node/pageInfo with hasNextPage/endCursor) that is stable under concurrent writes. Give limit arguments an explicit default via `default: { value }` so clients cannot omit it into an unbounded query, and enforce a server-side maximum inside the resolver regardless of what the client asked for.",
+      "avoid": "friends: [User] with no limit argument, or trusting the client's limit as the upper bound",
+      "prefer": "A defaulted limit argument or a connection type with server-side caps",
+      "checklist": [
+        "Give every growing list a limit or cursor argument",
+        "Enforce a hard maximum in the resolver",
+        "Use cursor connections when the list changes while paginating",
+        "Declare defaults with `default: { value }` in programmatic schemas"
+      ],
+      "example": "type Query {\n  posts(first: Int = 20, after: String): PostConnection!\n}\n\ntype PostConnection {\n  edges: [PostEdge!]!\n  pageInfo: PageInfo!\n}",
+      "exampleLang": "graphql",
+      "source": "https://graphql.org/learn/pagination/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2971-L2978",
+        "https://graphql.org/learn/security/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-028",
+      "topic": "security-and-dos",
+      "title": "Decide deliberately about introspection and schema suggestions in production",
+      "appliesTo": "public graphql 17 endpoints",
+      "severity": "should",
+      "when": "Serving a schema to untrusted or anonymous clients",
+      "guidance": "Introspection is often required in development and often should be restricted in public production. graphql 17 gives you the pieces: NoSchemaIntrospectionCustomRule from graphql/validation rejects __schema and __type, MaxIntrospectionDepthRule (in recommendedRules) bounds recursive introspection queries, and hideSuggestions removes \"Did you mean ...\" hints from both validation and execution errors. Choose per environment, document the choice for clients, and remember that disabling introspection is not authorization: attackers can still probe field names.",
+      "avoid": "Returning full schema suggestions and introspection to anonymous internet clients while assuming it is safe",
+      "prefer": "An environment-driven rule list with NoSchemaIntrospectionCustomRule and hideSuggestions",
+      "checklist": [
+        "Add NoSchemaIntrospectionCustomRule to the rule list for public endpoints",
+        "Keep MaxIntrospectionDepthRule (recommendedRules) enabled everywhere",
+        "Set hideSuggestions when error messages are client-visible",
+        "Still authorize every field; introspection is not an authorization boundary"
+      ],
+      "example": "import { specifiedRules, NoSchemaIntrospectionCustomRule } from \"graphql/validation\";\n\nconst publicRules = isPublicEndpoint\n  ? [...specifiedRules, NoSchemaIntrospectionCustomRule]\n  : specifiedRules;\n\nawait graphql({ schema, source, rules: publicRules, hideSuggestions: true });",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/index.ts#L110-L124",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/specifiedRules.ts#L84-L90",
+        "https://graphql.org/learn/introspection/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-029",
+      "topic": "security-and-dos",
+      "title": "Serve first-party traffic with trusted documents or persisted queries",
+      "appliesTo": "public graphql 17 endpoints",
+      "severity": "should",
+      "when": "Only your own clients (web or mobile apps) talk to the API",
+      "guidance": "For first-party clients you can eliminate arbitrary queries in production: clients submit documents at build time, the server stores them by hash (or approves them through code review) and at runtime the client sends an id or hash instead of the document. That removes whole classes of DoS and accidental expensive queries, cuts request size, and makes GET plus CDN caching practical. Trusted documents are persisted documents that are known to be non-malicious; for public APIs where third-party clients send arbitrary operations you must keep the demand-control measures instead.",
+      "avoid": "Accepting arbitrary query text from your own app in production when every operation is known at build time",
+      "prefer": "An allowlist of hashed documents with an id-based lookup on the server",
+      "checklist": [
+        "Hash documents at build time and store them server-side",
+        "Accept only known document ids at runtime",
+        "Keep an escape hatch (staging, internal users) for ad-hoc operations",
+        "Pair with depth/complexity limits for anything not on the allowlist"
+      ],
+      "example": "// server: look up the stored document by id before parse/validate\nexecute({\n  schema,\n  document: trustedDocuments.get(request.documentId),\n  variableValues: request.variables,\n});",
+      "exampleLang": "ts",
+      "source": "https://graphql.org/learn/security/",
+      "sources": [
+        "https://graphql.org/learn/performance/"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-030",
+      "topic": "security-and-dos",
+      "title": "Set transport timeouts and run timeouts, and forward aborts to resolvers",
+      "appliesTo": "public graphql 17 endpoints",
+      "severity": "should",
+      "when": "Any production GraphQL endpoint",
+      "guidance": "Transport-level protections still apply to GraphQL: HTTPS, request timeouts, rate limiting and, for HTTP caching, private or no caching for authenticated responses. Inside the process, parse limits (maxSourceLength, maxLexicalTokens) and validation limits (maxErrors) bound the request before execution; an abortSignal bounds execution and reaches resolvers through info.getAbortSignal(). Cap the batch size if you accept batched operations, and never let one operation race past the transport timeout.",
+      "avoid": "Letting a single expensive operation run past the client's timeout with no upper bound",
+      "prefer": "maxErrors plus parse limits plus an abortSignal wired to the transport timeout",
+      "checklist": [
+        "Return 400-class request errors for parse and validation failures",
+        "Set maxErrors and parser limits on every untrusted request",
+        "Wire the transport timeout to abortSignal",
+        "Rate limit by operation cost or complexity where possible"
+      ],
+      "example": "const errors = validate(schema, document, undefined, { maxErrors: 10 });\nif (errors.length > 0) return badRequest(errors.map((e) => e.toJSON()));\n\nconst result = await execute({\n  schema,\n  document,\n  contextValue,\n  abortSignal: AbortSignal.timeout(10_000),\n});",
+      "exampleLang": "ts",
+      "source": "https://graphql.org/learn/security/",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/validation/validate.ts#L72-L74",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L496-L528"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-031",
+      "topic": "v17-migration",
+      "title": "Delete or replace the helpers graphql 17 removed",
+      "appliesTo": "v16 to v17 upgrades of graphql-js projects",
+      "severity": "must",
+      "when": "Porting a v16 codebase to graphql 17",
+      "guidance": "v17 removes several v16 helpers outright: assertValidName() and isValidNameError() (use assertName()), assertValidExecutionArguments() (use assertValidSchema() and validateExecutionArgs()), getOperationRootType() (use schema.getRootType(operation)), the TypeInfo getFieldDefFn hook, and printError()/formatError() (use error.toString()/error.toJSON()). The type aliases KindEnum, TokenKindEnum and DirectiveLocationEnum are gone (use Kind, TokenKind, DirectiveLocation), getVisitFn() became getEnterLeaveForKind(), and the graphql/subscription subpath disappeared. Each of these fails at import or call time on v17, so search for them before running the upgrade.",
+      "avoid": "A stale import { formatError } from \"graphql\" or validate(schema, document, rules, options, typeInfo)",
+      "prefer": "assertName, assertValidSchema, validateExecutionArgs, schema.getRootType, getEnterLeaveForKind, error.toJSON",
+      "checklist": [
+        "Replace removed helpers with their v17 names",
+        "Drop the custom TypeInfo fifth argument from validate() calls",
+        "Replace graphql/subscription and graphql/utilities/findBreakingChanges imports",
+        "Rename KindEnum/TokenKindEnum/DirectiveLocationEnum to Kind/TokenKind/DirectiveLocation"
+      ],
+      "example": "// before\nimport { formatError, isValidNameError } from \"graphql\";\nconst root = getOperationRootType(schema, operation);\n\n// after\nimport { assertName } from \"graphql\";\nconst root = schema.getRootType(operation.operation);\nconst payload = error.toJSON();",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L853-L864",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L757-L781",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L925-L944"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-032",
+      "topic": "v17-migration",
+      "title": "Read getVariableValues() and info.variableValues as VariableValues objects",
+      "appliesTo": "v16 to v17 upgrades of graphql-js projects",
+      "severity": "must",
+      "when": "Custom execution hosts or resolvers that read coerced variables in graphql 17",
+      "guidance": "getVariableValues() no longer returns { coerced }: it returns { variableValues } where variableValues is a VariableValues object holding the source information and the coerced runtime values, and info.variableValues in resolvers follows the same model. Read result.variableValues.coerced (and info.variableValues.coerced inside resolvers) instead of destructuring `coerced` from the top level. This changed so that per-variable defaults and local fragment variables stay traceable.",
+      "avoid": "const { coerced } = getVariableValues(schema, variableDefinitions, inputs)",
+      "prefer": "const { variableValues } = getVariableValues(...); const coerced = variableValues.coerced",
+      "checklist": [
+        "Update destructuring of getVariableValues() results",
+        "Use info.variableValues.coerced inside resolvers",
+        "Re-run variable coercion tests after the change"
+      ],
+      "example": "// before\nconst { coerced } = getVariableValues(schema, variableDefinitions, inputs);\n\n// after\nconst { variableValues } = getVariableValues(schema, variableDefinitions, inputs);\nconst coerced = variableValues.coerced;",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L668-L684",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/execution/values.ts"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-033",
+      "topic": "v17-migration",
+      "title": "Move custom scalars to coerceOutputValue/coerceInputValue/coerceInputLiteral and defaults to `default`",
+      "appliesTo": "v16 to v17 upgrades of graphql-js projects",
+      "severity": "should",
+      "when": "Migrating custom scalars and programmatic default values to graphql 17",
+      "guidance": "v17 renames the scalar coercion hooks to match the specification vocabulary: serialize becomes coerceOutputValue, parseValue becomes coerceInputValue, parseLiteral becomes coerceInputLiteral, and astFromValue() becomes valueToLiteral(). The old names still work in v17 as deprecated aliases and are removed in v18. Programmatic defaults move too: `defaultValue` (an already-coerced JavaScript value) is deprecated in favour of `default: { value }` for raw input values and `default: { literal }` for GraphQL literals, which fixes cases where introspection reported the wrong default. The same rename applies to GraphQLEnumType coercion methods and to the GraphQLScalarSerializer/ValueParser/LiteralParser types.",
+      "avoid": "Configuring a new scalar with serialize/parseValue/parseLiteral and arguments with defaultValue",
+      "prefer": "coerceOutputValue/coerceInputValue/coerceInputLiteral plus default: { value | literal }",
+      "checklist": [
+        "Rename scalar hooks and keep one implementation per direction",
+        "Use `default: { value }` for raw inputs and `default: { literal }` for literals",
+        "Run validateSchema() to catch invalid defaults",
+        "Replace astFromValue() with valueToLiteral()"
+      ],
+      "example": "const Odd = new GraphQLScalarType({\n  name: \"Odd\",\n  coerceOutputValue: ensureOdd,\n  coerceInputValue: ensureOdd,\n  coerceInputLiteral: (ast) => ensureOdd(Number(ast.value)),\n});\n\nconst args = { format: { type: GraphQLString, default: { value: \"short\" } } };",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L653-L667",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/type/definition.ts#L2315-L2340",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/utilities/index.ts#L67-L89",
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L565-L597"
+      ]
+    },
+    {
+      "id": "GRAPHQL-BP-034",
+      "topic": "v17-migration",
+      "title": "Treat resolver args, coerced input objects and variable maps as null-prototype objects",
+      "appliesTo": "v16 to v17 upgrades of graphql-js projects",
+      "severity": "should",
+      "when": "Resolvers, custom scalars or helpers that inspect argument objects",
+      "guidance": "v17 keeps the null-prototype object shape all the way through the user-visible boundary: resolver argument objects, coerced input object values and the `coerced` maps inside VariableValues are null-prototype objects. Object.prototype methods are therefore absent, so args.hasOwnProperty(\"x\") or args.toString() throw a TypeError. Use Object.keys(), Object.entries(), Object.hasOwn(), `in`, or spread the object. In the same release `undefined` is treated as absence more consistently: variableValues: { x: undefined } behaves as if x were not provided, omitted variables inside input literals let field defaults apply, and unknown input-object fields with value undefined are ignored.",
+      "avoid": "args.hasOwnProperty(\"limit\") or relying on inherited Object.prototype helpers",
+      "prefer": "Object.hasOwn(args, \"limit\") or Object.keys(args)",
+      "checklist": [
+        "Replace hasOwnProperty/toString calls on args and coerced inputs",
+        "Normalize undefined variables to omitted before execution",
+        "Check tests that assert on object prototypes"
+      ],
+      "example": "if (Object.hasOwn(args, \"limit\")) {\n  applyLimit(args.limit);\n}\n\nconst entries = Object.entries(args);",
+      "exampleLang": "ts",
+      "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L683-L693",
+      "sources": [
+        "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/website/pages/upgrade-guides/v16-v17.mdx#L599-L619"
+      ]
+    }
+  ]
+}

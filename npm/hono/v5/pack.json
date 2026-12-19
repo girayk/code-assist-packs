@@ -377,6 +377,81 @@
           }
         }
       ]
+    },
+    {
+      "feature": "bearerAuthRequiresToken",
+      "kind": "call",
+      "from": "hono/bearer-auth",
+      "names": [
+        "bearerAuth"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "token",
+            "verifyToken"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "HONO-017",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L85-L87",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.test.ts#L1088-L1093",
+            "requirement": "bearerAuth() throws unless the options object provides `token` or `verifyToken`.",
+            "fix": "Pass bearerAuth({ token }) for a static token or bearerAuth({ verifyToken }) to look the token up per request."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jwkRequiresKeysOrUri",
+      "kind": "call",
+      "from": "hono/jwk",
+      "names": [
+        "jwk"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "keys",
+            "jwks_uri"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "HONO-018",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwk/jwk.ts#L70-L72",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwk/index.test.ts#L222-L227",
+            "requirement": "jwk() throws unless the options object provides `keys` or `jwks_uri`.",
+            "fix": "Pass jwk({ jwks_uri }) pointing at the issuer JWKS endpoint, or jwk({ keys: [...] }), together with the allowed `alg` list."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "verifyWithJwksRequiresKeysOrUri",
+      "kind": "call",
+      "from": "hono/jwt",
+      "names": [
+        "verifyWithJwks"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "keys",
+            "jwks_uri"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "HONO-019",
+            "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L263-L265",
+            "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwk/index.test.ts#L38-L43",
+            "requirement": "verifyWithJwks() rejects unless its options object provides `keys` or `jwks_uri`.",
+            "fix": "Pass { jwks_uri } pointing at the issuer JWKS endpoint, or { keys: [...] }, as the second argument of verifyWithJwks()."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -396,5 +471,858 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "HONO-BP-001",
+      "topic": "core",
+      "title": "Return a Response from every handler, or await next() in middleware",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You write any handler or middleware with app.get()/app.use() or defineHandler() and need the request to finish with a response.",
+      "guidance": "Hono composes the matched handlers and then checks `c.finalized`. A handler that neither returns a Response nor awaits `next()` leaves the context unfinalized, and the app throws `Context is not finalized. Did you forget to return a Response object or await next()?`, which the default error handler turns into a 500.\nReturn the value (`return c.json(...)`) instead of only calling it. In middleware, call `await next()` and return nothing, or return a Response to short-circuit. Setting `c.res = ...` finalizes the context, but middleware must still return or await `next()`.\n`next()` never throws: Hono catches handler errors and passes them to `onError`, so wrapping `next()` in try/catch/finally is not needed for error handling.",
+      "avoid": "Calling c.json(body) without return, or writing middleware that only does side effects and forgets await next().",
+      "prefer": "return c.json(body) in handlers; await next() or an early return c.json({...}, 403) in middleware.",
+      "checklist": [
+        "Every handler path returns a Response or awaits next().",
+        "Headers and status are set before the Response is created (c.header, c.status).",
+        "Middleware that rejects a request returns a Response instead of silently not calling next().",
+        "No bare c.text(...)/c.json(...) statements without return."
+      ],
+      "example": "import { Hono } from 'hono'\n\nconst app = new Hono()\n\napp.use('/api/*', async (c, next) => {\n  c.header('X-Request-Start', String(Date.now()))\n  await next() // keep the chain going\n})\n\napp.get('/api/ping', (c) => {\n  c.status(200)\n  return c.json({ pong: true }) // <- return, do not just call\n})\n\nexport default app",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/concepts/middleware",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L386-L397",
+        "https://hono.dev/docs/guides/middleware"
+      ]
+    },
+    {
+      "id": "HONO-BP-002",
+      "topic": "core",
+      "title": "Call next() exactly once per middleware",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "A middleware calls next() conditionally, in a loop, in both branches of an if/else, or after an await that already advanced the chain.",
+      "guidance": "`compose()` keeps a single dispatch index and throws `next() called multiple times` when a middleware invokes `next()` after the chain has already advanced. The error escapes as a 500 from that middleware.\nCall `next()` exactly once on every reachable path: use an early `return` after a short-circuit response, avoid calling `next()` inside `for`/`.forEach()` callbacks, and do not call it after an awaited sub-chain that already called it. The last handler in the chain must not call `next()` twice either.\nWhen the intent is \"run one of these middleware depending on a condition\", use `some()`/`every()` from `hono/combine` instead of hand-rolled next() bookkeeping.",
+      "avoid": "if (cond) await next(); ... await next(), or awaiting next() inside a loop over matched routes.",
+      "prefer": "One await next() per path, with early returns for short-circuit responses.",
+      "checklist": [
+        "Each middleware has at most one next() call on any execution path.",
+        "Early-exit branches return a Response instead of falling through to another next().",
+        "Conditional middleware uses some()/every() from hono/combine rather than manual branching.",
+        "The final handler does not call next() after returning its Response."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { every, some } from 'hono/combine'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\nconst isLocal = (c) => new URL(c.req.url).hostname === 'localhost'\n\n// One next() per path, expressed with combinators instead of nested ifs.\napp.use(\n  '/api/*',\n  some(isLocal, every(bearerAuth({ token: 'tok' }), async (c, next) => {\n    c.header('X-Checked', '1')\n    await next()\n  }))\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/middleware",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/compose.ts#L35-L38",
+        "https://hono.dev/docs/middleware/builtin/combine"
+      ]
+    },
+    {
+      "id": "HONO-BP-003",
+      "topic": "core",
+      "title": "Register middleware before the routes it protects",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You add app.use() middleware that must run for routes registered on the same Hono instance.",
+      "guidance": "Middleware runs in the order it was registered, and only the handlers that matched the request are composed. A route registered before the middleware that guards it therefore runs unguarded.\nRegister global middleware first, then path-scoped auth/validation, then the routes. `app.use('/api/*', auth)` covers every later-registered route under `/api`. `app.use('/api/*', auth)` on the parent does not add auth to a sub-app that was already mounted with `app.route()`; register shared middleware on the parent before calling `route()`, or inside the sub-app itself. `app.get('/api/secret', handler)` followed later by `app.use('/api/*', auth)` is the classic bypass.",
+      "avoid": "Defining a protected route first and appending app.use('/', auth) afterwards, or guarding only the parent while mounting an unguarded sub-app.",
+      "prefer": "All app.use() calls above the route definitions; auth registered on the parent before app.route() or inside the sub-app.",
+      "checklist": [
+        "app.use() calls appear above the route definitions in every file.",
+        "Sub-apps mounted with app.route() carry their own middleware or the parent registers it before route().",
+        "Path globs match everything the routes can receive (/api/* covers /api/a/b).",
+        "Auth middleware is verified by a test against a protected route."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\n// 1. middleware first\napp.use('/api/*', bearerAuth({ token: 'secret' }))\n\n// 2. routes after it\napp.get('/api/me', (c) => c.json({ ok: true }))\n\n// 3. sub-apps already carry their routes, so guard before mounting\nconst admin = new Hono().get('/stats', (c) => c.json({}))\napp.use('/admin/*', bearerAuth({ token: 'admin-secret' }))\napp.route('/admin', admin)\n\nexport default app",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/middleware",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L166-L177",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L316-L333",
+        "https://hono.dev/docs/concepts/middleware"
+      ]
+    },
+    {
+      "id": "HONO-BP-004",
+      "topic": "core",
+      "title": "Target Hono 5's ESM-only, Node >= 22.12 baseline and @hono/* adapters",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You set up a project, upgrade to Hono 5, or configure tsconfig/package.json for a Hono app.",
+      "guidance": "Hono 5 is published as ESM only: the CommonJS build is removed and Node.js 22.12 or later is required (`require('hono')` works there only because Node 22.12 can require ES modules).\nSet `moduleResolution` to `bundler`, `node16` or `nodenext`. The legacy `node` (`node10`) resolution cannot resolve subpaths such as `hono/cookie`, and `module: node16` reports TS1479 for `import { Hono } from 'hono'` when emitting CommonJS — use `nodenext` in that case.\nRuntime adapters left core: import from `@hono/aws-lambda`, `@hono/bun`, `@hono/cloudflare-workers`, `@hono/deno`, `@hono/lambda-edge`, `@hono/netlify`, `@hono/service-worker` and `@hono/vercel`. `hono/cloudflare-pages` has no replacement. `hono/adapter` (`env()`, `getRuntimeKey()`) stays in core.",
+      "avoid": "require('hono') on Node < 22.12, \"moduleResolution\": \"node\", or import { serveStatic } from 'hono/bun'.",
+      "prefer": "\"module\": \"esnext\" + \"moduleResolution\": \"bundler\" (or nodenext), engines.node \">=22.12.0\", adapters from @hono/*.",
+      "checklist": [
+        "package.json declares engines.node >= 22.12.0.",
+        "tsconfig uses moduleResolution bundler, node16 or nodenext.",
+        "No import from hono/bun, hono/deno, hono/aws-lambda, hono/vercel, hono/service-worker or hono/cloudflare-pages.",
+        "Adapters are installed as @hono/* packages."
+      ],
+      "example": "{\n  \"name\": \"my-hono-app\",\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=22.12.0\" },\n  \"dependencies\": {\n    \"hono\": \"5.0.3\",\n    \"@hono/node-server\": \"^1.14.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://hono.dev/docs/guides/migrating-to-v5",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L7-L11",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L112-L137",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375"
+      ]
+    },
+    {
+      "id": "HONO-BP-005",
+      "topic": "core",
+      "title": "Pass the required options to every auth middleware factory",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You configure bearerAuth(), jwk(), jwt(), basicAuth() or verifyWithJwks() for a route or a shared module.",
+      "guidance": "Auth factories validate their options synchronously when they are called, so a missing key throws at module load — or on every request when the factory is built inside a wrapper — and the route never runs.\n- `bearerAuth()` throws unless the options object provides `token` or `verifyToken`.\n- `jwk()` throws unless it provides `keys` or `jwks_uri`.\n- `jwt()` throws without `secret` and without `alg`.\n- `basicAuth()` throws unless `username`+`password` or `verifyUser` is present, and when a credential entry is not a string.\n- `verifyWithJwks()` rejects unless its options provide `keys` or `jwks_uri`.\n`jwk()` and `jwt()` also throw when `crypto.subtle.importKey` is unavailable, so they need a runtime with Web Crypto.",
+      "avoid": "bearerAuth({}), jwk({ alg: ['RS256'] }) without keys/jwks_uri, jwt({ secret }) without alg.",
+      "prefer": "bearerAuth({ token }), jwk({ jwks_uri, alg: ['RS256'] }), jwt({ secret, alg: 'HS256' }), basicAuth({ username, password }).",
+      "checklist": [
+        "bearerAuth({ token }) or bearerAuth({ verifyToken }) — never bearerAuth({}).",
+        "jwk({ jwks_uri, alg: ['RS256'] }) or jwk({ keys, alg }) — never jwk({}).",
+        "jwt({ secret, alg: 'HS256' }) with both options present.",
+        "basicAuth({ username, password }) or basicAuth({ verifyUser }).",
+        "verifyWithJwks(token, { jwks_uri, allowedAlgorithms }) supplies keys or jwks_uri."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { jwt } from 'hono/jwt'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { jwk } from 'hono/jwk'\n\nconst app = new Hono()\n\napp.use('/api/*', bearerAuth({ token: 'api-token' }))        // token or verifyToken\napp.use('/jwt/*', jwt({ secret: 's3cret', alg: 'HS256' }))   // secret + alg\napp.use('/oidc/*', jwk({ jwks_uri: IDP_JWKS_URI, alg: ['RS256'] })) // keys or jwks_uri\n\nexport default app",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/bearer-auth",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L85-L87",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwk/jwk.ts#L70-L72",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L66-L72",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/basic-auth/index.ts#L86-L93",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L263-L265"
+      ]
+    },
+    {
+      "id": "HONO-BP-006",
+      "topic": "core",
+      "title": "Declare one Env type and reuse it through Hono, factory and defineHandler",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "Handlers and middleware set or read request variables or bindings and you want typed c.get()/c.env without casts.",
+      "guidance": "Define `type Env = { Bindings: ...; Variables: ... }` once — use `type`, not `interface`, because Hono's generics require the type form — and thread it through `new Hono<Env>()`, `createFactory<Env>()` and `defineHandler<Env>()`/`defineMiddleware<Env>()`.\n`c.set(key, value)` in a middleware and `c.get(key)` in a later handler share the same Variables map only when both sides use the same Env; a middleware typed with a different Env leaves `c.get()` untyped. `c.var` returns a read-only snapshot object, and `c.get()` returns `undefined` for a key that was never set instead of throwing.\nFor Cloudflare Workers bindings prefer `c.env.BINDING`; `env(c)` from `hono/adapter` is for runtimes whose bindings live on the global scope.",
+      "avoid": "Casting c.get('user') as User everywhere, or two different Env declarations for middleware and handlers.",
+      "prefer": "One exported Env type used as new Hono<Env>(), createFactory<Env>() and defineMiddleware<Env>().",
+      "checklist": [
+        "Env is declared once with type, exported from a shared module.",
+        "The app uses new Hono<Env>() or factory.createApp().",
+        "Middleware that c.set()s uses the same Env as the handler that c.get()s.",
+        "Bindings are read from c.env, not from a module-level global."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { createFactory } from 'hono/factory'\n\ntype User = { id: string }\n\nexport type Env = {\n  Bindings: { API_TOKEN: string }\n  Variables: { user: User }\n}\n\nconst factory = createFactory<Env>()\n\nconst auth = factory.defineMiddleware(async (c, next) => {\n  c.set('user', { id: 'u_1' })\n  await next()\n})\n\nexport const app = factory.createApp()\napp.get('/me', auth, (c) => c.json({ id: c.get('user').id, token: c.env.API_TOKEN }))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/factory",
+      "sources": [
+        "https://hono.dev/docs/api/hono",
+        "https://hono.dev/docs/helpers/handler"
+      ]
+    },
+    {
+      "id": "HONO-BP-007",
+      "topic": "routing-and-rpc",
+      "title": "Chain route registrations so RPC and testClient can infer types",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You export an AppType for hc() from hono/client or call testClient(app) in tests.",
+      "guidance": "RPC types flow through the chained return value of `app.get()` / `.post()` / `.route()`, not through mutations of an existing instance. Build the app as one chain (`const routes = new Hono().get(...).post(...)`) or chain the `app.route()` calls and export `typeof routes`.\nHandlers registered with separate `app.get(...)` statements still work at runtime, but the client sees no routes. `app.route('/books', books)` merges the sub-app's schema into the parent's type, so both the sub-app and the parent chain must be chained. `defineHandler()` keeps the inferred input and response types in any file, so it composes with chaining.\nFor large apps export per-resource `AppType`s and instantiate several `hc()` clients to keep tsserver responsive.",
+      "avoid": "const app = new Hono(); app.get('/x', handler); export type AppType = typeof app — the client infers an empty route map.",
+      "prefer": "const routes = new Hono().get('/x', h).route('/books', books); export type AppType = typeof routes.",
+      "checklist": [
+        "Route methods are chained from new Hono() in files whose types are exported.",
+        "app.route() calls are chained into the value whose type is exported.",
+        "type AppType = typeof routes is exported next to default export app.",
+        "Large apps expose per-resource AppTypes to smaller clients."
+      ],
+      "example": "// routes.ts\nimport { Hono } from 'hono'\nimport { books } from './books'\n\nexport const routes = new Hono()\n  .get('/health', (c) => c.json({ ok: true }))\n  .route('/books', books)\n\nexport default routes\nexport type AppType = typeof routes\n\n// client.ts\nimport { hc } from 'hono/client'\nimport type { AppType } from './routes'\n\nconst client = hc<AppType>('http://localhost:8787')\nconst res = await client.books.$get()",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/rpc",
+      "sources": [
+        "https://hono.dev/docs/guides/best-practices",
+        "https://hono.dev/docs/helpers/testing",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L217-L250"
+      ]
+    },
+    {
+      "id": "HONO-BP-008",
+      "topic": "routing-and-rpc",
+      "title": "Do not return a .then() chain from an RPC handler",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "A handler used with hc() or testClient() returns a promise built with .then() instead of using async/await.",
+      "guidance": "Returning `promise.then((d) => c.json(d))` directly from a handler loses the response type: TypeScript cannot infer through the `.then()` chain, so the client sees `unknown` for `res.json()`.\nConvert the handler to `async` and `await` the promise, then `return c.json(d)`. If the chain cannot be avoided, annotate the `then` generic with `TypedResponse<Body, Status, 'json'>` from `hono/types` so the response type is explicit.\nThe same rule applies inside `defineHandler()`: return the value directly and let the helper convert it, rather than wrapping it in another promise combinator.",
+      "avoid": "app.get('/', (c) => Promise.resolve(data).then((d) => c.json(d))) — the client infers unknown.",
+      "prefer": "app.get('/', async (c) => { const d = await load(); return c.json(d) }).",
+      "checklist": [
+        "No handler returns a .then() chain in a route whose type is exported.",
+        "Async work uses await before c.json()/c.text().",
+        "Any unavoidable .then() carries an explicit TypedResponse annotation.",
+        "res.json() on the client side is typed, not unknown."
+      ],
+      "example": "import { Hono } from 'hono'\nimport type { TypedResponse } from 'hono/types'\n\n// Bad: response type is lost\nconst bad = new Hono().get('/', (c) =>\n  Promise.resolve({ hello: 'world' }).then((d) => c.json(d))\n)\n\n// Good: async/await keeps the inferred type\nconst good = new Hono().get('/', async (c) => {\n  const d = await Promise.resolve({ hello: 'world' })\n  return c.json(d)\n})\n\n// Also valid: annotate then()\nconst annotated = new Hono().get('/', (c) =>\n  Promise.resolve({ hello: 'world' }).then<TypedResponse<{ hello: string }, 200, 'json'>>(\n    (d) => c.json(d, 200)\n  )\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/rpc",
+      "sources": [
+        "https://hono.dev/docs/helpers/handler"
+      ]
+    },
+    {
+      "id": "HONO-BP-009",
+      "topic": "routing-and-rpc",
+      "title": "Split a growing app into per-resource sub-apps mounted with app.route()",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "A single index file grows past a few routes, or several features share middleware and error handling.",
+      "guidance": "Give each resource its own `Hono` instance and mount it with `app.route('/prefix', subApp)`. `app.route()` copies the sub-app's route table into the parent (merging base paths) at call time, so register every sub-app route before calling `route()`; routes added to the sub-app afterwards are not picked up.\nA sub-app's `onError` takes priority for its routes (the parent handler wraps it), while `app.notFound()` is only used by the top-level app — a sub-app's notFound handler is ignored. `app.route()` expects a Hono instance; unrelated request handlers belong in `mount()` from `hono/mount`, registered with `app.all('/prefix/*', mount(handler))` because `app.mount()` was removed in v5.",
+      "avoid": "Adding routes to a sub-app after app.route() already copied them, or passing a non-Hono handler to app.route().",
+      "prefer": "One Hono instance per resource file; all routes registered before app.route(); mount() for foreign handlers.",
+      "checklist": [
+        "One Hono instance per resource file, exported as default.",
+        "All sub-app routes are registered before the parent calls app.route().",
+        "notFound() is defined once, on the top-level app.",
+        "Non-Hono request handlers are wrapped with mount() from hono/mount."
+      ],
+      "example": "// authors.ts\nimport { Hono } from 'hono'\nconst authors = new Hono()\n  .get('/', (c) => c.json([]))\n  .get('/:id', (c) => c.json({ id: c.req.param('id') }))\nexport default authors\n\n// index.ts\nimport { Hono } from 'hono'\nimport { mount } from 'hono/mount'\nimport authors from './authors'\n\nconst app = new Hono()\napp.route('/authors', authors)                     // Hono sub-app\napp.all('/legacy/*', mount(otherFramework.handle))  // foreign handler\napp.notFound((c) => c.text('Not Found', 404))       // top-level only\nexport default app",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/best-practices",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L217-L250",
+        "https://hono.dev/docs/api/hono",
+        "https://hono.dev/docs/middleware/builtin/mount"
+      ]
+    },
+    {
+      "id": "HONO-BP-010",
+      "topic": "routing-and-rpc",
+      "title": "Keep the default SmartRouter unless a runtime or pattern needs another router",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "You consider passing new Hono({ router }), or your route table forces the SmartRouter to fall back.",
+      "guidance": "The default is `SmartRouter({ routers: [RegExpRouter, TrieRouter] })`: RegExpRouter compiles all routes into one regular expression and is fastest at match time, but it cannot register every pattern, so SmartRouter falls back to TrieRouter when registration fails.\nRegistering `/x*/y` together with `/x/*` makes RegExpRouter throw `UnsupportedPathError` and silently switches the whole app to the slower router. In v5 an optional parameter right after a wildcard (`/files/*/:name?`) is no longer supported, and a `*` in the middle of a segment (`/x*y`) is not a wildcard.\nOn per-request cold-start runtimes consider LinearRouter (fast registration); PatternRouter minimizes bundle size. Set `strict: false` when `/hello` and `/hello/` should match the same route.",
+      "avoid": "Assuming RegExpRouter is active while registering ambiguous wildcard patterns, or hard-coding a router without benchmarking.",
+      "prefer": "Default SmartRouter; new Hono({ router: new RegExpRouter() }) only after confirming every pattern registers.",
+      "checklist": [
+        "No /x*/y pattern registered alongside /x/* in the same app.",
+        "Optional parameters do not follow a wildcard segment.",
+        "A router override is justified by a measured workload (cold start vs match time).",
+        "strict: false is set deliberately when trailing slashes should be equivalent."
+      ],
+      "example": "import { Hono } from 'hono'\n\n// Default: SmartRouter([RegExpRouter, TrieRouter]) — keep it unless measured\nconst app = new Hono()\n\n// Optional trailing-slash equivalence requires strict: false\nconst lenient = new Hono({ strict: false })\n\n// Cold-start runtimes (app rebuilt per request) may prefer LinearRouter\nimport { LinearRouter } from 'hono/router/linear-router'\nconst edge = new Hono({ router: new LinearRouter() })",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/concepts/routers",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono.ts#L26-L33",
+        "https://hono.dev/docs/api/hono",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L80-L94"
+      ]
+    },
+    {
+      "id": "HONO-BP-011",
+      "topic": "routing-and-rpc",
+      "title": "Define GET routes for HEAD requests instead of a dedicated HEAD handler",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You need HEAD support, or you are about to write app.head() or app.on('HEAD', ...) logic.",
+      "guidance": "Hono converts a HEAD request into a GET dispatch and returns the same status and headers with a null body, before route matching runs. A handler registered for HEAD is therefore never called for HEAD requests.\nWrite `app.get()` handlers and, when HEAD must skip expensive work, detect `c.req.method === 'HEAD'` in middleware and replace the response body (for example `c.res = new Response(null, c.res)`). `app.head()` was removed from the instance API in v4 (use `app.on('HEAD', ...)` only if a method other than GET must handle it), and body-processing middleware such as compression already skips HEAD.\nTest both GET and HEAD in the same suite and assert that the headers match and the HEAD body is null.",
+      "avoid": "app.head('/api/users', handler) or app.on('HEAD', path, handler) expecting separate HEAD behaviour.",
+      "prefer": "app.get(...) handlers; HEAD-specific header logic in middleware that inspects c.req.method.",
+      "checklist": [
+        "No app.head() calls; HEAD is served by the GET route.",
+        "HEAD responses return the GET status and headers with a null body.",
+        "Middleware that adds headers for HEAD does not regenerate the body.",
+        "Tests cover both GET and HEAD for public endpoints."
+      ],
+      "example": "import { Hono } from 'hono'\n\nconst app = new Hono()\n\napp.get('/api/users', (c) => {\n  c.header('X-Total-Count', '2')\n  return c.json([{ id: '1' }, { id: '2' }])\n})\n\n// HEAD /api/users returns the same headers, status 200, null body.\napp.use('/api/users', async (c, next) => {\n  await next()\n  if (c.req.method === 'HEAD') {\n    c.res = new Response(null, c.res)\n  }\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/best-practices",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L347-L351",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L201-L201"
+      ]
+    },
+    {
+      "id": "HONO-BP-012",
+      "topic": "middleware-and-context",
+      "title": "Store per-request state with c.set()/c.get(), never in module scope",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "Middleware needs to hand a value (user, db client, request id) to later middleware or the handler.",
+      "guidance": "A Context is created per request and discarded when the response is returned, so `c.set(key, value)` / `c.get(key)` and `c.var.key` are the isolation boundary. Module-level `let` variables are shared between concurrent requests in the same isolate and leak data between users.\nType the keys through the `Variables` half of your Env so `c.get('user')` is typed; an untyped `c.get` is `unknown`. `c.var` returns a read-only snapshot object, not a live reference, and `c.set` after the response is finalized cannot change the response.\n`c.get` returns `undefined` for a key that was never set instead of throwing, so check the value before using it. Values survive into the handler because middleware and handler share one Context for the request.",
+      "avoid": "let currentUser at module scope; request.user = ...; or casting untyped c.get() results everywhere.",
+      "prefer": "c.set('user', user) in middleware, typed c.get('user') in the handler, Env Variables declared once.",
+      "checklist": [
+        "No module-level mutable state carries request data.",
+        "Keys set with c.set() exist in the Env Variables type.",
+        "Handlers treat c.get() results as possibly undefined.",
+        "c.var is used read-only, never mutated."
+      ],
+      "example": "import { Hono } from 'hono'\n\ntype Env = { Variables: { requestId: string; user: { id: string } } }\nconst app = new Hono<Env>()\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n})\n\napp.get('/me', (c) => {\n  const user = c.get('user')            // { id: string } | undefined\n  if (!user) return c.json({ error: 'unauthorized' }, 401)\n  return c.json({ id: user.id, rid: c.var.requestId })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/api/context",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/context.ts#L612-L624",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/context.ts#L662-L672"
+      ]
+    },
+    {
+      "id": "HONO-BP-013",
+      "topic": "middleware-and-context",
+      "title": "Build middleware from request data inside a wrapper, not at module scope",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "Middleware options depend on c.env bindings, or the factory throws when an option is missing.",
+      "guidance": "Factories such as `jwt({ secret, alg })` validate their options when they are called. Calling them at module scope cannot read `c.env` (no Context exists yet), and calling them with `process.env` freezes configuration at import time, which breaks on runtimes where configuration arrives per request (Cloudflare Workers bindings).\nWrap the factory in a request-time middleware: `app.use('/auth/*', (c, next) => jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })(c, next))`. Return the inner middleware's result so an early 401 response is honoured, and keep the wrapper an arrow function.\nIf the factory is re-created per request, make sure the validation cost is acceptable or memoize the created middleware per secret value.",
+      "avoid": "app.use('/auth/*', jwt({ secret: process.env.JWT_SECRET, alg: 'HS256' })) in a multi-runtime app.",
+      "prefer": "app.use('/auth/*', (c, next) => jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })(c, next)).",
+      "checklist": [
+        "No middleware factory is called with process.env inside a route registration.",
+        "Wrappers return the inner middleware result (c, next) so errors and early responses propagate.",
+        "Per-request factories are memoized when option construction is expensive.",
+        "Secrets come from c.env bindings, not from import-time constants."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { jwt } from 'hono/jwt'\n\ntype Env = { Bindings: { JWT_SECRET: string } }\nconst app = new Hono<Env>()\n\napp.use('/auth/*', (c, next) =>\n  jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })(c, next)\n)\n\napp.get('/auth/page', (c) => c.text('authorized'))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/jwt",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L66-L72",
+        "https://hono.dev/docs/api/hono"
+      ]
+    },
+    {
+      "id": "HONO-BP-014",
+      "topic": "middleware-and-context",
+      "title": "Use hono/context-storage only inside the request chain and guard getContext()",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "A helper deep in the call stack needs the Context without threading it through parameters (logger, ORM, telemetry).",
+      "guidance": "`contextStorage()` runs the rest of the chain inside an AsyncLocalStorage scope, so `getContext()` works only for code that executes after the middleware and before the response is finalized. `getContext()` throws `Context is not available` when called outside that scope (module init, timers that outlive the request, another async context), so prefer `tryGetContext()` when absence is possible.\nRegister the middleware before the routes that rely on it. Background work scheduled with `c.executionCtx.waitUntil()` keeps the store only while the callback stays inside the run scope. The middleware needs a runtime with `node:async_hooks` support, so avoid it in edge runtimes that do not provide AsyncLocalStorage.",
+      "avoid": "Calling getContext() at module scope or inside setTimeout/setInterval that outlives the request.",
+      "prefer": "app.use(contextStorage()) above the routes; tryGetContext() in helpers that can run outside a request.",
+      "checklist": [
+        "contextStorage() is registered before the routes that use getContext().",
+        "Helpers use tryGetContext() when they may run outside a request.",
+        "No getContext() call happens during module initialization.",
+        "The target runtime provides AsyncLocalStorage."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { contextStorage, tryGetContext, getContext } from 'hono/context-storage'\n\nconst app = new Hono()\napp.use(contextStorage())\n\nconst requestId = () => tryGetContext()?.get('requestId') ?? 'n/a'\nconst mustHaveContext = () => getContext().var.requestId // throws outside the chain\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n  c.header('X-Request-Id', requestId())\n})\n\napp.get('/', (c) => c.json({ rid: mustHaveContext() }))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/context-storage",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/context-storage/index.ts#L43-L59"
+      ]
+    },
+    {
+      "id": "HONO-BP-015",
+      "topic": "middleware-and-context",
+      "title": "Use defineMiddleware()/defineHandler() instead of the deprecated createMiddleware()/createHandlers()",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "You define a reusable middleware or handler in a separate file, or still call factory.createMiddleware()/factory.createHandlers().",
+      "guidance": "In Hono 5 the factory helpers were renamed: `createMiddleware()` becomes `defineMiddleware()` from `hono/handler`, and `factory.createMiddleware()` becomes `factory.defineMiddleware()`; `factory.createHandlers(...handlers)` is replaced by a single `defineHandler(...middleware, handler)` passed to the route.\n`defineHandler()` converts the returned object/string into a Response, passes validated input as the second argument, and accepts middleware before the handler so the middleware's Env flows into the handler and `c.get()` is typed.\nKeep one route's auth next to its handler with `defineHandler(auth, handler)`; middleware shared by many routes still belongs in `app.use()`. `defineHandler` returns a function that can be passed to `app.get()` or `factory.defineHandler()`.",
+      "avoid": "createMiddleware(...) and factory.createHandlers(...) from the v4 API.",
+      "prefer": "defineMiddleware() / factory.defineMiddleware() and defineHandler(middleware?, ...handlers) from hono/handler.",
+      "checklist": [
+        "No createMiddleware()/createHandlers() calls remain.",
+        "Reusable middleware uses defineMiddleware() (or factory.defineMiddleware()).",
+        "Single-route auth is passed as middleware to defineHandler() rather than app.use().",
+        "Handlers converted with defineHandler() return plain objects where possible."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { defineHandler, defineMiddleware } from 'hono/handler'\n\ntype Env = { Variables: { user: { id: string } } }\n\nconst auth = defineMiddleware<Env>(async (c, next) => {\n  c.set('user', { id: 'u_1' })\n  await next()\n})\n\nconst app = new Hono()\n\n// middleware runs first and its Env flows into the handler\napp.get(\n  '/me',\n  defineHandler(auth, (c) => ({ id: c.get('user').id }))\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/factory",
+      "sources": [
+        "https://hono.dev/docs/helpers/handler",
+        "https://hono.dev/docs/guides/best-practices"
+      ]
+    },
+    {
+      "id": "HONO-BP-016",
+      "topic": "middleware-and-context",
+      "title": "Compose conditional middleware with some() and every() from hono/combine",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "Several middleware apply depending on OR (some) or AND (every) conditions, or you wrap a Condition helper.",
+      "guidance": "`every(...)` runs its middlewares in sequence and `some(...)` stops at the first one that produces a response, which expresses branching without hand-written `next()` bookkeeping.\nA `Condition` (a function returning a boolean) is accepted alongside normal middleware: in `every()`, a Condition returning `false` throws `Unmet condition`, which surfaces as a 500 unless `onError` maps it; in `some()`, a `true` verdict continues the chain.\nKeep the order meaningful: `every(bearerAuth({ token }), rateLimit())` authenticates before rate limiting. `every()` restores `c.req.routeIndex` for each inner middleware, so do not nest `some()`/`every()` around middleware that depends on being the only entry for that index.",
+      "avoid": "Nested if/else chains that each call next(), or a Condition that throws instead of returning false.",
+      "prefer": "some(condA, mwA, condB, mwB) and every(mw1, mw2) with handlers that return a Response.",
+      "checklist": [
+        "Conditional middleware is expressed with some()/every() rather than manual next() calls.",
+        "Conditions return booleans and do not throw.",
+        "Order inside every() reflects real dependencies (auth before rate limit).",
+        "onError handles the \"Unmet condition\" error when every() may reject."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { every, some } from 'hono/combine'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\nconst isLocalhost = (c: Context) => new URL(c.req.url).hostname === 'localhost'\nconst isAdminPath = (c: Context) => c.req.path.startsWith('/admin')\n\napp.use(\n  '/admin/*',\n  every(\n    (c) => isAdminPath(c),                       // Condition: false -> \"Unmet condition\"\n    bearerAuth({ token: 'admin-token' })\n  )\n)\n\napp.use('/', some(isLocalhost, bearerAuth({ token: 'api-token' })))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/combine",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/combine/index.ts#L103-L130"
+      ]
+    },
+    {
+      "id": "HONO-BP-017",
+      "topic": "validation-and-types",
+      "title": "Validate every request target before the handler runs",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "A handler reads params, query, headers, cookies or a body that comes from the client.",
+      "guidance": "Validate at the route boundary and consume the validated value, never the raw request.\n`defineHandler({ param, query, header, cookie, form, json }, handler)` accepts Standard Schema objects (Zod, Valibot) or functions and passes the parsed values as the handler's second argument (also available as `c.req.valid(target)`). The `validator('json', (value, c) => ...)` middleware does the same for a single target.\nA failed schema produces `400 Bad Request` with per-slot issues before the handler runs, and the input values are not echoed back. A failing `response` schema produces 500 with a generic body.\n`body` in `defineHandler()` reads JSON or form according to Content-Type, so a form can be posted cross-site — pair it with `csrf()`. Validation also gives the RPC client the request payload type.",
+      "avoid": "Reading c.req.json()/c.req.param() directly in the handler and casting the result.",
+      "prefer": "defineHandler({ param, query, json }, handler) or validator() middleware per target.",
+      "checklist": [
+        "Each request target is validated before it is used.",
+        "Handlers read the validated values (second argument or c.req.valid()), not the raw body.",
+        "Failure responses are 400 with issues that do not leak the submitted values.",
+        "Form/body validation is paired with csrf() on cookie-authenticated routes."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { defineHandler } from 'hono/handler'\nimport * as z from 'zod'\n\nconst app = new Hono()\n\napp.post(\n  '/users/:id',\n  defineHandler({\n    param: z.object({ id: z.string() }),\n    query: z.object({ page: z.coerce.number() }),\n    json: z.object({ name: z.string() }),\n  })((c, { param, query, json }) => {\n    // typed, already validated\n    return { id: param.id, page: query.page, name: json.name }\n  })\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/handler",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/handler/define-handler.ts#L379-L405",
+        "https://hono.dev/docs/guides/validation",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L184"
+      ]
+    },
+    {
+      "id": "HONO-BP-018",
+      "topic": "validation-and-types",
+      "title": "Send a matching Content-Type or json/form validation sees an empty object",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You validate json or form, or you call app.request() in a test with a JSON string body.",
+      "guidance": "The validator reads the body only when the request's `Content-Type` matches the target: `application/json` (or `+json`) for `json`, `multipart/form-data` or `application/x-www-form-urlencoded` for `form`. Without the header the value passed to the callback is `{}`, so validation either fails for reasons that look like a schema bug or passes with empty data.\nIn tests, add `headers: { 'Content-Type': 'application/json' }` whenever you pass `body: JSON.stringify(...)`. A `FormData` body sets its own multipart boundary.\nA comma-separated Content-Type header is rejected with 400 `Invalid Content-Type`, and malformed JSON yields 400 `Malformed JSON in request body`.",
+      "avoid": "app.request('/x', { method: 'POST', body: JSON.stringify({...}) }) with no Content-Type header.",
+      "prefer": "app.request('/x', { method: 'POST', body: JSON.stringify({...}), headers: { 'Content-Type': 'application/json' } }).",
+      "checklist": [
+        "Every test that posts a JSON string sets Content-Type: application/json.",
+        "Client code that calls a json-validated endpoint sends the header.",
+        "Form submissions rely on FormData or an explicit urlencoded/multipart header.",
+        "Invalid Content-Type and malformed JSON are covered by tests."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { validator } from 'hono/validator'\n\nconst app = new Hono()\napp.post('/testing', validator('json', (value) => value), (c) => c.json(c.req.valid('json')))\n\n// ❌ no Content-Type: validation sees {}\nawait app.request('/testing', { method: 'POST', body: JSON.stringify({ k: 'v' }) })\n\n// ✅ Content-Type matches the json target\nawait app.request('/testing', {\n  method: 'POST',\n  body: JSON.stringify({ k: 'v' }),\n  headers: { 'Content-Type': 'application/json' },\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/validation",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L55-L80"
+      ]
+    },
+    {
+      "id": "HONO-BP-019",
+      "topic": "validation-and-types",
+      "title": "Use lowercase header names as keys when validating headers",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You validate the header target with validator() or defineHandler({ header }) and read an entry from it.",
+      "guidance": "The header target is a plain object built from the request headers whose keys are lowercase. Reading `value['Idempotency-Key']` always yields `undefined`, so a validator that requires it rejects every request with 400, while `value['idempotency-key']` works.\nUse the lowercase spelling for both the schema/field lookup and the `c.req.valid('header')` access — Zod object keys are case-sensitive too. When a header value must be checked imperatively, `c.req.header('Idempotency-Key')` is case-insensitive and is a safe alternative inside the callback.\n`c.req.header()` without an argument returns the same lowercased record, so any lookup on it must also be lowercase.",
+      "avoid": "value['Idempotency-Key'], value['Authorization'], or z.object({ 'X-Api-Key': ... }) on the header target.",
+      "prefer": "value['idempotency-key'], value['authorization'], or c.req.header('Idempotency-Key').",
+      "checklist": [
+        "All keys used against the validated header object are lowercase.",
+        "Header schemas declare lowercase property names.",
+        "Tests send the canonical header casing and still pass validation.",
+        "Imperative header reads use c.req.header(name), which is case-insensitive."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { validator } from 'hono/validator'\n\nconst app = new Hono()\n\napp.post(\n  '/api',\n  validator('header', (value, c) => {\n    // ❌ value['Idempotency-Key'] is always undefined\n    const idempotencyKey = value['idempotency-key'] // ✅ lowercase\n    if (!idempotencyKey) return c.text('Idempotency-Key is required', 400)\n    return { idempotencyKey }\n  }),\n  (c) => {\n    const { idempotencyKey } = c.req.valid('header')\n    return c.json({ idempotencyKey })\n  }\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/validation",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L89-L90",
+        "https://hono.dev/docs/api/request"
+      ]
+    },
+    {
+      "id": "HONO-BP-020",
+      "topic": "validation-and-types",
+      "title": "Type the unknown returned by c.req.json() in v5, or read validated data instead",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "A handler calls await c.req.json() directly instead of using a validator.",
+      "guidance": "In Hono 5 `c.req.json()` returns `Promise<unknown>` rather than `Promise<any>`, so property access needs narrowing. Either pass the expected type (`await c.req.json<{ title: string }>()`) or, preferably, validate with a schema and read `c.req.valid('json')`, which keeps the runtime check and the type together.\n`c.req.query()` and `c.req.queries()` without a key now include `undefined` values, so destructuring yields `string | undefined` and missing keys must be handled explicitly.\n`c.req.parseBody()` parses form data only — it does not parse JSON, text or ArrayBuffer. The body is cached as a single source, so repeated reads (`c.req.json()` twice) return the same object and `cloneRawRequest()` can rebuild the request from the cache.",
+      "avoid": "const body = await c.req.json(); body.title — body is unknown in v5.",
+      "prefer": "await c.req.json<Payload>() plus a runtime check, or c.req.valid('json') after validation.",
+      "checklist": [
+        "c.req.json() results are typed explicitly or narrowed before use.",
+        "Query values are treated as possibly undefined.",
+        "parseBody() is used only for form data; JSON uses json().",
+        "The raw body is not read twice through different methods."
+      ],
+      "example": "const app = new Hono()\n\napp.post('/typed', async (c) => {\n  const body = await c.req.json<{ title: string }>() // explicit type\n  return c.json({ title: body.title })\n})\n\napp.get('/search', (c) => {\n  const { q } = c.req.query() // q: string | undefined in v5\n  return c.json({ q: q ?? null })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/validation",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L45-L67",
+        "https://hono.dev/docs/api/request"
+      ]
+    },
+    {
+      "id": "HONO-BP-021",
+      "topic": "validation-and-types",
+      "title": "Declare a response schema for public endpoints and return c.json() when the status must be typed",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "The endpoint is consumed by the RPC client or another team and its response shape or status matters.",
+      "guidance": "Adding `response: Schema` to `defineHandler()` validates and transforms the handler's return value: extra fields are stripped, and a value that does not match produces `500 Internal Server Error` with a generic body (details stay in `err.cause.issues`, never in the response).\nA handler configured with `response` may return only schema-compatible values or a non-JSON Response such as `c.redirect()`.\nWhen the status code must appear in the RPC client's type union, return `c.json(body, 200)` / `c.json(err, 404)` explicitly — a status set with `c.status()` is not carried into the types. Keep one schema as the source of truth for the client's inferred response type instead of redeclaring an interface.",
+      "avoid": "Returning unchecked database rows from a public endpoint, or setting the status only via c.status() when RPC consumers switch on it.",
+      "prefer": "defineHandler({ param, response }) with c.json(value, 200) / c.json(value, 404) returns.",
+      "checklist": [
+        "Public endpoints declare a response schema.",
+        "Status codes that clients branch on are passed to c.json(), not only to c.status().",
+        "Response schema failures are monitored through err.cause.issues in onError.",
+        "Client types are derived from the schema, not hand-written interfaces."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { defineHandler } from 'hono/handler'\nimport * as z from 'zod'\n\nconst app = new Hono()\nconst Book = z.object({ id: z.string(), title: z.string() })\n\napp.get(\n  '/books/:id',\n  defineHandler({\n    param: z.object({ id: z.string() }),\n    response: Book,\n  })(async (c, { param }) => {\n    const book = await db.books.find(param.id)\n    if (!book) return c.json({ error: 'not found' }, 404) // status enters the type\n    return book // extra fields are stripped by Book\n  })\n)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/handler",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/handler/define-handler.ts#L394-L406",
+        "https://hono.dev/docs/guides/rpc"
+      ]
+    },
+    {
+      "id": "HONO-BP-022",
+      "topic": "error-handling-and-security",
+      "title": "Throw HTTPException for expected failures and map errors once in app.onError",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "Middleware or a handler rejects a request (401/403/404/422), or an unexpected error must not leak internals.",
+      "guidance": "Throw `new HTTPException(status, { message, res, cause })` for expected failures. The default error handler converts it into a Response with that status (default 500) and message; `{ res }` lets you supply a fully custom Response, which is what the auth and CSRF middleware do.\nRegister a single `app.onError((err, c) => ...)` to log and shape uncaught errors; a sub-app's `onError` takes priority for its routes.\nIn Hono 5 a non-Error value thrown from a handler (string, plain object) is wrapped in an Error with the original value as `err.cause` — and a thrown string also becomes `err.message` — then routed to `onError` instead of escaping `app.fetch()`.\n`onError` must return a Response.",
+      "avoid": "Returning ad-hoc error objects from each handler, or letting uncaught errors reach the runtime with stack traces.",
+      "prefer": "throw new HTTPException(401, { message }) plus one app.onError() that logs err and maps known cases.",
+      "checklist": [
+        "Expected failures throw HTTPException with the right status.",
+        "A single app.onError() logs the error and returns a Response.",
+        "Custom error responses do not leak stack traces or validation input.",
+        "Non-Error throws are understood to arrive as Error with err.cause."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { HTTPException } from 'hono/http-exception'\n\nconst app = new Hono()\n\napp.get('/books/:id', (c) => {\n  if (c.req.param('id') === '0') {\n    throw new HTTPException(404, { message: 'Book not found' })\n  }\n  return c.json({ id: c.req.param('id') })\n})\n\napp.onError((err, c) => {\n  if (err instanceof HTTPException) {\n    return err.getResponse()\n  }\n  console.error(err)\n  return c.text('Internal Server Error', 500)\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/api/exception",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/http-exception.ts#L46-L77",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L25-L27",
+        "https://hono.dev/docs/api/hono"
+      ]
+    },
+    {
+      "id": "HONO-BP-023",
+      "topic": "error-handling-and-security",
+      "title": "Guard whole route groups with auth middleware and add csrf() to cookie-authenticated mutations",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "Routes mutate state or require a session, and a browser can send credentialed requests to them.",
+      "guidance": "Register `app.use('/admin/*', bearerAuth({ token }))` (or jwt/jwk/basicAuth) before the routes so every method under the prefix is guarded; a per-route middleware is easily missed when a route is added later.\nFor cookie/session-authenticated forms add `csrf()`: it rejects unsafe methods (anything other than GET/HEAD/OPTIONS) whose content type is form-like and whose `Sec-Fetch-Site`/`Origin` are neither same-origin nor allowed, with a 403 `Forbidden`. A missing `Sec-Fetch-Site` and a missing `Origin` both count as denied, so non-browser clients that post forms must send a matching `Origin`.\n`jwk()`/`jwt()` treat an Authorization header that is not exactly two space-separated parts as `invalid credentials structure` and reject with 401. `bearerAuth()` returns 400 for a token that does not match `[A-Za-z0-9._~+/-]+=*`.",
+      "avoid": "Per-route auth that misses new routes, csrf() only on some forms, or protecting a static root by path prefix alone.",
+      "prefer": "app.use() auth per prefix + csrf() on mutating cookie-authenticated routes + a test per protected route.",
+      "checklist": [
+        "Auth middleware is registered per route group, not per individual mutation.",
+        "csrf() is applied to form-posting routes that rely on cookies.",
+        "Non-browser clients send an Origin header that matches the allowed list.",
+        "A test asserts an unauthenticated request to each protected prefix is rejected."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { csrf } from 'hono/csrf'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\napp.use('/admin/*', bearerAuth({ token: 'admin-token' }))\napp.use('/forms/*', csrf({ origin: [APP_ORIGIN] }))\n\napp.post('/admin/items', (c) => c.json({ created: true }, 201))\napp.post('/forms/submit', (c) => c.json({ ok: true }))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/csrf",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/csrf/index.ts#L94-L147",
+        "https://hono.dev/docs/middleware/builtin/bearer-auth",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L146-L150"
+      ]
+    },
+    {
+      "id": "HONO-BP-024",
+      "topic": "error-handling-and-security",
+      "title": "Always pass an explicit algorithm allowlist when verifying JWKs",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You use jwk({ jwks_uri }) or verifyWithJwks() to verify tokens issued by an identity provider.",
+      "guidance": "Both paths require an allowlist (`alg` for the middleware, `allowedAlgorithms` for `verifyWithJwks()`) and reject symmetric algorithms (HS256/HS384/HS512) to prevent algorithm-confusion attacks: `verifyWithJwks()` throws `JwtSymmetricAlgorithmNotAllowed` for a symmetric header and `JwtAlgorithmNotAllowed` when the header algorithm is outside the allowlist.\nThe token header must carry a `kid` that selects the key; a missing `kid` fails with `JwtHeaderRequiresKid` and an unknown `kid` with `JwtTokenInvalid`. A matched JWK whose own `alg` differs from the header fails with `JwtAlgorithmMismatch`.\n`jwk()` additionally rejects credentials whose scheme is not exactly `Bearer <token>`, and by default validates `nbf`, `exp` and `iat`. Set `verification: { iss, aud, typ }` to pin issuer/audience and reject tokens of the wrong type. Prefer narrow lists such as `['RS256']` over every asymmetric algorithm.",
+      "avoid": "jwk({ jwks_uri }) without alg, allowedAlgorithms listing all algorithms, or skipping iss/aud checks on third-party tokens.",
+      "prefer": "jwk({ jwks_uri, alg: ['RS256'], verification: { iss, aud } }) and verifyWithJwks(token, { jwks_uri, allowedAlgorithms: ['RS256'] }).",
+      "checklist": [
+        "alg / allowedAlgorithms is a short list of expected asymmetric algorithms.",
+        "Issuer and audience are verified for third-party tokens.",
+        "Tokens are expected to carry a kid header.",
+        "The test suite covers a token with a disallowed alg and one with a mismatched kid."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { jwk } from 'hono/jwk'\nimport { verifyWithJwks } from 'hono/jwt'\n\nconst app = new Hono()\n\napp.use(\n  '/auth/*',\n  jwk({\n    jwks_uri: (c) => `${c.env.AUTH_ORIGIN}/.well-known/jwks.json`,\n    alg: ['RS256'],\n    verification: { iss: c.env.AUTH_ISSUER, aud: 'my-api' },\n  })\n)\n\n// Outside middleware: same contract, explicit allowlist\nconst payload = await verifyWithJwks(token, {\n  jwks_uri: `${AUTH_ORIGIN}/.well-known/jwks.json`,\n  allowedAlgorithms: ['RS256'],\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/jwk",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/jwt/jwt.ts#L216-L245",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwk/jwk.ts#L78-L98"
+      ]
+    },
+    {
+      "id": "HONO-BP-025",
+      "topic": "error-handling-and-security",
+      "title": "Set cookie flags explicitly; serialize() throws on violated prefix and partitioned rules",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You set or delete cookies with hono/cookie, or serialize a Set-Cookie header yourself.",
+      "guidance": "`serialize()` / `setCookie()` throw instead of emitting a broken header: a name starting with `__Secure-` requires `secure: true`; `__Host-` requires `secure: true`, `path: '/'` and no `domain`; `partitioned: true` requires `secure: true`; `maxAge` must not exceed 400 days (34560000 seconds) and `expires` must not be more than 400 days in the future; `domain`, `path`, `sameSite` and `priority` must not contain `;`, `\\r` or `\\n`.\nSet `httpOnly: true` for session cookies, `sameSite: 'lax'` or `'strict'` by default, and `secure: true` everywhere in production. `setCookie` appends a Set-Cookie header so multiple cookies in one response all survive; `deleteCookie` re-sets the cookie with `maxAge: 0`.\nIn Hono 5 signed cookies (`setSignedCookie`, `getSignedCookie`, `serializeSigned`, `parseSigned`) include the cookie name in the signature, so cookies signed by v4 fail verification and users must be re-issued a cookie.",
+      "avoid": "setCookie(c, 'session', id, { partitioned: true }) without secure, or relying on sameSite defaults for session cookies.",
+      "prefer": "setCookie(c, 'session', id, { httpOnly: true, secure: true, sameSite: 'lax', path: '/' }).",
+      "checklist": [
+        "Session cookies set httpOnly, secure and an explicit sameSite.",
+        "Prefix cookies (__Host-, __Secure-) satisfy their attribute requirements.",
+        "maxAge/expires stay within 400 days.",
+        "Signed cookies re-issued after the v5 upgrade."
+      ],
+      "example": "import { setCookie, getCookie } from 'hono/cookie'\n\napp.post('/login', (c) => {\n  setCookie(c, 'session', 'abc123', {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax',\n    path: '/',\n    maxAge: 60 * 60 * 24, // <= 400 days\n  })\n  return c.json({ ok: true })\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L184-L267",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/cookie/index.ts#L99-L103",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/cookie/index.ts#L130-L140",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L96-L98"
+      ]
+    },
+    {
+      "id": "HONO-BP-026",
+      "topic": "error-handling-and-security",
+      "title": "Bound request size and handler duration with bodyLimit() and timeout()",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "An endpoint accepts uploads or large bodies, or calls slow upstream services.",
+      "guidance": "`bodyLimit({ maxSize, onError })` rejects bodies larger than `maxSize` bytes with 413 before the handler reads them. It trusts `Content-Length` when no `Transfer-Encoding` is present; otherwise it reads the body up front (buffering at most `maxSize`) so a chunked body cannot outrun the check. Supply `onError` to shape the response, otherwise a 413 `Payload Too Large` Response is thrown. Requests without a body (GET/HEAD) pass straight through.\n`timeout(duration, exception)` races `next()` against a timer and rejects with the `HTTPException` produced by `exception` (504 by default). The handler keeps running after the timeout, so it is a response deadline, not cancellation — do not rely on it to stop background work. Rate limiting and WAF rules remain platform concerns.",
+      "avoid": "Upload endpoints with no maxSize, or timeout() used as if it cancelled the handler's fetch/DB work.",
+      "prefer": "bodyLimit({ maxSize: 1024 * 1024, onError }) on upload routes and timeout(5000) on slow upstream routes.",
+      "checklist": [
+        "Routes that read a body declare a maxSize.",
+        "A custom onError returns a 413 with a clear message.",
+        "timeout() routes tolerate the handler continuing after the deadline.",
+        "Timeouts and limits are covered by tests (oversized body, slow upstream)."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { bodyLimit } from 'hono/body-limit'\nimport { timeout } from 'hono/timeout'\n\nconst app = new Hono()\n\napp.post(\n  '/upload',\n  bodyLimit({\n    maxSize: 1024 * 1024, // 1 MiB\n    onError: (c) => c.text('overflow', 413),\n  }),\n  async (c) => c.json({ ok: true })\n)\n\napp.get('/slow', timeout(5000), async (c) => c.json({ done: true }))",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/middleware/builtin/body-limit",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/body-limit/index.ts#L50-L58",
+        "https://hono.dev/docs/middleware/builtin/timeout",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/timeout/index.ts#L38-L58"
+      ]
+    },
+    {
+      "id": "HONO-BP-027",
+      "topic": "streaming-and-runtimes",
+      "title": "Use stream()/streamText()/streamSSE() from hono/streaming and pass an error handler",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "A response is produced incrementally (LLM tokens, logs, SSE), or you are migrating from c.stream()/c.streamText().",
+      "guidance": "`c.stream()`, `c.streamText()` and `c.jsonT()` were removed from Context (v4 removal list, absent from the v5 Context); import `stream`, `streamText` or `streamSSE` from `hono/streaming` instead.\nThe helper returns a Response immediately and runs your callback asynchronously, so an error thrown after the response starts cannot be rewritten by `app.onError()`: pass the third `onError(err, stream)` argument to log and close cleanly, otherwise the error only reaches `console.error`. The stream is closed automatically when the callback finishes.\nBecause the helper returns a Response, a route that streams cannot also return a validated JSON body. Set response headers (Content-Type, Cache-Control, CORS) before calling the helper.",
+      "avoid": "c.stream(...)/c.streamText(...) (removed), or streaming without an onError callback and expecting app.onError to fire.",
+      "prefer": "stream(c, cb, onError) / streamText(c, cb, onError) / streamSSE(c, cb, onError) from hono/streaming.",
+      "checklist": [
+        "No c.stream()/c.streamText()/c.jsonT() calls remain.",
+        "Each streaming helper call passes an onError callback that logs and closes.",
+        "Headers are set before the helper is called.",
+        "Streaming routes return the helper response directly."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { streamText } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/stream', (c) => {\n  c.header('Content-Type', 'text/plain; charset=utf-8')\n  return streamText(\n    c,\n    async (stream) => {\n      await stream.writeln('Hello')\n      await stream.sleep(1000)\n      await stream.write('Hono!')\n    },\n    (err, stream) => {\n      console.error(err)\n      stream.writeln('An error occurred!')\n    }\n  )\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/streaming",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L196-L198",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/stream.ts#L26-L44"
+      ]
+    },
+    {
+      "id": "HONO-BP-028",
+      "topic": "streaming-and-runtimes",
+      "title": "Stop streaming loops when the client disconnects",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You stream with a while (true) loop, SSE, or long-running writes.",
+      "guidance": "Read `stream.aborted` in the loop condition and register `stream.onAbort(cb)` for cleanup (release DB cursors, abort upstream fetches, clear intervals). Otherwise the callback keeps writing to a closed stream after the client disconnects and keeps billing time.\n`stream.sleep(ms)` waits between writes without blocking the event loop, and `stream.write()` swallows write errors after cancellation, so a loop that never checks `aborted` will not fail loudly — it will just spin. Always terminate on your own conditions too (max iterations, upstream completion): an SSE loop with no exit marker holds the worker open until the runtime kills it.\nThe streaming API cancels its reader when the response stream is cancelled, which is what unblocks `writeSSE`.",
+      "avoid": "while (true) { await stream.writeSSE(...) } with no aborted check and no onAbort cleanup.",
+      "prefer": "while (!stream.aborted && more()) { ... } plus stream.onAbort(() => cleanup()).",
+      "checklist": [
+        "Every streaming loop checks stream.aborted.",
+        "onAbort releases resources (intervals, upstream requests, cursors).",
+        "Loops also end on a business condition (max iterations, completion).",
+        "Tests assert that the callback stops after cancellation."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { streamSSE } from 'hono/streaming'\n\nconst app = new Hono()\nlet id = 0\n\napp.get('/sse', (c) => {\n  return streamSSE(c, async (stream) => {\n    const timer = setInterval(() => console.log('tick'), 5000)\n    stream.onAbort(() => clearInterval(timer))\n\n    while (!stream.aborted) {\n      await stream.writeSSE({\n        data: `It is ${new Date().toISOString()}`,\n        event: 'time-update',\n        id: String(id++),\n      })\n      await stream.sleep(1000)\n    }\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/streaming",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/stream.ts#L7-L45",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/stream.ts#L87-L106"
+      ]
+    },
+    {
+      "id": "HONO-BP-029",
+      "topic": "streaming-and-runtimes",
+      "title": "Keep CR/LF out of SSE event, id and retry fields",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "You build SSE messages with streamSSE() from values that may contain user input or newlines.",
+      "guidance": "`writeSSE()` splits `data` on newlines and prefixes each line with `data: `, so multi-line payloads are safe. It throws for `event`, `id` and `retry` values that contain `\\r` or `\\n`, because those fields are single-line by definition.\nSanitize or encode any user-controlled value used as an `id` or `event` name (base64, a numeric sequence, an allowlisted enum), and keep `retry` a non-negative integer of milliseconds. `data` may be a string, a Promise, or a string with newlines.\nWhen the callback throws, the helper optionally writes a final `event: error` message before closing, so pick an error handler that does not re-throw.",
+      "avoid": "id: userInput or event: `${type}\\n${subtype}` — writeSSE() throws and the stream ends mid-flight.",
+      "prefer": "Encoded/allowlisted event and id values, integer retry, and multi-line content only in data.",
+      "checklist": [
+        "event/id values come from an allowlist or are encoded.",
+        "retry is a non-negative integer.",
+        "Multi-line content is passed in data, never in event/id.",
+        "A test covers a payload with a newline in an id or event field."
+      ],
+      "example": "const app = new Hono()\n\napp.get('/sse', (c) =>\n  streamSSE(c, async (stream) => {\n    const rawId = c.req.query('id') ?? '0'\n    await stream.writeSSE({\n      event: 'message',                     // allowlisted\n      id: encodeURIComponent(rawId),        // no raw CR/LF from user input\n      retry: 3000,                          // integer milliseconds\n      data: 'line one\\nline two',           // multi-line is fine in data\n    })\n  })\n)",
+      "exampleLang": "ts",
+      "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/sse.ts#L18-L45",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/sse.ts#L48-L60",
+        "https://hono.dev/docs/helpers/streaming"
+      ]
+    },
+    {
+      "id": "HONO-BP-030",
+      "topic": "streaming-and-runtimes",
+      "title": "Export the runtime-appropriate entrypoint in v5 (adapters live in @hono/*)",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You deploy to Node.js, Cloudflare Workers, Bun, Deno or a serverless platform.",
+      "guidance": "Hono is runtime-agnostic, but each runtime expects a different entrypoint: export `default app` on Cloudflare Workers and Bun, use `serve(app)` or `serve({ fetch: app.fetch, port })` from `@hono/node-server` on Node.js, and `Deno.serve(app.fetch)` on Deno.\nv5 moved the adapters out of core: `hono/aws-lambda`, `hono/bun`, `hono/cloudflare-workers`, `hono/deno`, `hono/lambda-edge`, `hono/netlify`, `hono/service-worker` and `hono/vercel` now come from `@hono/*`; `hono/cloudflare-pages` is gone. Use the adapter's `serveStatic` (for example `@hono/node-server/serve-static`); the core `hono/serve-static` requires you to supply `getContent`.\nOn Node, `serve()` returns the underlying `http.Server`, so graceful shutdown (`server.close()`) is yours to wire up.",
+      "avoid": "import { serveStatic } from 'hono/bun' on v5, or assuming app.fetch is registered as a global fetch handler.",
+      "prefer": "export default app (Workers/Bun), serve(app) from @hono/node-server (Node), Deno.serve(app.fetch) (Deno).",
+      "checklist": [
+        "The entrypoint matches the runtime (default export, serve(), or Deno.serve).",
+        "Runtime adapters import from @hono/* packages.",
+        "Static assets use the adapter serveStatic or an explicit getContent.",
+        "Node deployments handle SIGTERM/SIGINT with server.close()."
+      ],
+      "example": "// Node.js (@hono/node-server)\nimport { serve } from '@hono/node-server'\nimport { serveStatic } from '@hono/node-server/serve-static'\nimport { Hono } from 'hono'\n\nconst app = new Hono()\napp.use('/static/*', serveStatic({ root: './public' }))\napp.get('/', (c) => c.text('Hello Node.js!'))\n\nconst server = serve({ fetch: app.fetch, port: 3000 })\nprocess.on('SIGTERM', () => server.close())\n\n// Cloudflare Workers / Bun: export default app\n// Deno: Deno.serve(app.fetch)",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/getting-started/nodejs",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L112-L137",
+        "https://hono.dev/docs/getting-started/cloudflare-workers"
+      ]
+    },
+    {
+      "id": "HONO-BP-031",
+      "topic": "streaming-and-runtimes",
+      "title": "Account for runtime quirks: Content-Encoding on Wrangler, HEAD requests, cache headers",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "Streamed or cached responses behave differently on Wrangler, Node and Bun.",
+      "guidance": "Under Wrangler, streamed responses may be buffered by the dev proxy; setting `c.header('Content-Encoding', 'Identity')` before returning `stream()` / `streamText()` / `streamSSE()` disables the transform so chunks arrive incrementally.\nResponse headers set before the stream starts are kept, so put `Content-Type`, `Cache-Control` and CORS headers in place before calling the helper. Body-processing middleware such as compression already skips HEAD requests, so a HEAD response keeps GET headers without a body.\nVerify streaming behaviour in the runtime you deploy to: the helper adds an abort listener on old Bun versions where `cancel()` is not called, and other runtimes rely on the reader being cancelled. Avoid response-rewriting middleware (prettyJSON, etag) in front of a stream: there is no buffered body to transform.",
+      "avoid": "Compression/prettyJSON in front of an SSE endpoint, or expecting incremental delivery under Wrangler without Content-Encoding: Identity.",
+      "prefer": "Headers set before the streaming helper, Content-Encoding: Identity on Wrangler, runtime-specific smoke test.",
+      "checklist": [
+        "Streaming endpoints are excluded from body-rewriting middleware.",
+        "Content-Encoding: Identity is set for Wrangler streamed responses when needed.",
+        "Content-Type/Cache-Control headers are set before the streaming helper call.",
+        "Streaming is smoke-tested in each target runtime."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { streamText } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/streamText', (c) => {\n  // Wrangler may buffer streamed responses without this header\n  c.header('Content-Encoding', 'Identity')\n  return streamText(c, async (stream) => {\n    await stream.writeln('Hello')\n    await stream.sleep(1000)\n    await stream.write('Hono!')\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/streaming",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/stream.ts#L15-L22",
+        "https://hono.dev/docs/guides/best-practices"
+      ]
+    },
+    {
+      "id": "HONO-BP-032",
+      "topic": "testing-and-deployment",
+      "title": "Test handlers through app.request() with real Request semantics",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You write unit or integration tests for routes and middleware.",
+      "guidance": "`app.request(path | Request, requestInit, env, executionCtx)` runs the full dispatch (routing, middleware, onError, notFound) and returns a Response without opening a socket, so the same suite runs on Node, Bun and Workers.\nPass the JSON `Content-Type` header when sending a JSON string body, and pass a mock bindings object as the third argument to supply `c.env` (Cloudflare Workers bindings, D1, KV). Use `new Request(url, init)` when you need primitives the shorthand does not cover; a path string is resolved against `http://localhost`.\nAssert on `res.status`, headers and parsed bodies. Remember HEAD responses have a null body and are served by the GET route, so test GET and HEAD together.",
+      "avoid": "Starting a real HTTP server for route tests, or posting a JSON string without a Content-Type header.",
+      "prefer": "app.request(path, init, mockEnv) with explicit Content-Type headers and a mock env object.",
+      "checklist": [
+        "Route tests call app.request() rather than binding a port.",
+        "JSON bodies are sent with Content-Type: application/json.",
+        "c.env bindings are injected via the third argument.",
+        "GET and HEAD behaviour is asserted for public routes."
+      ],
+      "example": "import { Hono } from 'hono'\nimport { describe, it, expect } from 'vitest'\n\nconst app = new Hono()\napp.post('/posts', async (c) => c.json({ message: 'Created' }, 201))\n\nconst MOCK_ENV = { API_HOST: 'example.com' }\n\ndescribe('Example', () => {\n  it('POST /posts', async () => {\n    const res = await app.request(\n      '/posts',\n      {\n        method: 'POST',\n        body: JSON.stringify({ message: 'hello hono' }),\n        headers: new Headers({ 'Content-Type': 'application/json' }),\n      },\n      MOCK_ENV\n    )\n    expect(res.status).toBe(201)\n    expect(await res.json()).toEqual({ message: 'Created' })\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/testing",
+      "sources": [
+        "https://hono.dev/docs/helpers/testing",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/hono-base.ts#L435-L453"
+      ]
+    },
+    {
+      "id": "HONO-BP-033",
+      "topic": "testing-and-deployment",
+      "title": "Use testClient() from hono/testing for typed end-to-end route tests",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "Routes are chained for RPC and you want type-checked requests and responses in tests.",
+      "guidance": "`testClient(app, env, executionCtx)` returns the same typed `hc` client as `hono/client`, wired to `app.request` instead of a network fetch. Calls such as `await client.users[':id'].$get({ param: { id: '1' } })` are type-checked against the route schema.\nIt requires chained route definitions (`new Hono().get(...).post(...)`) — separate `app.get()` statements leave the client without route types. Pass the mock `env` as the second argument so `c.env` is populated, and an `ExecutionContext` as the third when middleware calls `waitUntil`.\nFor plain HTTP assertions without types, `app.request()` is enough; the client helpers add typed query/path/body inputs and a slightly different call shape (`$get`, `$post`).",
+      "avoid": "testClient(app) on an app whose routes were registered with separate app.get() statements, then wondering why paths are untyped.",
+      "prefer": "testClient(chainedApp, mockEnv) for typed tests; app.request() for raw Request/Response assertions.",
+      "checklist": [
+        "Routes used with testClient() are registered in a chain.",
+        "The mock env is passed as the second argument.",
+        "Assertions cover both success and validation-failure responses.",
+        "testClient is imported from hono/testing (not hono/client) in tests."
+      ],
+      "example": "import { testClient } from 'hono/testing'\nimport { describe, it, expect } from 'vitest'\nimport app from './app' // const app = new Hono().get('/search', ...)\n\ndescribe('Search endpoint', () => {\n  const client = testClient(app)\n  it('returns results', async () => {\n    const res = await client.search.$get({ query: { q: 'hono' } })\n    expect(res.status).toBe(200)\n    expect(await res.json()).toEqual({ query: 'hono', results: [] })\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/testing",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/testing/index.ts#L17-L28"
+      ]
+    },
+    {
+      "id": "HONO-BP-034",
+      "topic": "testing-and-deployment",
+      "title": "Remove APIs that Hono 5 deleted before deploying",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "must",
+      "when": "You upgrade a v4 app, or you review generated code that may still use v4 APIs.",
+      "guidance": "Hono 5 deleted: `app.fire()` (use `fire()` from `@hono/service-worker`), `app.mount()` (use `mount()` from `hono/mount` with `app.all('/x/*', mount(handler))`), `req.matchedRoutes` / `req.routePath` (use `matchedRoutes()` / `routePath()` from `hono/route`), the flat `bearerAuth` message options (`noAuthenticationHeaderMessage`, `invalidAuthenticationHeaderMessage`, `invalidTokenMessage` — use the nested `.message` objects), `serveStatic`'s `pathResolve`, the flat `toSSG()` hooks (`beforeRequestHook`, `afterResponseHook`, `afterGenerateHook` — pass them via `plugins`), `getColorEnabledAsync()` (use `getColorEnabled(c.env)`), `checkOptionalParameter()` and `getQueryStrings()` from `hono/utils/url`, and the long-removed `c.jsonT()` / `c.stream()` / `c.streamText()`.\nRemoved options are silently ignored rather than throwing, so code can appear to work while losing behaviour — grep for each name after upgrading.",
+      "avoid": "app.fire(), app.mount(), pathResolve, beforeRequestHook passed to toSSG(), getQueryStrings() — all removed in v5.",
+      "prefer": "fire() from @hono/service-worker, mount() from hono/mount, plugins for toSSG hooks, the URL API for query strings.",
+      "checklist": [
+        "Grep found no app.fire()/app.mount() calls.",
+        "req.matchedRoutes / req.routePath replaced with hono/route helpers.",
+        "bearerAuth uses nested message objects, not flat *_Message options.",
+        "serveStatic has no pathResolve; toSSG uses plugins.",
+        "No getColorEnabledAsync(), checkOptionalParameter() or getQueryStrings() calls."
+      ],
+      "example": "// ❌ removed in Hono 5\napp.mount('/itty', ittyRouter.handle)\nserveStatic({ pathResolve: true })\ntoSSG(app, fs, { beforeRequestHook })\nbearerAuth({ token, invalidTokenMessage: 'no' })\n\n// ✅ Hono 5\nimport { mount } from 'hono/mount'\nimport { defaultPlugin } from 'hono/ssg/plugins'\napp.all('/itty/*', mount(ittyRouter.handle))\nserveStatic({ root: './public' })\ntoSSG(app, fs, { plugins: [{ beforeRequestHook }, defaultPlugin()] })\nbearerAuth({ token, invalidToken: { message: 'no' } })",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/guides/migrating-to-v5",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L139-L168",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L196-L204"
+      ]
+    },
+    {
+      "id": "HONO-BP-035",
+      "topic": "testing-and-deployment",
+      "title": "Pass toSSG() hooks as plugins and re-add defaultPlugin() when you customize them",
+      "appliesTo": "Hono 5.0.3",
+      "severity": "should",
+      "when": "You generate static pages with toSSG() from hono/ssg, or you migrate old hook options.",
+      "guidance": "In v5 `toSSG(app, fs, options)` accepts only `dir`, `concurrency`, `extensionMap` and `plugins`; the flat `beforeRequestHook` / `afterResponseHook` / `afterGenerateHook` keys are silently ignored.\nA `beforeRequestHook` returning `false` skips the request and a new `Request` replaces it; `afterResponseHook` works the same way with the Response. `afterGenerateHook` receives the result, the fs module and the options.\n`defaultPlugin()`, which skips non-200 responses and filters by extension, is applied only when `plugins` is omitted — supplying your own plugin list drops that filtering unless you add `defaultPlugin()` explicitly. Generated files must stay inside the output directory: the SSG utils throw `Path traversal detected` otherwise.",
+      "avoid": "toSSG(app, fs, { beforeRequestHook }) and assuming defaultPlugin() still runs.",
+      "prefer": "toSSG(app, fs, { dir, plugins: [myPlugin, defaultPlugin()] }).",
+      "checklist": [
+        "toSSG() options use only dir, concurrency, extensionMap and plugins.",
+        "defaultPlugin() is listed explicitly whenever plugins is provided.",
+        "Hooks returning false are intentional skips.",
+        "Generated paths cannot escape the output directory."
+      ],
+      "example": "import { toSSG, defaultPlugin } from 'hono/ssg'\nimport fs from 'node:fs/promises'\n\nconst beforeRequestHook = (req: Request) => {\n  if (new URL(req.url).pathname.startsWith('/admin')) return false // skip\n  return req\n}\n\nconst result = await toSSG(app, fs, {\n  dir: './static',\n  plugins: [{ beforeRequestHook }, defaultPlugin()],\n})",
+      "exampleLang": "ts",
+      "source": "https://hono.dev/docs/helpers/ssg",
+      "sources": [
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L155-L164",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/ssg/ssg.ts#L184-L195",
+        "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/ssg/utils.ts#L110-L118"
+      ]
+    }
+  ]
 }

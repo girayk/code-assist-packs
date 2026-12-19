@@ -6,6 +6,36 @@
   "commit": "0000000000000000000000000000000000000000",
   "packs": [
     {
+      "name": "ai",
+      "ecosystem": "npm",
+      "dependency": "ai",
+      "line": "v7",
+      "version": "7.1.15",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/ai/v7",
+      "files": {
+        "npm/ai/v7/pack.json": "66ede493247472d7aaae58d446858a226813c5421273efb5f7a6ce15d1f59bda"
+      }
+    },
+    {
+      "name": "apollo-server",
+      "ecosystem": "npm",
+      "dependency": "@apollo/server",
+      "line": "v6",
+      "version": "6.0.1",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@apollo/server/v6",
+      "files": {
+        "npm/@apollo/server/v6/pack.json": "854e55d527578bed07ffd7701a6ba8c19311d35814527efda08a865dc0b029d6"
+      }
+    },
+    {
       "name": "astro",
       "ecosystem": "npm",
       "dependency": "astro",
@@ -18,6 +48,21 @@
       "path": "npm/astro/v7",
       "files": {
         "npm/astro/v7/pack.json": "50460ec890dfdfe2c84b0d4ace129e1da8965c8bbe0969450ce5888e0060abd0"
+      }
+    },
+    {
+      "name": "aws-sdk-client-s3",
+      "ecosystem": "npm",
+      "dependency": "@aws-sdk/client-s3",
+      "line": "v3",
+      "version": "3.1194.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@aws-sdk/client-s3/v3",
+      "files": {
+        "npm/@aws-sdk/client-s3/v3/pack.json": "a2b3974b87a1d32caf65df1c276c9ef928783930b0f93e8ef4df355b67649621"
       }
     },
     {
@@ -111,6 +156,21 @@
       }
     },
     {
+      "name": "elysia",
+      "ecosystem": "npm",
+      "dependency": "elysia",
+      "line": "v1",
+      "version": "1.4.33",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/elysia/v1",
+      "files": {
+        "npm/elysia/v1/pack.json": "fb149a54354f2aecbc19bc7b004ec834663b5927815376719c9ad75bdbe1817d"
+      }
+    },
+    {
       "name": "express",
       "ecosystem": "npm",
       "dependency": "express",
@@ -137,7 +197,22 @@
       "documents": [],
       "path": "npm/fastify/v5",
       "files": {
-        "npm/fastify/v5/pack.json": "a290eccf142b416e8ff7c4256bdde859cbe205053b6ea35f5bed4430d8dfe3df"
+        "npm/fastify/v5/pack.json": "d3133905d00444a1966520f308c2adba26bc3cd2002cfcadbcc7c7846bdf464f"
+      }
+    },
+    {
+      "name": "graphql",
+      "ecosystem": "npm",
+      "dependency": "graphql",
+      "line": "v17",
+      "version": "17.1.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/graphql/v17",
+      "files": {
+        "npm/graphql/v17/pack.json": "4519c16bc93c601123a7cb04bafcc7be7baa87b01b839457efbf9bdb04ad0661"
       }
     },
     {
@@ -152,7 +227,7 @@
       "documents": [],
       "path": "npm/hono/v5",
       "files": {
-        "npm/hono/v5/pack.json": "0cd26d08a7800f2180e19011e50cfe446ad1b3c08c0e6b6b71a7f14aeae19d2a"
+        "npm/hono/v5/pack.json": "3cc21d043f468776f690dbe38ef6f0acd2222bb3ebfdb435a92ee261634e1f8c"
       }
     },
     {
@@ -198,6 +273,21 @@
       "path": "npm/jsonwebtoken/v9",
       "files": {
         "npm/jsonwebtoken/v9/pack.json": "7eed7d4df81d8ac9dd2b9c1c06ee7e78b91ec3b5a2961a42dd1851cbce4ceefe"
+      }
+    },
+    {
+      "name": "kysely",
+      "ecosystem": "npm",
+      "dependency": "kysely",
+      "line": "v0",
+      "version": "0.29.10",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/kysely/v0",
+      "files": {
+        "npm/kysely/v0/pack.json": "8e51c2029d8d8b0213ba010794a45b49a4ea13b10bb63f06c93f87d0e8f7d4ab"
       }
     },
     {
@@ -248,6 +338,21 @@
       "path": "npm/mongoose/v9",
       "files": {
         "npm/mongoose/v9/pack.json": "1fe5df3cb2b869f65e25b30fce262ebb6cbf53a7776a556ba00a6084c01f235a"
+      }
+    },
+    {
+      "name": "mysql2",
+      "ecosystem": "npm",
+      "dependency": "mysql2",
+      "line": "v3",
+      "version": "3.27.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/mysql2/v3",
+      "files": {
+        "npm/mysql2/v3/pack.json": "22b102e46f86959df612f87d899fd1067152ebeea06631834e104b6ec42f91bc"
       }
     },
     {
@@ -637,7 +742,7 @@
       "documents": [],
       "path": "npm/@nestjs/core/v12",
       "files": {
-        "npm/@nestjs/core/v12/pack.json": "606d7c96a3044327e2ca37a9b3ae9ff7aef3cc15bf8624e614b833671230fdbd",
+        "npm/@nestjs/core/v12/pack.json": "949de17838c6bdaba06a050fa67c0be528b16718084c5b4783d30bc865a43172",
         "npm/@nestjs/core/v12/releases/12.6.3.json": "4c1e8850287935f92bdafeb726b798b4d4ba71cad50c77e0bf87477193c6943f"
       }
     },
@@ -782,6 +887,21 @@
       }
     },
     {
+      "name": "playwright",
+      "ecosystem": "npm",
+      "dependency": "playwright",
+      "line": "v1",
+      "version": "1.66.1",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/playwright/v1",
+      "files": {
+        "npm/playwright/v1/pack.json": "08c4a89d3dd6a528d2015156d2bf69db17bbbae252cfc5d65d1f1ad88c14d5ae"
+      }
+    },
+    {
       "name": "prisma-client",
       "ecosystem": "npm",
       "dependency": "@prisma/client",
@@ -872,6 +992,21 @@
       }
     },
     {
+      "name": "redis",
+      "ecosystem": "npm",
+      "dependency": "redis",
+      "line": "v6",
+      "version": "6.4.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/redis/v6",
+      "files": {
+        "npm/redis/v6/pack.json": "8392e395c7e2e0ac26275581035bcfcb5a0c859d15e3e2e65cf03d17415b5b4b"
+      }
+    },
+    {
       "name": "redux-toolkit",
       "ecosystem": "npm",
       "dependency": "@reduxjs/toolkit",
@@ -887,6 +1022,21 @@
       }
     },
     {
+      "name": "resend",
+      "ecosystem": "npm",
+      "dependency": "resend",
+      "line": "v6",
+      "version": "6.50.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/resend/v6",
+      "files": {
+        "npm/resend/v6/pack.json": "32f9bad5748168b4149c8249a94c0216fe3e5264a94187e6da152d65f2d08117"
+      }
+    },
+    {
       "name": "rxjs",
       "ecosystem": "npm",
       "dependency": "rxjs",
@@ -899,6 +1049,21 @@
       "path": "npm/rxjs/v7",
       "files": {
         "npm/rxjs/v7/pack.json": "28ed5e4b65ccb8e4cab2979924290efbd7f4448e8edac1c02a2ca4353386701a"
+      }
+    },
+    {
+      "name": "sentry-node",
+      "ecosystem": "npm",
+      "dependency": "@sentry/node",
+      "line": "v11",
+      "version": "11.28.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@sentry/node/v11",
+      "files": {
+        "npm/@sentry/node/v11/pack.json": "bab754ac298109579c92334f997a5126b9fdc335d863147358848465b8442e8d"
       }
     },
     {
@@ -1096,6 +1261,51 @@
       "path": "npm/@testing-library/user-event/v14",
       "files": {
         "npm/@testing-library/user-event/v14/pack.json": "b0441f62803afd8d52d98242386f2288211bbc4ceb97bf82e4b9507ce16807d0"
+      }
+    },
+    {
+      "name": "trpc-server",
+      "ecosystem": "npm",
+      "dependency": "@trpc/server",
+      "line": "v11",
+      "version": "11.37.2",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/@trpc/server/v11",
+      "files": {
+        "npm/@trpc/server/v11/pack.json": "1b123242166cabb68d0540ecc4d0e86c83cd95e656102c176084ec69b1f3e689"
+      }
+    },
+    {
+      "name": "typeorm",
+      "ecosystem": "npm",
+      "dependency": "typeorm",
+      "line": "v1",
+      "version": "1.1.4",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/typeorm/v1",
+      "files": {
+        "npm/typeorm/v1/pack.json": "0cc7e1050784851a862b7fb8a470b5b4599dc72abbc1b5b4d282cf9f8c010738"
+      }
+    },
+    {
+      "name": "valibot",
+      "ecosystem": "npm",
+      "dependency": "valibot",
+      "line": "v1",
+      "version": "1.6.0",
+      "releases": [],
+      "requires": {},
+      "pathExtensions": [],
+      "documents": [],
+      "path": "npm/valibot/v1",
+      "files": {
+        "npm/valibot/v1/pack.json": "0274e358f4b3ff334ede9cae0848cedcb256429412cbcc9b4eb94218b072e78a"
       }
     },
     {

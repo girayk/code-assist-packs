@@ -1,0 +1,987 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "redis",
+  "dependency": "redis",
+  "version": "6.4.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/redis/package.json#L22-L24",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.spec.ts#L119-L126",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/cluster/cluster-slots.ts#L277-L281",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/cluster/cluster-slots.spec.ts#L40-L49",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/sentinel/index.ts#L929-L933",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/sentinel/index.spec.ts#L231-L239",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L66-L80",
+    "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/multi-command.ts#L232-L242"
+  ],
+  "selectors": [
+    {
+      "feature": "removedUnstableResp3Options",
+      "kind": "call",
+      "from": "redis",
+      "names": [
+        "createClient",
+        "createCluster",
+        "createSentinel",
+        "createClientPool"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "unstableResp3",
+            "unstableResp3Modules"
+          ],
+          "expect": "absent",
+          "objectOnly": true,
+          "rule": {
+            "id": "REDIS-002",
+            "advisory": true,
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L66-L80",
+            "requirement": "unstableResp3 and unstableResp3Modules were removed in 6.0; the RESP3 transforms they gated are now stable and both options are absent from every options type.",
+            "fix": "Delete the option from the client options; RESP: 3 is the default in node-redis 6."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clientSideCacheRequiresResp3",
+      "kind": "call",
+      "from": "redis",
+      "names": [
+        "createClient"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "RESP"
+          ],
+          "expect": "oneOf",
+          "values": [
+            3
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": {
+            "field": "clientSideCache",
+            "truthy": true
+          },
+          "rule": {
+            "id": "REDIS-003",
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843",
+            "requirement": "createClient() throws \"Client Side Caching is only supported with RESP3\" when clientSideCache is enabled and RESP is set to anything other than 3.",
+            "fix": "Remove RESP: 2 (RESP 3 is the default in 6.x) or drop clientSideCache from this client.",
+            "test": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.spec.ts#L119-L126"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "clusterClientSideCacheRequiresResp3",
+      "kind": "call",
+      "from": "redis",
+      "names": [
+        "createCluster"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "RESP"
+          ],
+          "expect": "oneOf",
+          "values": [
+            3
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": {
+            "field": "clientSideCache",
+            "truthy": true
+          },
+          "rule": {
+            "id": "REDIS-004",
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/cluster/cluster-slots.ts#L277-L281",
+            "requirement": "createCluster() throws \"Client Side Caching is only supported with RESP3\" when clientSideCache is enabled and RESP is set to anything other than 3.",
+            "fix": "Remove RESP: 2 (RESP 3 is the default in 6.x) or drop clientSideCache from the cluster options.",
+            "test": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/cluster/cluster-slots.spec.ts#L40-L49"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sentinelClientSideCacheRequiresResp3",
+      "kind": "call",
+      "from": "redis",
+      "names": [
+        "createSentinel"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "RESP"
+          ],
+          "expect": "oneOf",
+          "values": [
+            3
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": {
+            "field": "clientSideCache",
+            "truthy": true
+          },
+          "rule": {
+            "id": "REDIS-005",
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/sentinel/index.ts#L929-L933",
+            "requirement": "createSentinel() throws \"Client Side Caching is only supported with RESP3\" when clientSideCache is enabled and RESP is set to anything other than 3.",
+            "fix": "Remove RESP: 2 (RESP 3 is the default in 6.x) or drop clientSideCache from the sentinel options.",
+            "test": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/sentinel/index.spec.ts#L231-L239"
+          }
+        }
+      ]
+    },
+    {
+      "feature": "emitInvalidateRequiresResp3",
+      "kind": "call",
+      "from": "redis",
+      "names": [
+        "createClient"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "RESP"
+          ],
+          "expect": "oneOf",
+          "values": [
+            3
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": {
+            "field": "emitInvalidate",
+            "truthy": true
+          },
+          "rule": {
+            "id": "REDIS-006",
+            "advisory": true,
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843",
+            "requirement": "createClient() throws \"emitInvalidate is only supported with RESP3\" when emitInvalidate is enabled together with RESP: 2.",
+            "fix": "Remove RESP: 2, or disable emitInvalidate on this client."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "emitInvalidate"
+          ],
+          "expect": "falsy",
+          "objectOnly": true,
+          "when": {
+            "field": "clientSideCache",
+            "truthy": true
+          },
+          "rule": {
+            "id": "REDIS-007",
+            "advisory": true,
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843",
+            "requirement": "createClient() throws \"emitInvalidate is not supported (or necessary) when clientSideCache is enabled\" when both options are set.",
+            "fix": "Drop emitInvalidate: a cached client already emits invalidations through clientSideCache."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "RESP"
+          ],
+          "expect": "oneOf",
+          "values": [
+            3
+          ],
+          "allowMissing": true,
+          "objectOnly": true,
+          "when": {
+            "field": "maintNotifications",
+            "truthy": true
+          },
+          "unlessEquals": {
+            "field": "maintNotifications",
+            "value": "disabled"
+          },
+          "rule": {
+            "id": "REDIS-008",
+            "advisory": true,
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L829-L843",
+            "requirement": "createClient() throws \"Graceful Maintenance is only supported with RESP3\" when maintNotifications is enabled (or left at its RESP3-derived default) and RESP is 2.",
+            "fix": "Remove RESP: 2, or set maintNotifications: 'disabled' together with RESP: 2."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "multiExecCompletion",
+      "kind": "instance",
+      "from": "redis",
+      "names": [
+        "createClient",
+        "createCluster"
+      ],
+      "members": [
+        "multi",
+        "MULTI"
+      ],
+      "requireChain": {
+        "after": [
+          "multi",
+          "MULTI"
+        ],
+        "mustCall": [
+          "exec",
+          "execTyped",
+          "execAsPipeline",
+          "execAsPipelineTyped"
+        ],
+        "rule": {
+          "id": "REDIS-009",
+          "advisory": true,
+          "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/multi-command.ts#L232-L242",
+          "requirement": "multi() only queues commands; without a final exec() (or execAsPipeline()) the batch is never sent to the server.",
+          "fix": "End the chain with .exec(): await client.multi().set('a', '1').exec()."
+        }
+      }
+    },
+    {
+      "feature": "commandPromiseAwait",
+      "kind": "instance",
+      "from": "redis",
+      "names": [
+        "createClient",
+        "createCluster",
+        "createSentinel",
+        "createClientPool"
+      ],
+      "members": [
+        "connect",
+        "sendCommand",
+        "set",
+        "get",
+        "del",
+        "hSet",
+        "lPush",
+        "sAdd",
+        "zAdd",
+        "expire",
+        "quit"
+      ],
+      "requireAwait": {
+        "id": "REDIS-010",
+        "advisory": true,
+        "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/client/lib/client/index.ts#L1765-L1800",
+        "requirement": "Every node-redis command returns a promise; a bare statement leaves the rejection unhandled and the client state unknown.",
+        "fix": "Await, return or assign the promise: await client.set('a', '1'), await client.connect(), await client.quit()."
+      }
+    }
+  ],
+  "rawSql": [
+    {
+      "from": "redis",
+      "receivers": [
+        "RedisClient"
+      ],
+      "methods": [
+        "sendCommand"
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.0.0",
+          "rule": {
+            "id": "REDIS-001",
+            "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/redis/package.json#L22-L24",
+            "requirement": "The declared Node.js range must overlap the range supported by this release of redis (node-redis).",
+            "fix": "Set engines.node to a range that allows Node.js 20.0.0 or newer, or select a redis release compatible with the runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "REDIS-BP-001",
+      "topic": "core",
+      "title": "Create one client per process (or per connection need) and connect it explicitly",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Wiring node-redis into an application",
+      "guidance": "createClient() builds a client object but does not open the socket: you must call await client.connect() before the first command. A client created per request reconnects every time; a client created but never connected rejects every command with ClientClosedError. Build one client per logical connection at startup (a command client, plus dedicated ones for pub/sub or blocking commands) and close it with await client.quit() on shutdown.",
+      "avoid": "createClient() inside a request handler, or issuing commands before connect()",
+      "prefer": "One module-level client connected at boot and closed with quit()",
+      "checklist": [
+        "connect() is awaited before the first command",
+        "One client per connection need, not per request",
+        "quit() is awaited on shutdown"
+      ],
+      "example": "import { createClient } from 'redis'\n\nexport const client = createClient({ url: process.env.REDIS_URL })\nawait client.connect()\nprocess.on('SIGTERM', async () => { await client.quit() })",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/connect/"
+    },
+    {
+      "id": "REDIS-BP-002",
+      "topic": "core",
+      "title": "Attach an error listener before connecting",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Creating any client, cluster, sentinel or pool",
+      "guidance": "node-redis emits 'error' events for connection failures and socket problems. An EventEmitter 'error' with no listener throws and terminates the process. Register client.on('error', handler) immediately after createClient() (before connect()) so a failed reconnect is logged instead of crashing the process.",
+      "avoid": "Connect a client that has no 'error' listener",
+      "prefer": "client.on('error', logger) registered at construction time",
+      "checklist": [
+        "Every client/cluster/sentinel/pool has an 'error' listener",
+        "The listener logs with enough context to diagnose a reconnect loop",
+        "A fatal listener does not swallow errors silently"
+      ],
+      "example": "const client = createClient({ url: process.env.REDIS_URL })\nclient.on('error', (err) => logger.error({ err }, 'redis error'))\nawait client.connect()",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/error-handling/"
+    },
+    {
+      "id": "REDIS-BP-003",
+      "topic": "core",
+      "title": "Run node-redis 6 on Node.js 20 or newer",
+      "appliesTo": "Node.js runtime",
+      "severity": "must",
+      "when": "Choosing the runtime for a service that depends on redis 6",
+      "guidance": "The redis 6.4.0 package declares engines.node >= 20.0.0 (5.x allowed 18.19). npm refuses the install on Node 18, and the entraid package's @azure/msal-node 5 dependency needs Node 20. Pin the runtime in package.json engines and in the container image.",
+      "avoid": "Upgrading to node-redis 6 on a Node 18 image",
+      "prefer": "engines.node >= 20.0.0 plus a matching base image",
+      "checklist": [
+        "package.json engines.node allows 20.0.0 or newer",
+        "CI and the container image agree",
+        "@redis/* packages are all on the same 6.x version"
+      ],
+      "example": "{\n  \"engines\": { \"node\": \">=20.0.0\" }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/redis/package.json#L22-L24"
+    },
+    {
+      "id": "REDIS-BP-004",
+      "topic": "core",
+      "title": "Keep @redis/client and the module packages on the same version",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Installing the redis package with @redis/* modules",
+      "guidance": "The redis package pins its @redis/client, @redis/json, @redis/search, @redis/bloom and @redis/time-series dependencies to the exact same version. Mixing a standalone @redis/search of another major with @redis/client 6.x produces type and runtime mismatches in module command replies. Install only `redis` (or matching exact versions) and let it pull the modules.",
+      "avoid": "Adding @redis/search@5 next to redis@6 in the same project",
+      "prefer": "redis@6.4.0 alone, or @redis/* dependencies pinned to 6.4.0",
+      "checklist": [
+        "All @redis/* packages resolve to the same version",
+        "The lockfile has a single @redis/client entry",
+        "No legacy node_redis v3/v4 client is installed alongside"
+      ],
+      "example": "{\n  \"dependencies\": {\n    \"redis\": \"6.4.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/redis/package.json#L17-L21"
+    },
+    {
+      "id": "REDIS-BP-005",
+      "topic": "core",
+      "title": "Use REDIS_URL / redis:// configuration rather than hand-built host tuples",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Reading connection settings from the environment",
+      "guidance": "createClient accepts a `url` (redis:// or rediss://) alongside the discrete socket options, and it parses credentials, database index and TLS from it. A single URL is what managed providers hand out and what has to be rotated. Keep TLS and pool tuning in the options object and the address/credentials in the URL so the two cannot disagree.",
+      "avoid": "Hard-coding host/port/password tuples in source control",
+      "prefer": "createClient({ url: process.env.REDIS_URL })",
+      "checklist": [
+        "The URL comes from the environment",
+        "TLS is expressed by rediss:// or an explicit socket.tls option",
+        "No credentials in source or logs"
+      ],
+      "example": "const client = createClient({ url: process.env.REDIS_URL })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/client-configuration.md"
+    },
+    {
+      "id": "REDIS-BP-006",
+      "topic": "connections-and-reconnect",
+      "title": "Let the built-in reconnect strategy handle transient socket loss",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "A managed Redis can restart, fail over or drop idle connections",
+      "guidance": "By default node-redis reconnects with a jittered exponential backoff. The reconnectStrategy option lets you customise the delay or stop trying after N attempts, but a strategy that returns false immediately turns a transient blip into a permanent outage. Return a delay for transient errors, and only give up (return an Error) for non-recognisable failures you want surfaced.",
+      "avoid": "reconnectStrategy: () => false in a long-running service",
+      "prefer": "A strategy that backs off and returns an Error only after a documented attempt budget",
+      "checklist": [
+        "Reconnect is enabled with a bounded backoff",
+        "Giving up surfaces an error to the caller or exits the process",
+        "Reconnect attempts are logged"
+      ],
+      "example": "const client = createClient({\n  url: process.env.REDIS_URL,\n  socket: {\n    reconnectStrategy: (retries) => {\n      if (retries > 10) return new Error('redis reconnect exhausted')\n      return Math.min(retries * 50, 1000)\n    },\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/client-configuration.md"
+    },
+    {
+      "id": "REDIS-BP-007",
+      "topic": "connections-and-reconnect",
+      "title": "Expect commands to fail fast while the client is closed",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "A command can be issued before connect() or after quit()/disconnect()",
+      "guidance": "v4 removed the offline queue: a command issued on a closed client rejects immediately with ClientClosedError (\"The client is closed\"). The queue still holds commands while the client is connected but not yet ready, unless `disableOfflineQueue: true` makes them reject with ClientOfflineError. Do not wrap the client in code that assumes commands buffer forever.",
+      "avoid": "Relying on commands being buffered before connect() or after quit()",
+      "prefer": "Await connect() at startup and handle ClientClosedError as a 503",
+      "checklist": [
+        "Commands are only issued after connect() resolves",
+        "ClientClosedError is mapped to an unavailable response",
+        "disableOfflineQueue is set deliberately when fail-fast is required"
+      ],
+      "example": "try {\n  await client.set('a', '1')\n} catch (err) {\n  if (err instanceof ClientClosedError) throw new ServiceUnavailableError('redis')\n  throw err\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v3-to-v4.md"
+    },
+    {
+      "id": "REDIS-BP-008",
+      "topic": "connections-and-reconnect",
+      "title": "Use a separate client for blocking commands and pub/sub",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Running BLPOP/BZPOPMIN, XREAD BLOCK, SUBSCRIBE or MONITOR",
+      "guidance": "A connection that is blocked on the server (blocking list/stream pops) or switched into subscriber mode (SUBSCRIBE) cannot serve ordinary commands. Share the command client for normal work and create a dedicated client (`client.duplicate()` inherits the options) for blocking or pub/sub use, then connect it separately.",
+      "avoid": "Calling SUBSCRIBE or a blocking B* command on the shared command client",
+      "prefer": "A duplicated client per blocking or subscriber role",
+      "checklist": [
+        "Blocking commands run on a dedicated client",
+        "Subscribers use their own client per connection",
+        "Each duplicated client is closed independently"
+      ],
+      "example": "const subscriber = client.duplicate()\nsubscriber.on('error', onError)\nawait subscriber.connect()\nawait subscriber.subscribe('orders', onMessage)",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pub-sub.md"
+    },
+    {
+      "id": "REDIS-BP-009",
+      "topic": "connections-and-reconnect",
+      "title": "Do not let the socket timeout kill legitimate idle connections",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "The server has an idle timeout or the client is idle between bursts",
+      "guidance": "node-redis 6 changed the defaults: socket.keepAliveInitialDelay moved from 5000ms to 30000ms and commandOptions.timeout now defaults to 5000ms instead of no timeout. A long-running command (a large SCAN, a slow Lua script) can now hit the 5-second deadline; pass a per-call timeout or raise commandOptions.timeout, and tune the keepalive to stay under the server's idle timeout.",
+      "avoid": "Upgrading from v5 to v6 with a command that takes longer than 5 seconds",
+      "prefer": "Explicit commandOptions.timeout, and a keepalive below the server idle timeout",
+      "checklist": [
+        "Commands that can exceed 5s set their own timeout",
+        "keepAliveInitialDelay suits the server's idle timeout",
+        "Timeouts are measured in production"
+      ],
+      "example": "const client = createClient({\n  url: process.env.REDIS_URL,\n  socket: { keepAliveInitialDelay: 5000 },\n  commandOptions: { timeout: 10000 },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L126-L152"
+    },
+    {
+      "id": "REDIS-BP-010",
+      "topic": "connections-and-reconnect",
+      "title": "Close clients with quit() so in-flight commands finish",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Shutting down or tearing down a client",
+      "guidance": "node-redis exposes four shutdown entry points with different semantics: quit()/QUIT() sends the QUIT command and resolves with its reply; close() stops accepting new commands and lets queued commands drain; destroy() rejects every queued command with DisconnectsClientError and tears the socket down immediately; disconnect() is deprecated in 6.x and simply forwards to destroy(). Use quit() or close() for a graceful shutdown and destroy() only when the process must exit now.",
+      "avoid": "process.exit() with an un-flushed pipeline, or destroy() while a transaction is in flight",
+      "prefer": "await client.quit() (or close()) in the shutdown sequence, destroy() only for forced teardown",
+      "checklist": [
+        "Graceful shutdown calls quit() or close()",
+        "destroy() is reserved for forced teardown",
+        "Shutdown order closes Redis after the last request handler"
+      ],
+      "example": "process.on('SIGTERM', async () => {\n  await server.close()\n  await client.quit()\n})",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/connect/"
+    },
+    {
+      "id": "REDIS-BP-011",
+      "topic": "pooling-and-clustering",
+      "title": "Use createClientPool only when you need connection-level isolation",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "One client is a bottleneck for blocking or long commands",
+      "guidance": "A single node-redis client pipelines commands over one connection, which is usually the fastest option. createClientPool hands each concurrent consumer its own connection, which protects blocking commands and large payloads from starving each other at the cost of more sockets. Reach for it when you measured head-of-line blocking, not by default. Client-side caching is not supported through the pool options.",
+      "avoid": "A pool in front of an ordinary GET/SET workload that fits one connection",
+      "prefer": "One client by default; a pool for blocking or heavy-command workloads",
+      "checklist": [
+        "The need for a pool is measured, not assumed",
+        "Pool size is bounded",
+        "Each pooled connection is closed through pool.destroy()/close()"
+      ],
+      "example": "const pool = createClientPool({ url: process.env.REDIS_URL }, { numberOfClients: 4 })\nawait pool.connect()",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pool.md"
+    },
+    {
+      "id": "REDIS-BP-012",
+      "topic": "pooling-and-clustering",
+      "title": "Pass cluster topology through rootNodes and put shared settings in defaults",
+      "appliesTo": "node-redis 6.x clusters",
+      "severity": "must",
+      "when": "Connecting to a Redis Cluster",
+      "guidance": "createCluster takes rootNodes for topology discovery; the configuration of those seed nodes is not inherited by the connections it opens to the rest of the cluster. Anything that must apply to every node (credentials, TLS, RESP version, timeouts) belongs in `defaults`. Putting a password only on the root nodes produces AUTH failures as soon as the client talks to a discovered node.",
+      "avoid": "Credentials or TLS configured only on rootNodes in createCluster()",
+      "prefer": "rootNodes for discovery plus defaults for credentials, TLS and command options",
+      "checklist": [
+        "rootNodes lists at least one reachable seed",
+        "defaults carries credentials, TLS and RESP",
+        "Every node client is created with the same settings"
+      ],
+      "example": "const cluster = createCluster({\n  rootNodes: [{ url: 'redis://10.0.0.1:30001' }],\n  defaults: { password: process.env.REDIS_PASSWORD, RESP: 3 },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/clustering.md"
+    },
+    {
+      "id": "REDIS-BP-013",
+      "topic": "pooling-and-clustering",
+      "title": "Keep multi-key operations in one hash slot",
+      "appliesTo": "Redis Cluster",
+      "severity": "must",
+      "when": "A command touches more than one key on a cluster",
+      "guidance": "Cluster nodes own disjoint hash slots, so MGET, MSET, DEL with several keys, transactions (MULTI/EXEC) and Lua scripts only work when every key maps to the same slot. Use hash tags — a common substring inside `{}` — in the key names (for example `user:{42}:profile` and `user:{42}:sessions`) so related keys are co-located. Otherwise the cluster answers with CROSSSLOT errors.",
+      "avoid": "MGET with keys that have unrelated names on a cluster",
+      "prefer": "{hashTag} in related keys so they share a slot",
+      "checklist": [
+        "Every multi-key command uses hash-tagged keys",
+        "Transactions and scripts touch one slot",
+        "Key naming is documented for the team"
+      ],
+      "example": "await cluster.mSet(['user:{42}:name', 'Ada', 'user:{42}:role', 'admin'])\nconst [name, role] = await cluster.mGet(['user:{42}:name', 'user:{42}:role'])",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/clustering.md"
+    },
+    {
+      "id": "REDIS-BP-014",
+      "topic": "pooling-and-clustering",
+      "title": "Configure Sentinel with a sentinel name and seed nodes",
+      "appliesTo": "node-redis 6.x sentinel",
+      "severity": "must",
+      "when": "Connecting through Redis Sentinel",
+      "guidance": "createSentinel needs the master `name` and at least one `sentinelRootNodes` entry; the client discovers the current master and replica set from the sentinels. In v6 commandOptions moved off nodeClientOptions/sentinelClientOptions to the top-level sentinel options — the nested location is no longer part of the types and was silently ignored in v5. Keep credentials and TLS in the node client options so both master and replica connections inherit them.",
+      "avoid": "commandOptions inside nodeClientOptions/sentinelClientOptions",
+      "prefer": "Top-level commandOptions with name, sentinelRootNodes and nodeClientOptions",
+      "checklist": [
+        "name and sentinelRootNodes are set",
+        "commandOptions is top-level",
+        "nodeClientOptions carries credentials and TLS"
+      ],
+      "example": "const sentinel = createSentinel({\n  name: 'mymaster',\n  sentinelRootNodes: [{ host: '127.0.0.1', port: 26379 }],\n  commandOptions: { timeout: 1000 },\n  nodeClientOptions: { password: process.env.REDIS_PASSWORD },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L97-L124"
+    },
+    {
+      "id": "REDIS-BP-015",
+      "topic": "pooling-and-clustering",
+      "title": "Plan for failover: the client reconnects, the write may not survive",
+      "appliesTo": "Replicated deployments",
+      "severity": "should",
+      "when": "Redis runs with replicas or in a managed failover setup",
+      "guidance": "On a failover the connection drops and reconnects to the new primary; commands issued during the transition fail or are retried. Data written to an asynchronous replica may be lost before it was replicated, so a key write is not durable just because the command resolved. For critical flows use WAIT (or a replica-count check) or an idempotent retry strategy at the boundary.",
+      "avoid": "Treating a resolved SET as a durable write under async replication",
+      "prefer": "WAIT for durability-critical writes and idempotent retries on topology errors",
+      "checklist": [
+        "Failover behaviour is documented for the team",
+        "Critical writes use WAIT or are idempotent on retry",
+        "Reconnect and failover events are logged"
+      ],
+      "example": "await client.set('order:42', payload)\nawait client.wait(1, 1000)",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/failover/"
+    },
+    {
+      "id": "REDIS-BP-016",
+      "topic": "transactions-and-pipelining",
+      "title": "End every multi() chain with exec()",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Queueing commands with client.multi()",
+      "guidance": "client.multi() returns a multi-command object that only queues commands. Nothing is sent until .exec() (or .execAsPipeline()) is awaited. A multi() chain that is built and dropped is a silent no-op, and because the client is a single shared object there is nothing else to flush it.",
+      "avoid": "client.multi().set('a','1').get('a') without an awaited exec()",
+      "prefer": "const replies = await client.multi().set('a','1').get('a').exec()",
+      "checklist": [
+        "Every multi() chain ends in exec()/execAsPipeline()",
+        "exec() is awaited",
+        "The returned replies array is checked for null entries"
+      ],
+      "example": "const replies = await client.multi().set('user:1', 'Ada').get('user:1').exec()\n// replies: ['OK', 'Ada']",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/transactions.md"
+    },
+    {
+      "id": "REDIS-BP-017",
+      "topic": "transactions-and-pipelining",
+      "title": "Use execAsPipeline() when you do not need atomicity",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Several independent commands can be batched",
+      "guidance": "MULTI/EXEC (the default for multi().exec()) wraps the batch in a transaction: commands are executed atomically and a watch() conflict aborts the whole batch. When the commands are independent and only the round trips matter, execAsPipeline() (or simply issuing the commands without awaiting each one) batches them without the transaction overhead or the abort semantics.",
+      "avoid": "Wrapping independent writes in MULTI/EXEC just to batch them",
+      "prefer": "multi().execAsPipeline() for batching, MULTI/EXEC only for atomicity",
+      "checklist": [
+        "Atomicity is required for every exec() call site",
+        "Batching-only call sites use execAsPipeline()",
+        "WATCH is only used with real transactions"
+      ],
+      "example": "const replies = await client.multi().incr('a').incr('b').execAsPipeline()",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/transactions.md"
+    },
+    {
+      "id": "REDIS-BP-018",
+      "topic": "transactions-and-pipelining",
+      "title": "Use WATCH for optimistic locking and retry on WatchError",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "A read-modify-write must be atomic",
+      "guidance": "MULTI/EXEC alone does not make a read-modify-write atomic: the value you read before MULTI can change before EXEC. WATCH key (in the multi() builder) marks keys as watched; if any of them changes before EXEC, the transaction aborts with WatchError and you must re-read and retry. Keep the watch scope small and the retry bounded.",
+      "avoid": "Reading a value, computing a new one and writing it in MULTI without WATCH",
+      "prefer": "watch(keys) + multi + exec, and retry the whole block on WatchError",
+      "checklist": [
+        "Read-modify-write cycles use WATCH",
+        "WatchError triggers a bounded retry of the whole block",
+        "The watched keys are the ones the write depends on"
+      ],
+      "example": "for (let attempt = 0; attempt < 5; attempt++) {\n  await client.watch('balance')\n  const current = Number(await client.get('balance'))\n  const tx = client.multi()\n  tx.set('balance', String(current + 10))\n  try {\n    await tx.exec()\n    break\n  } catch (err) {\n    if (!(err instanceof WatchError)) throw err\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/transactions.md"
+    },
+    {
+      "id": "REDIS-BP-019",
+      "topic": "transactions-and-pipelining",
+      "title": "Batch independent commands instead of awaiting each one in a loop",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "A request issues many independent commands",
+      "guidance": "node-redis pipelines automatically: issuing commands without awaiting each one queues them on the socket and reads the replies in order. A loop that awaits each SET pays one network round trip per command. Issue the commands (or wrap them in a pipeline/multi) and await the results together with Promise.all; keep ONE outstanding batch per connection when the commands are large.",
+      "avoid": "for (const item of items) await client.set(key(item), value(item))",
+      "prefer": "Promise.all(items.map(...)) or a pipeline/multi batch",
+      "checklist": [
+        "Independent commands are batched, not awaited one by one",
+        "Batches are sized so the socket is not flooded",
+        "Replies are checked for per-command errors"
+      ],
+      "example": "await Promise.all(items.map((item) => client.set(`item:${item.id}`, JSON.stringify(item))))",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/transpipe/"
+    },
+    {
+      "id": "REDIS-BP-020",
+      "topic": "transactions-and-pipelining",
+      "title": "Prefer Lua scripts or functions for multi-step atomic logic",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "A multi-step operation must be atomic and conditionally dependent",
+      "guidance": "A transaction cannot branch on a value it read (commands are queued). A Lua script runs atomically on the server and can read, compare and write in one round trip; defineScript() registers a script whose SHA is loaded lazily and re-sent on NOSCRIPT. Keep key access inside the same slot on a cluster and remember scripts block the server for their duration.",
+      "avoid": "Several client round trips guarded by optimistic locking when one script suffices",
+      "prefer": "defineScript()/EVAL with all keys passed as KEYS and values as ARGV",
+      "checklist": [
+        "Multi-step conditional logic lives in a script",
+        "All keys are passed explicitly (and hash-tagged on a cluster)",
+        "Script duration is bounded (no loops over large keyspaces)"
+      ],
+      "example": "const releaseLock = client.defineScript({\n  NUMBER_OF_KEYS: 1,\n  SCRIPT: `if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end`,\n})\nawait releaseLock.eval('lock:42', token)",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/programmability.md"
+    },
+    {
+      "id": "REDIS-BP-021",
+      "topic": "pubsub-and-streams",
+      "title": "Pass a listener to subscribe() and unsubscribe on shutdown",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Consuming pub/sub messages",
+      "guidance": "subscribe(channel, listener) binds the listener to that channel and requires a dedicated subscriber connection. Without a listener the command only registers interest and you still need to consume 'message' events. Unsubscribe explicitly (or quit the subscriber) on shutdown so the client can close, and remember pub/sub delivery is at-most-once: there is no replay for a disconnected subscriber.",
+      "avoid": "A subscriber that never unsubscribes, or a shared command client used for SUBSCRIBE",
+      "prefer": "A duplicated client with subscribe(channel, listener) and a clean unsubscribe/quit path",
+      "checklist": [
+        "Subscribers use a dedicated client",
+        "Each subscribe has a listener",
+        "Shutdown unsubscribes and quits the subscriber"
+      ],
+      "example": "const sub = client.duplicate()\nawait sub.connect()\nawait sub.subscribe('orders', (message) => handle(message))\nprocess.on('SIGTERM', async () => { await sub.unsubscribe('orders'); await sub.quit() })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pub-sub.md"
+    },
+    {
+      "id": "REDIS-BP-022",
+      "topic": "pubsub-and-streams",
+      "title": "Use streams, not pub/sub, when messages must not be lost",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "A message represents work that must be processed exactly once",
+      "guidance": "Pub/sub is fire-and-forget: a subscriber that is offline when a message is published never sees it. Streams persist entries, support consumer groups with pending-entry lists and let a consumer claim unacknowledged entries. Use XADD to produce, XREADGROUP to consume and XACK after processing; reclaim with XAUTOCLAIM/XCLAIM for stuck entries.",
+      "avoid": "Pub/sub for job queues or anything that must survive a restart",
+      "prefer": "Streams with consumer groups, XACK after processing and a claim loop for stuck entries",
+      "checklist": [
+        "Durable work uses streams, not pub/sub",
+        "Consumers XACK only after successful processing",
+        "Pending entries are reclaimed on failure"
+      ],
+      "example": "await client.xAdd('events', '*', { type: 'order', id: '42' })\nawait client.xReadGroup(consumer, 'workers', [{ key: 'events', id: '>' }])\n// after processing\nawait client.xAck('events', 'workers', entryId)",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pub-sub.md"
+    },
+    {
+      "id": "REDIS-BP-023",
+      "topic": "pubsub-and-streams",
+      "title": "Use the scan iterator instead of KEYS",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Enumerating a keyspace",
+      "guidance": "KEYS blocks the single-threaded server while it scans the whole database. node-redis exposes SCAN as an async iterator (client.scanIterator()) that pages with a cursor and yields keys or batches, so the server stays responsive. SCAN can return the same key twice and is not a snapshot; deduplicate if it matters. Prefer a known key pattern or an index over scanning.",
+      "avoid": "await client.keys('*') in application code",
+      "prefer": "for await (const key of client.scanIterator({ MATCH: 'user:*', COUNT: 100 }))",
+      "checklist": [
+        "No KEYS command in application code",
+        "scanIterator options bound the batch size",
+        "Duplicate keys are tolerated or deduplicated"
+      ],
+      "example": "for await (const key of client.scanIterator({ MATCH: 'user:*', COUNT: 100 })) {\n  // process key\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/scan-iterators.md"
+    },
+    {
+      "id": "REDIS-BP-024",
+      "topic": "pubsub-and-streams",
+      "title": "Handle XREADGROUP BLOCK on a dedicated connection with an explicit count",
+      "appliesTo": "node-redis 6.x streams",
+      "severity": "should",
+      "when": "A stream consumer blocks waiting for new entries",
+      "guidance": "XREADGROUP with BLOCK holds the connection until entries arrive or the block timeout expires, so it needs its own client. Always pass a COUNT so a burst does not return an unbounded batch, and a BLOCK timeout so the consumer can shut down cleanly. On a cluster the stream key must be in the same slot as any companion keys the processing touches.",
+      "avoid": "A blocking XREADGROUP on the shared command client, without COUNT",
+      "prefer": "Dedicated consumer client, COUNT and BLOCK set, graceful shutdown after the block timeout",
+      "checklist": [
+        "Blocking reads use a dedicated client",
+        "COUNT and BLOCK are explicit",
+        "Shutdown waits for or interrupts the blocked read"
+      ],
+      "example": "const consumer = client.duplicate()\nawait consumer.connect()\nawait consumer.xReadGroup('workers', 'c1', [{ key: 'events', id: '>' }], { COUNT: 10, BLOCK: 2000 })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pub-sub.md"
+    },
+    {
+      "id": "REDIS-BP-025",
+      "topic": "pubsub-and-streams",
+      "title": "Trim stream keys so they do not grow forever",
+      "appliesTo": "node-redis 6.x streams",
+      "severity": "should",
+      "when": "A stream receives continuous events",
+      "guidance": "Streams grow until you trim them. XADD accepts MAXLEN (approximate with ~) or MINID so old entries are evicted as new ones arrive, which keeps memory bounded and keeps a consumer group from re-reading ancient history. Choose the retention that matches your replay requirement and monitor XLEN.",
+      "avoid": "A stream with no trimming that receives events continuously",
+      "prefer": "XADD with an approximate MAXLEN or MINID matching the retention policy",
+      "checklist": [
+        "Every stream write trims by length or id",
+        "Retention matches the replay requirement",
+        "XLEN is monitored"
+      ],
+      "example": "await client.xAdd('events', '*', { type: 'order' }, { TRIM: { strategy: 'MAXLEN', strategyModifier: '~', threshold: 10000 } })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/pub-sub.md"
+    },
+    {
+      "id": "REDIS-BP-026",
+      "topic": "serialization-and-resp3",
+      "title": "RESP3 is the default in 6.x — review what changes with it",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Upgrading from node-redis 5 to 6",
+      "guidance": "node-redis 6 negotiates RESP3 unless you pin RESP: 2. Replies follow the protocol: hashes come back as objects, doubles as numbers, and several commands return normalised structured replies. Code that compared replies by string or relied on array shapes from RESP2 must be updated. Pin RESP: 2 only as a temporary migration aid, and remember legacy() inherits the parent client's protocol version.",
+      "avoid": "Assuming the v5 RESP2 reply shapes after upgrading to 6",
+      "prefer": "RESP3 with tests that assert the reply shapes your code actually consumes",
+      "checklist": [
+        "Reply shapes are asserted in tests",
+        "RESP: 2 pins are tracked and have a removal date",
+        "Legacy-mode clients pin the protocol they expect"
+      ],
+      "example": "const client = createClient({ url: process.env.REDIS_URL, RESP: 3 })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L20-L34"
+    },
+    {
+      "id": "REDIS-BP-027",
+      "topic": "serialization-and-resp3",
+      "title": "Set maintNotifications explicitly when you want v5 maintenance behaviour",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Deploying against Redis Enterprise or an environment that signals maintenance",
+      "guidance": "In 5.x maintNotifications defaulted to 'disabled'. In 6.x the default is derived from the protocol: 'auto' with RESP: 3 (the new default) and 'disabled' with RESP: 2. 'auto' is a real on-switch — the client subscribes to maintenance push frames and relaxes socket/command timeouts during maintenance windows, which changes topology-change behaviour. Set 'disabled' explicitly to keep the v5 default.",
+      "avoid": "Assuming the v5 maintenance behaviour after upgrading to 6 with default options",
+      "prefer": "maintNotifications: 'disabled' explicitly, or maintenance behaviour covered by failover tests",
+      "checklist": [
+        "maintNotifications is set explicitly or its behaviour is tested",
+        "Timeout relaxation during maintenance is understood",
+        "Failover behaviour is verified against the target deployment"
+      ],
+      "example": "const client = createClient({ url, maintNotifications: 'disabled' })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L82-L95"
+    },
+    {
+      "id": "REDIS-BP-028",
+      "topic": "serialization-and-resp3",
+      "title": "Serialize values deliberately instead of relying on implicit coercion",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Storing objects, numbers or binary data",
+      "guidance": "Redis stores byte strings: node-redis converts values and replies with implicit string/number conversions that differ between RESP2 and RESP3. Serialize structured data yourself with JSON and a schema version, keep numbers as strings you parse, and take control of Binary with the explicit command variants (or a Buffer-aware type mapping) when you need raw bytes.",
+      "avoid": "Relying on the driver to coerce objects to JSON",
+      "prefer": "JSON.stringify on write and JSON.parse plus a validator on read, or a typed type mapping",
+      "checklist": [
+        "Values are serialized explicitly",
+        "Round-trip tests exist for every stored shape",
+        "Binary payloads use the Buffer-aware variants"
+      ],
+      "example": "await client.hSet('user:42', { profile: JSON.stringify(profile) })\nconst raw = await client.hGet('user:42', 'profile')",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/RESP.md"
+    },
+    {
+      "id": "REDIS-BP-029",
+      "topic": "serialization-and-resp3",
+      "title": "Do not depend on null-prototype objects from RESP3 replies",
+      "appliesTo": "node-redis 6.x",
+      "severity": "info",
+      "when": "Comparing or serializing object replies such as HGETALL or XREAD",
+      "guidance": "6.x normalises object-like replies to plain objects ({} / Object.defineProperties) instead of the null-prototype objects used in v5. Code that asserted Object.getPrototypeOf(reply) === null, or deep-equality against Object.create(null), breaks. Key access, iteration and JSON serialization behave the same.",
+      "avoid": "Tests or code that assert a null prototype on a reply object",
+      "prefer": "Treat replies as plain objects and assert their keys and values instead",
+      "checklist": [
+        "No assertion on Object.getPrototypeOf(reply)",
+        "Deep equality is done against plain objects",
+        "Affected commands (HGETALL, XREAD, CONFIG GET) are covered by tests"
+      ],
+      "example": "const reply = await client.hGetAll('user:42')\n// v6: plain object\nassert.deepEqual(reply, { name: 'Ada' })",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L42-L56"
+    },
+    {
+      "id": "REDIS-BP-030",
+      "topic": "serialization-and-resp3",
+      "title": "Use keyPrefix to namespace keys instead of string-concatenating them",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Several applications share one Redis database",
+      "guidance": "The keyPrefix client option automatically prefixes every key a command touches (but not the keys you pass to eval or the keys inside a script's KEYS array unless the prefix placeholders are used). One prefix at the client boundary keeps tenants apart without threading a prefix helper through every call. Scan results already include the prefix, so do not prefix them twice.",
+      "avoid": "Manual `${env}:${key}` concatenation in every call site",
+      "prefer": "The keyPrefix option plus keys declared without the prefix",
+      "checklist": [
+        "keyPrefix is set per application or tenant",
+        "Scripts receive already-prefixed keys",
+        "Scan keys are not prefixed a second time"
+      ],
+      "example": "const client = createClient({ url, keyPrefix: 'app:' })\nawait client.set('session:1', token) // stored as app:session:1",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/client-side-caching.md"
+    },
+    {
+      "id": "REDIS-BP-031",
+      "topic": "error-handling-and-v6",
+      "title": "Distinguish error classes instead of matching message text",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Catching an error from a redis command",
+      "guidance": "node-redis exports error classes from @redis/client (ClientClosedError, ClientOfflineError, WatchError, ErrorReply, DisconnectsClientError, AbortError). Branch on the class or the ErrorReply prefix (WRONGTYPE, NOSCRIPT) rather than on message strings, which are localised server replies that can change between Redis versions.",
+      "avoid": "if (err.message.includes('closed'))",
+      "prefer": "if (err instanceof ClientClosedError) ...",
+      "checklist": [
+        "Error classes are imported from the redis package",
+        "Server error replies are matched by prefix",
+        "Unrecognised errors propagate with context"
+      ],
+      "example": "import { ClientClosedError, ErrorReply, WatchError } from 'redis'\n\ntry {\n  await client.get('k')\n} catch (err) {\n  if (err instanceof ClientClosedError) return null\n  if (err instanceof ErrorReply && err.message.startsWith('WRONGTYPE')) throw new TypeError('wrong key type')\n  throw err\n}",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/error-handling/"
+    },
+    {
+      "id": "REDIS-BP-032",
+      "topic": "error-handling-and-v6",
+      "title": "Remove the v5 unstableResp3 flags when upgrading to 6",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Upgrading a codebase that passed unstableResp3 or unstableResp3Modules",
+      "guidance": "unstableResp3 and unstableResp3Modules were the v5 gates for in-development RESP3 transforms gated. In 6 the transforms are stable and both options are absent from the option types, so TypeScript reports an unknown-property error and the runtime ignores them. Delete the properties; the reply shapes they enabled are now the default.",
+      "avoid": "createClient({ RESP: 3, unstableResp3: true }) after the upgrade",
+      "prefer": "createClient({ RESP: 3 }) — or simply omit RESP",
+      "checklist": [
+        "No unstableResp3/unstableResp3Modules anywhere in the codebase",
+        "RESP3 reply shapes are covered by tests",
+        "Remaining RESP: 2 pins are intentional"
+      ],
+      "example": "// v5\n// const client = createClient({ RESP: 3, unstableResp3: true })\n// v6\nconst client = createClient({})",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L66-L80"
+    },
+    {
+      "id": "REDIS-BP-033",
+      "topic": "error-handling-and-v6",
+      "title": "Set a per-command timeout instead of relying on one global value",
+      "appliesTo": "node-redis 6.x",
+      "severity": "should",
+      "when": "Commands have wildly different expected durations",
+      "guidance": "6.x added a default commandOptions.timeout of 5000ms where v5 had none. That boundary protects against hung connections but is too short for a deliberate slow operation and too long for a health check. Override it per call with withCommandOptions({ timeout }) or per command family, and treat an AbortError as a timeout rather than as a hard failure of the server.",
+      "avoid": "A single global timeout applied to both fast health checks and slow batch jobs",
+      "prefer": "Global timeout as a safety net plus explicit per-call overrides",
+      "checklist": [
+        "The global timeout is a documented safety net",
+        "Long commands set their own timeout",
+        "Timeouts are distinguishable from server errors"
+      ],
+      "example": "await client.withCommandOptions({ timeout: 30000 }).sendCommand(['SCAN', '0'])\n// AbortError means the command exceeded its deadline",
+      "exampleLang": "ts",
+      "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/docs/v5-to-v6.md#L126-L152"
+    },
+    {
+      "id": "REDIS-BP-034",
+      "topic": "error-handling-and-v6",
+      "title": "Do not use node-redis v5/v4 option names that no longer exist",
+      "appliesTo": "node-redis 6.x",
+      "severity": "must",
+      "when": "Porting client options from node_redis v3 or @redis/client v4",
+      "guidance": "The legacy options were removed years ago and never came back: `prefix` and `rename_commands` (renamed to keyPrefix and command renaming by the server's rename-command config) and `enable_offline_queue` (replaced by the fail-fast behaviour with an optional disableOfflineQueue switch). Passing them is silently ignored, which makes a migration look like it worked while the setting is dead.",
+      "avoid": "createClient({ prefix: 'app:', enable_offline_queue: true })",
+      "prefer": "keyPrefix, disableOfflineQueue and reconnectStrategy",
+      "checklist": [
+        "No prefix/rename_commands/enable_offline_queue options remain",
+        "keyPrefix and disableOfflineQueue are used where needed",
+        "A migration review covers the createClient options object"
+      ],
+      "example": "const client = createClient({ url, keyPrefix: 'app:', disableOfflineQueue: true })",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/migration/"
+    },
+    {
+      "id": "REDIS-BP-035",
+      "topic": "error-handling-and-v6",
+      "title": "Observe the client with events and OpenTelemetry instead of wrapping every call",
+      "appliesTo": "node-redis 6.x",
+      "severity": "info",
+      "when": "Adding metrics, tracing or slow-command detection",
+      "guidance": "node-redis emits events for connect, ready, reconnect, error, end and publishes command metrics. It also ships OpenTelemetry integration (the OpenTelemetry export and its metrics) that instruments commands without changing call sites. Use those channels for latency and error rate dashboards; wrapping every command call in a timer misses pipelined batches and adds noise.",
+      "avoid": "Manual per-call timers as the only observability",
+      "prefer": "Client events plus the OpenTelemetry integration for spans and metrics",
+      "checklist": [
+        "Client lifecycle events are logged",
+        "Command latency is exported through OpenTelemetry or events",
+        "Sensitive values are never logged"
+      ],
+      "example": "client.on('reconnecting', () => logger.warn('redis reconnecting'))\nclient.on('ready', () => logger.info('redis ready'))",
+      "exampleLang": "ts",
+      "source": "https://redis.io/docs/latest/develop/clients/nodejs/observability/"
+    }
+  ]
+}
