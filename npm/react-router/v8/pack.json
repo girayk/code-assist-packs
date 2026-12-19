@@ -1,0 +1,1079 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "react-router",
+  "dependency": "react-router",
+  "version": "8.5.5",
+  "requires": {},
+  "evidence": [
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L1-L5",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/index.ts#L90-L100",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/index.ts#L140-L164",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/index.ts#L183-L219",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/docs/upgrading/v7.md#L336-L336",
+    "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2364-L2365"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.22.0",
+          "rule": {
+            "id": "REACT-ROUTER-001",
+            "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138",
+            "requirement": "The consumer Node.js engine declaration must overlap the >=22.22.0 range published by react-router 8.5.5.",
+            "fix": "Raise the consumer engines.node floor to >=22.22.0 or deploy on a Node.js 22.22+ runtime."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "removedJsonUtil",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "json"
+      ],
+      "prohibit": {
+        "id": "REACT-ROUTER-002",
+        "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2364-L2365",
+        "requirement": "The json() utility was removed from react-router; index.ts no longer exports it, so calling it throws at runtime.",
+        "fix": "Return the raw value, wrap it with data(value, init) when a status or headers are needed, or use Response.json()."
+      }
+    },
+    {
+      "feature": "removedDeferUtil",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "defer"
+      ],
+      "prohibit": {
+        "id": "REACT-ROUTER-003",
+        "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2136-L2137",
+        "requirement": "defer() was removed from react-router; index.ts no longer exports it, so calling it throws at runtime.",
+        "fix": "Return raw promises from the loader and render them with <Await> or React use()."
+      }
+    },
+    {
+      "feature": "removedReactRouterDomImport",
+      "kind": "import",
+      "from": "react-router-dom",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "REACT-ROUTER-004",
+        "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/docs/upgrading/v7.md#L336-L336",
+        "requirement": "React Router v8 removes the react-router-dom re-export package; the repository no longer publishes it.",
+        "fix": "Import DOM-specific APIs from react-router/dom and everything else from react-router."
+      }
+    },
+    {
+      "feature": "routerFactoryRoutesArray",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "createBrowserRouter",
+        "createHashRouter",
+        "createMemoryRouter"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array",
+          "nonEmpty": true
+        },
+        "rule": {
+          "id": "REACT-ROUTER-005",
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/router/router.ts#L1064-L1067",
+          "test": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/__tests__/router/router-test.ts#L92-L102",
+          "requirement": "The data router factories delegate to createRouter, which throws \"You must provide a non-empty routes array to createRouter\" for an empty or missing routes array.",
+          "fix": "Pass the non-empty array of route objects as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "staticHandlerRoutesArray",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "createStaticHandler"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array",
+          "nonEmpty": true
+        },
+        "rule": {
+          "id": "REACT-ROUTER-006",
+          "advisory": true,
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/router/router.ts#L4393-L4396",
+          "requirement": "createStaticHandler throws \"You must provide a non-empty routes array to createStaticHandler\" for an empty or missing routes array.",
+          "fix": "Pass the non-empty array of route objects as the first argument."
+        }
+      }
+    },
+    {
+      "feature": "staticRouterContextArgument",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "createStaticRouter"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "REACT-ROUTER-007",
+          "advisory": true,
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/dom/server.tsx#L364-L375",
+          "requirement": "createStaticRouter(routes, context) reads context._match while building the static router, so the StaticHandlerContext is required.",
+          "fix": "Pass the StaticHandlerContext returned by staticHandler.query(request) as the second argument."
+        }
+      }
+    },
+    {
+      "feature": "redirectTargetArgument",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "redirect",
+        "redirectDocument",
+        "replace"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-ROUTER-008",
+          "advisory": true,
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/router/utils.ts#L2319-L2321",
+          "requirement": "redirect()/redirectDocument()/replace() take the destination URL as a non-empty string and set it as the Location header.",
+          "fix": "Pass a non-empty path or absolute URL, and validate any user-supplied destination."
+        }
+      }
+    },
+    {
+      "feature": "dataInitArgument",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "data"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "number",
+              "allowMissing": true
+            },
+            {
+              "kind": "plainObject",
+              "allowMissing": true
+            }
+          ]
+        },
+        "rule": {
+          "id": "REACT-ROUTER-009",
+          "advisory": true,
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/router/utils.ts#L2269-L2274",
+          "requirement": "data(value, init) accepts only a numeric status or a ResponseInit object as its second argument.",
+          "fix": "Pass a status number, a ResponseInit object, or omit the argument."
+        }
+      }
+    },
+    {
+      "feature": "routerProviderAllowedProps",
+      "kind": "jsx",
+      "from": "react-router",
+      "names": [
+        "RouterProvider"
+      ],
+      "checks": [
+        {
+          "fields": [
+            "router",
+            "flushSync",
+            "onError",
+            "useTransitions",
+            "key"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "REACT-ROUTER-011",
+            "advisory": true,
+            "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/components.tsx#L302-L420",
+            "requirement": "RouterProvider only consumes the router, flushSync, onError and useTransitions props; other props are ignored.",
+            "fix": "Remove unknown props from RouterProvider and configure the router instance instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routerProviderRouterProp",
+      "kind": "jsx",
+      "from": "react-router",
+      "names": [
+        "RouterProvider",
+        "StaticRouterProvider"
+      ],
+      "checks": [
+        {
+          "fields": [
+            "router"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "REACT-ROUTER-010",
+            "advisory": true,
+            "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/components.tsx#L302-L308",
+            "requirement": "RouterProviderProps declares router as a required prop and reads router.state during render.",
+            "fix": "Create the router once outside the React tree and pass the instance via the router prop."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "browserRouterOptions",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "createBrowserRouter",
+        "createHashRouter"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "basename",
+            "getContext",
+            "future",
+            "hydrationData",
+            "instrumentations",
+            "dataStrategy",
+            "patchRoutesOnNavigation",
+            "window"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "REACT-ROUTER-012",
+            "advisory": true,
+            "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/dom/lib.tsx#L138-L622",
+            "requirement": "DOMRouterOpts only reads basename, getContext, future, hydrationData, instrumentations, dataStrategy, patchRoutesOnNavigation and window from the second argument; other keys are silently ignored.",
+            "fix": "Pass only supported DOMRouterOpts keys to createBrowserRouter/createHashRouter, moving route-level configuration into the route objects."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "memoryRouterOptions",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "createMemoryRouter"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "basename",
+            "getContext",
+            "future",
+            "hydrationData",
+            "initialEntries",
+            "initialIndex",
+            "instrumentations",
+            "dataStrategy",
+            "patchRoutesOnNavigation"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "REACT-ROUTER-013",
+            "advisory": true,
+            "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/components.tsx#L97-L209",
+            "requirement": "MemoryRouterOpts only reads basename, getContext, future, hydrationData, initialEntries, initialIndex, instrumentations, dataStrategy and patchRoutesOnNavigation; browser-only keys such as window are ignored.",
+            "fix": "Pass only supported MemoryRouterOpts keys to createMemoryRouter."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "routeLoaderDataIdArgument",
+      "kind": "call",
+      "from": "react-router",
+      "names": [
+        "useRouteLoaderData"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "REACT-ROUTER-014",
+          "advisory": true,
+          "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/hooks.tsx#L1674-L1679",
+          "requirement": "useRouteLoaderData(routeId) looks the id up in loaderData and returns undefined for an empty or unknown route id.",
+          "fix": "Pass the route id exactly as it appears in the route tree, for example \"routes/teams\"."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "REACT-ROUTER-BP-001",
+      "topic": "core",
+      "title": "Choose one routing mode deliberately and stay inside its API surface",
+      "appliesTo": "React Router 8.5.5",
+      "severity": "must",
+      "when": "Starting a React Router app or adding the first router to an existing React tree",
+      "guidance": "React Router 8 has three additive modes chosen by the top-level router API: Declarative (BrowserRouter + Routes/Route), Data (createBrowserRouter + RouterProvider, adding loader, action, middleware and useFetcher) and Framework (the @react-router/dev Vite plugin plus route modules). Moving up a mode adds features but also takes over bundling, rendering and server abstractions. Decide once per app, then use only the APIs documented for that mode: the mode availability table marks hooks such as useFetcher, useLoaderData and the pending-state props as unavailable in Declarative mode. Mixing a declarative <Routes> tree inside a data router silently loses loader data.",
+      "avoid": "Mounting createBrowserRouter in one file and also rendering <BrowserRouter> or <Routes> elsewhere in the same app",
+      "prefer": "One router per app: createBrowserRouter + <RouterProvider> for Data mode, or the Vite plugin with routes.ts for Framework mode",
+      "checklist": [
+        "Pick Declarative, Data or Framework mode based on how much of routing and data the router should own",
+        "Confirm every hook and component you import is supported in the chosen mode",
+        "Keep exactly one top-level router instance in the app",
+        "In Framework mode, register routes through app/routes.ts instead of a manual route array"
+      ],
+      "example": "import { createBrowserRouter, RouterProvider } from \"react-router\";\n\nconst router = createBrowserRouter([\n  { path: \"/\", Component: Root, loader: loadRoot },\n  { path: \"/about\", Component: About },\n]);\n\ncreateRoot(document.getElementById(\"root\")!).render(\n  <RouterProvider router={router} />,\n);\n// Do not additionally render <BrowserRouter>/<Routes> in this app.",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/modes",
+      "sources": [
+        "https://reactrouter.com/start/data/routing"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-002",
+      "topic": "core",
+      "title": "Create the data router once outside the React tree and pass the instance down",
+      "appliesTo": "Data mode",
+      "severity": "must",
+      "when": "Building a createBrowserRouter / createHashRouter / createMemoryRouter instance for <RouterProvider>",
+      "guidance": "The router is a stateful object that owns history, in-flight navigations and revalidation. The createBrowserRouter documentation states that data routers should not be held in React state and should be created once outside the React tree, then passed to <RouterProvider router={router}>. Creating the router inside a component body (or in useState) re-creates history and route matches on every render, drops pending submissions and defeats hydration data.",
+      "avoid": "const [router] = useState(() => createBrowserRouter(routes)) or createBrowserRouter(...) inside a render function",
+      "prefer": "Module-scope const router = createBrowserRouter(routes) passed to <RouterProvider router={router} />",
+      "checklist": [
+        "Define the router at module scope or in a dedicated router module",
+        "Pass the same instance to every <RouterProvider> in the tree",
+        "Keep mutable route data in loaders, not in router construction",
+        "In tests, build a fresh router per test instead of sharing a module-scope one"
+      ],
+      "example": "// router.ts — created once per page load\nimport { createBrowserRouter } from \"react-router\";\nimport { routes } from \"./routes\";\n\nexport const router = createBrowserRouter(routes);\n\n// main.tsx\nimport { RouterProvider } from \"react-router\";\nimport { router } from \"./router\";\n\ncreateRoot(document.getElementById(\"root\")!).render(\n  <RouterProvider router={router} />,\n);",
+      "exampleLang": "tsx",
+      "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/lib/dom/lib.tsx#L629-L630",
+      "sources": [
+        "https://reactrouter.com/api/data-routers/createBrowserRouter",
+        "https://reactrouter.com/api/data-routers/createMemoryRouter"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-003",
+      "topic": "core",
+      "title": "Run react-router 8 on Node.js 22.22 or newer",
+      "appliesTo": "Node.js runtime",
+      "severity": "must",
+      "when": "Pinning the runtime for a React Router 8 server, build pipeline or CI image",
+      "guidance": "react-router 8.5.5 publishes engines.node \">=22.22.0\", and its peer dependencies require React and ReactDOM 19.2.7 or newer. The adapter packages that a Framework mode app deploys with (@react-router/node, @react-router/serve, @react-router/express) share that runtime floor. Upgrade the Node.js image, CI matrix and local .nvmrc together so prerendering, the dev server and the production handler run on a supported runtime.",
+      "avoid": "Deploying a v8 app on Node.js 20 or 22.21 while the package declares >=22.22.0",
+      "prefer": "Node.js 22.22+ in package.json engines, CI and the deployment image, paired with React 19.2.7+",
+      "checklist": [
+        "Set engines.node to >=22.22.0 in the application package.json",
+        "Update the CI matrix and container base image to match",
+        "Upgrade react and react-dom to 19.2.7 or newer",
+        "Verify @react-router/node and @react-router/serve versions match react-router"
+      ],
+      "example": "{\n  \"engines\": { \"node\": \">=22.22.0\" },\n  \"dependencies\": {\n    \"react\": \"19.2.7\",\n    \"react-dom\": \"19.2.7\",\n    \"react-router\": \"8.5.5\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138",
+      "sources": [
+        "https://reactrouter.com/start/framework/installation"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-004",
+      "topic": "core",
+      "title": "Prefer Route.ComponentProps from the generated route types over untyped hooks",
+      "appliesTo": "Framework mode",
+      "severity": "should",
+      "when": "Writing the default export of a route module under app/routes",
+      "guidance": "In Framework mode the typegen emits a Route namespace per route module with LoaderArgs, ActionArgs, ComponentProps, MiddlewareFunction and friends. Destructuring loaderData, actionData, params and matches from Route.ComponentProps gives the component the exact loader/action return types without importing useLoaderData/useParams and re-declaring generics. Use the hooks only where props are not available (nested components, layout helpers), and then type them with the same generated types.",
+      "avoid": "export default function Page() { const data = useLoaderData<any>(); } inside a generated route module",
+      "prefer": "export default function Page({ loaderData, params }: Route.ComponentProps) { ... }",
+      "checklist": [
+        "Import type { Route } from \"./+types/<route-file>\"",
+        "Annotate loader with Route.LoaderArgs and action with Route.ActionArgs",
+        "Destructure loaderData, actionData, params and matches in the component",
+        "Re-run typegen after moving or renaming route modules"
+      ],
+      "example": "import type { Route } from \"./+types/team\";\n\nexport async function loader({ params }: Route.LoaderArgs) {\n  return { team: await getTeam(params.teamId) };\n}\n\nexport default function Team({ loaderData, params }: Route.ComponentProps) {\n  return (\n    <h1>\n      {loaderData.team.name} ({params.teamId})\n    </h1>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/framework/route-module",
+      "sources": [
+        "https://reactrouter.com/start/framework/routing"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-005",
+      "topic": "modes-and-routing",
+      "title": "Model layouts with nested route objects and render children through Outlet",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "Sharing a shell, navigation or data-loading boundary between several URLs",
+      "guidance": "Nested routes are declared with children, and the parent path is automatically prefixed onto each child so { path: \"dashboard\", children: [{ path: \"settings\" }] } matches /dashboard/settings. The parent route must render <Outlet /> or its children never render. Because loaders run in parallel for every matched branch, giving the layout a loader gives every child page the same shell data without prop drilling.",
+      "avoid": "Repeating the same layout component in every leaf route object instead of nesting",
+      "prefer": "One layout route object with children and an <Outlet /> in its component",
+      "checklist": [
+        "Put shared UI and shared loaders on the parent route object",
+        "Render <Outlet /> inside the parent component",
+        "Keep child paths relative to the parent path",
+        "List every branch that needs its own error boundary in the same tree"
+      ],
+      "example": "createBrowserRouter([\n  {\n    path: \"/dashboard\",\n    Component: Dashboard,\n    loader: loadShell,\n    children: [\n      { index: true, Component: Home },\n      { path: \"settings\", Component: Settings, loader: loadSettings },\n    ],\n  },\n]);\n\nfunction Dashboard() {\n  return (\n    <main>\n      <h1>Dashboard</h1>\n      <Outlet />\n    </main>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/routing"
+    },
+    {
+      "id": "REACT-ROUTER-BP-006",
+      "topic": "modes-and-routing",
+      "title": "Use an index route instead of an empty child path",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "A parent URL such as /concerts must render its own content next to nested children",
+      "guidance": "An index route renders at the parent URL without adding a URL segment, so { index: true } is the documented way to fill the default child slot. Setting path: \"\" creates an ambiguous child that competes with the parent route, and omitting the index route entirely leaves the parent URL unmatched. In Framework mode the same thing is expressed with index(\"./home.tsx\") in routes.ts.",
+      "avoid": "{ path: \"\", Component: Home } inside a parent route's children",
+      "prefer": "{ index: true, Component: Home } as the default child of the parent route",
+      "checklist": [
+        "Give each layout route at most one index child",
+        "Use index(true) rather than path: \"\" in the route array",
+        "In routes.ts use index(\"./file.tsx\") for the same slot",
+        "Verify the parent URL still renders when no child matches"
+      ],
+      "example": "createBrowserRouter([\n  {\n    path: \"concerts\",\n    Component: ConcertsLayout,\n    children: [\n      { index: true, Component: ConcertsHome },\n      { path: \":city\", Component: ConcertsCity },\n    ],\n  },\n]);",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/routing"
+    },
+    {
+      "id": "REACT-ROUTER-BP-007",
+      "topic": "modes-and-routing",
+      "title": "Use pathless prefix routes to group auth or data boundaries without adding a URL segment",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "Several URLs share a guard, loader or error boundary but must not share a URL segment",
+      "guidance": "A route object without a path (a prefix or pathless layout route) contributes no URL segment but still participates in matching, so its loader, action and ErrorBoundary wrap every child. This is the documented way to require a session for /account and /billing at once without moving them under /app. In Framework mode the equivalent is a file route named with a leading underscore.",
+      "avoid": "Adding a fake /app segment to every authenticated URL so one layout can wrap them",
+      "prefer": "A pathless layout route whose children keep their real paths",
+      "checklist": [
+        "Group routes that share a guard under one pathless parent",
+        "Put the auth check in the parent loader or middleware",
+        "Give the parent an ErrorBoundary for guard failures",
+        "Confirm the resulting URLs contain no extra segment"
+      ],
+      "example": "createBrowserRouter([\n  {\n    Component: AuthedLayout,\n    loader: requireSession,\n    ErrorBoundary: AuthedError,\n    children: [\n      { path: \"account\", Component: Account },\n      { path: \"billing\", Component: Billing },\n    ],\n  },\n]);",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/routing"
+    },
+    {
+      "id": "REACT-ROUTER-BP-008",
+      "topic": "modes-and-routing",
+      "title": "Keep Framework mode routes declarative in app/routes.ts",
+      "appliesTo": "Framework mode",
+      "severity": "must",
+      "when": "Registering routes for a @react-router/dev Vite application",
+      "guidance": "Framework mode routes are declared in app/routes.ts with the index(), route() and layout() helpers from @react-router/dev/routes, and each entry points at a route module. The array is the single source of truth for type-safe href, typegen for Route modules and automatic code splitting. Do not hand-write the route tree elsewhere, and do not import route() helpers into client code; the array is evaluated at build time.",
+      "avoid": "Creating files under app/routes and expecting them to be picked up without an entry in routes.ts",
+      "prefer": "export default [index(\"./home.tsx\"), route(\"products/:pid\", \"./product.tsx\")] satisfies RouteConfig",
+      "checklist": [
+        "List every route module in app/routes.ts with index()/route()/layout()",
+        "Add a TypeScript type annotation (satisfies RouteConfig) to the exported array",
+        "Use nested arrays inside route() for child routes",
+        "Never import app/routes.ts from runtime code"
+      ],
+      "example": "import { index, route, type RouteConfig } from \"@react-router/dev/routes\";\n\nexport default [\n  index(\"./home.tsx\"),\n  route(\"products/:pid\", \"./product.tsx\"),\n  route(\"dashboard\", \"./dashboard.tsx\", [\n    route(\"settings\", \"./dashboard.settings.tsx\"),\n  ]),\n] satisfies RouteConfig;",
+      "exampleLang": "ts",
+      "source": "https://reactrouter.com/start/framework/routing",
+      "sources": [
+        "https://reactrouter.com/start/framework/route-module",
+        "https://reactrouter.com/how-to/file-route-conventions"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-009",
+      "topic": "modes-and-routing",
+      "title": "Read dynamic segments and splats only from params",
+      "appliesTo": "All modes",
+      "severity": "should",
+      "when": "A route pattern contains :param segments or a * splat",
+      "guidance": "Route parameters are parsed by the router and handed to loaders, actions and components as strings; :city matches one segment and * captures the remainder. Parse them from the route rather than splitting location.pathname by hand, and validate them before use. In Data mode read params via useParams() or the loader argument; in Framework mode take them from Route.ComponentProps. Optional segments use a trailing ? and may be undefined, so every consumer must handle the missing case.",
+      "avoid": "useLocation().pathname.split(\"/\") to recover a route parameter",
+      "prefer": "params from the loader argument or useParams(), validated before use",
+      "checklist": [
+        "Declare :param or * in the route pattern instead of parsing pathname",
+        "Validate params before hitting the database",
+        "Handle optional (:param?) and splat (*) values that can be empty",
+        "URL-encode values when generating links with generatePath"
+      ],
+      "example": "export async function loader({ params }: Route.LoaderArgs) {\n  const teamId = params.teamId; // string, from \"/teams/:teamId\"\n  if (!teamId) throw new Response(\"Team not found\", { status: 404 });\n  return { team: await getTeam(teamId) };\n}\n\nexport default function Team({ params }: Route.ComponentProps) {\n  return <h1>Team {params.teamId}</h1>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/routing"
+    },
+    {
+      "id": "REACT-ROUTER-BP-010",
+      "topic": "loaders-and-actions",
+      "title": "Load data in route loaders so it resolves before the route renders",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "A route needs server or database data",
+      "guidance": "A loader runs before the route component renders, in parallel across every matched route, and its return value becomes loaderData for that route. Fetching in useEffect instead re-creates the request waterfall and loses the router's pending, revalidation and error handling. Return plain serializable data (or data(value, init) when you need a status or headers) and keep the fetch itself in the loader; the router dedupes and cancels per navigation.",
+      "avoid": "useEffect(() => { fetch(...).then(setState) }, []) inside a route component",
+      "prefer": "export async function loader() { return { records: await getRecords() } } read with useLoaderData() or loaderData props",
+      "checklist": [
+        "Export loader from the route module (Framework) or set loader on the route object (Data)",
+        "Return plain objects or arrays, not class instances or functions",
+        "Use data(value, { status, headers }) when the response needs metadata",
+        "Read the result with Route.ComponentProps or useLoaderData<T>()"
+      ],
+      "example": "export async function loader() {\n  return { records: await getSomeRecords() };\n}\n\nexport default function MyRoute({ loaderData }: Route.ComponentProps) {\n  return <ul>{\n    loaderData.records.map((r) => <li key={r.id}>{r.name}</li>)\n  }</ul>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/data-loading",
+      "sources": [
+        "https://reactrouter.com/start/framework/data-loading",
+        "https://reactrouter.com/api/hooks/useLoaderData"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-011",
+      "topic": "loaders-and-actions",
+      "title": "Mutate through route actions and rely on automatic revalidation",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "Writing data from a form submission or any user mutation",
+      "guidance": "Route actions handle non-GET submissions. When an action completes, React Router revalidates the loaders for every matched route on the page, so the UI reflects server state without manual cache invalidation. Return the updated entity from the action if the page needs to show a result (read it with useActionData() or fetcher.data). Keep mutations in actions rather than calling the API from an onClick and patching local state.",
+      "avoid": "Calling the mutation API from a click handler and manually refetching every list afterwards",
+      "prefer": "action: async ({ request }) => { const form = await request.formData(); return updateProject(form) }",
+      "checklist": [
+        "Define action on the route that owns the mutation",
+        "Read the payload with await request.formData() (or request.json())",
+        "Return the updated record so useActionData/fetcher.data can render it",
+        "Let the router revalidate loaders instead of refetching by hand"
+      ],
+      "example": "export async function action({ request }: Route.ActionArgs) {\n  const formData = await request.formData();\n  const title = String(formData.get(\"title\") ?? \"\");\n  const project = await someApi.updateProject({ title });\n  return project;\n}\n\nexport default function Project({ actionData }: Route.ComponentProps) {\n  return actionData ? <p>{actionData.title} updated</p> : null;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/data/actions",
+      "sources": [
+        "https://reactrouter.com/start/framework/actions"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-012",
+      "topic": "loaders-and-actions",
+      "title": "Redirect from loaders and actions with redirect() and throw the Response",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "A loader or action must send the user elsewhere, for example to /login when unauthenticated",
+      "guidance": "redirect() returns a Response with a Location header; throwing it from a loader or action makes the router follow it as a navigation, so the current route never renders. Returning the redirect instead of throwing leaves the guard ineffective. redirectDocument() forces a full document reload for external or non-router targets, and replace() records the navigation without a history entry. Always validate any user-supplied destination before passing it to redirect().",
+      "avoid": "return redirect(\"/login\") from a loader guard, or window.location.href = ... inside a loader",
+      "prefer": "throw redirect(\"/login\", { headers }) inside loader/action; use redirectDocument() for full page reloads",
+      "checklist": [
+        "Throw, do not return, the result of redirect() inside loaders/actions",
+        "Use redirectDocument() when the target is outside the router",
+        "Use replace() to avoid adding a history entry",
+        "Validate the destination of any user-controlled redirect"
+      ],
+      "example": "import { redirect } from \"react-router\";\n\nexport async function loader({ request }: Route.LoaderArgs) {\n  if (!isLoggedIn(request)) {\n    throw redirect(\"/login\", { headers: new Headers() });\n  }\n  return { ok: true };\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/utils/redirect",
+      "sources": [
+        "https://reactrouter.com/api/utils/redirectDocument",
+        "https://reactrouter.com/api/utils/replace"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-013",
+      "topic": "loaders-and-actions",
+      "title": "Use data() instead of hand-built Response objects for loader and action results",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "A loader or action returns data that also needs a status code or headers",
+      "guidance": "data(value, init) wraps a plain value with an optional numeric status or ResponseInit, so the router can both serialize the value and apply the metadata. It replaces the removed json() helper and avoids the serialization surprises of constructing Response objects by hand. The second argument accepts only a number or a ResponseInit object. In Framework mode, headers returned this way still have to be returned from the route module's headers export to reach the browser, except Set-Cookie which is always preserved.",
+      "avoid": "new Response(JSON.stringify(value), { headers }) or the removed json(value) helper",
+      "prefer": "return data(value, { status: 201, headers: { \"Cache-Control\": \"no-store\" } })",
+      "checklist": [
+        "Return data(value) when no metadata is needed and data(value, init) when it is",
+        "Pass a number status or a ResponseInit object as the second argument",
+        "Export headers() in Framework mode to send loader/action headers to the browser",
+        "Remember Set-Cookie is preserved automatically; other headers are not"
+      ],
+      "example": "import { data } from \"react-router\";\n\nexport async function loader() {\n  const [page, ms] = await timed(() => getPage());\n  return data(page, {\n    status: 200,\n    headers: { \"Server-Timing\": `page;dur=${ms}` },\n  });\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/utils/data",
+      "sources": [
+        "https://reactrouter.com/how-to/headers"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-014",
+      "topic": "loaders-and-actions",
+      "title": "Add clientLoader and clientAction only for data that must be fetched in the browser",
+      "appliesTo": "Framework mode",
+      "severity": "should",
+      "when": "A route should read from localStorage, IndexedDB or a browser-only API, or skip the server request after hydration",
+      "guidance": "Framework mode routes can pair the server loader with clientLoader and the server action with clientAction. The client loader runs on client navigations; during hydration it receives serverLoader() so it can reuse the server result instead of re-fetching. Set clientLoader.hydrate = true on the initial route that must run in the browser, and provide a HydrateFallback so the page is not blank while it runs. When the server data is complete, return undefined from clientLoader to skip client fetching.",
+      "avoid": "Moving all data loading into clientLoader and losing SSR data, or reading window/localStorage inside a server loader",
+      "prefer": "Server loader for SSR data, clientLoader with hydrate for browser-only data, HydrateFallback for the pending state",
+      "checklist": [
+        "Access window, localStorage and other browser APIs only inside clientLoader/clientAction",
+        "Call serverLoader() during hydration instead of re-fetching the same data",
+        "Set clientLoader.hydrate = true and export HydrateFallback when the client must load on first render",
+        "Return undefined from clientLoader when the server already provided everything"
+      ],
+      "example": "export async function clientLoader({ serverLoader }: Route.ClientLoaderArgs) {\n  const local = readDraftFromLocalStorage();\n  if (local) return local;\n  return await serverLoader(); // reuse the server loader during hydration\n}\nclientLoader.hydrate = true;\n\nexport function HydrateFallback() {\n  return <p>Loading draft...</p>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/how-to/client-data"
+    },
+    {
+      "id": "REACT-ROUTER-BP-015",
+      "topic": "loaders-and-actions",
+      "title": "Validate submitted form data inside the action and return field errors",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "An action reads user input from a Form or fetcher submission",
+      "guidance": "FormData values are strings, can be missing and are fully user-controlled. Parse them in the action, return a structured error result (for example { errors: { email: \"...\" } } with status 400 via data()) instead of throwing for validation failures, and render those errors from actionData or fetcher.data. Reserve thrown Responses for genuinely exceptional states. Never trust a hidden input or a client-side check for authorization.",
+      "avoid": "formData.get(\"email\") as string used directly in a query, or throwing for every validation error",
+      "prefer": "Parse with a schema in the action, return data({ errors }, { status: 400 }) and render them next to the fields",
+      "checklist": [
+        "Convert and validate every FormData entry in the action",
+        "Return field errors with status 400 rather than throwing an Error",
+        "Re-render the form with actionData/fetcher.data and keep the submitted values",
+        "Re-check authorization server-side on every submission"
+      ],
+      "example": "import { data } from \"react-router\";\n\nexport async function action({ request }: Route.ActionArgs) {\n  const form = await request.formData();\n  const email = String(form.get(\"email\") ?? \"\");\n  if (!email.includes(\"@\")) {\n    return data({ errors: { email: \"Enter a valid email\" } }, { status: 400 });\n  }\n  await saveEmail(email);\n  return { ok: true };\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/how-to/form-validation"
+    },
+    {
+      "id": "REACT-ROUTER-BP-016",
+      "topic": "navigation-and-pending-ui",
+      "title": "Derive global pending UI from useNavigation instead of local loading flags",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "The UI must respond while a navigation is loading the next route's loaders",
+      "guidance": "When the user navigates, the loaders for the next page are awaited before it renders. useNavigation() exposes that in-flight navigation: navigation.state is \"idle\" | \"loading\" | \"submitting\" and navigation.location is the target URL while navigating. Booleans such as Boolean(navigation.location) drive a top-level progress bar without any local loading state, and the flag clears automatically when the navigation commits or errors.",
+      "avoid": "Tracking loading with a useEffect + setLoading(true) wrapper around every link",
+      "prefer": "const isNavigating = Boolean(useNavigation().location) rendered as a global indicator",
+      "checklist": [
+        "Read navigation.state and navigation.location from useNavigation()",
+        "Render a global pending indicator while navigation.location is truthy",
+        "Use navigation.state === \"submitting\" for form submissions",
+        "Never keep a parallel loading boolean in component state"
+      ],
+      "example": "import { useNavigation } from \"react-router\";\n\nexport default function Root() {\n  const navigation = useNavigation();\n  const isNavigating = Boolean(navigation.location);\n  return (\n    <>\n      {isNavigating && <Spinner />}\n      <Outlet />\n    </>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/framework/pending-ui",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useNavigation"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-017",
+      "topic": "navigation-and-pending-ui",
+      "title": "Use NavLink's isPending, isActive and end props for link-level state",
+      "appliesTo": "All modes",
+      "severity": "should",
+      "when": "A navigation link should show active and pending state",
+      "guidance": "NavLink's children, className and style props accept functions that receive { isActive, isPending, isTransitioning }. isPending is true while the destination route is still loading, which localizes pending feedback to the link the user clicked. isActive stays true for descendant routes, so pass end when only an exact match should be highlighted (for example the home link).",
+      "avoid": "Re-implementing active/pending styling by comparing useLocation().pathname in every link",
+      "prefer": "className={({ isActive, isPending }) => isPending ? \"pending\" : isActive ? \"active\" : \"\"}",
+      "checklist": [
+        "Style links with the isActive/isPending arguments instead of pathname comparisons",
+        "Add the end prop when the link must match only its own URL exactly",
+        "Show a pending affordance for the link that is loading",
+        "Keep <Link> for links that never need active state"
+      ],
+      "example": "<NavLink\n  to=\"/about\"\n  end\n  className={({ isActive, isPending }) =>\n    isPending ? \"pending\" : isActive ? \"active\" : \"\"\n  }\n>\n  {({ isPending }) => (isPending ? \"Loading...\" : \"About\")}\n</NavLink>",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/components/NavLink",
+      "sources": [
+        "https://reactrouter.com/start/framework/pending-ui"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-018",
+      "topic": "navigation-and-pending-ui",
+      "title": "Use a fetcher for form submissions that must not navigate",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "A form mutation should stay on the current page (todo toggles, inline edits, like buttons)",
+      "guidance": "A plain <Form> triggers a router navigation and adds a browser history entry; a fetcher does not. fetcher.state (\"idle\" | \"submitting\" | \"loading\") and fetcher.data give the form its own independent pending and result state, and fetcher.formData exposes the optimistic values before the action resolves. Multiple fetchers can be active at once, something a single global navigation state cannot express.",
+      "avoid": "<Form method=\"post\" onSubmit={e => e.preventDefault()}> for mutations that should not navigate",
+      "prefer": "const fetcher = useFetcher(); fetcher.submit(data, { method: \"post\", action: \"/update-task\" })",
+      "checklist": [
+        "Use useFetcher() for in-page mutations and autosave",
+        "Disable the submit control with fetcher.state !== \"idle\"",
+        "Read the action result from fetcher.data",
+        "Use fetcher.formData to render optimistic UI immediately"
+      ],
+      "example": "import { useFetcher } from \"react-router\";\n\nfunction Task({ task }: { task: TaskModel }) {\n  const fetcher = useFetcher();\n  const busy = fetcher.state !== \"idle\";\n  return (\n    <fetcher.Form method=\"post\" action={`/task/${task.id}`}>\n      <button type=\"submit\" disabled={busy}>\n        {busy ? \"Saving...\" : \"Save\"}\n      </button>\n    </fetcher.Form>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/how-to/fetchers",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useFetcher"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-019",
+      "topic": "navigation-and-pending-ui",
+      "title": "Block navigation with useBlocker when a form has unsaved changes",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "A partially filled form or an unsaved editor must survive navigation",
+      "guidance": "useBlocker(shouldBlock) intercepts router navigations that would unmount the component and exposes blocker.state (\"unblocked\" | \"blocked\" | \"proceeding\") plus blocker.proceed() and blocker.reset(). Render a confirmation dialog while the state is \"blocked\", call proceed() to allow the navigation, or reset() to stay. Note that blockers cover router navigations only; browser close and reload need the beforeunload hook.",
+      "avoid": "window.onbeforeunload as the only guard for in-app navigation",
+      "prefer": "useBlocker(shouldBlock) plus a confirm dialog, and useBeforeUnload for tab close/reload",
+      "checklist": [
+        "Compute shouldBlock from the dirty state of the form",
+        "Render a confirmation dialog while blocker.state === \"blocked\"",
+        "Call blocker.proceed() or blocker.reset() from the dialog",
+        "Add useBeforeUnload to cover reload and window close"
+      ],
+      "example": "import { useBlocker } from \"react-router\";\n\nfunction Editor({ dirty }: { dirty: boolean }) {\n  const blocker = useBlocker(({ currentLocation, nextLocation }) =>\n    dirty && currentLocation.pathname !== nextLocation.pathname,\n  );\n  if (blocker.state !== \"blocked\") return null;\n  return (\n    <dialog open>\n      <p>Discard unsaved changes?</p>\n      <button onClick={() => blocker.proceed()}>Discard</button>\n      <button onClick={() => blocker.reset()}>Stay</button>\n    </dialog>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/how-to/navigation-blocking",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useBlocker"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-020",
+      "topic": "navigation-and-pending-ui",
+      "title": "Drive form submissions with Form/useSubmit and read the submission with useNavigation",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "A form should post to a route action and show a pending submission state",
+      "guidance": "A non-GET <Form> submits to the closest route action, adding a history entry and revalidating loaders. For imperative submissions, useSubmit returns a submit function that accepts FormData, a plain object, a URLSearchParams or an HTMLFormElement plus { action, method }. For non-fetcher submissions the pending state lives on useNavigation(): navigation.formAction tells you which action is running so a button can render \"Submitting...\" only when it belongs to that form.",
+      "avoid": "A button with onClick that POSTs with fetch and then calls navigate(0) to refresh",
+      "prefer": "<Form method=\"post\" action=\"/projects/new\"> with navigation.formAction for pending state",
+      "checklist": [
+        "Use <Form method=\"post\"> for navigational submissions",
+        "Use useSubmit for imperative submissions such as timed or multi-step submits",
+        "Check navigation.formAction to scope the pending state to one form",
+        "Send the submission to the route that declares the matching action"
+      ],
+      "example": "import { Form, useNavigation } from \"react-router\";\n\nfunction NewProjectForm() {\n  const navigation = useNavigation();\n  const submitting = navigation.formAction === \"/projects/new\";\n  return (\n    <Form method=\"post\" action=\"/projects/new\">\n      <input name=\"title\" />\n      <button type=\"submit\">{submitting ? \"Submitting...\" : \"Submit\"}</button>\n    </Form>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/components/Form",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useSubmit",
+        "https://reactrouter.com/start/data/actions"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-021",
+      "topic": "error-boundaries",
+      "title": "Give every data route an ErrorBoundary so a thrown Response or exception has somewhere to render",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "A loader, action or component of a route can throw",
+      "guidance": "In Data mode an ErrorBoundary is a property on the route object; in Framework mode it is the ErrorBoundary export of the route module. React Router renders the closest boundary above the failing route while keeping the rest of the tree alive, and passes the thrown value through useRouteError() or Route.ErrorBoundaryProps.error. Without a boundary a loader error bubbles to the root and takes over the whole page.",
+      "avoid": "Only relying on a root-level boundary, so one failing leaf page blanks out the application shell",
+      "prefer": "An ErrorBoundary on each layout route plus a root boundary as the last resort",
+      "checklist": [
+        "Export ErrorBoundary from each route module that can fail",
+        "Read the thrown value with useRouteError() or the error prop",
+        "Keep the boundary inside the layout so navigation stays usable",
+        "Add a root boundary for errors thrown before any child matches"
+      ],
+      "example": "import { useRouteError } from \"react-router\";\n\nexport function ErrorBoundary() {\n  const error = useRouteError();\n  return (\n    <div role=\"alert\">\n      <h2>Something went wrong</h2>\n      <pre>{error instanceof Error ? error.message : String(error)}</pre>\n    </div>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/framework/route-module",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useRouteError"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-022",
+      "topic": "error-boundaries",
+      "title": "Narrow route error responses with isRouteErrorResponse before reading status",
+      "appliesTo": "Data and Framework mode",
+      "severity": "must",
+      "when": "An ErrorBoundary consumes a value that may be a thrown Response or an Error",
+      "guidance": "Throwing a Response from a loader or action (for example throw new Response(\"Not Found\", { status: 404 })) surfaces in the ErrorBoundary as an ErrorResponse that isRouteErrorResponse() recognizes, exposing status, statusText and data. Anything else (a TypeError, a thrown object) is a plain value. Branch on isRouteErrorResponse(error) first, then fall back to error instanceof Error, so a 404 renders a not-found screen while a bug renders a crash screen.",
+      "avoid": "Reading error.status on an unknown error and rendering undefined",
+      "prefer": "if (isRouteErrorResponse(error)) return <NotFound status={error.status} />; then check error instanceof Error",
+      "checklist": [
+        "Throw new Response(message, { status }) for expected 4xx/5xx conditions",
+        "Check isRouteErrorResponse(error) before reading status or data",
+        "Render a dedicated not-found view for 404 responses",
+        "Log the original Error for 5xx responses"
+      ],
+      "example": "import { isRouteErrorResponse, useRouteError } from \"react-router\";\n\nexport function ErrorBoundary() {\n  const error = useRouteError();\n  if (isRouteErrorResponse(error)) {\n    if (error.status === 404) return <NotFound />;\n    return <p>{error.status}: {error.statusText}</p>;\n  }\n  return <p>{error instanceof Error ? error.message : \"Unknown error\"}</p>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/utils/isRouteErrorResponse",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useRouteError"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-023",
+      "topic": "error-boundaries",
+      "title": "Keep expected validation failures out of the ErrorBoundary",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "An action or loader detects invalid user input",
+      "guidance": "Throwing an Error or Response for a validation failure replaces the route UI with the ErrorBoundary, which discards the user's typed values. Return a normal result instead: data({ errors }, { status: 400 }) from the action and read it through actionData or fetcher.data so the form can re-render with messages. Reserve thrown Responses for conditions the user cannot fix in place, such as a missing record or a failed authorization check.",
+      "avoid": "throw new Response(\"Invalid email\", { status: 400 }) from an action that should keep the form on screen",
+      "prefer": "return data({ errors: { email: \"Invalid email\" } }, { status: 400 }) and render errors next to the fields",
+      "checklist": [
+        "Return validation errors as data, not as thrown Responses",
+        "Render the boundary only for unhandled or unrecoverable failures",
+        "Preserve the submitted values when re-rendering the form",
+        "Log 5xx-level throwables so the boundary is not the only observability"
+      ],
+      "example": "export async function action({ request }: Route.ActionArgs) {\n  const form = await request.formData();\n  const title = String(form.get(\"title\") ?? \"\");\n  if (!title.trim()) {\n    return data({ errors: { title: \"Title is required\" } }, { status: 400 });\n  }\n  return { ok: true };\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/start/framework/actions",
+      "sources": [
+        "https://reactrouter.com/how-to/form-validation"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-024",
+      "topic": "error-boundaries",
+      "title": "Reset error boundaries by navigating, and key them per route",
+      "appliesTo": "Data and Framework mode",
+      "severity": "info",
+      "when": "Designing recovery paths inside an ErrorBoundary",
+      "guidance": "An ErrorBoundary stays mounted with the error until its route revalidates or the user navigates away, so a recovery button should call useRevalidator().revalidate() or navigate to a fresh location rather than mutating local state. Because each matched route owns its own boundary, place the boundary at the level where recovery belongs: a leaf route boundary lets the user retry the page while the layout, header and navigation remain functional.",
+      "avoid": "Trying to clear the error with a local setState(false) inside the boundary component",
+      "prefer": "useRevalidator().revalidate() or navigate(\".\") to drive a fresh loader run after recovery",
+      "checklist": [
+        "Offer a retry that calls useRevalidator().revalidate()",
+        "Offer a link back to a known-good route",
+        "Place the boundary at the layout level that should stay mounted",
+        "Do not store the error in component state"
+      ],
+      "example": "import { useRevalidator } from \"react-router\";\n\nexport function ErrorBoundary() {\n  const { revalidate } = useRevalidator();\n  const error = useRouteError();\n  return (\n    <div role=\"alert\">\n      <p>{error instanceof Error ? error.message : \"Failed to load\"}</p>\n      <button onClick={() => revalidate()}>Try again</button>\n    </div>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/hooks/useRouteError"
+    },
+    {
+      "id": "REACT-ROUTER-BP-025",
+      "topic": "ssr-and-streaming",
+      "title": "Pick the rendering strategy in react-router.config.ts",
+      "appliesTo": "Framework mode",
+      "severity": "must",
+      "when": "Configuring a @react-router/dev app for SPA, SSR or static output",
+      "guidance": "Framework mode chooses its rendering strategy from the exported config: ssr: false for a single-page app, ssr: true for server rendering (which requires a deployment that supports it) and a prerender() function that returns the URLs to render to static HTML at build time. Prerendering runs the route module loaders at build time, so those loaders must not depend on per-request state. The global setting still allows individual routes to opt into clientLoader or static prerendering.",
+      "avoid": "Leaving ssr at its default while the deployment target is a static host, or prerendering routes whose loaders need request headers",
+      "prefer": "An explicit ssr flag or prerender() list in react-router.config.ts matching the deployment target",
+      "checklist": [
+        "Export ssr: false only for a pure client-rendered SPA",
+        "Return the full static URL list from prerender()",
+        "Keep prerendered loaders free of request-only data",
+        "Confirm the deployment adapter matches the chosen strategy"
+      ],
+      "example": "import type { Config } from \"@react-router/dev/config\";\n\nexport default {\n  async prerender() {\n    return [\"/\", \"/about\", \"/contact\"];\n  },\n} satisfies Config;",
+      "exampleLang": "ts",
+      "source": "https://reactrouter.com/start/framework/rendering",
+      "sources": [
+        "https://reactrouter.com/how-to/pre-rendering"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-026",
+      "topic": "ssr-and-streaming",
+      "title": "Stream slow data with raw promises, Await and useAsyncValue",
+      "appliesTo": "Data and Framework mode",
+      "severity": "should",
+      "when": "A loader returns a slow, non-critical promise that should not block the initial render",
+      "guidance": "Since defer() was removed, a loader streams by returning the promise itself: the initial document renders with the resolved fields and the pending promise is serialized to the client. Render it inside <Await resolve={value}> and read the resolved value in the child with useAsyncValue() or the render-prop form, and catch rejections with an errorElement. Awaiting the promise in the loader instead re-introduces the waterfall and defeats streaming.",
+      "avoid": "Awaiting every promise inside the loader so the whole page waits for the slowest call",
+      "prefer": "Return { fast, slow: getSlow() } and wrap the slow part in <Await resolve={loaderData.slow}>",
+      "checklist": [
+        "Return promises from the loader instead of awaiting non-critical data",
+        "Wrap the pending value in <Await resolve={...} errorElement={...}>",
+        "Read the resolved value with useAsyncValue() or the child render prop",
+        "Keep critical data awaited so the initial HTML is still useful"
+      ],
+      "example": "export async function loader() {\n  return {\n    reviews: await getReviews(),      // critical\n    rating: getRatingSlow(),          // streamed\n  };\n}\n\nexport default function Product({ loaderData }: Route.ComponentProps) {\n  return (\n    <>\n      <Reviews reviews={loaderData.reviews} />\n      <Suspense fallback={<p>Loading rating...</p>}>\n        <Await resolve={loaderData.rating} errorElement={<p>Rating failed</p>}>\n          {(rating) => <span>{rating}</span>}\n        </Await>\n      </Suspense>\n    </>\n  );\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/api/components/Await",
+      "sources": [
+        "https://reactrouter.com/api/hooks/useAsyncValue",
+        "https://reactrouter.com/start/framework/data-loading"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-027",
+      "topic": "ssr-and-streaming",
+      "title": "Send response headers through the headers export and merge parent values explicitly",
+      "appliesTo": "Framework mode",
+      "severity": "must",
+      "when": "A route needs to set Cache-Control, CSP or other HTTP response headers",
+      "guidance": "Route modules export a headers function that receives { loaderHeaders, actionHeaders, parentHeaders, errorHeaders } and returns a Headers or HeadersInit. Headers set with data(value, { headers }) are not sent automatically: they must be returned from headers(). When both a parent and a child route set headers, only the deepest matching route's headers are sent, so a child that wants both must merge parentHeaders itself. Set-Cookie is the exception and is always preserved from parent routes.",
+      "avoid": "Returning headers from data() and expecting them to reach the browser without a headers export",
+      "prefer": "export function headers({ loaderHeaders, parentHeaders }) { ... } returning a merged Headers instance",
+      "checklist": [
+        "Export headers() from every route that sets response headers",
+        "Return loaderHeaders/actionHeaders explicitly when the loader used data()",
+        "Merge parentHeaders in the child route when both levels need to send headers",
+        "Rely on Set-Cookie being preserved automatically, but verify custom cookies"
+      ],
+      "example": "export function headers({ actionHeaders, loaderHeaders }: Route.HeadersArgs) {\n  return new Headers(\n    actionHeaders.has(\"Cache-Control\") ? actionHeaders : loaderHeaders,\n  );\n}\n\nexport async function loader() {\n  return data({ page }, { headers: { \"Cache-Control\": \"max-age=60\" } });\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/how-to/headers"
+    },
+    {
+      "id": "REACT-ROUTER-BP-028",
+      "topic": "ssr-and-streaming",
+      "title": "Keep sessions in signed cookies with createCookieSessionStorage",
+      "appliesTo": "Framework mode",
+      "severity": "must",
+      "when": "You need a server-readable session without a session database",
+      "guidance": "react-router ships createCookieSessionStorage / createMemorySessionStorage / createSession and the createCookie helpers for its server runtime. A cookie session stores signed, serialized data in the browser and is read back server-side from request.headers.get(\"Cookie\") in loaders, actions and middleware. Keep the cookie secret in an environment variable, set httpOnly, sameSite and secure, and keep the payload small because cookies are sent on every request.",
+      "avoid": "Storing the user id or roles in an unsigned cookie, or attaching the session secret to the client bundle",
+      "prefer": "createCookieSessionStorage({ cookie: { name, secrets: [process.env.SESSION_SECRET!], httpOnly: true, sameSite: \"lax\", secure: true } })",
+      "checklist": [
+        "Create the storage once at module scope with a secret from the environment",
+        "Read the session from request.headers.get(\"Cookie\") inside loaders/actions",
+        "Commit and return Set-Cookie headers with redirect() or data()",
+        "Keep secrets out of client modules and rotate them via the secrets array"
+      ],
+      "example": "import { createCookieSessionStorage } from \"react-router\";\n\nexport const sessionStorage = createCookieSessionStorage({\n  cookie: {\n    name: \"__session\",\n    sameSite: \"lax\",\n    path: \"/\",\n    httpOnly: true,\n    secure: true,\n    secrets: [process.env.SESSION_SECRET!],\n  },\n});\n\nexport async function getUser(request: Request) {\n  const session = await sessionStorage.getSession(request.headers.get(\"Cookie\"));\n  return session.get(\"userId\") ?? null;\n}",
+      "exampleLang": "ts",
+      "source": "https://reactrouter.com/api/utils/createCookieSessionStorage",
+      "sources": [
+        "https://reactrouter.com/api/utils/createCookie"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-029",
+      "topic": "v8-migration",
+      "title": "Replace every react-router-dom import with react-router or react-router/dom",
+      "appliesTo": "Migration from v7",
+      "severity": "must",
+      "when": "Upgrading an application from React Router 7 to 8",
+      "guidance": "React Router v8 removes the react-router-dom re-export package. Import DOM-specific APIs from react-router/dom and everything else from react-router; the repository no longer publishes the react-router-dom package, so a leftover import fails to resolve at build or runtime. Uninstall the dependency after rewriting the imports so no transitive copy stays in the lockfile.",
+      "avoid": "import { Link, RouterProvider } from \"react-router-dom\" anywhere in a v8 app",
+      "prefer": "import { Link } from \"react-router\" and import { RouterProvider } from \"react-router/dom\" for the DOM flushSync variant",
+      "checklist": [
+        "Replace all react-router-dom imports across app and test files",
+        "Use react-router/dom for the DOM-specific exports",
+        "Run npm uninstall react-router-dom",
+        "Search the lockfile for remaining react-router-dom entries"
+      ],
+      "example": "// before (v7)\nimport { Link, useLocation, RouterProvider } from \"react-router-dom\";\n\n// after (v8)\nimport { Link, useLocation } from \"react-router\";\nimport { RouterProvider } from \"react-router/dom\";",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/upgrading/v7",
+      "sources": [
+        "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/docs/upgrading/v7.md#L336-L336"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-030",
+      "topic": "v8-migration",
+      "title": "Replace json() with data() or a plain return value",
+      "appliesTo": "Migration from v7",
+      "severity": "must",
+      "when": "A loader or action still calls json(payload)",
+      "guidance": "json() was removed from react-router, so any remaining call site throws at runtime. Return the value directly when no metadata is needed, or wrap it in data(value, init) to attach a status code or response headers. If you genuinely need a Response object, construct it explicitly with Response.json(). Because data() accepts only a number or ResponseInit as its second argument, migrate json(value, 201) to data(value, 201).",
+      "avoid": "import { json } from \"react-router\" in any loader or action",
+      "prefer": "return data(value, { status: 201, headers }) or a plain return value",
+      "checklist": [
+        "Remove the json import and rewrite each call site",
+        "Convert json(value) into a plain return or data(value)",
+        "Convert json(value, { status }) into data(value, { status })",
+        "Keep Response.json() only where a real Response is required"
+      ],
+      "example": "import { data } from \"react-router\";\n\n// before\nexport const loader = () => json({ ok: true }, { status: 201 });\n\n// after\nexport const loader = () => data({ ok: true }, { status: 201 });\n\n// or simply\nexport const loader2 = () => ({ ok: true });",
+      "exampleLang": "tsx",
+      "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2364-L2365",
+      "sources": [
+        "https://reactrouter.com/api/utils/data"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-031",
+      "topic": "v8-migration",
+      "title": "Replace defer() with raw promises streamed through Await",
+      "appliesTo": "Migration from v7",
+      "severity": "must",
+      "when": "A loader still wraps values in defer({ ... })",
+      "guidance": "The original defer implementation and its companion exports (AbortedDeferredError, TypedDeferredData, UNSAFE_DeferredData, UNSAFE_DEFERRED_SYMBOL) were removed from react-router. Streaming is now expressed by returning raw promises from the loader; the router serializes them through single fetch and turbo-stream. Consumers stay the same: <Await resolve={promise}> with useAsyncValue() inside.",
+      "avoid": "import { defer } from \"react-router\" and defer({ fast, slow })",
+      "prefer": "return { fast, slow: promise } and render <Await resolve={slow}>",
+      "checklist": [
+        "Remove the defer import and return the object directly",
+        "Drop AbortedDeferredError / UNSAFE_Deferred* imports",
+        "Keep <Await> boundaries for each streamed promise",
+        "Add an errorElement to each <Await> that can reject"
+      ],
+      "example": "// before\nexport const loader = () => defer({ slow: getSlow() });\n\n// after\nexport const loader = () => ({ slow: getSlow() });\n\n// component\n<Await resolve={loaderData.slow}>{(v) => <span>{v}</span>}</Await>;",
+      "exampleLang": "tsx",
+      "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2136-L2137",
+      "sources": [
+        "https://reactrouter.com/api/components/Await"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-032",
+      "topic": "v8-migration",
+      "title": "Adopt the v8 future flags on v7 before upgrading",
+      "appliesTo": "Migration from v7",
+      "severity": "should",
+      "when": "Planning the upgrade from React Router 7.x to 8.x",
+      "guidance": "The v7 upgrade guide lists the future flags that make v8 behaviour opt-in on v7: future.v8_middleware, future.v8_splitRouteModules, future.v8_viteEnvironmentApi, future.v8_passThroughRequests and future.v8_trailingSlashAwareDataRequests. Enable them one at a time on the latest 7.x release, fix the resulting warnings and tests, and only then bump to v8. This turns a risky major upgrade into a sequence of small, reversible changes.",
+      "avoid": "Jumping straight from a 7.x release to v8 without enabling the v8_* future flags first",
+      "prefer": "Enable each v8_* future flag on the latest 7.x, resolve warnings, then upgrade",
+      "checklist": [
+        "Update to the latest 7.x patch release",
+        "Enable v8_middleware and v8_splitRouteModules and fix fallout",
+        "Enable v8_viteEnvironmentApi and v8_passThroughRequests where applicable",
+        "Enable v8_trailingSlashAwareDataRequests and run the data request tests"
+      ],
+      "example": "// react-router.config.ts on v7\nimport type { Config } from \"@react-router/dev/config\";\n\nexport default {\n  future: {\n    v8_middleware: true,\n    v8_splitRouteModules: true,\n    v8_viteEnvironmentApi: true,\n    v8_passThroughRequests: true,\n    v8_trailingSlashAwareDataRequests: true,\n  },\n} satisfies Config;",
+      "exampleLang": "ts",
+      "source": "https://reactrouter.com/upgrading/v7",
+      "sources": [
+        "https://reactrouter.com/upgrading/future"
+      ]
+    },
+    {
+      "id": "REACT-ROUTER-BP-033",
+      "topic": "v8-migration",
+      "title": "Replace the removed match `data` field with `loaderData` in meta and useMatches",
+      "appliesTo": "Migration from v7",
+      "severity": "must",
+      "when": "Finishing a v7 to v8 upgrade of a Framework mode application that reads match data",
+      "guidance": "React Router v8 removed deprecated data fields in favour of loaderData in three places: the meta function data argument, the meta function matches argument (matches[i].data) and useMatches() (matches[i].data). Read loaderData instead on MetaArgs, on each item of MetaArgs.matches and on each match returned from useMatches(). The same upgrade guide also changes @react-router/architect to build the request from event.requestContext.domainName instead of X-Forwarded-Host unless future.v8_passThroughRequests is enabled, so audit custom adapter code and any cache or rewrite rules that match .data request URLs.",
+      "avoid": "Reading matches[i].data or the meta function data argument after upgrading to v8",
+      "prefer": "Destructure loaderData from Route.MetaArgs and read match.loaderData from useMatches()",
+      "checklist": [
+        "Replace data with loaderData in every meta function argument list",
+        "Replace matches[i].data with matches[i].loaderData in meta and useMatches()",
+        "Audit custom @react-router/architect request handling for X-Forwarded-Host",
+        "Update cache or rewrite rules that match .data request URLs"
+      ],
+      "example": "export function meta({ loaderData, matches }: Route.MetaArgs) {\n  const leaf = matches.at(-1);\n  return [\n    { title: loaderData.title },\n    { name: \"description\", content: leaf?.loaderData.summary ?? \"\" },\n  ];\n}\n\nexport default function Page() {\n  const matches = useMatches();\n  const leaf = matches.at(-1);\n  return <pre>{JSON.stringify(leaf?.loaderData)}</pre>;\n}",
+      "exampleLang": "tsx",
+      "source": "https://reactrouter.com/upgrading/v7",
+      "sources": [
+        "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/docs/upgrading/v7.md#L280-L286"
+      ]
+    }
+  ]
+}

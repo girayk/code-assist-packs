@@ -37,7 +37,12 @@
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/query-builders/insert.ts#L246-L252",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/db.ts#L589-L594",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/gel-core/db.ts#L618-L622",
-    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/db.ts#L482-L490"
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/singlestore-core/db.ts#L482-L490",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L152-L156",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L33-L63",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/query.ts#L98-L100",
+    "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/query.ts#L76-L82"
   ],
   "selectors": [
     {
@@ -707,6 +712,56 @@
           "fix": "Pass at least one enum value, for example mysqlEnum('status', ['active', 'inactive']) or mysqlEnum('status', StatusEnum)."
         }
       }
+    },
+    {
+      "feature": "relationalQueryAwait",
+      "kind": "instance",
+      "from": [
+        "drizzle-orm/node-postgres",
+        "drizzle-orm/postgres-js",
+        "drizzle-orm/mysql2",
+        "drizzle-orm/better-sqlite3",
+        "drizzle-orm/bun-sql",
+        "drizzle-orm/bun-sqlite",
+        "drizzle-orm/d1",
+        "drizzle-orm/durable-sqlite",
+        "drizzle-orm/expo-sqlite",
+        "drizzle-orm/gel",
+        "drizzle-orm/libsql",
+        "drizzle-orm/mysql-proxy",
+        "drizzle-orm/neon-http",
+        "drizzle-orm/neon-serverless",
+        "drizzle-orm/netlify-db",
+        "drizzle-orm/op-sqlite",
+        "drizzle-orm/pg-proxy",
+        "drizzle-orm/pglite",
+        "drizzle-orm/planetscale-serverless",
+        "drizzle-orm/singlestore",
+        "drizzle-orm/singlestore-proxy",
+        "drizzle-orm/sql-js",
+        "drizzle-orm/sqlite-proxy",
+        "drizzle-orm/tidb-serverless",
+        "drizzle-orm/vercel-postgres",
+        "drizzle-orm/xata-http",
+        "drizzle-orm/aws-data-api/pg",
+        "drizzle-orm/prisma/pg",
+        "drizzle-orm/prisma/mysql",
+        "drizzle-orm/prisma/sqlite"
+      ],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "query.*.findMany",
+        "query.*.findFirst"
+      ],
+      "requireAwait": {
+        "id": "DRIZZLE-025",
+        "advisory": true,
+        "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67",
+        "requirement": "Relational query builders (db.query.<table>.findMany()/findFirst()) return a QueryPromise that only executes when awaited, returned or consumed; a bare statement never reaches the database.",
+        "fix": "Await the relational query, for example await db.query.users.findMany({ with: { posts: true } })."
+      }
     }
   ],
   "rawSql": [
@@ -714,6 +769,512 @@
       "from": "drizzle-orm",
       "calls": ["sql"],
       "templates": ["sql"]
+    }
+  ],
+  "bestPractices":   [
+    {
+      "id": "DRIZZLE-BP-001",
+      "topic": "core",
+      "title": "Await or consume every Drizzle query builder",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "Calling select(), insert(), update(), delete(), execute() or a relational query builder",
+      "guidance": "Drizzle builders are lazy thenables: they assemble SQL while you chain methods and only send it when the builder is awaited, returned or passed to a terminal call. A bare statement such as db.select().from(users); compiles, allocates the query and never executes it. Await the builder, return it to the caller, or hand it to db.batch()/db.$count(); inside a transaction await the builder built from tx.",
+      "avoid": "db.insert(users).values({ email }); with no await, return or assignment",
+      "prefer": "await db.insert(users).values({ email })",
+      "checklist": [
+        "Every builder call is awaited, returned or passed to batch()/count()",
+        "A dropped builder is treated as a bug in review, not as a fire-and-forget write",
+        "Relational queries (db.query.<table>.findMany()) are awaited as well"
+      ],
+      "example": "// never executes\nawait Promise.resolve(db.select().from(users));\n\n// executes\nconst rows = await db.select().from(users).where(eq(users.active, true));",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/data-querying.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/rqb.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-002",
+      "topic": "core",
+      "title": "Pass the schema to drizzle() so db.query and typed joins resolve",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "Creating the drizzle() client",
+      "guidance": "The relational query builder and schema-aware helpers are only attached to the client when the schema object is passed to drizzle(). Passing the schema also lets the client type relations and tables without casts. Keep every table and relation definition in one schema module (or a barrel that re-exports them) so the client and drizzle-kit read the same source of truth.",
+      "avoid": "Create db with drizzle(pool) and then reach for db.query.<table> later",
+      "prefer": "drizzle(pool, { schema }) or drizzle({ client: pool, schema }) with a single schema module",
+      "checklist": [
+        "The client receives the schema that also feeds drizzle-kit",
+        "Relational queries are only used on clients created with a schema",
+        "Tables and relations live in modules re-exported by one schema barrel"
+      ],
+      "example": "import * as schema from './schema';\nimport { drizzle } from 'drizzle-orm/node-postgres';\n\nexport const db = drizzle(process.env.DATABASE_URL!, { schema });\nconst rows = await db.query.users.findMany({ with: { posts: true } });",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/schemas.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/connect-overview.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-003",
+      "topic": "core",
+      "title": "Compose conditional filters with .$dynamic() instead of string SQL",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A query shape depends on optional filters or pagination flags",
+      "guidance": "Use the builder methods with .$dynamic() (or boolean helpers and()/or()) to build conditional queries: the statement stays typed, the parameters stay bound and the SQL is assembled by the dialect. Concatenating SQL text yourself loses parameter binding, escaping and dialect-specific syntax, and is the main source of injection bugs in query builders.",
+      "avoid": "Building a SQL string from request flags and passing it to sql.raw()",
+      "prefer": "db.select().from(users).where(and(...conditions)).$dynamic()",
+      "checklist": [
+        "Optional filters are collected as conditions and combined with and()/or()",
+        "Reusable fragments are typed SQL objects, not strings",
+        "Nothing user-supplied is interpolated into sql.raw()"
+      ],
+      "example": "const conditions = [eq(users.tenantId, tenantId)];\nif (search) conditions.push(ilike(users.email, `%${search}%`));\nconst rows = await db.select().from(users).where(and(...conditions)).$dynamic();",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/dynamic-query-building.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/operators.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-004",
+      "topic": "schema-and-relations",
+      "title": "Declare relations() for queries and references() for constraints",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "Modelling one-to-many or one-to-one relationships between tables",
+      "guidance": "relations() only tells the relational query builder how tables are connected; it does not create a database constraint. Foreign keys come from .references(() => parent.id) on the column, which drizzle-kit turns into a real FK. Declare both: the reference for integrity and the relation for nested loading, otherwise either the database or the RQB is blind to the link.",
+      "avoid": "Declaring relations() without .references(), or joining by hand everywhere because relations() is missing",
+      "prefer": "posts.userId integer().notNull().references(() => users.id) plus relations(posts, ({ one }) => ...)",
+      "checklist": [
+        "Every logical foreign key exists as a .references() column with the intended onDelete behaviour",
+        "relations() is declared for each table used with db.query",
+        "Relation names match the property names used in with:"
+      ],
+      "example": "export const posts = pgTable('posts', {\n  id: integer().primaryKey(),\n  userId: integer().notNull().references(() => users.id, { onDelete: 'cascade' }),\n});\n\nexport const postsRelations = relations(posts, ({ one }) => ({\n  author: one(users, { fields: [posts.userId], references: [users.id] }),\n}));",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/relations.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/relations-schema-declaration.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-005",
+      "topic": "schema-and-relations",
+      "title": "Choose column types and modes deliberately per dialect",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "Defining table columns for timestamps, money, JSON or ids",
+      "guidance": "Column helpers map to different SQL types per dialect, and several helpers take a mode that changes the JavaScript type: timestamp({ withTimezone: true }) vs timestamp(), numeric/integer for money, json vs jsonb on PostgreSQL. Pick the type that matches how the application reads it, and keep it identical across environments so drizzle-kit does not generate churn.",
+      "avoid": "Using a text column for timestamps or numeric(10,2) while the app does float math",
+      "prefer": "timestamp({ withTimezone: true }) and integer minor units (or numeric) for money",
+      "checklist": [
+        "Timestamp columns declare withTimezone on dialects that support it",
+        "Money is integer minor units or numeric, never float",
+        "JSON payloads use jsonb on PostgreSQL"
+      ],
+      "example": "export const orders = pgTable('orders', {\n  id: uuid().primaryKey().defaultRandom(),\n  totalCents: integer().notNull(),\n  meta: jsonb().$type<OrderMeta>(),\n  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),\n});",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/column-types.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/custom-types.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-006",
+      "topic": "schema-and-relations",
+      "title": "Express constraints in the schema so drizzle-kit generates the DDL",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A column needs NOT NULL, UNIQUE, CHECK or a foreign key",
+      "guidance": "Constraints written in the table definition are visible to drizzle-kit and become part of the generated migration, while constraints applied by hand in the database drift from the schema on the next diff. Use .notNull(), .unique(), .references(), check() in the table extras callback and enum column types instead of application-only validation.",
+      "avoid": "Relying on application code for uniqueness or nullability the schema does not declare",
+      "prefer": "notNull(), unique(), references() and check() declared on the table definition",
+      "checklist": [
+        "Every invariant the application assumes is declared in the schema",
+        "Enum-like columns use the dialect enum type or a check constraint",
+        "The generated migration contains the constraint, not a manual SQL edit"
+      ],
+      "example": "export const users = pgTable('users', {\n  id: integer().primaryKey(),\n  email: text().notNull().unique(),\n  age: integer(),\n}, (t) => [check('age_positive', sql`${t.age} >= 0`)]);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/indexes-constraints.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/sql-schema-declaration.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-007",
+      "topic": "migrations-and-drizzle-kit",
+      "title": "Generate versioned SQL migrations and apply them with migrate()",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "Changing the schema of a database you cannot drop",
+      "guidance": "drizzle-kit generate compares the schema with the migration snapshot and writes a reviewable SQL file; drizzle-kit migrate (or migrate() from drizzle-orm/<driver>/migrator) applies the pending files in order. Committing the generated SQL plus its journal keeps the history reproducible across environments and lets a reviewer see the exact DDL.",
+      "avoid": "Editing the database by hand and hoping the schema still matches",
+      "prefer": "drizzle-kit generate → commit the SQL → drizzle-kit migrate in deploy",
+      "checklist": [
+        "Generated SQL files and the meta journal are committed together",
+        "Production applies migrations as a deploy step, not from application start-up",
+        "Renames and destructive changes are reviewed before merging"
+      ],
+      "example": "# generate the migration from the schema diff\nnpx drizzle-kit generate\n\n# apply pending migrations\nnpx drizzle-kit migrate",
+      "exampleLang": "bash",
+      "source": "https://orm.drizzle.team/docs/migrations.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/drizzle-kit-generate.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-008",
+      "topic": "migrations-and-drizzle-kit",
+      "title": "Keep drizzle-kit push out of production workflows",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "Applying schema changes to a shared or production database",
+      "guidance": "drizzle-kit push diffs the schema against the live database and applies the difference directly, which skips the reviewable migration history, can emit destructive statements without a migration record and leaves the migration journal out of sync. Use it for throwaway local databases only; shared environments go through generate + migrate.",
+      "avoid": "drizzle-kit push against staging or production",
+      "prefer": "drizzle-kit generate in the PR and drizzle-kit migrate at deploy",
+      "checklist": [
+        "push is limited to local and test databases",
+        "CI fails when the schema has uncommitted migration diffs",
+        "Deploy runs migrate with the committed SQL files"
+      ],
+      "example": "// package.json scripts\n// \"db:push\": \"drizzle-kit push\"          // local only\n// \"db:migrate\": \"drizzle-kit migrate\"     // shared environments",
+      "exampleLang": "json",
+      "source": "https://orm.drizzle.team/docs/drizzle-kit-push.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/migrations.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-009",
+      "topic": "migrations-and-drizzle-kit",
+      "title": "Put data backfills in custom migrations",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A schema change also requires transforming existing rows",
+      "guidance": "drizzle-kit generates structural DDL; data movement belongs in a custom migration file so the backfill runs in the same ordered, recorded sequence as the schema change. Keep each custom migration idempotent and batched so a retry after a partial failure is safe, and never put the backfill in application boot code.",
+      "avoid": "Backfilling rows in a deploy script that runs outside the migration journal",
+      "prefer": "A custom migration that runs with the migration and records its completion",
+      "checklist": [
+        "Data movement is a migration file, not application start-up code",
+        "The backfill is batched and safe to re-run",
+        "The migration is tested against a realistic row count before production"
+      ],
+      "example": "-- drizzle/0007_backfill_orders.sql\nUPDATE orders SET total_cents = total_cents * 100 WHERE total_cents IS NOT NULL AND total_cents < 1000;",
+      "exampleLang": "sql",
+      "source": "https://orm.drizzle.team/docs/kit-custom-migrations.md"
+    },
+    {
+      "id": "DRIZZLE-BP-010",
+      "topic": "queries-and-joins",
+      "title": "Select explicit columns instead of whole rows",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "Listing or reporting rows to an API or a batch job",
+      "guidance": "db.select() with no argument selects every column the table declares, including wide JSON or blob columns, and each column is decoded by the driver. Name the columns the response needs, and use nested partial selects with the relational query builder when a parent needs a subset of the relation's fields.",
+      "avoid": "db.select().from(users) in an endpoint that returns three fields",
+      "prefer": "db.select({ id: users.id, email: users.email }).from(users)",
+      "checklist": [
+        "List endpoints name the projected columns",
+        "Wide jsonb/text columns are excluded from list queries",
+        "Relation payloads use partial selects rather than whole rows"
+      ],
+      "example": "const rows = await db.select({ id: users.id, email: users.email }).from(users).limit(50);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/select.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/rqb.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-011",
+      "topic": "queries-and-joins",
+      "title": "Join with explicit conditions and filter with where",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A query needs columns from more than one table",
+      "guidance": "Every join takes an explicit ON condition (eq(users.id, posts.userId)); a missing or broad condition turns into a cross join and a cartesian product. Put the row filters in .where() rather than in the join condition when the filter must narrow the result, and prefer the relational query builder with explicit with: selections when the shape is a nested object.",
+      "avoid": "leftJoin(posts, sql`true`) or filtering inside the ON clause by accident",
+      "prefer": "innerJoin(posts, eq(posts.userId, users.id)).where(eq(posts.published, true))",
+      "checklist": [
+        "Every join has an equality condition on indexed columns",
+        "Row filters live in where(), join scoping in the join condition",
+        "Nested response shapes use the RQB with: option instead of manual grouping"
+      ],
+      "example": "const rows = await db\n  .select({ user: users.email, title: posts.title })\n  .from(users)\n  .innerJoin(posts, eq(posts.userId, users.id))\n  .where(eq(posts.published, true));",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/joins",
+      "sources": [
+        "https://orm.drizzle.team/docs/rqb.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-012",
+      "topic": "queries-and-joins",
+      "title": "Bound result sets and paginate deterministically",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "A query can return more rows than a single response should carry",
+      "guidance": "A query without limit() reads the whole result set and, for offset pagination, without orderBy() the rows can repeat or disappear between pages. Always order by a deterministic key (typically id or (createdAt, id)) before applying limit/offset, and validate the page and limit values before they reach the query.",
+      "avoid": "db.select().from(posts).offset(page * 20).limit(20) without orderBy",
+      "prefer": "orderBy(desc(posts.createdAt), desc(posts.id)) with a bounded limit()",
+      "checklist": [
+        "Every list query has orderBy and limit",
+        "Offset pagination sorts by a unique tiebreaker",
+        "Page and limit are validated and capped before the query"
+      ],
+      "example": "const rows = await db\n  .select()\n  .from(posts)\n  .orderBy(desc(posts.createdAt), desc(posts.id))\n  .limit(Math.min(limit, 100))\n  .offset((Math.max(page, 1) - 1) * limit);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/select.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/guides/cursor-based-pagination"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-013",
+      "topic": "transactions-and-locking",
+      "title": "Use tx exclusively inside db.transaction()",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "Running more than one statement that must succeed together",
+      "guidance": "db.transaction(async (tx) => ...) opens the transaction, passes a handle bound to it and commits when the callback resolves or rolls back when it throws. Statements executed on the outer db inside the callback run on a different connection outside the transaction, so they are neither atomic nor rolled back. Always build the statements from tx inside the callback.",
+      "avoid": "Awaiting db.insert(...) inside the transaction callback instead of tx.insert(...)",
+      "prefer": "await db.transaction(async (tx) => { await tx.insert(...); })",
+      "checklist": [
+        "Every statement inside the callback uses the tx handle",
+        "Rollback is triggered by throwing, not by silently returning",
+        "Nested transactions receive their own tx handle"
+      ],
+      "example": "await db.transaction(async (tx) => {\n  const [order] = await tx.insert(orders).values({ totalCents }).returning();\n  await tx.update(stock).set({ reserved: sql`${stock.reserved} + 1` }).where(eq(stock.sku, sku));\n  return order;\n});",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/transactions.md"
+    },
+    {
+      "id": "DRIZZLE-BP-014",
+      "topic": "transactions-and-locking",
+      "title": "Pick the SQLite transaction behavior for write transactions",
+      "appliesTo": "SQLite",
+      "severity": "should",
+      "when": "Opening a write transaction on SQLite (better-sqlite3, libSQL, D1)",
+      "guidance": "SQLite transactions accept a behavior: 'deferred' (the default), 'immediate' or 'exclusive'. A deferred transaction starts as a reader and upgrades on the first write, which can fail with SQLITE_BUSY when another connection wrote in between. For transactions that certainly write, request behavior: 'immediate' so the write lock is taken up front and the busy timeout applies cleanly.",
+      "avoid": "Long deferred transactions that write near the end and hit SQLITE_BUSY",
+      "prefer": "db.transaction(async (tx) => { ... }, { behavior: 'immediate' })",
+      "checklist": [
+        "Write transactions declare behavior: 'immediate'",
+        "busy_timeout is configured on the SQLite connection",
+        "Transactions stay short and do not await unrelated I/O"
+      ],
+      "example": "await db.transaction(async (tx) => {\n  await tx.update(accounts).set({ balance: sql`${accounts.balance} - ${amount}` }).where(eq(accounts.id, from));\n  await tx.update(accounts).set({ balance: sql`${accounts.balance} + ${amount}` }).where(eq(accounts.id, to));\n}, { behavior: 'immediate' });",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/sqlite/transactions.md"
+    },
+    {
+      "id": "DRIZZLE-BP-015",
+      "topic": "transactions-and-locking",
+      "title": "Batch independent statements into one round trip",
+      "appliesTo": "PostgreSQL, libSQL, D1",
+      "severity": "should",
+      "when": "Several statements can run together without intermediate application logic",
+      "guidance": "db.batch([...]) sends the statements as one transaction over a single round trip on the PostgreSQL drivers that support pipelining, and on libSQL/D1 it runs them in an implicit transaction. That removes per-statement latency and gives atomicity for free, but the batch rejects as a whole when one statement fails, so only use it when the statements do not need to inspect each other's results.",
+      "avoid": "A loop of awaited statements when the results are never read in between",
+      "prefer": "await db.batch([stmtA, stmtB, stmtC])",
+      "checklist": [
+        "Batched statements do not depend on each other's results",
+        "The batch is used on drivers that implement it (PostgreSQL drivers, libSQL, D1)",
+        "Failure handling assumes the whole batch rolls back"
+      ],
+      "example": "const [updated, inserted] = await db.batch([\n  db.update(stock).set({ reserved: sql`${stock.reserved} + 1` }).where(eq(stock.sku, sku)).returning(),\n  db.insert(audit).values({ sku, action: 'reserve' }).returning(),\n]);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/batch.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/sqlite/batch-api.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-016",
+      "topic": "raw-sql-and-security",
+      "title": "Bind every value through the sql template, never through sql.raw",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "Writing raw SQL or interpolating a runtime value into a query",
+      "guidance": "The sql`` template turns every ${value} into a bound parameter and the driver sends the value separately from the SQL text. sql.raw() embeds its argument verbatim with no escaping, so it is only safe for SQL you fully control (a column list, a keyword, a trusted constant). Anything derived from user input or a request must go through the template or a placeholder.",
+      "avoid": "sql.raw(`... WHERE id = ${req.query.id}`)",
+      "prefer": "sql`select * from users where id = ${userId}`",
+      "checklist": [
+        "No request-derived value reaches sql.raw() or string concatenation",
+        "Dynamic identifiers come from a whitelist, not from user input",
+        "Raw fragments are reviewed as SQL, not as strings"
+      ],
+      "example": "const rows = await db.execute(sql`select * from users where tenant_id = ${tenantId}`);\n// unsafe: sql.raw(`select * from users where tenant_id = ${tenantId}`)",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/sql.md"
+    },
+    {
+      "id": "DRIZZLE-BP-017",
+      "topic": "raw-sql-and-security",
+      "title": "Build dynamic SQL fragments with sql.join() and sql.empty()",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A raw query needs a variable number of fragments or values",
+      "guidance": "sql.join(chunks, separator) concatenates SQL fragments with a separator while keeping each chunk's parameters bound, and sql.empty().append(...) builds a statement incrementally. These helpers replace hand-built strings and manual parameter counters when the number of conditions or columns is decided at runtime.",
+      "avoid": "Building a comma-separated placeholder string by hand and tracking $1, $2, $3 yourself",
+      "prefer": "sql.join(columns.map(c => sql.identifier(c)), sql`, `) or sql.empty().append(...)",
+      "checklist": [
+        "Dynamic lists are assembled with sql.join(), not with join(',') on strings",
+        "Incremental SQL starts from sql.empty() and appends typed fragments",
+        "Identifier names are validated before sql.identifier()"
+      ],
+      "example": "const cols = sql.join(selected.map((c) => sql.identifier(c)), sql`, `);\nconst where = sql.empty();\nwhere.append(sql` where status = ${status}`);\nawait db.execute(sql`select ${cols} from users${where}`);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/sql.md"
+    },
+    {
+      "id": "DRIZZLE-BP-018",
+      "topic": "raw-sql-and-security",
+      "title": "Use codecs for column encryption and transformation",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "A column must be encrypted, masked or transformed between the driver value and the application value",
+      "guidance": "Codecs attach a getDriverValue/driverName pair to a column type so the conversion happens at the column boundary, consistently for every read and write. That keeps encryption and encoding inside the schema instead of repeating it in every query, and it keeps the TypeScript type aligned with the value the application actually sees.",
+      "avoid": "Encrypting in some call sites and not others, or casting in every query",
+      "prefer": "A column type with a codec that encrypts on write and decrypts on read",
+      "checklist": [
+        "Sensitive columns carry a codec in the schema, not per-query handling",
+        "Key material comes from configuration or a KMS, never from the schema file",
+        "Encoding round-trips are covered by a test"
+      ],
+      "example": "const encryptedText = customType<{ data: string; driverData: string }>({\n  dataType: () => 'text',\n  toDriver: (value) => encrypt(value, key),\n  fromDriver: (value) => decrypt(value, key),\n});",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/codecs.md"
+    },
+    {
+      "id": "DRIZZLE-BP-019",
+      "topic": "connections-and-serverless",
+      "title": "Create the client once and reuse the pool",
+      "appliesTo": "Node servers and serverless functions",
+      "severity": "must",
+      "when": "Instantiating a driver client and drizzle() in an application",
+      "guidance": "A pg Pool (or Postgres.js client) owns the sockets, and drizzle() is a thin wrapper around it. Creating the client inside a request handler opens a new pool per request, which exhausts database connections under load and in serverless runtimes where module scope survives between invocations. Create the pool and the drizzle instance once at module scope and reuse them.",
+      "avoid": "const pool = new Pool(...) inside a route handler",
+      "prefer": "Module-scope pool + drizzle(pool) reused by every handler",
+      "checklist": [
+        "The pool is created once per process or per lambda container",
+        "Handlers import the shared drizzle instance",
+        "Prepared statements are declared outside the handler scope as well"
+      ],
+      "example": "import { Pool } from 'pg';\nimport { drizzle } from 'drizzle-orm/node-postgres';\nimport * as schema from './schema';\n\nexport const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10 });\nexport const db = drizzle(pool, { schema });",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/perf-serverless.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/connect-overview.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-020",
+      "topic": "connections-and-serverless",
+      "title": "Match the driver to the runtime and the pooler",
+      "appliesTo": "Serverless and edge runtimes",
+      "severity": "should",
+      "when": "Choosing between node-postgres, postgres-js, neon-http, neon-serverless, d1 or libsql",
+      "guidance": "TCP drivers (node-postgres, postgres-js) need a long-lived socket and suit classic servers; HTTP drivers (neon-http, xata-http, d1) suit edge and short-lived functions. Interactive transactions require a driver that can hold a session (neon-serverless, node-postgres), so a pooler in transaction mode also needs the driver's transaction support checked. Choose the driver per runtime instead of forcing one everywhere.",
+      "avoid": "Using an HTTP driver where a transaction is required, or a TCP pool in an edge worker",
+      "prefer": "A driver whose transport matches the runtime and the transaction requirements",
+      "checklist": [
+        "The driver supports transactions wherever db.transaction is used",
+        "Pool sizes plus the platform concurrency stay under the database connection limit",
+        "The connection string points at a pooler configured for the chosen transport"
+      ],
+      "example": "// edge / serverless HTTP\nimport { drizzle } from 'drizzle-orm/neon-http';\nexport const db = drizzle(process.env.DATABASE_URL!);\n\n// server with transactions\nimport { drizzle as drizzlePg } from 'drizzle-orm/neon-serverless';",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/connect-overview.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/perf-serverless.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-021",
+      "topic": "connections-and-serverless",
+      "title": "Close pools on shutdown and cap the pool size",
+      "appliesTo": "Node servers",
+      "severity": "should",
+      "when": "The process receives SIGTERM or a deployment rolls instances",
+      "guidance": "An open pg Pool keeps sockets and the event loop alive; draining it on SIGTERM lets in-flight queries finish and releases server-side connections so a rolling deploy does not hit the connection limit. Set an explicit max on the pool so a burst of traffic cannot exhaust the database's connection slots.",
+      "avoid": "Leaving the pool open on shutdown, or letting max default to an unbounded value",
+      "prefer": "pool.end() on SIGTERM plus an explicit max",
+      "checklist": [
+        "SIGTERM handler stops accepting traffic, awaits draining, then calls pool.end()",
+        "pool max is set and reviewed against the database limit",
+        "Idle clients are configured with a reasonable idleTimeoutMillis"
+      ],
+      "example": "process.on('SIGTERM', async () => {\n  server.close();\n  await pool.end();\n});",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/connect-overview.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/perf-serverless.md"
+      ]
+    },
+    {
+      "id": "DRIZZLE-BP-022",
+      "topic": "performance-and-indexing",
+      "title": "Declare indexes in the schema and ship them as migrations",
+      "appliesTo": "All dialects",
+      "severity": "must",
+      "when": "A query filters, joins or sorts on a column",
+      "guidance": "Indexes declared with index()/uniqueIndex() in the table extras callback are part of the schema diff, so drizzle-kit generates the matching CREATE INDEX in a migration and the index lands with the code that needs it. Creating indexes ad hoc in the database leaves the schema out of sync and the next migration may try to create or drop something unexpected.",
+      "avoid": "Creating an index manually in production for a query added in the same release",
+      "prefer": "index('users_tenant_created_idx').on(t.tenantId, t.createdAt) generated through a migration",
+      "checklist": [
+        "Every hot filter/sort column is covered by a declared index",
+        "Compound index column order matches the query (equality first, sort last)",
+        "Index creation for large tables is planned for a low-traffic window"
+      ],
+      "example": "export const users = pgTable('users', {\n  id: integer().primaryKey(),\n  tenantId: integer().notNull(),\n  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),\n}, (t) => [index('users_tenant_created_idx').on(t.tenantId, t.createdAt)]);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/indexes-constraints.md"
+    },
+    {
+      "id": "DRIZZLE-BP-023",
+      "topic": "performance-and-indexing",
+      "title": "Count in SQL instead of loading rows to count them",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "An endpoint or pagination needs the number of matching rows",
+      "guidance": "Fetching rows to compute rows.length transfers every row and decodes every column. Count with the dialect's count() helper or select({ count: count() }).from(...).where(...), and reuse the same where object for the count and the page query so the two cannot disagree.",
+      "avoid": "const rows = await db.select().from(posts); return { total: rows.length, rows }",
+      "prefer": "select({ count: count() }).from(posts).where(where)",
+      "checklist": [
+        "Totals come from a count() query, not from a fetched array",
+        "The count and page query share the same filter",
+        "Very large tables use an estimated count or a cursor instead"
+      ],
+      "example": "const [total] = await db.select({ count: count() }).from(posts).where(filter);\nconst rows = await db.select().from(posts).where(filter).limit(20);",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/guides/count-rows"
+    },
+    {
+      "id": "DRIZZLE-BP-024",
+      "topic": "performance-and-indexing",
+      "title": "Prepared statements and placeholders for repeated hot queries",
+      "appliesTo": "All dialects",
+      "severity": "should",
+      "when": "The same query shape runs many times per process",
+      "guidance": "Prepared statements parse and plan once per name and reuse the compiled statement; placeholders move the only varying values out of the query shape. Declare both at module scope so a serverless container or a long-lived server reuses them across requests, and give every prepared statement a unique name per connection.",
+      "avoid": "Building and parsing an identical large query for every request",
+      "prefer": "const q = db.select().from(users).where(eq(users.id, placeholder('id'))).prepare('user_by_id')",
+      "checklist": [
+        "Hot repeated queries use .prepare(name)",
+        "Prepared statements are declared outside the request handler",
+        "Names unique per connection, and placeholders supplied with .execute({ ... })"
+      ],
+      "example": "const userById = db\n  .select()\n  .from(users)\n  .where(eq(users.id, placeholder('id')))\n  .prepare('user_by_id');\n\nconst user = await userById.execute({ id });",
+      "exampleLang": "ts",
+      "source": "https://orm.drizzle.team/docs/perf-queries.md",
+      "sources": [
+        "https://orm.drizzle.team/docs/perf-serverless.md"
+      ]
     }
   ]
 }

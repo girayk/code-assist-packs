@@ -15,7 +15,11 @@
       "feature": "queryOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["useQuery", "useInfiniteQuery", "useMutation"],
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "useMutation"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -34,10 +38,14 @@
       "feature": "queryClientProviderClient",
       "kind": "jsx",
       "from": "@tanstack/react-query",
-      "names": ["QueryClientProvider"],
+      "names": [
+        "QueryClientProvider"
+      ],
       "checks": [
         {
-          "fields": ["client"],
+          "fields": [
+            "client"
+          ],
           "expect": "present",
           "rule": {
             "id": "TQ-QUERY-002",
@@ -53,7 +61,10 @@
       "feature": "suspenseOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["useSuspenseQuery", "useSuspenseInfiniteQuery"],
+      "names": [
+        "useSuspenseQuery",
+        "useSuspenseInfiniteQuery"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -73,7 +84,10 @@
       "feature": "prefetchOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["usePrefetchQuery", "usePrefetchInfiniteQuery"],
+      "names": [
+        "usePrefetchQuery",
+        "usePrefetchInfiniteQuery"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -93,7 +107,10 @@
       "feature": "optionsFactoryArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["queryOptions", "infiniteQueryOptions"],
+      "names": [
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -126,7 +143,9 @@
       "checks": [
         {
           "argument": 0,
-          "fields": ["queryKey"],
+          "fields": [
+            "queryKey"
+          ],
           "expect": "array",
           "rule": {
             "id": "TQ-QUERY-006",
@@ -143,11 +162,16 @@
       "feature": "parallelQueriesArray",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["useQueries", "useSuspenseQueries"],
+      "names": [
+        "useQueries",
+        "useSuspenseQueries"
+      ],
       "checks": [
         {
           "argument": 0,
-          "fields": ["queries"],
+          "fields": [
+            "queries"
+          ],
           "expect": "array",
           "rule": {
             "id": "TQ-QUERY-007",
@@ -172,7 +196,9 @@
       "checks": [
         {
           "argument": 0,
-          "fields": ["getNextPageParam"],
+          "fields": [
+            "getNextPageParam"
+          ],
           "expect": "function",
           "rule": {
             "id": "TQ-QUERY-008",
@@ -189,7 +215,9 @@
       "feature": "removedHashQueryKey",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["hashQueryKey"],
+      "names": [
+        "hashQueryKey"
+      ],
       "prohibit": {
         "id": "TQ-QUERY-009",
         "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L393-L395",
@@ -202,7 +230,10 @@
       "feature": "queryFilterArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["useIsFetching", "useIsMutating"],
+      "names": [
+        "useIsFetching",
+        "useIsMutating"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -222,7 +253,10 @@
       "feature": "parallelOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-query",
-      "names": ["useQueries", "useSuspenseQueries"],
+      "names": [
+        "useQueries",
+        "useSuspenseQueries"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -236,6 +270,1033 @@
           "fix": "Wrap query options in an object with a queries array."
         }
       }
+    },
+    {
+      "feature": "enabledOptionType",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "enabled"
+          ],
+          "expect": "anyOf",
+          "anyOf": [
+            "boolean",
+            "function"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "TQ-QUERY-012",
+            "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryObserver.ts#L203-L213",
+            "test": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/__tests__/queryObserver.test.tsx#L1074-L1086",
+            "requirement": "The enabled option must be a boolean or a callback that returns a boolean; anything else throws when the observer is created.",
+            "fix": "Pass a boolean or a callback returning a boolean, for example enabled: Boolean(id) or enabled: () => isReady."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "queryClientConfigKeys",
+      "kind": "new",
+      "from": "@tanstack/react-query",
+      "names": [
+        "QueryClient"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "queryCache",
+            "mutationCache",
+            "defaultOptions"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TQ-QUERY-013",
+            "advisory": true,
+            "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L91-L98",
+            "test": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/__tests__/queryClient.test.tsx#L42-L54",
+            "requirement": "new QueryClient() reads only queryCache, mutationCache and defaultOptions from its config object.",
+            "fix": "Move per-query settings into defaultOptions.queries and per-mutation settings into defaultOptions.mutations."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedQueryCallbacks",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "useSuspenseQuery",
+        "useSuspenseInfiniteQuery",
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "onSuccess",
+            "onError",
+            "onSettled"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-QUERY-014",
+            "advisory": true,
+            "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+            "requirement": "Query callbacks onSuccess, onError and onSettled were removed in v5; they are never invoked on queries and are ignored at runtime.",
+            "fix": "Move the side effect into the useMutation that changed the data, or react to the query result in the component."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renamedUseErrorBoundary",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "useSuspenseQuery",
+        "useSuspenseInfiniteQuery",
+        "useMutation"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "useErrorBoundary"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-QUERY-015",
+            "advisory": true,
+            "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+            "requirement": "The useErrorBoundary option was renamed to throwOnError in v5 and is ignored under its old name.",
+            "fix": "Rename the option to throwOnError; a boolean or a callback that receives the error is accepted."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "renamedCacheTime",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "useSuspenseQuery",
+        "useSuspenseInfiniteQuery",
+        "usePrefetchQuery",
+        "usePrefetchInfiniteQuery",
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "cacheTime"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-QUERY-016",
+            "advisory": true,
+            "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+            "requirement": "The cacheTime option was renamed to gcTime in v5 and is ignored under its old name.",
+            "fix": "Rename cacheTime to gcTime; it is the garbage collection time of queries with no active observers."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedKeepPreviousDataOption",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "useSuspenseQuery",
+        "useSuspenseInfiniteQuery",
+        "usePrefetchQuery",
+        "usePrefetchInfiniteQuery",
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "keepPreviousData"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-QUERY-017",
+            "advisory": true,
+            "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+            "requirement": "The keepPreviousData boolean option was removed in v5 in favour of placeholderData.",
+            "fix": "Import keepPreviousData from @tanstack/react-query and pass it as placeholderData: keepPreviousData."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "queryClientProviderProps",
+      "kind": "jsx",
+      "from": "@tanstack/react-query",
+      "names": [
+        "QueryClientProvider"
+      ],
+      "checks": [
+        {
+          "fields": [
+            "client",
+            "children",
+            "key"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "TQ-QUERY-018",
+            "advisory": true,
+            "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L37-L48",
+            "requirement": "QueryClientProvider reads only client and children; the v4 context and contextSharing props no longer exist.",
+            "fix": "Pass one client instance and pass a custom client as the second argument of a hook when a subtree needs its own cache."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedIsDataEqual",
+      "kind": "call",
+      "from": "@tanstack/react-query",
+      "names": [
+        "useQuery",
+        "useInfiniteQuery",
+        "queryOptions",
+        "infiniteQueryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "isDataEqual"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-QUERY-019",
+            "advisory": true,
+            "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+            "requirement": "The isDataEqual option was removed in v5 and has no effect.",
+            "fix": "Pass a comparison function to structuralSharing that returns oldData or replaceEqualDeep(oldData, newData)."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "TANSTACK-QUERY-BP-001",
+      "topic": "core",
+      "title": "Create one QueryClient and hand it to <QueryClientProvider client={...}>",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Bootstrapping the app root or adding the first useQuery call",
+      "guidance": "Every hook reads its client from React context, so the provider must render above the components that use it. The client prop is required: rendering <QueryClientProvider> without it makes the first useQueryClient/useQuery call throw \"No QueryClient set, use QueryClientProvider to set one\". Create the client once (module scope in the browser) and let the provider own its lifecycle - it calls client.mount() and client.unmount(), which subscribes to focus and online events at the cache level. Nested providers or a second client are only for isolated caches (tests, micro-frontends); there, pass the client as the second argument of the hook instead of adding another provider.",
+      "avoid": "Creating new QueryClient() inside a component body so a fresh cache is built on every render",
+      "prefer": "One module-scope queryClient rendered once in <QueryClientProvider client={queryClient}>",
+      "checklist": [
+        "Export a single queryClient from its own module",
+        "Render <QueryClientProvider client={queryClient}> above the router and all data components",
+        "In tests, build a fresh QueryClient per test and wrap with the same provider",
+        "Pass a separate client to a hook (second argument) instead of nesting providers"
+      ],
+      "example": "// queryClient.ts\nimport { QueryClient } from '@tanstack/react-query'\n\nexport const queryClient = new QueryClient()\n\n// main.tsx\nimport { QueryClientProvider } from '@tanstack/react-query'\nimport { queryClient } from './queryClient'\n\ncreateRoot(root!).render(\n  <QueryClientProvider client={queryClient}>\n    <App />\n  </QueryClientProvider>,\n)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/quick-start",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/overview",
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryClientProvider.tsx#L22-L32"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-002",
+      "topic": "core",
+      "title": "Set staleTime, gcTime and retry once in defaultOptions instead of per hook",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Deciding where query defaults belong for a new app or a new feature area",
+      "guidance": "Out-of-the-box defaults are aggressive: staleTime is 0, so cached data is instantly stale and every mount, window focus and reconnect triggers a background refetch; inactive queries are garbage collected after gcTime (5 minutes); failed queries are retried 3 times with exponential backoff; mutations do not retry. Set the defaults your app actually wants once in new QueryClient({ defaultOptions: { queries, mutations } }), then override only the exceptions on individual hooks - per-hook options always win over defaults. This keeps the decision visible in one file instead of 300 call sites.",
+      "avoid": "Repeating staleTime, gcTime and retry on every useQuery call, or accepting the 0ms staleTime default by accident",
+      "prefer": "defaultOptions.queries for the studio-wide defaults, with explicit overrides on the hooks that differ",
+      "checklist": [
+        "Pick a realistic staleTime (for example 30 seconds, or Infinity for reference data)",
+        "Keep gcTime at or above 5 minutes for data users navigate back to",
+        "Set retry as a number or a (failureCount, error) => boolean predicate",
+        "Set defaultOptions.mutations.retry only for idempotent writes"
+      ],
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: {\n    queries: {\n      staleTime: 1000 * 30,\n      gcTime: 1000 * 60 * 5,\n      retry: (failureCount, error) =>\n        !isClientError(error) && failureCount < 3,\n    },\n    mutations: {\n      retry: 0,\n    },\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/caching"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-003",
+      "topic": "core",
+      "title": "Render from the query result instead of copying it into useState",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A component receives data from useQuery and needs to display or transform it",
+      "guidance": "Query data is server state owned by the cache, not client state. Copying it into useState (usually through a useEffect) creates a second source of truth that silently goes stale when the query refetches on focus, when another component invalidates it, or when a mutation updates the cache. Read data, isPending, isError and error straight from the hook and render from them; derive values with select, keep transitional UI with placeholderData, and when a value really is local UI state keep it in useState but never duplicate server data. If another part of the app must change as well, write through the cache APIs (setQueryData, invalidateQueries) rather than lifting state up.",
+      "avoid": "const [todos, setTodos] = useState([]); useEffect(() => { setTodos(data) }, [data])",
+      "prefer": "const { data = [], isPending } = useQuery(...) and render directly, with select for derived values",
+      "checklist": [
+        "Render loading and error states from isPending/isError instead of guessing",
+        "Use select for derived values so only the slice that changed re-renders",
+        "Keep genuine client-only state (form input, open panels) in useState, never server responses",
+        "Use setQueryData/invalidateQueries when another component must see the change"
+      ],
+      "example": "export function TodoList() {\n  const { data: todos, isPending, isError, refetch } = useQuery({\n    queryKey: ['todos'],\n    queryFn: fetchTodos,\n  })\n\n  if (isPending) return <Spinner />\n  if (isError) return <button onClick={() => refetch()}>Retry</button>\n\n  return <ul>{todos.map((t) => <li key={t.id}>{t.title}</li>)}</ul>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/does-this-replace-client-state",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-004",
+      "topic": "core",
+      "title": "Define each query once with queryOptions and reuse the same object everywhere",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "The same query is used by a hook, a prefetch, a loader or an imperative cache call",
+      "guidance": "queryOptions(...) returns its input unchanged at runtime but gives TypeScript a single shared definition of key, queryFn and options. Pass that object to useQuery, to usePrefetchQuery, and to queryClient.prefetchQuery/fetchQuery/ensureQueryData, so the key used for hashing, the staleTime used for the freshness check and the function used for the fetch can never drift apart. infiniteQueryOptions does the same for infinite queries and additionally requires initialPageParam and getNextPageParam, so the page contract lives in one place. Exporting the helper next to the fetcher also gives invalidation code a typed key to point at.",
+      "avoid": "Re-typing ['todos', id] and fetchTodos in the component, in the prefetch and in the mutation invalidation",
+      "prefer": "A todoOptions(id) = queryOptions({...}) helper imported everywhere the query appears",
+      "checklist": [
+        "Extract a queryOptions(...) helper per query and export it",
+        "Use the helper in useQuery and in every prefetch/fetchQuery call",
+        "Use infiniteQueryOptions for infinite queries so initialPageParam travels with the key",
+        "Keep the helper free of component state: the key must be serialisable"
+      ],
+      "example": "// todos.ts\nexport const todoOptions = (id: string) =>\n  queryOptions({\n    queryKey: ['todos', id],\n    queryFn: () => fetchTodo(id),\n    staleTime: 1000 * 60,\n  })\n\n// component\nconst { data } = useQuery(todoOptions(id))\n\n// imperative / SSR prefetch\nawait queryClient.prefetchQuery(todoOptions(id))",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-options",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-005",
+      "topic": "core",
+      "title": "Use the v5 single-object signature for hooks, helpers and cache methods",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Writing or migrating any React Query call site",
+      "guidance": "v5 dropped every positional overload. useQuery(key, fn, options), useInfiniteQuery(key, fn, options) and useMutation(fn, options) were removed; in development React Query throws \"Bad argument type. Starting with v5, only the Object form is allowed when calling query related functions\". useIsFetching/useIsMutating take a filters object as their first argument, and every QueryClient method - invalidateQueries, removeQueries, resetQueries, cancelQueries, refetchQueries, getQueriesData, setQueriesData, isFetching - takes one filters object instead of (key, filters, options). getQueryData and getQueryState take the query key only. The migration codemod remove-overloads rewrites most of these shapes, but review its output.",
+      "avoid": "useQuery(['todos'], fetchTodos, { staleTime: 5000 }) and queryClient.invalidateQueries(['todos'])",
+      "prefer": "useQuery({ queryKey: ['todos'], queryFn: fetchTodos, staleTime: 5000 }) and queryClient.invalidateQueries({ queryKey: ['todos'] })",
+      "checklist": [
+        "Pass one options object as the first argument to every hook",
+        "Pass a filters object to every QueryClient method that takes a key",
+        "Use getQueryData(key) / getQueryState(key) without a filters argument",
+        "Run the remove-overloads codemod on legacy files and review the diff"
+      ],
+      "example": "const todos = useQuery({\n  queryKey: ['todos'],\n  queryFn: fetchTodos,\n  staleTime: 5000,\n})\n\nconst isFetching = useIsFetching({ queryKey: ['todos'] })\n\nawait queryClient.invalidateQueries({ queryKey: ['todos'] })\nqueryClient.getQueryData(['todos'])",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-006",
+      "topic": "query-keys-and-caching",
+      "title": "Use array query keys that contain every variable the query function reads",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Naming a new query or debugging two components that show different data for one key",
+      "guidance": "A query key is hashed deterministically, so object keys are serialised in a stable order: ['todos', { page, status }] and ['todos', { status, page }] are the same key, while ['todos', { page: 1 }] and ['todos', { page: '1' }] are not. Order the array from generic to specific - ['todos'] is the prefix that invalidates everything, ['todos', 'list', filters] is one list. Every variable that queryFn reads must appear in the key, otherwise two different requests share one cache entry and the second component silently renders the first one's data. Keep keys serialisable: no functions, class instances or undefined-valued fields.",
+      "avoid": "useQuery({ queryKey: ['todo'], queryFn: () => fetchTodo(id) }) where id is not part of the key",
+      "prefer": "queryKey: ['todos', 'list', { status, page }] with queryFn reading the same status and page",
+      "checklist": [
+        "Array as the top-level key, ordered generic to specific",
+        "Every variable used in queryFn appears in the key",
+        "Use primitives or plain serialisable objects inside the key",
+        "Keep the key identical between useQuery, prefetch and invalidation"
+      ],
+      "example": "function useTodos(status: Status, page: number) {\n  return useQuery({\n    queryKey: ['todos', 'list', { status, page }],\n    queryFn: () => fetchTodos({ status, page }),\n  })\n}\n// Invalidates every todos query, regardless of status and page:\n// queryClient.invalidateQueries({ queryKey: ['todos'] })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/caching"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-007",
+      "topic": "query-keys-and-caching",
+      "title": "Centralise key construction in a query key factory next to the fetchers",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "More than one component or mutation needs to address the same query",
+      "guidance": "A small factory object per domain keeps key strings out of components and gives invalidation code a single place to widen or narrow the match. Model the hierarchy the way the cache matches it: all -> lists -> list(filters) -> detail(id). Because invalidateQueries matches by prefix, invalidating todosKeys.all() after any todo mutation is a one-line change, and switching a key shape later is a single edit instead of a project-wide search. Pair the factory with queryOptions helpers so key and fetcher stay together.",
+      "avoid": "Hand-written ['todos', page, sort] strings duplicated across components and mutations",
+      "prefer": "todoKeys.all / todoKeys.lists() / todoKeys.list(filters) / todoKeys.detail(id) helpers",
+      "checklist": [
+        "One key factory object per domain, exported next to the fetchers",
+        "Build narrower keys from the broader ones instead of re-listing literals",
+        "Use the factory in queryOptions, mutations and invalidations",
+        "Keep every builder returning a plain array"
+      ],
+      "example": "export const todoKeys = {\n  all: () => ['todos'] as const,\n  lists: () => [...todoKeys.all(), 'list'] as const,\n  list: (filters: Filters) => [...todoKeys.lists(), filters] as const,\n  detail: (id: string) => [...todoKeys.all(), 'detail', id] as const,\n}\n\n// wipe every todo query after a bulk import\nawait queryClient.invalidateQueries({ queryKey: todoKeys.all() })",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-008",
+      "topic": "query-keys-and-caching",
+      "title": "Pick staleTime per data volatility instead of leaving every query at 0",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A query refetches too often, or a page flickers between server and cached data",
+      "guidance": "staleTime is the freshness window. While data is fresh, mounting components, refocusing the window and reconnecting do not trigger a background refetch; once it expires, the cached data is still shown but marked stale and refetched in the background. The default of 0 makes every mount a refetch, which is right for frequently changing feeds and wasteful for reference data. Set a realistic value in defaultOptions.queries and override it per query: Infinity for data that should only change when you invalidate it (feature flags, tax tables), a few seconds for live feeds.",
+      "avoid": "Leaving staleTime at 0 for data that changes daily and wondering why every tab focus hits the API",
+      "prefer": "defaultOptions staleTime of 30-60 seconds plus Infinity on the few truly static queries",
+      "checklist": [
+        "Estimate how long the answer stays correct, then set staleTime to that",
+        "Use staleTime: Infinity for data that is only refreshed by explicit invalidation",
+        "Remember that staleTime does not delay a manual invalidateQueries or refetch",
+        "Pair short staleTime with a matching gcTime so inactive data is not kept for long"
+      ],
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: { queries: { staleTime: 1000 * 30 } },\n})\n\nexport const useCurrencies = () =>\n  useQuery({\n    queryKey: ['currencies'],\n    queryFn: fetchCurrencies,\n    staleTime: Infinity, // only refetched when invalidated\n  })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/caching",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-009",
+      "topic": "query-keys-and-caching",
+      "title": "Understand gcTime versus staleTime: gcTime only starts once a query has no observers",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Tuning how long data survives after a component unmounts, or migrating cacheTime",
+      "guidance": "gcTime is the v5 name of cacheTime and it is not a cache duration. As long as a query has at least one mounted observer it is never garbage collected, no matter how small gcTime is. The timer starts when the last observer unmounts; when it fires the entry is removed and the next mount refetches from scratch. Set gcTime long enough that navigating away and back reuses data (5 minutes is the built-in default), and avoid 0 while hydrating: the HydrationBoundary places data in the cache for render, and a zero gcTime can collect it before the render finishes. gcTime defaults to Infinity on the server.",
+      "avoid": "Setting gcTime: 0 to \"force fresh data\" - use staleTime or invalidateQueries for freshness instead",
+      "prefer": "gcTime for memory lifetime (5+ minutes) and staleTime for freshness",
+      "checklist": [
+        "Rename every cacheTime option to gcTime",
+        "Use staleTime to control refetching, gcTime to control memory retention",
+        "Keep gcTime >= 5 minutes for lists users return to",
+        "Never set gcTime: 0 on a client that hydrates from the server"
+      ],
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: {\n    queries: {\n      gcTime: 1000 * 60 * 10, // keep unused entries for 10 minutes\n    },\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/caching",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/ssr",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-010",
+      "topic": "query-keys-and-caching",
+      "title": "Subscribe to a slice with select and keep the selector reference stable",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A component only needs part of a large query result and re-renders too often",
+      "guidance": "select transforms cached data and the component only re-renders when the selected value changes. Query results are also tracked property-wise, so reading fewer fields avoids re-renders, but select is the explicit tool for derived values. An inline arrow selector is a new function on every render, so it is re-run each time; wrap it in useCallback or hoist it to a module-level function. select operates on successfully cached data and is not the place to throw: a throwing select results in data being undefined while isSuccess stays true. Report data shape problems by throwing in the query function instead.",
+      "avoid": "useQuery({ ..., select: (data) => data.items.filter(filter) }) with an inline function and a filter from state",
+      "prefer": "useCallback((data) => data.items.length, []) or a module-level select function",
+      "checklist": [
+        "Use select for derived values instead of mapping in the component body",
+        "Memoise the selector with useCallback or hoist it",
+        "Throw in queryFn, never in select",
+        "Keep selectors pure so structural sharing can keep references stable"
+      ],
+      "example": "const selectCount = (data: TodosResponse) => data.items.length\n\nexport function TodoCount() {\n  const { data: count } = useQuery({\n    queryKey: ['todos', 'list', { status: 'all', page: 1 }],\n    queryFn: fetchTodos,\n    select: selectCount, // stable reference, re-runs only when data changes\n  })\n  return <span>{count}</span>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-011",
+      "topic": "mutations-and-invalidation",
+      "title": "Put write side effects on mutations: onSuccess, onError and onSettled were removed from queries",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "A query option still carries an onSuccess/onError/onSettled callback, or a mutation needs to trigger follow-up work",
+      "guidance": "v5 removed the query callbacks. QueryObserver never invokes onSuccess, onError or onSettled, so code that relied on them keeps compiling (in JavaScript) and silently stops running. Mutations keep all four callbacks (onMutate, onSuccess, onError, onSettled) and they are the right place for side effects of a write: toasts, redirects, cache invalidation. To react to a query result, read data/error from the hook and respond in an effect keyed on those values, or let the mutation that caused the change own the side effect. Callbacks can be declared per hook or globally on QueryCache/MutationCache constructors.",
+      "avoid": "useQuery({ queryKey, queryFn, onSuccess: () => toast(\"loaded\") })",
+      "prefer": "useMutation({ mutationFn, onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"todos\"] }) })",
+      "checklist": [
+        "Delete onSuccess, onError and onSettled from every useQuery/useInfiniteQuery call",
+        "Move write side effects into the useMutation callbacks",
+        "Move read reactions into an effect keyed on data/error, or into the selector",
+        "Keep cache-global handlers in new QueryCache({ onSuccess }) / MutationCache({ onSuccess })"
+      ],
+      "example": "const mutation = useMutation({\n  mutationFn: addTodo,\n  onSuccess: async () => {\n    await queryClient.invalidateQueries({ queryKey: ['todos'] })\n    toast('Todo created')\n  },\n  onError: (error) => toast.error(error.message),\n})\n\n// Queries no longer accept callbacks:\nconst { data } = useQuery({ queryKey: ['todos'], queryFn: fetchTodos })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-012",
+      "topic": "mutations-and-invalidation",
+      "title": "Invalidate the smallest key prefix that covers what the mutation changed",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Deciding what to invalidate after a successful write",
+      "guidance": "invalidateQueries takes one filters object and matches query keys by prefix. invalidateQueries({ queryKey: [\"todos\"] }) marks every todos query stale and refetches the ones that are currently mounted; add exact: true to touch only that exact key, use queryKey + predicate for custom matching, and refetchType: \"none\" to mark stale without refetching right away. Invalidation marks data stale immediately, so active queries refetch in the background and inactive ones refetch the next time they mount. Prefer a targeted prefix over clearing the whole cache: queryClient.clear() throws away data that is still correct and causes loading flashes.",
+      "avoid": "queryClient.invalidateQueries() (no filter) or queryClient.clear() after every mutation",
+      "prefer": "invalidateQueries({ queryKey: todoKeys.lists() }) or exact: true for a single detail key",
+      "checklist": [
+        "Invalidate the narrowest prefix that covers the mutation effect",
+        "Use exact: true when only one detail entry changed",
+        "Use refetchType: \"none\" when you only want to mark data stale",
+        "Never call clear() on a user action"
+      ],
+      "example": "// one todo changed -> invalidate its detail key exactly\nawait queryClient.invalidateQueries({\n  queryKey: ['todos', 'detail', id],\n  exact: true,\n})\n\n// the list membership changed -> invalidate every list query\nawait queryClient.invalidateQueries({ queryKey: ['todos', 'list'] })",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/filters"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-013",
+      "topic": "mutations-and-invalidation",
+      "title": "Await invalidations in onSuccess/onSettled so the mutation stays pending until the refetch lands",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A submit button or redirect depends on the list being fresh",
+      "guidance": "Mutation callbacks may return promises and React Query awaits them: mutation.isPending stays true until the returned promise settles. Making onSuccess (or onSettled) async and awaiting invalidateQueries therefore keeps the button disabled and the spinner visible until the affected queries have refetched, which removes the classic flash of stale data right after a save. Batch several invalidations with Promise.all instead of awaiting them one by one.",
+      "avoid": "onSuccess: () => { queryClient.invalidateQueries({ queryKey: [\"todos\"] }) } (fire and forget) followed by a redirect",
+      "prefer": "onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: [\"todos\"] }) }",
+      "checklist": [
+        "Make the callback async and await every invalidation it triggers",
+        "Return or await parallel invalidations with Promise.all",
+        "Navigate away only after the awaited invalidation resolves",
+        "Keep long refetches out of onSuccess when the UI should not wait"
+      ],
+      "example": "useMutation({\n  mutationFn: addTodo,\n  onSuccess: async () => {\n    await Promise.all([\n      queryClient.invalidateQueries({ queryKey: ['todos'] }),\n      queryClient.invalidateQueries({ queryKey: ['reminders'] }),\n    ])\n  },\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/mutations"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-014",
+      "topic": "mutations-and-invalidation",
+      "title": "Write the mutation response straight into the cache instead of refetching everything",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "The mutation endpoint already returns the created or updated entity",
+      "guidance": "When the server answers with the entity you just wrote, setQueryData applies it to the exact keys you know about, with no extra round trip. Use getQueryData to read the previous value, setQueryData(key, next) or setQueryData(key, old => next) to write it, and setQueriesData({ queryKey }, updater) to patch every matching key at once. Combine with invalidation when list ordering or membership also changed. The updater must return the next value: returning undefined is treated as \"no change\" and the write is skipped.",
+      "avoid": "Invalidating the whole list and refetching it just to show the entity the mutation response already contains",
+      "prefer": "setQueryData for the entity keys, plus a targeted invalidation for list membership changes",
+      "checklist": [
+        "Return the entity from the mutation function so it is available in onSuccess",
+        "Patch detail keys with setQueryData and lists with setQueriesData",
+        "Always return a value from the updater function",
+        "Still invalidate lists whose order or contents changed"
+      ],
+      "example": "useMutation({\n  mutationFn: updateTodo,\n  onSuccess: (updated) => {\n    queryClient.setQueryData(['todos', 'detail', updated.id], updated)\n    queryClient.setQueriesData<Envelope<Todo[]>>(\n      { queryKey: ['todos', 'list'] },\n      (old) =>\n        old && {\n          ...old,\n          items: old.items.map((t) => (t.id === updated.id ? updated : t)),\n        },\n    )\n  },\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/updates-from-mutation-responses",
+      "sources": [
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L313-L318"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-015",
+      "topic": "mutations-and-invalidation",
+      "title": "Identify mutations with a mutationKey, reset stale state and keep retries deliberate",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Watching pending writes, reusing one form for repeated submits, or tuning mutation retries",
+      "guidance": "mutationKey names a mutation so useIsMutating/mutationCache matching works and queryClient.setMutationDefaults can register a default mutationFn plus callbacks for that key. Mutations do not retry by default (retry: 0) - enable retries only for idempotent writes, because a retried POST can duplicate data. useMutation exposes status, isPending, isError, error and data; mutate is fire-and-forget while mutateAsync rethrows so it can be awaited in a submit handler. Call mutation.reset() when a form unmounts or reopens so a stale error does not reappear. Mutations sharing scope.id run serially in start order.",
+      "avoid": "Relying on a rejected mutate() promise, or leaving a previous error visible in a reopened form",
+      "prefer": "await mutateAsync(...) in try/catch, mutation.reset() on close, retry: 0 for non-idempotent writes",
+      "checklist": [
+        "Give each mutation a mutationKey when it is watched or configured",
+        "Use mutateAsync + try/catch when the caller must wait for the outcome",
+        "Call reset() before reusing a form",
+        "Enable retry only for idempotent mutations"
+      ],
+      "example": "const createTodo = useMutation({\n  mutationKey: ['todos', 'create'],\n  mutationFn: (input: NewTodo) => postTodo(input),\n  retry: 0,\n})\n\nasync function onSubmit(input: NewTodo) {\n  try {\n    await createTodo.mutateAsync(input)\n  } catch {\n    // createTodo.error is set as well\n  } finally {\n    createTodo.reset()\n  }\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/mutations",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/updates-from-mutation-responses"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-016",
+      "topic": "optimistic-updates",
+      "title": "Prefer render-time optimistic state when only one component shows the result",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A list should show a pending item immediately after clicking save",
+      "guidance": "useMutation exposes the variables passed to mutate() while the mutation is pending. If the optimistic row is only rendered in one place, render it from those variables next to the real data; there is nothing to roll back because nothing was written to the cache, and React Query removes it as soon as the mutation settles. Cache-level optimistic updates (the onMutate/setQueryData pattern) are for cases where several components, or components mounted later, must see the pending value. The official guide recommends this split explicitly: UI-level is less code and easier to reason about, cache-level is for shared views.",
+      "avoid": "Reaching for cache snapshots and rollback functions for an optimistic badge rendered in a single component",
+      "prefer": "mutation.isPending && <PendingRow data={mutation.variables} /> next to the list",
+      "checklist": [
+        "Show pending rows from mutation.variables while isPending",
+        "Keep the rollback path out of the component when there is nothing to roll back",
+        "Switch to the cache-level pattern only when several views must agree"
+      ],
+      "example": "const { mutate, isPending, variables } = useMutation({\n  mutationFn: addTodo,\n  onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos'] }),\n})\n\nreturn (\n  <ul>\n    {todos.map((t) => <li key={t.id}>{t.title}</li>)}\n    {isPending && <li className=\"opacity-50\">{variables.title}</li>}\n  </ul>\n)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/mutations"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-017",
+      "topic": "optimistic-updates",
+      "title": "In onMutate: cancel in-flight queries, snapshot the old data, then write the optimistic value",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Applying a cache-level optimistic update in onMutate",
+      "guidance": "Three steps in this order: await queryClient.cancelQueries({ queryKey }) so a refetch that is already in flight cannot land after the optimistic write and overwrite it; const previous = queryClient.getQueryData(key) to snapshot the value for the rollback; queryClient.setQueryData(key, next) or setQueryData(key, old => next) to render the optimistic value. onMutate may be async and its return value is handed to onError and onSettled as the third argument, which is exactly how the snapshot travels to the rollback. The updater must always return a value - returning undefined is treated as \"no change\" and the optimistic write is dropped.",
+      "avoid": "Calling setQueryData in onMutate without cancelQueries, or returning nothing from the updater",
+      "prefer": "await cancelQueries -> getQueryData snapshot -> setQueryData with a returning updater -> return the snapshot",
+      "checklist": [
+        "await cancelQueries for the key(s) the mutation will touch",
+        "Snapshot with getQueryData before writing",
+        "Write with setQueryData and return a value from every updater",
+        "Return the snapshot (usually { previous }) from onMutate"
+      ],
+      "example": "onMutate: async (newTodo) => {\n  await queryClient.cancelQueries({ queryKey: ['todos'] })\n\n  const previous = queryClient.getQueryData<Todo[]>(['todos'])\n\n  queryClient.setQueryData<Todo[]>(['todos'], (old = []) => [\n    ...old,\n    { ...newTodo, id: 'optimistic-1' },\n  ])\n\n  return { previous }\n},",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation",
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L290-L323"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-018",
+      "topic": "optimistic-updates",
+      "title": "Roll back in onError from the onMutate snapshot and always resync in onSettled",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "A cache-level optimistic update can fail because the server rejected the write",
+      "guidance": "onError receives (error, variables, onMutateResult): restore the snapshot returned from onMutate with setQueryData. onSettled runs after both success and failure and is the correct place to invalidateQueries, so the cache converges on the server truth even when the rollback was imperfect or the component unmounted mid-flight. Keep the snapshot shape defensive - treat onMutateResult as optional because onError also runs when onMutate never completed. Optimistic updates do not apply to infinite queries, whose cache entry is a { pages, pageParams } object rather than a plain value.",
+      "avoid": "Rolling back only in the happy path, or skipping the onSettled invalidation once a rollback exists",
+      "prefer": "setQueryData(key, onMutateResult?.previous) in onError and invalidateQueries in onSettled",
+      "checklist": [
+        "Restore the snapshot in onError using the third callback argument",
+        "Invalidate the affected keys in onSettled for both outcomes",
+        "Treat the snapshot as possibly undefined",
+        "Never assume an infinite query holds a plain array"
+      ],
+      "example": "onError: (_error, _variables, onMutateResult) => {\n  queryClient.setQueryData(['todos'], onMutateResult?.previous)\n},\nonSettled: () => {\n  queryClient.invalidateQueries({ queryKey: ['todos'] })\n},",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-019",
+      "topic": "optimistic-updates",
+      "title": "Keep cache updaters pure and always return the next value",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Using setQueryData (or its setQueriesData variant) from mutations or event handlers",
+      "guidance": "setQueryData(key, updater) calls the updater with the current cache value and stores the return value. If the updater returns undefined the write is skipped and the cache is left unchanged, which silently swallows optimistic updates; a missing initial value must therefore be handled with old ?? [] or old ?? {}. Never mutate the previous array or object in place: return a new value so structural sharing and every subscribed component see the change. For paginated or infinite caches, return the full { pages, pageParams } shape. Prefer setQueriesData({ queryKey }) when several keys share the same updater.",
+      "avoid": "queryClient.setQueryData(key, (old) => { old.push(item) }) - undefined is returned and the write is dropped",
+      "prefer": "setQueryData(key, (old = []) => [...old, item]) with an explicit default and a returned value",
+      "checklist": [
+        "Give every updater an explicit default for a missing value",
+        "Return a new object/array instead of mutating the cached one",
+        "Return the full infinite-query shape for infinite keys",
+        "Use setQueriesData to patch several matching keys with one updater"
+      ],
+      "example": "// optimistic append with an explicit default\nqueryClient.setQueryData<Todo[]>(['todos'], (old = []) => [\n  ...old,\n  optimisticTodo,\n])\n\n// rename one todo inside every matching key\nqueryClient.setQueriesData<Envelope<Todo[]>>(\n  { queryKey: ['todos'] },\n  (old) =>\n    old && {\n      ...old,\n      items: old.items.map((t) =>\n        t.id === id ? { ...t, title } : t,\n      ),\n    },\n)",
+      "exampleLang": "ts",
+      "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L267-L323",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/updates-from-mutation-responses"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-020",
+      "topic": "pagination-and-infinite",
+      "title": "Keep the previous page on screen with placeholderData: keepPreviousData",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "A paged or filtered list refetches while the user changes page, sort or filter",
+      "guidance": "v5 removed the keepPreviousData boolean option and the isPreviousData flag. Import the keepPreviousData function from @tanstack/react-query and pass it as placeholderData; the previous query's data stays rendered while the new page loads, and isPlaceholderData tells you it is transitional. Two behavioural differences are documented: placeholderData puts the query in success state even if the previous query had errored, and dataUpdatedAt stays at 0 while placeholder data is shown. placeholderData is not supported by the suspense hooks, so advance page changes inside startTransition there.",
+      "avoid": "useQuery({ queryKey, queryFn, keepPreviousData: true }) - the option is ignored in v5",
+      "prefer": "useQuery({ queryKey, queryFn, placeholderData: keepPreviousData }) plus isPlaceholderData for the UI",
+      "checklist": [
+        "Import keepPreviousData from @tanstack/react-query",
+        "Pass it as placeholderData and stop using keepPreviousData: true",
+        "Use isPlaceholderData instead of isPreviousData for loading affordances",
+        "Do not expect dataUpdatedAt or error state to survive placeholder data"
+      ],
+      "example": "import { keepPreviousData, useQuery } from '@tanstack/react-query'\n\nconst { data, isPlaceholderData, isPending } = useQuery({\n  queryKey: ['projects', page],\n  queryFn: () => fetchProjects(page),\n  placeholderData: keepPreviousData,\n})\n\n<button disabled={isPlaceholderData} onClick={() => setPage((p) => p + 1)}>\n  Next\n</button>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/placeholder-query-data"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-021",
+      "topic": "pagination-and-infinite",
+      "title": "Put the page or sort parameters in the query key so every page has its own cache entry",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Building a paged, sorted or filtered list",
+      "guidance": "Each distinct page is a distinct query. Including the page (and the sort and filter parameters) in the key gives every page its own cache entry, freshness and error state, makes paging back to a visited page instant, and lets invalidation target the list with one prefix such as [\"projects\"]. Keep the key value primitive (a number that is already converted, not the raw input string) so hashing stays deterministic and a remount does not create a second entry. Pair this with placeholderData: keepPreviousData so the transition between pages does not flash a spinner.",
+      "avoid": "Keeping the page number only in component state while queryKey stays [\"projects\"]",
+      "prefer": "queryKey: [\"projects\", { page, sort }] fed from the same values as the fetcher",
+      "checklist": [
+        "Include every request parameter in the key",
+        "Normalise values (numbers as numbers, enums as strings) before they enter the key",
+        "Invalidate the whole list with its prefix key after a write",
+        "Avoid per-item keys in a paged table"
+      ],
+      "example": "const [page, setPage] = useState(1)\nconst [sort, setSort] = useState<'asc' | 'desc'>('asc')\n\nconst { data } = useQuery({\n  queryKey: ['projects', { page, sort }],\n  queryFn: () => fetchProjects({ page, sort }),\n  placeholderData: keepPreviousData,\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-022",
+      "topic": "pagination-and-infinite",
+      "title": "Infinite queries need initialPageParam and a getNextPageParam that returns null or undefined at the end",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Building an infinite scroll or load-more list with useInfiniteQuery",
+      "guidance": "v5 made two page parameters explicit. initialPageParam provides the cursor for the first fetch; without it the first request has no cursor and the types do not compile. getNextPageParam(lastPage, allPages, lastPageParam, allPageParams) computes the cursor for the following page and returns null or undefined when there is no next page, which is exactly what flips hasNextPage to false. Manual mode - omitting getNextPageParam and driving pages by hand - was removed. Use initialPageParam: null when the server has no cursor for the first page and getNextPageParam returns the first real cursor.",
+      "avoid": "useInfiniteQuery({ queryKey, queryFn }) without initialPageParam, or getNextPageParam returning 0 to mean \"no more\"",
+      "prefer": "initialPageParam: 0 (or null) plus getNextPageParam: (lastPage) => lastPage.nextCursor ?? null",
+      "checklist": [
+        "Always pass initialPageParam",
+        "Return null or undefined from getNextPageParam when the list is exhausted",
+        "Keep getNextPageParam deterministic: it re-derives params after a refetch",
+        "Put infinite queries behind infiniteQueryOptions when they are shared"
+      ],
+      "example": "const query = useInfiniteQuery({\n  queryKey: ['projects'],\n  queryFn: ({ pageParam }) => fetchProjects({ cursor: pageParam }),\n  initialPageParam: 0,\n  getNextPageParam: (lastPage) => lastPage.nextCursor ?? null,\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-023",
+      "topic": "pagination-and-infinite",
+      "title": "Render the flattened pages, gate the button on hasNextPage and cap memory with maxPages",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Rendering an infinite list that keeps loading more pages",
+      "guidance": "An infinite query result holds data.pages (the response of every fetch) and data.pageParams. Flatten in the render with data.pages.flatMap(page => page.items) and drive the load-more button from hasNextPage, isFetchingNextPage and fetchNextPage(). When a later page arrives, React Query re-runs getNextPageParam over all pages, so earlier pages are refreshed too - keep that function side-effect free. For very long lists pass maxPages: the cache then keeps only that many pages, dropping them from the front and refetching with the right cursors when the list is walked again.",
+      "avoid": "Using pages[0].items only, or growing an unbounded list in memory forever",
+      "prefer": "data.pages.flatMap(...) with maxPages set for lists users scroll for minutes",
+      "checklist": [
+        "Flatten data.pages for rendering",
+        "Disable the button when !hasNextPage || isFetchingNextPage",
+        "Pass maxPages for long-lived lists",
+        "Keep getNextPageParam pure because it runs again on refetch"
+      ],
+      "example": "<button\n  disabled={!hasNextPage || isFetchingNextPage}\n  onClick={() => fetchNextPage()}\n>\n  {isFetchingNextPage ? 'Loading...' : hasNextPage ? 'Load more' : 'End'}\n</button>\n\nuseInfiniteQuery({\n  queryKey: ['projects', 'feed'],\n  queryFn: ({ pageParam }) => fetchPage(pageParam),\n  initialPageParam: 0,\n  getNextPageParam: (last) => last.nextCursor ?? null,\n  maxPages: 5,\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-024",
+      "topic": "pagination-and-infinite",
+      "title": "Update infinite query caches with the { pages, pageParams } shape",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Removing an item or a page from an infinite list, or patching one entry",
+      "guidance": "The cache entry of an infinite query is an object with two arrays: pages holds each fetch result and pageParams holds the cursor that produced it. setQueryData on that key must return the whole object; writing a plain array of items silently breaks fetchNextPage and hasNextPage. The documented recipes are all slices of that object: drop the first page with pages.slice(1) and pageParams.slice(1), patch one item by mapping over pages and replacing the page whose items changed, or keep only the first page with pages.slice(0, 1). Prefer immutable copies so subscribers re-render.",
+      "avoid": "setQueryData(key, items.filter(Boolean)) on an infinite key",
+      "prefer": "setQueryData(key, (old) => old && { ...old, pages: old.pages.slice(1), pageParams: old.pageParams.slice(1) })",
+      "checklist": [
+        "Read the entry with getQueryData and spread both arrays",
+        "Slice pages and pageParams together so cursors stay aligned",
+        "Map over pages for single-item updates",
+        "Verify hasNextPage/fetchNextPage after writing"
+      ],
+      "example": "queryClient.setQueryData<InfiniteData<Page>>(['projects'], (old) =>\n  old && {\n    ...old,\n    pages: old.pages.slice(1),\n    pageParams: old.pageParams.slice(1),\n  },\n)",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries",
+      "sources": [
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L290-L323"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-025",
+      "topic": "suspense-and-ssr",
+      "title": "Give every suspense query a <Suspense> boundary and an error boundary",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Using useSuspenseQuery, useSuspenseInfiniteQuery or useSuspenseQueries",
+      "guidance": "The suspense hooks never return a pending state: they suspend while fetching, so an enclosing <Suspense fallback> is mandatory, and data is guaranteed to be defined afterwards (no isPending narrowing). When the fetch fails and no cached data exists they throw the error to the nearest error boundary, so an error boundary is mandatory too. A failed background refetch keeps rendering the cached data instead of throwing. Because the component suspends, place the boundary as close to the data as possible so the rest of the page stays interactive, and prefetch the query on hover or navigation when the fallback would flash.",
+      "avoid": "Calling useSuspenseQuery in a component tree without <Suspense> and an error boundary above it",
+      "prefer": "<ErrorBoundary><Suspense fallback={...}><Posts /></Suspense></ErrorBoundary>",
+      "checklist": [
+        "Wrap the suspending subtree in <Suspense fallback={...}>",
+        "Wrap it in an error boundary as well",
+        "Drop the isPending branch: data is defined",
+        "Keep the boundary close to the suspending component"
+      ],
+      "example": "<QueryErrorResetBoundary>\n  {({ reset }) => (\n    <ErrorBoundary onReset={reset} fallbackRender={({ resetErrorBoundary }) => (\n      <button onClick={resetErrorBoundary}>Try again</button>\n    )}>\n      <Suspense fallback={<Spinner />}>\n        <Posts />\n      </Suspense>\n    </ErrorBoundary>\n  )}\n</QueryErrorResetBoundary>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/suspense",
+      "sources": [
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/useSuspenseQuery.ts#L9-L30",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-026",
+      "topic": "suspense-and-ssr",
+      "title": "Respect the reduced option set of the suspense hooks: no enabled, no placeholderData, no skipToken",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Reusing a shared queryOptions object in both useQuery and useSuspenseQuery",
+      "guidance": "useSuspenseQuery and useSuspenseInfiniteQuery override enabled with true, placeholderData with undefined and throwOnError with the suspense default, so those options are ignored on the suspense hooks. A query that can be disabled belongs in useQuery. The query function may not be skipToken - useSuspenseQuery logs \"skipToken is not allowed for useSuspenseQuery\" and suspends. The suspense default for throwOnError is (error, query) => typeof query.state.data === \"undefined\": stale data renders instead of a fallback, and if you want every error to reach the error boundary you must throw the returned error yourself.",
+      "avoid": "useSuspenseQuery({ queryKey, queryFn: id ? () => fetchTodo(id) : skipToken })",
+      "prefer": "useQuery for conditional queries; useSuspenseQuery only for queries that always run",
+      "checklist": [
+        "Do not pass enabled, placeholderData or throwOnError to a suspense hook",
+        "Never pass skipToken as the suspense query function",
+        "Throw the returned error manually when all errors must reach the boundary",
+        "Use startTransition around key changes to avoid unwanted fallbacks"
+      ],
+      "example": "const { data, error, isFetching } = useSuspenseQuery({\n  queryKey: ['todo', id],\n  queryFn: () => fetchTodo(id),\n})\n\n// throwOnError is fixed for suspense queries: route every error manually\nif (error && !isFetching) {\n  throw error\n}",
+      "exampleLang": "tsx",
+      "source": "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/useSuspenseQuery.ts#L82-L99",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/suspense"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-027",
+      "topic": "suspense-and-ssr",
+      "title": "Use useSuspenseQueries (or prefetching) instead of several suspense hooks in one component",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A component needs two or more queries to render",
+      "guidance": "Multiple suspense hooks in the same component suspend serially: the component renders, suspends on the first query, and only after it resolves does the second fetch even start, producing a request waterfall and an extra loading flash for each query. useSuspenseQueries takes a queries array and starts every fetch in parallel, returning results in the same order. The same rule applies across components: prefetch in a loader or on navigation (render-as-you-fetch) so the queries start before React renders the tree. When the queries are independent, parallel fetching is the single biggest latency win in a suspense app.",
+      "avoid": "Two useSuspenseQuery calls in one component, or sequentially awaited fetches in a loader",
+      "prefer": "useSuspenseQueries({ queries: [aOptions, bOptions] }) or Promise.all of prefetches before render",
+      "checklist": [
+        "Replace sibling suspense hooks with one useSuspenseQueries call",
+        "Prefetch dependent-on-nothing queries in parallel",
+        "Use Promise.all when awaiting several prefetches in a loader",
+        "Keep each query in the array on its own queryOptions helper"
+      ],
+      "example": "const [todos, user] = useSuspenseQueries({\n  queries: [\n    queryOptions({ queryKey: ['todos'], queryFn: fetchTodos }),\n    queryOptions({ queryKey: ['user', id], queryFn: () => fetchUser(id) }),\n  ],\n})\n\n// instead of two suspends in a row:\n// const todos = useSuspenseQuery(todosOptions)\n// const user = useSuspenseQuery(userOptions)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/suspense",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/request-waterfalls",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/parallel-queries"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-028",
+      "topic": "suspense-and-ssr",
+      "title": "SSR: prefetch with the shared queryOptions, dehydrate the client, then hydrate with HydrationBoundary",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Rendering React Query data on the server with Next.js, Remix or a custom Node server",
+      "guidance": "The flow is prefetch, dehydrate, hydrate. On the server create a QueryClient, await prefetchQuery/fetchQuery with the same queryOptions the component uses, then pass dehydrate(queryClient) to the client and wrap the tree in <HydrationBoundary state={dehydratedState}>. dehydrate only includes successful queries, so failed prefetches are not shipped; swallow an expected prefetch error with .catch(noop) when the loader must not fail. Server and client must produce identical query hashes, which is why both sides should use the same queryOptions helpers and the same defaultOptions.",
+      "avoid": "Prefetching a query with a hand-written key that differs from the one the component uses, or wrapping the tree without HydrationBoundary",
+      "prefer": "await queryClient.prefetchQuery(xOptions) then dehydrate(queryClient) then <HydrationBoundary state={state}>",
+      "checklist": [
+        "Prefetch every query the first render needs, using the shared queryOptions helper",
+        "Serialize dehydrate(queryClient) and pass it to the client",
+        "Wrap the tree in <HydrationBoundary state={dehydratedState}>",
+        "Keep queryOptions and defaultOptions identical on both sides"
+      ],
+      "example": "// loader / server entry\nexport async function loader() {\n  const queryClient = new QueryClient()\n  await queryClient.prefetchQuery(todosOptions)\n  return { dehydratedState: dehydrate(queryClient) }\n}\n\n// client entry\nconst { dehydratedState } = useLoaderData()\nreturn (\n  <QueryClientProvider client={queryClient}>\n    <HydrationBoundary state={dehydratedState}>\n      <App />\n    </HydrationBoundary>\n  </QueryClientProvider>\n)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/ssr",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/query-options",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/prefetching"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-029",
+      "topic": "suspense-and-ssr",
+      "title": "Create a QueryClient per request on the server, raise staleTime and keep gcTime at Infinity there",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Running React Query inside a Node server or a serverless handler",
+      "guidance": "Never share one module-scope QueryClient across server requests: the cache would leak one user's data into another response. Construct the client inside the request (loader, handler, getServerSideProps) and let it be garbage collected with the response. Since staleTime defaults to 0, the client refetches everything immediately after hydration; set a staleTime above 0 when markup is not cached, or accept the background refetch deliberately. gcTime defaults to Infinity on the server, and any finite value in defaultOptions applies there too: a finite gcTime schedules timers that keep the query - and in Node the request context - alive after the response, so branch on typeof window === \"undefined\" instead.",
+      "avoid": "export const queryClient = new QueryClient() at module scope in a server entry, or a finite gcTime shared with the server",
+      "prefer": "A per-request client, staleTime > 0 for SSR data and gcTime Infinity on the server",
+      "checklist": [
+        "Instantiate the QueryClient inside the request handler",
+        "Set a staleTime above 0 so the client does not immediately refetch hydrated data",
+        "Keep gcTime Infinity on the server and apply finite values only in the browser",
+        "Pass the same client to the loader prefetch and to the rendered tree"
+      ],
+      "example": "function makeQueryClient() {\n  return new QueryClient({\n    defaultOptions: {\n      queries: {\n        staleTime: 1000 * 60,\n        gcTime: typeof window === 'undefined' ? Infinity : 1000 * 60 * 5,\n      },\n    },\n  })\n}\n\n// per request, never module scope on the server\nconst queryClient = makeQueryClient()",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/ssr",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-030",
+      "topic": "error-and-retry",
+      "title": "Configure retry and retryDelay deliberately, and turn retries off in tests",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Tuning failure handling for a query, or writing a test for an error state",
+      "guidance": "Queries retry 3 times with exponential backoff before isError becomes true; mutations do not retry by default. Set retry to a number or a (failureCount, error) => boolean predicate, and pair it with retryDelay: (attemptIndex) => milliseconds. Predicates that skip client errors keep 401/403/404 fast instead of hanging for seconds. In tests, defaults of 3 retries make an error assertion time out: set defaultOptions.queries.retry: false on the test client (and gcTime: Infinity when using Jest so the runner exits). Note that per-hook options win over defaults, so a query with retry: 5 keeps retrying.",
+      "avoid": "A blanket retry: 10 that also retries validation and auth failures",
+      "prefer": "retry: (failureCount, error) => !isClientError(error) && failureCount < 3 with an explicit retryDelay",
+      "checklist": [
+        "Use a predicate so 4xx responses are not retried",
+        "Set retryDelay explicitly when you customise retry",
+        "Set retry: false in test clients",
+        "Remember mutations default to no retries"
+      ],
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: {\n    queries: {\n      retry: (failureCount, error) =>\n        !isClientError(error) && failureCount < 3,\n      retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 30000),\n    },\n  },\n})\n\n// test client: const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-retries",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/testing",
+        "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-031",
+      "topic": "error-and-retry",
+      "title": "Use throwOnError, the v5 name of the removed useErrorBoundary option",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "must",
+      "when": "Sending query or mutation errors to the nearest React error boundary",
+      "guidance": "v5 renamed the option to throwOnError on queries and mutations and it defaults to false, so errors stay in the result. true throws every error to the nearest error boundary; a callback (error) => boolean decides per error. The suspense hooks fix it to (error, query) => typeof query.state.data === \"undefined\", which renders stale data when there is any and only throws when there is nothing to show. Whether the boundary catches it or not, an error boundary alone cannot retry the query: pair it with QueryErrorResetBoundary so its reset also clears the query error state.",
+      "avoid": "useQuery({ queryKey, queryFn, useErrorBoundary: true }) - the v4 name is ignored in v5",
+      "prefer": "useQuery({ queryKey, queryFn, throwOnError: (error) => isServerError(error) })",
+      "checklist": [
+        "Rename useErrorBoundary to throwOnError",
+        "Prefer the callback form to only escalate real failures",
+        "Remember throwOnError defaults to false",
+        "Pair the error boundary with QueryErrorResetBoundary for retries"
+      ],
+      "example": "const { data } = useQuery({\n  queryKey: ['todos'],\n  queryFn: fetchTodos,\n  throwOnError: (error) => error.status >= 500,\n})\n\n// mutations use the same option shape\nuseMutation({ mutationFn: saveTodo, throwOnError: true })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/suspense",
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/types.ts#L1999-L2006"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-032",
+      "topic": "error-and-retry",
+      "title": "Reset query errors with QueryErrorResetBoundary so the retry button actually refetches",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "Building a \"Try again\" affordance for a suspended or throwing query",
+      "guidance": "When an error boundary resets and re-renders, React Query still holds the error for that query, so the component throws the same error immediately and the boundary catches it again. Wrap the boundary in <QueryErrorResetBoundary> and pass its reset to the boundary report component (for example react-error-boundary's onReset), or read it with useQueryErrorResetBoundary() and call reset() from your own retry button. Resetting clears the stored error and lets the next render trigger a fresh fetch.",
+      "avoid": "A retry button that only calls resetErrorBoundary() without resetting the query error state",
+      "prefer": "<QueryErrorResetBoundary> + onReset={reset} on the error boundary",
+      "checklist": [
+        "Wrap the error boundary in <QueryErrorResetBoundary>",
+        "Pass the supplied reset to the boundary onReset",
+        "Or call useQueryErrorResetBoundary().reset() from the retry button",
+        "Verify the retry refetches instead of rethrowing immediately"
+      ],
+      "example": "import { QueryErrorResetBoundary } from '@tanstack/react-query'\nimport { ErrorBoundary } from 'react-error-boundary'\n\n<QueryErrorResetBoundary>\n  {({ reset }) => (\n    <ErrorBoundary\n      onReset={reset}\n      fallbackRender={({ resetErrorBoundary }) => (\n        <button onClick={() => resetErrorBoundary()}>Try again</button>\n      )}\n    >\n      <Posts />\n    </ErrorBoundary>\n  )}\n</QueryErrorResetBoundary>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/suspense",
+      "sources": [
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/react-query/src/QueryErrorResetBoundary.tsx#L127-L169"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-033",
+      "topic": "error-and-retry",
+      "title": "Fail from the query function, never from select, and read errors from the result",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A response is an HTTP error, or a component needs to render an error state locally",
+      "guidance": "The query function is the source of truth for failures: check response.ok and throw (an Error or the parsed problem document) so the query enters error state and retries apply. fetch does not reject on 4xx/5xx - a silent bad response would be cached as success. select runs on successfully cached data and is not the place to throw: a throwing select yields data undefined while isSuccess stays true, which is very hard to debug. Read isError and error from the hook for inline error UI; only use throwOnError when a boundary should handle it. useMutation.mutateAsync rethrows, mutate does not.",
+      "avoid": "select: (data) => { if (!data.ok) throw new Error(\"bad\"); return data }",
+      "prefer": "queryFn: async () => { const res = await fetch(url); if (!res.ok) throw new Error(res.statusText); return res.json() }",
+      "checklist": [
+        "Throw from queryFn when the response is not ok",
+        "Never throw inside select",
+        "Render isError/error locally when the error is not fatal",
+        "Use mutateAsync when the caller must observe the failure"
+      ],
+      "example": "export async function fetchTodos(): Promise<Todo[]> {\n  const res = await fetch('/api/todos')\n  if (!res.ok) throw new Error(await res.text())\n  return res.json()\n}\n\nexport function Todos() {\n  const { data, isError, error } = useQuery({\n    queryKey: ['todos'],\n    queryFn: fetchTodos,\n  })\n  if (isError) return <p role=\"alert\">{error.message}</p>\n  return <List items={data ?? []} />\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-functions",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations"
+      ]
+    },
+    {
+      "id": "TANSTACK-QUERY-BP-034",
+      "topic": "error-and-retry",
+      "title": "Forward the abort signal and never resolve a query function with undefined",
+      "appliesTo": "React 18/19 with @tanstack/react-query 5",
+      "severity": "should",
+      "when": "A query can be cancelled by a key change, or its fetcher may return nothing",
+      "guidance": "queryFn receives one object: { queryKey, client, signal, meta }. Pass signal to fetch so a key change or cancelQueries() actually aborts the request; React Query reverts the query state to its previous data when a cancellation is detected and revert is not false. cancellation only works with axios-style adapters when you consume the signal, or by checking signal.aborted yourself. A query function must resolve with a defined value: when it resolves undefined React Query logs \"Query data cannot be undefined. Please make sure to return a value other than undefined from your query function\" and the query errors with \"<queryHash> data is undefined\".",
+      "avoid": "queryFn: () => fetchTodos() without forwarding signal, or an early return that resolves undefined",
+      "prefer": "async ({ signal }) => { const res = await fetch(url, { signal }); ...; return data } and always return a value",
+      "checklist": [
+        "Read signal from the queryFn context and forward it to fetch/axios",
+        "Throw on non-ok responses instead of returning undefined",
+        "Never resolve a query function with undefined",
+        "Check signal.aborted before expensive post-processing"
+      ],
+      "example": "useQuery({\n  queryKey: ['todos', filter],\n  queryFn: async ({ signal }) => {\n    const res = await fetch(`/api/todos?filter=${filter}`, { signal })\n    if (!res.ok) throw new Error(res.statusText)\n    return (await res.json()) as Todo[]\n  },\n})",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/query/latest/docs/framework/react/guides/query-cancellation",
+      "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/query-functions",
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/query.ts#L876-L889"
+      ]
     }
   ]
 }

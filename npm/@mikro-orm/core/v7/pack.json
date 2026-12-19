@@ -7,7 +7,16 @@
   "requires": {},
   "evidence": [
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/MikroORM.ts#L121-L134",
-    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L10-L12"
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L10-L12",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L549-L575",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L1152-L1154",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L427-L435",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L2859-L2864",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L25-L36",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/cursor-based-pagination/simple-cursor.test.ts#L703-L711",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L110-L112"
   ],
   "manifest": {
     "declarations": [
@@ -147,6 +156,206 @@
         "fix": "Construct a Collection instead.",
         "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/collection/wrapper-detection.test.ts#L20-L43"
       }
+    },
+    {
+      "feature": "ormInitConfig",
+      "kind": "call",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.init"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "driver"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "MIKRO-008",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L559-L565",
+            "requirement": "The @mikro-orm/core MikroORM requires an explicit `driver` option; a config without it throws 'No driver specified, please fill in the `driver` option...'.",
+            "fix": "Pass driver (or import MikroORM/defineConfig from the driver package, e.g. @mikro-orm/postgresql) in the configuration.",
+            "advisory": true
+          },
+          "whenArg": {
+            "argument": 0,
+            "present": true
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "dbName",
+            "clientUrl"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "MIKRO-009",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L563-L565",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L28-L30",
+            "requirement": "MikroORM.init() throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is present.",
+            "fix": "Provide dbName or clientUrl (and remember that an empty string counts as missing at runtime).",
+            "advisory": true
+          },
+          "whenArg": {
+            "argument": 0,
+            "present": true
+          }
+        }
+      ]
+    },
+    {
+      "feature": "ormConstructorConfig",
+      "kind": "new",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "driver"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "MIKRO-010",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L559-L565",
+            "requirement": "new MikroORM(options) from @mikro-orm/core validates the configuration immediately and throws 'No driver specified...' when the driver option is missing.",
+            "fix": "Pass driver in the constructor options, or construct MikroORM from the driver package that supplies its own driver.",
+            "advisory": true
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "dbName",
+            "clientUrl"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "MIKRO-011",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L563-L565",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L28-L30",
+            "requirement": "new MikroORM(options) throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is present.",
+            "fix": "Provide dbName or clientUrl in the constructor options.",
+            "advisory": true
+          }
+        }
+      ]
+    },
+    {
+      "feature": "entityManagerPartialLoadingOptions",
+      "kind": "instance",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.init",
+        "MikroORM"
+      ],
+      "members": [
+        "em.find",
+        "em.findOne",
+        "em.findOneOrFail",
+        "em.findAndCount",
+        "em.count",
+        "em.countBy"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "fields",
+            "exclude"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "MIKRO-012",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381",
+            "requirement": "EntityManager.prepareOptions() throws ValidationError 'Cannot combine `fields` and `exclude` option.' when a find options object sets both.",
+            "fix": "Select with either fields (partial loading) or exclude (partial loading by exclusion), never both in the same options object."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "entityManagerFindAllOptions",
+      "kind": "instance",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.init",
+        "MikroORM"
+      ],
+      "members": [
+        "em.findAll"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "fields",
+            "exclude"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "MIKRO-013",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381",
+            "requirement": "em.findAll(entity, options) takes its options as the second argument and throws ValidationError 'Cannot combine `fields` and `exclude` option.' when both are set.",
+            "fix": "Pass only fields or only exclude in the findAll options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "entityManagerCursorOrderBy",
+      "kind": "instance",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.init",
+        "MikroORM"
+      ],
+      "members": [
+        "em.findByCursor"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "orderBy"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "MIKRO-014",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L1152-L1154",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/cursor-based-pagination/simple-cursor.test.ts#L703-L711",
+            "requirement": "em.findByCursor() throws 'Explicit `orderBy` option required' when the options object carries no orderBy (cursor pagination needs a deterministic order).",
+            "fix": "Pass orderBy in the findByCursor options, for example { orderBy: { id: 'asc' }, first: 20 }."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedPersistAndFlush",
+      "kind": "instance",
+      "from": "@mikro-orm/core",
+      "names": [
+        "MikroORM.init",
+        "MikroORM"
+      ],
+      "members": [
+        "em.persistAndFlush",
+        "em.removeAndFlush",
+        "persistAndFlush",
+        "removeAndFlush"
+      ],
+      "prohibit": {
+        "id": "MIKRO-015",
+        "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L110-L112",
+        "requirement": "em.persistAndFlush() and em.removeAndFlush() were removed in MikroORM 7; the methods no longer exist on the EntityManager.",
+        "fix": "Chain the calls instead: await em.persist(entity).flush() or await em.remove(entity).flush()."
+      }
     }
   ],
   "entities": [
@@ -198,6 +407,578 @@
       ],
       "templates": [
         "raw"
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "MIKROORM-BP-001",
+      "topic": "core",
+      "title": "Initialize one ORM instance per process and share its EntityManager",
+      "appliesTo": "All applications",
+      "severity": "must",
+      "when": "Bootstrapping MikroORM in an application or worker",
+      "guidance": "MikroORM.init() discovers metadata, builds the connection pool and owns the identity map for the process. Initialising it per request reconnects, re-discovers metadata and fragments the identity map. Create the instance once during bootstrap, keep it in a module or DI container, and close it with orm.close() on shutdown so connections drain.",
+      "avoid": "Calling MikroORM.init() inside a request handler",
+      "prefer": "One awaited init at startup plus orm.close() on shutdown",
+      "checklist": [
+        "MikroORM.init() runs once during bootstrap",
+        "The ORM instance is shared through DI or a module export",
+        "Shutdown awaits orm.close()"
+      ],
+      "example": "const orm = await MikroORM.init(config);\n// share `orm` through the DI container\nprocess.on('SIGTERM', async () => {\n  await orm.close(true);\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/quick-start.md",
+      "sources": [
+        "https://mikro-orm.io/docs/entity-manager.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-002",
+      "topic": "core",
+      "title": "Use the EntityManager API instead of writing SQL for CRUD",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Reading or writing entities",
+      "guidance": "em.find(), em.findOne(), em.persist() and em.flush() route through the Unit of Work, keep the identity map consistent and apply filters, populate hints and lifecycle hooks. Hand-written queries bypass all of that and silently return entities that are not managed, so reserve raw access for queries the ORM cannot express.",
+      "avoid": "Raw SQL for ordinary entity reads and writes",
+      "prefer": "em.find(Entity, where, options) with explicit populate",
+      "checklist": [
+        "CRUD goes through the EntityManager or a repository",
+        "Raw queries are limited to reporting or unsupported SQL shapes",
+        "Entities loaded with raw queries are merged explicitly if they must be managed"
+      ],
+      "example": "const books = await em.find(Book, { author: authorId }, { populate: ['author'], orderBy: { title: 'asc' } });",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/entity-manager.md",
+      "sources": [
+        "https://mikro-orm.io/docs/core-concepts.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-003",
+      "topic": "core",
+      "title": "Let the Unit of Work own persistence",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Creating, updating or deleting entities",
+      "guidance": "Changes on managed entities are computed and flushed by the Unit of Work: you mutate the entity and call em.flush(). Persisting an already managed entity or flushing after every property assignment multiplies round trips and breaks atomicity. Mark new entities with em.persist(), delete with em.remove(), and flush once per logical operation.",
+      "avoid": "Calling em.flush() after every property mutation",
+      "prefer": "Mutate managed entities, then a single await em.flush()",
+      "checklist": [
+        "New entities are marked with em.persist() before flush",
+        "One flush per logical operation or request",
+        "Removals use em.remove() rather than manual FK updates"
+      ],
+      "example": "book.title = 'New title';\nbook.tags.add(tag);\nem.persist(new Book({ title: 'Another' }));\nawait em.flush();",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/unit-of-work.md"
+    },
+    {
+      "id": "MIKROORM-BP-004",
+      "topic": "unit-of-work-and-identity-map",
+      "title": "Expect one entity instance per identity per context",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Two queries or services load the same row",
+      "guidance": "The identity map guarantees that a primary key resolves to a single managed entity inside one EntityManager, so a second find() returns the same object rather than a new one. Code that relies on fresh copies, compares object identity across contexts, or mutates a loaded entity expecting it to be detached fights this model — fork a context instead of forcing a reload.",
+      "avoid": "Assuming two find() calls return independent objects",
+      "prefer": "Work with the managed instance, or fork a fresh context for an isolated view",
+      "checklist": [
+        "Code does not rely on reloaded rows being distinct objects",
+        "Serialized responses use toObject()/serializers rather than raw entities",
+        "Long-running jobs fork per unit of work"
+      ],
+      "example": "const a = await em.findOne(Author, 1);\nconst b = await em.findOne(Author, 1);\na === b; // true inside the same EntityManager context",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/identity-map.md",
+      "sources": [
+        "https://mikro-orm.io/docs/unit-of-work.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-005",
+      "topic": "unit-of-work-and-identity-map",
+      "title": "Load collections with populate instead of lazy iteration",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A collection or reference is read outside the query that loaded the parent",
+      "guidance": "Collections start as unloaded wrappers. Touching one inside the same context triggers an extra query, and touching it after the context is gone throws. Declare what the operation needs with populate (or LoadStrategy.JOINED/SELECT_IN) so the query plan is explicit instead of being discovered at runtime by lazy access.",
+      "avoid": "Iterating a collection in a serializer or view outside the request context",
+      "prefer": "populate: ['books.tags'] on the query that loads the parent",
+      "checklist": [
+        "Every relation used by the operation is listed in populate",
+        "Serializers receive populated data or call toObject() with the same options",
+        "Background jobs populate before leaving the context"
+      ],
+      "example": "const authors = await em.find(Author, {}, { populate: ['books.tags'], strategy: LoadStrategy.JOINED });",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/identity-map.md",
+      "sources": [
+        "https://mikro-orm.io/docs/loading-strategies.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-006",
+      "topic": "unit-of-work-and-identity-map",
+      "title": "Flush deliberately and understand implicit transactions",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A request performs several writes",
+      "guidance": "flush() runs inside an implicit transaction unless the context is already in one, so all changes flushed together commit or roll back together. That makes batch flushing atomic, but it also means one invalid entity fails the whole flush. Group writes that belong together, keep unrelated writes out of the same flush, and handle the flush error as a unit.",
+      "avoid": "Mixing unrelated aggregates in a single flush and treating failures as per-entity",
+      "prefer": "One flush per aggregate or business operation inside an explicit transaction when several flushes must be atomic",
+      "checklist": [
+        "Related changes are flushed together",
+        "Flush failures are caught and mapped to a single error response",
+        "Multi-flush atomicity is covered by em.transactional()"
+      ],
+      "example": "try {\n  await em.flush();\n} catch (err) {\n  if (err instanceof UniqueConstraintViolationException) throw new ConflictError();\n  throw err;\n}",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/unit-of-work.md",
+      "sources": [
+        "https://mikro-orm.io/docs/transactions.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-007",
+      "topic": "request-context-and-fork",
+      "title": "Create a request-scoped context for every HTTP request",
+      "appliesTo": "HTTP servers",
+      "severity": "must",
+      "when": "Handling a request that touches the database",
+      "guidance": "The RequestContext binds an EntityManager fork to the async call chain, so every service in the request shares one identity map and nothing leaks between concurrent requests. Wrap the handler in RequestContext.create(orm.em, next) (or @CreateRequestContext in NestJS), and never hand a global EntityManager to request code.",
+      "avoid": "Using the global em inside concurrent request handlers",
+      "prefer": "RequestContext.create(orm.em, () => handler(req, res))",
+      "checklist": [
+        "Each request runs inside its own RequestContext",
+        "The identity map is not shared across requests",
+        "Context is created before the first database call"
+      ],
+      "example": "app.use((req, res, next) => {\n  RequestContext.create(orm.em, next);\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/identity-map.md",
+      "sources": [
+        "https://mikro-orm.io/docs/usage-with-nestjs.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-008",
+      "topic": "request-context-and-fork",
+      "title": "Fork a dedicated EntityManager for background work",
+      "appliesTo": "Queues, cron jobs and parallel tasks",
+      "severity": "must",
+      "when": "Work runs outside an HTTP request or in parallel branches",
+      "guidance": "em.fork() creates a new EntityManager with its own identity map and, by default, a fresh context that resolves the transaction from the parent when one is active. Fork per job or per parallel branch so contexts cannot interfere, and keep the fork's lifetime bounded so its identity map does not grow without limit.",
+      "avoid": "Reusing one forked EntityManager for a long-running loop over many jobs",
+      "prefer": "const fork = orm.em.fork(); per job, discarded afterwards",
+      "checklist": [
+        "Background jobs fork their own EntityManager",
+        "Parallel branches never share one fork",
+        "Long loops fork per batch to bound identity-map growth"
+      ],
+      "example": "await queue.process(async (job) => {\n  const em = orm.em.fork();\n  await processJob(em, job.data);\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/entity-manager.md",
+      "sources": [
+        "https://mikro-orm.io/docs/identity-map.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-009",
+      "topic": "request-context-and-fork",
+      "title": "Keep the context alive until every lazy load has finished",
+      "appliesTo": "HTTP servers and RPC handlers",
+      "severity": "must",
+      "when": "Entities are serialized or relations read after the handler returns",
+      "guidance": "A context that has ended can no longer lazy-load relations or run transaction-bound work; touching an unloaded collection afterwards fails. Populate everything the response needs before the context ends (or serialize inside it), and pass DTOs out of the handler instead of managed entities.",
+      "avoid": "Returning managed entities from a handler and populating them in the middleware chain afterwards",
+      "prefer": "Populate or serialize inside the context and return plain DTOs",
+      "checklist": [
+        "Responses are serialized while the context is still active",
+        "Unloaded collections are never touched after the request",
+        "Handlers return DTOs, not managed entities"
+      ],
+      "example": "const book = await em.findOneOrFail(Book, id, { populate: ['author'] });\nres.json({ id: book.id, title: book.title, author: book.author.name });",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/identity-map.md",
+      "sources": [
+        "https://mikro-orm.io/docs/serializing.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-010",
+      "topic": "entities-and-relations",
+      "title": "Declare relations with the correct ownership and mappedBy",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Modelling one-to-many, many-to-one or many-to-many relations",
+      "guidance": "MikroORM needs to know which side owns the foreign key and which side is the inverse. The owning side carries the @ManyToOne/@OneToOne or the collection with @ManyToMany plus inversedBy, and the inverse side declares mappedBy. A missing mappedBy pair produces duplicate join tables or columns that the ORM updates in the wrong direction.",
+      "avoid": "Declaring both sides as owning, or omitting inversedBy/mappedBy",
+      "prefer": "@ManyToOne(() => Author) + @OneToMany(() => Book, (b) => b.author) pairs",
+      "checklist": [
+        "Every relation declares both sides (owner and inverse)",
+        "Foreign keys live on the owning side",
+        "cascade and orphanRemoval are set deliberately"
+      ],
+      "example": "@Entity()\nexport class Book {\n  @ManyToOne(() => Author) author!: Author;\n  @ManyToMany(() => Tag, (t) => t.books) tags = new Collection<Tag>(this);\n}\n\n@Entity()\nexport class Author {\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n}",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/relationships.md",
+      "sources": [
+        "https://mikro-orm.io/docs/defining-entities.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-011",
+      "topic": "entities-and-relations",
+      "title": "Use entity constructors that always initialise collections",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Defining entity classes with relation collections",
+      "guidance": "Collection properties must be instantiated per entity (new Collection(this)) in the constructor; assigning them at class level shares one collection instance between all entities. Keep constructors parameterised for the required fields and let MikroORM hydrate optional ones, so created and loaded entities behave the same way.",
+      "avoid": "Sharing a Collection instance through a class field initializer",
+      "prefer": "books = new Collection<Book>(this) inside the class body with `this` binding, or in the constructor",
+      "checklist": [
+        "Every collection property is created with `this` bound",
+        "Required fields are constructor parameters",
+        "No database access happens inside an entity constructor"
+      ],
+      "example": "@Entity()\nexport class Author {\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n  constructor(public name: string) {}\n}",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/entity-constructors.md",
+      "sources": [
+        "https://mikro-orm.io/docs/collections.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-012",
+      "topic": "entities-and-relations",
+      "title": "Prefer EntitySchema or defineEntity for type-safe, decorator-free models",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "The project avoids decorators or needs metadata without reflection",
+      "guidance": "EntitySchema and defineEntity describe the same metadata as decorators without requiring emitDecoratorMetadata or a reflection provider (ReflectMetadataProvider is no longer the default in v7). They also let a plain interface be an entity and keep the mapping next to the type, which is useful when the build pipeline strips decorators.",
+      "avoid": "Depending on decorators without configuring a metadata provider in v7",
+      "prefer": "defineEntity() or EntitySchema when decorators are not available",
+      "checklist": [
+        "A metadata provider (or plain defineEntity/EntitySchema metadata) is configured",
+        "Entity types and mappings live in the same module",
+        "No runtime dependency on reflect-metadata when it is not configured"
+      ],
+      "example": "export const Author = defineEntity({\n  name: 'Author',\n  properties: {\n    id: p.number().primary(),\n    name: p.string(),\n    books: () => p.oneToMany(Book).mappedBy('author'),\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/define-entity.md",
+      "sources": [
+        "https://mikro-orm.io/docs/metadata-providers.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-013",
+      "topic": "loading-and-populate",
+      "title": "Choose the loading strategy on purpose",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Configuring a relation or querying entities with relations",
+      "guidance": "MikroORM 7 defaults to the balanced strategy, which combines joined and select-in loading. JOINED loads everything in one query (good for small relations), SELECT_IN issues a second query per root batch (good for collections and many-to-one with many roots). Choose per relation or per populate call instead of relying on the default, and measure both shapes on realistic data.",
+      "avoid": "Assuming one strategy fits every relation regardless of cardinality",
+      "prefer": "strategy: LoadStrategy.SELECT_IN for large collections, JOINED for small single-valued relations",
+      "checklist": [
+        "Hot relations declare a strategy explicitly",
+        "Collection populations are measured with SELECT_IN",
+        "Joined loading does not duplicate large payloads across the result set"
+      ],
+      "example": "const authors = await em.find(Author, {}, {\n  populate: ['books'],\n  strategy: LoadStrategy.SELECT_IN,\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/loading-strategies.md"
+    },
+    {
+      "id": "MIKROORM-BP-014",
+      "topic": "loading-and-populate",
+      "title": "Filter and order inside populate",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "Only a subset of a relation is needed",
+      "guidance": "Populating a whole collection to filter or sort it in memory multiplies transfer and object count. Population options accept where, orderBy and limit per relation (with per-parent limiting when a limit must apply to each parent), so the filtering happens in SQL where indexes work.",
+      "avoid": "Populating a relation and filtering it with .filter() in application code",
+      "prefer": "populate: [{ path: 'books', where: { published: true }, orderBy: { title: 'asc' } }]",
+      "checklist": [
+        "Relation filters use the populate where option",
+        "Per-parent limits use the documented per-parent limiting form",
+        "No in-memory filtering of a populated collection on hot paths"
+      ],
+      "example": "const authors = await em.find(Author, {}, {\n  populate: [{ path: 'books', where: { published: true }, orderBy: { title: 'asc' } }],\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/populating-relations.md",
+      "sources": [
+        "https://mikro-orm.io/docs/loading-strategies.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-015",
+      "topic": "loading-and-populate",
+      "title": "Use filters and query conditions instead of post-processing",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A query needs conditional SQL or reusable named filters",
+      "guidance": "Query conditions cover $and/$or, comparisons, null checks and relation traversals, and named filters register reusable predicates (soft-delete, tenant, publication state) that are applied automatically. Pushing those rules into application code after the fetch leaks un-filtered rows to the database layer's consumers.",
+      "avoid": "Fetching rows and dropping the invalid ones in JavaScript",
+      "prefer": "FilterQuery conditions or a registered @Filter() applied in the query",
+      "checklist": [
+        "Soft-delete or tenant rules are registered as filters",
+        "Complex conditions use $and/$or instead of string SQL",
+        "Pagination totals are computed with the same filter conditions"
+      ],
+      "example": "const visible = await em.find(Article, { $or: [{ published: true }, { author: userId }], deletedAt: null });",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/filters.md",
+      "sources": [
+        "https://mikro-orm.io/docs/query-conditions.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-016",
+      "topic": "migrations-and-schema",
+      "title": "Never run schema:update in production",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Deploying schema changes",
+      "guidance": "schema:update diffs the live database and applies the changes directly, which can drop columns and leaves no record of the change. Use migrations:create (or migrations:diff) to generate versioned migration files, review the SQL, and apply them with orm.migrator.up() or the migrations:up CLI during deploy.",
+      "avoid": "schema:update against production",
+      "prefer": "migrations:diff → commit the migration → orm.migrator.up() in deploy",
+      "checklist": [
+        "Schema changes are migration files committed to the repository",
+        "Deploy runs orm.migrator.up() before starting the app",
+        "Destructive statements in a migration are reviewed manually"
+      ],
+      "example": "npx mikro-orm migrations:create\nnpx mikro-orm migrations:diff --blank\nnpx mikro-orm migrations:up",
+      "exampleLang": "bash",
+      "source": "https://mikro-orm.io/docs/migrations.md",
+      "sources": [
+        "https://mikro-orm.io/docs/schema-generator.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-017",
+      "topic": "migrations-and-schema",
+      "title": "Generate the schema from the entities and verify the diff in CI",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "The entity metadata is the source of truth",
+      "guidance": "migrations:diff compares the current entity metadata with the migration snapshots and produces the exact SQL needed to catch up. Running the diff check in CI surfaces forgotten migrations before they reach production, while schema:update is reserved for the local development database.",
+      "avoid": "Hand-written schema changes that are not reflected in entity metadata",
+      "prefer": "A CI step that fails when migrations:diff produces a non-empty migration",
+      "checklist": [
+        "CI fails on a non-empty pending diff",
+        "Local development may use schema:update; shared databases never do",
+        "Snapshots are committed with the migrations"
+      ],
+      "example": "# local\nnpx mikro-orm schema:update --run\n\n# CI (must produce no new migration)\nnpx mikro-orm migrations:diff --check",
+      "exampleLang": "bash",
+      "source": "https://mikro-orm.io/docs/schema-generator.md",
+      "sources": [
+        "https://mikro-orm.io/docs/schema-database.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-018",
+      "topic": "migrations-and-schema",
+      "title": "Seed with the seeder API, not with production migrations",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A database needs baseline or demo data",
+      "guidance": "The seeder (SeedManager extension) runs reproducible seed classes and records which ones ran, keeping demo or baseline data out of the migration history. Keep seeds idempotent and environment-scoped, and never seed production data that migrations must preserve.",
+      "avoid": "Embedding seed data in migrations that also change the schema",
+      "prefer": "SeedManager seeds per environment with `mikro-orm seeder:run`",
+      "checklist": [
+        "Seeds are separate classes registered with the seeder",
+        "Seeding is idempotent and environment-scoped",
+        "Production row backfills live in migrations, not seeds"
+      ],
+      "example": "export class DatabaseSeeder extends Seeder {\n  async run(em: EntityManager): Promise<void> {\n    if (!(await em.count(Tag))) em.create(Tag, { name: 'news' });\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/seeding.md"
+    },
+    {
+      "id": "MIKROORM-BP-019",
+      "topic": "transactions-and-concurrency",
+      "title": "Wrap multi-write operations in em.transactional()",
+      "appliesTo": "All drivers",
+      "severity": "must",
+      "when": "Several writes or flushes must be atomic",
+      "guidance": "em.transactional(cb) starts a transaction, forks the EntityManager for it, commits when the callback resolves and rolls back when it throws. Every database call inside the callback must use the em passed to it; using the outer EntityManager runs that statement outside the transaction.",
+      "avoid": "Using the outer em inside the transactional callback",
+      "prefer": "await em.transactional(async (tem) => { tem.persist(x); await tem.flush(); })",
+      "checklist": [
+        "All writes in the transaction use the transactional em parameter",
+        "Rollback happens by throwing, not by returning",
+        "Nested work uses the same transactional em unless it needs REQUIRES_NEW"
+      ],
+      "example": "await em.transactional(async (tem) => {\n  const author = await tem.findOneOrFail(Author, id);\n  tem.create(Book, { title, author });\n  await tem.flush();\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/transactions.md",
+      "sources": [
+        "https://mikro-orm.io/docs/unit-of-work.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-020",
+      "topic": "transactions-and-concurrency",
+      "title": "Use optimistic locking for concurrent edits",
+      "appliesTo": "SQL and MongoDB drivers",
+      "severity": "should",
+      "when": "Two requests can edit the same entity",
+      "guidance": "An @Property({ version: true }) field makes MikroORM add the version to UPDATE statements and throw OptimisticLockError when another writer changed the row first. That turns a silent lost update into a retryable conflict; handle the error by reloading and re-applying the user's change.",
+      "avoid": "Last-write-wins updates on shared records",
+      "prefer": "A version property plus explicit OptimisticLockError handling",
+      "checklist": [
+        "Entities that can be edited concurrently carry a version property",
+        "OptimisticLockError is mapped to a retry or 409 response",
+        "Retries reload the entity before re-applying changes"
+      ],
+      "example": "@Entity()\nexport class Document {\n  @Property({ version: true }) version!: number;\n}\n\ntry {\n  await em.flush();\n} catch (e) {\n  if (e instanceof OptimisticLockError) throw new ConflictError('reload and retry');\n  throw e;\n}",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/transactions.md"
+    },
+    {
+      "id": "MIKROORM-BP-021",
+      "topic": "transactions-and-concurrency",
+      "title": "Take pessimistic locks deliberately and keep the transaction short",
+      "appliesTo": "SQL drivers",
+      "severity": "should",
+      "when": "A read-modify-write must not interleave with another transaction",
+      "guidance": "em.lock() inside a transaction issues SELECT ... FOR UPDATE (or the driver equivalent) and blocks concurrent writers until commit. It is the right tool when optimistic retries are too expensive, but the lock is held for the whole transaction, so keep the transaction minimal and never await unrelated I/O while holding it.",
+      "avoid": "Locking a row and then awaiting an HTTP call inside the same transaction",
+      "prefer": "em.lock(entity, LockMode.PESSIMISTIC_WRITE) immediately before the update",
+      "checklist": [
+        "Pessimistic locks are used only inside em.transactional()",
+        "Lock duration is bounded by a short transaction",
+        "Lock timeouts are configured and handled"
+      ],
+      "example": "await em.transactional(async (tem) => {\n  const account = await tem.findOneOrFail(Account, id, { lockMode: LockMode.PESSIMISTIC_WRITE });\n  account.balance -= amount;\n  await tem.flush();\n});",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/transactions.md"
+    },
+    {
+      "id": "MIKROORM-BP-022",
+      "topic": "raw-sql-and-query-builder",
+      "title": "Bind parameters in raw queries instead of interpolating",
+      "appliesTo": "SQL drivers",
+      "severity": "must",
+      "when": "Writing a native query with em.execute/em.getConnection().execute or knex",
+      "guidance": "Pass values as bind parameters (the second argument of execute/raw) so the driver sends them separately from the SQL text. The raw() template helper does the same for fragments inside QueryBuilder expressions. String concatenation of request values into SQL is an injection hole regardless of the ORM around it.",
+      "avoid": "`SELECT * FROM users WHERE email = '${email}'` built from a request value",
+      "prefer": "connection.execute('SELECT * FROM users WHERE email = ?', [email])",
+      "checklist": [
+        "No request value is concatenated into SQL text",
+        "Raw fragments in QueryBuilder use raw() with placeholders",
+        "Table and column names come from metadata or a whitelist"
+      ],
+      "example": "const rows = await orm.em.getConnection().execute('select * from users where email = ?', [email]);\nconst qb = orm.em.createQueryBuilder(Book, 'b').where({ 'lower(b.title)': raw('lower(?)', [term]) });",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/raw-queries.md",
+      "sources": [
+        "https://mikro-orm.io/docs/query-builder.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-023",
+      "topic": "raw-sql-and-query-builder",
+      "title": "Build complex reads with QueryBuilder and alias every join",
+      "appliesTo": "All drivers",
+      "severity": "should",
+      "when": "A query needs joins, aggregates or partial selects the EntityManager API cannot express",
+      "guidance": "QueryBuilder composes SQL from metadata with typed aliases, so joins, groupBy and having stay consistent with entity property names. In v7 the builder is no longer awaitable, stricter alias validation applies in where/orderBy, and dynamic expressions need the raw() escape hatch with an explicit alias. Call getResult()/getResultList() to execute.",
+      "avoid": "Hand-written SQL where QueryBuilder can express the same joins and aggregates",
+      "prefer": "em.createQueryBuilder(Book, 'b').select(['b.title', 'count(t.id) as tags']).leftJoin('b.tags', 't').groupBy('b.id').getResultList()",
+      "checklist": [
+        "Joins use entity property paths and explicit aliases",
+        "Results are fetched with getResult()/getResultList(), not by awaiting the builder",
+        "Dynamic expressions use raw(...).as('alias') with a typed alias"
+      ],
+      "example": "const rows = await em\n  .createQueryBuilder(Book, 'b')\n  .select(['b.title as title', 'count(t.id) as tagCount'])\n  .leftJoin('b.tags', 't')\n  .groupBy('b.id')\n  .orderBy({ title: 'asc' })\n  .getResultList();",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/query-builder.md"
+    },
+    {
+      "id": "MIKROORM-BP-024",
+      "topic": "raw-sql-and-query-builder",
+      "title": "Prefer the Kysely integration for typed raw queries",
+      "appliesTo": "SQL drivers",
+      "severity": "should",
+      "when": "The project needs typed SQL beyond what QueryBuilder expresses",
+      "guidance": "MikroORM 7 uses Kysely as its query runner and exposes it through the connection, so you can build typed SQL against the same connection and transaction without dropping to string concatenation. Inside a transaction, use the transactional connection so the Kysely query participates in it.",
+      "avoid": "Opening a second connection for typed SQL while a transaction is active",
+      "prefer": "orm.em.getKysely() (or the transactional em's) for typed queries",
+      "checklist": [
+        "Typed SQL goes through the ORM-managed Kysely instance",
+        "Transactional writes use the transactional connection",
+        "Results that become entities are mapped explicitly"
+      ],
+      "example": "const kysely = orm.em.getKysely();\nconst rows = await kysely.selectFrom('book').select(['id', 'title']).where('author_id', '=', id).execute();",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/kysely.md",
+      "sources": [
+        "https://mikro-orm.io/docs/raw-queries.md"
+      ]
+    },
+    {
+      "id": "MIKROORM-BP-025",
+      "topic": "v7-upgrades",
+      "title": "Run MikroORM 7 on Node 22.17+ with ESM and TypeScript 5.8+",
+      "appliesTo": "Upgrading to MikroORM 7",
+      "severity": "must",
+      "when": "Moving a codebase from MikroORM 6 to 7",
+      "guidance": "MikroORM 7 is ESM-only, requires Node.js 22.17 or newer and TypeScript 5.8 or newer with moduleResolution set to node20, nodenext or bundler. Plan the runtime and module-resolution change before the code migration; the upgrade guide lists each breaking change with the replacement.",
+      "avoid": "Expecting CommonJS require() of @mikro-orm/core to keep working in v7",
+      "prefer": "ESM with Node 22.17+ and moduleResolution nodenext/bundler",
+      "checklist": [
+        "Node.js 22.17+ and TypeScript 5.8+ in engines and CI",
+        "moduleResolution is node20, nodenext or bundler",
+        "Package manager and test runner resolve ESM"
+      ],
+      "example": "// package.json\n{\n  \"engines\": { \"node\": \">=22.17.0\" },\n  \"type\": \"module\"\n}",
+      "exampleLang": "json",
+      "source": "https://mikro-orm.io/docs/upgrading-v6-to-v7.md"
+    },
+    {
+      "id": "MIKROORM-BP-026",
+      "topic": "v7-upgrades",
+      "title": "Replace the v7 removals: persistAndFlush, string references and awaitable QueryBuilder",
+      "appliesTo": "Upgrading to MikroORM 7",
+      "severity": "must",
+      "when": "Porting code that used the MikroORM 6 API",
+      "guidance": "persistAndFlush()/removeAndFlush() were removed (chain persist().flush() instead), string entity references such as em.find('User') are no longer supported (pass the class or EntitySchema), and QueryBuilder is no longer awaitable (call getResult()/getResultList()). MikroORM.init() also requires an options argument and initSync is gone.",
+      "avoid": "await em.persistAndFlush(entity) or await em.createQueryBuilder(Book, 'b')...",
+      "prefer": "await em.persist(entity).flush() and await qb.getResultList() with class references",
+      "checklist": [
+        "persistAndFlush/removeAndFlush replaced by chained calls",
+        "All entity references use classes or EntitySchema, not strings",
+        "QueryBuilder executions call getResult()/getResultList()"
+      ],
+      "example": "// v6\n// await em.persistAndFlush(new Book({ title }));\n// await em.find('Book', {});\n// await qb;\n\n// v7\nawait em.persist(new Book({ title })).flush();\nawait em.find(Book, {});\nawait qb.getResultList();",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/upgrading-v6-to-v7.md"
+    },
+    {
+      "id": "MIKROORM-BP-027",
+      "topic": "v7-upgrades",
+      "title": "Move decorators to @mikro-orm/decorators and configure the metadata provider",
+      "appliesTo": "Upgrading to MikroORM 7",
+      "severity": "should",
+      "when": "Entities use decorators or rely on reflected metadata",
+      "guidance": "Decorators were moved into the @mikro-orm/decorators package (legacy decorators live under @mikro-orm/decorators/legacy), and ReflectMetadataProvider is no longer the default metadata provider. Import decorators from their new package and register the provider explicitly, or move to defineEntity/EntitySchema and avoid reflection entirely.",
+      "avoid": "Importing @Entity from @mikro-orm/core in v7 without the decorators package",
+      "prefer": "@mikro-orm/decorators imports plus an explicit metadataProvider",
+      "checklist": [
+        "Decorator imports come from @mikro-orm/decorators",
+        "metadataProvider is configured explicitly",
+        "Tests that build metadata stand up the same provider"
+      ],
+      "example": "import { Entity, ManyToOne, Property } from '@mikro-orm/decorators';\n// or, for legacy decorator semantics:\n// import { Entity, Property } from '@mikro-orm/decorators/legacy';",
+      "exampleLang": "ts",
+      "source": "https://mikro-orm.io/docs/decorators.md",
+      "sources": [
+        "https://mikro-orm.io/docs/metadata-providers.md"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # react-dom evidence
 
-The [npm release 19.3.1](https://registry.npmjs.org/react-dom/19.3.1) records `gitHead` `61aa00df822d0eb76d0362eb8b6fdd3527693efe`. The GitHub tag `v19.3.1` resolves to the same commit. The downloaded tarball matched the npm SHA-512 integrity value.
+The npm release 19.3.1 records `gitHead` `61aa00df822d0eb76d0362eb8b6fdd3527693efe`. The GitHub tag `v19.3.1` resolves to the same commit. The downloaded tarball matched the npm SHA-512 integrity value.
 
 Selectors share IDs across equivalent import forms. Presence checks accept opaque supplied expressions. Shape checks keep an indeterminate value unresolved. Removal rules target resolved call origins and use the official release or migration note with the published export surface.
 
@@ -94,3 +94,34 @@ Full-source scan at `61aa00df822d0eb76d0362eb8b6fdd3527693efe` covered every `th
 - `createRoot` does not reject a non-object second argument (its properties are simply undefined); no rule until the release rejects such a value.
 - The `flushSync` legacy-mode throw is an internal build guard, not a consumer-triggerable contract. [Source](https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFlushSync.js#L52-L59).
 - `unstable_batchedUpdates` is a noop passthrough; `useFormStatus` performs no argument rejection.
+
+## Best practices (added in this revision)
+
+27 best-practice entries `REACT-DOM-BP-001`…`REACT-DOM-BP-027` were added. Each one
+cites an archived official React documentation page; every cited URL is an exact
+`url:` value from the archived documentation frontmatter, and every entry carries
+`appliesTo`, `severity`, `when`, `guidance`, `avoid`, `prefer`, a `checklist` and a
+TypeScript/TSX `example`.
+
+| Topic | Entries | Sources |
+| --- | --- | --- |
+| core | `REACT-DOM-BP-001`…`004` | react-dom reference index, client, server, static, browser, flushSync, learn/manipulating-the-dom-with-refs, components/common |
+| roots-and-hydration | `REACT-DOM-BP-005`…`009` | client/createRoot, client/hydrateRoot, client |
+| portals-and-dom | `REACT-DOM-BP-010`…`013` | createPortal, server, components/common, components/title, components/meta, components/link |
+| forms-and-status | `REACT-DOM-BP-014`…`018` | hooks/useFormStatus, components/form, requestFormReset, components/input, components/select |
+| resource-preloading | `REACT-DOM-BP-019`…`022` | preload, preloadModule, preconnect, prefetchDNS, preinit, preinitModule |
+| server-streaming | `REACT-DOM-BP-023`…`027` | server/renderToPipeableStream, server/renderToReadableStream, server/renderToStaticMarkup, server/renderToString, static/prerender, static/prerenderToNodeStream, server/resume |
+
+The engine-independent API inventory that accompanies these practices lives in
+[sdk-contracts.md](sdk-contracts.md) (54 rows across client roots, root entry
+points, server and static renderers, removed exports and form/resource components).
+
+### Preserved citation note
+
+Five pre-existing rules (`REACT-DOM-008`, `009`, `011`, `012`, `027`) cite the
+official documentation repository `reactjs/react.dev` at commit
+`3d9862bce9612a3aefb110d6e1f623e907e8bce2` instead of the pinned `react/react`
+commit. They are kept byte-identical in this revision: the documentation
+repository is not part of the offline corpus, so those anchors were not re-verified
+here and were deliberately not rewritten. Every other source in the pack points at
+`react/react` @ `61aa00df822d0eb76d0362eb8b6fdd3527693efe`.

@@ -19,7 +19,9 @@
       "feature": "tableOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-table",
-      "names": ["useTable"],
+      "names": [
+        "useTable"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -39,11 +41,15 @@
       "feature": "tableFeaturesOption",
       "kind": "call",
       "from": "@tanstack/react-table",
-      "names": ["useTable"],
+      "names": [
+        "useTable"
+      ],
       "checks": [
         {
           "argument": 0,
-          "fields": ["features"],
+          "fields": [
+            "features"
+          ],
           "expect": "present",
           "rule": {
             "id": "TQ-TABLE-002",
@@ -60,7 +66,9 @@
       "feature": "tableOptionsFactoryArgument",
       "kind": "call",
       "from": "@tanstack/react-table",
-      "names": ["tableOptions"],
+      "names": [
+        "tableOptions"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -79,7 +87,9 @@
       "feature": "tableHookOptionsArgument",
       "kind": "call",
       "from": "@tanstack/react-table",
-      "names": ["createTableHook"],
+      "names": [
+        "createTableHook"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -99,7 +109,9 @@
       "feature": "removedUseReactTable",
       "kind": "call",
       "from": "@tanstack/react-table",
-      "names": ["useReactTable"],
+      "names": [
+        "useReactTable"
+      ],
       "prohibit": {
         "id": "TQ-TABLE-005",
         "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L91-L104",
@@ -128,6 +140,146 @@
         "requirement": "The v8 get*RowModel factories left the main entry in v9; row models are registered on tableFeatures.",
         "fix": "Register create*RowModel factories on tableFeatures, or import the legacy getters from @tanstack/react-table/legacy while migrating."
       }
+    },
+    {
+      "feature": "tableFeaturesArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "tableFeatures"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-TABLE-008",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/helpers/tableFeatures.ts#L46-L50",
+          "requirement": "tableFeatures() takes one features object and returns it unchanged; every feature module, row-model slot and fn registry is read from that object.",
+          "fix": "Call tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel() }) with an object literal, or pass stockFeatures directly as useTable's features option."
+        }
+      }
+    },
+    {
+      "feature": "removedV8TableOptions",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "useTable"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "getCoreRowModel",
+            "getFilteredRowModel",
+            "getSortedRowModel",
+            "getPaginationRowModel",
+            "getExpandedRowModel",
+            "getGroupedRowModel",
+            "getFacetedRowModel",
+            "getFacetedMinMaxValues",
+            "getFacetedUniqueValues",
+            "onStateChange"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "TQ-TABLE-009",
+            "advisory": true,
+            "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L186-L202",
+            "requirement": "useTable options no longer accept the v8 get*RowModel getters (they became tableFeatures slots) or the removed onStateChange callback, so they are ignored when passed.",
+            "fix": "Register row models on tableFeatures with create*RowModel() factories, and replace onStateChange with a table.store.subscribe(...) listener."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "legacyTableOptionsArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table/legacy",
+      "names": [
+        "useLegacyTable"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "TQ-TABLE-010",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useLegacyTable.ts#L405-L421",
+          "requirement": "useLegacyTable() destructures its single options object, so a v8-style options object is required.",
+          "fix": "Pass one object with columns, data and the v8 get*RowModel markers, importing useLegacyTable from @tanstack/react-table/legacy."
+        }
+      }
+    },
+    {
+      "feature": "rowIdentityCallbackOptions",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "useTable"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "getRowId",
+            "getSubRows",
+            "getRowCanExpand",
+            "getIsRowExpanded"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "TQ-TABLE-011",
+            "advisory": true,
+            "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/core/rows/coreRowsFeature.types.ts#L111-L127",
+            "requirement": "getRowId, getSubRows, getRowCanExpand and getIsRowExpanded are callback options; the table calls them directly, so a string or object value throws at row construction.",
+            "fix": "Pass functions: getRowId: (row) => row.id, getSubRows: (row) => row.subRows, getRowCanExpand: (row) => row.subRows.length > 0."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "legacyHookFromMainEntry",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "useLegacyTable",
+        "legacyCreateColumnHelper"
+      ],
+      "prohibit": {
+        "id": "TQ-TABLE-012",
+        "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/docs/framework/react/guide/migrating.md#L69-L81",
+        "requirement": "The main @tanstack/react-table entry exports no legacy API; useLegacyTable and legacyCreateColumnHelper live only in the @tanstack/react-table/legacy entry.",
+        "fix": "Import core utilities from @tanstack/react-table and legacy APIs (useLegacyTable, legacyCreateColumnHelper, get*RowModel) from @tanstack/react-table/legacy."
+      }
+    },
+    {
+      "feature": "tableSelectorArgument",
+      "kind": "call",
+      "from": "@tanstack/react-table",
+      "names": [
+        "useTable"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "function",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "TQ-TABLE-013",
+          "advisory": true,
+          "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/src/useTable.ts#L149-L156",
+          "requirement": "useTable's optional second argument is a state selector function that projects the table state onto table.state; a non-function value breaks the store subscription.",
+          "fix": "Pass a selector function such as (state) => ({ pagination: state.pagination }), or omit the argument to select all registered state."
+        }
+      }
     }
   ],
   "manifest": {
@@ -147,5 +299,738 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "TANSTACK-TABLE-BP-001",
+      "topic": "core",
+      "title": "Declare features once with tableFeatures() and pass the same object to useTable",
+      "appliesTo": "Every v9 table created with useTable",
+      "severity": "must",
+      "when": "Creating a new v9 table, or migrating a v8 useReactTable call",
+      "guidance": "In v9 the `features` option is required and is the single place that decides which capabilities exist. `tableFeatures({...})` returns the object you pass to it: feature modules (rowSortingFeature, rowPaginationFeature, ...), row-model slots (sortedRowModel: createSortedRowModel()), and fn registries (sortFns, filterFns, aggregationFns). The core row model is always included, so never register a core row model. The features object also drives the TypeScript surface: APIs for an unregistered feature do not exist on the table, columns, rows, headers or cells. Build it at module scope so the reference is stable. `stockFeatures` spreads in every optional feature module for v8-like behaviour, but it adds no row models and no fn registries - add those separately when you need them.",
+      "avoid": "Recreating `tableFeatures({ ... })` inside the component body, or omitting `features` and expecting v8 auto-inclusion",
+      "prefer": "A module-scope `const features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel(), sortFns })` reused by every useTable call in the file",
+      "checklist": [
+        "Build the features object once at module scope, not inside the component",
+        "Register only the feature modules the table actually uses",
+        "Add the matching create*RowModel() factory next to each feature that needs one",
+        "Register only the sortFn_/filterFn_ functions your columns reference",
+        "Pass the same features object to useTable; use stockFeatures only for v8 parity"
+      ],
+      "example": "import {\n  createSortedRowModel,\n  rowSortingFeature,\n  sortFn_alphanumeric,\n  tableFeatures,\n  useTable,\n} from '@tanstack/react-table'\nimport type { ColumnDef } from '@tanstack/react-table'\n\ntype Person = { firstName: string; age: number }\n\n// One module-scope features object: stable reference, tree-shakeable\nexport const features = tableFeatures({\n  rowSortingFeature,\n  sortedRowModel: createSortedRowModel(),\n  sortFns: { alphanumeric: sortFn_alphanumeric },\n})\n\nconst columns: Array<ColumnDef<typeof features, Person>> = [\n  { accessorKey: 'firstName', header: 'First Name' },\n  { accessorKey: 'age', header: 'Age', sortFn: 'alphanumeric' },\n]\n\nexport function PersonTable({ data }: { data: Array<Person> }) {\n  const table = useTable({ features, columns, data })\n  return (\n    <table>\n      <tbody>\n        {table.getRowModel().rows.map((row) => (\n          <tr key={row.id}>\n            {row.getAllCells().map((cell) => (\n              <td key={cell.id}>\n                <table.FlexRender cell={cell} />\n              </td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n    </table>\n  )\n}",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/quick-start",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/features",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ],
+      "exampleLang": "tsx"
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-002",
+      "topic": "core",
+      "title": "Import legacy APIs from @tanstack/react-table/legacy and keep useLegacyTable time-boxed",
+      "appliesTo": "Code migrating from v8 to v9 with useLegacyTable",
+      "severity": "must",
+      "when": "You need a temporary v8-shaped API while converting a table to the v9 useTable API",
+      "guidance": "v9 moves the deprecated v8 surface into a separate entry point. Core utilities (`flexRender`, state types such as `ColumnFiltersState`) still come from `@tanstack/react-table`; `useLegacyTable`, `legacyCreateColumnHelper` and the nine `get*RowModel` markers come from `@tanstack/react-table/legacy`. The main entry exports none of the legacy symbols, so importing them from `@tanstack/react-table` fails to resolve. `useLegacyTable` is deprecated: it includes every feature, cannot be combined with `createTableHook`, and always subscribes to the whole table state, so treat it as a one-way migration ramp per file.",
+      "avoid": "import { useLegacyTable, getCoreRowModel } from '@tanstack/react-table'",
+      "prefer": "import { useLegacyTable, getCoreRowModel } from '@tanstack/react-table/legacy'",
+      "checklist": [
+        "Import legacy-only symbols from @tanstack/react-table/legacy and everything else from @tanstack/react-table",
+        "Keep useLegacyTable in files you are actively migrating; do not add new ones",
+        "Do not mix useLegacyTable with createTableHook",
+        "Replace Legacy* types with the v9 types that take a TFeatures generic as you migrate",
+        "Track the migration so the legacy import can be deleted"
+      ],
+      "example": "// Temporary migration file\nimport { flexRender } from '@tanstack/react-table'\nimport {\n  useLegacyTable,\n  getCoreRowModel,\n  getSortedRowModel,\n  legacyCreateColumnHelper,\n} from '@tanstack/react-table/legacy'\nimport type { SortingState } from '@tanstack/react-table'\n\nconst columnHelper = legacyCreateColumnHelper<Person>()\nconst columns = [columnHelper.accessor('firstName', { header: 'First Name' })]\n\nexport function LegacyPeopleTable({ data }: { data: Person[] }) {\n  const [sorting, setSorting] = useState<SortingState>([])\n  const table = useLegacyTable({\n    data,\n    columns,\n    state: { sorting },\n    onSortingChange: setSorting,\n    getCoreRowModel: getCoreRowModel(),\n    getSortedRowModel: getSortedRowModel(),\n  })\n  // getState()/setState() exist here; migrate to table.state and feature APIs.\n  return <table>{/* render with flexRender(cell.column.columnDef.cell, cell.getContext()) */}</table>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/use-legacy-table",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-003",
+      "topic": "core",
+      "title": "Render column definitions through table.FlexRender instead of calling cell.getValue() directly",
+      "appliesTo": "Table markup for every v9 React table",
+      "severity": "should",
+      "when": "Rendering headers, cells or footers from column definitions",
+      "guidance": "Column definitions can hold plain React nodes or renderer components. `table.FlexRender` (or the imported `FlexRender` component) resolves the right definition and context and handles the table-specific cases: it renders `aggregatedCell` for aggregated cells, falls back to `cell`, and renders nothing for grouping placeholder cells. Give it exactly one of `cell`, `header` or `footer` - it checks `cell` first and silently ignores the other props. The lower-level `flexRender(template, props)` function is for when you already hold a renderable value plus its props; it does not do the aggregated/placeholder decisions. Header placeholders are a layout decision, so check `header.isPlaceholder` yourself.",
+      "avoid": "{cell.getValue() as string} or hand-rolled typeof checks around columnDef.cell",
+      "prefer": "{header.isPlaceholder ? null : <table.FlexRender header={header} />} and <table.FlexRender cell={cell} />",
+      "checklist": [
+        "Use table.FlexRender (or an imported FlexRender) for header, cell and footer output",
+        "Pass exactly one of cell, header or footer per element",
+        "Guard placeholder headers with header.isPlaceholder",
+        "Pass header objects from getFooterGroups() to the footer prop",
+        "Use flexRender(template, props) only when you already have both values"
+      ],
+      "example": "import { flexRender } from '@tanstack/react-table'\n\nexport function TableBody({ table }: { table: ReactTable<typeof features, Person> }) {\n  return (\n    <table>\n      <thead>\n        {table.getHeaderGroups().map((headerGroup) => (\n          <tr key={headerGroup.id}>\n            {headerGroup.headers.map((header) => (\n              <th key={header.id}>\n                {/* one prop per FlexRender element */}\n                {header.isPlaceholder ? null : <table.FlexRender header={header} />}\n              </th>\n            ))}\n          </tr>\n        ))}\n      </thead>\n      <tbody>\n        {table.getRowModel().rows.map((row) => (\n          <tr key={row.id}>\n            {row.getVisibleCells().map((cell) => (\n              <td key={cell.id}>\n                <table.FlexRender cell={cell} />\n              </td>\n            ))}\n          </tr>\n        ))}\n      </tbody>\n      {/* lower-level function form, when you already hold both values */}\n      {/* {flexRender(cell.column.columnDef.cell, cell.getContext())} */}\n    </table>\n  )\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/flex-render",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/cells",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-004",
+      "topic": "core",
+      "title": "Give each state slice exactly one owner: initialState, state + on[State]Change, or atoms",
+      "appliesTo": "Tables that seed, control or externally own table state",
+      "severity": "must",
+      "when": "You pass initialState, state or atoms, or add reset/controlled-state logic",
+      "guidance": "For a slice such as `pagination`, pick exactly one of `initialState.pagination`, `atoms.pagination` (external writable atom) or `state.pagination`. External atoms win over external `state`, and both override `initialState`, so declaring the same slice twice silently discards the other value. `initialState` only seeds the slice and is the target of reset APIs; changing the object later does not reset state. Pair every `on[State]Change` callback with the matching `state` slice - the callback is what writes the externally owned value back. The v8 `onStateChange` option is gone in both `useTable` and `useLegacyTable`; observe all changes with `table.store.subscribe(...)` instead.",
+      "avoid": "Passing initialState.pagination and state.pagination (or atoms.pagination) for the same slice, or reaching for the removed onStateChange",
+      "prefer": "One owner per slice: atoms.pagination for app-owned state, state + onPaginationChange for React state, initialState.pagination for a seed value only",
+      "checklist": [
+        "List every state slice and mark its single owner",
+        "Pair each on[State]Change callback with the matching state slice",
+        "Use initialState only for starting values, and reset APIs to return to them",
+        "Replace onStateChange with table.store.subscribe((state) => ...)",
+        "Do not call table.reset() for slices owned by external atoms"
+      ],
+      "example": "// Option A - React state owns pagination (one owner)\nconst [pagination, setPagination] = React.useState<PaginationState>({\n  pageIndex: 0,\n  pageSize: 10,\n})\n\nconst tableA = useTable({\n  features,\n  columns,\n  data,\n  state: { pagination },\n  onPaginationChange: setPagination,\n})\n\n// Option B - an external atom owns pagination (no state/onChange pair)\nconst paginationAtom = useCreateAtom<PaginationState>({ pageIndex: 0, pageSize: 10 })\nconst tableB = useTable({\n  features,\n  columns,\n  data,\n  atoms: { pagination: paginationAtom },\n})\n\n// Option C - seed only; resetPagination() returns to this value\nconst tableC = useTable({\n  features,\n  columns,\n  data,\n  initialState: { pagination: { pageIndex: 0, pageSize: 25 } },\n})\n\n// Observing every change without the removed onStateChange option\ntableA.store.subscribe((state) => console.log(state.pagination))",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/table-state",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/pagination"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-005",
+      "topic": "core",
+      "title": "Change table state through feature APIs and read it from table.state, table.atoms or table.store",
+      "appliesTo": "Components that read or update table state",
+      "severity": "should",
+      "when": "A component reads table state or the user triggers a state change",
+      "guidance": "Feature APIs (`table.nextPage()`, `table.setSorting(...)`, `column.toggleVisibility()`, `row.toggleSelected()`) preserve the feature's own rules and related updates, so use them instead of editing state objects. For reads, `table.state` is the selected state produced by useTable's selector, `table.atoms.<slice>.get()` and `table.store.state` give the current value of one slice or the whole store, and `table.baseAtoms.<slice>` is the low-level internal write target you should rarely touch. In v9 the table object is stable and prototype-shared, so a method read such as `row.getIsSelected()` must be called on the instance (`row.getIsSelected()`, not a destructured copy) and needs a subscription to re-render.",
+      "avoid": "table.options.state mutation, spreading a table instance to clone it, or const { getValue } = row",
+      "prefer": "table.setPageIndex(0), table.state.pagination, table.atoms.rowSelection.get(), row.getValue('name')",
+      "checklist": [
+        "Use the feature API instead of writing the state object by hand",
+        "Read current values from table.state or table.atoms.<slice>.get()",
+        "Call instance methods on the instance, never on a destructured copy",
+        "Reach for baseAtoms.<slice>.set(...) only for internal state and only when no API exists",
+        "Wrap state-dependent method reads in table.Subscribe when the component does not re-render"
+      ],
+      "example": "// Changing state through the feature API\n<button onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>\n  Previous\n</button>\n<button onClick={() => table.setPageIndex(0)}>First</button>\n\n// Reading state: selected state, one slice, or the whole store\nconst { pagination } = table.state\nconst sorting = table.atoms.sorting.get()\nconst snapshot = table.store.state\n\n// Instance methods stay on their instance (v9 shares them on the prototype)\nconst value = row.getValue('firstName')\nconst canSort = column.getCanSort()\n// const { getValue } = row; getValue('firstName') // loses `this` in v9",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/table-state",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-006",
+      "topic": "column-defs-and-types",
+      "title": "Author columns with createColumnHelper<typeof features, TData>() and wrap arrays in columnHelper.columns()",
+      "appliesTo": "Column definitions for v9 tables",
+      "severity": "must",
+      "when": "Defining or extracting shared column definitions",
+      "guidance": "In v9 `createColumnHelper` takes two type parameters: `TFeatures` (the `typeof` your `tableFeatures({...})` result) and `TData`. `accessor` creates data columns from an accessor key or accessor function, `display` creates non-data columns such as actions or checkboxes, and `group` creates a parent column with children. Wrap the array in `columnHelper.columns([...])` so each element keeps its own `TValue` type - this is what keeps `info.getValue()` typed inside nested group columns instead of widening to `unknown`. When you use `createTableHook`, call the returned `createAppColumnHelper<TData>()` instead: the features type is already bound.",
+      "avoid": "createColumnHelper<Person>() and a bare const columns = [...] array with widened value types",
+      "prefer": "const columnHelper = createColumnHelper<typeof features, Person>() and const columns = columnHelper.columns([...])",
+      "checklist": [
+        "Define one module-scope columnHelper typed with typeof features and your row type",
+        "Use accessor for data columns, display for actions/checkboxes, group for parents",
+        "Wrap the column array in columnHelper.columns([...])",
+        "Inside createTableHook projects use createAppColumnHelper<TData>()",
+        "Type loose arrays as Array<ColumnDef<typeof features, TData>>"
+      ],
+      "example": "import { createColumnHelper, tableFeatures } from '@tanstack/react-table'\n\ntype Person = { firstName: string; lastName: string; age: number }\n\nconst features = tableFeatures({})\nconst columnHelper = createColumnHelper<typeof features, Person>()\n\nexport const columns = columnHelper.columns([\n  columnHelper.group({\n    id: 'name',\n    header: 'Name',\n    columns: columnHelper.columns([\n      columnHelper.accessor('firstName', { header: 'First Name' }),\n      columnHelper.accessor('lastName', { header: 'Last Name' }),\n    ]),\n  }),\n  columnHelper.accessor((row) => row.age, {\n    id: 'age',\n    header: 'Age',\n    cell: (info) => info.getValue().toFixed(0),\n  }),\n  columnHelper.display({\n    id: 'actions',\n    header: 'Actions',\n    cell: () => <button>Edit</button>,\n  }),\n])\n\n// createTableHook projects:\n// const columnHelper = createAppColumnHelper<Person>()",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/column-defs",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/composable-tables",
+        "https://tanstack.com/table/latest/docs/guide/helpers"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-007",
+      "topic": "column-defs-and-types",
+      "title": "Give every accessorFn and display column an explicit id (or a string header)",
+      "appliesTo": "Column definitions with accessor functions or custom renderers",
+      "severity": "must",
+      "when": "A column uses accessorFn, or a header that is not a plain string",
+      "guidance": "Columns are identified in three ways: an accessor key or array index becomes the id (dots become underscores); an accessor function uses the column's `id`; and if no `id` exists a primitive string `header` is used. When the resolved id is still missing, column construction throws in development with `coreColumnsFeature require an id when using an accessorFn` or `... when using a non-string header`. Row selection, grouping, pinning and column visibility all key off column ids, so a stable explicit id is also what keeps those states valid across renders.",
+      "avoid": "{ accessorFn: (row) => `${row.firstName} ${row.lastName}`, header: () => <b>Name</b> } with no id",
+      "prefer": "{ accessorFn: (row) => `${row.firstName} ${row.lastName}`, id: 'fullName', header: () => <b>Name</b> }",
+      "checklist": [
+        "Add an explicit id to every accessorFn column",
+        "Add an explicit id to every column whose header is a component",
+        "Use accessorKey (dot path) when the value is a plain nested field",
+        "Keep ids stable across renders so selection/pinning/visibility state survives",
+        "Do not rely on a string header as an implicit id"
+      ],
+      "example": "// Both columns throw during column construction when id cannot be resolved\nconst columns = [\n  {\n    // accessorFn + component header: no id can be derived -> throws\n    accessorFn: (row: Person) => `${row.firstName} ${row.lastName}`,\n    header: () => <span>Name</span>,\n    id: 'fullName',\n  },\n  {\n    // dot-path accessorKey keeps the field name as the column id\n    accessorKey: 'address.city',\n    header: 'City',\n  },\n  {\n    // non-data column still needs a stable id\n    id: 'select',\n    header: 'Select',\n    cell: ({ row }) => <input type=\"checkbox\" checked={row.getIsSelected()} />,\n  },\n]",
+      "exampleLang": "tsx",
+      "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/core/columns/constructColumn.ts#L92-L101",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/column-defs"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-008",
+      "topic": "column-defs-and-types",
+      "title": "Keep column definitions out of the render body and rebuild dynamic columns only when the data shape changes",
+      "appliesTo": "Component-scoped and dynamically generated column definitions",
+      "severity": "should",
+      "when": "Columns depend on props/state, or are generated from an unknown API response or CSV header row",
+      "guidance": "The table compares column references to decide when to rebuild its column instances and row models. Defining a fresh column array on every render forces full column reprocessing. Keep static columns at module scope; for props-driven or dynamic columns memoize the array on the values it depends on (`useMemo` keyed on the data or column config). When generating columns from data of unknown shape, type rows as a generic record, build plain column defs (the column helper cannot infer an unknown shape), and detect a sample value per key to choose a matching `sortFn`/`filterFn`.",
+      "avoid": "const columns = [{ accessorKey: 'name' }] declared inside the component, or rebuilding dynamic columns on every render",
+      "prefer": "Module-scope columns for static tables; useMemo(() => buildColumns(data), [data]) when columns depend on data or props",
+      "checklist": [
+        "Hoist static column arrays to module scope",
+        "Memoize columns that depend on props, state or data",
+        "Key dynamic-column memos on the data/column config, not on every render",
+        "Type unknown shape rows as Record<string, unknown> and coerce values in cell renderers",
+        "Pick sortFn/filterFn from a detected sample value per dynamic key"
+      ],
+      "example": "type DynamicRow = Record<string, unknown>\n\nconst staticColumns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name' }),\n])\n\nfunction DynamicTable({ data }: { data: Array<DynamicRow> }) {\n  // Rebuild only when the data actually changes\n  const columns = React.useMemo<Array<ColumnDef<typeof features, DynamicRow>>>(\n    () =>\n      data.length\n        ? Object.keys(data[0]!).map((key) => ({\n            accessorKey: key,\n            header: key.replace(/([A-Z])/g, ' $1'),\n            cell: (info) => String(info.getValue() ?? ''),\n          }))\n        : [],\n    [data],\n  )\n\n  const table = useTable({ features, columns, data })\n  return <table>{/* ... */}</table>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/column-defs",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/data"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-009",
+      "topic": "column-defs-and-types",
+      "title": "Model nested and derived values with accessorKey dot paths and accessorFn that returns primitives",
+      "appliesTo": "Columns over nested objects, arrays and computed values",
+      "severity": "should",
+      "when": "A column reads a nested field, an array index, or a derived value",
+      "guidance": "Accessor columns define the data model that sorting, filtering, grouping and aggregation operate on. Use `accessorKey` with a dot path (`'address.city'`) or an array index (`'items.0.name'`) for plain nested data - dots in the key become underscores in the column id. Use `accessorFn` for computed values such as a full name, and return a primitive: if the accessor returns an object or array you must also supply matching sort/filter/grouping functions. For string options, register the function in `tableFeatures({ sortFns: {...} })` / `filterFns` and the name typechecks; passing the function inline to the column option needs no registration at all.",
+      "avoid": "accessorFn that returns an object/array and then sorting it with the default sortFn, or a string sortFn name that is not registered in sortFns",
+      "prefer": "accessorKey: 'address.city' for nested fields, accessorFn returning a primitive for derived values, and registered or inline functions for the rest",
+      "checklist": [
+        "Prefer accessorKey dot paths for nested data and array indexes for positions",
+        "Use accessorFn for derived values and return a primitive",
+        "Provide a sortFn/filterFn when the value is not a primitive",
+        "Register custom string names in the sortFns/filterFns slots of tableFeatures",
+        "Or pass the function directly to the column option to skip registration"
+      ],
+      "example": "const features = tableFeatures({\n  rowSortingFeature,\n  columnFilteringFeature,\n  sortedRowModel: createSortedRowModel(),\n  filteredRowModel: createFilteredRowModel(),\n  sortFns: { alphanumeric: sortFn_alphanumeric },\n  filterFns: { includesString: filterFn_includesString },\n})\n\nconst columns = columnHelper.columns([\n  columnHelper.accessor('address.city', { header: 'City' }),\n  columnHelper.accessor('items.0.name', { header: 'First item' }),\n  columnHelper.accessor((row) => `${row.firstName} ${row.lastName}`, {\n    id: 'fullName',\n    header: 'Full name',\n    sortFn: 'alphanumeric',       // registered in sortFns\n    filterFn: 'includesString',   // registered in filterFns\n  }),\n  columnHelper.accessor('total', {\n    header: 'Total',\n    sortFn: (rowA, rowB, columnId) => rowA.getValue(columnId) - rowB.getValue(columnId), // inline, no registry\n  }),\n])",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/column-defs",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/sorting",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/column-filtering"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-010",
+      "topic": "column-defs-and-types",
+      "title": "Declare table and column meta types per table with the tableMeta/columnMeta slots instead of global augmentation",
+      "appliesTo": "Tables that use typed meta on the table or on columns",
+      "severity": "info",
+      "when": "You pass options.meta or columnDef.meta and want it typed",
+      "guidance": "v9 adds type-only `tableMeta` and `columnMeta` slots on `tableFeatures()`. Their values are phantom and stripped at runtime; only the types are used. Declaring them on `features` types `table.options.meta` and `columnDef.meta` for every table built from that features object, which keeps different tables in the same app from colliding. Global `declare module '@tanstack/react-table'` augmentation still works, but both `TableMeta` and `ColumnMeta` now take `TFeatures` as their first generic, and registry-slot registration (`sortFns`, `filterFns`, `aggregationFns`, `filterMeta`) replaces the old `FilterFns`/`FilterMeta` augmentation.",
+      "avoid": "declare module augmentation for FilterFns/FilterMeta, or TableMeta/ColumnMeta augmentations without the TFeatures generic",
+      "prefer": "tableFeatures({ tableMeta: {} as TableMetaType, columnMeta: metaHelper<ColumnMetaType>() })",
+      "checklist": [
+        "Declare tableMeta/columnMeta (or metaHelper) on the features object when only one table needs them",
+        "Keep global declaration merging if you still want it, but add TFeatures as the first generic",
+        "Register custom filter/sort/aggregation functions in the matching registry slot",
+        "Use filterMeta instead of augmenting FilterMeta",
+        "Read meta through table.options.meta and column.columnDef.meta with the inferred types"
+      ],
+      "example": "import { metaHelper, tableFeatures } from '@tanstack/react-table'\n\ninterface TableMetaShape {\n  updateData: (rowIndex: number, columnId: string, value: unknown) => void\n}\ninterface ColumnMetaShape {\n  align?: 'left' | 'right'\n}\n\nexport const features = tableFeatures({\n  rowSortingFeature,\n  tableMeta: {} as TableMetaShape,     // phantom, type-only\n  columnMeta: metaHelper<ColumnMetaShape>(),\n})\n\n// No declare module needed:\nconst columns = columnHelper.columns([\n  columnHelper.accessor('age', {\n    header: 'Age',\n    meta: { align: 'right' } satisfies ColumnMetaShape,\n  }),\n])\n\nconst table = useTable({ features, columns, data, meta: { updateData } })",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/table/latest/docs/guide/table-and-column-meta",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating",
+        "https://tanstack.com/table/latest/docs/guide/helpers"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-011",
+      "topic": "memoization-and-stability",
+      "title": "Keep data and columns referentially stable: never build them inside the useTable call",
+      "appliesTo": "Every component that calls useTable",
+      "severity": "must",
+      "when": "Passing data or columns that are filtered, mapped, sliced or created in the component body",
+      "guidance": "The table compares the `data` and `columns` references to decide when to rebuild columns and row models. Creating either array inline on every render forces that work again and can trigger automatic state resets such as a page-index reset. The main thing to avoid is defining the data array inside the same scope as the `useTable` call: take `data` from your data source (`useQuery`, `useState`, props, a module constant), and memoize any transformation you apply to it with `useMemo` (or a module-scope constant). Columns follow the same rule: static arrays at module scope, computed arrays memoized on the config they depend on. With the React Compiler enabled the compiler can supply these identities for you, but explicit memoization keeps the code correct without the compiler.",
+      "avoid": "data: query.data?.filter((d) => d.isActive) ?? fallbackData inside the useTable options object",
+      "prefer": "const visible = useMemo(() => people.filter(...), [people]); then useTable({ features, columns, data: visible })",
+      "checklist": [
+        "Take data from props, state, a query result or a module constant",
+        "Memoize every filter/map/sort transformation of data with useMemo",
+        "Hoist static column arrays to module scope and memoize dynamic ones",
+        "Do not create the data or columns array in the same scope as useTable",
+        "Treat stability as required for correctness, not only for performance"
+      ],
+      "example": "const columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name' }),\n  columnHelper.accessor('status', { header: 'Status' }),\n])\n\nexport function ActivePeople({ people, showInactive }: Props) {\n  // Stable identity: recomputed only when people/showInactive change\n  const visiblePeople = React.useMemo(\n    () =>\n      showInactive\n        ? people\n        : people.filter((person) => person.status === 'active'),\n    [people, showInactive],\n  )\n\n  const table = useTable({\n    features,\n    columns,\n    data: visiblePeople,\n    // BAD: data: people.filter((p) => p.status === 'active')  // new array every render\n  })\n\n  return <table>{/* ... */}</table>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/data",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/react-compiler"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-012",
+      "topic": "memoization-and-stability",
+      "title": "Drop manual memoization only when the React Compiler compiles the component and you verify it",
+      "appliesTo": "React Compiler enabled apps",
+      "severity": "should",
+      "when": "Removing useMemo/useCallback/React.memo that exists only to stabilize values passed to useTable",
+      "guidance": "v9 is compatible with the React Compiler, so a compiled component no longer needs `useMemo` or `useCallback` purely to keep `columns`, derived data or callbacks stable for `useTable`, and it does not need `React.memo` only to stop an unchanged child from rendering. The compiler does not fix dependency arrays you wrote yourself: any remaining `useEffect`, `useMemo` or `useCallback` must list all reactive dependencies. Do not delete existing memoization without checking why it is there - keep it when the code must also run without the compiler, when another API needs a specific identity, when the compiler skips the component, or when profiling shows it helps. The v8 workaround `'use no memo'` is no longer needed with `useTable`.",
+      "avoid": "Removing all useMemo calls (or keeping 'use no memo') purely because the compiler is enabled",
+      "prefer": "Let the compiler memoize values for useTable, keep manual memoization where it still has a reason, and keep dependency arrays exhaustive",
+      "checklist": [
+        "Confirm the component is actually compiled before removing memoization",
+        "Keep exhaustive dependency arrays on every remaining hook",
+        "Remove the v8 'use no memo' directive when the table uses useTable",
+        "Re-add memoization if the same code must run without the compiler",
+        "Use profiling, not guesswork, to decide whether a memo is still needed"
+      ],
+      "example": "function PeopleTable({ people, showInactive }: Props) {\n  // Compiled component: no manual memo needed just for useTable\n  const columns = columnHelper.columns([\n    columnHelper.accessor('firstName', { header: 'First Name' }),\n    columnHelper.accessor('status', { header: 'Status' }),\n  ])\n\n  const visiblePeople = showInactive\n    ? people\n    : people.filter((person) => person.status === 'active')\n\n  const table = useTable({ features, columns, data: visiblePeople })\n\n  // Residual manual memo: dependency arrays still matter with the compiler\n  const pageLabel = React.useMemo(\n    () => `Page ${table.state.pagination.pageIndex + 1}`,\n    [table.state.pagination.pageIndex],\n  )\n\n  return <table>{/* ... */}</table>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/react-compiler",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/data"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-013",
+      "topic": "memoization-and-stability",
+      "title": "Put a Subscribe boundary inside nested components that receive stable table, row, cell or header objects",
+      "appliesTo": "Nested table components passed table/row/cell/column/header objects as props",
+      "severity": "must",
+      "when": "A child component reads state through a method on a stable table, row, cell, column or header object",
+      "guidance": "v9 keeps the core table instance and its row/cell/column/header objects stable, and shares their methods on prototypes. A compiled child whose only props are those stable objects can therefore be reused even though `row.getIsSelected()`, `column.getIsSorted()`, `cell.getValue()` or `header.column.getCanSort()` now returns something different. Put the subscription inside the child that reads the state - `<Subscribe source={row.table.atoms.rowSelection} selector={(s) => s[row.id]}>` and render from the selected value - or pass the selected value to the child as a prop. Do not wrap `<SelectionCell row={row} />` in a subscription and then ignore the value: the child still receives the same `row` prop. Also note that replacing `data` does not change any state slice, so a selector cannot detect it; pass data (or rows) down as a prop too.",
+      "avoid": "<Subscribe ...>{() => <SelectionCell row={row} />}</Subscribe> or useSelector called only to force a re-render",
+      "prefer": "A Subscribe/useSelector inside the child whose output is the selected value, and Selector lists every slice the rendered output depends on",
+      "checklist": [
+        "Identify children whose props are only table/row/cell/column/header objects",
+        "Move the state read into a Subscribe render callback or a useSelector value",
+        "Use the selected value in the child's output so the render is driven by it",
+        "Include every state slice that can change the rendered rows in the selector",
+        "Pass data or precomputed rows as props so external data changes re-render the child"
+      ],
+      "example": "import { Subscribe } from '@tanstack/react-table'\n\nfunction SelectionCell({ row }: { row: Row<typeof features, Person> }) {\n  // The subscription lives inside the component that reads the state\n  return (\n    <Subscribe\n      source={row.table.atoms.rowSelection}\n      selector={(rowSelection) => rowSelection[row.id]}\n    >\n      {(isSelected) => (\n        <input\n          type=\"checkbox\"\n          checked={!!isSelected}\n          onChange={row.getToggleSelectedHandler()}\n        />\n      )}\n    </Subscribe>\n  )\n}\n\nfunction TableBody({ table, data }: { table: ReactTable<typeof features, Person>; data: Person[] }) {\n  return (\n    <Subscribe\n      source={table.store}\n      selector={(state) => ({\n        columnFilters: state.columnFilters,\n        globalFilter: state.globalFilter,\n        pagination: state.pagination,\n      })}\n    >\n      {() => (\n        <tbody>\n          {table.getRowModel().rows.map((row) => (\n            <tr key={row.id}>\n              <td>\n                <SelectionCell row={row} />\n              </td>\n            </tr>\n          ))}\n        </tbody>\n      )}\n    </Subscribe>\n  )\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/react-compiler",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/table-state",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/table-context"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-014",
+      "topic": "memoization-and-stability",
+      "title": "Choose the narrowest subscription that stays correct: useTable selector, table.Subscribe, or useSelector on one atom",
+      "appliesTo": "Large tables or tables whose owner component renders expensive markup",
+      "severity": "should",
+      "when": "Table state changes re-render more of the tree than necessary",
+      "guidance": "By default `useTable` selects all registered table state, so the owner re-renders on every state change - exactly like v8. Start there, then narrow it where render cost actually matters. The second argument to `useTable` is a TanStack Store selector compared shallowly, so `(state) => ({ pagination: state.pagination })` limits `table.state` (and the owner re-renders) to that slice; `() => null` opts the owner out entirely and leaves the rendering to `table.Subscribe` lower in the tree. `table.Subscribe` selects from `table.store`, or with a `source` prop from one atom such as `table.atoms.rowSelection`. For a component that only cares about one slice, `useSelector(table.atoms.<slice>)` from `@tanstack/react-store` is the narrowest surface because it skips building the full snapshot.",
+      "avoid": "Passing () => null as the useTable selector while nothing inside the tree subscribes to table state",
+      "prefer": "Default selector first; then a narrow useTable selector, table.Subscribe where the rows render, and useSelector(table.atoms.<slice>) for single-slice widgets",
+      "checklist": [
+        "Start with the default useTable selector and measure",
+        "Narrow table.state with a selector that returns only the slices the owner renders",
+        "Use () => null plus table.Subscribe when only a subtree needs state",
+        "Use source={table.atoms.<slice>} for single-atom subscriptions",
+        "Use useSelector(table.atoms.<slice>) for standalone widgets that need one slice"
+      ],
+      "example": "// 1) Default: owner re-renders on any registered state change\nconst table = useTable({ features, columns, data })\n\n// 2) Narrow: owner re-renders only for pagination changes\nconst table2 = useTable({ features, columns, data }, (state) => ({\n  pagination: state.pagination,\n}))\n\n// 3) Opt the owner out and subscribe where the rows render\nconst table3 = useTable({ features, columns, data }, () => null)\n\nreturn (\n  <table.Subscribe\n    selector={(state) => ({ columnFilters: state.columnFilters, pagination: state.pagination })}\n  >\n    {() => (\n      <tbody>\n        {table3.getRowModel().rows.map((row) => (\n          <tr key={row.id}>{row.id}</tr>\n        ))}\n      </tbody>\n    )}\n  </table.Subscribe>\n)\n\n// 4) Single slice widget with TanStack Store\nfunction PaginationFooter({ table }) {\n  const pagination = useSelector(table.atoms.pagination)\n  return <div>Page {pagination.pageIndex + 1}</div>\n}",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/table-state",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/react-compiler"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-015",
+      "topic": "memoization-and-stability",
+      "title": "Call instance methods on their instance and do not add a subscription to every cell by default",
+      "appliesTo": "Code that destructures or passes around row/cell/column/header methods",
+      "severity": "should",
+      "when": "Handling table objects in callbacks, effects or render props",
+      "guidance": "v9 shares row, cell, column and header methods on a prototype instead of creating per-object closures. Destructuring a method loses the `this` context it needs (`const { getValue } = row` breaks; call `row.getValue('name')`), the methods are no longer own properties, so object spread and `JSON.stringify` do not copy them, and `{ ...row }` copies data but not methods. Subscriptions are the other half of the same model: add a `Subscribe` boundary when a nested component reads state that its props do not represent, or when profiling shows moving the update lower helps - not to every cell. Keep state-dependent table calls (`getRowModel()`, `getIsSelected()`) inside the `Subscribe` render function so the render is driven by the selected value.",
+      "avoid": "const { getValue, getIsSelected } = row, { ...row } clones, and a Subscribe wrapper on every cell",
+      "prefer": "row.getValue('name'), row.getIsSelected(), and one Subscribe per component that reads changing state through stable objects",
+      "checklist": [
+        "Call row/cell/column/header methods on the object, never on a destructured copy",
+        "Do not clone table objects with object spread",
+        "Add subscriptions only where a nested component reads state missing from its props",
+        "Keep state-dependent table calls inside the Subscribe render callback",
+        "Profile before moving an update lower in the tree"
+      ],
+      "example": "// OK - method stays on its instance\nconst value = row.getValue('firstName')\nconst isSelected = row.getIsSelected()\nconst canSort = column.getCanSort()\nconst ctx = cell.getContext()\n\n// BROKEN in v9 - destructuring loses `this`\n// const { getValue } = row\n// const value2 = getValue('firstName')\n\n// A shallow clone copies data but not the prototype methods\nconst clone = { ...row } // clone.getIsSelected is undefined\n\n// One subscription for the component that reads changing state\n<Subscribe\n  source={row.table.atoms.rowSelection}\n  selector={(rowSelection) => rowSelection[row.id]}\n>\n  {(selected) => <input type=\"checkbox\" checked={!!selected} readOnly />}\n</Subscribe>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/migrating",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/react-compiler"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-016",
+      "topic": "sorting-filtering-pagination",
+      "title": "Register only the sort, filter and aggregation functions your columns reference",
+      "appliesTo": "Tables that register sortFns, filterFns or aggregationFns",
+      "severity": "should",
+      "when": "Adding sorting, filtering or aggregation to the features object",
+      "guidance": "Each feature module adds its APIs and state; the row model that performs the work is a slot on the same `tableFeatures` call and must come after its feature, because the slots are type-checked. Row model slots were the v8 table options: `getSortedRowModel()` became `sortedRowModel: createSortedRowModel()`, `getFilteredRowModel()` became `filteredRowModel: createFilteredRowModel()`, and so on. Spreading the full built-in registries (`sortFns`, `filterFns`, `aggregationFns`) still works but is deprecated because it puts every built-in function in the bundle. Import the individual `sortFn_*`, `filterFn_*` and `aggregationFn_*` functions and register only those under their string keys, or pass a function directly to the column option. The default `sortFn: 'auto'` resolves to alphanumeric, text or datetime from the registry, so register the ones your columns rely on.",
+      "avoid": "tableFeatures({ rowSortingFeature, sortFns: { ...sortFns } }) and getSortedRowModel: getSortedRowModel()",
+      "prefer": "tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel(), sortFns: { alphanumeric: sortFn_alphanumeric } })",
+      "checklist": [
+        "List the sort/filter/aggregation functions your column definitions name",
+        "Import just those sortFn_*/filterFn_*/aggregationFn_* functions",
+        "Register each under its string key in the matching registry slot",
+        "Declare the row model slot after the feature it belongs to",
+        "Remember global filtering also needs columnFilteringFeature"
+      ],
+      "example": "import {\n  columnFilteringFeature,\n  createFilteredRowModel,\n  createSortedRowModel,\n  filterFn_includesString,\n  filterFn_inNumberRange,\n  rowSortingFeature,\n  sortFn_alphanumeric,\n  sortFn_text,\n  tableFeatures,\n} from '@tanstack/react-table'\n\nexport const features = tableFeatures({\n  columnFilteringFeature,\n  filteredRowModel: createFilteredRowModel(), // v8: getFilteredRowModel: getFilteredRowModel()\n  rowSortingFeature,\n  sortedRowModel: createSortedRowModel(),     // v8: getSortedRowModel: getSortedRowModel()\n  // Register only what the columns below reference\n  filterFns: {\n    includesString: filterFn_includesString,\n    inNumberRange: filterFn_inNumberRange,\n  },\n  sortFns: {\n    alphanumeric: sortFn_alphanumeric,\n    text: sortFn_text,\n  },\n})\n\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', { header: 'Name', sortFn: 'text', filterFn: 'includesString' }),\n  columnHelper.accessor('age', { header: 'Age', filterFn: 'inNumberRange' }),\n])",
+      "exampleLang": "ts",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/sorting",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/column-filtering",
+        "https://tanstack.com/table/latest/docs/guide/row-models",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-017",
+      "topic": "sorting-filtering-pagination",
+      "title": "Drive header sorting from getToggleSortingHandler and getIsSorted, and configure direction options per column",
+      "appliesTo": "Sortable table headers",
+      "severity": "should",
+      "when": "Wiring a clickable header or deciding sort direction, undefined and multi-sort behaviour",
+      "guidance": "Use `header.column.getToggleSortingHandler()` for the click target - it cycles ascending/descending/unsorted and adds Shift multi-sort automatically - and guard the UI with `getCanSort()`. Read the current state with `getIsSorted()` ('asc' | 'desc' | false) to render an indicator. If you call `column.toggleSorting(...)` yourself you must pass `desc` and `multi` explicitly. Per-column behaviour comes from column options (or the matching table options): `enableSorting: false` to opt out, `sortDescFirst` to force the first direction (set it explicitly on nullable columns), `invertSorting` for inverted scales such as rankings, `sortUndefined` to place undefined values, `enableSortingRemoval: false` to keep a column always sorted, and `enableMultiSort: false` to disable Shift sorting. The column option is `sortFn` in v9 (renamed from `sortingFn`).",
+      "avoid": "Hand-rolled sorting state toggles, or a column def still using sortingFn after migrating to v9",
+      "prefer": "onClick={header.column.getToggleSortingHandler()} plus {asc: '🔼', desc: '🔽'}[header.column.getIsSorted()]",
+      "checklist": [
+        "Attach getToggleSortingHandler() to the header click target",
+        "Guard interactive affordances with getCanSort()",
+        "Render the indicator from getIsSorted()",
+        "Set sortDescFirst explicitly on nullable or mixed-value columns",
+        "Use sortFn (not sortingFn) in column definitions"
+      ],
+      "example": "<th key={header.id}>\n  {header.isPlaceholder ? null : (\n    <div\n      style={{ cursor: header.column.getCanSort() ? 'pointer' : undefined }}\n      onClick={header.column.getToggleSortingHandler()}\n    >\n      <table.FlexRender header={header} />\n      {{\n        asc: ' 🔼',\n        desc: ' 🔽',\n      }[header.column.getIsSorted() as string] ?? null}\n    </div>\n  )}\n</th>\n\n// Column options\nconst columns = columnHelper.columns([\n  columnHelper.accessor('name', {\n    header: 'Name',\n    sortFn: 'text',\n    sortDescFirst: false,   // first click: ascending\n  }),\n  columnHelper.accessor('rank', {\n    header: 'Rank',\n    invertSorting: true,    // 1st -> 2nd -> 3rd sorts ascending as \"best\"\n    sortUndefined: -1,      // undefined values first\n  }),\n  columnHelper.accessor('internalId', { header: 'ID', enableSorting: false }),\n])\n\n// Table options: const table = useTable({ features, columns, data, enableMultiSort: true, enableSortingRemoval: false })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/sorting",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-018",
+      "topic": "sorting-filtering-pagination",
+      "title": "Wire filters through column.setFilterValue/getFilterValue and keep the filter UI in sync with filter state",
+      "appliesTo": "Column filtering and global filtering UI",
+      "severity": "should",
+      "when": "Building per-column filter inputs or a global search box",
+      "guidance": "With `columnFilteringFeature` registered, each column owns its filter value: read it with `column.getFilterValue()` and write it with `column.setFilterValue(value)`. Strings passed to `filterFn`/`globalFilterFn` must be registered in the `filterFns` slot of `tableFeatures`; a function passed inline needs no registration. Filter state is a normal slice: `state.columnFilters` plus `onColumnFiltersChange` for controlled filters, `initialState.columnFilters` for a seed value, never both for the same slice. `manualFiltering: true` makes the table treat `data` as already filtered and skips the client-side logic. Global filtering requires both `columnFilteringFeature` and `globalFilteringFeature` (plus `filteredRowModel` for client-side filtering) and reads `state.globalFilter`. Filter functions only run during client-side filtering.",
+      "avoid": "Maintaining a parallel filter array in React state and never calling column.setFilterValue, or using an unregistered filterFn string",
+      "prefer": "value={(column.getFilterValue() ?? '')} with onChange={(e) => column.setFilterValue(e.target.value)}",
+      "checklist": [
+        "Register the filter functions your columns name (or pass them inline)",
+        "Read filter values from column.getFilterValue() and write with setFilterValue()",
+        "Use state.columnFilters + onColumnFiltersChange for controlled filters",
+        "Add columnFilteringFeature before globalFilteringFeature for a global filter",
+        "Set manualFiltering: true when the server already filtered the rows"
+      ],
+      "example": "function ColumnFilter({ column }: { column: Column<typeof features, Person, unknown> }) {\n  const value = (column.getFilterValue() ?? '') as string\n  return (\n    <input\n      value={value}\n      placeholder=\"Search...\"\n      onChange={(event) => column.setFilterValue(event.target.value)}\n    />\n  )\n}\n\n// Controlled filter state (one owner for the slice)\nconst [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])\nconst table = useTable({\n  features,\n  columns,\n  data,\n  state: { columnFilters },\n  onColumnFiltersChange: setColumnFilters,\n})\n\n// Global filter input (needs columnFilteringFeature + globalFilteringFeature)\n<input\n  value={table.state.globalFilter ?? ''}\n  onChange={(event) => table.setGlobalFilter(event.target.value)}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/column-filtering",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/global-filtering",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/fuzzy-filtering"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-019",
+      "topic": "sorting-filtering-pagination",
+      "title": "Use the pagination APIs and getCanPreviousPage/getCanNextPage rather than slicing pages by hand",
+      "appliesTo": "Client-side paginated tables",
+      "severity": "should",
+      "when": "Rendering pagination controls or initial page state",
+      "guidance": "Register `rowPaginationFeature` and, for client-side paging, `paginatedRowModel: createPaginatedRowModel()`. Drive navigation with the table APIs - `previousPage()`, `nextPage()`, `setPageIndex(n)`, `setPageSize(n)`, `firstPage()`, `lastPage()` - and disable controls with `getCanPreviousPage()`, `getCanNextPage()` and `getCanLastPage()`. Show totals with `getPageCount()` and `getRowCount()` instead of computing them yourself. Seed the starting page with `initialState.pagination`, and remember that `pageIndex` is reset to 0 when the client-side row models recompute (data, filters, sorting or grouping change). `autoResetPageIndex` disables that per table, and `autoResetAll` toggles every auto-reset at once. Only one of `initialState.pagination`, `state.pagination` or `atoms.pagination` may own the slice.",
+      "avoid": "data.slice(pageIndex * pageSize, ...) next to a table that also registers paginatedRowModel",
+      "prefer": "table.getRowModel().rows with table.previousPage()/table.nextPage() and getCanNextPage() for disabled states",
+      "checklist": [
+        "Register rowPaginationFeature (and paginatedRowModel for client-side paging)",
+        "Render rows from table.getRowModel().rows",
+        "Use the pagination APIs and the getCan*Page helpers for controls",
+        "Seed with initialState.pagination; do not also pass state.pagination",
+        "Set autoResetPageIndex: false only when you handle page resets yourself"
+      ],
+      "example": "const features = tableFeatures({\n  rowPaginationFeature,\n  paginatedRowModel: createPaginatedRowModel(),\n})\n\nconst table = useTable({\n  features,\n  columns,\n  data,\n  initialState: { pagination: { pageIndex: 0, pageSize: 25 } },\n})\n\ntable.getRowModel().rows        // current page rows\n\ntable.previousPage()\ntable.nextPage()\ntable.setPageIndex(0)\ntable.setPageSize(Number(event.target.value))\n\ntable.getCanPreviousPage()       // disable \"Previous\"\ntable.getCanNextPage()           // disable \"Next\"\ntable.getCanLastPage()           // false when pageCount is -1\ntable.getPageCount()\ntable.getRowCount()",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/pagination",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/table-state"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-020",
+      "topic": "sorting-filtering-pagination",
+      "title": "Add page resets yourself when client-side row models are omitted",
+      "appliesTo": "Tables where a sort, filter or grouping row model is not registered",
+      "severity": "should",
+      "when": "You control sorting or filtering state but do not register the matching client-side row model",
+      "guidance": "Automatic resets run only when an included client-side row model that triggers them recomputes. Server-side tables usually omit the sorted/filtered/grouped row models, so changing controlled sorting or filter state does not reset `pageIndex` even with `autoResetPageIndex` or `autoResetAll` set to `true`; reset it in the matching change handler. `manualPagination: true` disables `autoResetPageIndex` by default, and any explicit boolean on `autoResetPageIndex` overrides that. The reverse case also matters: when you turn `autoResetPageIndex` off (for example during inline editing, where every `data` update would otherwise snap the user back to page 0), add your own logic so the user is not left on an empty page, and pair it with `autoResetExpanded: false` if rows are expandable.",
+      "avoid": "Relying on autoResetPageIndex in a manual server-side table that has no sorted/filtered row models",
+      "prefer": "Resetting pageIndex inside onSortingChange/onGlobalFilterChange/onColumnFiltersChange when the row models are omitted",
+      "checklist": [
+        "Check which client-side row models are actually registered",
+        "Reset pageIndex in each change handler when the resetting row model is absent",
+        "Remember manualPagination disables autoResetPageIndex by default",
+        "When setting autoResetPageIndex: false, add your own reset logic",
+        "Pair autoResetPageIndex: false with autoResetExpanded: false for editable expanded tables"
+      ],
+      "example": "const table = useTable(\n  {\n    features,       // features only: no sorted/filtered client row models\n    columns,\n    data: dataQuery.data?.rows ?? [],\n    rowCount: dataQuery.data?.rowCount,\n    state: { sorting, globalFilter, pagination },\n    onSortingChange: (updater) => {\n      setSorting(updater)\n      // nothing recomputes a page reset here - do it yourself\n      setPagination((previous) => ({ ...previous, pageIndex: 0 }))\n    },\n    onGlobalFilterChange: (updater) => {\n      setGlobalFilter(updater)\n      setPagination((previous) => ({ ...previous, pageIndex: 0 }))\n    },\n    onPaginationChange: setPagination,\n    manualFiltering: true,\n    manualSorting: true,\n    manualPagination: true,\n  },\n  (state) => state,\n)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/pagination",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-021",
+      "topic": "server-side-tables",
+      "title": "Decide client-side or server-side for the whole row pipeline, not per feature",
+      "appliesTo": "Tables over data that the browser does not fully load",
+      "severity": "must",
+      "when": "Choosing between client-side row models and manual server-side processing",
+      "guidance": "Filtering, grouping, sorting and pagination usually describe one pipeline over the same dataset. If the server sends only part of that dataset, a client-side operation can only work on the loaded rows: client-side sorting after server-side pagination sorts the current page, and client-side filtering hides rows on the page without finding matches on other pages. When the server owns pagination it should also own any filtering, grouping, sorting or aggregation that must apply to the whole result set, and facet counts must be computed on the server too. Mixing is valid only when the smaller scope is intentional, for example ranking rows inside a server-provided group. A `manual*` option does not fetch or transform anything - it tells the table the rows you pass are already processed for that feature.",
+      "avoid": "manualPagination: true together with a client-side sortedRowModel or filteredRowModel over a single server page",
+      "prefer": "Either a full client-side dataset with row models, or manualFiltering/manualSorting/manualGrouping/manualPagination with server-processed rows",
+      "checklist": [
+        "List which features the server must apply to the full result set",
+        "Enable the matching manual* option for each of them",
+        "Omit the client-side row models those manual options replace",
+        "Compute facets on the server when they describe the full dataset",
+        "Document any intentional smaller-scope client-side operation in the UI"
+      ],
+      "example": "// Server owns filtering, sorting and pagination -> one pipeline on the server\nconst features = tableFeatures({\n  columnFilteringFeature,\n  globalFilteringFeature,\n  rowPaginationFeature,\n  rowSortingFeature,\n  // No filteredRowModel / sortedRowModel / paginatedRowModel here:\n  // the server applies those and sends the requested page.\n})\n\nconst table = useTable({\n  features,\n  columns,\n  data: dataQuery.data?.rows ?? [],\n  rowCount: dataQuery.data?.rowCount,\n  manualFiltering: true,   // the table will not filter `data`\n  manualSorting: true,     // the table will not sort `data`\n  manualPagination: true,  // the table will not paginate `data`\n})\n\n// Misleading mix - do not do this:\n// manualPagination: true with sortedRowModel: createSortedRowModel() over one page",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/pagination"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-022",
+      "topic": "server-side-tables",
+      "title": "Put every server-owned state slice in the query key and query function, and tell the table the total count",
+      "appliesTo": "Server-side tables paired with a fetching layer such as TanStack Query",
+      "severity": "must",
+      "when": "The table's sorting, filtering or pagination state drives a request",
+      "guidance": "The table does not fetch data, so your application must send the table state to the backend and hand the returned rows back to `data`. Own the relevant slices (`state` + `on[State]Change`, or external `atoms`) so the fetching layer can read them, include every server-owned value in both the query key and the query function, and pass the server's total with `rowCount` (the table derives `pageCount` from it and `pageSize`) or `pageCount` directly. This is the one place where v9's external atoms shine: put the pagination/sorting atoms in a query key and the app and table share those values without lifting state through React.",
+      "avoid": "Manual server-side pagination without rowCount or pageCount, or a query key that omits sorting/filtering state",
+      "prefer": "queryKey: ['people', { sorting, globalFilter, pagination }] plus rowCount: dataQuery.data?.rowCount with manualPagination: true",
+      "checklist": [
+        "Own the slices the server owns (state + onChange, or external atoms)",
+        "List every server-owned slice in the query key and query function",
+        "Pass rows to data and the total to rowCount (or pageCount)",
+        "Enable the matching manual* options",
+        "Keep the query function and the table options describing the same contract"
+      ],
+      "example": "const features = tableFeatures({\n  columnFilteringFeature,\n  globalFilteringFeature,\n  rowPaginationFeature,\n  rowSortingFeature,\n})\n\nconst [sorting, setSorting] = React.useState<SortingState>([])\nconst [globalFilter, setGlobalFilter] = React.useState('')\nconst [pagination, setPagination] = React.useState<PaginationState>({ pageIndex: 0, pageSize: 10 })\n\nconst dataQuery = useQuery({\n  // every server-owned value is part of the key and the request\n  queryKey: ['people', { sorting, globalFilter, pagination }],\n  queryFn: () => fetchPeople({ sorting, globalFilter, pagination }),\n  placeholderData: keepPreviousData,\n})\n\nconst table = useTable(\n  {\n    features,\n    columns,\n    data: dataQuery.data?.rows ?? [],\n    rowCount: dataQuery.data?.rowCount, // pageCount is derived from this and pageSize\n    state: { sorting, globalFilter, pagination },\n    onSortingChange: setSorting,\n    onGlobalFilterChange: setGlobalFilter,\n    onPaginationChange: setPagination,\n    manualFiltering: true,\n    manualSorting: true,\n    manualPagination: true,\n  },\n  (state) => state,\n)",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/pagination",
+        "https://tanstack.com/table/latest/docs/framework/react/guide/table-state"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-023",
+      "topic": "server-side-tables",
+      "title": "Use a stable backend identifier with getRowId for server-side tables",
+      "appliesTo": "Server-side tables with selection, expansion or other per-row state",
+      "severity": "must",
+      "when": "Row state such as selection or expansion must survive refetches and page changes",
+      "guidance": "By default a row id is the row's index. With server-provided pages, row indexes identify different records as soon as the page changes, so row state keyed by index is wrong or is silently lost. Pass `getRowId: (row) => row.id` using the backend identifier so selection, expansion and pinning keep pointing at the same record across requests. Row selection state, in particular, is keyed by row id and can hold ids that are not present in the current `data`, which is exactly what makes cross-page selection work.",
+      "avoid": "Relying on default index row ids when rows come from a paginated or refetchable API",
+      "prefer": "getRowId: (row) => row.uuid using the identifier the backend already guarantees to be unique",
+      "checklist": [
+        "Pick a backend identifier that is unique and stable across requests",
+        "Pass it through getRowId as a function",
+        "Use the same ids when you read selection state to call the API",
+        "Do not build row ids from the page index or array position",
+        "Remember manualPagination limits getSelectedRowModel to the current page"
+      ],
+      "example": "const table = useTable({\n  features,\n  columns,\n  data: dataQuery.data?.rows ?? [],\n  rowCount: dataQuery.data?.rowCount,\n  manualPagination: true,\n  manualSorting: true,\n  // stable id from the server, not the row index\n  getRowId: (row) => row.uuid,\n})\n\n// Row selection is keyed by that id, so it survives page changes:\n// { \"13e79140-62a8-4f9c-b087-5da737903b76\": true }\n// instead of { \"0\": true } which refers to a different record on page 2.",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/row-selection"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-024",
+      "topic": "server-side-tables",
+      "title": "Reset and validate pageIndex in change handlers and protect against stale or unknown pages",
+      "appliesTo": "Manual server-side pagination",
+      "severity": "should",
+      "when": "Sorting, filtering or page size changes, or the total count is unknown",
+      "guidance": "In a manual table the reset hooks do not run, so reset `pageIndex` to `0` in the `onSortingChange`, `onGlobalFilterChange` and page-size handlers. Validate what the server returns: a page index can become out of range after data shrinks. Keep previous results or show a deliberate loading state so the table does not flash empty, and make sure a slow stale response cannot replace a newer one. For cursor APIs where no total exists, pass `pageCount: -1`: `getCanNextPage()` then always returns true, `getCanPreviousPage()` depends on the page index, and `getCanLastPage()` returns false - use your own `hasNextPage` flag for the Next button.",
+      "avoid": "Trusting getCanNextPage() with pageCount: -1, or leaving pageIndex untouched when the filter changes",
+      "prefer": "Reset pageIndex inside the change handlers, and a canNextPage flag derived from the cursor response",
+      "checklist": [
+        "Reset pageIndex in every handler that changes the result set",
+        "Use placeholderData/keepPreviousData or an explicit loading state",
+        "Ignore responses that belong to a superseded request",
+        "Pass pageCount: -1 for cursor APIs and drive Next with your own flag",
+        "Clamp or validate pageIndex against the returned rowCount"
+      ],
+      "example": "const dataQuery = useInfiniteQuery({\n  queryKey: ['people', 'cursor', pagination.pageSize, sorting, globalFilter],\n  queryFn: ({ pageParam }) =>\n    fetchPeople({ cursor: pageParam, pageSize: pagination.pageSize, sorting, globalFilter }),\n  initialPageParam: null,\n  getNextPageParam: (lastPage) => lastPage.nextCursor,\n})\n\nconst currentPage = dataQuery.data?.pages[pagination.pageIndex]\nconst canNextPage =\n  Boolean(dataQuery.data?.pages[pagination.pageIndex + 1]) || Boolean(currentPage?.hasNextPage)\n\nconst table = useTable({\n  features,\n  columns,\n  data: currentPage?.rows ?? [],\n  pageCount: -1,             // total unknown: getCanLastPage() is false\n  state: { sorting, globalFilter, pagination },\n  onSortingChange: (updater) => {\n    setSorting(updater)\n    setPagination((previous) => ({ ...previous, pageIndex: 0 }))\n  },\n  onGlobalFilterChange: (updater) => {\n    setGlobalFilter(updater)\n    setPagination((previous) => ({ ...previous, pageIndex: 0 }))\n  },\n  onPaginationChange: setPagination,\n  manualFiltering: true,\n  manualSorting: true,\n  manualPagination: true,\n})\n\n<button disabled={!canNextPage} onClick={() => table.nextPage()}>Next</button>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/pagination",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-025",
+      "topic": "server-side-tables",
+      "title": "Keep the feature modules registered on manual tables so state and APIs still exist",
+      "appliesTo": "Manual server-side tables",
+      "severity": "should",
+      "when": "Moving a table to server-side processing",
+      "guidance": "A `manual*` option and a client-side row model are independent: the feature module supplies the state slice and the APIs (sorting state, filter state, pagination APIs, faceted data), while the row model performs the in-browser transformation. On a manual table you keep the feature modules and omit the row models, so the table still exposes `table.setSorting`, `column.setFilterValue`, `table.nextPage()` and the matching state slices. If a shared table configuration does include a row model, its matching `manual*` option tells the table to bypass it. Features that have no `manual*` option, such as faceting, use custom factories for server-provided results.",
+      "avoid": "Removing rowSortingFeature/rowPaginationFeature from a manual table because the client row models are gone",
+      "prefer": "Keep the feature modules for the state and APIs, omit the create*RowModel slots, and set the manual* options",
+      "checklist": [
+        "Keep the feature modules whose state and APIs the UI uses",
+        "Omit the create*RowModel factories those manual options replace",
+        "Set the matching manual* option even if a shared config adds a row model",
+        "Use feature factories for server-provided facets",
+        "Verify the state slice still appears in table.state and table.atoms"
+      ],
+      "example": "// Manual server-side table: features for state + APIs, no client row models\nconst features = tableFeatures({\n  rowSortingFeature,        // table.setSorting, column.toggleSorting, state.sorting\n  columnFilteringFeature,   // column.setFilterValue, state.columnFilters\n  rowPaginationFeature,     // table.nextPage, table.setPageIndex, state.pagination\n  // sortedRowModel / filteredRowModel / paginatedRowModel intentionally omitted\n})\n\nconst table = useTable({\n  features,\n  columns,\n  data: serverRows,\n  rowCount: serverRowCount,\n  manualSorting: true,\n  manualFiltering: true,\n  manualPagination: true,\n})\n\n// The UI still uses the feature APIs; the server does the work:\nheader.column.getToggleSortingHandler()\ntable.nextPage()\ntable.state.pagination",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/features"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-026",
+      "topic": "row-selection-and-virtualization",
+      "title": "Give rows a stable id and enable selection deliberately before wiring selection UI",
+      "appliesTo": "Tables with rowSelectionFeature",
+      "severity": "must",
+      "when": "Adding row selection to a table",
+      "guidance": "Register `rowSelectionFeature` so the selection state slice and APIs exist, then pass `getRowId` so the selection state - which is keyed by row id - points at stable records instead of row indexes. Row selection is enabled for all rows by default; use the `enableRowSelection` table option, which accepts a boolean or a predicate, to enable it conditionally, and enforce the same rule in the UI with `row.getCanSelect()`. To consume the selection elsewhere (API calls, toolbars), own the slice with an external atom via the `atoms` option so every part of the app can subscribe without re-rendering the table owner; `state.rowSelection` plus `onRowSelectionChange` remains supported for simple cases. Remember `getSelectedRowModel()` can only return rows present in the current `data`, which matters under manual pagination.",
+      "avoid": "Wiring checkboxes before giving rows stable ids, and leaving enableRowSelection out when only some rows may be selected",
+      "prefer": "getRowId plus enableRowSelection: (row) => row.original.age > 18 and disabled={!row.getCanSelect()}",
+      "checklist": [
+        "Register rowSelectionFeature",
+        "Pass getRowId with a stable identifier",
+        "Use enableRowSelection (boolean or predicate) for conditional selection",
+        "Mirror the rule with row.getCanSelect() in the checkbox",
+        "Own the slice with atoms.rowSelection when other components need it"
+      ],
+      "example": "const features = tableFeatures({ rowSelectionFeature })\nconst rowSelectionAtom = useCreateAtom<RowSelectionState>({})\n\nconst table = useTable({\n  features,\n  columns,\n  data,\n  getRowId: (row) => row.uuid,\n  enableRowSelection: (row) => row.original.age > 18, // adults only\n  atoms: {\n    rowSelection: rowSelectionAtom, // selection APIs now update this atom\n  },\n})\n\n// Anywhere else in the app (no table owner re-render):\nconst rowSelection = useSelector(rowSelectionAtom)\n\n// Enforce the same rule in the UI:\n<input\n  type=\"checkbox\"\n  checked={row.getIsSelected()}\n  disabled={!row.getCanSelect()}\n  onChange={row.getToggleSelectedHandler()}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/row-selection",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/table-state"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-027",
+      "topic": "row-selection-and-virtualization",
+      "title": "Use the built-in selection handlers and account for the new Shift range selection default",
+      "appliesTo": "Row and select-all checkboxes",
+      "severity": "should",
+      "when": "Rendering row checkboxes or a select-all checkbox",
+      "guidance": "Connect checkboxes to the provided handlers instead of writing your own toggles: `row.getToggleSelectedHandler()` for a row and `table.getToggleAllRowsSelectedHandler()` or `table.getToggleAllPageRowsSelectedHandler()` for the header. For custom behaviour use `row.toggleSelected()`, `table.toggleAllRowsSelected()` or `table.setRowSelection()`. Since v9, `row.getToggleSelectedHandler()` enables inclusive Shift range selection by default when `rowSelectionFeature` is registered: an ordinary click establishes an anchor, a Shift click selects or deselects the display-order range, and the anchor survives sorting, filtering, grouping, expansion, pagination and data updates while its row id is in view. The handler must receive an event that exposes Shift directly or through `nativeEvent`. Set `enableRowRangeSelection: false` to restore the v8 non-range behaviour. For sub-rows, also check `row.getCanSelectSubRows()` and `row.getIsAllSubRowsSelected()`.",
+      "avoid": "Re-implementing range selection by hand, or ignoring the event argument the handler now reads",
+      "prefer": "onChange={row.getToggleSelectedHandler()} with enableRowRangeSelection: false only when you want the old single-row behaviour",
+      "checklist": [
+        "Use row.getToggleSelectedHandler() for rows",
+        "Use getToggleAllRowsSelectedHandler()/getToggleAllPageRowsSelectedHandler() for select-all",
+        "Pass the event through - the handler reads Shift from it",
+        "Set enableRowRangeSelection: false to preserve v8 non-range behaviour",
+        "Handle sub-rows with getCanSelectSubRows()/getIsAllSubRowsSelected()"
+      ],
+      "example": "const columns = columnHelper.columns([\n  columnHelper.display({\n    id: 'select-col',\n    header: ({ table }) => (\n      <input\n        type=\"checkbox\"\n        checked={table.getIsAllRowsSelected()}\n        onChange={table.getToggleAllRowsSelectedHandler()}\n      />\n    ),\n    cell: ({ row }) => (\n      <input\n        type=\"checkbox\"\n        checked={\n          row.getIsSelected() ||\n          (row.getCanSelectSubRows() && row.getIsAllSubRowsSelected())\n        }\n        disabled={!row.getCanSelect()}\n        onChange={row.getToggleSelectedHandler()} // Shift range selection is on by default\n      />\n    ),\n  }),\n])\n\n// Restore v8 single-row behaviour if range selection is not wanted:\n// const table = useTable({ features, columns, data, enableRowRangeSelection: false })",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/row-selection",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/migrating"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-028",
+      "topic": "row-selection-and-virtualization",
+      "title": "Gate the indeterminate checkbox on getIsSomeRowsSelected() and !getIsAllRowsSelected()",
+      "appliesTo": "Select-all checkboxes driven by the some-selected APIs",
+      "severity": "should",
+      "when": "Using getIsSomeRowsSelected() or getIsSomePageRowsSelected() for an indeterminate state",
+      "guidance": "In v9 the 'some rows selected' checks were simplified to mean 'at least one row is selected'. `table.getIsSomeRowsSelected()` and `table.getIsSomePageRowsSelected()` now stay `true` once every row is selected, whereas v8 returned `false` at full selection. Indeterminate logic written for v8 therefore never clears. Gate it on the matching all-selected check: `getIsSomeRowsSelected() && !getIsAllRowsSelected()` for the all-rows checkbox, and the page equivalent for the page checkbox.",
+      "avoid": "indeterminate={table.getIsSomeRowsSelected()} on its own",
+      "prefer": "indeterminate={table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()}",
+      "checklist": [
+        "Find every use of getIsSomeRowsSelected()/getIsSomePageRowsSelected()",
+        "Combine it with the matching getIsAll*Selected() check for indeterminate state",
+        "Verify the checkbox clears when all rows become selected",
+        "Keep the checked prop on getIsAllRowsSelected()/getIsAllPageRowsSelected()",
+        "Re-test bulk select/deselect flows after upgrading from v8"
+      ],
+      "example": "// v8 behaviour assumed: some means \"some but not all\"\n// v9 behaviour: some means \"at least one\"\n\n<header>\n  <input\n    type=\"checkbox\"\n    checked={table.getIsAllRowsSelected()}\n    indeterminate={table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()}\n    onChange={table.getToggleAllRowsSelectedHandler()}\n  />\n</header>\n\n// Same rule for a page-scoped select-all:\n<input\n  type=\"checkbox\"\n  checked={table.getIsAllPageRowsSelected()}\n  indeterminate={table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected()}\n  onChange={table.getToggleAllPageRowsSelectedHandler()}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/migrating",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/framework/react/guide/row-selection"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-029",
+      "topic": "row-selection-and-virtualization",
+      "title": "Virtualize rows by reading table.getRowModel().rows with TanStack Virtual",
+      "appliesTo": "Tables with many rendered rows or columns",
+      "severity": "should",
+      "when": "Rendering thousands of rows makes the DOM the bottleneck",
+      "guidance": "Virtualization is a rendering concern and is not a TanStack Table feature; install TanStack Virtual and feed it the table's final row model. Create a fixed-height scroll container, pass the scroll element to the virtualizer, set `count` to `table.getRowModel().rows.length`, supply `estimateSize` and an `overscan`, and render only `virtualizer.getVirtualItems()`. Give the `tbody` (or wrapper) the full `getTotalSize()` height and absolutely position each rendered row with `translateY(virtualRow.start)`, so the scroll geometry stays correct. Sorting, filtering, grouping and pagination still come from the table: the virtualizer just reads the row model the table produced, and columns stay virtualizable through `column.getSize()` / `header.getSize()` / `cell.column.getSize()`.",
+      "avoid": "Rendering table.getRowModel().rows.map(...) inside a virtualized container, or giving the scroll container no fixed height",
+      "prefer": "virtualizer.getVirtualItems().map(...) with count: rows.length, getScrollElement, estimateSize and overscan",
+      "checklist": [
+        "Install TanStack Virtual and create a fixed-height scroll container",
+        "Key the virtualizer on table.getRowModel().rows.length",
+        "Provide estimateSize and a deliberate overscan",
+        "Apply getTotalSize() to the container and translateY to each row",
+        "Render cells from the row at virtualRow.index, and use the same sizing APIs for column virtualization"
+      ],
+      "example": "import { useVirtualizer } from '@tanstack/react-virtual'\n\nconst tableContainerRef = React.useRef<HTMLDivElement>(null)\nconst rows = table.getRowModel().rows\n\nconst rowVirtualizer = useVirtualizer({\n  count: rows.length,\n  getScrollElement: () => tableContainerRef.current,\n  estimateSize: () => 33,\n  overscan: 5,\n})\n\n<div ref={tableContainerRef} style={{ height: 600, overflow: 'auto' }}>\n  <table>\n    <tbody style={{ height: `${rowVirtualizer.getTotalSize()}px`, position: 'relative' }}>\n      {rowVirtualizer.getVirtualItems().map((virtualRow) => {\n        const row = rows[virtualRow.index]!\n        return (\n          <tr\n            key={row.id}\n            style={{\n              position: 'absolute',\n              transform: `translateY(${virtualRow.start}px)`,\n              width: '100%',\n            }}\n          >\n            {row.getVisibleCells().map((cell) => (\n              <td key={cell.id} style={{ width: cell.column.getSize() }}>\n                <table.FlexRender cell={cell} />\n              </td>\n            ))}\n          </tr>\n        )\n      })}\n    </tbody>\n  </table>\n</div>",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/virtualization",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side"
+      ]
+    },
+    {
+      "id": "TANSTACK-TABLE-BP-030",
+      "topic": "row-selection-and-virtualization",
+      "title": "Avoid the usual virtualization pitfalls: stale indexes, overscan waste and server-side mixing",
+      "appliesTo": "Virtualized tables",
+      "severity": "should",
+      "when": "Tuning or debugging a virtualized table",
+      "guidance": "Keep virtualizers near the components that render the virtualized items, avoid re-rendering the whole body on every scroll, and keep row, column and data references stable. Prefer fixed row sizes when the UI allows it and reserve `measureElement` for genuinely dynamic heights (the official examples skip dynamic measurement in Firefox, which measures table borders differently). Use `overscan` deliberately: more reduces blanking, less reduces DOM nodes. Virtual indexes refer to the current row model, so they must not be cached across sorting, filtering, pagination, grouping or column visibility changes. Virtualization also does not reduce how much data is fetched: if the complete dataset is too large, paginate or filter on the server first, then virtualize what is loaded. Do not mix client-side virtualization with server-side sorting or filtering inconsistently.",
+      "avoid": "Caching a virtual index across a sort/filter change, or calling measureElement on fixed-height rows",
+      "prefer": "Fixed estimateSize with a measured overscan, stable references, and virtualization layered on top of server pagination when the dataset is large",
+      "checklist": [
+        "Keep the virtualizer next to the component that renders the items",
+        "Keep row, column and data references stable while scrolling",
+        "Use measureElement only for dynamic heights",
+        "Re-derive virtual items after any row-model change",
+        "Decide pagination/filtering on the server before adding virtualization"
+      ],
+      "example": "// Diagnosis checklist in code form\n\n// 1) Pitfall: rendering the whole row model instead of the virtual items\n// {table.getRowModel().rows.map(...)}   // wrong inside a virtualizer\n{rowVirtualizer.getVirtualItems().map((virtualRow) => { /* ... */ })}\n\n// 2) Pitfall: caching a row object or index across a row-model change\n// Bad: const firstRow = rows[0] stored in a ref before sorting\n// Good: re-read from the current model every render\nconst rows = table.getRowModel().rows\n\n// 3) Pitfall: measuring rows that have a fixed height\nconst rowVirtualizer = useVirtualizer({\n  count: rows.length,\n  getScrollElement: () => tableContainerRef.current,\n  estimateSize: () => 33,   // fixed height: no measureElement needed\n  overscan: 8,              // tune: more = less blanking, more DOM nodes\n  // measureElement: (el) => el.getBoundingClientRect().height, // dynamic heights only\n})\n\n// 4) Pitfall: horizontal virtualization without spacer cells\n// and without the same sizing APIs everywhere:\n// column.getSize() / header.getSize() / cell.column.getSize()",
+      "exampleLang": "tsx",
+      "source": "https://tanstack.com/table/latest/docs/framework/react/guide/virtualization",
+      "sources": [
+        "https://tanstack.com/table/latest/docs/guide/client-side-vs-server-side"
+      ]
+    }
+  ]
 }

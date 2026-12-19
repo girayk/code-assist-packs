@@ -1,0 +1,870 @@
+{
+  "format": 1,
+  "type": "orm",
+  "name": "mongoose",
+  "dependency": "mongoose",
+  "version": "9.13.6",
+  "requires": {},
+  "evidence": [
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/package.json#L121-L123",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_7.md#L52-L54",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_8.md#L84-L95",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L21-L44",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L95-L118",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/mongoose.js#L472-L483",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/model.js#L2135-L2139",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/model.js#L2489-L2493",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/model.js#L3091-L3094",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/query.js#L3605-L3612",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/query.js#L4981-L4983",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/document.js#L3492-L3498",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/test/model.test.js#L7446-L7449",
+    "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/test/index.test.js#L893-L900"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "runtimeCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=20.19.0",
+          "rule": {
+            "id": "MONGOOSE-001",
+            "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/package.json#L121-L123",
+            "requirement": "The declared Node.js range must overlap the supported range for mongoose 9.13.6, which requires Node.js 20.19.0 or newer.",
+            "fix": "Set engines.node to a range that allows Node.js 20.19.0 or newer, or select a compatible mongoose release."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "removedModelRemove",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "remove"
+      ],
+      "prohibit": {
+        "id": "MONGOOSE-002",
+        "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_7.md#L52-L54",
+        "requirement": "remove() was removed from models and documents in Mongoose 7; calling it fails at runtime because no such method exists.",
+        "fix": "Use Model.deleteOne(), Model.deleteMany() or Document.prototype.deleteOne() instead of remove()."
+      }
+    },
+    {
+      "feature": "removedFindOneAndRemove",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "findOneAndRemove",
+        "findByIdAndRemove"
+      ],
+      "prohibit": {
+        "id": "MONGOOSE-003",
+        "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_8.md#L84-L92",
+        "requirement": "findOneAndRemove() and findByIdAndRemove() were removed in Mongoose 8; the aliases no longer exist on models or queries.",
+        "fix": "Use findOneAndDelete() or findByIdAndDelete() instead."
+      }
+    },
+    {
+      "feature": "removedModelCount",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "count"
+      ],
+      "prohibit": {
+        "id": "MONGOOSE-004",
+        "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_8.md#L93-L95",
+        "requirement": "Model.count() and Query.prototype.count() were removed in Mongoose 8; counting must go through countDocuments().",
+        "fix": "Use countDocuments() (or estimatedDocumentCount() for unfiltered counts) instead of count()."
+      }
+    },
+    {
+      "feature": "connectCallbackArgument",
+      "kind": "call",
+      "from": "mongoose",
+      "names": [
+        "connect",
+        "default.connect"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "MONGOOSE-005",
+          "advisory": true,
+          "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/mongoose.js#L472-L476",
+          "requirement": "Mongoose 9 removed the callback form of mongoose.connect(); a function passed as options or as the third argument throws MongooseError 'Mongoose.prototype.connect() no longer accepts a callback'.",
+          "fix": "Await the returned promise: await mongoose.connect(uri, options)."
+        }
+      }
+    },
+    {
+      "feature": "connectOptionsCallback",
+      "kind": "call",
+      "from": "mongoose",
+      "names": [
+        "connect",
+        "default.connect"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "MONGOOSE-012",
+          "advisory": true,
+          "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/mongoose.js#L472-L476",
+          "requirement": "mongoose.connect(uri, callback) throws MongooseError 'Mongoose.prototype.connect() no longer accepts a callback' because the second argument is now the options object.",
+          "fix": "Pass an options object (or nothing) and await the promise: await mongoose.connect(uri, { maxPoolSize: 10 })."
+        }
+      }
+    },
+    {
+      "feature": "modelQueryCallbackArgumentThree",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "find",
+        "findOneAndUpdate",
+        "findByIdAndUpdate",
+        "findOneAndReplace"
+      ],
+      "argumentContract": {
+        "argument": 3,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "MONGOOSE-006",
+          "advisory": true,
+          "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/model.js#L2135-L2139",
+          "requirement": "Mongoose 9 removed the trailing callback argument of the find/update query helpers; a function in the options position throws MongooseError '<Method>() no longer accepts a callback'.",
+          "fix": "Remove the callback and await the query, for example await Model.find(filter, projection, options)."
+        }
+      }
+    },
+    {
+      "feature": "modelQueryCallbackArgumentTwo",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "findOne",
+        "findById",
+        "countDocuments",
+        "distinct",
+        "deleteOne",
+        "deleteMany",
+        "exists",
+        "aggregate",
+        "create",
+        "findOneAndDelete",
+        "findByIdAndDelete",
+        "insertMany",
+        "bulkWrite"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "MONGOOSE-007",
+          "advisory": true,
+          "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/model.js#L2326-L2330",
+          "requirement": "Mongoose 9 removed the trailing callback argument of the model helpers; a function in the options position throws MongooseError '<Method>() no longer accepts a callback'.",
+          "fix": "Remove the callback and await the returned promise, for example await Model.countDocuments(filter, options)."
+        }
+      }
+    },
+    {
+      "feature": "modelQueryAwait",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "find",
+        "findOne",
+        "findById",
+        "updateOne",
+        "updateMany",
+        "deleteOne",
+        "deleteMany",
+        "findOneAndUpdate",
+        "findByIdAndUpdate",
+        "findOneAndDelete",
+        "findByIdAndDelete",
+        "findOneAndReplace",
+        "replaceOne",
+        "countDocuments",
+        "estimatedDocumentCount",
+        "distinct",
+        "exists",
+        "aggregate",
+        "insertMany",
+        "bulkWrite",
+        "create",
+        "init",
+        "syncIndexes",
+        "createCollection",
+        "listIndexes",
+        "save"
+      ],
+      "requireAwait": {
+        "id": "MONGOOSE-008",
+        "advisory": true,
+        "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/query.js#L4981-L4983",
+        "requirement": "Mongoose queries are thenables that only execute when awaited or consumed; since Mongoose 9 removed callback support, a bare Model.<method>() statement never reaches MongoDB.",
+        "fix": "Await, return or assign the query, for example await Model.findOneAndUpdate(filter, update, { returnDocument: 'after' })."
+      }
+    },
+    {
+      "feature": "findOneAndUpdateDeprecatedOptions",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "findOneAndUpdate",
+        "findOneAndReplace"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "new",
+            "returnOriginal"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "MONGOOSE-009",
+            "advisory": true,
+            "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L95-L114",
+            "requirement": "The `new` and `returnOriginal` options of findOneAndUpdate()/findOneAndReplace() are deprecated since Mongoose 9.2.0 and print a runtime deprecation warning.",
+            "fix": "Use returnDocument: 'after' (previously new: true / returnOriginal: false) or returnDocument: 'before'."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "schemaIndexBackgroundOption",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "Schema",
+        "default.Schema"
+      ],
+      "members": [
+        "index"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "background"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "MONGOOSE-010",
+            "advisory": true,
+            "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_9.md#L116-L118",
+            "requirement": "Mongoose 9 no longer supports the `background` option on Schema.prototype.index(); MongoDB dropped the option in 4.2 and the setting is ignored.",
+            "fix": "Remove background from index options; build indexes with a rolling migration instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "updatePipelineArray",
+      "kind": "instance",
+      "from": "mongoose",
+      "names": [
+        "model",
+        "default.model"
+      ],
+      "members": [
+        "updateOne",
+        "updateMany",
+        "findOneAndUpdate",
+        "findByIdAndUpdate"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "whenArg": {
+          "argument": 2,
+          "field": "updatePipeline",
+          "notEquals": true
+        },
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true,
+          "allowNull": true
+        },
+        "rule": {
+          "id": "MONGOOSE-011",
+          "advisory": true,
+          "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/lib/query.js#L3605-L3612",
+          "test": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/test/model.test.js#L7446-L7449",
+          "requirement": "Update pipelines (an array as the update argument) throw MongooseError 'Cannot pass an array to query updates unless the `updatePipeline` option is set.' unless updatePipeline is enabled per query or globally.",
+          "fix": "Pass an update document, or enable the pipeline explicitly with { updatePipeline: true } (or mongoose.set('updatePipeline', true))."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "MONGOOSE-BP-001",
+      "topic": "core",
+      "title": "Consume every Mongoose query and write as a promise",
+      "appliesTo": "All operations",
+      "severity": "must",
+      "when": "Calling Model.find(), Model.updateOne(), doc.save() or any other query helper",
+      "guidance": "Mongoose 9 removed callback support from connect(), the model helpers and the document helpers, so the returned Query is only a thenable: it runs when you await it, return it or call .exec(). A bare statement such as User.find({ active: true }); compiles and silently never reaches MongoDB. Treat every query helper as an async call, and hand the promise to the caller instead of firing it and forgetting.",
+      "avoid": "Calling Model.find(filter) without awaiting, returning or chaining .exec()",
+      "prefer": "await Model.find(filter).lean() and return the resulting array",
+      "checklist": [
+        "Every query helper call is awaited, returned or assigned to a variable that is awaited",
+        "Callback arguments are removed from connect(), model and document helpers",
+        "Query construction errors are caught by the same try/catch that awaits the query"
+      ],
+      "example": "// never executes: the Query is created and dropped\nUser.find({ active: true });\n\n// executes\nconst users = await User.find({ active: true });\nconst count = await User.countDocuments({ active: true });\nawait doc.save();",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/queries.md",
+      "sources": [
+        "https://mongoosejs.com/docs/migrating_to_9.md",
+        "https://mongoosejs.com/docs/promises.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-002",
+      "topic": "core",
+      "title": "Use returnDocument instead of new or returnOriginal",
+      "appliesTo": "findOneAndUpdate / findOneAndReplace",
+      "severity": "must",
+      "when": "Passing options to Model.findOneAndUpdate() or Model.findOneAndReplace()",
+      "guidance": "Since Mongoose 9.2.0 the new and returnOriginal options are deprecated and print a runtime deprecation warning on every call. returnDocument is the supported spelling: 'after' equals new: true / returnOriginal: false and 'before' equals new: false / returnOriginal: true. Migrating the option keeps the behaviour identical while removing the warning and the future removal.",
+      "avoid": "Model.findOneAndUpdate(filter, update, { new: true })",
+      "prefer": "Model.findOneAndUpdate(filter, update, { returnDocument: 'after' })",
+      "checklist": [
+        "Replace new: true with returnDocument: 'after'",
+        "Replace new: false and returnOriginal: true with returnDocument: 'before'",
+        "Grep the codebase for the returnOriginal and new option keys in update finders"
+      ],
+      "example": "const updated = await User.findOneAndUpdate(\n  { email },\n  { $set: { lastLogin: new Date() } },\n  { returnDocument: 'after', runValidators: true },\n);",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/migrating_to_9.md",
+      "sources": [
+        "https://mongoosejs.com/docs/tutorials/findoneandupdate.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-003",
+      "topic": "core",
+      "title": "Prefer atomic update operators over read-modify-write",
+      "appliesTo": "All writes",
+      "severity": "should",
+      "when": "Changing a single document that is already persisted",
+      "guidance": "doc.save() writes the whole modified path set and needs the document to be loaded first, which costs a round trip and can lose concurrent updates. Use updateOne()/findOneAndUpdate() with $set, $inc, $push or $addToSet when the change does not depend on application-side validation of the loaded document, and keep save() for cases that need Mongoose validation, middleware or the hydrated document.",
+      "avoid": "Loading a document, mutating one field and calling save() on hot paths",
+      "prefer": "Model.updateOne(filter, { $inc: { counter: 1 } }) for atomic changes",
+      "checklist": [
+        "Counters and flags use $inc / $set instead of read-modify-write",
+        "save() is reserved for documents that must run full validation and middleware",
+        "Update paths cast values through the schema before sending them"
+      ],
+      "example": "await Post.updateOne({ _id: postId }, { $inc: { views: 1 }, $set: { updatedAt: new Date() } });",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/documents.md",
+      "sources": [
+        "https://mongoosejs.com/docs/models.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-004",
+      "topic": "connections-and-pooling",
+      "title": "Connect once at process start and reuse the default connection",
+      "appliesTo": "All deployments",
+      "severity": "must",
+      "when": "Opening a database connection in a server or serverless process",
+      "guidance": "mongoose.connect() creates the default connection that every model compiled with mongoose.model() binds to. Calling it per request or inside each repository opens a new pool per call, exhausts MongoDB connections and makes models point at whichever connection was created last. Await mongoose.connect(uri) during bootstrap and let the rest of the code use the models.",
+      "avoid": "Calling mongoose.connect() inside a request handler or repository",
+      "prefer": "One awaited connect during startup, models imported afterwards",
+      "checklist": [
+        "mongoose.connect(uri) runs exactly once during application bootstrap",
+        "The URI comes from configuration, never from a hard-coded string",
+        "Shutdown awaits mongoose.disconnect() so in-flight operations can settle"
+      ],
+      "example": "let cached = global.mongoose;\nif (!cached) cached = global.mongoose = { promise: null };\n\nexport async function connect(uri: string) {\n  cached.promise ??= mongoose.connect(uri);\n  return cached.promise;\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/connections.md",
+      "sources": [
+        "https://mongoosejs.com/docs/nextjs.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-005",
+      "topic": "connections-and-pooling",
+      "title": "Size the connection pool and bound server selection explicitly",
+      "appliesTo": "All deployments",
+      "severity": "should",
+      "when": "Configuring mongoose.connect() options for production traffic",
+      "guidance": "Each Mongoose connection owns a MongoDB connection pool; maxPoolSize and minPoolSize decide how many sockets it may open, and serverSelectionTimeoutMS decides how long an operation waits before failing when no server is reachable. Set both deliberately for the deployment, keep the pool below the cluster connection budget, and use a separate createConnection() with its own options only for genuinely separate databases.",
+      "avoid": "Relying on defaults with an unbounded number of connections or an unlimited server selection wait",
+      "prefer": "Explicit maxPoolSize, minPoolSize and serverSelectionTimeoutMS in the connect options",
+      "checklist": [
+        "maxPoolSize is set and multiplied by the replica count stays inside the cluster limit",
+        "serverSelectionTimeoutMS is set low enough to fail fast during outages",
+        "Multi-tenant code uses useDb() instead of creating a connection per tenant"
+      ],
+      "example": "await mongoose.connect(uri, {\n  maxPoolSize: 20,\n  minPoolSize: 2,\n  serverSelectionTimeoutMS: 5_000,\n  socketTimeoutMS: 45_000,\n});",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/connections.md"
+    },
+    {
+      "id": "MONGOOSE-BP-006",
+      "topic": "connections-and-pooling",
+      "title": "Fail fast on connection errors instead of buffering forever",
+      "appliesTo": "All deployments",
+      "severity": "should",
+      "when": "A connection drops or MongoDB is unreachable at startup",
+      "guidance": "While a connection is not ready Mongoose buffers model operations and executes them when the connection opens. During an outage that buffering hides the failure until requests time out. Await the initial connection, register an error listener, and disable or bound buffering when a request should fail immediately rather than queue work that may never run.",
+      "avoid": "Booting the HTTP server before mongoose.connect() has resolved",
+      "prefer": "Await the connection, listen for 'error', and bound bufferTimeoutMS",
+      "checklist": [
+        "Startup fails loudly when the initial connection cannot be established",
+        "connection.on('error', handler) logs the failure instead of crashing silently",
+        "bufferCommands/bufferTimeoutMS are chosen per environment"
+      ],
+      "example": "mongoose.connection.on('error', (err) => logger.error({ err }, 'mongodb connection error'));\nawait mongoose.connect(uri, { serverSelectionTimeoutMS: 5_000 });\nawait mongoose.connection.asPromise();",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/connections.md"
+    },
+    {
+      "id": "MONGOOSE-BP-007",
+      "topic": "schemas-and-typescript",
+      "title": "Compile each model exactly once and guard hot reload",
+      "appliesTo": "Next.js, Nuxt, Vitest and other module-reloading runtimes",
+      "severity": "must",
+      "when": "Declaring mongoose.model(name, schema) in a module that can be evaluated more than once",
+      "guidance": "mongoose.model() caches the compiled model on the connection: calling it twice with the same name and a fresh schema throws OverwriteModelError. In bundlers and hot reload the module body runs again on every reload, so compile the model through a cache such as mongoose.models.User ?? mongoose.model('User', schema) and keep schema definitions in their own module.",
+      "avoid": "Calling mongoose.model('User', new Schema({...})) at module scope in a hot-reloaded route",
+      "prefer": "export default mongoose.models.User ?? mongoose.model('User', userSchema)",
+      "checklist": [
+        "Model compilation is guarded by an existing-model lookup",
+        "Schemas live in a shared module reused by every consumer",
+        "Model names are unique across the connection"
+      ],
+      "example": "export const User = (mongoose.models.User as Model<IUser>) ??\n  mongoose.model<IUser>('User', userSchema);",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/nextjs.md",
+      "sources": [
+        "https://mongoosejs.com/docs/models.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-008",
+      "topic": "schemas-and-typescript",
+      "title": "Derive document and filter types from the schema",
+      "appliesTo": "TypeScript",
+      "severity": "should",
+      "when": "Typing models, filters and created documents",
+      "guidance": "InferSchemaType describes the raw document shape and HydratedDocument adds the Mongoose document methods, so both stay in sync with the schema instead of being hand-written twice. Mongoose 9 also renamed FilterQuery to QueryFilter, made QueryFilter reject unknown top-level operators, and removed the generic parameter from create() and insertOne(); annotate filters as QueryFilter<RawDocType> when a generic wrapper needs it.",
+      "avoid": "Maintaining a hand-written interface that drifts from the schema, or generic create<MyType>()",
+      "prefer": "type RawDocType = InferSchemaType<typeof userSchema>; HydratedDocument<RawDocType>",
+      "checklist": [
+        "Types are derived with InferSchemaType and HydratedDocument",
+        "Filters use QueryFilter (the Mongoose 9 name for FilterQuery)",
+        "create() and insertOne() calls rely on Partial<RawDocType>, not a generic argument"
+      ],
+      "example": "const userSchema = new Schema({ email: { type: String, required: true }, age: Number });\ntype RawDocType = InferSchemaType<typeof userSchema>;\nexport type UserDoc = HydratedDocument<RawDocType>;\nexport const User = mongoose.model('User', userSchema);\nconst filter: QueryFilter<RawDocType> = { age: { $gte: 18 } };",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/typescript.md",
+      "sources": [
+        "https://mongoosejs.com/docs/migrating_to_9.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-009",
+      "topic": "schemas-and-typescript",
+      "title": "Model growing subdocuments as their own schema",
+      "appliesTo": "Schemas with nested arrays or objects",
+      "severity": "should",
+      "when": "A document carries lists of embedded objects that are updated individually",
+      "guidance": "Schema subdocuments behave like documents: they get their own validation, defaults, middleware and _id, and they can be addressed by id. Deeply nested plain objects tracked by Mongoose's nested path logic lose those hooks and make partial updates fragile. Use timestamps: true on the schema for created/updated tracking and subdocument schemas for repeated embedded structures.",
+      "avoid": "Very deep plain-object nesting where children need validation or per-item updates",
+      "prefer": "new Schema({ items: [itemSchema] }) plus { timestamps: true }",
+      "checklist": [
+        "Repeated embedded structures use a subdocument schema",
+        "timestamps: true (or explicit createdAt/updatedAt paths) is set on collections that need audit fields",
+        "Subdocument updates use doc.subdocs.id(id) or arrayFilters instead of index-based replacement"
+      ],
+      "example": "const itemSchema = new Schema({ sku: String, qty: { type: Number, default: 1 } });\nconst orderSchema = new Schema({ items: [itemSchema] }, { timestamps: true });\nconst item = order.items.id(itemId);\nitem.qty = 2;",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/subdocs.md",
+      "sources": [
+        "https://mongoosejs.com/docs/timestamps.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-010",
+      "topic": "queries-and-lean",
+      "title": "Use .lean() for read-only responses",
+      "appliesTo": "Read-only endpoints and projections",
+      "severity": "should",
+      "when": "Returning query results that are serialized straight to the client",
+      "guidance": "Hydrated documents add getters, setters, virtuals and change tracking that a serialized read does not need. .lean() returns plain JavaScript objects, skips hydration and avoids a large amount of per-document work. Keep hydrated documents where middleware, virtuals or save() are required, and call .lean() explicitly on the read path instead of assuming it is global.",
+      "avoid": "Returning hydrated documents from list endpoints that only serialize JSON",
+      "prefer": "await Model.find(filter).select('name email').lean()",
+      "checklist": [
+        "List and report queries call .lean()",
+        "Populated lean queries re-declare the populate shape with the typed lean variant",
+        "Places that need virtuals or save() keep hydrated documents"
+      ],
+      "example": "const users = await User.find({ active: true }).select('name email').lean();\nconst one = await User.findOne({ email }).populate('team').lean();",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/tutorials/lean.md"
+    },
+    {
+      "id": "MONGOOSE-BP-011",
+      "topic": "queries-and-lean",
+      "title": "Bound every collection query with filter, sort and limit",
+      "appliesTo": "Collection reads",
+      "severity": "must",
+      "when": "Reading from a collection that can hold more than a handful of documents",
+      "guidance": "find() without a filter scans the collection, and pagination that skips without a sort returns different rows on every request because MongoDB does not guarantee a stable order. Always supply a deterministic sort key, apply limit(), and derive skip from a validated page number. When a populated query also uses skip, pair it with sort — populate's skip without sort is limited to the first matching document per parent by default.",
+      "avoid": "Model.find({}).skip(offset).limit(limit) with no sort and no filter",
+      "prefer": "Model.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit)",
+      "checklist": [
+        "Every list endpoint passes a filter, a sort and a limit",
+        "The sort key is backed by an index",
+        "skip is derived from a validated, bounded page value"
+      ],
+      "example": "const page = Math.max(1, Math.min(Number(req.query.page ?? 1), 100));\nconst limit = 20;\nconst rows = await Post.find({ published: true })\n  .sort({ publishedAt: -1, _id: -1 })\n  .skip((page - 1) * limit)\n  .limit(limit)\n  .lean();",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/queries.md",
+      "sources": [
+        "https://mongoosejs.com/docs/populate.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-012",
+      "topic": "queries-and-lean",
+      "title": "Populate narrowly and only when the response needs the relation",
+      "appliesTo": "Queries with populate()",
+      "severity": "should",
+      "when": "A query resolves references with populate()",
+      "guidance": "Populate issues an additional query and hydrates every populated document, so populating in a loop, populating wide relations or populating and then selecting nothing from the relation multiplies the work. Populate inside the query rather than inside a per-document loop, restrict the populated fields, and prefer a single query with a projection when only an identifier is needed.",
+      "avoid": "Populating refs inside a for loop, or populate() on a lean list you then trim to one field",
+      "prefer": "await Post.find(filter).populate({ path: 'author', select: 'name' }).lean()",
+      "checklist": [
+        "populate() is attached to the query, not called per document in a loop",
+        "Each populate declares path and select",
+        "Refs needed only as identifiers use a plain projection instead of populate"
+      ],
+      "example": "const posts = await Post.find({ published: true })\n  .populate({ path: 'author', select: 'name avatarUrl' })\n  .lean();",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/populate.md"
+    },
+    {
+      "id": "MONGOOSE-BP-013",
+      "topic": "middleware-and-hooks",
+      "title": "Write hooks as async functions without next()",
+      "appliesTo": "All schema and query middleware",
+      "severity": "must",
+      "when": "Registering schema.pre() or schema.post() middleware on Mongoose 9",
+      "guidance": "Mongoose 9 no longer passes a next() callback to pre middleware and no longer supports isAsync middleware with a (next, done) signature; a hook written with next() never signals completion and hangs. Express async functions, or return a promise, and throw to reject. Query middleware also needs awaiting — a pre('save') hook that returns a promise is awaited by save(), but a fire-and-forget async call inside the hook is not.",
+      "avoid": "schema.pre('save', function (next) { ...; next(); })",
+      "prefer": "schema.pre('save', async function () { ... })",
+      "checklist": [
+        "No pre/post hook declares a next parameter or calls next()",
+        "Hooks return the promise or are declared async",
+        "Errors in hooks are thrown, not passed to a callback"
+      ],
+      "example": "userSchema.pre('save', async function () {\n  if (this.isModified('password')) {\n    this.password = await hash(this.password, 12);\n  }\n});",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/middleware.md",
+      "sources": [
+        "https://mongoosejs.com/docs/migrating_to_9.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-014",
+      "topic": "middleware-and-hooks",
+      "title": "Register hooks before compiling the model",
+      "appliesTo": "All schemas",
+      "severity": "must",
+      "when": "Adding middleware to a schema used by a compiled model",
+      "guidance": "Mongoose copies a schema's hooks into the model when mongoose.model() compiles it. A schema.pre() call made after the model exists applies to nothing and fails silently, which is the usual cause of a hook that 'does not run'. Define plugins and hooks on the schema module before the model is compiled, and keep registration order explicit.",
+      "avoid": "Calling User.schema.pre(...) or editing the schema after mongoose.model() ran",
+      "prefer": "Attach plugins and hooks in the schema module, then export the compiled model",
+      "checklist": [
+        "All hooks are registered in the schema module before mongoose.model()",
+        "Plugins are applied with schema.plugin() before compilation",
+        "Tests that register hooks inline compile a fresh model name"
+      ],
+      "example": "// schema.ts\nuserSchema.pre('save', async function () { /* ... */ });\nexport const User = mongoose.model('User', userSchema);\n\n// never: User.schema.pre('save', ...) after compilation",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/middleware.md"
+    },
+    {
+      "id": "MONGOOSE-BP-015",
+      "topic": "middleware-and-hooks",
+      "title": "Handle hook and validation failures with try/catch and error middleware",
+      "appliesTo": "All middleware",
+      "severity": "should",
+      "when": "A hook can fail or a document can fail validation",
+      "guidance": "Mongoose rejects the awaited operation when a pre hook throws or a validator rejects. Post hooks receive any error and a next function for error handling middleware with three parameters. Route the failure to one place: await the write in a try/catch, and use error-handling middleware (err, doc, next) only for post hooks that must observe failures, rethrowing or calling next(err) so the rejection is not swallowed.",
+      "avoid": "Swallowing hook errors, or relying on a callback signature that no longer exists",
+      "prefer": "try { await doc.save(); } catch (err) { ... } plus post hooks that rethrow",
+      "checklist": [
+        "Awaited writes are wrapped in try/catch or a global error handler",
+        "Post-hook error handlers rethrow or pass the error on",
+        "ValidationError and CastError are mapped to 4xx responses"
+      ],
+      "example": "try {\n  await user.save();\n} catch (err) {\n  if (err instanceof mongoose.Error.ValidationError) return res.status(422).json(err.errors);\n  throw err;\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/middleware.md",
+      "sources": [
+        "https://mongoosejs.com/docs/validation.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-016",
+      "topic": "transactions-and-sessions",
+      "title": "Use session.withTransaction() and pass the session to every operation",
+      "appliesTo": "Replica sets and sharded clusters",
+      "severity": "must",
+      "when": "Several writes must succeed or fail together",
+      "guidance": "A transaction only covers the operations that receive the session. session.withTransaction() retries the callback for transient transaction errors and commits when the callback resolves, so the operations inside it must be idempotent and must all pass { session }. Reads outside the session, or writes that omit the option, are not part of the transaction and are not rolled back.",
+      "avoid": "Starting a session, running writes without { session } and calling commitTransaction() by hand",
+      "prefer": "await session.withTransaction(async () => { await Model.create([...], { session }); })",
+      "checklist": [
+        "Every read and write inside the callback receives { session }",
+        "The session is ended in a finally block",
+        "The callback is retry-safe (support and abort the transaction are handled by Mongoose)"
+      ],
+      "example": "const session = await mongoose.startSession();\ntry {\n  await session.withTransaction(async () => {\n    await Account.updateOne({ _id: from }, { $inc: { balance: -amount } }, { session });\n    await Account.updateOne({ _id: to }, { $inc: { balance: amount } }, { session });\n  });\n} finally {\n  await session.endSession();\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/transactions.md"
+    },
+    {
+      "id": "MONGOOSE-BP-017",
+      "topic": "transactions-and-sessions",
+      "title": "Keep operations inside a transaction sequential",
+      "appliesTo": "Replica sets and sharded clusters",
+      "severity": "should",
+      "when": "A transaction issues more than one operation",
+      "guidance": "MongoDB does not define a result for parallel operations inside one session: Promise.all over several writes that share a session can fail or interleave unpredictably. Await each operation one after another inside the transaction callback, and move independent work outside the transaction so the lock window stays short.",
+      "avoid": "await Promise.all([...]) over writes that share one session",
+      "prefer": "Sequential awaits inside session.withTransaction()",
+      "checklist": [
+        "No Promise.all / Promise.allSettled wraps session-scoped writes",
+        "Independent reads happen before or after the transaction",
+        "Transaction duration stays under the configured transactionLifetimeLimitSeconds"
+      ],
+      "example": "await session.withTransaction(async () => {\n  const a = await Account.findOne({ _id: from }, null, { session });\n  const b = await Account.findOne({ _id: to }, null, { session });\n  await Account.updateOne({ _id: a._id }, { $inc: { balance: -amount } }, { session });\n  await Account.updateOne({ _id: b._id }, { $inc: { balance: amount } }, { session });\n});",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/transactions.md"
+    },
+    {
+      "id": "MONGOOSE-BP-018",
+      "topic": "transactions-and-sessions",
+      "title": "Propagate the session explicitly or through AsyncLocalStorage",
+      "appliesTo": "Nested service layers",
+      "severity": "should",
+      "when": "Model access happens several layers below the function that opened the session",
+      "guidance": "A session is a value, not ambient state: helper functions that do not accept it perform their writes outside the transaction. Pass the session through the repository signature, or use the AsyncLocalStorage option Mongoose documents so the session travels with the async context. Never store a session in a module-level variable that concurrent requests share.",
+      "avoid": "Module-level session variables, or repository helpers that ignore the session parameter",
+      "prefer": "Explicit { session } parameters, or AsyncLocalStorage scoped to the request",
+      "checklist": [
+        "Repository functions accept an optional session and forward it",
+        "No session is stored in module scope",
+        "Concurrent requests cannot observe each other's session"
+      ],
+      "example": "async function transfer(from: string, to: string, amount: number, session?: ClientSession) {\n  const opts = session ? { session } : {};\n  await Account.updateOne({ _id: from }, { $inc: { balance: -amount } }, opts);\n  await Account.updateOne({ _id: to }, { $inc: { balance: amount } }, opts);\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/transactions.md"
+    },
+    {
+      "id": "MONGOOSE-BP-019",
+      "topic": "indexes-and-performance",
+      "title": "Declare indexes in the schema and stop autoIndex in production",
+      "appliesTo": "Production deployments",
+      "severity": "must",
+      "when": "Shipping a schema whose indexes change between releases",
+      "guidance": "Declaring indexes on the schema keeps them reviewable with the model, but autoIndex makes Mongoose build them at application start — on a large collection that blocks startup and can fail the deploy. Keep the declarations in the schema, disable autoIndex in production, and create the indexes explicitly with Model.syncIndexes(), a migration or a deployment step.",
+      "avoid": "Letting every production process call ensureIndexes() on boot",
+      "prefer": "Schema indexes plus autoIndex: false and an explicit sync/index migration",
+      "checklist": [
+        "Indexes are declared on the schema, not created ad hoc in shell sessions",
+        "autoIndex is off in production",
+        "A migration or a deploy step owns index creation and drift checks"
+      ],
+      "example": "const userSchema = new Schema({ email: { type: String, required: true, unique: true } });\nuserSchema.index({ tenantId: 1, createdAt: -1 });\n\nconst conn = await mongoose.createConnection(uri, { autoIndex: false });",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/production/indexes.md"
+    },
+    {
+      "id": "MONGOOSE-BP-020",
+      "topic": "indexes-and-performance",
+      "title": "Drop the removed background option from index definitions",
+      "appliesTo": "Schema.index() calls",
+      "severity": "must",
+      "when": "Porting index definitions from Mongoose 8 or earlier",
+      "guidance": "MongoDB removed the background option in 4.2 and Mongoose 9 no longer supports setting it on Schema.prototype.index(). Index builds are now managed through commitQuorum and the data-bearing members of the replica set, so the option is dead configuration that hides the real behaviour. Replace it with an operational plan: build indexes outside peak traffic and monitor the build.",
+      "avoid": "userSchema.index({ email: 1 }, { background: true })",
+      "prefer": "userSchema.index({ email: 1 }) plus an out-of-band index build during deploy",
+      "checklist": [
+        "No index definition passes background",
+        "Index builds run as an explicit step for large collections",
+        "Unique constraints are validated with a data check before the build"
+      ],
+      "example": "// Mongoose 8\n// userSchema.index({ email: 1 }, { background: true });\n\n// Mongoose 9\nuserSchema.index({ email: 1 });",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/migrating_to_9.md",
+      "sources": [
+        "https://mongoosejs.com/docs/production/indexes.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-021",
+      "topic": "indexes-and-performance",
+      "title": "Verify query plans with explain() before adding an index",
+      "appliesTo": "Slow queries",
+      "severity": "should",
+      "when": "A query is slow or a new query shape is introduced",
+      "guidance": "Adding indexes by intuition duplicates index work and slows writes. Run the query with .explain('executionStats'), check which index was chosen, the number of documents examined versus returned, and whether MongoDB reports a collection scan or an in-memory sort (SORT stage). A compound index whose keys match the filter equality fields first and the sort key last is the usual fix.",
+      "avoid": "Adding single-field indexes for every query without checking the winning plan",
+      "prefer": "explain('executionStats') showing IXSCAN and totalDocsExamined close to nReturned",
+      "checklist": [
+        "The query uses an index (IXSCAN) rather than a COLLSCAN",
+        "No blocking in-memory SORT stage for paginated queries",
+        "totalDocsExamined is close to nReturned for the hot query"
+      ],
+      "example": "const plan = await Post.find({ tenantId, published: true })\n  .sort({ createdAt: -1 })\n  .limit(20)\n  .explain('executionStats');\n// expect IXSCAN on { tenantId: 1, published: 1, createdAt: -1 } and no SORT stage",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/production/indexes.md"
+    },
+    {
+      "id": "MONGOOSE-BP-022",
+      "topic": "security-and-v9-migration",
+      "title": "Never pass request input straight into a filter or update",
+      "appliesTo": "User-supplied queries",
+      "severity": "must",
+      "when": "A filter, projection or update is built from request parameters",
+      "guidance": "A filter object built from req.query lets a caller inject operators such as $ne or $gt and read rows they should not see. Whitelist the fields you accept, cast values to the schema type, and enable sanitizeFilter (globally or per query with setOptions) so any nested object in a filter is wrapped in $eq unless it is explicitly trusted with mongoose.trusted(). Reject unknown top-level $ keys as well.",
+      "avoid": "Model.find(req.query) or Model.findOne({ email: req.body.email, ...req.body })",
+      "prefer": "Explicitly picked, schema-cast fields plus sanitizeFilter for ad-hoc filters",
+      "checklist": [
+        "Filter fields come from an allowlist, not from spread request data",
+        "sanitizeFilter is enabled where filters are dynamic",
+        "Objects inside a dynamic filter are wrapped with mongoose.trusted() only when intended"
+      ],
+      "example": "const filter = { email: String(req.query.email), age: { $gte: Number(req.query.age ?? 0) } };\nconst users = await User.find(filter).setOptions({ sanitizeFilter: true });",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/guide.md"
+    },
+    {
+      "id": "MONGOOSE-BP-023",
+      "topic": "security-and-v9-migration",
+      "title": "Replace removed Mongoose 8 APIs in one pass",
+      "appliesTo": "Upgrading from Mongoose 8 to 9",
+      "severity": "must",
+      "when": "Porting an existing codebase to Mongoose 9",
+      "guidance": "Mongoose 9 removed the callback forms of connect(), save(), deleteOne(), create(), find*() and the index helpers, removed promiseOrCallback, removed isAsync middleware and the skipOriginalStackTraces option, and no longer supports the skipId boolean argument to Document/Model constructors. Callback-style code now throws immediately with '<Api>() no longer accepts a callback', so the migration is mechanical: await the promise, delete the callback and remove the dead options.",
+      "avoid": "User.findOne(filter, (err, doc) => {}) or Mongoose.set('skipOriginalStackTraces', true)",
+      "prefer": "const doc = await User.findOne(filter) with no callback and no removed options",
+      "checklist": [
+        "Every callback argument is removed from model, document and connection helpers",
+        "isAsync middleware (next, done) is rewritten as async/promise hooks",
+        "skipOriginalStackTraces and promiseOrCallback imports are deleted"
+      ],
+      "example": "// Mongoose 8\n// User.findOne(filter, (err, doc) => { ... });\n\n// Mongoose 9\ntry {\n  const doc = await User.findOne(filter);\n} catch (err) {\n  logger.error({ err }, 'findOne failed');\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/migrating_to_9.md",
+      "sources": [
+        "https://mongoosejs.com/docs/deprecations.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-024",
+      "topic": "security-and-v9-migration",
+      "title": "Validate documents with validate() and treat unique as an index",
+      "appliesTo": "Validators and constraints",
+      "severity": "must",
+      "when": "Relying on schema validation for correctness",
+      "guidance": "validateSync() is deprecated in Mongoose 9, skips middleware and asynchronous validators and will be removed in Mongoose 10, so use await doc.validate(). The unique option is not a validator: it only asks MongoDB to build a unique index, so a duplicate key error arrives as a write error, not a validation error, and must be handled separately.",
+      "avoid": "doc.validateSync() as the only gate, or expecting a ValidationError for duplicate keys",
+      "prefer": "await doc.validate() plus explicit handling of the duplicate-key (11000) write error",
+      "checklist": [
+        "Validation calls await doc.validate() rather than validateSync()",
+        "Duplicate-key write errors (code 11000) are mapped to a user-facing error",
+        "required and custom validators are the only validation guarantees"
+      ],
+      "example": "await doc.validate();\ntry {\n  await doc.save();\n} catch (err: any) {\n  if (err?.code === 11000) throw new ConflictError('email already registered');\n  throw err;\n}",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/deprecations.md",
+      "sources": [
+        "https://mongoosejs.com/docs/validation.md"
+      ]
+    },
+    {
+      "id": "MONGOOSE-BP-025",
+      "topic": "security-and-v9-migration",
+      "title": "Pass only real ObjectIds or 24-character hex strings",
+      "appliesTo": "IDs and type casts",
+      "severity": "should",
+      "when": "Converting a request parameter into a Types.ObjectId",
+      "guidance": "Mongoose 9 changed isValidObjectId() to return false for numbers and a numeric constructor argument no longer creates an ObjectId, so the old trick of accepting a number as an id silently broke. Validate the identifier shape (24 hex characters or an existing ObjectId) before constructing one, return 400 for malformed ids, and read UUID paths as bson.UUID instances — in Mongoose 9 a UUID path returns a bson.UUID, not a string.",
+      "avoid": "new mongoose.Types.ObjectId(Number(req.params.id)) and treating a UUID path as a string",
+      "prefer": "isValidObjectId(input) with a string/hex check, then new Types.ObjectId(input)",
+      "checklist": [
+        "Numeric ids are rejected before any ObjectId construction",
+        "Malformed ids produce a 400 rather than a CastError stack trace",
+        "UUID paths are compared as bson.UUID or converted with a getter"
+      ],
+      "example": "if (typeof req.params.id !== 'string' || !mongoose.isValidObjectId(req.params.id)) {\n  return res.status(400).json({ error: 'invalid id' });\n}\nconst doc = await User.findById(req.params.id);",
+      "exampleLang": "ts",
+      "source": "https://mongoosejs.com/docs/migrating_to_9.md",
+      "sources": [
+        "https://mongoosejs.com/docs/schematypes.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# svelte pack (v5)
+
+Deterministic checks, production-grade best practices, and an engine-independent
+SDK/API contract inventory for the `svelte` compiler and runtime, pinned to **svelte 5.61.1** (upstream `sveltejs/svelte`
+commit `9aa1a82c3c3264611b8fa366ebd593a0d113cb93`).
+
+Every deterministic rule cites a pinned `blob/<SHA>/...#Lx-Ly` source (and, where
+one exists, the paired upstream rejection test) verified against the upstream
+repository at that commit; every best practice cites official Svelte
+documentation. See [evidence.md](evidence.md) for the rule ledger and the
+engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
+engine-independent contract inventory.
+
+## Deterministic rules (8: 3 blocking, 5 advisory)
+
+| ID | Kind | Blocking | Contract |
+| --- | --- | --- | --- |
+| SVELTE-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=18`. |
+| SVELTE-002 | call `walk` from `svelte/compiler` | yes | `walk` was removed from `svelte/compiler` in v5; the stub always throws. |
+| SVELTE-003 | call `createEventDispatcher` from `svelte` | no | Deprecated in v5; components should accept callback props. |
+| SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; only meaningful in legacy mode. |
+| SVELTE-005 | call `render` from `svelte/server` option `csp` | yes | `csp.hash: true` together with `csp.nonce` throws `invalid_csp`. |
+| SVELTE-006 | call `mount` options `target` | no | `mount(component, { target })` needs a DOM target. |
+| SVELTE-007 | call `hydrate` options `target` | no | `hydrate(component, { target })` reads `options.target`. |
+| SVELTE-008 | call `unmount` argument 0 | no | `unmount` needs the instance returned by `mount`/`hydrate`. |
+
+The complete, engine-independent inventory of 116 catalogued rows (API and
+removal contracts plus every runtime error code) is catalogued in
+[sdk-contracts.md](sdk-contracts.md), including the eight engine gaps that the
+current AST engine cannot express without false positives.
+
+## Best practices (35 across 7 topics)
+
+`core` renders inline in `guides/svelte.md`; the other topics render as
+`guides/svelte/<topic>.md` with a compact index in the main guide
+(topic-split mode). Each entry gives concrete API names, defaults, code
+patterns, a `checklist` and a short `example`.
+
+| Topic | Count | Focus |
+| --- | --- | --- |
+| core | 4 | Runes-mode selection per component, `.svelte.ts` modules, props/context instead of module state, TypeScript component typing. |
+| runes-and-reactivity | 6 | `$state` deep proxies vs `$state.raw`, `$derived`/`$derived.by`, `$state.snapshot`, `$effect` boundaries, `$bindable`. |
+| components-and-snippets | 5 | `children` snippet, parameterised/recursive snippets, callback props, `$props()` destructuring, keyed `{#each}`. |
+| effects-and-lifecycle | 5 | Effect cleanup, `onMount`/`onDestroy`, `$effect.pre` vs legacy update hooks, `untrack`/`tick`/`flushSync`, `getAbortSignal`/`$effect.root`. |
+| bindings-and-events | 5 | `onclick` event attributes, `bind:value`/`bind:group`, `bind:this`, actions and `{@attach}`, bindings inside `{#each}`. |
+| ssr-and-hydration | 5 | `render`/`hydrate` entry points, CSP hash vs nonce, SSR-safe browser access, `<svelte:boundary>`, await expressions and hydratable data. |
+| v5-migration | 5 | `let`/`export let`/`$:` mapping, `mount` instead of `new`, slots to snippets, removed compiler options, `svelte/legacy` debt. |
+
+## Scope boundaries
+
+- SvelteKit APIs (`$app/*`, `$env/*`, `+page.svelte`, `load`) belong to the
+  `sveltekit` pack, not this one.
+- Every rule operates on imports from `svelte`, `svelte/server` or
+  `svelte/compiler`; framework-agnostic stores (`svelte/store`) are not
+  restricted here.

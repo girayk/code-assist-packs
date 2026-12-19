@@ -1,0 +1,1135 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "next-auth",
+  "dependency": "next-auth",
+  "version": "4.24.15",
+  "requires": {},
+  "evidence": [
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/package.json",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/index.ts",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L166-L231",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L232-L249",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/init.ts#L47-L96",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/providers.ts#L11-L46",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/utils.ts#L26-L44",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155",
+    "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L191-L243"
+  ],
+  "selectors": [
+    {
+      "feature": "removedClientSubpath",
+      "kind": "import",
+      "from": "next-auth/client",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "NEXTAUTH-001",
+        "source": "https://next-auth.js.org/getting-started/upgrade-v4",
+        "requirement": "next-auth 4 renamed the client-side import source to 'next-auth/react'; the published exports map has no ./client entry, so importing 'next-auth/client' fails to resolve at build time.",
+        "fix": "Change every 'next-auth/client' import to 'next-auth/react'."
+      }
+    },
+    {
+      "feature": "nextAuthProvidersRequired",
+      "kind": "call",
+      "from": [
+        "next-auth",
+        "next-auth/next"
+      ],
+      "names": [
+        "default",
+        "default.default"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "providers"
+          ],
+          "expect": "array",
+          "whenArg": {
+            "argument": 1,
+            "absent": true
+          },
+          "rule": {
+            "id": "NEXTAUTH-002",
+            "advisory": true,
+            "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/providers.ts#L11-L46",
+            "requirement": "NextAuth(options) initializes by calling providers.map(...); an options object without a providers array throws a TypeError before any handler runs.",
+            "fix": "Add providers: [Provider({ ... }), ...] to the options object passed to NextAuth()."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "getTokenRequestRequired",
+      "kind": "call",
+      "from": "next-auth/jwt",
+      "names": [
+        "getToken"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "req"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "NEXTAUTH-003",
+            "advisory": true,
+            "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120",
+            "requirement": "getToken() throws 'Must pass `req` to JWT getToken()' when no request is supplied; the options reference lists req as required.",
+            "fix": "Pass the request: getToken({ req, secret: process.env.NEXTAUTH_SECRET })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "getTokenAwait",
+      "kind": "call",
+      "from": "next-auth/jwt",
+      "names": [
+        "getToken"
+      ],
+      "requireAwait": {
+        "id": "NEXTAUTH-004",
+        "advisory": true,
+        "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120",
+        "requirement": "getToken() is async and returns a promise; an awaited-less call leaves the session check on a truthy Promise instead of the decoded token.",
+        "fix": "const token = await getToken({ req, secret }) and branch on the resolved value."
+      }
+    },
+    {
+      "feature": "getServerSessionAwait",
+      "kind": "call",
+      "from": [
+        "next-auth",
+        "next-auth/next"
+      ],
+      "names": [
+        "getServerSession"
+      ],
+      "requireAwait": {
+        "id": "NEXTAUTH-005",
+        "advisory": true,
+        "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L166-L231",
+        "requirement": "getServerSession() is declared async and returns Promise<Session | null>; without await, session.user is undefined and protected branches silently read as signed out.",
+        "fix": "const session = await getServerSession(authOptions) before reading session?.user."
+      }
+    },
+    {
+      "feature": "deprecatedUnstableGetServerSession",
+      "kind": "call",
+      "from": [
+        "next-auth",
+        "next-auth/next"
+      ],
+      "names": [
+        "unstable_getServerSession"
+      ],
+      "prohibit": {
+        "id": "NEXTAUTH-006",
+        "advisory": true,
+        "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L232-L249",
+        "requirement": "unstable_getServerSession() is marked @deprecated and logs '`unstable_getServerSession` has been renamed to `getServerSession`.' in non-production environments.",
+        "fix": "Import and call getServerSession() instead."
+      }
+    },
+    {
+      "feature": "jwtHelpersSecretRequired",
+      "kind": "call",
+      "from": "next-auth/jwt",
+      "names": [
+        "encode",
+        "decode"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "secret"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "NEXTAUTH-007",
+            "advisory": true,
+            "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39",
+            "requirement": "encode()/decode() derive the encryption key from params.secret with no environment fallback; omitting it passes undefined to the key derivation.",
+            "fix": "Pass secret explicitly: encode({ token, secret: process.env.NEXTAUTH_SECRET })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jwtHelpersAwait",
+      "kind": "call",
+      "from": "next-auth/jwt",
+      "names": [
+        "encode",
+        "decode"
+      ],
+      "requireAwait": {
+        "id": "NEXTAUTH-008",
+        "advisory": true,
+        "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39",
+        "requirement": "encode() and decode() are async functions that return promises; without await the token is a Promise rather than a JWT string or payload.",
+        "fix": "await encode({ token, secret }) / await decode({ token, secret })."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEXTAUTH-BP-001",
+      "topic": "core",
+      "severity": "must",
+      "title": "Initialize NextAuth once at /api/auth/[...nextauth] with a single options object",
+      "appliesTo": "next-auth 4 on the Pages Router and the App Router",
+      "when": "Creating the authentication endpoint",
+      "guidance": "NextAuth(options) is the single entry point. On the Pages Router, export it as the default of pages/api/auth/[...nextauth].ts with the options object; on the App Router, call const handler = NextAuth(options) in app/api/auth/[...nextauth]/route.ts and export the same function as both GET and POST. The catch-all segment is what makes every /api/auth/* action (signin, callback, session, csrf, signout) reachable. NextAuth detects a Web Request argument and returns a Response-returning handler, so the same call works in both routers. NextAuth closes the response itself, so never run code after it.",
+      "avoid": "Hand-rolling /api/auth/session or /api/auth/callback routes, or exporting only GET in the App Router",
+      "prefer": "export default NextAuth(authOptions) on the Pages Router; const handler = NextAuth(authOptions); export { handler as GET, handler as POST } on the App Router",
+      "checklist": [
+        "Place the endpoint at pages/api/auth/[...nextauth].ts or app/api/auth/[...nextauth]/route.ts",
+        "Pass the whole configuration as one options object",
+        "On the App Router export the handler as both GET and POST",
+        "Do not run code after NextAuth returns in an advanced initialization"
+      ],
+      "exampleLang": "ts",
+      "example": "// pages/api/auth/[...nextauth].ts\nimport NextAuth from \"next-auth\"\nimport authOptions from \"../../../authOptions\"\nexport default NextAuth(authOptions)\n\n// app/api/auth/[...nextauth]/route.ts\nimport NextAuth from \"next-auth\"\nimport authOptions from \"@/authOptions\"\nconst handler = NextAuth(authOptions)\nexport { handler as GET, handler as POST }",
+      "source": "https://next-auth.js.org/configuration/initialization",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163",
+        "https://next-auth.js.org/getting-started/example",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/package.json"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-002",
+      "topic": "core",
+      "severity": "must",
+      "title": "Always pass providers as a non-empty array in the options",
+      "appliesTo": "NextAuth(options)",
+      "when": "Building the auth options object",
+      "guidance": "parseProviders() calls params.providers.map(...) while initializing every request, so an options object without a providers array throws a TypeError before any handler logic runs. Each entry is a provider factory call such as GitHubProvider({...}) or CredentialsProvider({...}), not the bare factory function. Only an empty providers array is tolerated by the internal getServerSession path, which injects providers: [] itself — that is not a licence to ship NextAuth with no providers.",
+      "avoid": "NextAuth({ callbacks, secret }) with no providers key",
+      "prefer": "providers: [GitHubProvider({ clientId, clientSecret }), CredentialsProvider({ ... })]",
+      "checklist": [
+        "Include a providers array in the options object",
+        "Call each provider factory: GitHubProvider({...}), not GitHubProvider",
+        "Keep provider factories in one shared authOptions module"
+      ],
+      "exampleLang": "ts",
+      "example": "import NextAuth from \"next-auth\"\nimport GitHubProvider from \"next-auth/providers/github\"\nimport CredentialsProvider from \"next-auth/providers/credentials\"\n\nexport default NextAuth({\n  providers: [\n    GitHubProvider({\n      clientId: process.env.GITHUB_ID!,\n      clientSecret: process.env.GITHUB_SECRET!,\n    }),\n    CredentialsProvider({ name: \"Credentials\", credentials: {}, authorize: async () => null }),\n  ],\n})",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/providers.ts#L11-L46",
+      "sources": [
+        "https://next-auth.js.org/configuration/initialization",
+        "https://next-auth.js.org/getting-started/example"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-003",
+      "topic": "core",
+      "severity": "should",
+      "title": "Keep the auth options in a shared module and reuse the same object everywhere",
+      "appliesTo": "App Router route handlers, getServerSession and the middleware",
+      "when": "More than one file needs the configuration",
+      "guidance": "getServerSession(authOptions), middleware withAuth({...}) and the NextAuth route handler all have to agree on the same secret, callbacks and providers. Importing one authOptions object from a single module keeps them in step; duplicating the object is how a custom jwt decode or a different secret silently breaks session reads. Note that the middleware runs on the Edge runtime and cannot import an adapter-backed options object that pulls in Node-only database drivers.",
+      "avoid": "Copy-pasting the options object into the route handler and into getServerSession call sites",
+      "prefer": "export const authOptions: NextAuthOptions = {...} and import it everywhere",
+      "checklist": [
+        "Export one NextAuthOptions object from a dedicated module",
+        "Import it in the route handler, getServerSession calls and middleware",
+        "Keep Edge-incompatible (database) code out of the options imported by middleware"
+      ],
+      "exampleLang": "ts",
+      "example": "// authOptions.ts\nimport type { NextAuthOptions } from \"next-auth\"\nexport const authOptions: NextAuthOptions = {\n  providers: [...],\n  callbacks: { ... },\n}\n\n// any server file\nimport { getServerSession } from \"next-auth\"\nimport { authOptions } from \"@/authOptions\"\nconst session = await getServerSession(authOptions)",
+      "source": "https://next-auth.js.org/configuration/nextjs",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163",
+        "https://next-auth.js.org/configuration/initialization",
+        "https://next-auth.js.org/configuration/options"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-004",
+      "topic": "core",
+      "severity": "should",
+      "title": "Import the client helpers from next-auth/react, never from next-auth/client",
+      "appliesTo": "next-auth 4 client-side imports",
+      "when": "Calling useSession, signIn, signOut or SessionProvider",
+      "guidance": "v4 renamed the client-side import source: the upgrade guide states plainly that the import path moved from next-auth/client to next-auth/react. The v4 package exports map only exposes ., ./jwt, ./next, ./react, ./adapters, ./middleware, ./providers/* and ./client/_utils — there is no next-auth/client entry, so a leftover v3 import fails to resolve. Server helpers live on next-auth and next-auth/jwt; the browser helpers all live on next-auth/react.",
+      "avoid": "import { useSession, signIn } from 'next-auth/client'",
+      "prefer": "import { SessionProvider, useSession, signIn, signOut } from 'next-auth/react'",
+      "checklist": [
+        "Rename every next-auth/client import to next-auth/react",
+        "Keep getServerSession/getToken on the server-side entry points",
+        "Re-run the type checker after the rename"
+      ],
+      "exampleLang": "tsx",
+      "example": "// before (v3)\n// import { useSession, signIn, signOut } from \"next-auth/client\"\n\n// after (v4)\nimport { useSession, signIn, signOut } from \"next-auth/react\"\n\nexport function LoginButton() {\n  const { data: session } = useSession()\n  if (session) return <button onClick={() => signOut()}>Sign out</button>\n  return <button onClick={() => signIn(\"github\")}>Sign in</button>\n}",
+      "source": "https://next-auth.js.org/getting-started/upgrade-v4",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/package.json",
+        "https://next-auth.js.org/getting-started/client",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/index.ts"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-005",
+      "topic": "core",
+      "severity": "info",
+      "title": "Generate the secret with the project CLI and keep it out of source control",
+      "appliesTo": "Local development and CI",
+      "when": "Creating or rotating the auth secret",
+      "guidance": "The options reference documents `npx auth secret` as the supported way to create a random secret and write it to .env.local, and notes NEXTAUTH_SECRET as the v4 variable name with AUTH_SECRET as an accepted alias. The same page warns that relying on the development default (a hash derived from the options object) causes JWT decryption errors whenever the configuration changes, because the derived secret changes with it. Always set an explicit secret rather than depending on that fallback.",
+      "avoid": "Shipping without a secret and letting the options-hash fallback decide the encryption key",
+      "prefer": "npx auth secret writes NEXTAUTH_SECRET to .env.local; the same value is set in every deployment environment",
+      "checklist": [
+        "Run npx auth secret once and keep the value out of git",
+        "Set the same secret in preview and production environments",
+        "Rotate the secret deliberately — rotating invalidates every issued session"
+      ],
+      "exampleLang": "bash",
+      "example": "# generate a secret and write it to .env.local\nnpx auth secret\n\n# .env.local\nNEXTAUTH_SECRET=replace-with-the-generated-value",
+      "source": "https://next-auth.js.org/configuration/options",
+      "sources": [
+        "https://next-auth.js.org/deployment",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/utils.ts#L26-L44"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-006",
+      "topic": "configuration-and-secret",
+      "severity": "must",
+      "title": "Provide a secret in production — otherwise every request fails with NO_SECRET",
+      "appliesTo": "Production deployments",
+      "when": "Deploying next-auth 4",
+      "guidance": "The options reference marks `secret` as required in production and states that not providing any secret or NEXTAUTH_SECRET will throw an error (the errors page documents it as NO_SECRET). The resolution order is options.secret, then options.jwt.secret, then process.env.NEXTAUTH_SECRET, then process.env.AUTH_SECRET — checked in that order by the route handler. Setting NEXTAUTH_SECRET therefore covers the route handler, getServerSession, getToken and withAuth without repeating the value.",
+      "avoid": "Deploying with no secret and no NEXTAUTH_SECRET, expecting the development fallback to work",
+      "prefer": "Set NEXTAUTH_SECRET in the deployment environment (or pass secret in the options object)",
+      "checklist": [
+        "Set NEXTAUTH_SECRET in every production environment",
+        "Confirm the middleware and getToken see the same secret",
+        "Remember options.jwt.secret is only a fallback for the route handler"
+      ],
+      "exampleLang": "bash",
+      "example": "# production environment\nNEXTAUTH_SECRET=the-same-value-on-every-instance\nNEXTAUTH_URL=https://app.example.com",
+      "source": "https://next-auth.js.org/configuration/options",
+      "sources": [
+        "https://next-auth.js.org/errors",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-007",
+      "topic": "configuration-and-secret",
+      "severity": "must",
+      "title": "Set NEXTAUTH_URL to the canonical deployment origin",
+      "appliesTo": "Self-hosted deployments",
+      "when": "Running behind a proxy, on a custom domain, or outside Vercel",
+      "guidance": "NEXTAUTH_URL is the canonical URL of the site and is what OAuth callbacks, cookie settings and the middleware's own path parsing derive from. The middleware reads process.env.NEXTAUTH_URL to compute the auth path, so an unset or wrong value changes which requests it treats as already-authenticated. On platforms that inject their own URL variable the value can be inferred, but a self-hosted deployment behind a reverse proxy must set it explicitly and forward the original host.",
+      "avoid": "Leaving NEXTAUTH_URL unset on a proxy deployment, or pointing it at localhost in production",
+      "prefer": "NEXTAUTH_URL=https://app.example.com plus forwarded host/proto headers from the proxy",
+      "checklist": [
+        "Set NEXTAUTH_URL to the public origin, including the scheme",
+        "Register the same origin on every OAuth provider's redirect URI list",
+        "Forward X-Forwarded-Host and X-Forwarded-Proto from the reverse proxy"
+      ],
+      "exampleLang": "bash",
+      "example": "NEXTAUTH_URL=https://app.example.com\n\n# the OAuth callback URLs then resolve to\n# https://app.example.com/api/auth/callback/<provider>",
+      "source": "https://next-auth.js.org/configuration/options",
+      "sources": [
+        "https://next-auth.js.org/deployment",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155",
+        "https://next-auth.js.org/configuration/initialization"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-008",
+      "topic": "configuration-and-secret",
+      "severity": "should",
+      "title": "Understand which environment variables next-auth reads implicitly",
+      "appliesTo": "next-auth 4 runtime configuration",
+      "when": "Auditing where configuration actually comes from",
+      "guidance": "Several values are read straight from the environment rather than the options object: NEXTAUTH_SECRET (and the AUTH_SECRET alias) for the secret, NEXTAUTH_URL for the canonical origin, VERCEL for the secure-cookie default, and the per-provider variables such as GITHUB_ID/GITHUB_SECRET or GOOGLE_ID/GOOGLE_SECRET that provider factories pick up when you omit the explicit options. Implicit lookups are convenient but hide configuration; when a value differs per environment, pass it explicitly so the options object is the single source of truth.",
+      "avoid": "Assuming a provider is misconfigured when it is actually reading a stale GITHUB_ID from the environment",
+      "prefer": "Pass clientId/clientSecret explicitly from typed env accessors, or document the env vars you rely on",
+      "checklist": [
+        "List every env variable next-auth reads in the project README",
+        "Prefer explicit clientId/clientSecret over provider env inference in multi-tenant setups",
+        "Keep NEXTAUTH_URL and NEXTAUTH_SECRET identical across instances"
+      ],
+      "exampleLang": "ts",
+      "example": "import GitHubProvider from \"next-auth/providers/github\"\n\n// implicit: GitHubProvider() reads GITHUB_ID / GITHUB_SECRET from the environment\n// explicit: pass the values so the options object is the source of truth\nGitHubProvider({\n  clientId: process.env.GITHUB_ID!,\n  clientSecret: process.env.GITHUB_SECRET!,\n})",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-009",
+      "topic": "configuration-and-secret",
+      "severity": "should",
+      "title": "Turn on debug logging to diagnose configuration errors, and off again afterwards",
+      "appliesTo": "All environments",
+      "when": "Sessions are missing, callbacks redirect to the error page, or NO_SECRET is logged",
+      "guidance": "The options object accepts debug: true, which routes the internal logger through console with the verbose OAuth and JWT detail the errors page references. Configuration problems usually surface as the generic 'There is a problem with the server configuration' 500 response, which is deliberate: the real cause is written to the server log. Enable debug while diagnosing, read the log, then turn it off — debug output includes token and provider detail you do not want in production logs.",
+      "avoid": "Debugging configuration failures from the browser response alone",
+      "prefer": "debug: process.env.NODE_ENV !== 'production' while investigating, then remove it",
+      "checklist": [
+        "Set debug: true temporarily to reproduce",
+        "Read the server log for the real configuration error",
+        "Turn debug off before shipping"
+      ],
+      "exampleLang": "ts",
+      "example": "export default NextAuth({\n  debug: process.env.NODE_ENV !== \"production\",\n  logger: {\n    error(code, metadata) { console.error(code, metadata) },\n    warn(code) { console.warn(code) },\n    debug(code, metadata) { console.debug(code, metadata) },\n  },\n  providers: [...],\n})",
+      "source": "https://next-auth.js.org/errors",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/faq"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-010",
+      "topic": "configuration-and-secret",
+      "severity": "should",
+      "title": "Configure custom pages through the pages option and keep them out of the auth path",
+      "appliesTo": "Custom sign-in, sign-out, error and new-user screens",
+      "when": "Replacing the built-in NextAuth screens",
+      "guidance": "The pages option maps signIn, signOut, error, verifyRequest and newUser onto your own routes. Two rules matter: the custom error page must not itself require authentication — the core logs AUTH_ON_ERROR_PAGE_ERROR when the configured error page redirects back into auth — and the pages must be reachable while signed out. The redirect callback still governs where users land after sign-in, so keep the two consistent.",
+      "avoid": "Pointing pages.error at a route that requires a session, or at /api/auth/error",
+      "prefer": "pages: { signIn: '/login', error: '/auth/error' } with both routes public",
+      "checklist": [
+        "Set pages.signIn / pages.error to your own public routes",
+        "Keep the error page free of auth guards",
+        "Leave the auth path (/api/auth/*) itself untouched"
+      ],
+      "exampleLang": "ts",
+      "example": "export default NextAuth({\n  pages: {\n    signIn: \"/login\",\n    signOut: \"/logout\",\n    error: \"/auth/error\",     // must stay reachable while signed out\n    newUser: \"/welcome\",\n  },\n  providers: [...],\n})",
+      "source": "https://next-auth.js.org/configuration/pages",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/index.ts#L100-L140",
+        "https://next-auth.js.org/configuration/options"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-011",
+      "topic": "providers-and-oauth",
+      "severity": "must",
+      "title": "Never commit OAuth client secrets — read them from the environment",
+      "appliesTo": "Every OAuth provider",
+      "when": "Configuring a provider factory",
+      "guidance": "Provider factories take clientId and clientSecret. Hard-coding a secret puts a credential in source control and in the built bundle for client-visible code paths. Read both from environment variables, set them per deployment environment, and register the exact redirect URI https://<your-host>/api/auth/callback/<provider> with the provider. The same applies to provider-specific secrets such as Apple's private key or Azure AD's tenant secret.",
+      "avoid": "GitHubProvider({ clientId: 'Iv1.abc', clientSecret: 'ghp_...' }) committed to git",
+      "prefer": "GitHubProvider({ clientId: process.env.GITHUB_ID!, clientSecret: process.env.GITHUB_SECRET! })",
+      "checklist": [
+        "Read clientId and clientSecret from environment variables",
+        "Register the exact /api/auth/callback/<provider> redirect URI",
+        "Rotate the secret if it ever reached the repository"
+      ],
+      "exampleLang": "ts",
+      "example": "import GitHubProvider from \"next-auth/providers/github\"\nimport GoogleProvider from \"next-auth/providers/google\"\n\nproviders: [\n  GitHubProvider({\n    clientId: process.env.GITHUB_ID!,\n    clientSecret: process.env.GITHUB_SECRET!,\n  }),\n  GoogleProvider({\n    clientId: process.env.GOOGLE_ID!,\n    clientSecret: process.env.GOOGLE_SECRET!,\n  }),\n]",
+      "source": "https://next-auth.js.org/configuration/providers/oauth",
+      "sources": [
+        "https://next-auth.js.org/providers/github",
+        "https://next-auth.js.org/providers/google",
+        "https://next-auth.js.org/security"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-012",
+      "topic": "providers-and-oauth",
+      "severity": "should",
+      "title": "Decide allowDangerousEmailAccountLinking deliberately",
+      "appliesTo": "OAuth providers combined with email sign-in",
+      "when": "The same address can arrive from more than one provider",
+      "guidance": "By default next-auth refuses to link a new OAuth account to an existing user with the same email, and logs OAuthAccountNotLinked so the user can sign in with the provider they originally used. Setting allowDangerousEmailAccountLinking: true on a provider lifts that guard: the account is linked purely on the email address the provider asserts. That is only safe for providers you trust to verify email ownership; enabling it globally is an account-takeover vector.",
+      "avoid": "allowDangerousEmailAccountLinking: true copied onto every provider",
+      "prefer": "Leave the default and let the user link accounts, or enable it only for providers that verify email",
+      "checklist": [
+        "Leave the default unless the provider is trusted to verify email",
+        "Show a helpful message for the OAuthAccountNotLinked error",
+        "Never enable it for a provider that accepts unverified email addresses"
+      ],
+      "exampleLang": "ts",
+      "example": "GitHubProvider({\n  clientId: process.env.GITHUB_ID!,\n  clientSecret: process.env.GITHUB_SECRET!,\n  // only enable when the provider is trusted to verify email ownership\n  allowDangerousEmailAccountLinking: false,\n})",
+      "source": "https://next-auth.js.org/providers/github",
+      "sources": [
+        "https://next-auth.js.org/providers/credentials",
+        "https://next-auth.js.org/security",
+        "https://next-auth.js.org/errors"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-013",
+      "topic": "providers-and-oauth",
+      "severity": "should",
+      "title": "Handle the Credentials provider's constraints: no persistence, JWT sessions only",
+      "appliesTo": "CredentialsProvider",
+      "when": "Adding username/password sign-in",
+      "guidance": "The Credentials documentation is explicit: users authenticated with the Credentials provider are not persisted in the database, and the provider can only be used if JSON Web Tokens are enabled for sessions. authorize() receives the submitted credentials and must return a user object (or null to reject); throwing rejects the sign-in with an error the user sees. Because nothing is persisted, a database adapter plus session.strategy 'database' is incompatible with credentials sign-in — the session cookie has no database row to point at.",
+      "avoid": "CredentialsProvider with an adapter and session.strategy: 'database'",
+      "prefer": "CredentialsProvider plus session: { strategy: 'jwt' }, with authorize() returning a user object or throwing",
+      "checklist": [
+        "Hash and verify passwords inside authorize(), never store plaintext",
+        "Return null for unknown users and throw for invalid credentials",
+        "Force session: { strategy: 'jwt' } when credentials are enabled"
+      ],
+      "exampleLang": "ts",
+      "example": "import CredentialsProvider from \"next-auth/providers/credentials\"\nimport { verifyPassword } from \"@/lib/passwords\"\n\nCredentialsProvider({\n  name: \"Credentials\",\n  credentials: { email: { type: \"email\" }, password: { type: \"password\" } },\n  async authorize(credentials) {\n    const user = await db.user.findUnique({ where: { email: credentials?.email } })\n    if (!user) return null\n    if (!(await verifyPassword(credentials!.password, user.hash))) {\n      throw new Error(\"Invalid email or password\")\n    }\n    return { id: user.id, email: user.email, name: user.name }\n  },\n})\n\nsession: { strategy: \"jwt\" }",
+      "source": "https://next-auth.js.org/configuration/providers/credentials",
+      "sources": [
+        "https://next-auth.js.org/providers/credentials",
+        "https://next-auth.js.org/configuration/options",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/init.ts#L47-L96"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-014",
+      "topic": "providers-and-oauth",
+      "severity": "must",
+      "title": "The Email provider requires a database adapter and an SMTP transport",
+      "appliesTo": "EmailProvider (magic links)",
+      "when": "Adding passwordless email sign-in",
+      "guidance": "The Email provider sends magic links through nodemailer and stores the verification token in the database; the documentation states that the email provider requires a database and cannot be used without one. Provide server (an SMTP connection string or object), from, and an adapter. maxAge controls how long a link stays valid and defaults to 24 hours. In production, also use a transactional provider: shared-IP SMTP relays get rate limited and refused.",
+      "avoid": "EmailProvider with no adapter, or with no server/from configuration",
+      "prefer": "EmailProvider({ server: process.env.EMAIL_SERVER, from: process.env.EMAIL_FROM }) plus an adapter",
+      "checklist": [
+        "Install nodemailer and configure server and from",
+        "Configure a database adapter, since magic links need a VerificationToken table",
+        "Set maxAge deliberately for your link policy"
+      ],
+      "exampleLang": "ts",
+      "example": "import EmailProvider from \"next-auth/providers/email\"\nimport { PrismaAdapter } from \"@next-auth/prisma-adapter\"\n\nexport default NextAuth({\n  adapter: PrismaAdapter(prisma),\n  providers: [\n    EmailProvider({\n      server: process.env.EMAIL_SERVER,\n      from: process.env.EMAIL_FROM,\n      maxAge: 24 * 60 * 60, // 24 hours\n    }),\n  ],\n})",
+      "source": "https://next-auth.js.org/configuration/providers/email",
+      "sources": [
+        "https://next-auth.js.org/providers/email",
+        "https://next-auth.js.org/adapters",
+        "https://next-auth.js.org/configuration/databases"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-015",
+      "topic": "providers-and-oauth",
+      "severity": "info",
+      "title": "Each provider is a factory call with its own required options",
+      "appliesTo": "All built-in providers under next-auth/providers/*",
+      "when": "Adding a new social or enterprise provider",
+      "guidance": "Every built-in provider is a default export of its own subpath (next-auth/providers/github, .../google, .../apple, .../azure-ad). Apple requires a clientId, a teamId, a privateKey (the PEM content, newlines preserved) and a keyId; Azure AD accepts tenantId and, for multi-tenant apps, an issuer; Google and GitHub need clientId and clientSecret. Read the provider's page for the exact option set before wiring it, because the type errors surface only at build time and a wrong option is a silent misconfiguration.",
+      "avoid": "Assuming every provider takes only clientId and clientSecret",
+      "prefer": "Read the provider-specific options page and pass every required field from the environment",
+      "checklist": [
+        "Import each provider from its own next-auth/providers/* subpath",
+        "Fill the provider-specific required options (teamId/keyId/privateKey for Apple, tenantId for Azure AD)",
+        "Register the matching redirect URI per provider"
+      ],
+      "exampleLang": "ts",
+      "example": "import AppleProvider from \"next-auth/providers/apple\"\nimport AzureADProvider from \"next-auth/providers/azure-ad\"\n\nproviders: [\n  AppleProvider({\n    clientId: process.env.APPLE_ID!,\n    clientSecret: process.env.APPLE_PRIVATE_KEY!.replace(/\\\\n/g, \"\\n\"),\n    // Apple also needs teamId, keyId and privateKey in its clientSecret JWT flow\n  }),\n  AzureADProvider({\n    clientId: process.env.AZURE_AD_CLIENT_ID!,\n    clientSecret: process.env.AZURE_AD_CLIENT_SECRET!,\n    tenantId: process.env.AZURE_AD_TENANT_ID!,\n  }),\n]",
+      "source": "https://next-auth.js.org/providers/apple",
+      "sources": [
+        "https://next-auth.js.org/providers/azure-ad",
+        "https://next-auth.js.org/configuration/providers/oauth"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-016",
+      "topic": "sessions-and-jwt",
+      "severity": "must",
+      "title": "Know the session strategy default: jwt without an adapter, database with one",
+      "appliesTo": "session.strategy",
+      "when": "Choosing how the session is stored",
+      "guidance": "init() sets strategy to 'database' when an adapter is configured and 'jwt' otherwise, then spreads your session options over that default. JWT sessions are an encrypted JWE stored in the session cookie and are the default when no adapter exists; database sessions store only a sessionToken in the cookie and look the session up in the database. updateAge is ignored under the JWT strategy, so tuning it there has no effect. State the strategy explicitly whenever an adapter is present so the behaviour is not a side effect of adding the adapter.",
+      "avoid": "Adding an adapter and being surprised that sessions moved to the database strategy",
+      "prefer": "session: { strategy: 'jwt' } or { strategy: 'database' } written out once, next to the adapter",
+      "checklist": [
+        "Decide jwt vs database before choosing an adapter",
+        "Write session.strategy explicitly when an adapter is configured",
+        "Do not tune updateAge for JWT sessions — it is ignored"
+      ],
+      "exampleLang": "ts",
+      "example": "// no adapter + explicit jwt: stateless, cookie holds an encrypted JWE\nsession: { strategy: \"jwt\", maxAge: 30 * 24 * 60 * 60 }\n\n// adapter + explicit database: cookie holds only a sessionToken\nadapter: PrismaAdapter(prisma),\nsession: { strategy: \"database\", maxAge: 30 * 24 * 60 * 60, updateAge: 24 * 60 * 60 }",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/init.ts#L47-L96",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/faq",
+        "https://next-auth.js.org/configuration/databases"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-017",
+      "topic": "sessions-and-jwt",
+      "severity": "must",
+      "title": "Await getServerSession() — it is asynchronous and returns a promise",
+      "appliesTo": "Server Components, Route Handlers, getServerSideProps and API routes",
+      "when": "Reading the session on the server",
+      "guidance": "getServerSession is declared as an async function returning Promise<R | null>; without await you get a promise, so `session?.user` is undefined and every protected branch silently reads as signed out. It takes either (req, res, options) in the Pages Router / API routes or just (options) inside React Server Components, where it reads headers() and cookies() from next/headers itself. When the internal handler answers with a non-200 it throws the body message, so wrap calls where a stale or tampered cookie is expected.",
+      "avoid": "const session = getServerSession(authOptions); if (session?.user) { ... }",
+      "prefer": "const session = await getServerSession(authOptions); if (!session) redirect('/login')",
+      "checklist": [
+        "Always await getServerSession()",
+        "Use the (options) form in Server Components and (req, res, options) in API routes",
+        "Treat a null result as signed out, and handle the thrown error path"
+      ],
+      "exampleLang": "ts",
+      "example": "import { getServerSession } from \"next-auth\"\nimport { authOptions } from \"@/authOptions\"\n\n// React Server Component / Route Handler\nconst session = await getServerSession(authOptions)\nif (!session?.user) return new Response(\"Unauthorized\", { status: 401 })\n\n// API route (req, res) form\nconst session2 = await getServerSession(req, res, authOptions)",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L166-L231",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://next-auth.js.org/tutorials/securing-pages-and-api-routes",
+        "https://next-auth.js.org/getting-started/typescript"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-018",
+      "topic": "sessions-and-jwt",
+      "severity": "should",
+      "title": "Use getToken() from next-auth/jwt in middleware and API routes, and always pass req",
+      "appliesTo": "next-auth/jwt getToken",
+      "when": "Verifying the session JWT outside getServerSession",
+      "guidance": "getToken reads the session JWT from the cookie (or from an Authorization: Bearer header) and decrypts it. The implementation starts with `if (!req) throw new Error('Must pass `req` to JWT getToken()')`, and the options reference lists req as required — so getToken({}) is an immediate, unconditional throw. The secret defaults to NEXTAUTH_SECRET (or AUTH_SECRET); if you configured the secret only through a custom jwt decode, pass it explicitly. getToken is async: an un-awaited call returns a promise that is always truthy, which silently disables the auth check it was guarding.",
+      "avoid": "getToken({}) or a bare getToken({ req }) statement whose promise is discarded",
+      "prefer": "const token = await getToken({ req, secret }) and branch on token being non-null",
+      "checklist": [
+        "Always pass req to getToken()",
+        "await the call and check the resolved token, not the promise",
+        "Pass the same secret that NextAuth uses, or rely on NEXTAUTH_SECRET"
+      ],
+      "exampleLang": "ts",
+      "example": "import { getToken } from \"next-auth/jwt\"\n\nexport default async function handler(req, res) {\n  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET })\n  if (!token) return res.status(401).json({ error: \"Unauthorized\" })\n  res.json({ sub: token.sub })\n}",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L64-L120",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/tutorials/securing-pages-and-api-routes",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L41-L63"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-019",
+      "topic": "sessions-and-jwt",
+      "severity": "should",
+      "title": "Pass jwt.encode/decode parameters explicitly and mirror a custom decode in the middleware",
+      "appliesTo": "Custom JWT encode/decode",
+      "when": "You override jwt.encode / jwt.decode",
+      "guidance": "The jwt option lets you replace the default A256GCM JWE encoding with your own encrypt/decrypt pair, receiving { token, secret, maxAge } and { token, secret } respectively. The middleware reads the token itself, so withAuth({ jwt: { decode } }) must be given the same custom decode — the option's own documentation says exactly that. A mismatch shows up as a middleware that always sees a null token while getServerSession works perfectly.",
+      "avoid": "Custom jwt.decode in the NextAuth options with a default decode in the middleware",
+      "prefer": "withAuth({ jwt: { decode: customDecode }, secret: process.env.NEXTAUTH_SECRET })",
+      "checklist": [
+        "Implement both encode and decode when overriding either",
+        "Pass the same decode to withAuth() in the middleware",
+        "Keep the secret resolution identical on both sides"
+      ],
+      "exampleLang": "ts",
+      "example": "// authOptions\njwt: {\n  async encode(params) { return encrypt(params.token, params.secret) },\n  async decode(params) { return decrypt(params.token, params.secret) },\n}\n\n// middleware.ts\nexport default withAuth({ jwt: { decode: decryptForMiddleware } })",
+      "source": "https://next-auth.js.org/configuration/options",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155",
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-020",
+      "topic": "sessions-and-jwt",
+      "severity": "should",
+      "title": "Do not rely on the development default secret — it changes with the options object",
+      "appliesTo": "Development and staging",
+      "when": "No explicit secret is configured",
+      "guidance": "When neither a secret option nor NEXTAUTH_SECRET/AUTH_SECRET is present, createSecret() falls back to a SHA-256 hash of the resolved URL and the whole options object. Any change to the options — a new provider, a tweaked callback — changes that hash, so previously issued JWTs stop decrypting and users appear signed out. The options reference calls this out and warns the default may become mandatory even in development. Set an explicit secret everywhere.",
+      "avoid": "Relying on the derived development secret across restarts or config changes",
+      "prefer": "NEXTAUTH_SECRET set once and reused in every environment",
+      "checklist": [
+        "Set an explicit secret in development too",
+        "Expect every issued session to be invalidated when the secret changes",
+        "Never derive the secret from the options object in production"
+      ],
+      "exampleLang": "ts",
+      "example": "// resolved secret order: options.secret -> options.jwt.secret -> NEXTAUTH_SECRET -> AUTH_SECRET\n// and, when none is set, a SHA-256 hash of { url, ...authOptions }\nexport default NextAuth({\n  secret: process.env.NEXTAUTH_SECRET,   // deterministic everywhere\n  providers: [...],\n})",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/lib/utils.ts#L26-L44",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/index.ts#L114-L163"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-021",
+      "topic": "callbacks-and-types",
+      "severity": "must",
+      "title": "Only jwt() sees the raw token — session() sees the database session, pick the right callback",
+      "appliesTo": "callbacks.jwt / callbacks.session",
+      "when": "Adding fields to the session",
+      "guidance": "With the JWT strategy the flow is jwt({ token, user }) to build/extend the token, then session({ session, token }) to project it onto the session object returned to the client. With the database strategy there is no token step: session({ session, user }) receives the database user. Using session({ session, token }) with an adapter yields an undefined token, and using session({ session, user }) with JWT yields an undefined user — the callback signature must match the strategy you actually run.",
+      "avoid": "session({ session, token }) while session.strategy is 'database', or vice versa",
+      "prefer": "jwt + session({ session, token }) for jwt; session({ session, user }) for database",
+      "checklist": [
+        "Match the session callback signature to the configured strategy",
+        "Put token enrichment in callbacks.jwt, not in callbacks.session",
+        "Only project non-sensitive fields onto the client session"
+      ],
+      "exampleLang": "ts",
+      "example": "callbacks: {\n  async jwt({ token, user }) {\n    if (user) token.role = (user as any).role\n    return token\n  },\n  async session({ session, token }) {\n    if (session.user) session.user.role = token.role as string\n    return session\n  },\n},\nsession: { strategy: \"jwt\" }",
+      "source": "https://next-auth.js.org/configuration/callbacks",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/getting-started/typescript",
+        "https://next-auth.js.org/faq"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-022",
+      "topic": "callbacks-and-types",
+      "severity": "must",
+      "title": "Never put secrets in the session — it is serialized to the client",
+      "appliesTo": "callbacks.session",
+      "when": "Projecting token or user data onto the session object",
+      "guidance": "The object returned from callbacks.session is what GET /api/auth/session sends to the browser and what useSession exposes. Anything on it is public. Add only what the UI needs — id, name, email, image, a role or an org id — and keep database ids, provider access tokens, refresh tokens and internal flags on the server. Provider account tokens belong in callbacks.jwt if you must keep them, and even then they are inside the encrypted JWT, not the session payload.",
+      "avoid": "session.user.accessToken = account.access_token in the session callback",
+      "prefer": "Expose a whitelist of fields from the token, and keep provider tokens server-side",
+      "checklist": [
+        "Whitelist the fields you assign to session.user",
+        "Keep access_token / refresh_token out of the session object",
+        "Fetch server-only data with getServerSession, not through the client session"
+      ],
+      "exampleLang": "ts",
+      "example": "async session({ session, token }) {\n  // whitelist: only what the UI needs reaches the browser\n  if (session.user) {\n    session.user.id = token.sub as string\n    session.user.role = token.role as string\n  }\n  return session\n}",
+      "source": "https://next-auth.js.org/configuration/callbacks",
+      "sources": [
+        "https://next-auth.js.org/getting-started/client",
+        "https://next-auth.js.org/tutorials/securing-pages-and-api-routes",
+        "https://next-auth.js.org/getting-started/typescript"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-023",
+      "topic": "callbacks-and-types",
+      "severity": "should",
+      "title": "Augment the Session, User and JWT types so the added fields are type-safe",
+      "appliesTo": "TypeScript projects",
+      "when": "You add fields in callbacks.jwt / callbacks.session",
+      "guidance": "next-auth ships the module augmentation pattern: declare module 'next-auth' for Session and User, and declare module 'next-auth/jwt' for JWT, so the fields you assign in the callbacks type-check instead of needing casts. Without the augmentation the casts spread through the codebase and a renamed field is only caught at runtime. The same pattern with next-auth/adapters covers custom adapter models.",
+      "avoid": "(session.user as any).role = token.role and casts scattered across components",
+      "prefer": "declare module 'next-auth' { interface Session { user: { id: string; role: string } & DefaultSession['user'] } }",
+      "checklist": [
+        "Declare the augmented Session interface with a DefaultSession intersection",
+        "Declare the augmented JWT interface in next-auth/jwt",
+        "Keep the declaration file inside the tsconfig include path"
+      ],
+      "exampleLang": "ts",
+      "example": "import type { DefaultSession } from \"next-auth\"\n\ndeclare module \"next-auth\" {\n  interface Session {\n    user: { id: string; role: string } & DefaultSession[\"user\"]\n  }\n}\n\ndeclare module \"next-auth/jwt\" {\n  interface JWT {\n    role: string\n  }\n}",
+      "source": "https://next-auth.js.org/getting-started/typescript",
+      "sources": [
+        "https://next-auth.js.org/configuration/callbacks"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-024",
+      "topic": "callbacks-and-types",
+      "severity": "should",
+      "title": "Use the signIn callback for allow/deny decisions and the redirect callback for landing pages",
+      "appliesTo": "callbacks.signIn / callbacks.redirect",
+      "when": "Restricting who may sign in, or controlling post-sign-in navigation",
+      "guidance": "callbacks.signIn runs before a session is issued and returning false blocks the sign-in with AccessDenied; return a string to redirect somewhere specific. callbacks.redirect controls where the user lands after sign-in, sign-out and on errors — the default only allows same-origin URLs, and a custom implementation that returns an arbitrary baseUrl reintroduces open-redirect risk. Keep authorization-after-sign-in out of these callbacks: they run on the auth request only, not on every subsequent request.",
+      "avoid": "An unrestricted redirect callback that echoes baseUrl, or role checks inside signIn only",
+      "prefer": "signIn returns false or a redirect; redirect validates the URL is same-origin",
+      "checklist": [
+        "Use signIn for allow/deny and return false rather than throwing",
+        "Validate that the redirect target is same-origin",
+        "Re-check authorization on each protected request, not only at sign-in"
+      ],
+      "exampleLang": "ts",
+      "example": "callbacks: {\n  async signIn({ user }) {\n    if (await isBlocked(user.email!)) return false   // -> AccessDenied\n    return true\n  },\n  async redirect({ url, baseUrl }) {\n    if (url.startsWith(\"/\")) return `${baseUrl}${url}`\n    if (new URL(url).origin === baseUrl) return url\n    return baseUrl\n  },\n}",
+      "source": "https://next-auth.js.org/configuration/callbacks",
+      "sources": [
+        "https://next-auth.js.org/security",
+        "https://next-auth.js.org/configuration/pages",
+        "https://next-auth.js.org/errors"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-025",
+      "topic": "callbacks-and-types",
+      "severity": "info",
+      "title": "Use the events hooks for lifecycle side effects, not for gating sign-in",
+      "appliesTo": "events.signIn / signOut / createUser / linkAccount / session",
+      "when": "Logging, auditing or provisioning on user lifecycle changes",
+      "guidance": "The events object receives fire-and-forget notifications — signIn, signOut, createUser, updateUser, linkAccount, session — after the corresponding action has already happened. They cannot block or alter the outcome; use callbacks.signIn for that. They are the right place for audit logging and for provisioning side effects that must not fail the sign-in flow, so keep them fast and swallow or log their own errors rather than letting them reject.",
+      "avoid": "Trying to reject a sign-in from an events handler",
+      "prefer": "Audit logging in events, allow/deny in callbacks.signIn",
+      "checklist": [
+        "Put audit logging and provisioning in events",
+        "Never rely on events for authorization decisions",
+        "Keep the handlers non-blocking and error-tolerant"
+      ],
+      "exampleLang": "ts",
+      "example": "events: {\n  async signIn({ user, account, isNewUser }) {\n    await audit.log(\"signin\", { userId: user.id, provider: account?.provider, isNewUser })\n  },\n  async signOut({ token }) {\n    await audit.log(\"signout\", { userId: token?.sub })\n  },\n}",
+      "source": "https://next-auth.js.org/configuration/callbacks",
+      "sources": [
+        "https://next-auth.js.org/configuration/options"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-026",
+      "topic": "middleware-and-protection",
+      "severity": "must",
+      "title": "Protect each resource on the server — middleware is not the authorization boundary",
+      "appliesTo": "Server Components, API routes and Route Handlers",
+      "when": "Deciding where to enforce authentication",
+      "guidance": "withAuth guards routes by pathname matching in the middleware, which is easy to get wrong and only covers the requests the matcher sees. The securing-pages tutorial puts the real check in getServerSession (or getToken) inside each page, API route or Server Component that touches protected data. Middleware is the right place to redirect anonymous traffic for UX, but it must not be the only gate: an API route that never checks the session is reachable directly.",
+      "avoid": "A middleware matcher as the only authentication check in the application",
+      "prefer": "getServerSession(authOptions) inside every API route and protected Server Component, with middleware as a convenience",
+      "checklist": [
+        "Check the session inside every API route and protected page",
+        "Keep the middleware matcher as a redirect optimization only",
+        "Re-check authorization for each resource, not only for the page"
+      ],
+      "exampleLang": "ts",
+      "example": "// middleware.ts — convenience redirect for page requests\nexport { default } from \"next-auth/middleware\"\nexport const config = { matcher: [\"/dashboard/:path*\"] }\n\n// app/api/invoices/route.ts — the actual enforcement\nimport { getServerSession } from \"next-auth\"\nimport { authOptions } from \"@/authOptions\"\n\nexport async function GET() {\n  const session = await getServerSession(authOptions)\n  if (!session) return new Response(\"Unauthorized\", { status: 401 })\n  return Response.json(await listInvoices(session.user.id))\n}",
+      "source": "https://next-auth.js.org/tutorials/securing-pages-and-api-routes",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L191-L243",
+        "https://next-auth.js.org/security"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-027",
+      "topic": "middleware-and-protection",
+      "severity": "must",
+      "title": "withAuth in the middleware requires the secret and only supports the jwt strategy",
+      "appliesTo": "next-auth/middleware",
+      "when": "Adding withAuth to middleware.ts",
+      "guidance": "The middleware documentation states that it only supports the jwt session strategy — there is no database lookup at the Edge — and the implementation reads options.secret, falling back to NEXTAUTH_SECRET/AUTH_SECRET. If no secret resolves, it logs [next-auth][error][NO_SECRET] and redirects to the error page instead of authenticating, which looks like a broken login rather than a configuration error. If your application uses database sessions, do not put the session check in the middleware at all.",
+      "avoid": "withAuth on a database-session application, or with a secret only present in the NextAuth options",
+      "prefer": "withAuth({ secret: process.env.NEXTAUTH_SECRET, callbacks: { authorized } }) with session.strategy: 'jwt'",
+      "checklist": [
+        "Confirm session.strategy is jwt before using withAuth",
+        "Set NEXTAUTH_SECRET in the Edge/Node environment the middleware runs in",
+        "Handle the NO_SECRET log line as a configuration bug"
+      ],
+      "exampleLang": "ts",
+      "example": "// middleware.ts\nimport { withAuth } from \"next-auth/middleware\"\n\nexport default withAuth({\n  secret: process.env.NEXTAUTH_SECRET,\n  callbacks: {\n    authorized: ({ token }) => Boolean(token),\n  },\n})\n\nexport const config = { matcher: [\"/dashboard/:path*\", \"/admin/:path*\"] }",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://next-auth.js.org/configuration/options",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L191-L243"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-028",
+      "topic": "middleware-and-protection",
+      "severity": "should",
+      "title": "Customize the authorization decision with callbacks.authorized, not with path lists",
+      "appliesTo": "withAuth({ callbacks: { authorized } })",
+      "when": "Some signed-in users should not reach a protected route",
+      "guidance": "withAuth's default decision is 'a valid token means authorized'. callbacks.authorized({ token, req }) receives the decoded token and the request and can return false to redirect to sign-in instead of continuing. This is a UX gate: the token payload is what you projected into the JWT, so role checks here are only as fresh as the token. Keep the authoritative role check on the server; use authorized to keep obviously unauthorized users out of the page shell.",
+      "avoid": "Long lists of publicPaths or regex matchers encoding authorization rules",
+      "prefer": "callbacks: { authorized: ({ token }) => token?.role === 'admin' } plus a server-side check",
+      "checklist": [
+        "Return false for users who should not reach the route",
+        "Remember the check reads the token, which may be stale",
+        "Keep the server-side authorization check as the source of truth"
+      ],
+      "exampleLang": "ts",
+      "example": "import { withAuth } from \"next-auth/middleware\"\n\nexport default withAuth({\n  callbacks: {\n    authorized: ({ token }) => token?.role === \"admin\",\n  },\n})\n\n// still re-check on the server\nconst session = await getServerSession(authOptions)\nif (session?.user.role !== \"admin\") return new Response(\"Forbidden\", { status: 403 })",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L191-L243",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://next-auth.js.org/configuration/callbacks",
+        "https://next-auth.js.org/tutorials/securing-pages-and-api-routes"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-029",
+      "topic": "middleware-and-protection",
+      "severity": "should",
+      "title": "Scope the middleware matcher narrowly and remember /api/auth must stay reachable",
+      "appliesTo": "export const config = { matcher: [...] }",
+      "when": "Configuring which requests the middleware runs on",
+      "guidance": "The middleware handler explicitly skips requests whose path starts with the auth path, the sign-in and error pages, /_next and /favicon.ico — that guard exists to avoid redirect loops. Restricting the matcher to the protected subtree keeps the middleware off public pages and static assets, reduces Edge invocations, and avoids accidentally intercepting /api/auth/* which must answer the sign-in flow for anonymous users. List the protected paths explicitly instead of matching everything.",
+      "avoid": "matcher: ['/((?!api/auth).*)'] style catch-alls that run auth logic on public pages and assets",
+      "prefer": "matcher: ['/dashboard/:path*', '/admin/:path*']",
+      "checklist": [
+        "List the protected subtrees in the matcher",
+        "Never match /api/auth/*",
+        "Exclude static assets and Next.js internals"
+      ],
+      "exampleLang": "ts",
+      "example": "export const config = {\n  matcher: [\"/dashboard/:path*\", \"/admin/:path*\", \"/account/:path*\"],\n}\n// /api/auth/*, /login, /auth/error, /_next/* and /favicon.ico stay untouched",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://next-auth.js.org/configuration/pages"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-030",
+      "topic": "middleware-and-protection",
+      "severity": "should",
+      "title": "Wrap the middleware to attach nextauth.token to the request, and use the (req) form sparingly",
+      "appliesTo": "withAuth(middleware, options)",
+      "when": "The middleware needs the decoded token plus custom logic",
+      "guidance": "withAuth accepts a middleware function plus options, in which case it runs the auth check first and then calls your middleware with request.nextauth.token populated, only for authorized requests. The four call shapes are distinguished at runtime by whether the first argument is a Request, a function or an options object, so pass them in the documented order. A thrown error inside your wrapper surfaces as a 500 from the middleware, so keep it defensive.",
+      "avoid": "Re-implementing the token check inside your own middleware to get at the token",
+      "prefer": "export default withAuth(function middleware(req) { /* req.nextauth.token */ }, { callbacks: { authorized } })",
+      "checklist": [
+        "Use the (middleware, options) overload to read req.nextauth.token",
+        "Keep the wrapper free of throwing paths",
+        "Remember it only runs for requests the auth check allowed"
+      ],
+      "exampleLang": "ts",
+      "example": "import { withAuth } from \"next-auth/middleware\"\n\nexport default withAuth(\n  function middleware(req) {\n    // req.nextauth.token is the decoded JWT for authorized requests\n    if (!req.nextauth.token?.role && req.nextUrl.pathname.startsWith(\"/admin\")) {\n      return NextResponse.redirect(new URL(\"/\", req.url))\n    }\n  },\n  { callbacks: { authorized: ({ token }) => !!token } },\n)",
+      "source": "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L191-L243",
+      "sources": [
+        "https://next-auth.js.org/configuration/nextjs",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/next/middleware.ts#L99-L155"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-031",
+      "topic": "adapters-and-database",
+      "severity": "must",
+      "title": "An adapter implies the database session strategy and a complete model set",
+      "appliesTo": "Database adapters",
+      "when": "Adding persistence for users, accounts, sessions or verification tokens",
+      "guidance": "The Adapter contract has four models: User, Account, Session and VerificationToken. Adapters that only implement the user/account side still need the Session model if you run the database strategy, and the VerificationToken model is what the Email provider stores magic links in. Because init() switches the default strategy to 'database' as soon as an adapter is present, wiring an adapter without the session methods fails at the first session read rather than at build time.",
+      "avoid": "Passing an adapter while session.strategy stays at its implicit 'database' default without session support",
+      "prefer": "Configure the full model set, or force session: { strategy: 'jwt' } when the adapter cannot do sessions",
+      "checklist": [
+        "Create User, Account, Session and VerificationToken in the database",
+        "Set session.strategy explicitly next to the adapter",
+        "Verify the adapter package version matches your next-auth 4 line"
+      ],
+      "exampleLang": "ts",
+      "example": "import { PrismaAdapter } from \"@next-auth/prisma-adapter\"\n\nexport default NextAuth({\n  adapter: PrismaAdapter(prisma),\n  session: { strategy: \"database\" },  // explicit: the adapter flips the default\n  providers: [...],\n})",
+      "source": "https://next-auth.js.org/adapters",
+      "sources": [
+        "https://next-auth.js.org/configuration/databases",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/init.ts#L47-L96",
+        "https://next-auth.js.org/configuration/options"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-032",
+      "topic": "adapters-and-database",
+      "severity": "must",
+      "title": "Never import an adapter in code that runs on the Edge runtime",
+      "appliesTo": "Next.js Edge runtime (middleware and Edge route handlers)",
+      "when": "The middleware or an Edge route needs session data",
+      "guidance": "Adapters talk to databases over TCP or provider SDKs that are not available in the Edge runtime. NextAuth itself cannot use the Edge runtime for initialization, which is why the documentation points at a separate Edge-compatible library for that path. In practice this means: keep the adapter out of middleware.ts and out of any route with export const runtime = 'edge'; if you need session state at the Edge, use the jwt strategy and getToken() instead.",
+      "avoid": "import { PrismaAdapter } from '@next-auth/prisma-adapter' inside middleware.ts",
+      "prefer": "jwt strategy plus getToken() at the Edge; keep the adapter in Node-runtime routes only",
+      "checklist": [
+        "Keep adapters out of middleware.ts and Edge routes",
+        "Use getToken() for Edge session reads",
+        "Run NextAuth initialization on the Node.js runtime"
+      ],
+      "exampleLang": "ts",
+      "example": "// middleware.ts (Edge) — no adapter here\nimport { getToken } from \"next-auth/jwt\"\nexport async function middleware(req) {\n  const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET })\n  if (!token) return NextResponse.redirect(new URL(\"/login\", req.url))\n}\n\n// app/api/.../route.ts (Node runtime) — adapter allowed\nexport const runtime = 'nodejs'",
+      "source": "https://next-auth.js.org/configuration/initialization",
+      "sources": [
+        "https://next-auth.js.org/adapters",
+        "https://next-auth.js.org/configuration/databases",
+        "https://next-auth.js.org/configuration/nextjs"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-033",
+      "topic": "adapters-and-database",
+      "severity": "should",
+      "title": "Pick the session strategy that matches how you will read sessions",
+      "appliesTo": "jwt vs database sessions",
+      "when": "Weighing stateless JWT sessions against database sessions",
+      "guidance": "JWT sessions are stateless: faster reads, no database round trip, usable at the Edge, but revocation only happens by rotating the secret or expiring the token, and updateAge is ignored. Database sessions give you server-side revocation and a session list, at the cost of a lookup per request and Node-runtime-only access. Both are supported in v4 and configured under session.strategy; the migration guide documents the mapping from the v3 session.jwt boolean. Choose once and make sure callbacks and middleware agree with the choice.",
+      "avoid": "Mixing assumptions: JWT-style revocation (rotate the secret) with database sessions, or vice versa",
+      "prefer": "session: { strategy: 'jwt' } for Edge-friendly stateless reads; 'database' when you need revocable sessions",
+      "checklist": [
+        "Document the chosen strategy in the project README",
+        "Match callbacks.session and the middleware approach to it",
+        "Remember updateAge only applies to database sessions"
+      ],
+      "exampleLang": "ts",
+      "example": "// stateless: usable from the Edge, revoked only by expiry or a secret rotation\nsession: { strategy: \"jwt\", maxAge: 30 * 24 * 60 * 60 }\n\n// revocable: a row per session, Node runtime only\nsession: { strategy: \"database\", maxAge: 30 * 24 * 60 * 60, updateAge: 24 * 60 * 60 }",
+      "source": "https://next-auth.js.org/faq",
+      "sources": [
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/getting-started/upgrade-v4",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/core/init.ts#L47-L96"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-034",
+      "topic": "adapters-and-database",
+      "severity": "should",
+      "title": "Let the adapter own the schema and add your fields through the model extension point",
+      "appliesTo": "Custom database models",
+      "when": "Your app needs extra columns on User, Account or Session",
+      "guidance": "The adapter documentation for each persistence layer publishes the exact table shape next-auth expects. Extending a model means adding columns to the documented shape, not renaming or removing the fields the adapter reads — id, email, emailVerified, image on User; provider, providerAccountId, type and the token fields on Account. When you need a different mapping, the guides cover creating a database adapter so you can translate between your schema and the contract instead of bending the built-in adapter.",
+      "avoid": "Renaming the adapter-facing columns to match your existing schema without an adapter layer",
+      "prefer": "Keep the documented columns, add your own, and write a custom adapter if the schema must differ",
+      "checklist": [
+        "Start from the documented model shape for your database",
+        "Add your own columns rather than renaming required ones",
+        "Write a custom adapter when the schema cannot match"
+      ],
+      "exampleLang": "ts",
+      "example": "// keep the columns next-auth reads and add yours alongside\nmodel User {\n  id            String    @id @default(cuid())\n  email         String?   @unique\n  emailVerified DateTime?\n  image         String?\n  accounts      Account[]\n  sessions      Session[]\n  // your own fields\n  role          String    @default(\"user\")\n  plan          String    @default(\"free\")\n}",
+      "source": "https://next-auth.js.org/configuration/databases",
+      "sources": [
+        "https://next-auth.js.org/adapters",
+        "https://next-auth.js.org/faq"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-035",
+      "topic": "adapters-and-database",
+      "severity": "info",
+      "title": "Use the documentation's adapter packages rather than hand-rolling persistence",
+      "appliesTo": "Prisma, TypeORM, MongoDB, Sequelize, DynamoDB, Kysely, Drizzle and friends",
+      "when": "Choosing how next-auth stores users and sessions",
+      "guidance": "The adapters page lists the maintained adapter packages and what each requires. Prefer a published adapter over a bespoke implementation: the persistence contract covers account linking, session creation and deletion, and verification-token consumption, and every hand-written version has to reproduce those edge cases. When your database has no adapter, follow the creating-a-database-adapter guide and implement the full contract rather than only the methods your first screen needs.",
+      "avoid": "Hand-writing only getSession and createUser and calling it an adapter",
+      "prefer": "Use a published adapter package, or implement the complete documented contract",
+      "checklist": [
+        "Check the adapters page for a maintained package for your database",
+        "Pin the adapter version to match your next-auth 4 line",
+        "If you must write one, implement the whole contract"
+      ],
+      "exampleLang": "ts",
+      "example": "// published adapters\nimport { PrismaAdapter } from \"@next-auth/prisma-adapter\"\nimport { DrizzleAdapter } from \"@auth/drizzle-adapter\"\nimport { MongoDBAdapter } from \"@next-auth/mongodb-adapter\"\n\n// then, once, in the options\nadapter: PrismaAdapter(prisma)",
+      "source": "https://next-auth.js.org/adapters",
+      "sources": [
+        "https://next-auth.js.org/configuration/databases",
+        "https://next-auth.js.org/guides/fullstack"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-036",
+      "topic": "security-and-deployment",
+      "severity": "must",
+      "title": "Never let NEXTAUTH_SECRET reach the browser",
+      "appliesTo": "Any deployment",
+      "when": "Naming environment variables",
+      "guidance": "NEXTAUTH_SECRET encrypts the session JWT and hashes verification tokens; anyone who has it can mint a session. In Next.js only NEXT_PUBLIC_* variables are inlined into the client bundle, so the secret must never carry that prefix and must never be read inside a Client Component or returned from an API route. The provider client secrets follow the same rule. Rotating the secret invalidates every issued JWT, which is the supported way to sign everyone out in a stateless setup. The errors page documents NO_SECRET as the failure mode when it is missing.",
+      "avoid": "NEXT_PUBLIC_NEXTAUTH_SECRET, or logging the secret from a route handler",
+      "prefer": "NEXTAUTH_SECRET in server-only env; rotate it to invalidate all sessions",
+      "checklist": [
+        "Never prefix the secret with NEXT_PUBLIC_",
+        "Never read it from client code or return it from an API route",
+        "Rotate it deliberately — it invalidates all issued JWTs"
+      ],
+      "exampleLang": "bash",
+      "example": "# server-only\nNEXTAUTH_SECRET=...\nNEXTAUTH_URL=https://app.example.com\nGITHUB_SECRET=...\n\n# never\n# NEXT_PUBLIC_NEXTAUTH_SECRET=...",
+      "source": "https://next-auth.js.org/configuration/options",
+      "sources": [
+        "https://next-auth.js.org/security",
+        "https://next-auth.js.org/errors",
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-037",
+      "topic": "security-and-deployment",
+      "severity": "should",
+      "title": "Rely on the built-in CSRF token and cookie handling instead of adding your own",
+      "appliesTo": "All sign-in flows",
+      "when": "Securing the sign-in and sign-out endpoints",
+      "guidance": "next-auth serves a CSRF token at /api/auth/csrf and the client helpers attach it to POST requests; the session cookie is httpOnly, prefixed __Secure- when the URL is https, and set through the cookie option group only when you use a custom cookie option. The security page recommends keeping customizations minimal: the advanced cookie options are documented as easy to get wrong, and the JSON-from-API pattern used by signIn()/signOut() exists precisely so that CSRF-protected POSTs work from the browser. Replacing this machinery with your own fetch calls loses the protection.",
+      "avoid": "Posting directly to /api/auth/callback/* from your own fetch without the CSRF token",
+      "prefer": "Use signIn()/signOut() from next-auth/react, or fetch /api/auth/csrf and pass the token",
+      "checklist": [
+        "Use the provided client helpers rather than raw POSTs",
+        "If you must POST manually, send the csrfToken from /api/auth/csrf",
+        "Do not override the cookie options without a specific need"
+      ],
+      "exampleLang": "ts",
+      "example": "// the helpers handle the CSRF token and the JSON response for you\nimport { signIn, signOut } from \"next-auth/react\"\nawait signIn(\"github\", { callbackUrl: \"/dashboard\" })\nawait signOut({ callbackUrl: \"/\" })\n\n// manual POSTs need the token from /api/auth/csrf\nconst { csrfToken } = await fetch(\"/api/auth/csrf\").then((r) => r.json())",
+      "source": "https://next-auth.js.org/security",
+      "sources": [
+        "https://next-auth.js.org/getting-started/rest-api",
+        "https://next-auth.js.org/getting-started/client",
+        "https://next-auth.js.org/configuration/options"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-038",
+      "topic": "security-and-deployment",
+      "severity": "should",
+      "title": "Handle the documented error codes instead of letting users hit a blank error page",
+      "appliesTo": "signIn errors and the error page",
+      "when": "A sign-in attempt fails",
+      "guidance": "signIn() resolves with error codes you are expected to map to messages: OAuthAccountNotLinked, AccessDenied, CredentialsSignin, Configuration, Verification, SessionRequired and the rest of the list on the errors page. Configuration and NO_SECRET mean the server is misconfigured, not the user. Showing the raw code is better than a blank page, but mapping the common ones to a sentence plus a next step is the documented user experience, and the built-in /api/auth/error page can be replaced through pages.error.",
+      "avoid": "Rendering nothing when signIn() returns { error: 'OAuthAccountNotLinked' }",
+      "prefer": "Switch on result?.error and render a specific message with a recovery action",
+      "checklist": [
+        "Map OAuthAccountNotLinked to 'sign in with the provider you used originally'",
+        "Treat Configuration / NO_SECRET as server bugs and alert on them",
+        "Provide a custom pages.error route"
+      ],
+      "exampleLang": "tsx",
+      "example": "import { signIn } from \"next-auth/react\"\n\nconst res = await signIn(\"github\", { redirect: false, callbackUrl: \"/dashboard\" })\nif (res?.error === \"OAuthAccountNotLinked\") {\n  setMessage(\"That email is already linked to another provider — sign in with that one.\")\n} else if (res?.error === \"AccessDenied\") {\n  setMessage(\"Your account is not allowed to sign in.\")\n} else if (res?.error === \"Configuration\") {\n  setMessage(\"Authentication is misconfigured. Check the server logs.\")\n}",
+      "source": "https://next-auth.js.org/errors",
+      "sources": [
+        "https://next-auth.js.org/getting-started/client",
+        "https://next-auth.js.org/configuration/pages"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-039",
+      "topic": "security-and-deployment",
+      "severity": "should",
+      "title": "Deploy on the Node.js runtime with the production environment variables set",
+      "appliesTo": "Self-hosted and serverless deployments",
+      "when": "Preparing a production deployment",
+      "guidance": "The deployment page and the initialization note both say NextAuth.js initialization cannot use the Edge runtime. Deploy the auth route on the Node.js runtime, set NEXTAUTH_URL to the canonical origin and NEXTAUTH_SECRET to the same value on every instance, and register the production redirect URIs with each provider. Secure cookies follow the URL scheme, so NEXTAUTH_URL must be https in production or the __Secure- prefixed cookie will not be accepted by the browser.",
+      "avoid": "export const runtime = 'edge' on the NextAuth route, or http:// in NEXTAUTH_URL in production",
+      "prefer": "Node.js runtime, https NEXTAUTH_URL, shared NEXTAUTH_SECRET, production redirect URIs",
+      "checklist": [
+        "Keep the auth route on the Node.js runtime",
+        "Set https:// NEXTAUTH_URL in production",
+        "Set NEXTAUTH_SECRET identically across instances",
+        "Register production redirect URIs with every provider"
+      ],
+      "exampleLang": "bash",
+      "example": "NEXTAUTH_URL=https://app.example.com\nNEXTAUTH_SECRET=the-same-value-on-every-instance\nGITHUB_ID=...\nGITHUB_SECRET=...\nEMAIL_SERVER=smtp://user:pass@smtp.example.com:587\nEMAIL_FROM=no-reply@example.com",
+      "source": "https://next-auth.js.org/deployment",
+      "sources": [
+        "https://next-auth.js.org/configuration/initialization",
+        "https://next-auth.js.org/configuration/options",
+        "https://next-auth.js.org/errors"
+      ]
+    },
+    {
+      "id": "NEXTAUTH-BP-040",
+      "topic": "security-and-deployment",
+      "severity": "info",
+      "title": "Test auth flows against a real database and a mock provider, including the CSRF handshake",
+      "appliesTo": "Automated tests",
+      "when": "Writing integration tests for pages behind a session",
+      "guidance": "The testing guide and the Cypress tutorial describe exercising the real /api/auth/* endpoints rather than mocking getServerSession. A sign-in test has to fetch the CSRF token, post the provider credentials along with it, and reuse the returned session cookie. Because JWT sessions are self-contained, a test can also seed a cookie by encoding a token with the same secret and the jwt encode() helper — useful for page-level tests that do not care about the sign-in flow itself.",
+      "avoid": "Mocking getServerSession everywhere and never exercising the real auth endpoints",
+      "prefer": "Hit /api/auth/csrf + /api/auth/callback in an integration test, and use jwt encode() for page fixtures",
+      "checklist": [
+        "Fetch the CSRF token before any POST to /api/auth/*",
+        "Reuse the session cookie across requests in the test",
+        "Use jwt encode() with the test secret to seed a session fixture"
+      ],
+      "exampleLang": "ts",
+      "example": "import { encode } from \"next-auth/jwt\"\n\n// seed a session cookie for a page-level test\nconst token = await encode({\n  token: { sub: \"user-1\", role: \"admin\" },\n  secret: process.env.NEXTAUTH_SECRET!,\n})\n\n// full flow: csrf -> callback\nconst { csrfToken } = await fetch(\"/api/auth/csrf\").then((r) => r.json())\nawait fetch(\"/api/auth/callback/credentials\", {\n  method: \"POST\",\n  headers: { \"Content-Type\": \"application/x-www-form-urlencoded\" },\n  body: new URLSearchParams({ csrfToken, email, password, json: \"true\" }),\n})",
+      "source": "https://next-auth.js.org/guides/testing",
+      "sources": [
+        "https://github.com/nextauthjs/next-auth/blob/d857eec560fb99c8b18d3b22a2693b849a62d1c3/packages/next-auth/src/jwt/index.ts#L16-L39",
+        "https://next-auth.js.org/getting-started/rest-api",
+        "https://next-auth.js.org/getting-started/client"
+      ]
+    }
+  ]
+}

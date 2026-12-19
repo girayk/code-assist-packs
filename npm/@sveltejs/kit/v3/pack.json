@@ -6,12 +6,12 @@
   "version": "3.5.3",
   "requires": {},
   "evidence": [
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/documentation/docs/20-core-concepts/10-routing.md#L397-L406",
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/test/apps/basics/test/playwright/client.test.js#L1412-L1425",
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/exports/vite/index.js#L165-L176",
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/config/index.js#L172-L195",
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/config/options.js#L115-L151",
-    "https://github.com/sveltejs/kit/blob/3b204df3ccbb2e11238088b451d8524ceed2e669/packages/kit/src/core/sync/create_manifest_data/index.js#L174-L181"
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/20-core-concepts/10-routing.md#L397-L406",
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/test/apps/basics/test/playwright/client.test.js#L1412-L1425",
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/vite/index.js#L165-L176",
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/core/config/index.js#L172-L195",
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/core/config/options.js#L115-L151",
+    "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/core/sync/create_manifest_data/index.js#L174-L181"
   ],
   "files": {
     "configs": [
@@ -103,5 +103,1031 @@
         "router"
       ]
     }
-  }
+  },
+  "selectors": [
+    {
+      "feature": "errorStatusRange",
+      "kind": "call",
+      "from": "@sveltejs/kit",
+      "names": [
+        "error",
+        "default.error"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "number",
+          "min": 400,
+          "max": 599
+        },
+        "rule": {
+          "id": "SVELTEKIT-002",
+          "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L83-L86",
+          "test": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.spec.js#L211-L217",
+          "requirement": "error(status) throws invalid_error_status unless the status code is between 400 and 599",
+          "fix": "Pass an HTTP error status in the 400-599 range, for example error(404, 'Not found')."
+        }
+      }
+    },
+    {
+      "feature": "redirectStatusRange",
+      "kind": "call",
+      "from": "@sveltejs/kit",
+      "names": [
+        "redirect",
+        "default.redirect"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "number",
+          "min": 300,
+          "max": 308
+        },
+        "rule": {
+          "id": "SVELTEKIT-003",
+          "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L129-L132",
+          "test": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.spec.js#L219-L231",
+          "requirement": "redirect(status, location) throws invalid_redirect_status unless the status code is between 300 and 308",
+          "fix": "Use a redirect status such as 303 (See Other), 307 or 308."
+        }
+      }
+    },
+    {
+      "feature": "removedAppStores",
+      "kind": "import",
+      "from": "$app/stores",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-004",
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/app/stores.js#L1-L20",
+        "requirement": "$app/stores was removed in SvelteKit 3; every export is a stub that throws app_stores_removed.",
+        "fix": "Import page, navigating and updated from '$app/state' instead and drop the $ prefix."
+      }
+    },
+    {
+      "feature": "removedServiceWorkerModule",
+      "kind": "import",
+      "from": "$service-worker",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-005",
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/vite/index.js#L83-L87",
+        "requirement": "$service-worker was removed in SvelteKit 3 and importing it fails the build with module_removed_service_worker.",
+        "fix": "Use version from '$app/env', assets/immutable/prerendered from '$app/manifest' and resolve from '$app/paths'."
+      }
+    },
+    {
+      "feature": "removedLibAlias",
+      "kind": "import",
+      "from": "$lib",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-006",
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/vite/index.js#L78-L82",
+        "requirement": "The default $lib alias was removed in SvelteKit 3 (throws module_removed_lib unless the project explicitly re-adds $lib in kit.alias).",
+        "fix": "Declare a #lib subpath import in package.json and import '#lib/...' (with the file extension).",
+        "advisory": true
+      }
+    },
+    {
+      "feature": "removedNodePolyfills",
+      "kind": "import",
+      "from": "@sveltejs/kit/node/polyfills",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-007",
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/package.json#L150-L195",
+        "requirement": "@sveltejs/kit/node/polyfills was removed in SvelteKit 3; the package exports map no longer exposes that subpath.",
+        "fix": "Delete the polyfill import and run on a supported Node.js version (>=22.17)."
+      }
+    },
+    {
+      "feature": "deprecatedAppEnvironment",
+      "kind": "import",
+      "from": "$app/environment",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-008",
+        "advisory": true,
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/app/environment/index.js#L1-L7",
+        "requirement": "$app/environment is deprecated in SvelteKit 3 in favour of $app/env and warns in development builds.",
+        "fix": "Import browser, building, dev and version from '$app/env'."
+      }
+    },
+    {
+      "feature": "deprecatedEnvModules",
+      "kind": "import",
+      "from": [
+        "$env/static/private",
+        "$env/static/public",
+        "$env/dynamic/private",
+        "$env/dynamic/public"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-009",
+        "advisory": true,
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/env/static/private.js#L1-L7",
+        "requirement": "The $env/* modules are deprecated in SvelteKit 3 in favour of $app/env/private and $app/env/public and warn in development builds.",
+        "fix": "Import from '$app/env/private' or '$app/env/public' instead."
+      }
+    },
+    {
+      "feature": "deprecatedJsonTextHelpers",
+      "kind": "call",
+      "from": "@sveltejs/kit",
+      "names": [
+        "json",
+        "default.json",
+        "text",
+        "default.text"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-010",
+        "advisory": true,
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/exports/index.js#L153-L159",
+        "requirement": "json() and text() are deprecated in SvelteKit 3.",
+        "fix": "Return Response.json(data, init) or new Response(text, init) from endpoints."
+      }
+    },
+    {
+      "feature": "deprecatedShallowStateHelpers",
+      "kind": "call",
+      "from": "$app/navigation",
+      "names": [
+        "pushState",
+        "replaceState"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-011",
+        "advisory": true,
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/client/client.js#L2860-L2882",
+        "requirement": "pushState() and replaceState() are deprecated in SvelteKit 3 and warn in development builds.",
+        "fix": "Call goto(url, { state, shallow: true }) or goto(url, { state, shallow: true, replace: true })."
+      }
+    },
+    {
+      "feature": "deprecatedInvalidateAll",
+      "kind": "call",
+      "from": "$app/navigation",
+      "names": [
+        "invalidateAll"
+      ],
+      "prohibit": {
+        "id": "SVELTEKIT-012",
+        "advisory": true,
+        "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/client/client.js#L2717-L2722",
+        "requirement": "invalidateAll() is deprecated in SvelteKit 3 because it resets page.state; refreshAll() does not.",
+        "fix": "Use refreshAll() from '$app/navigation'."
+      }
+    },
+    {
+      "feature": "removedGotoOptions",
+      "kind": "call",
+      "from": "$app/navigation",
+      "names": [
+        "goto"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "keepFocus",
+            "noScroll"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "SVELTEKIT-013",
+            "advisory": true,
+            "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/client/client.js#L2642-L2644",
+            "requirement": "The goto options keepFocus and noScroll were replaced by reset: false and throw goto_options_removed in development builds.",
+            "fix": "Pass { reset: false } to keep focus and scroll position instead of keepFocus/noScroll."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "deprecatedGotoOptions",
+      "kind": "call",
+      "from": "$app/navigation",
+      "names": [
+        "goto"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "replaceState",
+            "invalidateAll"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "SVELTEKIT-014",
+            "advisory": true,
+            "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/src/runtime/client/client.js#L2637-L2640",
+            "requirement": "The goto options replaceState and invalidateAll were renamed to replace and refreshAll and warn in development builds.",
+            "fix": "Pass { replace: true } or { refreshAll: true } instead of replaceState/invalidateAll."
+          }
+        }
+      ]
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=22.17",
+          "rule": {
+            "id": "SVELTEKIT-001",
+            "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/package.json#L197-L199",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by @sveltejs/kit 3.",
+            "fix": "Use Node.js 22.17 or newer, or pin a SvelteKit 2 release that supports your runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "SVELTEKIT-BP-001",
+      "topic": "core",
+      "title": "Configure SvelteKit inside vite.config with the sveltekit() plugin",
+      "appliesTo": "SvelteKit 3 projects",
+      "severity": "must",
+      "when": "Creating or upgrading a project's build configuration",
+      "guidance": "SvelteKit 3 no longer reads svelte.config.js. Project options that used to live under config.kit.* are now top-level arguments to the sveltekit() plugin from '@sveltejs/kit/vite', next to options such as compilerOptions and adapter, and inside the same defineConfig() call as other Vite plugins. Anything that is not a SvelteKit option is forwarded to vite-plugin-svelte.",
+      "avoid": "Keeping svelte.config.js with a kit: { ... } block",
+      "prefer": "sveltekit({ adapter: adapter(), compilerOptions: {...}, experimental: {...} }) inside plugins[]",
+      "checklist": [
+        "svelte.config.js is deleted and its options moved into vite.config.js",
+        "The sveltekit() plugin is imported from '@sveltejs/kit/vite'",
+        "SvelteKit options are passed as plugin arguments, not under a kit key",
+        "vite-plugin-svelte options (e.g. inspector) are passed to the same plugin call"
+      ],
+      "example": "// vite.config.js\nimport { defineConfig } from 'vite';\nimport { sveltekit } from '@sveltejs/kit/vite';\nimport adapter from '@sveltejs/adapter-node';\n\nexport default defineConfig({\n\tplugins: [\n\t\tsveltekit({\n\t\t\tadapter: adapter(),\n\t\t\tcompilerOptions: { experimental: { async: true } },\n\t\t\texperimental: { remoteFunctions: true }\n\t\t})\n\t]\n});",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/@sveltejs-kit-vite",
+      "sources": [
+        "https://svelte.dev/docs/kit/migrating-to-sveltekit-3"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-002",
+      "topic": "core",
+      "title": "Read reactive app state from $app/state instead of stores",
+      "appliesTo": "$app/state",
+      "severity": "must",
+      "when": "A component needs the current page, navigation status or deployment version",
+      "guidance": "$app/state exports page, navigating and updated as fine-grained Svelte 5 state, so read them without the store $ prefix. page.url is a ReadonlyURL: copy it with new URL(page.url.href) before mutating searchParams. The old $app/stores module no longer exists, and $navigating/$updated style access is a compile error.",
+      "avoid": "import { page } from '$app/stores' and reading $page.url",
+      "prefer": "import { page, navigating, updated } from '$app/state'",
+      "checklist": [
+        "No import from '$app/stores' remains",
+        "Values are read directly (page.url.pathname) without the $ prefix",
+        "page.url is copied before any mutation",
+        "updated.current is used to prompt for a new deployment"
+      ],
+      "example": "<script>\n\timport { page, navigating } from '$app/state';\n\n\tconst filter = $derived(page.url.searchParams.get('filter') ?? 'all');\n</script>\n\n<p>Path: {page.url.pathname}</p>\n{#if navigating.to}<p>Loading…</p>{/if}",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/$app-state",
+      "sources": [
+        "https://svelte.dev/docs/kit/migrating-to-sveltekit-3"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-003",
+      "topic": "core",
+      "title": "Declare a #lib subpath import in package.json instead of the removed $lib alias",
+      "appliesTo": "package.json imports",
+      "severity": "must",
+      "when": "Importing project-local modules from src/lib",
+      "guidance": "SvelteKit 3 stops generating the $lib alias; importing it now fails the build with module_removed_lib. Declare the alias in the package.json imports field using Node subpath imports so Vite and TypeScript resolve it natively. Subpath imports require the file extension in the specifier (#lib/foo.js instead of $lib/foo).",
+      "avoid": "import { thing } from '$lib/thing'",
+      "prefer": "imports: { \"#lib\": \"./src/lib/index.js\", \"#lib/*\": \"./src/lib/*\" } and import from '#lib/thing.js'",
+      "checklist": [
+        "package.json declares the #lib subpath imports",
+        "Every $lib import is rewritten to #lib with an explicit extension",
+        "tsconfig resolves the same alias (Node16/NodeNext resolution)",
+        "No files.lib option remains in the SvelteKit config"
+      ],
+      "example": "// package.json\n{\n\t\"imports\": {\n\t\t\"#lib\": \"./src/lib/index.js\",\n\t\t\"#lib/*\": \"./src/lib/*\"\n\t}\n}\n\n// src/routes/+page.svelte\n<script>\n\timport { formatDate } from '#lib/format.js';\n</script>",
+      "exampleLang": "json",
+      "source": "https://svelte.dev/docs/kit/migrating-to-sveltekit-3"
+    },
+    {
+      "id": "SVELTEKIT-BP-004",
+      "topic": "core",
+      "title": "Keep server-only code behind explicit module boundaries",
+      "appliesTo": "+page.server.js, *.server.js and $app/server",
+      "severity": "must",
+      "when": "Code touches secrets, the database or Node-only APIs",
+      "guidance": "SvelteKit distinguishes universal code (shipped to the browser) from server-only code. Database clients, secret environment reads and anything that imports Node built-ins belong in *.server.js files, +page.server.js/+layout.server.js loads, +server.js endpoints or modules imported only from them, or in remote functions declared with $app/server. Importing them from a universal module leaks the code and its secrets to the client bundle.",
+      "avoid": "Importing a database client from a shared module that a +page.js file also imports",
+      "prefer": "Put secrets and DB access in +page.server.js or *.server.js and pass only serialised data to the page",
+      "checklist": [
+        "Secret reads happen in $app/env/private or *.server.js modules only",
+        "Server-only modules are never imported by +page.js/+layout.js universal loads",
+        "Remote functions from $app/server never expose raw DB handles to the client",
+        "npm run build shows no server module pulled into the client bundle"
+      ],
+      "example": "// src/routes/admin/+page.server.js\nimport { db } from '#lib/server/db.js';\nimport { env } from '$app/env/private';\n\nexport async function load() {\n\tconst rows = await db.query(env.DATABASE_URL);\n\treturn { rows: rows.map((r) => ({ id: r.id })) };\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/server-only-modules",
+      "sources": [
+        "https://svelte.dev/docs/kit/$app-env-private"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-005",
+      "topic": "routing-and-layouts",
+      "title": "Name route files by role and let the directory tree define the URL",
+      "appliesTo": "src/routes/**",
+      "severity": "must",
+      "when": "Adding a page, layout, endpoint or error boundary",
+      "guidance": "A route is a directory under src/routes whose role is decided by the +file suffix: +page.svelte renders HTML, +page.js/+page.server.js provide its load function, +layout.svelte wraps children with +layout.js/+layout.server.js data, +server.js is an HTTP endpoint, +error.svelte catches errors for that segment, and +page.svelte plus +server.js in the same directory is allowed and content negotiation picks one. Directories without a +file are only organisational.",
+      "avoid": "Inventing custom filenames or nesting pages inside _components directories that start with +",
+      "prefer": "One directory per URL segment with +page.svelte and an optional +page.server.js beside it",
+      "checklist": [
+        "Every routable directory contains at least one +file",
+        "Data loads use the +page.server.js / +layout.server.js suffix when they need the server",
+        "Endpoints use +server.js exporting GET/POST/etc",
+        "Route-private components live in a non-routed folder or use a private name"
+      ],
+      "example": "src/routes/\n├── +layout.svelte\n├── +layout.server.js\n├── +page.svelte\n├── blog/\n│   ├── +page.svelte\n│   ├── +page.server.js\n│   └── [slug]/\n│       ├── +page.svelte\n│       └── +page.server.js\n└── api/\n    └── health/\n        └── +server.js",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/project-structure",
+      "sources": [
+        "https://svelte.dev/docs/kit/routing"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-006",
+      "topic": "routing-and-layouts",
+      "title": "Use route parameters, rest parameters and matchers instead of parsing URLs",
+      "appliesTo": "Dynamic route segments",
+      "severity": "should",
+      "when": "A route depends on part of the URL path",
+      "guidance": "Name dynamic directories [slug], catch-all directories [...rest] and optional segments [[lang]]. Validate constrained segments with a matcher directory (src/params/*.js) whose params export comes from defineParams — in SvelteKit 3 that helper lives in '@sveltejs/kit/params', not in the root package. Matchers keep invalid URLs out of the route entirely so load functions never receive garbage.",
+      "avoid": "Catching every path with [...rest] and parsing the string inside load",
+      "prefer": "A [slug] directory plus defineParams matcher for constrained formats",
+      "checklist": [
+        "Dynamic segments use the [param] directory syntax",
+        "Matchers are defined with defineParams imported from '@sveltejs/kit/params'",
+        "Catch-all routes only where a nested path is genuinely free-form",
+        "Optional segments use double brackets [[optional]]"
+      ],
+      "example": "// src/params/integer.js\nimport { defineParams } from '@sveltejs/kit/params';\n\nexport const params = defineParams({\n\tinteger: { match: (v) => /^\\d+$/.test(v), type: 'integer' }\n});\n\n// src/routes/items/[id=integer]/+page.svelte",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/advanced-routing",
+      "sources": [
+        "https://svelte.dev/docs/kit/@sveltejs-kit-params"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-007",
+      "topic": "routing-and-layouts",
+      "title": "Use route groups and layout resets deliberately",
+      "appliesTo": "(group) directories and +layout@.svelte",
+      "severity": "should",
+      "when": "Different sections of the app need different chrome or shared layout data",
+      "guidance": "A directory named (group) contributes layout nesting without adding a URL segment, so (marketing) and (app) can each own their own +layout.svelte while both serve /about and /dashboard. To break out of an outer layout, use the @ reset syntax on a layout file (+layout@.svelte) instead of duplicating the whole tree or hiding the layout with CSS.",
+      "avoid": "Prefixing URLs with /app/ just to get a different layout",
+      "prefer": "(group) directories for layout-only nesting and @ resets for intentional opt-outs",
+      "checklist": [
+        "Groups use parentheses and add no URL segment",
+        "Each group owns the layout it needs",
+        "Layout resets use +layout@.svelte and are commented",
+        "Shared data comes from +layout.server.js in the group root"
+      ],
+      "example": "src/routes/\n├── (marketing)/\n│   ├── +layout.svelte\n│   ├── +page.svelte        → /\n│   └── pricing/+page.svelte → /pricing\n└── (app)/\n    ├── +layout.svelte\n    ├── +layout@.svelte     ← resets the root layout\n    └── dashboard/+page.svelte → /dashboard",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/advanced-routing"
+    },
+    {
+      "id": "SVELTEKIT-BP-008",
+      "topic": "routing-and-layouts",
+      "title": "Build every internal URL with resolve() and every asset URL with asset()",
+      "appliesTo": "$app/paths",
+      "severity": "must",
+      "when": "Linking to a route or referencing a file from the static directory",
+      "guidance": "$app/paths exports resolve() for route IDs and pathnames and asset() for files in the static directory; both prefix the configured base path. In SvelteKit 3 the pathname forms no longer start with a slash (resolve('blog/hello')), only route IDs do (resolve('/blog/[slug]', { slug })), and asset('foo.png') drops the leading slash. The old base, assets and resolveRoute exports were removed.",
+      "avoid": "Concatenating paths.base + '/foo' or hard-coding '/static/logo.png'",
+      "prefer": "resolve('/blog/[slug]', { slug }) for routes and asset('logo.png') for static files",
+      "checklist": [
+        "No import of base, assets or resolveRoute from $app/paths",
+        "Route links are built with resolve()",
+        "Static file references are built with asset()",
+        "Types use Path and AssetPath rather than the removed Pathname/Asset"
+      ],
+      "example": "<script>\n\timport { resolve, asset } from '$app/paths';\n\n\tlet { slug } = $props();\n</script>\n\n<a href={resolve('/blog/[slug]', { slug })}>Read more</a>\n<img src={asset('logo.png')} alt=\"Logo\" />\n<a href={resolve('about')}>About</a>",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/$app-paths",
+      "sources": [
+        "https://svelte.dev/docs/kit/migrating-to-sveltekit-3"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-009",
+      "topic": "routing-and-layouts",
+      "title": "Give each page its own <title> and meta through <svelte:head> or the seo helper",
+      "appliesTo": "Page metadata",
+      "severity": "should",
+      "when": "A route needs a distinct title, description or canonical URL",
+      "guidance": "SvelteKit renders pages on the server, so metadata must be available without JavaScript. Emit it with <svelte:head> inside the page or layout (values derived from load data), which is rendered into the document head on the server. Keep one source of truth per field so a layout default and a page override do not both emit a <title>.",
+      "avoid": "Setting document.title inside onMount only, leaving crawlers with no title",
+      "prefer": "<svelte:head><title>{data.title}</title></svelte:head> driven by server load data",
+      "checklist": [
+        "Each page emits its own title from load data",
+        "Meta description and og tags come from the same data source",
+        "No client-only document.title mutation is required for SEO",
+        "Layout defaults do not duplicate page-level tags"
+      ],
+      "example": "<script>\n\tlet { data } = $props();\n</script>\n\n<svelte:head>\n\t<title>{data.title}</title>\n\t<meta name=\"description\" content={data.description} />\n\t<link rel=\"canonical\" href={data.canonical} />\n</svelte:head>",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/seo"
+    },
+    {
+      "id": "SVELTEKIT-BP-010",
+      "topic": "load-functions",
+      "title": "Choose +page.server.js for secrets and +page.js for universal data",
+      "appliesTo": "load functions",
+      "severity": "must",
+      "when": "A route needs to fetch data before rendering",
+      "guidance": "A +page.js (or +layout.js) load function runs on the server during SSR and again in the browser during client navigation, so it must not touch secrets or Node APIs. Use +page.server.js when the load needs the database, private environment variables or cookies: its result is serialised to the client and the function itself never ships. Both receive { params, url, fetch, parent, depends, locals, cookies (server only) }.",
+      "avoid": "Reading process.env secrets or querying the database from a universal +page.js load",
+      "prefer": "+page.server.js for privileged work, +page.js only for public data and UI logic",
+      "checklist": [
+        "Any load touching secrets, DB or cookies lives in a .server.js file",
+        "Universal loads only use the provided fetch and public data",
+        "Universal loads do not import Node built-ins",
+        "Data returned by server loads is JSON-serialisable"
+      ],
+      "example": "// src/routes/orders/+page.server.js\nexport async function load({ locals, fetch }) {\n\tconst orders = await locals.db.orders.findMany();\n\treturn { orders };\n}\n\n// src/routes/orders/+page.js (safe alternative)\nexport async function load({ fetch }) {\n\tconst res = await fetch('/api/public/rates');\n\treturn { rates: await res.json() };\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load"
+    },
+    {
+      "id": "SVELTEKIT-BP-011",
+      "topic": "load-functions",
+      "title": "Return plain, serialisable data from load functions",
+      "appliesTo": "load return values",
+      "severity": "must",
+      "when": "A load function returns fetched or computed data",
+      "guidance": "Whatever load returns is serialised with devalue and sent to the browser, so functions, class instances, symbols and cyclic structures cannot cross the boundary. Return plain objects, arrays, dates, Maps, Sets, BigInt, Promises (streamed) or typed arrays; convert database rows and ORM entities into plain objects explicitly, and never return a secret you do not want the client to hold.",
+      "avoid": "return { user: ormEntity } where the entity has methods or hidden columns",
+      "prefer": "Map rows to plain objects: return { users: rows.map((r) => ({ id: r.id, name: r.name })) }",
+      "checklist": [
+        "Every value in the returned object is serialisable",
+        "ORM entities are mapped to plain objects",
+        "No functions or class instances are returned",
+        "Sensitive columns are omitted before returning"
+      ],
+      "example": "export async function load() {\n\tconst rows = await db.user.findMany();\n\treturn {\n\t\tusers: rows.map((row) => ({ id: row.id, name: row.name })),\n\t\tfetchedAt: new Date()\n\t};\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load"
+    },
+    {
+      "id": "SVELTEKIT-BP-012",
+      "topic": "load-functions",
+      "title": "Declare load dependencies with depends() and rerun them with invalidate/refreshAll",
+      "appliesTo": "Rerunning load functions",
+      "severity": "should",
+      "when": "Data shown by a load can change because of a mutation elsewhere",
+      "guidance": "A load function reruns when its URL, params or an untracked fetch change, and when a dependency declared with depends('app:key') is invalidated. Call invalidate('app:key') (or invalidate(url => ...)) after a mutation to rerun exactly those loads, and refreshAll() to rerun every load without wiping page.state. Reading state without subscribing to it uses untrack().",
+      "avoid": "Calling invalidateAll() after every save because dependencies were never declared",
+      "prefer": "depends('app:orders') in load plus invalidate('app:orders') in the action handler",
+      "checklist": [
+        "Loads that depend on external stores declare depends('app:...')",
+        "Mutations invalidate the specific dependency key",
+        "refreshAll() is preferred over the deprecated invalidateAll()",
+        "untrack() wraps reads that must not create a dependency"
+      ],
+      "example": "// +page.server.js\nexport function load({ depends }) {\n\tdepends('app:orders');\n\treturn { orders: listOrders() };\n}\n\n// +page.svelte\n<script>\n\timport { invalidate, refreshAll } from '$app/navigation';\n\n\tasync function save() {\n\t\tawait fetch('/api/orders', { method: 'POST' });\n\t\tawait invalidate('app:orders');\n\t}\n</script>",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load",
+      "sources": [
+        "https://svelte.dev/docs/kit/$app-navigation"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-013",
+      "topic": "load-functions",
+      "title": "Stream slow data by returning promises from server load functions",
+      "appliesTo": "Streamed load promises",
+      "severity": "should",
+      "when": "Part of the page data is slow and the rest is fast",
+      "guidance": "A server load may return promises for the slow parts. SvelteKit renders the fast data first and streams the resolved values, so the page becomes interactive sooner; in the component, wrap the promise in {#await} or an await expression. Only the promises you return are streamed, and streamed data is not available for prerendering the same way.",
+      "avoid": "Awaiting every slow query before returning anything from load",
+      "prefer": "return { user, posts: loadPosts() } and render {#await posts} in the page",
+      "checklist": [
+        "Slow fields are returned as unresolved promises",
+        "The component renders a pending state for streamed values",
+        "Prerendered routes do not depend on streamed promises",
+        "Errors from streamed promises are handled in the template"
+      ],
+      "example": "// +page.server.js\nexport function load() {\n\treturn {\n\t\tuser: getCurrentUser(),\n\t\tposts: getPosts() // not awaited\n\t};\n}\n\n// +page.svelte\n{#await data.posts}\n\t<p>Loading posts…</p>\n{:then posts}\n\t<ul>{#each posts as post}<li>{post.title}</li>{/each}</ul>\n{/await}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load"
+    },
+    {
+      "id": "SVELTEKIT-BP-014",
+      "topic": "load-functions",
+      "title": "Avoid serial waterfalls by awaiting parent() once, in parallel",
+      "appliesTo": "load functions with parent()",
+      "severity": "should",
+      "when": "A child load needs data from a layout load",
+      "guidance": "Calling await parent() makes the child load wait for every ancestor load; awaiting it twice or after other awaits serialises the work. Start independent fetches first, await parent() once where needed, and run other requests in parallel with Promise.all. If the child does not need layout data, do not call parent() at all.",
+      "avoid": "const a = await parent(); const b = await parent(); const data = await fetch(...)",
+      "prefer": "const layoutPromise = parent(); const dataPromise = fetch(...); const [layout, data] = await Promise.all([layoutPromise, dataPromise])",
+      "checklist": [
+        "parent() is awaited at most once per load",
+        "Independent requests run in parallel",
+        "parent() is only called when the layout data is actually used"
+      ],
+      "example": "export async function load({ parent, fetch }) {\n\tconst layoutPromise = parent();\n\tconst productPromise = fetch('/api/product').then((r) => r.json());\n\tconst [layout, product] = await Promise.all([layoutPromise, productPromise]);\n\treturn { user: layout.user, product };\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load"
+    },
+    {
+      "id": "SVELTEKIT-BP-015",
+      "topic": "form-actions",
+      "title": "Handle form submissions with named actions and return fail() for invalid input",
+      "appliesTo": "+page.server.js actions",
+      "severity": "must",
+      "when": "A page accepts a POST form submission",
+      "guidance": "Export an actions object from +page.server.js; each key becomes a named action selectable with <form method=\"POST\" action=\"?/name\">. Validate the FormData server-side and return fail(status, data) with 4xx status for invalid input instead of throwing, so the page re-renders with the form values and error details available through the form prop. Only throw redirect() or error() when the outcome is not a user-correctable validation failure.",
+      "avoid": "Throwing error(400) for validation problems, which discards field values",
+      "prefer": "return fail(400, { email, missing: true }) and render the message next to the field",
+      "checklist": [
+        "Actions are exported as named keys in the actions object",
+        "Validation happens on the server against FormData",
+        "Invalid submissions return fail(status, data) with a 4xx status",
+        "The page renders form?.missing / form?.errors without losing input"
+      ],
+      "example": "// +page.server.js\nimport { fail } from '@sveltejs/kit';\n\nexport const actions = {\n\tregister: async ({ request }) => {\n\t\tconst form = await request.formData();\n\t\tconst email = String(form.get('email') ?? '');\n\t\tif (!email.includes('@')) return fail(400, { email, missing: true });\n\t\tawait createUser(email);\n\t\treturn { success: true };\n\t}\n};\n\n// +page.svelte\n<form method=\"POST\" action=\"?/register\">\n\t<input name=\"email\" value={form?.email ?? ''} />\n\t{#if form?.missing}<p>Enter a valid email</p>{/if}\n</form>",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/form-actions"
+    },
+    {
+      "id": "SVELTEKIT-BP-016",
+      "topic": "form-actions",
+      "title": "Progressive-enhance forms with use:enhance",
+      "appliesTo": "$app/forms enhance",
+      "severity": "should",
+      "when": "A form action should submit without a full page reload",
+      "guidance": "Adding use:enhance to a <form> keeps the native POST as a fallback and, when JavaScript is available, applies the action result to the page with invalidate/applyAction semantics. Pass a callback to customise the behaviour: call update({ reset: false }) to keep entered values after a failure, or return a custom callback to build your own submit handler.",
+      "avoid": "Rewriting a form as fetch() + JSON and losing the no-JavaScript path",
+      "prefer": "<form method=\"POST\" use:enhance={({ formData }) => ...}>",
+      "checklist": [
+        "The form keeps method=\"POST\" and an action attribute",
+        "use:enhance is imported from '$app/forms'",
+        "Custom callbacks call update() with the options they need",
+        "The page still works with JavaScript disabled"
+      ],
+      "example": "<script>\n\timport { enhance } from '$app/forms';\n\n\tlet { form } = $props();\n</script>\n\n<form\n\tmethod=\"POST\"\n\tuse:enhance={() => {\n\t\treturn async ({ update }) => {\n\t\t\tawait update({ reset: false });\n\t\t};\n\t}}\n>\n\t<input name=\"email\" value={form?.email ?? ''} />\n\t<button>Sign up</button>\n</form>",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/$app-forms"
+    },
+    {
+      "id": "SVELTEKIT-BP-017",
+      "topic": "form-actions",
+      "title": "Validate FormData on the server and never trust client-side checks",
+      "appliesTo": "Actions and +server.js handlers",
+      "severity": "must",
+      "when": "Accepting user input from a form or request body",
+      "guidance": "request.formData() gives you strings (and File objects); coerce and validate every field with a schema library before touching the database. Client-side checks are UX only. Return field-level errors from fail() so the UI can show them, and reject unexpected fields rather than spreading the FormData into your persistence layer.",
+      "avoid": "const data = Object.fromEntries(await request.formData()); await db.insert(data)",
+      "prefer": "Parse with a schema, return fail(400, { errors }) on failure, insert only parsed fields",
+      "checklist": [
+        "FormData is parsed and typed before use",
+        "Validation errors map to per-field messages",
+        "Only whitelisted fields reach the database",
+        "File uploads validate size and type"
+      ],
+      "example": "import { fail } from '@sveltejs/kit';\nimport * as v from 'valibot';\n\nconst Schema = v.object({ email: v.pipe(v.string(), v.email()) });\n\nexport const actions = {\n\tdefault: async ({ request }) => {\n\t\tconst parsed = v.safeParse(Schema, Object.fromEntries(await request.formData()));\n\t\tif (!parsed.success) return fail(400, { errors: parsed.issues });\n\t\treturn { email: parsed.output.email };\n\t}\n};",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/form-actions"
+    },
+    {
+      "id": "SVELTEKIT-BP-018",
+      "topic": "form-actions",
+      "title": "Keep remote function forms explicit about validation and sensitive data",
+      "appliesTo": "form() from $app/server (experimental remote functions)",
+      "severity": "should",
+      "when": "Using remote functions to handle forms instead of classic actions",
+      "guidance": "With experimental.remoteFunctions enabled, form() from '$app/server' defines a typed form handler whose fields are validated with a Standard Schema and whose errors are surfaced as form data rather than swallowed exceptions. Mark sensitive fields so they are never echoed back to the client, use enhance for progressive enhancement, and remember the experimental flag is a shared namespace on the sveltekit() plugin call.",
+      "avoid": "Returning the raw validated payload including password fields to the client",
+      "prefer": "form(Schema, handler) with sensitive fields excluded and invalid() for per-field errors",
+      "checklist": [
+        "experimental.remoteFunctions is enabled in the sveltekit() plugin options",
+        "Fields are declared with a Standard Schema validator",
+        "Sensitive inputs are never returned in the form payload",
+        "invalid() is used for imperative per-field errors"
+      ],
+      "example": "// src/routes/login/+page.server.ts\nimport { form, invalid } from '$app/server';\nimport * as v from 'valibot';\n\nexport const login = form(\n\tv.object({ name: v.string(), _password: v.string() }),\n\tasync ({ name, _password }) => {\n\t\tif (!checkLogin(name, _password)) invalid('Incorrect username or password');\n\t\treturn { name };\n\t}\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/20-core-concepts/60-remote-functions.md"
+    },
+    {
+      "id": "SVELTEKIT-BP-019",
+      "topic": "hooks-and-auth",
+      "title": "Authenticate in hooks.server.js and expose the session through event.locals",
+      "appliesTo": "src/hooks.server.js handle",
+      "severity": "must",
+      "when": "Requests must be authenticated or authorised before a route runs",
+      "guidance": "hooks.server.js runs on every server request before routing, so the handle hook is the place to read the session cookie, resolve the user and store it on event.locals for load functions and actions. Type the locals in app.d.ts. Do not rely on load functions for authorisation: handling it centrally in handle guarantees that pages, endpoints and remote functions all see the same decision.",
+      "avoid": "Checking cookies independently inside each load function",
+      "prefer": "event.locals.user set in handle, read in +page.server.js load and actions",
+      "checklist": [
+        "handle resolves the session once per request",
+        "event.locals is typed in src/app.d.ts",
+        "Protected routes check locals before doing work",
+        "Unauthenticated requests are redirected or rejected in handle"
+      ],
+      "example": "// src/hooks.server.js\nexport async function handle({ event, resolve }) {\n\tevent.locals.user = await getUserFromCookie(event.cookies.get('session'));\n\treturn resolve(event);\n}\n\n// src/routes/account/+page.server.js\nexport function load({ locals }) {\n\tif (!locals.user) redirect(303, '/login');\n\treturn { user: locals.user };\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/hooks",
+      "sources": [
+        "https://svelte.dev/docs/kit/auth"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-020",
+      "topic": "hooks-and-auth",
+      "title": "Compose multiple handle hooks with sequence()",
+      "appliesTo": "@sveltejs/kit/hooks sequence",
+      "severity": "should",
+      "when": "Several concerns (logging, auth, locals) need to wrap resolve",
+      "guidance": "Import sequence() from '@sveltejs/kit/hooks' to run several handle functions in order. Types such as Handle now live in '@sveltejs/kit/hooks' rather than the root package. Each hook calls resolve(event) to delegate; a hook that returns its own Response short-circuits the rest, so order matters: authentication before route handlers, observability last.",
+      "avoid": "Nesting three handle functions by hand inside one giant handle",
+      "prefer": "export const handle = sequence(logging, authentication)",
+      "checklist": [
+        "Multiple concerns are separate handle functions",
+        "sequence() is imported from '@sveltejs/kit/hooks'",
+        "Hook order is intentional and documented",
+        "Each hook returns resolve(event) or a Response"
+      ],
+      "example": "import { sequence } from '@sveltejs/kit/hooks';\nimport type { Handle } from '@sveltejs/kit/hooks';\n\nconst logging: Handle = async ({ event, resolve }) => {\n\tconst response = await resolve(event);\n\tconsole.log(event.request.method, event.url.pathname, response.status);\n\treturn response;\n};\n\nconst authentication: Handle = async ({ event, resolve }) => {\n\tevent.locals.user = await getUser(event.cookies.get('session'));\n\treturn resolve(event);\n};\n\nexport const handle = sequence(authentication, logging);",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/@sveltejs-kit-hooks",
+      "sources": [
+        "https://svelte.dev/docs/kit/hooks"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-021",
+      "topic": "hooks-and-auth",
+      "title": "Store sessions in httpOnly, secure, sameSite cookies managed with the cookies API",
+      "appliesTo": "event.cookies",
+      "severity": "must",
+      "when": "Setting or reading a login session or any auth token",
+      "guidance": "Use the cookies API from the request event: cookies.set(name, value, { path: '/', httpOnly: true, sameSite: 'lax', secure: true, maxAge }) and cookies.delete(name, { path: '/' }). httpOnly keeps the token out of reach of scripts, sameSite limits cross-site sending, and secure requires HTTPS. Keep sessions opaque and validated server-side; never store a token that grants long-lived access in a URL.",
+      "avoid": "document.cookie = 'token=' + token or localStorage for the session token",
+      "prefer": "event.cookies.set('session', token, { path: '/', httpOnly: true, sameSite: 'lax', secure: true })",
+      "checklist": [
+        "Session cookies are set with httpOnly: true",
+        "sameSite and secure are configured for your deployment",
+        "Cookies are deleted with the same path on logout",
+        "Session ids are opaque and validated on the server"
+      ],
+      "example": "// src/routes/login/+page.server.js\nexport const actions = {\n\tdefault: async ({ request, cookies }) => {\n\t\tconst token = await authenticate(await request.formData());\n\t\tcookies.set('session', token, {\n\t\t\tpath: '/',\n\t\t\thttpOnly: true,\n\t\t\tsameSite: 'lax',\n\t\t\tsecure: true,\n\t\t\tmaxAge: 60 * 60 * 24 * 30\n\t\t});\n\t\tredirect(303, '/account');\n\t}\n};",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/auth"
+    },
+    {
+      "id": "SVELTEKIT-BP-022",
+      "topic": "hooks-and-auth",
+      "title": "Validate environment variables once with defineEnvVars",
+      "appliesTo": "@sveltejs/kit/env",
+      "severity": "should",
+      "when": "The app reads configuration from the environment",
+      "guidance": "defineEnvVars from '@sveltejs/kit/env' declares the variables the app expects together with their validation, and the resulting accessor reads from $app/env/private (server) or $app/env/public (client). The declaration is evaluated at build time, so a missing or malformed variable fails the build instead of the request. The older $env/static/* and $env/dynamic/* modules are deprecated.",
+      "avoid": "Reading process.env.DATABASE_URL directly inside application code",
+      "prefer": "defineEnvVars({...}) in src/env.ts and import from $app/env/private or $app/env/public",
+      "checklist": [
+        "All variables are declared in one defineEnvVars call",
+        "Server secrets are read from $app/env/private only",
+        "Public variables are prefixed as required by the platform",
+        "No $env/static/* or $env/dynamic/* imports remain"
+      ],
+      "example": "// src/env.ts\nimport { defineEnvVars } from '@sveltejs/kit/env';\n\nexport const variables = defineEnvVars({\n\tDATABASE_URL: { type: 'string' },\n\tPUBLIC_APP_NAME: { type: 'string' }\n});\n\n// src/routes/+page.server.js\nimport { env } from '$app/env/private';\nenv.DATABASE_URL;",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/@sveltejs-kit-env",
+      "sources": [
+        "https://svelte.dev/docs/kit/environment-variables"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-023",
+      "topic": "hooks-and-auth",
+      "title": "Whitelist cross-origin form senders with csrf.trustedOrigins",
+      "appliesTo": "csrf configuration",
+      "severity": "should",
+      "when": "Third-party sites must POST forms to your app, or CSRF errors appear in production",
+      "guidance": "CSRF protection is always on in SvelteKit 3: the csrf.checkOrigin option is gone, and cross-origin mutative requests without a Content-Type header are rejected. To accept submissions from a known external origin (payment gateway, identity provider), list it in csrf.trustedOrigins on the sveltekit() plugin options, passing the complete origin including protocol. Never use '*' unless the endpoint is genuinely public.",
+      "avoid": "Setting csrf: { checkOrigin: false } to silence 403 responses",
+      "prefer": "csrf: { trustedOrigins: ['https://checkout.partner.com'] }",
+      "checklist": [
+        "No csrf.checkOrigin option remains in vite.config.js",
+        "Trusted origins are complete origins with protocol",
+        "Cross-origin form posts include a Content-Type header",
+        "Wildcard trust is avoided"
+      ],
+      "example": "// vite.config.js\nsveltekit({\n\tadapter: adapter(),\n\tcsrf: { trustedOrigins: ['https://checkout.partner.com'] }\n})",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/@sveltejs-kit-vite",
+      "sources": [
+        "https://svelte.dev/docs/kit/migrating-to-sveltekit-3"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-024",
+      "topic": "caching-and-prerendering",
+      "title": "Opt routes into prerendering explicitly",
+      "appliesTo": "+page.js / +layout.js page options",
+      "severity": "should",
+      "when": "A page's HTML can be generated at build time",
+      "guidance": "Export const prerender = true from a +page.js or +layout.js to render the route at build time. For dynamic lists, export a prerender.entries array of route IDs (derived from load) and enable trailingSlash deliberately. In SvelteKit 3 the origin used for prerendering is configured with paths.origin — the old prerender.origin option was removed.",
+      "avoid": "Assuming every page is static, or setting prerender: { origin } in the config",
+      "prefer": "export const prerender = true and a prerender.entries list for parameterised routes",
+      "checklist": [
+        "Static routes export prerender = true",
+        "Parameterised routes export prerender.entries",
+        "paths.origin is configured instead of prerender.origin",
+        "Trailing slash behaviour is set intentionally"
+      ],
+      "example": "// src/routes/blog/[slug]/+page.js\nexport const prerender = true;\n\nexport async function entries() {\n\tconst posts = await getPosts();\n\treturn posts.map((post) => ({ slug: post.slug }));\n}\n\n// vite.config.js → sveltekit({ paths: { origin: 'https://example.com' } })",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/page-options",
+      "sources": [
+        "https://svelte.dev/docs/kit/@sveltejs-kit-vite"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-025",
+      "topic": "caching-and-prerendering",
+      "title": "Set Cache-Control through setHeaders in server loads",
+      "appliesTo": "load({ setHeaders })",
+      "severity": "should",
+      "when": "A server load produces a response that can be cached",
+      "guidance": "The server load receives setHeaders(callback) which can add Cache-Control and other response headers before the response is sent. Pair a short max-age with stale-while-revalidate for pages, use private/no-store for authenticated content, and remember headers set in a load are applied to the page response, not to individual fetch calls.",
+      "avoid": "Adding CDN cache rules blind to what the page depends on, letting private data be cached",
+      "prefer": "setHeaders((headers) => headers.set('cache-control', 'public, max-age=60, stale-while-revalidate=300'))",
+      "checklist": [
+        "Public pages declare an explicit cache policy",
+        "Authenticated responses set private or no-store",
+        "Cache duration matches how often the underlying data changes",
+        "Streamed/promise data is not cached beyond what the header implies"
+      ],
+      "example": "export async function load({ setHeaders, fetch }) {\n\tsetHeaders({\n\t\t'cache-control': 'public, max-age=60, stale-while-revalidate=300'\n\t});\n\tconst res = await fetch('/api/products');\n\treturn { products: await res.json() };\n}",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/load",
+      "sources": [
+        "https://svelte.dev/docs/kit/performance"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-026",
+      "topic": "caching-and-prerendering",
+      "title": "Preload data on hover or tap and handle preloadData error results",
+      "appliesTo": "data-sveltekit-preload-data and $app/navigation preloadData",
+      "severity": "should",
+      "when": "Navigations should feel instant without blocking first render",
+      "guidance": "Add data-sveltekit-preload-data=\"hover\" (or \"tap\") to links or to a parent element so SvelteKit starts loading the next page's code and data on intent. programmatic preloadData(href) now also resolves with { type: 'error', status, error } when the target fails to load, and redirect results include their status, so consumers must handle all three branches: loaded, redirect and error.",
+      "avoid": "Calling preloadData() and assuming the result is always type 'loaded'",
+      "prefer": "data-sveltekit-preload-data=\"hover\" on the body/layout plus explicit error branches in code",
+      "checklist": [
+        "Preloading is enabled at the layout or link level",
+        "preloadData results handle loaded, redirect and error",
+        "Preloading is not triggered for external or logout links",
+        "Preload strategy assumes modulepreload is always used in v3"
+      ],
+      "example": "// src/routes/+layout.svelte\n<body data-sveltekit-preload-data=\"hover\">\n\t{@render children()}\n</body>\n\n// consumer\nimport { preloadData } from '$app/navigation';\nconst result = await preloadData('/blog/hello');\nif (result.type === 'loaded') use(result.data);\nelse if (result.type === 'redirect') location.assign(result.location);\nelse console.error(result.status, result.error);",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/link-options",
+      "sources": [
+        "https://svelte.dev/docs/kit/$app-navigation"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-027",
+      "topic": "caching-and-prerendering",
+      "title": "Detect new deployments with updated.current and version settings",
+      "appliesTo": "$app/state updated and version config",
+      "severity": "should",
+      "when": "Users keep long-lived tabs open while you deploy new versions",
+      "guidance": "updated in $app/state exposes current (true when a newer deployment is detected) and check() to poll manually. SvelteKit 3 detects new versions on data-fetching navigations, remote function calls, tab focus and a polling interval that defaults to one hour (the version.pollInterval option). React to updated.current by offering a reload prompt instead of forcing a refresh that could discard form state.",
+      "avoid": "Polling an endpoint yourself every few seconds to compare build ids",
+      "prefer": "Read updated.current and call updated.check() on focus, then prompt the user to reload",
+      "checklist": [
+        "version.name is configured for the deployment",
+        "version.pollInterval is tuned to the deployment cadence",
+        "The UI offers a non-destructive reload prompt",
+        "Form state is not silently discarded on reload"
+      ],
+      "example": "<script>\n\timport { updated } from '$app/state';\n</script>\n\n{#if updated.current}\n\t<div role=\"status\">\n\t\tA new version is available. <button onclick={() => location.reload()}>Reload</button>\n\t</div>\n{/if}",
+      "exampleLang": "svelte",
+      "source": "https://svelte.dev/docs/kit/$app-state",
+      "sources": [
+        "https://svelte.dev/docs/kit/@sveltejs-kit-vite"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-028",
+      "topic": "errors-and-redirects",
+      "title": "Throw error() with a 400-599 status and shape the App.Error interface",
+      "appliesTo": "@sveltejs/kit error()",
+      "severity": "must",
+      "when": "A request cannot be served and an HTTP error should be returned",
+      "guidance": "error(status, message, properties) throws an HttpError that SvelteKit renders with the nearest +error.svelte. The status must be between 400 and 599; anything else throws invalid_error_status. Declare the App.Error interface in src/app.d.ts so the error shape is typed, and pass a message string plus optional properties — the old App.Error-object-as-second-argument form is deprecated and warns.",
+      "avoid": "error(200, 'oops') or passing an App.Error object as the second argument",
+      "prefer": "error(404, 'Not found', { code: 'POST_MISSING' }) with App.Error declaring code",
+      "checklist": [
+        "All error() statuses are within 400-599",
+        "App.Error is declared in src/app.d.ts",
+        "Messages are passed as strings, extra data as the third argument",
+        "Client code uses isHttpError rather than instanceof"
+      ],
+      "example": "// src/app.d.ts\ndeclare global {\n\tnamespace App {\n\t\tinterface Error { code?: string; message: string }\n\t}\n}\n\n// src/routes/posts/[id]/+page.server.js\nimport { error } from '@sveltejs/kit';\n\nexport async function load({ params }) {\n\tconst post = await getPost(params.id);\n\tif (!post) error(404, 'Not found', { code: 'POST_MISSING' });\n\treturn { post };\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/98-reference/10-@sveltejs-kit.md",
+      "sources": [
+        "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/30-advanced/25-errors.md"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-029",
+      "topic": "errors-and-redirects",
+      "title": "Redirect with redirect(303, ...) after a successful action and declare external hosts",
+      "appliesTo": "@sveltejs/kit redirect()",
+      "severity": "must",
+      "when": "A handler must send the browser to another URL",
+      "guidance": "redirect(status, location, options) throws a Redirect that SvelteKit turns into an HTTP response. Use 303 after a form POST so the follow-up request is a GET. The status must be between 300 and 308 (invalid_redirect_status otherwise). Redirecting to a different origin now requires { external: true } or an allowlist — pass { external: ['https://auth.example.com'] } rather than disabling the check.",
+      "avoid": "redirect(200, '/next') or redirecting to an external URL without the external option",
+      "prefer": "redirect(303, '/dashboard') and redirect(303, url, { external: ['https://id.example.com'] })",
+      "checklist": [
+        "Redirect statuses are between 300 and 308",
+        "Form actions redirect with 303",
+        "External targets are allowed explicitly via the external option",
+        "Redirects are thrown, not caught by surrounding try/catch"
+      ],
+      "example": "import { redirect } from '@sveltejs/kit';\n\nexport const actions = {\n\tdefault: async () => {\n\t\tawait save();\n\t\tredirect(303, '/dashboard');\n\t}\n};\n\n// external\nredirect(303, 'https://id.example.com/authorize', { external: ['https://id.example.com'] });",
+      "exampleLang": "ts",
+      "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/98-reference/10-@sveltejs-kit.md",
+      "sources": [
+        "https://svelte.dev/docs/kit/form-actions"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-030",
+      "topic": "errors-and-redirects",
+      "title": "Report unexpected errors through handleError without leaking internals",
+      "appliesTo": "src/hooks.server.js handleError and handleErrorWithId",
+      "severity": "should",
+      "when": "A server handler throws something that is not an expected HttpError",
+      "guidance": "handleError({ error, event, status, message }) runs for unexpected errors and lets you report them (Sentry, logs) while returning the message that may be shown to the user. Expected errors created with error() and redirects are not passed to it. Keep the returned message generic so stack traces and database details never reach the browser, and use handleErrorWithId when you need a correlation id.",
+      "avoid": "Returning error.stack or error.message straight to the client",
+      "prefer": "Report the full error to your telemetry and return a generic message",
+      "checklist": [
+        "handleError reports the error to telemetry",
+        "The returned message contains no internal details",
+        "Expected error() calls are not logged as failures",
+        "A correlation id is attached when using handleErrorWithId"
+      ],
+      "example": "// src/hooks.server.js\nexport async function handleError({ error, event, status, message }) {\n\tconsole.error('unexpected', { status, message, error, path: event.url.pathname });\n\treturn { message: 'Something went wrong' };\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/30-advanced/25-errors.md",
+      "sources": [
+        "https://svelte.dev/docs/kit/hooks"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-031",
+      "topic": "errors-and-redirects",
+      "title": "Provide +error.svelte boundaries per route segment",
+      "appliesTo": "+error.svelte files",
+      "severity": "should",
+      "when": "A route subtree needs a tailored error page",
+      "guidance": "When error() is thrown, SvelteKit walks up the route tree to the nearest +error.svelte and renders it with the page/status/error/data props. A root +error.svelte is the last resort; nested ones let a section keep its own layout and messaging. If an error is thrown inside the layout's own load, the parent error boundary is used instead, so place boundaries where the layout can still render.",
+      "avoid": "Relying on the default plain error page for user-facing routes",
+      "prefer": "A +error.svelte in the section whose layout should survive, plus a root fallback",
+      "checklist": [
+        "A root +error.svelte exists",
+        "Section-specific error pages sit inside the section's directory",
+        "The page renders status and message from props",
+        "Recovery links (back, retry) are provided"
+      ],
+      "example": "<!-- src/routes/blog/+error.svelte -->\n<script>\n\timport { page } from '$app/state';\n</script>\n\n<h1>{page.status}</h1>\n<p>{page.error?.message}</p>\n<a href=\"/blog\">Back to the blog</a>",
+      "exampleLang": "svelte",
+      "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/documentation/docs/30-advanced/25-errors.md",
+      "sources": [
+        "https://svelte.dev/docs/kit/routing"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-032",
+      "topic": "adapters-and-deployment",
+      "title": "Pick exactly one adapter that matches the deployment target",
+      "appliesTo": "adapter configuration",
+      "severity": "must",
+      "when": "Configuring how the build output is packaged",
+      "guidance": "An adapter turns the build into a runnable app for one environment. Choose @sveltejs/adapter-node for a Node server, adapter-static for a fully prerendered site, adapter-vercel/adapter-cloudflare/adapter-netlify for those platforms, or adapter-auto while prototyping. Configure it as the adapter option of the sveltekit() plugin; passing two adapters or leaving adapter-auto in production produces a build that does not match the target.",
+      "avoid": "Shipping adapter-auto to a self-hosted server",
+      "prefer": "adapter: adapter() from the specific @sveltejs/adapter-* package",
+      "checklist": [
+        "Exactly one adapter is configured",
+        "The adapter matches the production hosting environment",
+        "The adapter package is a devDependency",
+        "Build output directory is documented in the deployment pipeline"
+      ],
+      "example": "// vite.config.js\nimport { sveltekit } from '@sveltejs/kit/vite';\nimport adapter from '@sveltejs/adapter-node';\n\nexport default defineConfig({\n\tplugins: [sveltekit({ adapter: adapter() })]\n});",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/adapters"
+    },
+    {
+      "id": "SVELTEKIT-BP-033",
+      "topic": "adapters-and-deployment",
+      "title": "Configure the public origin for adapter-node and CSRF checks",
+      "appliesTo": "adapter-node and paths.origin",
+      "severity": "should",
+      "when": "The app runs behind a reverse proxy or load balancer",
+      "guidance": "When paths.origin is not set, adapter-node reads the ORIGIN environment variable at runtime and uses it for building absolute URLs and CSRF/remote-function origin checks. paths.origin in the SvelteKit config takes precedence over ORIGIN. Also configure ADDRESS_HEADER and XFF_DEPTH (or PROTOCOL_HEADER/HOST_HEADER) so client IPs and protocol are derived from the proxy rather than the socket.",
+      "avoid": "Leaving ORIGIN unset behind a proxy, producing wrong redirects and 403 CSRF failures",
+      "prefer": "ORIGIN=https://app.example.com node build, or paths.origin in the plugin config",
+      "checklist": [
+        "paths.origin or ORIGIN is set to the public URL",
+        "ADRESS/IP headers (ADDRESS_HEADER, XFF_DEPTH) are set when behind a proxy",
+        "PROTOCOL_HEADER/HOST_HEADER are configured if TLS terminates upstream",
+        "The origin matches the URLs users actually see"
+      ],
+      "example": "# adapter-node behind a proxy\nORIGIN=https://app.example.com \\\nADDRESS_HEADER=X-Forwarded-For \\\nXFF_DEPTH=1 \\\nPROTOCOL_HEADER=X-Forwarded-Proto \\\nnode build",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/adapter-node",
+      "sources": [
+        "https://svelte.dev/docs/kit/@sveltejs-kit-vite"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-034",
+      "topic": "adapters-and-deployment",
+      "title": "Prerender everything for adapter-static and provide a fallback only for SPA mode",
+      "appliesTo": "@sveltejs/adapter-static",
+      "severity": "should",
+      "when": "Deploying to static hosting or a CDN",
+      "guidance": "adapter-static requires every page to be prerenderable: set export const prerender = true in the root +layout.js and list dynamic routes through prerender.entries. For a single-page app, pass a fallback page (e.g. fallback: 'index.html') so unknown routes still resolve on the client; without it, non-prerendered paths 404 at the host. Server-only features (cookies, actions that write, $app/server remote functions that need a server) are unavailable in this mode.",
+      "avoid": "Using cookies or server-only loads on a site built with adapter-static and no fallback",
+      "prefer": "Root prerender = true plus fallback: 'index.html' only when true SPA routing is needed",
+      "checklist": [
+        "All routes are prerenderable or a fallback is configured",
+        "Dynamic routes provide prerender.entries",
+        "No server-only APIs are used in prerendered pages",
+        "Static host rewrites fall back to the configured page"
+      ],
+      "example": "// src/routes/+layout.js\nexport const prerender = true;\n\n// vite.config.js\nimport adapter from '@sveltejs/adapter-static';\nsveltekit({ adapter: adapter({ fallback: 'index.html' }) })",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/adapter-static",
+      "sources": [
+        "https://svelte.dev/docs/kit/single-page-apps"
+      ]
+    },
+    {
+      "id": "SVELTEKIT-BP-035",
+      "topic": "adapters-and-deployment",
+      "title": "Build with vite build and migrate with the official codemod before upgrading",
+      "appliesTo": "SvelteKit 3 upgrades and builds",
+      "severity": "should",
+      "when": "Upgrading from SvelteKit 2 or wiring CI",
+      "guidance": "SvelteKit 3 requires Node 22.17+, TypeScript 6, Svelte 5.57.1+ and Vite 8.0.12+. Upgrade to the latest 2.x first to pick up deprecation warnings, then run npx sv migrate sveltekit-3, which rewrites configuration, $lib imports and removed modules. In CI run vite build for the production build and check that no removed options survived in vite.config.js.",
+      "avoid": "Jumping straight from an early 2.x release to 3 without reading the deprecation warnings",
+      "prefer": "Latest 2.x → npx sv migrate sveltekit-3 → vite build → test",
+      "checklist": [
+        "Node, TypeScript, Svelte and Vite versions meet the v3 minimums",
+        "npx sv migrate sveltekit-3 has been run",
+        "Removed options (vitePlugin, preloadStrategy, csrf.checkOrigin, files.lib) are gone",
+        "CI builds with vite build and runs the test suite"
+      ],
+      "example": "npx sv migrate sveltekit-3\nnpm install\nnpm run build   # vite build\n\n# minimum versions\n# node >= 22.17, typescript >= 6, svelte >= 5.57.1, vite >= 8.0.12",
+      "exampleLang": "ts",
+      "source": "https://svelte.dev/docs/kit/migrating-to-sveltekit-3",
+      "sources": [
+        "https://svelte.dev/docs/kit/building-your-app"
+      ]
+    }
+  ]
 }
