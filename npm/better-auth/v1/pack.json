@@ -1,0 +1,1299 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "better-auth",
+  "dependency": "better-auth",
+  "version": "1.7.31",
+  "requires": {},
+  "evidence": [
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/plugins/index.ts#L1-L27",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/full.ts#L27-L31",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L14-L30",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L97",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/utils/constants.ts#L1-L1",
+    "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.test.ts#L1552-L1598"
+  ],
+  "selectors": [
+    {
+      "feature": "removedOidcProviderPlugin",
+      "kind": "call",
+      "from": [
+        "better-auth/plugins"
+      ],
+      "names": [
+        "oidcProvider"
+      ],
+      "prohibit": {
+        "id": "BETTER-AUTH-001",
+        "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473",
+        "requirement": "The in-core oidcProvider plugin was removed from better-auth/plugins in 1.7 (absent from src/plugins/index.ts); it must be replaced with oauthProvider from @better-auth/oauth-provider.",
+        "fix": "Remove the better-auth/plugins oidcProvider import and configure oauthProvider() from @better-auth/oauth-provider instead."
+      }
+    },
+    {
+      "feature": "removedMcpPlugin",
+      "kind": "call",
+      "from": [
+        "better-auth/plugins"
+      ],
+      "names": [
+        "mcp"
+      ],
+      "prohibit": {
+        "id": "BETTER-AUTH-002",
+        "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L481",
+        "requirement": "The in-core mcp plugin moved from better-auth to @better-auth/mcp in 1.7 (absent from src/plugins/index.ts).",
+        "fix": "Install @better-auth/mcp and import the MCP helpers from @better-auth/mcp alongside @better-auth/oauth-provider."
+      }
+    },
+    {
+      "feature": "betterAuthOptions",
+      "kind": "call",
+      "from": [
+        "better-auth",
+        "better-auth/minimal"
+      ],
+      "names": [
+        "betterAuth"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "BETTER-AUTH-003",
+          "advisory": true,
+          "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/full.ts#L27-L31",
+          "requirement": "betterAuth(options) must be called with an options object; the initializer dereferences options.plugins immediately, so calling betterAuth() without an object throws a TypeError.",
+          "fix": "Call betterAuth({ database, baseURL, secret, emailAndPassword, ... }) with a configuration object."
+        }
+      }
+    },
+    {
+      "feature": "betterAuthDefaultSecretLiteral",
+      "kind": "call",
+      "from": [
+        "better-auth",
+        "better-auth/minimal"
+      ],
+      "names": [
+        "betterAuth"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "secret"
+          ],
+          "expect": "notEquals",
+          "values": [
+            "better-auth-secret-12345678901234567890"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "BETTER-AUTH-004",
+            "advisory": true,
+            "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L76",
+            "test": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.test.ts#L1552-L1598",
+            "requirement": "The built-in DEFAULT_SECRET literal ('better-auth-secret-12345678901234567890') throws 'You are using the default secret' in production (validateSecret skips the throw only in test environments).",
+            "fix": "Generate a real secret (npx auth secret or openssl rand -base64 32) and pass it as secret or through BETTER_AUTH_SECRET."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "secrets"
+          ],
+          "expect": "array",
+          "nonEmpty": true,
+          "allowMissing": true,
+          "rule": {
+            "id": "BETTER-AUTH-005",
+            "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L49-L53",
+            "test": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/crypto/secret-rotation.test.ts#L383-L387",
+            "requirement": "When provided, options.secrets must be a non-empty array; an empty array throws '`secrets` array must contain at least one entry.'.",
+            "fix": "Provide at least one { version, value } entry in options.secrets, or omit options.secrets to use secret / BETTER_AUTH_SECRET."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedGenericOAuthClient",
+      "kind": "call",
+      "from": [
+        "better-auth/client/plugins"
+      ],
+      "names": [
+        "genericOAuthClient"
+      ],
+      "prohibit": {
+        "id": "BETTER-AUTH-006",
+        "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219",
+        "requirement": "genericOAuthClient() was removed from better-auth/client/plugins in 1.7 (absent from src/client/plugins/index.ts); use the standard social client APIs instead.",
+        "fix": "Remove genericOAuthClient() from your client plugins and call signIn.social({ provider }) / linkSocial()."
+      }
+    },
+    {
+      "feature": "renamedGetIpExport",
+      "kind": "call",
+      "from": [
+        "better-auth",
+        "better-auth/utils"
+      ],
+      "names": [
+        "getIp"
+      ],
+      "prohibit": {
+        "id": "BETTER-AUTH-007",
+        "source": "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L675-L679",
+        "requirement": "The public getIp export was renamed to getIP in better-auth 1.7.",
+        "fix": "Update imports and calls from getIp to getIP."
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "BETTER-AUTH-BP-001",
+      "topic": "core",
+      "severity": "must",
+      "title": "Call betterAuth() with a complete options object, never bare",
+      "appliesTo": "better-auth 1.7.x server initializer",
+      "when": "Creating the auth instance with betterAuth() from better-auth or better-auth/minimal",
+      "guidance": "betterAuth(options) is not zero-config: the factory immediately dereferences options.plugins (packages/better-auth/src/auth/base.ts#L28-L37) and validates the secret during context creation. Passing no argument throws a TypeError before any request is served, and omitting secret in production throws 'BETTER_AUTH_SECRET is missing. Set it in your environment or pass `secret` to betterAuth({ secret }).'. Always construct the instance with an explicit object containing at least database (or a drizzle/prisma/mongo/kysely adapter), baseURL, and secret. Export the instance from a dedicated server module so every route imports the same singleton.",
+      "avoid": "export const auth = betterAuth(); or betterAuth(configFromAny) where the argument is not a statically visible object literal",
+      "prefer": "betterAuth({ database, baseURL: process.env.BETTER_AUTH_URL, secret: process.env.BETTER_AUTH_SECRET, emailAndPassword: { enabled: true } })",
+      "checklist": [
+        "Pass a plain object literal as the first argument to betterAuth()",
+        "Provide database (adapter or direct connection) and baseURL",
+        "Provide secret or BETTER_AUTH_SECRET; never the literal 'better-auth-secret-12345678901234567890'",
+        "Export the instance from one server-only module (e.g. auth.ts) and import it everywhere"
+      ],
+      "example": "import { betterAuth } from \"better-auth\";\nimport { drizzleAdapter } from \"better-auth/adapters/drizzle\";\n\nexport const auth = betterAuth({\n  database: drizzleAdapter(db, { provider: \"pg\" }),\n  baseURL: process.env.BETTER_AUTH_URL!,\n  secret: process.env.BETTER_AUTH_SECRET!,\n  emailAndPassword: { enabled: true },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/auth/base.ts#L28-L37",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L97"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-002",
+      "topic": "core",
+      "severity": "must",
+      "title": "Keep the server auth instance out of client bundles",
+      "appliesTo": "Any app with a browser client",
+      "when": "Sharing auth helpers between server routes, server components and browser code",
+      "guidance": "betterAuth() pulls in the database adapter and the secret; createAuthClient() from better-auth/client (or better-auth/react, /vue, /svelte, /solid) is the browser-safe half. Official guidance is to keep them in separate files: auth.ts (server) and auth-client.ts (client). The client only receives baseURL plus the client plugins that mirror the server plugins; it must never import auth.ts as a value (importing it as a type for inference is fine). Server-side session reads belong in auth.api.getSession({ headers }) so the secret and adapter stay server-side.",
+      "avoid": "importing the betterAuth() instance into a client component, or calling auth.api.* from the browser",
+      "prefer": "auth.ts on the server and auth-client.ts created with createAuthClient({ plugins: [...] }) in the browser",
+      "checklist": [
+        "Put betterAuth() in its own server-only file and never import it as a value from client code",
+        "Create the browser client with createAuthClient() from better-auth/client or a framework build",
+        "Pass baseURL to createAuthClient only when the client is on a different origin",
+        "Use `import type { auth }` when you need server types on the client"
+      ],
+      "example": "// auth-client.ts\nexport const authClient = createAuthClient({ plugins: [twoFactorClient()] });\n// server.ts\nconst session = await auth.api.getSession({ headers: await headers() });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/plugins.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/client.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-003",
+      "topic": "core",
+      "severity": "must",
+      "title": "Upgrade better-auth and every @better-auth/* package together",
+      "appliesTo": "Monorepos and apps using split plugin packages",
+      "when": "Upgrading to or within 1.7, or installing a new plugin package",
+      "guidance": "1.7 moved several plugins out of the core package: OAuth Provider (@better-auth/oauth-provider), MCP (@better-auth/mcp), passkey (@better-auth/passkey), SSO (@better-auth/sso), SCIM (@better-auth/scim), API keys (@better-auth/api-key) and Stripe (@better-auth/stripe). better-auth/src/plugins/index.ts now exports only the in-core set (access, admin, anonymous, bearer, captcha, custom-session, device-authorization, email-otp, generic-oauth, haveibeenpwned, jwt, last-login-method, magic-link, multi-session, oauth-popup, oauth-proxy, one-tap, one-time-token, open-api, organization, phone-number, siwe, test-utils, two-factor, username). The upgrade guide instructs pinning better-auth and every @better-auth/* package to the same 1.7 line and running `npx auth upgrade`; the auth CLI requires Node.js 22.12 or newer.",
+      "avoid": "mixing better-auth 1.7 with a 1.6 @better-auth/oauth-provider or @better-auth/sso",
+      "prefer": "one lockstep version for better-auth and all @better-auth/* packages, upgraded with npx auth upgrade",
+      "checklist": [
+        "Pin better-auth and every @better-auth/* package to the same version",
+        "Run npx auth upgrade (requires Node.js 22.12+)",
+        "Import oauthProvider from @better-auth/oauth-provider, not oidcProvider from better-auth/plugins",
+        "Import MCP helpers from @better-auth/mcp, not mcp from better-auth/plugins"
+      ],
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/plugins/index.ts#L1-L27",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L481"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-004",
+      "topic": "core",
+      "severity": "must",
+      "title": "Opt into email and password explicitly and bound the password length",
+      "appliesTo": "Email/password authentication",
+      "when": "Enabling credential sign-in on betterAuth()",
+      "guidance": "emailAndPassword.enabled defaults to false. Without it, POST /sign-up/email returns 400 with code EMAIL_PASSWORD_SIGN_UP_DISABLED ('Email and password sign up is not enabled') and POST /sign-in/email returns 400 EMAIL_PASSWORD_DISABLED. Set enabled: true deliberately, then choose minPasswordLength (default 8) and maxPasswordLength (default 128), and decide requireEmailVerification and autoSignIn together: enumeration protection only engages when requireEmailVerification is true or autoSignIn is false, otherwise the sign-up endpoint still answers 422 for an existing email. Reset flow is governed by sendResetPassword, resetPasswordTokenExpiresIn (default 3600 seconds) and revokeSessionsOnPasswordReset.",
+      "avoid": "Assuming credentials work out of the box, or enabling sign-up with autoSignIn: true and no email verification while advertising enumeration-safe responses",
+      "prefer": "emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128, requireEmailVerification: true, revokeSessionsOnPasswordReset: true }",
+      "checklist": [
+        "Set emailAndPassword.enabled: true explicitly",
+        "Set minPasswordLength and maxPasswordLength",
+        "Implement sendResetPassword and keep resetPasswordTokenExpiresIn short",
+        "Set revokeSessionsOnPasswordReset: true for credential resets"
+      ],
+      "example": "betterAuth({\n  emailAndPassword: {\n    enabled: true,\n    minPasswordLength: 8,\n    maxPasswordLength: 128,\n    requireEmailVerification: true,\n    revokeSessionsOnPasswordReset: true,\n  },\n});\n// without enabled: true -> 400 { code: \"EMAIL_PASSWORD_SIGN_UP_DISABLED\", message: \"Email and password sign up is not enabled\" }",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/authentication/email-password.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-005",
+      "topic": "core",
+      "severity": "must",
+      "title": "Regenerate and apply the schema after any plugin or field change",
+      "appliesTo": "Drizzle, Prisma, Kysely and direct connections",
+      "when": "Adding a plugin, additionalFields, or upgrading the library",
+      "guidance": "Better Auth writes to tables it owns; when your database does not match, requests fail with an error that explains the fix. With the built-in Kysely adapter run `npx auth migrate`; with Drizzle, Prisma or a custom schema workflow run `npx auth generate`, review the output and apply it with your own migration tooling. `npx auth check schema` verifies ahead of time, and `advanced.database.validateSchema` (default true outside production) compares the schema before the first request. Note that Drizzle and Prisma are only checked against your schema definitions, so the check cannot tell whether a migration was actually applied - deploy schema and code together.",
+      "avoid": "shipping a plugin or additionalFields change without regenerating the schema, or relying on validateSchema as proof a migration ran",
+      "prefer": "npx auth generate -> review -> apply with your migration tool -> npx auth check schema in CI",
+      "checklist": [
+        "Run npx auth migrate (Kysely) or npx auth generate (Drizzle/Prisma) after schema changes",
+        "Review generated SQL before applying it in production",
+        "Keep advanced.database.validateSchema enabled outside production",
+        "Run npx auth check schema against the target database"
+      ],
+      "example": "npx auth@latest generate --adapter prisma --dialect postgresql\nnpx auth@latest migrate --yes\nnpx auth@latest check schema --config ./src/auth.ts",
+      "exampleLang": "bash",
+      "source": "https://better-auth.com/docs/concepts/database.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/cli.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-006",
+      "topic": "core",
+      "severity": "must",
+      "title": "Derive the acting user on the server from the session, never from request input",
+      "appliesTo": "Server routes, server actions and auth.api calls",
+      "when": "Any handler that acts on behalf of a signed-in user",
+      "guidance": "Read the session server-side with auth.api.getSession({ headers: await headers() }) and use session.user.id as the only identity source. Every Better Auth endpoint that accepts a userId (admin plugin calls, organization member calls, account selectors) expects a server-verified value; passing a client-supplied id is a privilege-escalation bug. Account-specific APIs such as getAccessToken, refreshToken and accountInfo take an explicit selector - { accountId: account.id } or { useAccountCookie: true } - and providerId is never an account selector. Forward the incoming request headers when the browser is the actor.",
+      "avoid": "trusting a userId, email or accountId from the request body or query string",
+      "prefer": "const session = await auth.api.getSession({ headers: await headers() }); then act on session.user.id",
+      "checklist": [
+        "Call auth.api.getSession({ headers }) on every protected server path",
+        "Use session.user.id as the actor and ignore any client-sent user id",
+        "Return 401 when the session is null instead of falling back to input",
+        "Forward the incoming request headers so cookies resolve the session"
+      ],
+      "example": "const session = await auth.api.getSession({ headers: await headers() });\nif (!session) return new Response(null, { status: 401 });\nconst accountId = session.session.userId;",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/api.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/session-management.md",
+        "https://better-auth.com/docs/reference/security.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-007",
+      "topic": "configuration-and-env",
+      "severity": "must",
+      "title": "Set baseURL explicitly; it is the server identity, not a hint",
+      "appliesTo": "All deployments",
+      "when": "Configuring the auth instance for staging or production",
+      "guidance": "baseURL is resolved as: static baseURL in config, then environment variables (BETTER_AUTH_URL, NEXT_PUBLIC_BETTER_AUTH_URL), then X-Forwarded-Host/X-Forwarded-Proto when advanced.trustedProxyHeaders is true, then the request URL origin. Relying on request inference is explicitly not recommended: the resolved origin drives trustedOrigins, provider callback URLs, cookies, OAuth issuer, discovery, protected-resource and JWKS URLs. A baseURL string may include a path, which takes precedence over basePath. If no origin can be derived the request handler throws 'Could not get base URL from request. Please provide a valid base URL.', and a malformed value throws 'Invalid base URL: <value>. URL must include http:// or https://'.",
+      "avoid": "Omitting baseURL and letting each request guess the host",
+      "prefer": "baseURL: process.env.BETTER_AUTH_URL with a production value pinned per environment",
+      "checklist": [
+        "Set BETTER_AUTH_URL (or the baseURL option) per environment",
+        "Use an absolute https:// origin in production",
+        "Confirm OAuth callback, issuer, discovery and JWKS URLs use the public origin",
+        "Remember a path inside baseURL overrides basePath"
+      ],
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/utils/url.ts#L52-L71"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-008",
+      "topic": "configuration-and-env",
+      "severity": "must",
+      "title": "Use the dynamic baseURL object for multi-host deployments and opt into proxy headers",
+      "appliesTo": "Preview deployments, custom domains, Vercel/Netlify branches",
+      "when": "The app is reachable on more than one hostname",
+      "guidance": "Configure baseURL as { allowedHosts, protocol, fallback }. allowedHosts accepts exact hosts, wildcards (*.vercel.app, preview-*.myapp.com) and port wildcards (localhost:*), and its entries are added to trustedOrigins automatically (localhost gets both http and https). protocol is 'http', 'https' or 'auto' (default) and also decides the cookie Secure flag. Without fallback, an unknown or missing host throws 'Host \"<host>\" is not in the allowed hosts list.' or 'Could not determine host from request headers. Please provide a fallback URL in your baseURL config.' - that fail-closed behaviour is the safer default. Forwarded headers are ignored unless advanced.trustedProxyHeaders is true, and an empty allowedHosts array throws 'baseURL.allowedHosts cannot be empty.' at startup.",
+      "avoid": "trustedProxyHeaders: true behind an untrusted edge, or a fallback that silently masks proxy misconfiguration",
+      "prefer": "baseURL: { allowedHosts: [...], protocol: 'https' } and trustedProxyHeaders only where your proxy sets the headers",
+      "checklist": [
+        "List every host pattern you serve, plus localhost ports for development",
+        "Add advanced.trustedProxyHeaders: true only when the proxy sets X-Forwarded-Host/Proto",
+        "Leave fallback unset unless failing the request is unacceptable",
+        "Re-check crossSubDomainCookies: the cookie domain follows the resolved host unless domain is set"
+      ],
+      "example": "betterAuth({\n  baseURL: { allowedHosts: [\"myapp.com\", \"www.myapp.com\", \"*.vercel.app\"], protocol: \"https\" },\n  advanced: { trustedProxyHeaders: true },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/dynamic-base-url.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/utils/url.ts#L398-L438"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-009",
+      "topic": "configuration-and-env",
+      "severity": "should",
+      "title": "Rotate the secret with versioned secrets instead of swapping BETTER_AUTH_SECRET",
+      "appliesTo": "Deployments that must rotate secrets without downtime",
+      "when": "Changing the signing/encryption secret on a live system",
+      "guidance": "Set secrets: [{ version: 2, value: <new> }, { version: 1, value: <old> }] or BETTER_AUTH_SECRETS=2:<new>,1:<old>. The first entry is the current key used for all new encryption; the rest are decryption-only. New encrypted data carries the key version and decryption is a direct lookup with no trial decryption, so rotation needs no migration or downtime; data is lazily re-encrypted on next write. Entries must match '<version>:<secret>' with a non-negative integer version, a non-empty value and unique versions, otherwise context creation throws ('Invalid BETTER_AUTH_SECRETS entry at position N. Expected format: \"<version>:<secret>\"', 'Empty secret value for version N in BETTER_AUTH_SECRETS.', 'Duplicate version N in `secrets`. Each version must be unique.'). When secrets is set, the singular secret is only a fallback for legacy bare-hex data.",
+      "avoid": "Replacing BETTER_AUTH_SECRET in place, which makes every previously encrypted cookie and token undecryptable",
+      "prefer": "Add the new version as the first secrets entry, keep the old version, retire it after the data has aged out",
+      "checklist": [
+        "Put the new secret first (current) and keep older versions after it",
+        "Use integer versions; gaps are allowed after revoking a version",
+        "Keep the old singular secret until legacy rows are re-encrypted",
+        "Restart pending OAuth/SAML sign-ins that began before a purpose-key cutover"
+      ],
+      "example": "BETTER_AUTH_SECRETS=2:bXlLWZXctb2xkZXItbmV3LWtleS0zMi1ieXRlcw==,1:b2xkLXNlY3JldC0zMi1ieXRlcy1sb25nLQ==",
+      "exampleLang": "bash",
+      "source": "https://better-auth.com/docs/reference/security.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/secret-utils.ts#L16-L90"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-010",
+      "topic": "configuration-and-env",
+      "severity": "must",
+      "title": "Generate the secret with the CLI and read it from the environment",
+      "appliesTo": "All deployments",
+      "when": "Bootstrapping an environment or adding a new secret to CI",
+      "guidance": "secret is read from process.env.BETTER_AUTH_SECRET, then process.env.AUTH_SECRET, and otherwise falls back to the built-in DEFAULT_SECRET literal 'better-auth-secret-12345678901234567890'. In production validateSecret throws 'You are using the default secret. Please set `BETTER_AUTH_SECRET` in your environment variables or pass `secret` in your auth config.' - the check is skipped only in test environments, so a test suite passing with the default secret proves nothing about production. A missing secret throws 'BETTER_AUTH_SECRET is missing. Set it in your environment or pass `secret` to betterAuth({ secret }).'. Secrets shorter than 32 characters or below roughly 120 bits of estimated entropy log warnings. Generate with `npx auth secret` or `openssl rand -base64 32`.",
+      "avoid": "Committing the default literal, or letting a test-only bypass reach production configuration",
+      "prefer": "BETTER_AUTH_SECRET generated with npx auth secret and injected by the platform secret manager",
+      "checklist": [
+        "Generate with npx auth secret or openssl rand -base64 32",
+        "Store as BETTER_AUTH_SECRET in the platform secret manager",
+        "Use at least 32 random characters; watch for the low-entropy warning",
+        "Give each environment its own secret"
+      ],
+      "example": "npx auth@latest secret\n# then: BETTER_AUTH_SECRET=<generated value>",
+      "exampleLang": "bash",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/create-context.ts#L62-L97",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/utils/constants.ts#L1-L1"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-011",
+      "topic": "configuration-and-env",
+      "severity": "should",
+      "title": "Configure logger, onAPIError and telemetry for production observability",
+      "appliesTo": "Production deployments",
+      "when": "Preparing the auth instance for production traffic",
+      "guidance": "Telemetry is opt-in: telemetry.enabled defaults to false, so leave it disabled unless you have consent. Route errors through onAPIError.onError(error, ctx) for structured logging and keep onAPIError.errorURL pointing at your own error page; setting onAPIError.throw: true turns auth errors into thrown exceptions for server-only callers. logger accepts { disabled, level, log(level, message, ...args) } so you can bridge to your existing logger. Log only non-sensitive fields: email/password bodies, session tokens and OAuth tokens must never reach logs.",
+      "avoid": "Leaving the default console logger as the only error channel, or logging whole request bodies",
+      "prefer": "logger bridged to your platform logger plus onAPIError.onError for structured reporting",
+      "checklist": [
+        "Leave telemetry.enabled false unless explicitly approved",
+        "Wire logger.log to your platform logger with a production level",
+        "Implement onAPIError.onError and keep errorURL on your own domain",
+        "Redact tokens, passwords and cookies before logging"
+      ],
+      "example": "betterAuth({\n  logger: { level: \"error\", log: (level, message) => pino[level](message) },\n  onAPIError: { onError: (error, ctx) => reportError(error, ctx.path) },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/telemetry.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-012",
+      "topic": "configuration-and-env",
+      "severity": "should",
+      "title": "Keep appName, basePath, cookiePrefix and the client baseURL consistent",
+      "appliesTo": "Apps with a browser client or TOTP",
+      "when": "Changing where the auth handler is mounted or how the client reaches it",
+      "guidance": "appName defaults to 'Better Auth' and is used as the TOTP issuer in authenticator apps, so set it to your product name (or per-plugin issuer). basePath defaults to /api/auth and is overridden by any path component inside baseURL. advanced.cookiePrefix defaults to 'better-auth' and produces cookies named ${prefix}.${cookie_name} (session_token, session_data, dont_remember, plus plugin cookies such as two_factor). The browser client must point at the same origin/path: pass baseURL to createAuthClient only when the client is served from another origin, and mount the handler at the same basePath. A mismatch silently breaks callbacks and cookie scope rather than failing loudly.",
+      "avoid": "Renaming basePath or cookiePrefix on the server while the client and OAuth redirect URIs still assume /api/auth",
+      "prefer": "One documented basePath and cookiePrefix used by server, client and registered OAuth callback URLs",
+      "checklist": [
+        "Set appName so TOTP entries show a recognisable issuer",
+        "Change basePath and client baseURL together",
+        "Set advanced.cookiePrefix before production if you want fingerprint-resistant cookie names",
+        "Re-register provider callback URLs after any basePath change"
+      ],
+      "example": "betterAuth({\n  appName: \"My App\",\n  basePath: \"/api/auth\",\n  advanced: { cookiePrefix: \"my-app\" },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/cookies.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-013",
+      "topic": "database-and-adapters",
+      "severity": "should",
+      "title": "Import better-auth/minimal when you already use an ORM adapter",
+      "appliesTo": "Drizzle, Prisma, MongoDB or custom adapters",
+      "when": "Bundle size matters or the runtime has no Kysely-compatible database driver",
+      "guidance": "better-auth/minimal is the same initializer without Kysely. Direct database connections are not supported there: getBaseAdapter throws 'Direct database connection requires Kysely. Please use `better-auth` instead of `better-auth/minimal`, or provide an adapter (drizzleAdapter, prismaAdapter, etc.)'. Built-in migrations are also unavailable - ctx.runMigrations throws 'Migrations are not supported in 'better-auth/minimal'. Please use 'better-auth' for migration support.' - and because the adapter cannot report a database type it is always 'unknown'. Use the full better-auth entry point when you rely on a connection string, `npx auth migrate`, or database-type-dependent features.",
+      "avoid": "Passing a connection string or dialect to better-auth/minimal, or expecting npx auth migrate to work there",
+      "prefer": "better-auth/minimal + drizzleAdapter/prismaAdapter/mongodbAdapter, with migrations run by your ORM tooling",
+      "checklist": [
+        "Use better-auth/minimal only with an ORM adapter",
+        "Run migrations through your ORM instead of the Better Auth CLI",
+        "Switch to better-auth when you need direct connections or built-in migrations",
+        "Verify the generated schema with npx auth check schema"
+      ],
+      "example": "import { betterAuth } from \"better-auth/minimal\";\nimport { drizzleAdapter } from \"better-auth/adapters/drizzle\";\n\nexport const auth = betterAuth({ database: drizzleAdapter(db, { provider: \"pg\" }) });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/optimizing-for-performance.md",
+      "sources": [
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/context/init-minimal.ts#L6-L28"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-014",
+      "topic": "database-and-adapters",
+      "severity": "must",
+      "title": "Model the four core tables and mark server-owned additionalFields input: false",
+      "appliesTo": "user, session, account, verification tables",
+      "when": "Designing or extending the auth schema",
+      "guidance": "Better Auth requires user, session, account and verification tables. The account row is one authentication method for a user: Better Auth recognises the provider-side identity by the (providerId, accountId) pair while id identifies the local account row, and credential accounts use providerId 'credential' with the user's id as accountId - account lookups fail when more than one row matches the pair. Extend with user.additionalFields / session.additionalFields instead of new tables: each field takes type, required, defaultValue, input and returned. input defaults to true, which lets generic sign-up and user-update requests write the field; set input: false for roles, bans, internal flags and organization membership, and write those from your own database layer. input and returned are independent - { input: false, returned: true } is a readable server-owned field.",
+      "avoid": "Declaring role or plan as an additionalField with input: true, or enabling input only so mapProfileToUser can persist a provider claim",
+      "prefer": "additionalFields with input: false for security-sensitive fields, written server-side",
+      "checklist": [
+        "Keep the four core tables and regenerate with npx auth generate",
+        "Add custom columns via user/session/account additionalFields",
+        "Set input: false on every security-sensitive field",
+        "Deduplicate (providerId, accountId) pairs before upgrading from 1.6"
+      ],
+      "example": "user: { additionalFields: { role: { type: [\"user\", \"admin\"], input: false, defaultValue: \"user\" } } }",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/database.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/oauth.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-015",
+      "topic": "database-and-adapters",
+      "severity": "must",
+      "title": "Implement the full SecondaryStorage interface including increment and getAndDelete",
+      "appliesTo": "Redis, KV and custom secondary storage",
+      "when": "Offloading sessions, verification records or rate-limit counters to a key-value store",
+      "guidance": "SecondaryStorage requires get, getAndDelete, increment, set and delete. In 1.7 increment(key, ttl) and getAndDelete(key) went from optional to required: increment bumps a counter by one and sets the expiry only when the key is first created; getAndDelete reads and removes in one step. Rate-limit storage is separate and must implement a single consume(key, rule) that checks and increments atomically - separate get/set are no longer accepted because they let concurrent requests pass a stale counter. The official @better-auth/redis-storage package implements the contract with ioredis; with node-redis use multi().incr(key).expire(key, ttl, \"NX\").",
+      "avoid": "Passing an object with only get/set/delete, or wrapping get+set into a non-atomic increment",
+      "prefer": "All five SecondaryStorage methods, backed by atomic Redis operations, or @better-auth/redis-storage",
+      "checklist": [
+        "Implement get, getAndDelete, increment, set, delete",
+        "Make increment atomic (INCR + EXPIRE NX) and reject a non-positive or non-integer ttl",
+        "Remember the ttl argument is in seconds",
+        "Implement customStorage.consume for rate limiting instead of get/set"
+      ],
+      "example": "const redisSecondaryStorage: SecondaryStorage = {\n  get: (key) => redis.get(key),\n  getAndDelete: (key) => redis.getDel(key),\n  async increment(key, ttl) {\n    const [value] = await redis.multi().incr(key).expire(key, ttl, \"NX\").execTyped();\n    return value;\n  },\n  set: async (key, value, ttl) => (ttl ? redis.set(key, value, { EX: ttl }) : redis.set(key, value)),\n  delete: async (key) => redis.del(key),\n};",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/database.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/rate-limit.md",
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-016",
+      "topic": "database-and-adapters",
+      "severity": "should",
+      "title": "Enable advanced.database.joins only with matching relations, and keep relation keys consistent",
+      "appliesTo": "Drizzle and Prisma",
+      "when": "Turning on database joins to cut query round-trips",
+      "guidance": "Joins moved out of experimental: use advanced.database.joins: true, not experimental: { joins: true }. When disabled (the default) related data is fetched with separate queries. With joins on, every relation must be defined in your Drizzle/Prisma schema and passed through the adapter schema object - run npx auth generate to add them. Regenerate Drizzle or Prisma relations when you enable joins. Tables with several foreign keys to the same table need matching relationName on both sides; with usePlural: true the generator now uses singular keys for many-to-one relations and the relationName prefix follows your table naming (plural tests_userId vs singular test_userId). Never keep both a singular and a plural alias for the same foreign key.",
+      "avoid": "enabling joins against a schema without relations, or leaving pre-1.7 plural relation keys after switching usePlural: true",
+      "prefer": "joins: true plus a regenerated Drizzle/Prisma schema with relations and matching relationName values",
+      "checklist": [
+        "Move experimental.joins to advanced.database.joins",
+        "Regenerate ORM relations after enabling joins",
+        "Give every ambiguous foreign key a matching relationName on both sides",
+        "Regenerate and fix consumers after enabling usePlural: true"
+      ],
+      "example": "betterAuth({ advanced: { database: { joins: true } } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/adapters/drizzle.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/database.md",
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-017",
+      "topic": "database-and-adapters",
+      "severity": "should",
+      "title": "Choose an ID strategy once and store timestamps as real date columns",
+      "appliesTo": "Custom schemas, numeric IDs, read replicas",
+      "when": "Designing table definitions or migrating to your own schema",
+      "guidance": "advanced.database.generateId accepts a custom function, false (let the database generate), 'serial' (auto-increment) or 'uuid' (random UUID); the default is a random base62 string. Pick one strategy before shipping - mixing numeric and string IDs makes foreign keys impossible. Store user, session, account and verification timestamps as real date/timestamp or integer-timestamp columns: the OAuth provider's max_age check reads a session's creation time back as a date, and text columns can be misread into a login loop. Respect length bounds on generated codes: the 1.7 schema adds unique indexes on deviceCode and userCode, MySQL/SQL Server must convert both to bounded strings, and custom generateDeviceCode/generateUserCode must stay within 191 characters.",
+      "avoid": "text columns for createdAt/expiresAt, or switching generateId after data exists",
+      "prefer": "advanced.database.generateId pinned once, date/timestamp columns, <=191-char generated codes",
+      "checklist": [
+        "Choose generateId (custom fn, false, 'serial' or 'uuid') before the first migration",
+        "Use date/timestamp types for every auth timestamp column",
+        "Ensure generated device/user codes are <=191 characters",
+        "Re-run npx auth generate so the CLI keeps the chosen types"
+      ],
+      "example": "betterAuth({ advanced: { database: { generateId: \"uuid\", defaultFindManyLimit: 50 } } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+        "https://better-auth.com/docs/concepts/database.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-018",
+      "topic": "database-and-adapters",
+      "severity": "should",
+      "title": "Index the auth tables Better Auth queries on every request",
+      "appliesTo": "All databases",
+      "when": "Tuning database performance or reviewing query plans",
+      "guidance": "Index the columns Better Auth filters on: user.email, account.userId, session.userId and session.token, verification.identifier; with plugins add organizationInvitation.email and organizationInvitation.organizationId, member.userId and member.organizationId, organization.slug, passkey.userId and twoFactor.secret. Schema generation does not add these indexes yet, so create them in your own migration. Pair them with advanced.database.defaultFindManyLimit (default 100) - joinless list calls are capped by it - and verify with `npx auth check schema` that the columns exist before adding indexes.",
+      "avoid": "Production auth queries with no index on session.token, session.userId or verification.identifier",
+      "prefer": "Explicit index migrations for the documented column set plus a tuned defaultFindManyLimit",
+      "checklist": [
+        "Index user.email",
+        "Index account.userId, session.userId, session.token and verification.identifier",
+        "Add plugin indexes for invitations, members, organizations.slug, passkey.userId and twoFactor.secret",
+        "Review defaultFindManyLimit for your list endpoints"
+      ],
+      "source": "https://better-auth.com/docs/guides/optimizing-for-performance.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/database.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-019",
+      "topic": "sessions-and-cookies",
+      "severity": "should",
+      "title": "Tune expiresIn, updateAge and freshAge deliberately, and defer refresh on read replicas",
+      "appliesTo": "Database or secondary-storage sessions",
+      "when": "Choosing session lifetimes or running read replicas",
+      "guidance": "Sessions expire after 7 days (expiresIn, default 604800 seconds) and are extended to now + expiresIn whenever a request passes the updateAge threshold (default 86400). freshAge (default 86400, i.e. 1 day) decides whether a session counts as fresh for endpoints that require it; set freshAge: 0 only to disable the freshness check entirely. disableSessionRefresh: true stops all refresh regardless of updateAge. On read-replica setups GET /get-session performs database writes, so enable session.deferSessionRefresh: true: GET becomes read-only and returns needsRefresh: true, and the client follows up with POST to perform the refresh. Core session columns (token, userId, expiresAt, createdAt, updatedAt, ipAddress, userAgent) are never writable through updateSession - only custom additionalFields are.",
+      "avoid": "Long updateAge with a short expiresIn (sessions expire before they can be refreshed), or GET-triggered writes on a read replica",
+      "prefer": "updateAge well below expiresIn, deferSessionRefresh: true when GETs hit replicas",
+      "checklist": [
+        "Pick expiresIn and updateAge together; default 7 days / 1 day is a reasonable baseline",
+        "Lower freshAge for sensitive actions instead of adding ad-hoc checks",
+        "Set deferSessionRefresh: true when GET /get-session hits a read replica",
+        "Do not try to update core session columns through updateSession"
+      ],
+      "example": "betterAuth({\n  session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24, freshAge: 60 * 5, deferSessionRefresh: true },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-020",
+      "topic": "sessions-and-cookies",
+      "severity": "must",
+      "title": "Use cookie cache for read-heavy traffic and pick the right strategy",
+      "appliesTo": "High-traffic apps, sensitive operations",
+      "when": "Enabling session.cookieCache",
+      "guidance": "With session.cookieCache enabled, session data is stored in a signed session_data cookie and validated without a database round-trip until maxAge elapses. Three strategies exist: compact (default, base64url + HMAC-SHA256, smallest), jwt (HS256 with your secret, or asymmetric when the jwt() plugin has sessionCookieCache), and jwe (A256CBC-HS512 with HKDF - encrypted and unreadable while still interoperable). A revoked session can stay valid on other devices until the cache expires, so either disable cookieCache, keep maxAge short (60 seconds), or pass disableCookieCache: true for sensitive operations. Passkey registration, device authorization, two-factor verification, social account linking and phone-number changes always re-check the session server-side, so a revoked session cannot use them. refreshCache (false by default, true for 80% of maxAge, or { updateAge }) refreshes the cookie before expiry; cookieCache.version invalidates every cached session when changed.",
+      "avoid": "long cookieCache.maxAge with an immediate-revocation requirement, or assuming the session cookie is the only state",
+      "prefer": "maxAge of a few minutes plus disableCookieCache: true on privileged endpoints",
+      "checklist": [
+        "Set maxAge explicitly and keep it short for apps that revoke sessions",
+        "Choose jwe when session data must not be readable by the client",
+        "Pass disableCookieCache: true on privileged reads",
+        "Set refreshCache when you want pre-expiry refresh without a database read"
+      ],
+      "example": "betterAuth({\n  session: { cookieCache: { enabled: true, maxAge: 60, strategy: \"jwe\", refreshCache: true } },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/cookies.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-021",
+      "topic": "sessions-and-cookies",
+      "severity": "must",
+      "title": "Pair jwt({ sessionCookieCache: true }) with strategy: \"jwt\"",
+      "appliesTo": "JWKS-verifiable session cookies",
+      "when": "You want the session_data cookie verifiable against the JWT plugin JWKS",
+      "guidance": "Signing the cookie cache with the JWT plugin's asymmetric keys is opt-in and mutually constrained: the jwt() plugin checks that ctx.options.session.cookieCache.strategy === \"jwt\" and otherwise throws '`jwt({ sessionCookieCache: true })` requires `session.cookieCache.strategy = \"jwt\"`.' It also throws '`jwt({ sessionCookieCache: true })` requires locally managed JWT plugin keys and does not support `jwt.sign`.' when a custom signer is configured. Only the session_data cookie is affected - session_token stays an opaque identifier and is never exposed through JWKS - and cookie-cache JWTs use a different token profile from the plugin's /token endpoint, so they are not interchangeable. If session.cookieCache.maxAge exceeds the JWKS gracePeriod the plugin logs a warning that rotated keys may stop verifying.",
+      "avoid": "jwt({ sessionCookieCache: true }) with strategy: \"compact\"/\"jwe\" or with jwt.sign, or expecting cookie-cache JWTs to work at /token",
+      "prefer": "jwt({ sessionCookieCache: true }) + session.cookieCache.strategy: \"jwt\" + maxAge shorter than jwks.gracePeriod",
+      "checklist": [
+        "Set session.cookieCache.strategy to \"jwt\"",
+        "Drop jwt.sign when sessionCookieCache is enabled",
+        "Keep cookieCache.maxAge below jwks.gracePeriod",
+        "Do not treat /token JWTs and cookie-cache JWTs as interchangeable"
+      ],
+      "example": "betterAuth({\n  plugins: [jwt({ sessionCookieCache: true })],\n  session: { cookieCache: { enabled: true, strategy: \"jwt\" } },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/jwt.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/session-management.md",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/plugins/jwt/index.ts#L74-L89"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-022",
+      "topic": "sessions-and-cookies",
+      "severity": "should",
+      "title": "Decide where sessions live once secondaryStorage is configured",
+      "appliesTo": "Deployments with Redis or another KV store",
+      "when": "Adding secondaryStorage to a database-backed app",
+      "guidance": "As soon as secondaryStorage is set, sessions (and verification records, and rate-limit counters when storage selects it) are stored there instead of the database. Lookups check secondary storage first and fall back to the database for missing entries. Set session.storeSessionInDatabase: true to write both, and session.preserveSessionInDatabase: true to keep the row after revocation - the preserved row is marked ended (expiresAt set to the revocation time), is never restored as live, and any token bound to it (for example OAuth Provider access tokens) is treated as ended. The primary session_token cookie remains an opaque, secret-signed session identifier regardless of storage, and session.delete hooks now run on sign-out even with secondaryStorage and preserveSessionInDatabase.",
+      "avoid": "assuming rows disappear from the database on revoke, or assuming sessions stay in the database once secondaryStorage is added",
+      "prefer": "secondaryStorage for speed plus storeSessionInDatabase/preserveSessionInDatabase for auditability",
+      "checklist": [
+        "Expect sessions in secondary storage once it is configured",
+        "Enable storeSessionInDatabase if you need database-side joins or reporting",
+        "Enable preserveSessionInDatabase for an ended-session audit trail",
+        "Account for the fact that preserved rows are marked ended, not live"
+      ],
+      "example": "betterAuth({\n  secondaryStorage,\n  session: { storeSessionInDatabase: true, preserveSessionInDatabase: true },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/database.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-023",
+      "topic": "sessions-and-cookies",
+      "severity": "should",
+      "title": "Scope cross-subdomain cookies as narrowly as possible and plan for Safari ITP",
+      "appliesTo": "Multi-subdomain and split-domain deployments",
+      "when": "Sharing a session between app and API hosts",
+      "guidance": "Cookies are httpOnly and secure when the server runs in production; advanced.useSecureCookies forces Secure in all environments and advanced.defaultCookieAttributes overrides the defaults (SameSite=Lax by default). advanced.crossSubDomainCookies.domain controls who can read the cookie: prefer the most specific scope (app.example.com) over the root (.example.com) and avoid sharing with untrusted subdomains. Safari's Intelligent Tracking Prevention blocks third-party cookies, so a frontend on app.domainB.com calling domainA.com/api/auth will lose sessions - fix it with a reverse proxy that serves /api/auth from the frontend origin, or put both hosts under a shared parent domain with crossSubDomainCookies enabled. With a dynamic baseURL the cookie domain follows the resolved request host unless domain is set explicitly.",
+      "avoid": "crossSubDomainCookies: { enabled: true, domain: \".example.com\" } by default, or a cross-site API host",
+      "prefer": "host-only cookies on one origin, or the narrowest shared parent domain that actually needs sharing",
+      "checklist": [
+        "Keep cookies host-only unless cross-subdomain sharing is required",
+        "Set the narrowest domain scope and audit untrusted subdomains",
+        "Proxy /api/auth through the frontend origin for Safari",
+        "Set domain explicitly when combining crossSubDomainCookies with dynamic baseURL"
+      ],
+      "example": "betterAuth({\n  advanced: { crossSubDomainCookies: { enabled: true, domain: \"app.example.com\" }, useSecureCookies: true },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/cookies.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-024",
+      "topic": "sessions-and-cookies",
+      "severity": "should",
+      "title": "Know what stateless sessions give up before omitting the database",
+      "appliesTo": "Database-less deployments",
+      "when": "Running betterAuth() with no database configured",
+      "guidance": "Without a database configuration Better Auth switches to stateless mode automatically: session.cookieCache is enabled with strategy 'jwe' and refreshCache, and account.storeStateStrategy becomes 'cookie' with account.storeAccountCookie: true. Session data then lives entirely in a signed/encrypted cookie, so individual sessions cannot be revoked - the documented way to invalidate everything is to bump session.cookieCache.version and redeploy. In stateless OAuth flows the encrypted account_data cookie holds provider tokens; getAccessToken({ useAccountCookie: true }) can refresh them and server integrations must forward the returned Set-Cookie header. Oversized account cookies are chunked but browsers and proxies still enforce limits, so use database-backed accounts for providers that issue large JWTs.",
+      "avoid": "stateless mode when you need per-session revocation or durable provider token storage",
+      "prefer": "cookieCache + storeAccountCookie only for genuinely stateless apps, with cookieCache.version as the kill switch",
+      "checklist": [
+        "Accept that only global invalidation (cookieCache.version) is possible",
+        "Forward Set-Cookie from token refresh responses in stateless flows",
+        "Store accounts in the database for providers with large JWTs",
+        "Use refreshCache: false plus secondary storage when you want revocable stateless sessions"
+      ],
+      "example": "betterAuth({ session: { cookieCache: { version: \"2\" } } }); // invalidates every cached session",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-025",
+      "topic": "oauth-and-providers",
+      "severity": "must",
+      "title": "Register the exact callback URL /api/auth/callback/<provider> with each provider",
+      "appliesTo": "Social providers and generic OAuth",
+      "when": "Adding or changing an OAuth provider",
+      "guidance": "By default the redirect URI is ${baseURL}${basePath}/callback/${providerName} (with the default base path, https://yourapp.com/api/auth/callback/google). Register that exact URL in the provider console; use the provider option redirectURI only when you need a different one, and then keep it in sync. In 1.7 the generic OAuth plugin was rebuilt on the social-provider path, so its callback moved from /api/auth/oauth2/callback/:id to /api/auth/callback/:id - update the registered URL, replace signIn.oauth2({ providerId }) with signIn.social({ provider }), replace oauth2.link() with linkSocial(), and drop genericOAuthClient() from the client plugins. A wrong or mismatched callback surfaces as invalid_callback_request or no_callback_url errors.",
+      "avoid": "Leaving the old /oauth2/callback/:id URL registered after upgrading, or registering a localhost URL for production",
+      "prefer": "baseURL + basePath + /callback/<provider> registered verbatim at the provider",
+      "checklist": [
+        "Derive the callback URL from baseURL and basePath, not from memory",
+        "Register it exactly at the provider (scheme, host, port, path)",
+        "Move generic OAuth providers to /api/auth/callback/:id",
+        "Re-check callback URLs after any baseURL or basePath change"
+      ],
+      "source": "https://better-auth.com/docs/concepts/oauth.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+        "https://better-auth.com/docs/reference/errors/invalid_callback_request.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-026",
+      "topic": "oauth-and-providers",
+      "severity": "must",
+      "title": "Treat (providerId, accountId) as the account identity and pass accountId, never providerId",
+      "appliesTo": "Account APIs: listAccounts, unlinkAccount, getAccessToken, refreshToken, accountInfo",
+      "when": "Reading or mutating linked provider accounts",
+      "guidance": "Better Auth recognises a provider-side identity by the pair (providerId, accountId); the account row's id is a separate local key. Account-specific APIs now use explicit typed selectors: read id from listAccounts and pass it as accountId to unlinkAccount; for getAccessToken, refreshToken and accountInfo choose exactly one of { accountId: account.id, userId? } or { useAccountCookie: true, userId? }. Remove providerId from every account selector - a request that previously omitted the selector to fall back to the account cookie must now send useAccountCookie: true, and omitting both selectors is invalid. OpenID Connect discovery providers use the verified sub as the account subject, plain OAuth providers use id, the runtime fallback between them is gone, and accountSubject overrides the default when neither is immutable. mapProfileToUser can no longer return id, and getUserInfo().data keeps the provider identifier while getUserInfo().user only holds mutable local fields.",
+      "avoid": "{ providerId: \"github\" } as an account selector, or reading the provider identifier from getUserInfo().user",
+      "prefer": "accountId: account.id from listAccounts, or useAccountCookie: true for cookie-selected flows",
+      "checklist": [
+        "Read the local account id from listAccounts before calling unlinkAccount",
+        "Choose exactly one selector: accountId or useAccountCookie",
+        "Set accountSubject when the provider's sub/id is not immutable",
+        "Keep the provider identifier in getUserInfo().data, not .user"
+      ],
+      "example": "const accounts = await auth.api.listAccounts({ headers });\nconst token = await auth.api.getAccessToken({ body: { accountId: accounts[0].id } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/oauth.md",
+        "https://better-auth.com/docs/concepts/users-accounts.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-027",
+      "topic": "oauth-and-providers",
+      "severity": "must",
+      "title": "Enforce sign-in policy before OAuth completes, not after a session exists",
+      "appliesTo": "Domain-restricted or invite-only sign-ups",
+      "when": "Only certain providers, domains or tenants may sign in",
+      "guidance": "Configure user.validateUserInfo({ user, source }) to reject an OAuth identity before Better Auth creates a user, links an account or signs a returning user in. It runs on create-user (regular callback, ID-token sign-in, One Tap, OAuth Proxy), link-account, and again on every sign-in with the fresh provider email - so a domain check also catches a user whose provider email later moved to a disallowed domain. It works in stateless setups because it runs at the same points regardless of the database. Prefer a provider-specific option when one exists (for example the Google provider's hd option for Workspace domains), and remember that a policy checked only after sign-in has already issued a valid session. For flows that call getUserInfo, a custom implementation can verify the response and return null.",
+      "avoid": "checking the domain in a post-sign-in hook or in the UI after Better Auth has issued a session",
+      "prefer": "user.validateUserInfo returning { error, errorDescription } before the account is provisioned",
+      "checklist": [
+        "Implement user.validateUserInfo for every policy decision",
+        "Cover all three entry points: create-user, link-account, sign-in",
+        "Prefer provider features like the Google hd option where available",
+        "Never gate on a claim that only a client-side check validated"
+      ],
+      "example": "user: {\n  validateUserInfo: ({ user, source }) => {\n    if (source.oauth?.providerId !== \"google\") return;\n    if (!user.email?.endsWith(\"@example.com\")) return { error: \"email_not_allowed\", errorDescription: \"Use your example.com email\" };\n  },\n}",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/oauth.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/users-accounts.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-028",
+      "topic": "oauth-and-providers",
+      "severity": "should",
+      "title": "Configure account linking explicitly and encrypt stored OAuth tokens",
+      "appliesTo": "Apps with several providers or credential + social sign-in",
+      "when": "A user can hold more than one linked provider",
+      "guidance": "account.accountLinking takes enabled, trustedProviders (an array or async (request) => [...]) and allowDifferentEmails (default false). Only providers you list in trustedProviders are trusted to link into an existing user by email - keep that list minimal, since a provider that reports unverified emails can otherwise take over an account. account.encryptOAuthTokens: true encrypts accessToken/refreshToken/idToken before they are written to the account row; account.updateAccountOnSignIn controls whether stored provider data is refreshed on each sign-in. account.storeStateStrategy chooses where the OAuth state payload lives: 'database' (default when a database or secondaryStorage exists, storing it in verification storage plus a signed state cookie) or 'cookie' (stateless, no verification row). Losing or changing the key that encrypts the state cookie returns state_invalid, and pending sign-ins must be restarted.",
+      "avoid": "trustedProviders containing providers that do not verify email, or leaving OAuth tokens unencrypted in the database",
+      "prefer": "account: { encryptOAuthTokens: true, accountLinking: { enabled: true, trustedProviders: [...] } }",
+      "checklist": [
+        "List only email-verifying providers in trustedProviders",
+        "Keep allowDifferentEmails false unless the product requires it",
+        "Set encryptOAuthTokens: true",
+        "Decide storeStateStrategy explicitly if you run a cookie-only deployment"
+      ],
+      "example": "account: {\n  encryptOAuthTokens: true,\n  storeStateStrategy: \"database\",\n  accountLinking: { enabled: true, trustedProviders: [\"google\", \"github\"], allowDifferentEmails: false },\n}",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/users-accounts.md",
+        "https://better-auth.com/docs/reference/errors/state_invalid.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-029",
+      "topic": "oauth-and-providers",
+      "severity": "should",
+      "title": "Keep PKCE on and treat the OAuth state cookie as an in-flight credential",
+      "appliesTo": "Social, generic OAuth and OIDC sign-in",
+      "when": "Configuring authorization URL parameters or troubleshooting state errors",
+      "guidance": "PKCE now defaults to on for the generic OAuth plugin; set pkce: false only for a provider that rejects it. authorizationUrlParams and tokenUrlParams accept only plain string maps. The state payload protects against CSRF and PKCE against code injection; after the callback Better Auth expires the cookie and deletes the verification record when verification storage is used. The encrypted state cookie is an in-flight credential, not a durable store: when upgrading to a release that derives purpose-specific keys, upgrade every node serving the same auth base together and restart sign-in, account-linking and cookie-backed SAML flows that began before the cutover, otherwise callbacks return state_invalid, state_mismatch or state_not_found. Use account.skipStateCookieCheck only for debugging, never in production.",
+      "avoid": "pkce: false as a blanket default, or mixed versions across nodes sharing a verification store",
+      "prefer": "PKCE on, plain-string *_urlParams maps, coordinated deploys of state-cookie changes",
+      "checklist": [
+        "Leave PKCE enabled unless a specific provider rejects it",
+        "Pass only plain string maps to authorizationUrlParams and tokenUrlParams",
+        "Restart pending OAuth/SAML flows after a key-derivation upgrade",
+        "Remove issuer/requireIssuerValidation; issuer validation is automatic in 1.7"
+      ],
+      "example": "genericOAuth({\n  config: [{\n    providerId: \"acme\",\n    clientId: process.env.ACME_ID!,\n    clientSecret: process.env.ACME_SECRET!,\n    authorizationUrlParams: { access_type: \"offline\" },\n  }],\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md",
+        "https://better-auth.com/docs/reference/errors/state_mismatch.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-030",
+      "topic": "oauth-and-providers",
+      "severity": "should",
+      "title": "Handle providers that do not return an email, and gate implicit sign-up",
+      "appliesTo": "GitHub-like providers, invite-only products",
+      "when": "A provider may omit or hide the user's email",
+      "guidance": "When a provider returns no usable email, create a placeholder in mapProfileToUser (a deterministic, non-routable address) so the user row is valid, and remember mapProfileToUser cannot set identity fields such as id. Use disableSignUp to block creating new users from a provider entirely, disableImplicitSignUp to require an explicit opt-in request before a new user is created, and disableIdTokenSignIn to refuse ID-token sign-in from the client. Provider-level requireEmailVerification opts that provider's email into verification before a session is created and should only be enabled for providers that report a trustworthy email_verified signal. Every option accepts a function form for per-request decisions in the same shape.",
+      "avoid": "letting a provider without a verified email auto-create users, or synthesising an email that could collide with a real account",
+      "prefer": "mapProfileToUser placeholder + disableImplicitSignUp for closed products",
+      "checklist": [
+        "Return a deterministic placeholder email when the provider supplies none",
+        "Use disableImplicitSignUp when sign-up must be requested explicitly",
+        "Enable per-provider requireEmailVerification only for trustworthy email_verified signals",
+        "Use disableIdTokenSignIn if client-sent ID tokens are not part of your flow"
+      ],
+      "example": "github: {\n  clientId: process.env.GITHUB_CLIENT_ID!,\n  clientSecret: process.env.GITHUB_CLIENT_SECRET!,\n  disableImplicitSignUp: true,\n  mapProfileToUser: (profile) => ({ email: profile.email ?? `${profile.id}@users.noreply.github.local` }),\n}",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/oauth.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-031",
+      "topic": "plugins",
+      "severity": "must",
+      "title": "Register each plugin on both the server instance and the auth client",
+      "appliesTo": "All plugins and client-only alternatives",
+      "when": "Adding any plugin to betterAuth()",
+      "guidance": "A plugin can be server-side, client-side or both; most plugins need both halves to work. Add the server plugin to plugins: [...] on betterAuth() and the matching client plugin to plugins: [...] on createAuthClient() (from better-auth/client/plugins). The server list initialises schema, endpoints, hooks and rate limits; the client list adds the typed actions and reactive stores. Two ordering rules matter: nextCookies() must be the last plugin in the server array so it can flush Set-Cookie headers, and plugins are applied in array order for option merging. Server-only helpers such as getSessionFromCtx, sessionMiddleware, requireResourceOwnership and requireOrgRole are for custom plugin endpoints, not for application routes.",
+      "avoid": "adding only the client plugin (missing endpoints) or only the server plugin (missing typed actions)",
+      "prefer": "server plugin in betterAuth({ plugins }) and the matching client plugin in createAuthClient({ plugins })",
+      "checklist": [
+        "Add the server plugin to betterAuth({ plugins: [...] })",
+        "Add its client counterpart to createAuthClient({ plugins: [...] })",
+        "Keep auth.ts and auth-client.ts in separate files",
+        "Put nextCookies() last in the server plugins array"
+      ],
+      "example": "// server\nexport const auth = betterAuth({ plugins: [twoFactor(), organization(), nextCookies()] });\n// client\nexport const authClient = createAuthClient({ plugins: [twoFactorClient(), organizationClient()] });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/plugins.md",
+      "sources": [
+        "https://better-auth.com/docs/integrations/next.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-032",
+      "topic": "plugins",
+      "severity": "must",
+      "title": "Import split plugins from their @better-auth/* package, not better-auth/plugins",
+      "appliesTo": "better-auth 1.7.x",
+      "when": "Migrating 1.6 plugins or adding OAuth Provider, MCP, SSO, SCIM, passkey, API keys or Stripe",
+      "guidance": "In 1.7 the in-core export surface is better-auth/plugins (access, admin, anonymous, bearer, captcha, custom-session, device-authorization, email-otp, generic-oauth, haveibeenpwned, jwt, last-login-method, magic-link, multi-session, oauth-popup, oauth-proxy, one-tap, one-time-token, open-api, organization, phone-number, siwe, test-utils, two-factor, username). Everything else ships as its own package: oauthProvider from @better-auth/oauth-provider, MCP helpers from @better-auth/mcp, passkey from @better-auth/passkey, sso from @better-auth/sso, scim from @better-auth/scim, apiKey from @better-auth/api-key, stripe from @better-auth/stripe. The 1.6 oidcProvider plugin no longer exists in better-auth/plugins; the mcp plugin moved to @better-auth/mcp and now composes with the jwt() plugin and @better-auth/cimd. Importing the removed names from better-auth/plugins yields undefined at runtime and a TypeError on call.",
+      "avoid": "import { oidcProvider, mcp } from \"better-auth/plugins\"",
+      "prefer": "import { oauthProvider } from \"@better-auth/oauth-provider\" and import helpers from \"@better-auth/mcp\"",
+      "checklist": [
+        "Replace oidcProvider from better-auth/plugins with oauthProvider from @better-auth/oauth-provider",
+        "Replace mcp from better-auth/plugins with @better-auth/mcp",
+        "Install the matching @better-auth/* package for passkey, sso, scim, api-key and stripe",
+        "Keep every @better-auth/* package on the better-auth version"
+      ],
+      "example": "// 1.7\nimport { oauthProvider } from \"@better-auth/oauth-provider\";\nimport { jwt } from \"better-auth/plugins\";",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/plugins/index.ts#L1-L27",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L494"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-033",
+      "topic": "plugins",
+      "severity": "must",
+      "title": "Validate jwt() plugin options at startup - they throw synchronously",
+      "appliesTo": "jwt() from better-auth/plugins",
+      "when": "Configuring JWKS, remote signing or a custom JWKS path",
+      "guidance": "The jwt() factory throws a BetterAuthError immediately for misconfiguration: 'options.jwks.remoteUrl must be set when using options.jwt.sign', 'options.jwks.keyPairConfig.alg must be specified when options.jwks.remoteUrl is used for OpenID metadata', and 'options.jwks.jwksPath must be a non-empty string starting with '/' and not contain '..''. The default algorithm is EdDSA with the Ed25519 curve (ES256, RSA256, PS256, ECDH-ES, ES512 are also supported). Keep disablePrivateKeyEncryption off - the private key is AES256-GCM encrypted by default. Set jwks.rotationInterval (seconds, default undefined/disabled) together with jwks.gracePeriod (default 30 days) so rotating clients can still verify old tokens, and use jwt.definePayload to keep the token small instead of dumping the whole user object.",
+      "avoid": "jwks.jwksPath: \"jwks\" (no leading slash), remoteUrl without an alg, or jwt.sign without remoteUrl",
+      "prefer": "jwt({ jwks: { keyPairConfig: { alg: \"EdDSA\" }, rotationInterval: 60 * 60 * 24 * 30, gracePeriod: 60 * 60 * 24 * 30 } })",
+      "checklist": [
+        "Set jwks.keyPairConfig.alg explicitly when remoteUrl is used",
+        "Start jwksPath with '/' and never include '..'",
+        "Set rotationInterval and gracePeriod together",
+        "Use jwt.definePayload to control the claims that end up in tokens"
+      ],
+      "example": "jwt({\n  jwks: {\n    keyPairConfig: { alg: \"EdDSA\", crv: \"Ed25519\" },\n    rotationInterval: 60 * 60 * 24 * 30,\n    gracePeriod: 60 * 60 * 24 * 30,\n    jwksPath: \"/.well-known/jwks.json\",\n  },\n  jwt: { definePayload: ({ user }) => ({ id: user.id, email: user.email, role: user.role }) },\n})",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/jwt.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/session-management.md",
+        "https://github.com/better-auth/better-auth/blob/4428f08025f4183537a6c29fc924d994a9f974a1/packages/better-auth/src/plugins/jwt/index.ts#L43-L68"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-034",
+      "topic": "plugins",
+      "severity": "should",
+      "title": "Design two-factor enrolment around the discriminated enableTwoFactor response",
+      "appliesTo": "twoFactor() plugin",
+      "when": "Adding TOTP, OTP or backup-code 2FA",
+      "guidance": "enableTwoFactor now takes method \"totp\" (default) or \"otp\" and returns that method; totpURI and backup codes are present only for \"totp\", so branch on the returned method instead of assuming them. By default twoFactorEnabled stays false until the user verifies a TOTP code - skipVerificationOnEnable: true enables TOTP without enrolment-code verification and weakens the ceremony. Set appName (or the plugin issuer) so the TOTP entry is recognisable, and choose the backup-code options since codes are generated and stored when 2FA is enabled. verifyTotp/verifyOtp accept trustDevice: true, which marks the current device trusted for 30 days and refreshes that window on each successful sign-in. Repeated failed verifications lock the account: TOTP, OTP and backup codes share one counter, a successful verification resets it, and locked attempts return 429 ACCOUNT_TEMPORARILY_LOCKED. On the client, twoFactorClient({ onTwoFactorRedirect({ twoFactorMethods }) { ... } }) receives the enabled method list.",
+      "avoid": "reading totpURI for the otp method, or shipping skipVerificationOnEnable: true by default",
+      "prefer": "branch on response.method, keep skipVerificationOnEnable false, and handle 429 ACCOUNT_TEMPORARILY_LOCKED",
+      "checklist": [
+        "Branch on enableTwoFactor's returned method",
+        "Set appName or the twoFactor issuer for the authenticator entry",
+        "Decide trustDevice (30-day window) per product risk",
+        "Handle the 429 ACCOUNT_TEMPORARILY_LOCKED lockout response",
+        "Use allowPasswordless only for users without a credential account"
+      ],
+      "example": "const data = await authClient.twoFactor.enable({ password });\nif (data.method === \"totp\") showQr(data.totpURI);\nelse showOtpPrompt();\nawait authClient.twoFactor.verifyTotp({ code, trustDevice: true });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/2fa.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-035",
+      "topic": "plugins",
+      "severity": "should",
+      "title": "Model organizations with organizationHooks, teams and an explicit access controller",
+      "appliesTo": "organization() plugin",
+      "when": "Multi-tenant apps with members, invitations, teams or roles",
+      "guidance": "Use organizationHooks (beforeCreateOrganization/afterCreateOrganization, member, invitation and team hooks) - the legacy organizationCreation hooks are deprecated. Create the access controller once with createAccessControl(statement) from better-auth/plugins/access and pass ac/roles to the plugin, then check permissions with the server helper requireOrgRole from your custom endpoints. Enabling teams ({ teams: { enabled: true } }) adds team.memberCount and teamMember.membershipKey columns in 1.7; keep them in sync through the CLI. organization.updateTeam no longer accepts immutable fields (id, createdAt, updatedAt) in the request body, and updateMemberRole now validates that the role exists only after the authorization check, so an unauthorized caller cannot probe role names. Index organization.slug, member.userId, member.organizationId and organizationInvitation.email/organizationId.",
+      "avoid": "re-implementing role checks in app code, or writing to team.memberCount directly",
+      "prefer": "createAccessControl + organizationHooks + requireOrgRole, with schema regenerated after enabling teams",
+      "checklist": [
+        "Define statements and roles with createAccessControl from better-auth/plugins/access",
+        "Move logic from legacy organizationCreation hooks into organizationHooks",
+        "Set teams.enabled only if you need teams, then regenerate the schema",
+        "Index organization.slug and the member/invitation lookup columns"
+      ],
+      "example": "const ac = createAccessControl({ project: [\"read\", \"write\"] });\nconst roles = { admin: ac.newRole({ project: [\"read\", \"write\"] }), member: ac.newRole({ project: [\"read\"] }) };\norganization({ ac, roles, teams: { enabled: true }, organizationHooks: { beforeCreateOrganization: async ({ organization }) => {} } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/organization.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+        "https://better-auth.com/docs/guides/optimizing-for-performance.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-036",
+      "topic": "plugins",
+      "severity": "should",
+      "title": "Send every OTP and magic link through your own transport, and bound the attempts",
+      "appliesTo": "emailOTP(), magicLink(), email verification",
+      "when": "Adding passwordless or email-verification flows",
+      "guidance": "emailOTP() requires sendVerificationOTP({ email, otp, type }); there is no default transport. otpLength defaults to 6 and expiresIn to 300 seconds, and a wrong OTP counts toward allowedAttempts while a correct one stays usable for the matching sign-in, verification or password-reset call. Set overrideDefaultEmailVerification: true if email verification should use an OTP instead of the default link. A password reset that fails later (for example the Have I Been Pwned plugin rejects the new password) does not consume the OTP; with secondaryStorage, set verification.storeInDatabase: true so a failed later step can still leave the OTP usable. verification.storeIdentifier (\"plain\", \"hashed\" or a custom hasher, optionally { default, overrides }) decides whether tokens and OTP keys are stored hashed, and custom hashers must hash the complete identifier including its purpose prefix (magic-link:, auth-state:) or unrelated values share a storage key. As of 1.7, magic-link and email-OTP sign-in for an account whose email was never confirmed removes unproven credentials and revokes existing sessions first, so affected users must reset their password.",
+      "avoid": "leaving allowedAttempts unbounded, or hashing an identifier after stripping its purpose prefix",
+      "prefer": "OTP transport from your mail provider, short expiresIn, hashed storeIdentifier with explicit overrides",
+      "checklist": [
+        "Implement sendVerificationOTP and sendVerificationEmail with your mail provider",
+        "Set otpLength, expiresIn and allowedAttempts explicitly",
+        "Hash stored identifiers, keeping the purpose prefix",
+        "Set verification.storeInDatabase: true when OTP flows combine with secondaryStorage"
+      ],
+      "example": "emailOTP({\n  otpLength: 6,\n  expiresIn: 300,\n  overrideDefaultEmailVerification: true,\n  async sendVerificationOTP({ email, otp, type }) { await mailer.send(email, otp, type); },\n}),\nverification: { storeIdentifier: \"hashed\", storeInDatabase: true }",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/email-otp.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md",
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-037",
+      "topic": "plugins",
+      "severity": "should",
+      "title": "Match captcha rules on full paths and list protected endpoints explicitly",
+      "appliesTo": "captcha() plugin",
+      "when": "Adding bot protection to sign-up, sign-in or password reset",
+      "guidance": "Captcha rules now match full request paths or explicit wildcards, which closes a way to skip a rule through partial path matching: replace a partial path like /sign-in with /sign-in/* or /sign-in/** (and note /sign-in/* also matches /sign-in/email-otp). By default captcha protects /sign-up/email, /sign-in/email and /request-password-reset; setting endpoints replaces that list, so include every path you want protected. Providers are cloudflare-turnstile, google-recaptcha, hcaptcha, captchafox and vercel-botid. secretKey is required for every provider except vercel-botid (which needs the Vercel rewrite and client setup and uses the browser's full request path). siteKey is available for hCaptcha and CaptchaFox to prevent tokens issued for one site key from being redeemed elsewhere. The endpoints option omits the Better Auth base path - keep it in sync if you change basePath.",
+      "avoid": "endpoints: [\"/sign-in\"] (a partial path) or assuming defaults still apply after setting endpoints",
+      "prefer": "explicit protected paths such as \"/sign-in/email\" or \"/two-factor/*\", plus secretKey per environment",
+      "checklist": [
+        "Set exact paths for every protected endpoint, or explicit wildcards",
+        "Remember setting endpoints replaces the defaults",
+        "Pass the captcha token from the client for each protected request",
+        "Set siteKey for hCaptcha/CaptchaFox"
+      ],
+      "example": "captcha({\n  provider: \"cloudflare-turnstile\",\n  secretKey: process.env.TURNSTILE_SECRET_KEY!,\n  endpoints: [\"/sign-up/email\", \"/sign-in/email\", \"/sign-in/email-otp\", \"/request-password-reset\"],\n})",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/plugins/captcha.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-038",
+      "topic": "security-and-csrf",
+      "severity": "must",
+      "title": "Never ship disableCSRFCheck or disableOriginCheck",
+      "appliesTo": "Production configuration",
+      "when": "Debugging a rejected request or onboarding a new frontend origin",
+      "guidance": "Better Auth layers several CSRF defences: non-simple requests (non-simple header or application/json), Origin validation against trustedOrigins, SameSite=Lax session cookies, Fetch Metadata (Sec-Fetch-Site/Mode/Dest) checks that block cross-site navigations for first-login scenarios with no cookies, and no mutations on GET except protocol callbacks that validate nonce/state. Some routes intentionally accept application/x-www-form-urlencoded (sign-in/sign-up email, some callback and token endpoints) and rely on those extra checks instead. advanced.disableCSRFCheck disables all of it - origin validation, Fetch Metadata checks and first-login blocking. advanced.disableOriginCheck disables URL validation for callbackURL, redirectTo, errorCallbackURL and newUserCallbackURL and, for backward compatibility, also disables CSRF protection. If a request is rejected, fix the origin or the client's headers rather than disabling the checks; requests carrying Origin or Referer must use a value listed in trustedOrigins, even for non-browser clients.",
+      "avoid": "advanced: { disableCSRFCheck: true } or disableOriginCheck: true in a deployed environment",
+      "prefer": "add the real origin to trustedOrigins and let the built-in checks run",
+      "checklist": [
+        "Remove disableCSRFCheck and disableOriginCheck from shared config",
+        "Add missing origins to trustedOrigins instead of disabling checks",
+        "Remember disableOriginCheck also turns off CSRF protection",
+        "Treat callbackURL/redirectTo/errorCallbackURL/newUserCallbackURL as validated inputs"
+      ],
+      "source": "https://better-auth.com/docs/reference/security.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-039",
+      "topic": "security-and-csrf",
+      "severity": "must",
+      "title": "Write trustedOrigins as an explicit allowlist, including wildcards and custom schemes",
+      "appliesTo": "Multi-domain, mobile and extension clients",
+      "when": "Allowing additional origins to call the auth handler",
+      "guidance": "By default only baseURL is trusted. trustedOrigins accepts exact origins, wildcard patterns and custom schemes: *.example.com trusts any subdomain on any protocol, https://*.example.com requires https, myapp:// matches a mobile scheme, chrome-extension://YOUR_EXTENSION_ID matches an extension, and exp://** covers Expo URLs. It also accepts async (request) => origins, but that function is called once at initialization and on direct auth.api calls without a request, so return your default list when request is undefined (a dynamic baseURL without fallback throws in that case). Never leave localhost in a production list. Relative callback and redirect URLs may use path, query and fragment syntax but must start with a single '/'; protocol-relative (//...), backslashes, control characters and encoded path separators are rejected. baseURL allowedHosts entries (and the fallback origin) are added to trustedOrigins automatically.",
+      "avoid": "\"*\"-style catch-alls, protocol-relative redirect values, or a dynamic trustedOrigins that throws when request is undefined",
+      "prefer": "an explicit list of production origins plus narrow wildcards or scheme entries for mobile/extension clients",
+      "checklist": [
+        "List exact production origins; use protocol-specific wildcards when possible",
+        "Add myapp:// / exp://** / chrome-extension:// entries for mobile and extension clients",
+        "Return defaults when the dynamic function receives undefined",
+        "Remove localhost origins before shipping"
+      ],
+      "example": "trustedOrigins: [\n  \"https://example.com\",\n  \"https://*.example.com\",\n  \"myapp://\",\n  \"chrome-extension://abcdefghijklmnop\",\n]",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/security.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-040",
+      "topic": "security-and-csrf",
+      "severity": "must",
+      "title": "Validate the Origin yourself in routes that call auth.api directly",
+      "appliesTo": "Custom route handlers wrapping auth.api",
+      "when": "Your own route mutates state for a cookie-authenticated browser request",
+      "guidance": "CSRF, origin and Fetch Metadata checks run only for requests that reach auth.handler. A direct auth.api call skips them even when you pass the browser's headers, and it also skips the trustedOrigins validation of callbackURL, errorCallbackURL, newUserCallbackURL and redirectTo - so you must validate any of those values your route accepts from the request. For a cookie-authenticated mutation, read the Origin header, compare it with the resolved context (await auth.$context -> context.isTrustedOrigin(origin)) and reject with 403 when it is missing or untrusted. Note that isTrustedOrigin uses the origins resolved at startup; if trustedOrigins is a function that adds per-request origins, include those in your check or forward the request to auth.handler when an HTTP route exists.",
+      "avoid": "auth.api.getSession({ headers }) + a state mutation from a custom route with no Origin check",
+      "prefer": "auth.handler for HTTP endpoints, or an explicit context.isTrustedOrigin(origin) gate for direct auth.api mutations",
+      "checklist": [
+        "Prefer forwarding to auth.handler for endpoints that have an HTTP route",
+        "Check Origin against context.isTrustedOrigin before mutating state",
+        "Validate callbackURL/redirectTo you accept from the request",
+        "Remember startup-resolved origins when trustedOrigins is dynamic"
+      ],
+      "example": "const origin = request.headers.get(\"origin\");\nconst context = await auth.$context;\nif (!origin || !context.isTrustedOrigin(origin)) return new Response(null, { status: 403 });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/security.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/api.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-041",
+      "topic": "security-and-csrf",
+      "severity": "must",
+      "title": "Turn rate limiting on in production and give it real client addresses and storage",
+      "appliesTo": "Production deployments",
+      "when": "Exposing auth endpoints to the internet",
+      "guidance": "The built-in limiter is disabled in development by default, so set rateLimit.enabled: true explicitly. Configure window (seconds) and max globally and per path with customRules (for example \"/sign-in/email\": { window: 10, max: 3 }, or a function; false disables a path). Exceeded requests return 429 with an X-Retry-After header in seconds. In-memory counters are unsuitable for serverless or multi-instance deployments: use storage: \"database\" (requires the rateLimit table), storage: \"secondary-storage\", or customStorage.consume(key, rule) which must check and increment atomically in one operation. Per-client limits only work when the address is trustworthy: either your proxy replaces a header you list in advanced.ipAddress.ipAddressHeaders, or your proxies append to X-Forwarded-For and you list them in advanced.ipAddress.trustedProxies (read right-to-left, skipping those proxies). advanced.ipAddress.disableIpTracking: true turns the limiter off for every HTTP request and stops recording client addresses on new sessions.",
+      "avoid": "storage-less rate limiting on serverless, or reading a client-settable header you cannot trust",
+      "prefer": "enabled: true with database/secondary storage and explicit ipAddressHeaders or trustedProxies",
+      "checklist": [
+        "Set rateLimit.enabled: true and choose window/max",
+        "Add customRules for sign-in, sign-up, OTP and password-reset paths",
+        "Use storage: \"database\" | \"secondary-storage\" or an atomic customStorage.consume",
+        "Configure ipAddressHeaders or trustedProxies for real client addresses"
+      ],
+      "example": "betterAuth({\n  rateLimit: {\n    enabled: true,\n    window: 60,\n    max: 100,\n    customRules: { \"/sign-in/email\": { window: 10, max: 3 }, \"/get-session\": false },\n    storage: \"secondary-storage\",\n  },\n  advanced: { ipAddress: { trustedProxies: [\"192.0.2.10\", \"10.0.0.0/24\"] } },\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/rate-limit.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md",
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-042",
+      "topic": "security-and-csrf",
+      "severity": "must",
+      "title": "Invalidate sessions and rotate credentials when authentication factors change",
+      "appliesTo": "Password change and reset flows",
+      "when": "A user changes or resets a password, or links a new credential",
+      "guidance": "Pass revokeOtherSessions: true to changePassword so other devices are signed out. For resets, enable emailAndPassword.revokeSessionsOnPasswordReset so all sessions are revoked when the new password is saved: with a transactional adapter the password change and revocation run in one transaction and revocation happens first (if it fails, the request errors and the old password stays), while without transactions a save failure can leave sessions revoked with the old password intact. With secondaryStorage the sessions are removed after commit on a best-effort basis - a failure there is logged and those sessions can stay valid until they expire. Password hashing is scrypt by default; override it only through emailAndPassword.password.hash/verify, and never store a password that was accepted by a weaker custom verifier. On 1.7, credential accounts use providerId \"credential\" with the user's id as accountId, so a user has one credential row.",
+      "avoid": "changing a password without revoking other sessions, or hashing passwords outside emailAndPassword.password",
+      "prefer": "revokeOtherSessions: true on changePassword and revokeSessionsOnPasswordReset: true with a transactional adapter",
+      "checklist": [
+        "Pass revokeOtherSessions: true on changePassword",
+        "Set revokeSessionsOnPasswordReset: true",
+        "Enable adapter transactions if you need atomic revoke-and-save",
+        "Keep the default scrypt hashing unless you have a vetted replacement"
+      ],
+      "example": "await authClient.changePassword({ currentPassword, newPassword, revokeOtherSessions: true });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md",
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-043",
+      "topic": "security-and-csrf",
+      "severity": "should",
+      "title": "Keep email enumeration protection honest across plugins",
+      "appliesTo": "emailAndPassword sign-up and /change-email",
+      "when": "Email existence must not be observable",
+      "guidance": "The sign-up endpoint returns the same 200 response for an existing email only when requireEmailVerification is true or autoSignIn is false - i.e. when the response carries no session token. With the default configuration it still answers 422 for an existing email. /change-email always returns a success response. When plugins add user fields (admin, two-factor, phone-number) the synthetic response must include them to be indistinguishable from a real sign-up: use emailAndPassword.customSyntheticUser with the provided coreFields (name, email, emailVerified, image, createdAt, updatedAt), additionalFields and a generated id, assembled in your database's column order (core fields, plugin fields, additional fields, id last). emailAndPassword.onExistingUserSignUp is only invoked when requireEmailVerification is true or autoSignIn is false.",
+      "avoid": "claiming enumeration protection while autoSignIn stays true and the response still returns 422",
+      "prefer": "requireEmailVerification: true (or autoSignIn: false) plus customSyntheticUser covering every plugin field",
+      "checklist": [
+        "Set requireEmailVerification: true or autoSignIn: false to activate the protection",
+        "Add customSyntheticUser when plugins add user columns",
+        "Match your database column order, with id last",
+        "Verify the response body and status for a duplicate email"
+      ],
+      "example": "emailAndPassword: {\n  enabled: true,\n  requireEmailVerification: true,\n  customSyntheticUser: ({ coreFields, additionalFields, id }) => ({ ...coreFields, role: \"user\", banned: false, ...additionalFields, id }),\n}",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/authentication/email-password.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-044",
+      "topic": "deployment",
+      "severity": "should",
+      "title": "Use advanced.backgroundTasks.handler on serverless runtimes",
+      "appliesTo": "Vercel, Cloudflare Workers and other serverless platforms",
+      "when": "Responses are slow because of cleanup, analytics, rate-limit writes or email",
+      "guidance": "advanced.backgroundTasks.handler receives a promise and lets non-critical work finish after the response is sent - pass waitUntil from @vercel/functions or from cloudflare:workers. Hooks can defer work explicitly with ctx.context.runInBackground(promise) or runInBackgroundOrAwait. The trade-off is documented: the response returns optimistic data before the database is updated, so only enable it where eventual consistency is acceptable. On serverless, pair it with a shared rate-limit store, and remember that backgroundTasks also covers sending back-channel logout messages during sign-out for the OAuth Provider.",
+      "avoid": "awaiting email delivery or analytics inline on a serverless request path",
+      "prefer": "advanced.backgroundTasks.handler = waitUntil, plus runInBackground inside hooks",
+      "checklist": [
+        "Pass the platform waitUntil as advanced.backgroundTasks.handler",
+        "Move cleanup, analytics and rate-limit counter work off the response path",
+        "Confirm the flow tolerates eventual consistency",
+        "Use runInBackground for sign-out logout messages"
+      ],
+      "example": "import { waitUntil } from \"@vercel/functions\";\nexport const auth = betterAuth({ advanced: { backgroundTasks: { handler: waitUntil } } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/reference/options.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/optimizing-for-performance.md",
+        "https://better-auth.com/docs/guides/1-7-upgrade-guide.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-045",
+      "topic": "deployment",
+      "severity": "must",
+      "title": "Canonicalize the request origin to baseURL at the route boundary behind a proxy",
+      "appliesTo": "TLS-terminating proxies, custom servers, containers",
+      "when": "Running behind a reverse proxy or on a fixed internal bind address",
+      "guidance": "Several features read the incoming request origin: DPoP compares the proof's htu claim with the URL the token endpoint computes for itself, the OAuth Provider returns consentPage/loginPage as relative paths that a server-side redirect must resolve against an absolute origin, and origin checks use it too. Behind a TLS terminator that computed URL can be the internal bind address (http://0.0.0.0:3000) or the proxy's internal scheme and port, so a valid DPoP proof or a valid redirect is rejected. Treat baseURL as the server identity and canonicalize the incoming scheme and host to it once, at the route boundary, before the provider reads the request - one helper fixes consent redirects, the htu check and origin checks together. Only enable advanced.trustedProxyHeaders when the proxy is what sets X-Forwarded-Host/X-Forwarded-Proto and end users cannot.",
+      "avoid": "letting the provider compute URLs from the internal socket address, or trusting forwarded headers from an untrusted edge",
+      "prefer": "one origin-normalizing helper at the route boundary, with baseURL pinned per environment",
+      "checklist": [
+        "Rewrite scheme and host to baseURL before forwarding to auth.handler",
+        "Enable trustedProxyHeaders only when your proxy sets the headers",
+        "Enable backgroundTasks so logout messages do not slow sign-out",
+        "Verify discovery, JWKS, issuer and callback URLs use the public origin"
+      ],
+      "example": "app.all(\"/api/auth/*\", (req, res) => {\n  req.headers[\"x-forwarded-host\"] = new URL(BASE_URL).host;\n  req.headers[\"x-forwarded-proto\"] = new URL(BASE_URL).protocol.replace(\":\", \"\");\n  return authHandler(req, res);\n});",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/security.md",
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-046",
+      "topic": "deployment",
+      "severity": "should",
+      "title": "Put nextCookies() last in Next.js so server actions can set cookies",
+      "appliesTo": "Next.js App Router, RSC and server actions",
+      "when": "Better Auth runs inside server actions or server components",
+      "guidance": "In Next.js, a server action cannot mutate response headers directly, so a Set-Cookie emitted by Better Auth can be lost. The nextCookies() plugin from better-auth/next-js flushes the Set-Cookie header automatically and must be the last plugin in the array - with the documented note 'make sure this is the last plugin in the array'. Mount the handler at app/api/auth/[...all]/route.ts via toNextJsHandler(auth), and prefetch the session in server components with auth.api.getSession({ headers: await headers() }) and pass it to the client to avoid an extra round-trip. Use the cookie-based checks in middleware; the Node.js runtime middleware path (Next.js 15.2+) is the supported way to read sessions there.",
+      "avoid": "server actions that sign in or set cookies without nextCookies(), or nextCookies() placed before other plugins",
+      "prefer": "plugins: [..., nextCookies()] plus toNextJsHandler at app/api/auth/[...all]/route.ts",
+      "checklist": [
+        "Add nextCookies() as the final server plugin",
+        "Mount toNextJsHandler(auth) on the catch-all auth route",
+        "Prefetch the session in RSC and pass it to the client",
+        "Use cookie-based session checks in middleware"
+      ],
+      "example": "// app/api/auth/[...all]/route.ts\nexport const { GET, POST } = toNextJsHandler(auth);\n// auth.ts\nplugins: [organization(), nextCookies()]",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/integrations/next.md",
+      "sources": [
+        "https://better-auth.com/docs/guides/optimizing-for-performance.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-047",
+      "topic": "deployment",
+      "severity": "should",
+      "title": "Defer session refresh and keep sessions off read-only replicas",
+      "appliesTo": "Read-replica and blue/green database topologies",
+      "when": "GET requests are routed to read-only replicas",
+      "guidance": "By default GET /get-session performs database writes to refresh the session when updateAge is reached, which fails or lags on a read-only replica. session.deferSessionRefresh: true makes GET read-only and returns needsRefresh: true so the client issues the POST that performs the refresh. Combine it with session.disableSessionRefresh if you want expiry-based-only behaviour, and with secondaryStorage or session.storeSessionInDatabase depending on whether reads must hit the primary replica. For multi-instance deployments sharing a verification store, upgrade every node together: previously issued Magic Links cannot be redeemed and OAuth/SAML sign-ins must be restarted if they began before a verification-identifier change.",
+      "avoid": "routing GET /get-session to a read-only replica while refresh writes are still enabled",
+      "prefer": "deferSessionRefresh: true plus an explicit secondary-storage or database write path for POST",
+      "checklist": [
+        "Enable deferSessionRefresh when GET hits a replica",
+        "Make sure the client performs the follow-up POST refresh",
+        "Upgrade all nodes that share verification storage at once",
+        "Restart pending magic-link and OAuth/SAML flows after such an upgrade"
+      ],
+      "example": "betterAuth({ session: { deferSessionRefresh: true, updateAge: 60 * 60 * 24 } });",
+      "exampleLang": "ts",
+      "source": "https://better-auth.com/docs/concepts/session-management.md",
+      "sources": [
+        "https://better-auth.com/docs/reference/options.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-048",
+      "topic": "deployment",
+      "severity": "should",
+      "title": "Plan for real transactions and platform limits before enabling SSO, SCIM or device flows",
+      "appliesTo": "Enterprise SSO, SCIM and OAuth device authorization",
+      "when": "Adding enterprise provisioning or device sign-in",
+      "guidance": "SCIM 1.7 replaces the legacy models with scimConnectionBinding, scimIdentityTombstone, scimSubject, scimUser, scimGroup, scimGroupMember and scimProjectionGrant (plus scimManagedConnection, scimManagedCredential and scimManagedConnectionEvent in managed mode). It requires native interactive transactions in the adapter - Cloudflare D1 cannot provide the required transaction behaviour - and never links by email, so retained users cause 409 Conflict unless identity.resolveUser returns an explicit decision. Legacy SCIM tables are not converted: plan a maintenance window, back up, reprovision. Similar preparation applies elsewhere: move oauthApplication rows to oauthClient (redirectUrls -> redirectUris, metadata -> JSON, delete the legacy oauthAccessToken table), and deduplicate deviceCode/userCode before the new unique indexes are applied, with custom generateDeviceCode/generateUserCode staying within 191 characters. Device flows must serve the verification and approval UI over HTTPS and show the client, scopes and resource before explicit approval.",
+      "avoid": "applying the generated 1.7 schema to a database with legacy SCIM or oauthApplication data and expecting it to be converted",
+      "prefer": "reprovision SCIM on a transactional adapter and migrate OAuth client records by hand before the schema change",
+      "checklist": [
+        "Enable native interactive transactions before SCIM (not on Cloudflare D1)",
+        "Reprovision SCIM instead of migrating legacy tables in place",
+        "Move oauthApplication -> oauthClient and drop oauthAccessToken yourself",
+        "Deduplicate deviceCode/userCode and bound them to 191 characters"
+      ],
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://better-auth.com/docs/plugins/scim.md",
+        "https://better-auth.com/docs/plugins/device-authorization.md"
+      ]
+    },
+    {
+      "id": "BETTER-AUTH-BP-049",
+      "topic": "deployment",
+      "severity": "info",
+      "title": "Follow the documented post-deploy verification list for 1.7",
+      "appliesTo": "Upgrading a running deployment to 1.7.x",
+      "when": "Rolling out a 1.7 upgrade to production",
+      "guidance": "The 1.7 upgrade guide ends with an explicit verification checklist: sign in with email and password, each OAuth or SSO provider, and Google One Tap when configured; link, list, refresh and unlink external accounts; exercise OAuth authorization, refresh, revocation, discovery and protected-resource checks if you run an identity provider; connect an MCP client and complete one protected request; confirm SAML SP-initiated login and, when enabled, IdP-initiated login; confirm SCIM user linking, group membership, lifecycle changes and projections before resuming provisioning; and confirm proxy deployments generate public callback, issuer, discovery and JWKS URLs. Deploy the 1.7 packages and configuration changes together, and restart every app instance after schema changes to clear cached schema mismatches.",
+      "avoid": "treating the package bump as the whole upgrade, or leaving instances on mixed versions",
+      "prefer": "a staged rollout that walks the documented verification list per environment",
+      "checklist": [
+        "Deploy packages and config changes together",
+        "Verify every configured sign-in path end to end",
+        "Verify account link/list/refresh/unlink and OAuth provider endpoints",
+        "Confirm proxy deployments emit public callback, issuer, discovery and JWKS URLs"
+      ],
+      "example": "npx auth upgrade          # bump better-auth and every @better-auth/* package\nnpx auth generate         # review and apply the 1.7 schema\n# then walk the upgrade guide's verification list per environment",
+      "exampleLang": "bash",
+      "source": "https://better-auth.com/docs/guides/1-7-upgrade-guide.md",
+      "sources": [
+        "https://better-auth.com/docs/concepts/cli.md"
+      ]
+    }
+  ]
+}

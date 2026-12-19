@@ -111,3 +111,39 @@ The table shows one import for each supported entry point. Factory checks share 
 | Collection factories | Check that typed containers contain schema objects rather than arbitrary values. Resolve array lengths without rejecting the empty tuple or intentionally empty union. |
 | Asynchronous parsing and codecs | Follow schema factories, refinements and transforms to parse call sites. Extract direction-specific codec behavior. |
 | Additional entry points | Review the release exports and contracts separately for Zod Mini, core, and the compatibility entry point for v3. |
+
+## Best-practice evidence basis
+
+- Schema API, parsing and type inference: read https://zod.dev/api and https://zod.dev/basics at commit `b500a2ee95134f81d74da7911d7378dd2853d042` (topics `core`, `type-inference`).
+- Error customization and formatting: read https://zod.dev/error-customization and https://zod.dev/error-formatting for the `error` param, the precedence chain (check, schema, per-parse, global, locale), locales and the treeify/flatten/prettify helpers (topic `parsing-and-errors`).
+- v4 migration and release notes: the pinned release posts https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/blog/zod-4-5.mdx and https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/blog/zod-4-6.mdx plus https://zod.dev/v4/changelog and https://zod.dev/v4 and https://zod.dev/v4/versioning — read for the 4.5/4.6 behavior changes (topics `v4-migration`, `objects-and-strictness`, `transforms-and-coercion`).
+- Packaging, compilation and JSON Schema: read https://zod.dev/packages/mini and https://zod.dev/packages/zod and https://zod.dev/compile and https://zod.dev/json-schema for Zod Mini, AOT compilation and JSON Schema conversion (topic `performance-and-mini`).
+- Supporting contracts: https://zod.dev/codecs (codecs and pipes), https://zod.dev/library-authors (generic signatures and multi-version support), https://zod.dev/metadata (registries) and https://zod.dev/packages/core (internals and issue types), plus the pinned optionality note https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/wiki/optionality.md (topic `objects-and-strictness`).
+- Every page was read offline at the pinned commit. Zod 3 documentation pages were used only for the explicit v3 → v4 contrasts recorded under `v4-migration`; the practices themselves describe Zod 4.6.7 behavior.
+
+## Added rules (this pass)
+
+| Rule | Status | Evidence |
+| --- | --- | --- |
+| ZOD-055 | Add | Instance selector over `z.string()` receivers with the `prohibit` check on members `ip` and `cidr`. Zod 4 does not define either method on `ZodString` (the interface entry is commented out and the runtime method list goes from `ksuid` to `ipv4`/`ipv6`/`cidrv4`/`cidrv6`), so a call is a `TypeError`. [Source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L497-L506) and [migration note](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L347-L355). |
+| ZOD-056 | Add | `absent` field check on argument 0 of the scalar factories (`string`, `number`, `bigint`, `boolean`, `date`) for the keys `errorMap`, `invalid_type_error` and `required_error`. `$ZodTypeDef` carries only `error`, so those keys are an excess-property error and are ignored at runtime. [Source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92). |
+| ZOD-057 | Add | Instance selector over `z.object`/`z.strictObject`/`z.looseObject` receivers with the `prohibit` check on members `nonstrict` and `deepPartial`. `.nonstrict()` is gone; `.deepPartial()` moved to the top-level `z.deepPartial(schema)` in 4.5. [Source](https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L461-L467). |
+
+The earlier "Schema shape and method migrations" entry under `## Deferred (needs engine support)`
+above is now partially closed: the engine's `kind: "instance"` selector with a `from` entry-point
+array resolves schema receivers for the first factory hop, which is what ZOD-055 and ZOD-057 use.
+Chained receivers such as `z.string().min(1).ip()` are still out of reach; see the contract
+inventory's `## Deferred (engine gap)` table.
+
+## Deferred contract candidates
+
+| Contract | Why it was not made a rule this pass |
+| --- | --- |
+| `{ message, error }` together throws a plain `Error` with the message `Cannot specify both message and error params` (https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L674-L678) | Expressible today with `checks` + `expect: "exclusiveKeys"` on `fields: ["message", "error"]`, but it needs one selector per entry point and one name per scalar factory, and the three new rule IDs available in this pass were spent on the removed-API rules above. Documented as contract 19 in the [contract inventory](sdk-contracts.md). |
+| Chained receivers, e.g. `z.string().min(1).ip()` | `kind: "instance"` folds the receiver path into the resolved origin (`zod.string.min`), so `names` only matches the literal first hop. A `names` prefix mode would be needed to stay zero-false-positive. |
+| `z.record(z.enum([...]), value)` requires every enum key | Needs the literal values of the key schema compared with the input object, i.e. data flow rather than presence checks. |
+| `.partial()` / `z.deepPartial()` throw on an object carrying its own refinement | Requires knowing whether the receiver schema has refinements, which is not observable from the call site. |
+| `z.intersection` unmergable results throw a plain `Error`; a sync parse of an async schema throws `$ZodAsyncError`; `z.getDiscriminatedOption` throws on an ambiguous tag | All three depend on runtime data or on the receiver's internal shape, not on an argument pattern. |
+| `z.toJSONSchema()` throws on unrepresentable types | The failure depends on the schema tree passed to the call, not on the call's argument shape. |
+| Single-argument `z.record(valueSchema)` | The 4.6.7 runtime still accepts the shorthand, so a blocking rule would false-positive on working code; it stays advisory under ZOD-001/ZOD-004 and is covered by ZOD-BP-019 and ZOD-BP-043. |
+| Zod Mini surface (functional API, no default locale, missing memoizer for cyclical input) | The selectors in this pack are keyed on `zod`/`zod/v4` factory names; the functional `zod/mini` entry point is documented in ZOD-BP-051 and ZOD-BP-052 instead. |

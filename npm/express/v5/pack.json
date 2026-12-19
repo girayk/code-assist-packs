@@ -23,7 +23,14 @@
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/utils.js#L162-L184",
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L364-L369",
     "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/config.js#L42-L45",
-    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.query.js#L85-L90"
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.query.js#L85-L90",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L77-L81",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.json.js#L393-L397",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L81-L81",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.urlencoded.js#L318-L326",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.static.js#L549-L551",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L753-L755",
+    "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.cookie.js#L262-L276"
   ],
   "selectors": [
     {
@@ -137,18 +144,50 @@
       "feature": "responseStatus",
       "kind": "instance",
       "from": "express",
-      "names": ["default", "default.Router", "Router"],
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
       "callback": {
-        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
         "param": 1,
         "maxParams": 3
       },
-      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use", "status"],
-      "members": ["status"],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "status"
+      ],
       "argumentContract": {
         "member": "status",
         "argument": 0,
-        "test": { "kind": "number", "integer": true, "min": 100, "max": 999 },
+        "test": {
+          "kind": "number",
+          "integer": true,
+          "min": 100,
+          "max": 999
+        },
         "rule": {
           "id": "EXPRESS-007",
           "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L65-L77",
@@ -162,14 +201,43 @@
       "feature": "removedResponseSendfile",
       "kind": "instance",
       "from": "express",
-      "names": ["default", "default.Router", "Router"],
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
       "callback": {
-        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
         "param": 1,
         "maxParams": 3
       },
-      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use", "status", "send", "json"],
-      "members": ["sendfile"],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status",
+        "send",
+        "json"
+      ],
+      "members": [
+        "sendfile"
+      ],
       "prohibit": {
         "id": "EXPRESS-008",
         "advisory": true,
@@ -182,14 +250,42 @@
       "feature": "removedRequestAccepts",
       "kind": "instance",
       "from": "express",
-      "names": ["default", "default.Router", "Router"],
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
       "callback": {
-        "methods": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
         "param": 0,
         "maxParams": 3
       },
-      "fluent": ["get", "post", "put", "delete", "patch", "head", "options", "all", "use"],
-      "members": ["acceptsCharset", "acceptsEncoding", "acceptsLanguage"],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use"
+      ],
+      "members": [
+        "acceptsCharset",
+        "acceptsEncoding",
+        "acceptsLanguage"
+      ],
       "prohibit": {
         "id": "EXPRESS-009",
         "advisory": true,
@@ -202,17 +298,36 @@
       "feature": "etagSetting",
       "kind": "instance",
       "from": "express",
-      "names": ["default"],
-      "members": ["set"],
+      "names": [
+        "default"
+      ],
+      "members": [
+        "set"
+      ],
       "argumentContract": {
         "member": "set",
         "argument": 1,
-        "whenArg": { "argument": 0, "equals": "etag" },
+        "whenArg": {
+          "argument": 0,
+          "equals": "etag"
+        },
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "oneOf", "values": ["weak", "strong", true, false], "allowMissing": true },
-            { "kind": "function", "allowMissing": true }
+            {
+              "kind": "oneOf",
+              "values": [
+                "weak",
+                "strong",
+                true,
+                false
+              ],
+              "allowMissing": true
+            },
+            {
+              "kind": "function",
+              "allowMissing": true
+            }
           ]
         },
         "rule": {
@@ -228,17 +343,36 @@
       "feature": "queryParserSetting",
       "kind": "instance",
       "from": "express",
-      "names": ["default"],
-      "members": ["set"],
+      "names": [
+        "default"
+      ],
+      "members": [
+        "set"
+      ],
       "argumentContract": {
         "member": "set",
         "argument": 1,
-        "whenArg": { "argument": 0, "equals": "query parser" },
+        "whenArg": {
+          "argument": 0,
+          "equals": "query parser"
+        },
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "oneOf", "values": ["simple", "extended", true, false], "allowMissing": true },
-            { "kind": "function", "allowMissing": true }
+            {
+              "kind": "oneOf",
+              "values": [
+                "simple",
+                "extended",
+                true,
+                false
+              ],
+              "allowMissing": true
+            },
+            {
+              "kind": "function",
+              "allowMissing": true
+            }
           ]
         },
         "rule": {
@@ -247,6 +381,505 @@
           "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.query.js#L85-L90",
           "requirement": "app.set('query parser', value) accepts only 'simple', 'extended', a boolean or a custom function; compileQueryParser throws for any other value.",
           "fix": "Use app.set('query parser', 'simple'), 'extended', true, false, or a custom parser function."
+        }
+      }
+    },
+    {
+      "feature": "responseVaryRequiresField",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "vary"
+      ],
+      "argumentContract": {
+        "member": "vary",
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "EXPRESS-012",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L878-L882",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.vary.js#L7-L21",
+          "requirement": "res.vary(field) requires a field argument; calling it with no argument throws a TypeError (field argument is required).",
+          "fix": "Pass the header field name, for example res.vary('Accept-Encoding')."
+        }
+      }
+    },
+    {
+      "feature": "responseSetContentTypeString",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "set",
+        "header"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "whenArg": {
+          "argument": 0,
+          "equals": "Content-Type"
+        },
+        "test": {
+          "kind": "nonEmptyString",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "EXPRESS-013",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L678-L681",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.set.js#L78-L89",
+          "requirement": "res.set('Content-Type', value) requires a string value; an array throws a TypeError (Content-Type cannot be set to an Array) and any other non-string value fails inside mime.contentType().",
+          "fix": "Pass a single media type string, for example res.set('Content-Type', 'text/html')."
+        }
+      }
+    },
+    {
+      "feature": "responseSendFilePath",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "sendFile"
+      ],
+      "argumentContract": {
+        "member": "sendFile",
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "EXPRESS-014",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L382-L388",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.sendFile.js#L17-L31",
+          "requirement": "res.sendFile(path) requires a non-empty string path; a missing or non-string path throws a TypeError (path argument is required to res.sendFile / path must be a string to res.sendFile).",
+          "fix": "Pass an absolute file path string, or a relative path together with options.root."
+        }
+      }
+    },
+    {
+      "feature": "requestGetHeaderName",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 0,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use"
+      ],
+      "members": [
+        "get",
+        "header"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "EXPRESS-015",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/request.js#L63-L71",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/req.get.js#L36-L58",
+          "requirement": "req.get(name) / req.header(name) require a non-empty string header name; a missing or non-string name throws a TypeError (name argument is required to req.get / name must be a string to req.get).",
+          "fix": "Pass the header name as a string, for example req.get('Content-Type')."
+        }
+      }
+    },
+    {
+      "feature": "applicationParamLegacySignature",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default"
+      ],
+      "members": [
+        "param"
+      ],
+      "argumentContract": {
+        "member": "param",
+        "argument": 0,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "EXPRESS-016",
+          "advisory": true,
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L322-L334",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/Router.js#L500-L504",
+          "requirement": "Express 5 removed the legacy one-argument app.param(fn) signature: the function is forwarded to router.param as the parameter name with no callback, which throws TypeError: argument fn is required.",
+          "fix": "Declare name and callback explicitly: app.param('id', (req, res, next, value) => next())."
+        }
+      }
+    },
+    {
+      "feature": "bodyParserVerifyOption",
+      "kind": "call",
+      "from": "express",
+      "names": [
+        "json",
+        "urlencoded",
+        "text",
+        "raw",
+        "default.json",
+        "default.urlencoded",
+        "default.text",
+        "default.raw"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "verify"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "EXPRESS-017",
+            "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L77-L81",
+            "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.json.js#L393-L397",
+            "requirement": "The verify option of express.json/urlencoded/text/raw must be a function; creating the parser with another value throws TypeError: option verify must be function.",
+            "fix": "Pass a verify(req, res, buf, encoding) callback, or omit the option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "urlencodedParameterLimitOption",
+      "kind": "call",
+      "from": "express",
+      "names": [
+        "urlencoded",
+        "default.urlencoded"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "parameterLimit"
+          ],
+          "expect": "number",
+          "min": 1,
+          "allowMissing": true,
+          "rule": {
+            "id": "EXPRESS-018",
+            "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L81-L81",
+            "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.urlencoded.js#L318-L326",
+            "requirement": "express.urlencoded({ parameterLimit }) must be a positive number; 0 or a non-number throws TypeError: option parameterLimit must be a positive number.",
+            "fix": "Set parameterLimit to a positive integer such as 1000 (the default)."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "staticSetHeadersOption",
+      "kind": "call",
+      "from": "express",
+      "names": [
+        "static",
+        "default.static"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "setHeaders"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "EXPRESS-019",
+            "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/express.js#L79-L79",
+            "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/express.static.js#L549-L551",
+            "requirement": "express.static(root, options) requires options.setHeaders to be a function; any other value throws TypeError: option setHeaders must be function.",
+            "fix": "Pass setHeaders(res, path, stat) { ... }, or omit the option."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "signedCookieWithoutCookieParser",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "cookie"
+      ],
+      "when": {
+        "missingDependencies": [
+          "cookie-parser"
+        ]
+      },
+      "checks": [
+        {
+          "member": "cookie",
+          "argument": 2,
+          "fields": [
+            "signed"
+          ],
+          "expect": "falsy",
+          "rule": {
+            "id": "EXPRESS-020",
+            "advisory": true,
+            "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L753-L755",
+            "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.cookie.js#L262-L276",
+            "requirement": "res.cookie(name, value, { signed: true }) requires req.secret, which cookie-parser provides; without it Express throws Error: cookieParser(\"secret\") required for signed cookies.",
+            "fix": "Mount cookieParser(process.env.COOKIE_SECRET) before the route, or drop { signed: true }."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "sendFileRelativeWithoutRoot",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "callback": {
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "head",
+          "options",
+          "all",
+          "use"
+        ],
+        "param": 1,
+        "maxParams": 3
+      },
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all",
+        "use",
+        "status"
+      ],
+      "members": [
+        "sendFile"
+      ],
+      "argumentContract": {
+        "member": "sendFile",
+        "argument": 0,
+        "whenArg": {
+          "argument": 1,
+          "field": "root",
+          "absent": true
+        },
+        "test": {
+          "kind": "prefix",
+          "prefix": "/"
+        },
+        "rule": {
+          "id": "EXPRESS-021",
+          "advisory": true,
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/response.js#L396-L398",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/res.sendFile.js#L33-L39",
+          "requirement": "res.sendFile(path, options) throws TypeError: path must be absolute or specify root to res.sendFile when a relative path is used without options.root.",
+          "fix": "Pass path.resolve(...), or res.sendFile('name.txt', { root: path.join(__dirname, 'files') })."
+        }
+      }
+    },
+    {
+      "feature": "routeHandlerFunction",
+      "kind": "instance",
+      "from": "express",
+      "names": [
+        "default",
+        "default.Router",
+        "Router"
+      ],
+      "members": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "head",
+        "options",
+        "all"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "function",
+              "allowMissing": true
+            },
+            {
+              "kind": "array",
+              "allowMissing": true
+            }
+          ]
+        },
+        "rule": {
+          "id": "EXPRESS-022",
+          "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/lib/application.js#L471-L482",
+          "test": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/test/app.router.js#L58-L61",
+          "requirement": "app.METHOD(path, handler, ...) requires handler functions; passing a literal non-function throws TypeError: argument handler must be a function.",
+          "fix": "Pass a request handler function such as app.get('/foo', (req, res) => res.send('ok'))."
         }
       }
     }
@@ -268,5 +901,646 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "EXPRESS-BP-001",
+      "topic": "core",
+      "title": "Compose one app per process from feature routers, not one huge app file",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Structuring a service that has more than a handful of endpoints",
+      "guidance": "express() returns the application object; express.Router() returns a mountable middleware+route instance. Build one router module per feature area (routes, controller/handler, validation) and mount it with app.use('/prefix', router), so ordering, auth and error handling stay visible in one place. Sub-applications mounted with app.use() inherit settings that are not explicitly set on the child, but case sensitive routing and strict routing are copied when the child router is created, so set them before the first route is registered.",
+      "avoid": "A single index.js that registers dozens of routes inline with mixed auth rules",
+      "prefer": "One express.Router() module per domain, mounted under a path prefix in a documented order",
+      "checklist": [
+        "Create routes/<domain>.js exporting an express.Router()",
+        "Mount routers in app.js with app.use('/api/<domain>', router) after global middleware",
+        "Set case sensitive routing / strict routing before registering any route",
+        "Keep app.listen() in a separate server.js so the app can be imported by tests"
+      ],
+      "example": "// routes/users.js\nimport { Router } from 'express'\nconst router = Router()\nrouter.get('/:id', getUser)\nexport default router\n\n// app.js\nimport express from 'express'\nimport users from './routes/users.js'\nconst app = express()\napp.set('case sensitive routing', true)\napp.use('/api/users', users)",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/api/application/",
+      "sources": [
+        "https://expressjs.com/en/5x/api/router/",
+        "https://expressjs.com/en/5x/guide/routing/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-002",
+      "topic": "core",
+      "title": "Treat the middleware stack as the request pipeline and order it deliberately",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Deciding where a new middleware, parser or handler is registered",
+      "guidance": "Middleware functions are executed in the order they are added with app.use()/app.METHOD(). Every stage sees the request/response objects produced by the previous stage, so global concerns (request id, logging, helmet, cors, parsers, session, auth) must be registered before the routes that depend on them, and error handlers must be last. A middleware that neither ends the response nor calls next() leaves the request hanging until the client times out.",
+      "avoid": "Registering express.json() or auth middleware after the routes that read req.body or req.user",
+      "prefer": "A single, documented registration order: observability -> security headers -> cors -> parsers -> session/auth -> routers -> 404 -> error handler",
+      "checklist": [
+        "Global middleware registered before any router",
+        "Auth middleware mounted on the routers that need it, not globally, when only some routes are protected",
+        "Every middleware either ends the response or calls next()",
+        "Error handler registered after the 404 handler"
+      ],
+      "source": "https://expressjs.com/en/5x/guide/using-middleware/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-003",
+      "topic": "core",
+      "title": "Configure app settings explicitly instead of relying on defaults",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Bootstrapping a new Express application",
+      "guidance": "Express exposes behaviour through app.set()/app.disable(). The documented defaults are x-powered-by enabled, etag 'weak' and query parser 'simple' in Express 5. Only a few settings are validated: app.set('etag', value) accepts only 'weak', 'strong', a boolean or a function, and app.set('query parser', value) accepts only 'simple', 'extended', a boolean or a function - other values throw a TypeError when the setting is compiled. Set environment-dependent behaviour from configuration, not from scattered branches on process.env.",
+      "avoid": "Relying on the default 'extended' query parser or on x-powered-by being disabled",
+      "prefer": "An explicit settings block at the top of app.js: app.disable('x-powered-by'), app.set('trust proxy', ...), app.set('query parser', 'simple')",
+      "checklist": [
+        "app.disable('x-powered-by')",
+        "app.set('trust proxy', ...) documented per deployment topology",
+        "etag and query parser values chosen from the validated set",
+        "NODE_ENV driven settings centralised in one config module"
+      ],
+      "source": "https://expressjs.com/en/5x/api/application/",
+      "sources": [
+        "https://expressjs.com/en/5x/api/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-004",
+      "topic": "core",
+      "title": "Code against the Express 5 request/response contract",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Writing any handler that touches res.status(), res.set(), req.query or req.params",
+      "guidance": "res.status(code) requires an integer between 100 and 999: non-integers throw a TypeError and out-of-range values throw a RangeError. res.set('Content-Type', value) requires a string - an array throws TypeError - while other headers accept arrays. req.query is a getter computed from the query parser setting, so it must be read, never assigned. req.params is a null-prototype object, so Object.prototype helpers such as hasOwnProperty are unavailable and wildcard params arrive as arrays.",
+      "avoid": "res.status('200'), res.set('Content-Type', ['text/html']) or calling req.params.hasOwnProperty('id')",
+      "prefer": "res.status(201).json(...), a single media-type string, and Object.hasOwn(req.params, 'id')",
+      "checklist": [
+        "Status codes are integer literals or validated numbers",
+        "Content-Type is always set from one string",
+        "req.query is never mutated",
+        "req.params accessed through Object.hasOwn / destructuring"
+      ],
+      "source": "https://expressjs.com/en/5x/api/response/",
+      "sources": [
+        "https://expressjs.com/en/5x/api/request/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-005",
+      "topic": "middleware-ordering",
+      "title": "Parse bodies, cookies and sessions before auth and routes",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "A route reads req.body, req.cookies, req.signedCookies or req.session",
+      "guidance": "Each parser is ordinary middleware that must run before any handler that reads its output. req.body is undefined when no body parser ran for the request, so the order parsers -> auth -> routes is a correctness requirement, not a style choice. Mount body parsers on the specific routers that need a body and only for the media types they accept, rather than globally with a large limit.",
+      "avoid": "Reading req.body.foo in a handler registered before express.json(), or mounting a 50mb parser globally",
+      "prefer": "app.use('/api', express.json({ limit: '100kb' })) before the API router, and cookieParser(secret) before routes that read signed cookies",
+      "checklist": [
+        "Body parsers mounted before the routers that consume them",
+        "cookieParser(secret) mounted before routes that use { signed: true } cookies",
+        "Session middleware mounted before auth middleware that reads req.session",
+        "Parser limits chosen per route group"
+      ],
+      "source": "https://expressjs.com/en/5x/guide/using-middleware/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/body-parser/",
+        "https://expressjs.com/en/resources/middleware/cookie-parser/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-006",
+      "topic": "middleware-ordering",
+      "title": "Every middleware ends the response or calls next()",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Writing custom middleware, guards or request decorators",
+      "guidance": "Middleware runs in sequence and only advances when next() is called. A middleware that neither finishes the response nor calls next() leaves the request open until the client aborts, which looks like a hung endpoint. When a middleware returns early (401, 404, 429), send the response and return immediately so no downstream handler runs after headers are sent.",
+      "avoid": "A guard that calls res.status(401).json(...) and then falls through to next()",
+      "prefer": "if (!token) return res.status(401).json({ error: 'unauthorized' }) followed by next() on the happy path",
+      "checklist": [
+        "All branches either call next() or return after sending a response",
+        "Async middleware awaits before next()",
+        "No code after res.send()/res.json() assumes the handler continues"
+      ],
+      "example": "function requireAuth(req, res, next) {\n  const token = req.get('authorization')\n  if (!token) return res.status(401).json({ error: 'unauthorized' })\n  req.user = verify(token)\n  next()\n}",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/guide/using-middleware/",
+      "sources": [
+        "https://expressjs.com/en/5x/guide/writing-middleware/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-007",
+      "topic": "middleware-ordering",
+      "title": "Use next('route') only to skip the remaining handlers of the matched route",
+      "appliesTo": "Express 5.x",
+      "severity": "info",
+      "when": "Chaining several handlers on one app.METHOD()/router.METHOD() call",
+      "guidance": "Calling next('route') inside a route handler skips the remaining callbacks registered for that route and continues with the next matching route. It has no effect inside middleware mounted with app.use(), where next('route') behaves like next() and continues the stack. Use it for cheap precondition checks (ownership, feature flag) instead of deeply nested if/else chains.",
+      "avoid": "Using next('route') in app.use() middleware and expecting the route to be skipped",
+      "prefer": "app.get('/users/:id', loadUser, authorize, sendUser) with authorize calling next('route') when the caller may use the fallback route",
+      "checklist": [
+        "next('route') used only inside route callbacks",
+        "Fallback route registered after the guarded one",
+        "Precondition handlers return early on failure"
+      ],
+      "source": "https://expressjs.com/en/5x/guide/using-middleware/"
+    },
+    {
+      "id": "EXPRESS-BP-008",
+      "topic": "middleware-ordering",
+      "title": "Register a terminal 404 handler, then the error handler",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Finishing the middleware stack of an application",
+      "guidance": "In Express a 404 is not an error: when no route matches, the request simply falls out of the stack and the built-in final handler answers 404. To expose a consistent JSON error envelope, add a catch-all middleware after all routers that answers 404, and register the four-argument error handler after it. Error-handling middleware is identified by arity, so a handler with three parameters is treated as normal middleware and never receives errors.",
+      "avoid": "Registering the error handler before the routers, or using a three-argument function as an error handler",
+      "prefer": "app.use(notFound) followed by app.use((err, req, res, next) => { ... }) at the very end",
+      "checklist": [
+        "Catch-all 404 middleware placed after every router",
+        "Error handler is the last registration",
+        "Error handler declares exactly four parameters",
+        "Both handlers return a consistent JSON envelope"
+      ],
+      "example": "app.use((req, res) => res.status(404).json({ error: 'not_found' }))\napp.use((err, req, res, next) => {\n  if (res.headersSent) return next(err)\n  res.status(err.status ?? 500).json({ error: err.message })\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/starter/faq/",
+      "sources": [
+        "https://expressjs.com/en/5x/guide/using-middleware/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-009",
+      "topic": "routing-and-v5-paths",
+      "title": "Name every wildcard: use /*splat, never a bare *",
+      "appliesTo": "Express 5.x (path-to-regexp v8)",
+      "severity": "must",
+      "when": "Declaring a catch-all or prefix route",
+      "guidance": "Express 5 matches paths with path-to-regexp v8, where a wildcard must be named. app.get('/*', handler) is no longer valid; write app.get('/*splat', handler) or app.get('/{*splat}', handler) when the wildcard should also match the parent path. The captured value is an array of path segments, so join it or index it explicitly.",
+      "avoid": "app.get('/*', handler) or app.use('/files/*', ...)",
+      "prefer": "app.all('/*splat', handler) and app.get('/files/*filepath', handler) with req.params.filepath.join('/')",
+      "checklist": [
+        "Every wildcard segment has a name",
+        "Wildcard params treated as arrays",
+        "Catch-all route registered after specific routes"
+      ],
+      "example": "app.get('/files/*filepath', (req, res) => {\n  const relative = req.params.filepath.join('/')\n  res.sendFile(relative, { root: 'uploads' })\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/guide/routing/",
+      "sources": [
+        "https://expressjs.com/en/guide/migrating-5/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-010",
+      "topic": "routing-and-v5-paths",
+      "title": "Replace optional '?' syntax with braces and keep path strings free of regexp characters",
+      "appliesTo": "Express 5.x (path-to-regexp v8)",
+      "severity": "must",
+      "when": "Porting Express 4 routes or writing a route with an optional suffix",
+      "guidance": "In path-to-regexp v8 the characters ?, +, *, [] and () are reserved in path strings and no longer mean optional or repeating segments. Optional segments are expressed with braces: '/users/:id{.:ext}' or '/{:locale/}about'. Regexp characters in a path string are rejected at registration time; when real pattern matching is needed, pass a RegExp or an array of path strings instead of embedding the pattern in a string.",
+      "avoid": "app.get('/:file.:ext?', handler) or app.get('/[discussion|page]/:slug', handler)",
+      "prefer": "app.get('/:file{.:ext}', handler) and an explicit array ['/posts/:slug', '/page/:slug']",
+      "checklist": [
+        "No ? + * [ ] ( ) inside route path strings",
+        "Optional parts written as {...}",
+        "Multiple alternatives expressed as an array of paths or a RegExp"
+      ],
+      "source": "https://expressjs.com/en/guide/migrating-5/",
+      "sources": [
+        "https://expressjs.com/en/5x/guide/routing/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-011",
+      "topic": "routing-and-v5-paths",
+      "title": "Treat req.params as a null-prototype object and read wildcards as arrays",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Reading route parameters or matching wildcard segments",
+      "guidance": "req.params is created with Object.create(null), so Object.prototype methods such as hasOwnProperty are not available and calling them throws. Destructure the parameters you need, or use Object.hasOwn. Wildcard parameters (including /*splat) are arrays of decoded segments, and unmatched optional parameters are simply absent rather than empty strings.",
+      "avoid": "req.params.hasOwnProperty('id') or req.params.splat.toUpperCase()",
+      "prefer": "const { id } = req.params and req.params.splat?.join('/')",
+      "checklist": [
+        "No Object.prototype calls on req.params",
+        "Wildcard params joined or indexed explicitly",
+        "Optional params checked for undefined"
+      ],
+      "source": "https://expressjs.com/en/5x/guide/routing/",
+      "sources": [
+        "https://expressjs.com/en/guide/migrating-5/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-012",
+      "topic": "routing-and-v5-paths",
+      "title": "Keep app.param() keyed by a string name and prefer router.param() per router",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Loading a resource for every route that carries a given parameter",
+      "guidance": "Express 5 removed the legacy one-argument app.param(fn) signature; app.param(name, callback) and router.param(name, callback) now forward to the router, which requires a string name and a function callback and throws a TypeError otherwise. app.param() still accepts an array of names, whereas router.param() does not. Prefer router.param() on the feature router so the loader only runs for the routes that actually use it.",
+      "avoid": "app.param(function (name, fn) { ... }) or router.param(['id', 'page'], fn)",
+      "prefer": "router.param('id', async (req, res, next, id) => { req.user = await loadUser(id); next() })",
+      "checklist": [
+        "Parameter name is always a string",
+        "Callback is always a function",
+        "router.param() registered on the router that owns the route"
+      ],
+      "source": "https://expressjs.com/en/5x/api/router/",
+      "sources": [
+        "https://expressjs.com/en/guide/migrating-5/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-013",
+      "topic": "routing-and-v5-paths",
+      "title": "Distinguish the app.get(setting) getter from app.get(path, handler)",
+      "appliesTo": "Express 5.x",
+      "severity": "info",
+      "when": "Reading application settings",
+      "guidance": "app.get(path) with exactly one argument is the settings getter: app.get('env') returns the current environment rather than registering a route. Passing a second argument switches to route registration, where the remaining arguments must be handler functions - a literal non-function throws 'argument handler must be a function'. Keep settings reads in a config module to avoid the ambiguity entirely.",
+      "avoid": "Using app.get('/env') while intending to read a setting, or passing a non-function as a route handler",
+      "prefer": "app.get('port') to read a setting and app.get('/health', handler) to register a route",
+      "checklist": [
+        "Settings read through app.get(name) or a dedicated config module",
+        "Route handlers are always functions",
+        "Handler arrays are validated at registration time"
+      ],
+      "source": "https://expressjs.com/en/5x/api/application/"
+    },
+    {
+      "id": "EXPRESS-BP-014",
+      "topic": "error-handling",
+      "title": "Let Express 5 forward rejected promises, but still catch synchronous throws",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Writing async route handlers or middleware",
+      "guidance": "In Express 5 a rejected promise returned by a handler or middleware is forwarded to the error-handling middleware as an error, which removes the classic unhandled-rejection crash. Synchronous throws inside callback-style code are not covered: try-catch only catches synchronous errors, so wrap awaited work in try/catch and call next(err) when the code must work on both callback and promise paths. Never leave a fire-and-forget promise unhandled - Express cannot see it.",
+      "avoid": "Calling an async function without awaiting it and expecting Express to route the rejection to next(err)",
+      "prefer": "async handlers that await inside try/catch and call next(err), or throw and let Express 5 forward the rejection",
+      "checklist": [
+        "Every async handler returns or awaits its promise",
+        "Synchronous callbacks wrap risky work in try/catch and call next(err)",
+        "Error middleware receives the error and never crashes the process"
+      ],
+      "example": "app.get('/orders/:id', async (req, res, next) => {\n  try {\n    const order = await orders.find(req.params.id)\n    if (!order) return res.status(404).json({ error: 'not_found' })\n    res.json(order)\n  } catch (err) {\n    next(err)\n  }\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/guide/migrating-5/",
+      "sources": [
+        "https://expressjs.com/en/5x/guide/writing-middleware/",
+        "https://expressjs.com/en/advanced/best-practice-performance/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-015",
+      "topic": "error-handling",
+      "title": "Declare error middleware with exactly four parameters",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Adding a central error handler",
+      "guidance": "Error-handling middleware is detected by arity: it must be declared as (err, req, res, next). A three-argument function is registered as ordinary middleware and will never be called with an error, so errors silently fall through to the built-in final handler. Keep the four-parameter signature even if next is unused, and register the handler last.",
+      "avoid": "app.use((err, req, res) => ...) or placing the error handler before the routers",
+      "prefer": "app.use((err, req, res, next) => { ... }) as the final registration",
+      "checklist": [
+        "Exactly four parameters",
+        "Registered after all routers and the 404 handler",
+        "Delegates to next(err) when res.headersSent is true"
+      ],
+      "source": "https://expressjs.com/en/5x/guide/using-middleware/"
+    },
+    {
+      "id": "EXPRESS-BP-016",
+      "topic": "error-handling",
+      "title": "Normalise errors to status + code and pass them with next(err)",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Surfacing validation, auth or upstream failures to the client",
+      "guidance": "Give every expected failure an HTTP status (error.status or error.statusCode) and a stable machine-readable code, then forward it with next(err) from wherever it occurs. The central handler maps status to the envelope, hides internals for 5xx and logs the full error once. Body-parser failures carry status 413 (entity.too.large) and 400 with a type field, so the same handler covers parser errors if it respects err.status.",
+      "avoid": "Sending raw stack traces or database messages in 500 responses",
+      "prefer": "next(httpError(422, 'invalid_payload')) with a handler that serialises { error: code } and logs err",
+      "checklist": [
+        "Errors carry status and code",
+        "Central handler respects err.status before defaulting to 500",
+        "5xx responses never leak stack traces",
+        "Full error logged with request id"
+      ],
+      "source": "https://expressjs.com/en/5x/starter/faq/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/body-parser/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-017",
+      "topic": "error-handling",
+      "title": "Answer 404 explicitly instead of throwing inside the error handler",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "A request matches no route",
+      "guidance": "Express does not treat an unmatched route as an error, so the error-handling middleware never sees it. Add a final middleware that returns the not-found envelope; keeping 404 separate from 5xx makes metrics and alerting unambiguous. Never call next(err) from a catch-all route unless the condition really is a server fault.",
+      "avoid": "Throwing a 'Not found' error from the last middleware so it is reported as a 500",
+      "prefer": "A dedicated catch-all 404 middleware plus separate 5xx alerting",
+      "checklist": [
+        "Catch-all 404 middleware registered after all routers",
+        "404 responses use the same JSON envelope as errors",
+        "5xx alerts exclude 404 counts"
+      ],
+      "source": "https://expressjs.com/en/5x/starter/faq/"
+    },
+    {
+      "id": "EXPRESS-BP-018",
+      "topic": "error-handling",
+      "title": "Keep errors out of async stream/event callbacks and off the response path",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Streaming files, calling third-party APIs or scheduling background work from a handler",
+      "guidance": "Errors raised inside a stream 'error' event or a setTimeout/setImmediate callback are not visible to the promise chain Express monitors, so they must be handled locally and forwarded with next(err) while the response is still open. Once headers are sent, delegate to next(err) and let the central handler destroy the socket rather than writing a second response.",
+      "avoid": "res.sendFile(...) or fs.createReadStream(...) with no 'error' handling",
+      "prefer": "Attach an 'error' listener that calls next(err), and guard with if (res.headersSent) return next(err)",
+      "checklist": [
+        "Streams and sockets have 'error' listeners",
+        "Error handler checks res.headersSent",
+        "Background work does not reference req/res after the response ends"
+      ],
+      "source": "https://expressjs.com/en/advanced/best-practice-performance/"
+    },
+    {
+      "id": "EXPRESS-BP-019",
+      "topic": "error-handling",
+      "title": "Handle body-parser failures and request aborts in the error handler",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Accepting request bodies or long uploads",
+      "guidance": "body-parser reports malformed JSON as a 400 SyntaxError, oversized bodies as a 413 with type 'entity.too.large', and disallowed charsets/encodings as 415. Map those to your envelope in the central error handler instead of letting the built-in final handler emit HTML. For aborted requests (req.destroyed or res.writableEnded), stop work and avoid writing to a closed socket.",
+      "avoid": "Ignoring err.type from body-parser and returning a generic 500 for malformed JSON",
+      "prefer": "An error handler that branches on err.type and err.status before falling back to 500",
+      "checklist": [
+        "400 for malformed JSON",
+        "413 for entity.too.large",
+        "415 for unsupported charset/encoding",
+        "No write attempt after the socket is closed"
+      ],
+      "source": "https://expressjs.com/en/resources/middleware/body-parser/"
+    },
+    {
+      "id": "EXPRESS-BP-020",
+      "topic": "security-and-proxies",
+      "title": "Set trust proxy to the exact topology and terminate TLS at the proxy",
+      "appliesTo": "Express 5.x behind nginx/ALB/Ingress",
+      "severity": "must",
+      "when": "The app runs behind a reverse proxy or load balancer",
+      "guidance": "trust proxy defaults to false, so req.ip, req.ips, req.protocol and req.hostname reflect the direct peer. Enable it only with the exact hop count, CIDR list or proxy-addr function for your infrastructure; trusting everything lets a client spoof X-Forwarded-* headers and bypass IP-based rate limits. The values accepted are a boolean, a number of hops, a comma-separated address/subnet list (loopback, linklocal, uniquelocal are predefined) or a function.",
+      "avoid": "app.set('trust proxy', true) in production, or leaving it false behind a proxy and logging the proxy IP for every request",
+      "prefer": "app.set('trust proxy', 1) for a single proxy, or app.set('trust proxy', 'loopback, linklocal') for internal hops",
+      "checklist": [
+        "trust proxy matches the documented hop count/CIDRs",
+        "TLS terminated at the proxy with HSTS at that layer",
+        "Logs and rate limits read req.ip, not req.connection.remoteAddress"
+      ],
+      "example": "app.set('trust proxy', 1)\napp.use((req, res, next) => {\n  console.log(req.ip, req.protocol, req.hostname)\n  next()\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/guide/behind-proxies/",
+      "sources": [
+        "https://expressjs.com/en/guide/behind-proxies"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-021",
+      "topic": "security-and-proxies",
+      "title": "Strip fingerprinting headers and add security headers with helmet",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Preparing an Express app for production",
+      "guidance": "Express sends X-Powered-By by default; disable it with app.disable('x-powered-by'). The security best-practice guide recommends helmet for the standard header set (CSP, HSTS, X-Content-Type-Options, frameguard and more) and mounting it before routes so every response, including errors, carries the headers. Review each helmet toggle against your own frontend instead of disabling whole groups.",
+      "avoid": "Shipping with X-Powered-By enabled or adding headers only in the happy-path handler",
+      "prefer": "app.disable('x-powered-by') followed by app.use(helmet()) before all routers",
+      "checklist": [
+        "x-powered-by disabled",
+        "helmet mounted before routers",
+        "CSP configured for the actual asset origins",
+        "Verified with a header check in CI"
+      ],
+      "source": "https://expressjs.com/en/advanced/best-practice-security/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-022",
+      "topic": "security-and-proxies",
+      "title": "Harden cookies: httpOnly, secure, sameSite, and a secret for signed cookies",
+      "appliesTo": "Express 5.x with cookie-parser",
+      "severity": "must",
+      "when": "Setting session, auth or preference cookies",
+      "guidance": "res.cookie(name, value, options) forwards options to cookie.serialize, which validates expires, maxAge and priority and throws a TypeError for invalid values. Set httpOnly and sameSite explicitly, add secure when TLS terminates at the proxy together with trust proxy, and only use { signed: true } when cookieParser(secret) is mounted - Express throws 'cookieParser(\"secret\") required for signed cookies' otherwise. Keep the secret in the environment, never in source.",
+      "avoid": "res.cookie('session', id, { signed: true }) without cookieParser(secret), or cookies without httpOnly/secure",
+      "prefer": "A single cookieOptions helper: { httpOnly: true, secure: isProd, sameSite: 'lax', path: '/', maxAge }",
+      "checklist": [
+        "cookieParser(process.env.COOKIE_SECRET) mounted before signed-cookie routes",
+        "httpOnly, secure, sameSite and path set on every auth cookie",
+        "maxAge and expires are valid values (validated by cookie)",
+        "Secrets loaded from environment/config, not code"
+      ],
+      "example": "app.use(cookieParser(process.env.COOKIE_SECRET))\napp.post('/login', (req, res) => {\n  res.cookie('sid', sessionId, {\n    httpOnly: true, secure: true, sameSite: 'lax', signed: true, maxAge: 86400000,\n  })\n  res.status(204).end()\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/advanced/best-practice-security/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/cookie-parser/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-023",
+      "topic": "security-and-proxies",
+      "title": "Run with NODE_ENV=production and audit dependencies continuously",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Deploying or upgrading the dependency tree",
+      "guidance": "NODE_ENV=production enables Express production behaviour such as view caching and is the documented performance and safety default. Security advisories in Express are frequently fixed in transitive dependencies - the 5.3.0 release notes describe a body-parser bump that fixed an invalid-limit fail-open - so pin with a lockfile, run an audit in CI and subscribe to the Express security-updates page.",
+      "avoid": "Deploying with NODE_ENV unset, or shipping a lockfile that pins a vulnerable body-parser/qs/proxy-addr",
+      "prefer": "NODE_ENV set by the process manager plus a CI job that runs the dependency audit",
+      "checklist": [
+        "NODE_ENV=production in production",
+        "Lockfile committed and restored with the exact versions in CI",
+        "Dependency audit fails the build on high severity",
+        "Express security-updates page reviewed on each release"
+      ],
+      "source": "https://expressjs.com/en/advanced/security-updates/",
+      "sources": [
+        "https://expressjs.com/en/advanced/best-practice-performance/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-024",
+      "topic": "security-and-proxies",
+      "title": "Validate and bound all client input before it reaches business logic",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Accepting path parameters, query strings or JSON bodies",
+      "guidance": "Express does not validate or coerce request data: req.params, req.query and req.body are attacker-controlled. Validate with a schema library at the route boundary, reject unknown fields, bound numeric ranges and string lengths, and never build filesystem paths or database queries directly from req.params or req.body. Keep the query parser at 'simple' unless nested query objects are a documented requirement, since nested parsing widens the attack surface.",
+      "avoid": "res.sendFile(req.params.file) or passing req.body straight into an ORM query",
+      "prefer": "A schema parse step in a per-route validation middleware that replaces req.body with the parsed value",
+      "checklist": [
+        "Schema validation on params, query and body",
+        "Unknown fields rejected",
+        "File paths resolved under a configured root",
+        "query parser left at 'simple' unless needed"
+      ],
+      "source": "https://expressjs.com/en/advanced/best-practice-security/",
+      "sources": [
+        "https://expressjs.com/en/5x/api/application/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-025",
+      "topic": "body-parsing-and-webhooks",
+      "title": "Mount body parsers per route group with an explicit limit",
+      "appliesTo": "Express 5.x",
+      "severity": "must",
+      "when": "Accepting JSON, urlencoded, text or binary bodies",
+      "guidance": "express.json(), express.text(), express.raw() and express.urlencoded() are body-parser factories re-exported by Express, and they reject invalid options at middleware creation time: an unparsable limit (for example '10zb') or a non-function verify throws a TypeError, and parameterLimit must be a positive number.",
+      "avoid": "app.use(express.json()) globally with default limits when most routes are read-only static content",
+      "prefer": "app.use('/api', express.json({ limit: '200kb' })) plus a dedicated parser on the webhook route",
+      "checklist": [
+        "limit chosen per route group and validated",
+        "parameterLimit is a positive number",
+        "Parser errors surface as 400/413 in the error handler",
+        "No parser mounted on static-file routes"
+      ],
+      "example": "app.use('/api', express.json({ limit: '200kb' }))\napp.post('/webhook', express.raw({ type: 'application/json', limit: '1mb' }), handleWebhook)",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/api/express/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/body-parser/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-026",
+      "topic": "body-parsing-and-webhooks",
+      "title": "Verify webhook signatures over the exact raw bytes via the verify hook",
+      "appliesTo": "Express 5.x webhook endpoints",
+      "severity": "must",
+      "when": "Consuming signed webhooks (Stripe, GitHub, Svix, ...)",
+      "guidance": "A JSON parser rewrites whitespace and key order, which invalidates the HMAC computed over the original body. Capture the raw buffer either with express.raw({ type: 'application/json' }) on the webhook route or with the verify(req, res, buf) hook of express.json(), store it on req (for example req.rawBody), and pass that buffer plus the signature header to the provider's verification helper before parsing. Reject with 400 on a missing or mismatched signature and return 2xx quickly.",
+      "avoid": "Calling stripe.webhooks.constructEvent(req.body, sig, secret) after express.json() has parsed the payload",
+      "prefer": "express.raw({ type: 'application/json' }) on the webhook route, or express.json({ verify: (req, res, buf) => { req.rawBody = buf } })",
+      "checklist": [
+        "Raw body captured before JSON parsing",
+        "Signature verified before trusting any field",
+        "400 on invalid signature, 2xx within the provider timeout",
+        "Webhook handler idempotent on event id"
+      ],
+      "example": "app.post('/webhooks/stripe',\n  express.raw({ type: 'application/json' }),\n  (req, res) => {\n    const event = stripe.webhooks.constructEvent(\n      req.body, req.get('stripe-signature'), process.env.STRIPE_WEBHOOK_SECRET)\n    enqueue(event)\n    res.status(204).end()\n  })",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/5x/api/express/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/body-parser/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-027",
+      "topic": "body-parsing-and-webhooks",
+      "title": "Keep extended: false for urlencoded bodies unless nested objects are required",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Accepting HTML form posts",
+      "guidance": "In Express 5 express.urlencoded() defaults to extended: false, which uses the simple query parser and produces flat keys. Passing extended: true switches to nested object parsing, which is what lets qs-style payloads produce deep structures and grows the parsing cost. Decide explicitly and document it, because porting Express 4 code that relied on the old extended-by-default behaviour silently changes the shape of req.body.",
+      "avoid": "Relying on the implicit default after upgrading from Express 4",
+      "prefer": "An explicit express.urlencoded({ extended: false, limit: '100kb' }) with flat form fields",
+      "checklist": [
+        "extended flag set explicitly",
+        "Form field names flat and validated",
+        "limit set for the endpoint"
+      ],
+      "source": "https://expressjs.com/en/5x/api/express/",
+      "sources": [
+        "https://expressjs.com/en/guide/migrating-5/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-028",
+      "topic": "performance-and-shutdown",
+      "title": "Compress responses in the app or at the reverse proxy, never both",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "Serving JSON or static assets over the network",
+      "guidance": "The performance best-practice guide recommends the compression middleware for gzip/deflate/brotli, or offloading compression to a reverse proxy for very high-traffic deployments. Choose one layer: double compression wastes CPU and can corrupt ETag behaviour. Configure a threshold so tiny responses are not compressed, and verify static assets are served with a cache-friendly maxAge.",
+      "avoid": "Enabling compression in both the app and nginx, or compressing tiny payloads",
+      "prefer": "compression({ threshold: 1024 }) in the app for origin-only deployments, or proxy-level compression with none in the app",
+      "checklist": [
+        "Compression applied at exactly one layer",
+        "threshold configured",
+        "Static assets served with an explicit maxAge and immutable hashing",
+        "Benchmarked before/after with realistic payloads"
+      ],
+      "source": "https://expressjs.com/en/advanced/best-practice-performance/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/compression/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-029",
+      "topic": "performance-and-shutdown",
+      "title": "Scale by running one process per CPU core behind a load balancer",
+      "appliesTo": "Express 5.x in production",
+      "severity": "should",
+      "when": "The single Node process is CPU-bound or must survive restarts",
+      "guidance": "The performance guide recommends starting one instance per CPU core (Node cluster or an orchestrator with N replicas) and warns that the workload must be stateless or use an external session store. Keep per-process memory caches out of the request path, store sessions in Redis/Postgres rather than in-memory middleware, and make deployments rolling so one process can die at a time.",
+      "avoid": "In-memory sessions or caches that break when requests land on a different worker",
+      "prefer": "Stateless handlers with shared external state, one process per core, readiness-gated rolling deploys",
+      "checklist": [
+        "No request-affecting state in process memory",
+        "Session store shared across replicas",
+        "Health endpoints distinct from business routes",
+        "Rolling deploy drains one instance at a time"
+      ],
+      "source": "https://expressjs.com/en/advanced/best-practice-performance/",
+      "sources": [
+        "https://expressjs.com/en/resources/middleware/session/"
+      ]
+    },
+    {
+      "id": "EXPRESS-BP-030",
+      "topic": "performance-and-shutdown",
+      "title": "Implement graceful shutdown on SIGTERM and split liveness from readiness",
+      "appliesTo": "Express 5.x in Kubernetes or any orchestrator",
+      "severity": "must",
+      "when": "The service runs behind a load balancer or orchestrator that terminates instances",
+      "guidance": "The health-check and graceful-shutdown guide describes stopping new connections, finishing in-flight requests and then exiting. On SIGTERM flip a readiness flag so the load balancer stops routing to the instance, call server.close() to drain, close database and queue clients, and force-exit after a bounded timeout. Keep liveness cheap and dependency-free; readiness may check critical dependencies.",
+      "avoid": "process.exit() in the SIGTERM handler, or letting a hung keep-alive connection block shutdown forever",
+      "prefer": "setHealth(false) -> server.close(cb) -> close pools -> process.exit(0), with a 10s forced-exit timer",
+      "checklist": [
+        "Readiness endpoint returns 503 after SIGTERM",
+        "server.close() awaited before exiting",
+        "Database/queue pools closed",
+        "Forced-exit timer bounds the drain"
+      ],
+      "example": "let ready = true\napp.get('/live', (req, res) => res.sendStatus(200))\napp.get('/ready', (req, res) => res.sendStatus(ready ? 200 : 503))\nprocess.on('SIGTERM', () => {\n  ready = false\n  server.close(async () => {\n    await pool.end()\n    process.exit(0)\n  })\n  setTimeout(() => process.exit(1), 10_000).unref()\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/advanced/healthcheck-graceful-shutdown/"
+    },
+    {
+      "id": "EXPRESS-BP-031",
+      "topic": "performance-and-shutdown",
+      "title": "Cancel upstream work when the client disconnects",
+      "appliesTo": "Express 5.x",
+      "severity": "should",
+      "when": "A handler performs slow upstream calls, streaming or expensive queries",
+      "guidance": "When a client aborts, the work started by the handler keeps running unless it is cancelled. Listen to res.on('close') (or req.on('aborted')) and abort the AbortController passed to the database or HTTP client, so abandoned requests stop consuming connections and CPU. Combine with explicit timeouts so a slow upstream cannot pin a worker indefinitely.",
+      "avoid": "Ignoring client disconnects while awaiting a 30-second upstream call",
+      "prefer": "const ac = new AbortController(); res.on('close', () => ac.abort()) and pass ac.signal to every await",
+      "checklist": [
+        "AbortController created per request that does upstream I/O",
+        "res.on('close') aborts it",
+        "Upstream calls receive the signal",
+        "Timeouts configured on every outbound client"
+      ],
+      "example": "app.get('/search', async (req, res) => {\n  const ac = new AbortController()\n  res.on('close', () => ac.abort())\n  const results = await search(req.query.q, { signal: ac.signal })\n  if (!res.headersSent) res.json(results)\n})",
+      "exampleLang": "js",
+      "source": "https://expressjs.com/en/advanced/best-practice-performance/"
+    }
+  ]
 }

@@ -12,14 +12,21 @@
     "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/spy/src/index.ts#L382-L394",
     "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203",
     "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L241-L270",
-    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L380-L400"
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L380-L400",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L634-L645",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L164-L193",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L246-L258",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L33-L97",
+    "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/unit/test/fixtures/timers.suite.ts#L216-L235"
   ],
   "selectors": [
     {
       "feature": "spyOnTarget",
       "kind": "call",
       "from": "vitest",
-      "names": ["vi.spyOn"],
+      "names": [
+        "vi.spyOn"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -38,7 +45,12 @@
       "feature": "hookCallback",
       "kind": "call",
       "from": "vitest",
-      "names": ["beforeEach", "afterEach", "beforeAll", "afterAll"],
+      "names": [
+        "beforeEach",
+        "afterEach",
+        "beforeAll",
+        "afterAll"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -57,7 +69,9 @@
       "feature": "hoistedFactory",
       "kind": "call",
       "from": "vitest",
-      "names": ["vi.hoisted"],
+      "names": [
+        "vi.hoisted"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -77,7 +91,12 @@
       "feature": "mockModulePath",
       "kind": "call",
       "from": "vitest",
-      "names": ["vi.mock", "vi.unmock", "vi.doMock", "vi.doUnmock"],
+      "names": [
+        "vi.mock",
+        "vi.unmock",
+        "vi.doMock",
+        "vi.doUnmock"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
@@ -97,7 +116,12 @@
       "feature": "removedTopLevelBench",
       "kind": "call",
       "from": "vitest",
-      "names": ["bench", "bench.skip", "bench.only", "bench.todo"],
+      "names": [
+        "bench",
+        "bench.skip",
+        "bench.only",
+        "bench.todo"
+      ],
       "prohibit": {
         "id": "VITEST-005",
         "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L241-L270",
@@ -121,6 +145,81 @@
         "requirement": "test.sequential and describe.sequential were removed in v5.",
         "fix": "Use a regular test or describe with the concurrent: false option."
       }
+    },
+    {
+      "feature": "fakeTimersExclusiveTargets",
+      "kind": "call",
+      "from": "vitest",
+      "names": [
+        "vi.useFakeTimers"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "toFake",
+            "toNotFake"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "VITEST-008",
+            "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L164-L193",
+            "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/unit/test/fixtures/timers.suite.ts#L216-L235",
+            "requirement": "vi.useFakeTimers() accepts either toFake or toNotFake, never both; passing both throws TypeError 'config.toFake and config.toNotFake cannot be used together'.",
+            "fix": "Keep only one of the two options: list the APIs to fake with toFake, or the APIs to leave native with toNotFake."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedSubpathImports",
+      "kind": "import",
+      "from": [
+        "vitest/coverage",
+        "vitest/reporters",
+        "vitest/environments",
+        "vitest/snapshot",
+        "vitest/runners",
+        "vitest/suite",
+        "vitest/mocker",
+        "vitest/internal/module-runner"
+      ],
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "VITEST-009",
+        "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L33-L97",
+        "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md#L634-L645",
+        "requirement": "These vitest entrypoints were removed in v5 and are no longer listed in the package exports map, so the import cannot resolve.",
+        "fix": "Import from vitest/node (reporters, coverage), vitest/runtime (environments, snapshot), vitest (TestRunner) or the @vitest/mocker package instead."
+      }
+    },
+    {
+      "feature": "timerTickMode",
+      "kind": "call",
+      "from": "vitest",
+      "names": [
+        "vi.setTimerTickMode"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "manual",
+            "nextTimerAsync",
+            "interval"
+          ]
+        },
+        "rule": {
+          "id": "VITEST-010",
+          "advisory": true,
+          "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/integrations/mock/timers.ts#L246-L258",
+          "requirement": "vi.setTimerTickMode() accepts only 'manual', 'nextTimerAsync' or 'interval'; any other value throws 'Invalid tick mode: <value>'.",
+          "fix": "Pass one of 'manual', 'nextTimerAsync' or 'interval' as the first argument."
+        }
+      }
     }
   ],
   "manifest": {
@@ -140,5 +239,1209 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "VITEST-BP-001",
+      "topic": "core",
+      "title": "Import test, expect and vi from vitest instead of relying on globals",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Writing any new test file or helper",
+      "guidance": "globals is false by default, so every test file must import what it uses from 'vitest'. Explicit imports keep the file self-describing, let the vi.mock hoister prove that vi comes from the package, and make type-checking work without extra tsconfig entries. Turn globals on only when a dependency needs them (for example @testing-library/react auto cleanup), and then also add 'vitest/globals' to the tsconfig types array. When globals is on, the hoister accepts a global vi, but files that shadow vi with their own variable still cannot be hoisted.",
+      "avoid": "Relying on ambient describe/test/expect without globals: true, or shadowing the vitest vi import",
+      "prefer": "import { describe, expect, it, vi } from 'vitest' at the top of every test file",
+      "checklist": [
+        "Import describe/it/test, expect and vi explicitly from 'vitest'",
+        "Keep globals: false unless a library requires ambient globals",
+        "If globals: true is set, add 'vitest/globals' to tsconfig types"
+      ],
+      "example": "import { beforeEach, expect, test, vi } from 'vitest'\nimport { Calculator } from './calculator'\n\nbeforeEach(() => {\n  vi.useRealTimers()\n})\n\ntest('adds numbers', () => {\n  expect(new Calculator().add(1, 2)).toBe(3)\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/globals.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-002",
+      "topic": "core",
+      "title": "Await every asynchronous assertion and polling helper",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Using resolves, rejects, toMatchFileSnapshot, expect.poll, vi.waitFor or vi.waitUntil",
+      "guidance": "Asynchronous assertions now fail the test when they are not awaited. Vitest 4 only printed a warning and auto-awaited them at the end of the test, so un-awaited expect(promise).resolves asserts passed by accident; in v5 the reported error points at the assertion that was not awaited. expect.poll always makes the assertion asynchronous and must be awaited as well. Awaiting is also what makes the assertion run inside the test timeout and keeps the failure attached to the right test when tests run concurrently.",
+      "avoid": "Floating a promise-returning assertion or poll and letting the test end first",
+      "prefer": "await expect(promise).resolves.toBe(1) and await expect.poll(fn).toBeTruthy()",
+      "checklist": [
+        "Prefix .resolves, .rejects, toMatchFileSnapshot and expect.poll with await",
+        "Await vi.waitFor, vi.waitUntil and vi.dynamicImportSettled before asserting on their result",
+        "Return or await the whole assertion chain inside test callbacks"
+      ],
+      "example": "test('unawaited assertion', async () => {\n  // v5: the test fails because the assertion is not awaited\n  await expect(Promise.resolve(1)).resolves.toBe(1)\n  await expect.poll(() => queue.length).toBe(0)\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/expect.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-003",
+      "topic": "core",
+      "title": "Declare every test project in test.projects of one root config",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "must",
+      "when": "A repository needs more than one Vitest configuration (node + browser, unit + e2e, per package)",
+      "guidance": "projects replaces the deprecated workspace file: the workspace feature is deprecated since 3.2 and is functionally the same thing. The root config is not a project unless it lists itself, so it only contributes global options such as reporters, coverage and resolveSnapshotPath. Run one command from the root and select subsets with --project. Vitest throws when two projects end up with the same name, so name inline projects explicitly instead of relying on generated numeric names.",
+      "avoid": "A vitest.workspace file, or several vitest.config files invoked by separate npm scripts",
+      "prefer": "test.projects: [...globs, { test: { name: 'unit', include: [...] } }] in the root vitest.config.ts",
+      "checklist": [
+        "Delete any workspace file and move the entries into test.projects",
+        "Give every inline project a unique name",
+        "Filter with --project name (repeatable, supports * and ! patterns)",
+        "Debug resolution with DEBUG=vitest:projects"
+      ],
+      "example": "export default defineConfig({\n  test: {\n    projects: [\n      'packages/*',\n      { test: { name: 'unit', include: ['**/*.unit.test.ts'], environment: 'node' } },\n      { test: { name: 'browser', include: ['**/*.browser.test.ts'], browser: { enabled: true, provider: playwright(), instances: [{ browser: 'chromium' }] } } },\n    ],\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/projects.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/parallelism.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-004",
+      "topic": "core",
+      "title": "Reset mock, timer and stub state between tests",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "A test file creates mocks, fake timers, stubbed env vars or stubbed globals",
+      "guidance": "State leaks are the most common source of order-dependent tests. clearMocks is true by default in v5 and calls vi.clearAllMocks() before every test, clearing recorded history while keeping implementations. restoreMocks, mockReset, unstubEnvs and unstubGlobals are still opt-in (default false) and must be enabled or done manually. vi.stubEnv, vi.stubGlobal and vi.setSystemTime never revert on their own. Fake timers stay installed until vi.useRealTimers() runs, so pair vi.useFakeTimers() with an afterEach that restores real timers.",
+      "avoid": "Leaving spies, stubbed globals/env vars or fake timers installed after a test finishes",
+      "prefer": "restoreMocks/unstubEnvs/unstubGlobals in the config plus afterEach(() => vi.useRealTimers())",
+      "checklist": [
+        "Decide per project whether restoreMocks, mockReset and unstubEnvs/unstubGlobals should be true",
+        "Call vi.useRealTimers() in afterEach after vi.useFakeTimers()",
+        "Call vi.unstubAllEnvs()/vi.unstubAllGlobals() if the global options are off",
+        "Do not combine these global reset options with overlapping async concurrent tests"
+      ],
+      "example": "import { afterEach, beforeEach, vi } from 'vitest'\n\nbeforeEach(() => {\n  vi.useFakeTimers()\n  vi.stubEnv('API_URL', 'http://localhost')\n})\n\nafterEach(() => {\n  vi.useRealTimers()\n  vi.unstubAllEnvs()\n  vi.restoreAllMocks()\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/clearmocks.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/restoremocks.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/unstubenvs.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-005",
+      "topic": "core",
+      "title": "Keep vi.mock, vi.unmock and vi.hoisted at the module top level",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Writing module mocks in any test file",
+      "guidance": "vi.mock, vi.unmock and vi.hoisted are moved to the top of the file and executed before any import, so the place you write them is not the place they run. Vitest 4 only logged a warning when such a call was nested in a function, block or describe/test callback; v5 throws and lists every offending call with its location. Move the call to the top level of the module to match its real execution order. The dynamic variants vi.doMock and vi.doUnmock are not hoisted and may be called anywhere, but they only affect imports that happen after the call.",
+      "avoid": "Calling vi.mock inside describe, test, beforeEach or a helper function",
+      "prefer": "Top-level vi.mock/vi.hoisted, plus vi.doMock when the mock must be registered mid-file",
+      "checklist": [
+        "Move every vi.mock/vi.unmock/vi.hoisted call out of describe/test/hook bodies",
+        "Use vi.doMock/vi.doUnmock for conditionals that depend on runtime state",
+        "Remember a setup file can register a global module mock for every test file"
+      ],
+      "example": "import { vi } from 'vitest'\n\n// v5: nested calls throw\nvi.mock('./calculator', () => ({ add: vi.fn() }))\n\ndescribe('calculator', () => {\n  test('uses the mock', async () => {\n    const { add } = await import('./calculator')\n    expect(add).toHaveBeenCalledTimes(0)\n  })\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-006",
+      "topic": "core",
+      "title": "Match the Vitest 5 toolchain baseline: Node 22.12+ and Vite 6.4+",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Upgrading a project to Vitest 5 or pinning CI images",
+      "guidance": "Vitest 5 requires Vite >= 6.4.0 and Node.js >= 22.12.0 and running it on older versions is unsupported. vite is no longer a direct dependency: it is a required peer dependency, so npm, pnpm, Bun and Deno install it automatically while Yarn users must add vite to package.json themselves. The published engines field is '^22.12.0 || ^24.0.0 || >=26.0.0' and is compared against the consumer engines declaration by the pack manifest rule.",
+      "avoid": "Upgrading vitest alone on Node 20, or assuming Yarn will pull in vite",
+      "prefer": "Declare engines.node ^22.12.0 or newer and install vite >= 6.4.0 alongside vitest",
+      "checklist": [
+        "Bump the runtime to Node 22.12+ (or 24 / 26+) before upgrading",
+        "Add vite >= 6.4.0 to devDependencies when using Yarn",
+        "Re-run type-checking after the Vite upgrade, since plugins now see the project's Vite"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-007",
+      "topic": "config-and-environments",
+      "title": "Use defineProject in project configs and keep root-only options out of them",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Writing a vitest.config.ts for one package referenced from test.projects",
+      "guidance": "Projects do not support every configuration option, and defineProject tightens the type so unsupported keys surface as a typo-level error instead of being silently ignored. Options marked CRoot in the config reference are resolved once for the whole run: coverage, reporters, resolveSnapshotPath, attachmentsDir and anything else that does not affect a test runner. Only the root-level resolveSnapshotPath resolver and the root-level reporters are respected. Keep those in the root config and pass per-project settings through the project file.",
+      "avoid": "Setting reporters or coverage inside a project config and expecting them to apply",
+      "prefer": "defineProject({ test: { environment: 'jsdom' } }) in packages and reporters/coverage in the root config",
+      "checklist": [
+        "Import defineProject from vitest/config in project files",
+        "Move coverage, reporters, resolveSnapshotPath and attachmentsDir to the root config",
+        "Read the CRoot marker in the config reference before adding an option to a project"
+      ],
+      "example": "// packages/a/vitest.config.ts\nimport { defineProject } from 'vitest/config'\n\nexport default defineProject({\n  test: {\n    name: 'a',\n    environment: 'jsdom',\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/projects.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/resolvesnapshotpath.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-008",
+      "topic": "config-and-environments",
+      "title": "Name every project uniquely and name project config files so globs resolve",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Adding inline projects or glob patterns to test.projects",
+      "guidance": "All projects must have unique names or Vitest throws. An inline project without a name gets a generated number; a project resolved from a glob uses the nearest package.json name or, if there is none, the folder name. When a pattern resolves to a config file, Vitest only accepts files that start with vitest.config or vite.config, or match vitest.<name>.config.* / vite.<name>.config.* where <name> uses letters, numbers, _ and -. Use the brace pattern packages/*/vitest.config.{e2e,unit}.ts to pick specific variants, and brackets such as packages/!(business) to avoid matching a parent folder.",
+      "avoid": "Two inline projects without names, or config files named differently from vitest.config.*",
+      "prefer": "Explicit unique names and glob patterns that only match supported config file names",
+      "checklist": [
+        "Give each inline project a name",
+        "Keep project config file names within vitest.config.* / vite.config.* / vitest.<name>.config.*",
+        "Verify resolved projects with DEBUG=vitest:projects"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md"
+    },
+    {
+      "id": "VITEST-BP-009",
+      "topic": "config-and-environments",
+      "title": "Account for extends being true by default on inline projects",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Defining inline projects in the root config, or upgrading from Vitest 4",
+      "guidance": "Since Vitest 5 an inline project inherits every option from the config that declares it, including Vite options such as plugins and resolve.alias; the previous default was no inheritance. Arrays are merged, not overridden, so a project's setupFiles are appended to the inherited ones. name and projects are never inherited, globalSetup is not inherited from the root config (it already runs once per run) but is inherited from a non-root config, and a project's own tags replace the inherited array. Set extends: false to opt out, or extends: './vitest.shared.ts' to inherit from another file. Projects referenced as files or directories never inherit anything from the root.",
+      "avoid": "Assuming an inline project is isolated from root plugins, setupFiles or pool settings",
+      "prefer": "extends: true (implicit) for shared settings, extends: false for deliberately standalone projects",
+      "checklist": [
+        "Remove extends: true written for Vitest 4; it is now the default",
+        "Set extends: false on projects that must not see root plugins or setupFiles",
+        "Remember setupFiles are concatenated while tags are replaced"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-010",
+      "topic": "config-and-environments",
+      "title": "Keep inline projects Vite-config-clean so they share one Vite server",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Defining several inline projects that use the same transform pipeline",
+      "guidance": "sharedViteServer is enabled by default in v5: inline projects that do not change the Vite config reuse the declaring config's server and transform cache, so shared source files are transformed once. A project still resolves its own Vite config and server when it defines alias, browser, css, deps.moduleDirectories, deps.optimizer, mode or root, when it sets its own plugins/resolve, or when its extends does not point at the declaring config. Options such as env, setupFiles, server.deps or environment do not prevent sharing. Because the declaring config is executed once instead of once per project, plugins are instantiated once and their config hooks no longer run per project; set sharedViteServer: false if a plugin depends on per-project instantiation.",
+      "avoid": "Copying the same plugins entry into every inline project, or assuming per-project plugin instantiation",
+      "prefer": "Hoist shared plugins to the declaring config and keep per-project Vite options minimal",
+      "checklist": [
+        "Move plugins shared by all projects to the root config",
+        "Check the option list that forces a dedicated server (alias, browser, css, deps.moduleDirectories, deps.optimizer, mode, root)",
+        "Set sharedViteServer: false if a plugin must be re-instantiated per project"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/sharedviteserver.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-011",
+      "topic": "config-and-environments",
+      "title": "Choose the environment per project and override per file with a control comment",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Tests need DOM globals, and other tests must stay in plain Node",
+      "guidance": "node is the default environment; jsdom and happy-dom emulate a browser and edge-runtime emulates Vercel's edge runtime. environment applies to every test file in a project, so the clean split is one project per environment rather than per-file switches. For the occasional exception, a file-level control comment '// @vitest-environment jsdom' overrides the configured environment for that file. 'browser' is not an environment: browser tests are a project with browser.enabled instead. When jsdom or happy-dom throws 'unknown extension .css', inline the whole import chain with server.deps.inline.",
+      "avoid": "Setting environment: 'browser' or turning on jsdom for the whole repository",
+      "prefer": "One project per environment, with @vitest-environment comments for rare exceptions",
+      "checklist": [
+        "Keep unit tests on the node environment",
+        "Give DOM tests their own project with environment: 'jsdom' or 'happy-dom'",
+        "Use // @vitest-environment <name> at the top of individual files for exceptions"
+      ],
+      "example": "// @vitest-environment jsdom\nimport { expect, test } from 'vitest'\n\ntest('renders into the document', () => {\n  document.body.innerHTML = '<p>hi</p>'\n  expect(document.querySelector('p')?.textContent).toBe('hi')\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/environment.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/environment.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/browser/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-012",
+      "topic": "config-and-environments",
+      "title": "Put process-wide setup in globalSetup and per-file setup in setupFiles",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Tests need a database, a server or shared matchers/serializers",
+      "guidance": "setupFiles are resolved relative to root and run before each test file inside the worker process; exports are ignored and editing one reruns all tests. globalSetup runs once in the main thread before any worker is created and only when at least one test is queued; it exports setup/teardown or a default function returning teardown, receives the test project as its argument, and is called once per config (browser instances of one config share it). Use process.env.VITEST_POOL_ID inside setupFiles to spread per-worker work. With isolate disabled, imported modules stay cached but the setup file still re-executes before every test file, so do not repeat expensive work there.",
+      "avoid": "Starting a database in setupFiles (once per test file) or registering per-test state in globalSetup",
+      "prefer": "globalSetup for expensive shared resources, setupFiles for matchers, polyfills and per-file resets",
+      "checklist": [
+        "Start/stop shared servers or databases in globalSetup",
+        "Register custom matchers, serializers and per-file cleanup in setupFiles",
+        "Use process.env.VITEST_POOL_ID for worker-scoped resources",
+        "Remember setupFiles arrays are concatenated when a project extends a config"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/setupfiles.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/globalsetup.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-013",
+      "topic": "config-and-environments",
+      "title": "Run browser tests from a dedicated project with a provider and instances",
+      "appliesTo": "Vitest 5 browser mode",
+      "severity": "must",
+      "when": "Testing components or pages in a real browser",
+      "guidance": "Browser mode is enabled by browser.enabled plus a provider, and needs at least one entry in browser.instances; there is no default provider, so Vitest fails when --browser is passed without one in the config. Install @vitest/browser-playwright or @vitest/browser-preview (the WebdriverIO provider moved to the community package in v5) and import the playwright() factory from the provider package. Keep browser tests in their own project next to a node project so the rest of the suite does not pay for a browser. The single Vite server for browser mode binds port 23315 by default and is configured by the top-level api option; browser.api no longer has any effect. browser.headless defaults to true in CI and browser.ui defaults to true when headed locally.",
+      "avoid": "A single project with browser.enabled for every test, or configuring browser.api",
+      "prefer": "A 'browser' project with provider: playwright(), instances: [{ browser: 'chromium' }] and the top-level api option",
+      "checklist": [
+        "Install a provider package and pass provider: playwright() in the browser project",
+        "List at least one browser instance (chromium, firefox or webkit for Playwright)",
+        "Keep node tests in a sibling project",
+        "Move any browser.api port override to the top-level api option"
+      ],
+      "example": "import { playwright } from '@vitest/browser-playwright'\nimport { defineConfig } from 'vitest/config'\n\nexport default defineConfig({\n  test: {\n    projects: [\n      { test: { name: 'unit', include: ['src/**/*.test.ts'], environment: 'node' } },\n      {\n        test: {\n          name: 'browser',\n          include: ['src/**/*.browser.test.tsx'],\n          browser: { enabled: true, provider: playwright(), instances: [{ browser: 'chromium' }] },\n        },\n      },\n    ],\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/browser/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/browser/instances.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/api.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-014",
+      "topic": "mocking-and-spies",
+      "title": "Pass outer variables into a vi.mock factory through vi.hoisted",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "A vi.mock factory needs a mock function, fixture or constant declared in the test file",
+      "guidance": "The factory of vi.mock is hoisted above the imports, so it cannot read variables declared in the module body; doing so produces a reference error at import time. Declare the values with vi.hoisted(() => ({ ... })) before the vi.mock call and reference the returned object inside the factory. vi.hoisted also runs before the imports, so values imported from other modules are not initialized and accessing them throws 'Cannot access ... before initialization'; use a dynamic import inside vi.hoisted if you really need one, or move the side effect into the imported module.",
+      "avoid": "let mockFn; ... vi.mock('./mod', () => ({ run: mockFn })) where mockFn is assigned in the test body",
+      "prefer": "const mocks = vi.hoisted(() => ({ run: vi.fn() })) then reference mocks.run in the factory",
+      "checklist": [
+        "Wrap shared mock functions in vi.hoisted(() => ({ ... })) above the vi.mock call",
+        "Do not reference static imports inside vi.hoisted",
+        "Remember the factory runs once and its result is cached until vi.unmock/vi.doUnmock"
+      ],
+      "example": "import { expect, test, vi } from 'vitest'\nimport { namedExport } from './module.js'\n\nconst mocks = vi.hoisted(() => ({ namedExport: vi.fn() }))\n\nvi.mock('./module.js', () => ({ namedExport: mocks.namedExport }))\n\nmocks.namedExport.mockReturnValue(100)\nexpect(namedExport()).toBe(100)",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-015",
+      "topic": "mocking-and-spies",
+      "title": "Use vi.mock(import('./path')) so the mock path is type-checked and renamed with the file",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Mocking a module in a TypeScript test",
+      "guidance": "vi.mock and vi.doMock accept a module promise instead of a string. Vitest still resolves it to a string, but the promise form lets the IDE and compiler update the path when the file moves, types importOriginal from the module and enforces that the factory result is compatible with the original exports. With tsconfig path aliases the compiler cannot resolve import types, so use relative specifiers such as import('./path/to/module.js') rather than import('@/module'). The same dynamic-import specifier is what the hoister strips before execution.",
+      "avoid": "Hand-written string paths and untyped factories that drift from the real exports",
+      "prefer": "vi.mock(import('./module.js'), async (importOriginal) => ({ ...(await importOriginal()), total: vi.fn() }))",
+      "checklist": [
+        "Prefer vi.mock(import('./module.js')) over vi.mock('./module.js')",
+        "Await importOriginal() inside an async factory",
+        "Use relative specifiers when tsconfig paths are configured"
+      ],
+      "example": "vi.mock(import('./path/to/module.js'), async (importOriginal) => {\n  const mod = await importOriginal()\n  return {\n    ...mod,\n    total: vi.fn(),\n  }\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-016",
+      "topic": "mocking-and-spies",
+      "title": "Choose between a factory, automocking and spy: true deliberately",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Replacing a module's exports in a test",
+      "guidance": "vi.mock(path) with no factory automocks: arrays become empty, primitives stay, getters and methods return undefined, objects and class instances are deep-cloned, and a hand-written __mocks__/file file next to the module is loaded instead when it exists. Passing { spy: true } keeps the real implementations but records calls, and is the supported alternative to vi.spyOn on a module namespace in browser mode, where native ESM seals the namespace object. With spy: true Vitest replaces methods in place rather than copying them, so Node built-ins and externalized dependencies are spied for every consumer in the worker. Use a factory when the test needs specific return values.",
+      "avoid": "Expecting automocked methods to return real values, or spying on a browser-mode module namespace",
+      "prefer": "vi.mock('./mod.js', { spy: true }) with vi.mocked(...) for browser tests, an explicit factory elsewhere",
+      "checklist": [
+        "Automock when the behavior does not matter, { spy: true } when it does but calls must be tracked",
+        "Use a factory returning vi.fn() for behavior you control per test",
+        "Remember an automocked module returns undefined from every method"
+      ],
+      "example": "import { vi } from 'vitest'\nimport * as exampleObject from './example.js'\n\nvi.mock('./example.js', { spy: true })\n\nvi.mocked(exampleObject.answer).mockReturnValue(0)",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-017",
+      "topic": "mocking-and-spies",
+      "title": "Do not expect a module mock to intercept calls made inside the mocked module",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Mocking one export that another export of the same file calls",
+      "guidance": "A mock only replaces external access: when foo() calls foo() or another sibling function directly inside the same file, the reference is resolved in the module itself and the mock cannot intercept it. vi.spyOn on the namespace and a vi.mock factory that overrides the export both affect only other modules. The same rule applies to vi.spyOn: it only reports calls made after the spy was installed, so top-level or import-time calls are invisible. Restructure the code under test instead of fighting the runner: move the dependency into its own module or pass it in as a parameter.",
+      "avoid": "Mocking helper() and asserting that an internal caller in the same file used the mock",
+      "prefer": "Extract the collaborator to another module or accept it through dependency injection",
+      "checklist": [
+        "Check whether the mocked function is called from another module",
+        "Extract the collaborator into its own file when it is not",
+        "Do not spy on functions that already ran during import"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-018",
+      "topic": "mocking-and-spies",
+      "title": "Pick the right reset: clear, reset and restore do different things",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Cleaning mocks in beforeEach/afterEach or through config flags",
+      "guidance": "mockClear only drops recorded history. mockReset clears history and removes the implementation: a vi.fn() then returns undefined, a vi.fn(impl) reverts to impl, and the prototype chain follows along. mockRestore additionally restores the original descriptors of a vi.spyOn target. The vi.*AllMocks helpers are not equivalent: vi.clearAllMocks() calls mockClear on all spies, vi.resetAllMocks() calls mockReset, and vi.restoreAllMocks() restores spyOn originals without clearing history or resetting implementations, which is the opposite of mock.mockRestore. Configure restoreMocks/mockReset in the config only when you have read that they run before each test and can disturb concurrent tests.",
+      "avoid": "Calling vi.restoreAllMocks() and assuming recorded calls or mock implementations were also reset",
+      "prefer": "mockClear for history, mockReset to drop behavior, mockRestore on spies that replaced object methods",
+      "checklist": [
+        "Use mockClear() when only call history must go away",
+        "Use mockReset() when the implementation must be dropped too",
+        "Use mockRestore() (or restoreMocks: true) for vi.spyOn targets",
+        "Remember vi.restoreAllMocks() keeps history and implementations"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/mock.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/restoremocks.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-019",
+      "topic": "mocking-and-spies",
+      "title": "Stub environment variables and globals with vi.stubEnv and vi.stubGlobal",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "A test needs a different env var, import.meta.env value or global",
+      "guidance": "Direct assignment to import.meta.env or globalThis never resets between tests, so the value leaks into every later test in the file. vi.stubEnv and vi.stubGlobal record the previous value and restore it when you enable unstubEnvs/unstubGlobals (both default false) or call vi.unstubAllEnvs()/vi.unstubAllGlobals() in beforeEach. vi.stubEnv(name, undefined) is the documented deletion form. All four config flags (clearMocks, mockReset, restoreMocks, unstubEnvs, unstubGlobals) run before each test, and Vitest warns that they can disturb async concurrent tests because one test's teardown resets mocks another test is using.",
+      "avoid": "process.env.NODE_ENV = 'production' or globalThis.fetch = stub without restoring",
+      "prefer": "vi.stubEnv('VITE_ENV', 'staging') with unstubEnvs: true (or vi.unstubAllEnvs() in beforeEach)",
+      "checklist": [
+        "Enable unstubEnvs and unstubGlobals or call the unstubAll* helpers in beforeEach",
+        "Use vi.stubEnv for import.meta.env and process.env values",
+        "Pass undefined to vi.stubEnv to delete a variable",
+        "Avoid these global flags in files that run concurrent async tests"
+      ],
+      "example": "import { expect, it, vi } from 'vitest'\n\nit('changes value', () => {\n  vi.stubEnv('VITE_ENV', 'staging')\n  expect(import.meta.env.VITE_ENV).toBe('staging')\n})\n\nit('restores it', () => {\n  expect(import.meta.env.VITE_ENV).toBe('test')\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/unstubglobals.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/unstubenvs.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-020",
+      "topic": "mocking-and-spies",
+      "title": "Use vi.spyOn on a namespace object and keep module mocks out of live bindings",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Spying on a single exported function instead of replacing the module",
+      "guidance": "To spy on one export, import the module as a namespace object and call vi.spyOn(moduleObject, 'name'); the spy keeps the original implementation until you override it. Export getters can be spied with the third argument, vi.spyOn(exports, 'getter', 'get'). The namespace import is only required in the file that installs the spy: a caller in another file that uses a named import is still tracked as long as it runs after the spy is installed. When the export is a class, mockImplementation must use the function or class keyword. In browser mode the namespace is sealed; use vi.mock('./mod.js', { spy: true }) instead.",
+      "avoid": "Calling vi.spyOn on a destructured named import, or in browser mode on the module namespace",
+      "prefer": "import * as mod from './mod.js'; vi.spyOn(mod, 'method').mockReturnValue(0)",
+      "checklist": [
+        "Import the module namespace for the file that installs the spy",
+        "Use the 'get'/'set' accessor argument for exported getters",
+        "Use function or class keywords when mocking a class export",
+        "In browser mode use vi.mock(..., { spy: true })"
+      ],
+      "example": "import { expect, vi } from 'vitest'\nimport * as exampleObject from './example.js'\n\nconst spy = vi.spyOn(exampleObject, 'answer').mockReturnValue(0)\n\nexpect(exampleObject.answer()).toBe(0)\nexpect(exampleObject.answer).toHaveBeenCalled()",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-021",
+      "topic": "mocking-and-spies",
+      "title": "Express argument-dependent behavior with vi.when instead of a switch in mockImplementation",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "A spy must return different values for different call arguments",
+      "guidance": "vi.when(spy) creates a When chain: .calledWith(...args) matches with toEqual semantics including asymmetric matchers such as expect.any(), and the chained thenReturn/thenThrow/thenResolve/thenReject (or *Once) methods declare the behavior. The optional times option limits a behavior; behaviors for the same arguments are consumed last-in-first-out and earlier ones act as fallbacks. Unmatched arguments delegate to the spy's original implementation by default; onUnmatched: 'throw' or a function changes that. The chain supports the toHaveBeenExhausted assertion, and with explicit resource management 'using w = vi.when(spy)' restores the original implementation at block exit.",
+      "avoid": "Long if/switch blocks inside mockImplementation that re-implement argument matching",
+      "prefer": "vi.when(spy).calledWith(1).thenReturn('one').calledWith(2).thenReturn('two')",
+      "checklist": [
+        "Use vi.when(spy) and .calledWith(...) instead of manual branching",
+        "Use the *Once variants or { times } for transient behaviors",
+        "Choose onUnmatched: 'throw' when every argument must be defined",
+        "Assert with toHaveBeenExhausted() or restore with using"
+      ],
+      "example": "const spy = vi.fn<(key: string) => string>()\n\nvi.when(spy)\n  .calledWith('theme')\n  .thenReturn('light')\n  .thenReturn('dark', { times: 2 })\n\nexpect(spy('theme')).toBe('dark')\nexpect(spy('theme')).toBe('light')",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/recipes/conditional-mocking.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-022",
+      "topic": "async-and-timers",
+      "title": "Poll with vi.waitFor for retries and vi.waitUntil for a ready value",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "A test must wait for a server, a DOM node or an async side effect to become ready",
+      "guidance": "vi.waitFor(callback, options) re-runs the callback until it stops throwing (or until a returned promise resolves), and vi.waitUntil(callback, options) re-runs until the callback returns a truthy value while rethrowing any error immediately. Both default to timeout 1000 ms and interval 50 ms and accept a number as a shorthand for { timeout }. Pass a message option to describe what is being awaited: it prefixes the failure and names the step in the trace timeline. When fake timers are active both helpers advance timers by interval before each check, so they work without useRealTimers. Await both helpers.",
+      "avoid": "A hand-written setTimeout/Promise loop, or sleeping with a fixed delay before asserting",
+      "prefer": "await vi.waitFor(() => { if (!server.isReady) throw new Error('not ready') }, { timeout: 500, interval: 20 })",
+      "checklist": [
+        "Use vi.waitFor when a thrown error means try again",
+        "Use vi.waitUntil when the callback returns a value that must become truthy",
+        "Pass { timeout, interval } or a number for slow resources",
+        "Add message so the failure says what was awaited",
+        "Await the helper before asserting on its result"
+      ],
+      "example": "const server = createServer()\n\nawait vi.waitFor(\n  () => {\n    if (!server.isReady) throw new Error('Server not started')\n  },\n  { timeout: 500, interval: 20, message: 'server started' },\n)\n\nconst element = await vi.waitUntil(() => document.querySelector('.element'), {\n  timeout: 500,\n  message: 'element mounted',\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/timers.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-023",
+      "topic": "async-and-timers",
+      "title": "Use expect.poll only with matchers that support retrying",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "An assertion needs to eventually pass while an async process settles",
+      "guidance": "expect.poll(callback, options) re-runs the polled assertion until it succeeds; options are interval (default 50), timeout (default 1000) and message. The timeout covers the whole operation including a pending callback and the async matcher, the callback receives an AbortSignal that aborts at the deadline, and since Vitest 5 a poll that does not settle in time rejects with 'expect.poll() function didn't resolve in time.' or 'expect.poll() assertion didn't resolve in time.'. Snapshot matchers, .resolves/.rejects and toThrow are not supported because the condition is always resolved before the matcher runs: resolve the flaky value with vi.waitFor and assert normally instead. The result is a Promise, so await it.",
+      "avoid": "expect.poll(...).toMatchSnapshot(), expect.poll(...).resolves.x or expect.poll(...).toThrow()",
+      "prefer": "const value = await vi.waitFor(() => getFlakyValue()); expect(value).toMatchSnapshot()",
+      "checklist": [
+        "Await every expect.poll chain",
+        "Raise timeout for legitimately slow polls and pass { signal } to fetch",
+        "Add message to name the awaited condition",
+        "Use vi.waitFor instead of poll when a snapshot or toThrow is needed"
+      ],
+      "example": "await expect.poll(() => queue.count(), { message: 'queue drained' }).toBe(0)\n\nawait expect.poll(async ({ signal }) => {\n  const response = await fetch('/api/status', { signal })\n  return response.status\n}, { timeout: 1000 }).toBe(200)",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/expect.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/expect.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-024",
+      "topic": "async-and-timers",
+      "title": "Install fake timers per test and always restore them in afterEach",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Testing code that uses setTimeout, setInterval, Date or process.nextTick",
+      "guidance": "vi.useFakeTimers() wraps setTimeout, setInterval, clearTimeout, clearInterval, setImmediate, clearImmediate, Date and other globals until vi.useRealTimers() is called, and timers scheduled before the restore are discarded. Calling useFakeTimers without toFake does not mock process.nextTick or queueMicrotask; pass toFake to opt in. toFake and toNotFake cannot be used together (passing both throws TypeError 'config.toFake and config.toNotFake cannot be used together'), and vi.useFakeTimers({ toFake: ['nextTick'] }) throws when Vitest runs in a child process, so use --pool=threads if nextTick mocking is required. Fake timers survive across tests in a file, so restore them in afterEach.",
+      "avoid": "Calling vi.useFakeTimers() and leaving it installed for the rest of the file, or combining toFake with toNotFake",
+      "prefer": "vi.useFakeTimers({ toNotFake: [...] }) in beforeEach and vi.useRealTimers() in afterEach",
+      "checklist": [
+        "Restore real timers in afterEach",
+        "Pick either toFake or toNotFake, never both",
+        "Use --pool=threads when nextTick must be mocked",
+        "Remember nextTick and queueMicrotask are not faked by default"
+      ],
+      "example": "beforeEach(() => {\n  vi.useFakeTimers({ toNotFake: ['setInterval'] })\n})\n\nafterEach(() => {\n  vi.useRealTimers()\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/faketimers.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/dates.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-025",
+      "topic": "async-and-timers",
+      "title": "Advance fake timers with the async variants when timers are scheduled from promises",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Timer callbacks schedule more timers or run after awaiting promises",
+      "guidance": "vi.advanceTimersByTime(ms), vi.advanceTimersToNextTimer(), vi.runAllTimers() and vi.runOnlyPendingTimers() are synchronous: they only flush the timers that are already queued, so a timer scheduled inside a resolved promise is missed and the assertion sees stale state. The async variants vi.advanceTimersByTimeAsync, vi.advanceTimersToNextTimerAsync, vi.runAllTimersAsync and vi.runOnlyPendingTimersAsync await pending microtasks between timers and therefore include asynchronously scheduled timers; they return promises and must be awaited. runAllTimers gives up after fakeTimers.loopLimit timers (default 10 000) to protect against infinite intervals.",
+      "avoid": "vi.advanceTimersByTime(100) followed by a failing assertion because the nested timer never ran",
+      "prefer": "await vi.advanceTimersByTimeAsync(100)",
+      "checklist": [
+        "Await advanceTimersByTimeAsync / runAllTimersAsync / advanceTimersToNextTimerAsync / runOnlyPendingTimersAsync",
+        "Use advanceTimersToNextTimerAsync when asserting between timer callbacks",
+        "Keep fakeTimers.loopLimit in mind when an interval repeats forever"
+      ],
+      "example": "let i = 0\nsetInterval(() => Promise.resolve().then(() => { i++ }), 50)\n\nawait vi.advanceTimersByTimeAsync(150)\nexpect(i).toBe(3)",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/faketimers.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-026",
+      "topic": "async-and-timers",
+      "title": "Control how fake time moves with setTimerTickMode and shouldAdvanceTime",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Code under test awaits real time, or several chained timers must fire",
+      "guidance": "By default fake timers only move when you advance them or when vi.waitFor, vi.waitUntil, expect.poll or a browser action advances them. vi.setTimerTickMode('manual') keeps that behavior; 'nextTimerAsync' runs the next pending timer after each macrotask, so chained timers fire almost back to back; 'interval' advances time by a fixed step on a real-time interval, which is the mode used when fakeTimers.shouldAdvanceTime is true (advanceTimeDelta, default 20 ms, is the step). Use 'interval' when some state only lives for a limited time, and 'nextTimerAsync' when the graph eventually settles. vi.setTimerTickMode also accepts an interval argument in interval mode, and its mode must be one of the three supported strings (any other value throws 'Invalid tick mode: ...').",
+      "avoid": "Real-time sleeps with fake timers still installed, or expecting timers to fire on their own in default manual mode",
+      "prefer": "vi.setTimerTickMode('nextTimerAsync') or fakeTimers: { shouldAdvanceTime: true, advanceTimeDelta: 20 }",
+      "checklist": [
+        "Pick manual, nextTimerAsync or interval explicitly when tests depend on autonomous time",
+        "Set advanceTimeDelta when shouldAdvanceTime is enabled",
+        "Pass only 'manual', 'nextTimerAsync' or 'interval' to setTimerTickMode"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/faketimers.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/timers.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-027",
+      "topic": "async-and-timers",
+      "title": "Mock the clock with vi.setSystemTime and account for Temporal in v5",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Assertions depend on the current date or time zone",
+      "guidance": "vi.setSystemTime(date) accepts a string, a number, a Date, or a Temporal.Instant / Temporal.ZonedDateTime. With fake timers enabled it simulates a clock change and does not fire timers; without fake timers it only mocks Date.* and (since v5) Temporal.Now.*. The mocked time is not reset between tests, so pair it with vi.useRealTimers() or re-set it in beforeEach. Temporal is now part of the default set of faked APIs and is only faked when it is available globally (native in Node 26+ or a globally installed polyfill); add 'Temporal' to toNotFake to keep it native. A ZonedDateTime is converted to the moment it represents and the environment's time zone is left unchanged.",
+      "avoid": "new Date('2024-01-01') assertions against real time, or expecting setSystemTime to reset itself",
+      "prefer": "vi.useFakeTimers() + vi.setSystemTime(new Date(2022, 0, 1)) + vi.useRealTimers() in afterEach",
+      "checklist": [
+        "Set the clock explicitly in beforeEach rather than once at module scope",
+        "Restore real timers after the test",
+        "Add 'Temporal' to toNotFake when the polyfill must stay real",
+        "Remember a ZonedDateTime keeps the environment time zone"
+      ],
+      "example": "const mockDate = new Date(2022, 0, 1)\nvi.setSystemTime(mockDate)\n\nexpect(new Date().valueOf()).toBe(mockDate.valueOf())\nexpect(Temporal.Now.instant().epochMilliseconds).toBe(mockDate.valueOf())\n\nvi.useRealTimers()",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/faketimers.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-028",
+      "topic": "isolation-and-pools",
+      "title": "Choose the pool from what the tests need, not from speed alone",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Configuring test.pool or moving a suite between environments",
+      "guidance": "forks is the default: every test file runs in a child process, process APIs such as process.chdir() work, and IPC is slower than threads. threads runs files in node:worker_threads, where process.chdir() is unavailable, process.env.TZ changes do not affect the worker's time zone, and native libraries such as Prisma, bcrypt and canvas can segfault. vmThreads and vmForks add a vm sandbox inside a thread or child process for faster runs at the cost of ESM instability and memory leaks. Use forks when the code touches process state or native modules, and use projects when two groups of tests need different pools.",
+      "avoid": "Switching to threads to gain IPC speed while the suite uses process.chdir(), native modules or TZ changes",
+      "prefer": "Keep the forks default; select threads/vm pools per project with a documented reason",
+      "checklist": [
+        "Check for process.chdir(), process.env.TZ and native modules before leaving forks",
+        "Split suites that need different pools into projects",
+        "Re-run the suite on CI hardware, not only locally, after changing the pool"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/pool.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/parallelism.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/advanced/pool.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-029",
+      "topic": "isolation-and-pools",
+      "title": "Set vmMemoryLimit explicitly and prefer vmForks when vm workers recycle",
+      "appliesTo": "Vitest 5 vm pools",
+      "severity": "should",
+      "when": "Running a large suite with vmThreads or vmForks",
+      "guidance": "vm pools leak memory because ES modules stay cached in a VM context, so a worker is recycled after vmMemoryLimit. The default is 1 / maxWorkers of the system memory, which means raising maxWorkers lowers each worker's budget and increases recycling. Set the limit explicitly for your machine. Recycling a worker thread is expensive because Node runs a full garbage collection first and competes with running tests, while vmForks recycles by letting the child process exit, so prefer vmForks when your suite recycles workers. Values can be a percentage (0.5 or '50%') or a byte size ('512MB', '1GiB').",
+      "avoid": "Leaving vmMemoryLimit at its derived default on a large suite and paying repeated vmThreads teardowns",
+      "prefer": "vmForks with an explicit vmMemoryLimit such as '512MB'",
+      "checklist": [
+        "Choose vmForks over vmThreads when workers recycle regularly",
+        "Set vmMemoryLimit explicitly",
+        "Lower maxWorkers if the limit keeps being hit",
+        "Do not rely on percentage limits on CI hosts that misreport memory"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/vmmemorylimit.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/pool.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-030",
+      "topic": "isolation-and-pools",
+      "title": "Size the worker pool with maxWorkers and disable file parallelism only for shared resources",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Tuning suite duration or running tests that share a database or port",
+      "guidance": "maxWorkers caps concurrent test workers and accepts a number or a percentage string; it defaults to available parallelism minus one core when watch mode is off (minimum 1) and to half of available parallelism when watch mode is on. In browser mode every browser instance is a worker and the same number bounds the pages shared by open instances. Setting fileParallelism to false overrides maxWorkers to 1 and runs test files one at a time: use it when tests hit a resource that cannot handle concurrency, and prefer a dedicated project or a reset-on-lock strategy over disabling parallelism globally. fileParallelism never affects tests inside one file; use concurrent for that.",
+      "avoid": "fileParallelism: false as a global workaround for a single suite that contends on a database",
+      "prefer": "One project with fileParallelism: false for the contending suite, default parallelism everywhere else",
+      "checklist": [
+        "Set maxWorkers as a number or percentage string",
+        "Scope fileParallelism: false to the project that needs it",
+        "Keep tests inside a file sequential unless they are truly independent"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/maxworkers.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/fileparallelism.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/parallelism.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-031",
+      "topic": "isolation-and-pools",
+      "title": "Keep isolate enabled unless the code has no observable side effects",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Considering isolate: false for faster runs",
+      "guidance": "isolate defaults to true and gives every test file its own environment, which is what keeps module state, globals and mocks from leaking between files. Turning it off can speed up a suite whose code has no side effects (common with the node environment), but modules then stay cached in the worker and a setup file re-runs against the same global object before each test file, so state written during one file is visible in the next. isolate has no effect on vmThreads and vmForks pools, which always isolate through the VM context. When only a few files need shared state, disable isolation for that project instead of the whole run.",
+      "avoid": "A blanket isolate: false followed by order-dependent failures between test files",
+      "prefer": "isolate: false only in a project whose tests have no shared module or global state",
+      "checklist": [
+        "Audit for module-level mutable state before disabling isolation",
+        "Prefer per-project isolate: false",
+        "Remember setup files still re-execute with the same global object"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/isolate.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/setupfiles.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/parallelism.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-032",
+      "topic": "isolation-and-pools",
+      "title": "Use test.concurrent only for tests that wait, and read the hook rules first",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Speeding up tests that share one file",
+      "guidance": "Tests in a file run sequentially by default. test.concurrent (or describe.concurrent) groups them and runs them with Promise.all, bounded by maxConcurrency (default 5); the workers are not increased, so only tests that spend time waiting on I/O benefit — purely synchronous tests still run one after another. beforeAll/afterAll run once per group, while beforeEach/afterEach run per test and can overlap. Test order is not defined, so each test needs its own fixtures, and the global clearMocks/mockReset/restoreMocks/unstubEnvs flags plus snapshot assertions from the global expect can misfire; use the test-context expect for snapshots. Opt out per test or suite with { concurrent: false }.",
+      "avoid": "Marking synchronous tests concurrent, or sharing mutable state between concurrent tests",
+      "prefer": "test.concurrent for awaited I/O with per-test fixtures; sequence.concurrent for a whole project",
+      "checklist": [
+        "Convert only tests that await network, timers or disk",
+        "Give every concurrent test its own fixtures and data",
+        "Use the context expect when asserting snapshots concurrently",
+        "Use { concurrent: false } to opt out of inherited concurrency"
+      ],
+      "example": "test.concurrent('fetches user profile', async () => {\n  const user = await fetchUser(1)\n  expect(user.name).toBe('Alice')\n})\n\ntest('uses a shared resource', { concurrent: false }, async () => {\n  await resetDb()\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/parallelism.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/maxconcurrency.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/sequence.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-033",
+      "topic": "isolation-and-pools",
+      "title": "Order and select projects explicitly instead of relying on resolution order",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Several projects must run in a defined sequence, or a subset must run on demand",
+      "guidance": "sequence.groupOrder controls when a project runs its tests relative to other projects: projects with the same number run together and groups run from lowest to highest, with no setting meaning every project runs in parallel. It affects project order only, not test isolation or ordering inside a project. Select projects with --project, which can be repeated and supports * wildcards and ! exclusions; a project runs when it matches no negated pattern and, when positive patterns are given, at least one of them. Use DEBUG=vitest:projects to see which files a glob matched, how instances were expanded, why a project was dropped by the filter and which projects share a Vite server.",
+      "avoid": "Assuming alphabetical or declaration order across projects, or using ad-hoc file filters in scripts",
+      "prefer": "sequence.groupOrder for sequencing and vitest --project 'unit*' --project '!unit (browser)' for selection",
+      "checklist": [
+        "Assign groupOrder where projects must not overlap",
+        "Use repeatable --project filters instead of path arguments",
+        "Debug unexpected resolution with DEBUG=vitest:projects"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/sequence.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-034",
+      "topic": "snapshots-and-assertions",
+      "title": "Prefer inline snapshots for small values and file snapshots for generated output",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Choosing how to snapshot a value",
+      "guidance": "toMatchSnapshot() writes a serialized entry into a .snap file next to the test, which escapes quotes and backticks and hides the expectation from the test body. toMatchInlineSnapshot() writes the value into the test file itself, so small snapshots are readable in review and a change shows up as a normal diff. toMatchFileSnapshot(path) compares against an arbitrary file with any extension, which suits rendered HTML or generated code, and it is asynchronous so it must be awaited. Never point toMatchFileSnapshot at a path Vitest manages (__snapshots__/*.snap). Snapshots are serialized with pretty-format in v5, so output of inspected values may differ from Vitest 4.",
+      "avoid": "Large snapshots in a .snap file for a two-line value, or toMatchFileSnapshot('./__snapshots__/x.test.ts.snap')",
+      "prefer": "toMatchInlineSnapshot() for small values and await expect(html).toMatchFileSnapshot('./test/basic.output.html') for big ones",
+      "checklist": [
+        "Use inline snapshots for values that fit in a few lines",
+        "Await toMatchFileSnapshot calls",
+        "Pick a dedicated extension and path for file snapshots",
+        "Re-check existing snapshots after upgrading because pretty-format changed"
+      ],
+      "example": "it('toUpperCase', () => {\n  expect(toUpperCase('foobar')).toMatchInlineSnapshot('\"FOOBAR\"')\n})\n\nit('render basic', async () => {\n  const result = renderHTML(h('div', { class: 'foo' }))\n  await expect(result).toMatchFileSnapshot('./test/basic.output.html')\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/snapshot.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/expect.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-035",
+      "topic": "snapshots-and-assertions",
+      "title": "Commit snapshots, review them, and rely on the CI failure mode",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Committing snapshot files or configuring snapshot updates in CI",
+      "guidance": "Snapshot artifacts belong in the repository and should be reviewed like code: a mismatched snapshot means either a bug or an intended change. With update left at its default (false), Vitest resolves the mode by environment: local runs behave like 'new' (write missing snapshots, keep obsolete ones) and CI runs (process.env.CI truthy) behave like 'none' — nothing is written, and mismatches, missing snapshots and obsolete snapshots all fail the run. An obsolete snapshot is an entry or file that no longer matches any collected test, typically left behind after a test is renamed or deleted. Use --update/-u (or update: true / 'all') locally to write changes and delete obsolete entries.",
+      "avoid": "Running -u in CI, or committing .snap files without reviewing the diff",
+      "prefer": "update: false (default) in CI with -u only on developer machines; delete obsolete entries with --update",
+      "checklist": [
+        "Commit snapshot files together with the code change",
+        "Never pass -u in CI",
+        "Review .snap diffs in code review",
+        "Remove obsolete snapshots after renaming or deleting tests"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/update.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/snapshot.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-036",
+      "topic": "snapshots-and-assertions",
+      "title": "Configure resolveSnapshotPath once in the root config",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "should",
+      "when": "Snapshot files must live outside the default __snapshots__ directory",
+      "guidance": "resolveSnapshotPath is a root-level option: only the root-level resolver is respected, so setting it inside a project config has no effect. It receives (testPath, snapExtension, context) and returns the file path; context.config.name lets one resolver keep each project's snapshots apart, which is the documented way to store snapshots per project. The default keeps snapshots in a __snapshots__ directory next to the test file. Changes to the resolver move existing snapshot files, so migrate or regenerate them in the same commit.",
+      "avoid": "A resolveSnapshotPath function inside a project config, or per-project resolvers that collide on the same directory",
+      "prefer": "One root-level resolveSnapshotPath that keys directories by context.config.name",
+      "checklist": [
+        "Define resolveSnapshotPath in the root config only",
+        "Use context.config.name to separate projects",
+        "Move or regenerate existing snapshots in the same change"
+      ],
+      "example": "export default defineConfig({\n  test: {\n    resolveSnapshotPath(testPath, snapExtension, context) {\n      return join(\n        dirname(testPath),\n        '__snapshots__',\n        context.config.name ?? 'default',\n        basename(testPath) + snapExtension,\n      )\n    },\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/resolvesnapshotpath.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-037",
+      "topic": "snapshots-and-assertions",
+      "title": "Use expect.soft to collect several failures in one run",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Checking many independent fields of one result, or asserting on a table of cases",
+      "guidance": "expect.soft behaves like expect but records the failure and keeps the test running, so a single test reports every broken assertion instead of stopping at the first one. It can only be used inside test(). Mixing is allowed: a hard expect that fails terminates the test and the soft errors already collected are printed with it, and assertions after the hard failure do not run. Use soft assertions when the extra information from later assertions is worth more than a clean single failure, and keep the final, decisive assertion hard.",
+      "avoid": "Turning every assertion in a test into expect.soft and losing the fail-fast signal",
+      "prefer": "expect.soft for independent field checks, a plain expect for the decisive condition",
+      "checklist": [
+        "Use expect.soft only inside test()",
+        "Keep the final assertion hard so the test stops on a broken precondition",
+        "Read all reported errors from a soft run before fixing one by one"
+      ],
+      "example": "test('expect.soft test', () => {\n  expect.soft(1 + 1).toBe(3) // marks the test as failed and continues\n  expect.soft(1 + 2).toBe(4)\n  expect(1 + 2).toBe(3) // hard failure terminates the test\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/expect.md"
+    },
+    {
+      "id": "VITEST-BP-038",
+      "topic": "snapshots-and-assertions",
+      "title": "Assert browser elements with expect.element and keep locators strict",
+      "appliesTo": "Vitest 5 browser mode",
+      "severity": "must",
+      "when": "Writing assertions against the DOM in browser mode",
+      "guidance": "expect.element(locator) retries until the assertion passes or the configured timeout elapses, and it advances fake timers while retrying, so it must be awaited. Locators are strict by default in v5: getByText matches the full, case-sensitive text unless exact: false is passed. toHaveTextContent now requires exact equality and rejects regular expressions; use toMatchTextContent for partial or case-insensitive matches. Visual and accessibility checks are available as toMatchScreenshot and the experimental ARIA snapshots. Locators forwarded to browser commands are serialized as a { selector, locator } object, so custom commands must destructure selector.",
+      "avoid": "Non-retrying expect(el.textContent) checks, partial strings passed to toHaveTextContent, or a RegExp argument to it",
+      "prefer": "await expect.element(page.getByRole('heading')).toMatchTextContent(/welcome/i)",
+      "checklist": [
+        "Await every expect.element call",
+        "Pass exact: false to getByText when partial text matching is intended",
+        "Use toMatchTextContent for RegExp or substring assertions",
+        "Destructure { selector } in custom browser commands"
+      ],
+      "example": "const button = page.getByRole('button', { name: 'Submit' })\nawait expect.element(button).toBeVisible()\nawait expect.element(banner).toMatchTextContent(/error/i)\nawait expect.element(page.getByText('Hello, World')).toBeInTheDocument()",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/browser/assertions.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/browser/locators.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/browser/locators.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-039",
+      "topic": "snapshots-and-assertions",
+      "title": "Make silent passes impossible with expect.requireAssertions",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "A test can finish without reaching an assertion, or a suite has had ghost greens",
+      "guidance": "expect.requireAssertions makes every test behave as if expect.hasAssertions() were called at its start, so a test that runs no Vitest assertion fails instead of passing silently. It only counts Vitest's expect: assertions made with assert or chai's .should do not count and the test would fail for lack of an expect assertion. Turn it on per test with vi.setConfig({ expect: { requireAssertions: true } }) and undo it with vi.resetConfig(). With sequence.concurrent enabled, use the test-context expect instead of the global one, otherwise the check can produce false negatives.",
+      "avoid": "An async test that returns before its assertion runs and is reported as passing",
+      "prefer": "expect: { requireAssertions: true } in the config (or vi.setConfig) plus the context expect in concurrent tests",
+      "checklist": [
+        "Enable expect.requireAssertions where ghost greens have happened",
+        "Assert with Vitest's expect, not only assert/.should",
+        "Use the test-context expect when sequence.concurrent is on"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/expect.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-040",
+      "topic": "coverage-and-ci",
+      "title": "Use the v8 provider by default and switch to istanbul only for a concrete reason",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Turning on test.coverage",
+      "guidance": "coverage.provider defaults to v8, which collects coverage through node:inspector or the CDP profiler without pre-instrumenting source files and, since 3.2, remaps results with an AST so the reports match Istanbul's accuracy. It requires a V8 runtime: it does not work on Firefox, Bun or environments that do not expose V8 coverage through a profiler. The istanbul provider instruments source code before running, works on any JavaScript runtime, can limit instrumentation to specific files, and costs more execution time and memory. Choose istanbul when you run tests outside V8 or when limiting instrumentation matters more than speed.",
+      "avoid": "expecting v8 coverage from a Firefox or Bun run, or switching to istanbul for accuracy alone",
+      "prefer": "provider: 'v8' by default; provider: 'istanbul' for non-V8 runtimes or per-file instrumentation",
+      "checklist": [
+        "Install @vitest/coverage-v8 or @vitest/coverage-istanbul explicitly",
+        "Keep v8 unless the runtime is not V8",
+        "Re-check the reported file set after changing provider"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/coverage.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/coverage.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-041",
+      "topic": "coverage-and-ci",
+      "title": "Configure coverage once in the root config",
+      "appliesTo": "Vitest 5 with projects",
+      "severity": "must",
+      "when": "A multi-project repository enables coverage",
+      "guidance": "coverage is a root-level option: coverage is collected for the whole process, and the option is not supported inside a project config. Put provider, include/exclude, thresholds and reporters in the root vitest.config.ts and let projects contribute only tests. Because all projects feed the same report, a threshold is a statement about the whole repository rather than about one package; use glob-pattern thresholds when one package needs a different bar. The coverage.reportOnFailure option keeps a report from a failed run, which is useful on CI where failing thresholds would otherwise hide the numbers.",
+      "avoid": "Repeating a coverage block in every project config, or expecting per-package thresholds from a project file",
+      "prefer": "One coverage block in the root config, with glob-pattern thresholds for per-package bars",
+      "checklist": [
+        "Keep coverage out of project configs",
+        "Enable reportOnFailure when coverage gates CI",
+        "Use glob-pattern thresholds instead of per-project coverage settings"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/projects.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/coverage.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-042",
+      "topic": "coverage-and-ci",
+      "title": "List source files in coverage.include so uncovered files are reported",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Coverage reports only show files that tests happen to import",
+      "guidance": "By default Vitest reports only files imported during the test run, so an untested module silently disappears from the report and the percentage looks better than it is. coverage.include takes glob patterns that pull in uncovered files; coverage.exclude removes files that match include. In v5 both are matched against each file's path relative to the project root without picomatch's contains option, and a pattern without a glob wildcard is treated as a directory matching everything inside it, so 'src' now means src/** instead of every path containing 'src'. Review both patterns after upgrading and confirm the reported file set.",
+      "avoid": "Relying on the default report to measure coverage of a whole source tree",
+      "prefer": "coverage: { include: ['src/**/*.{ts,tsx}'], exclude: ['**/fixtures/**'] }",
+      "checklist": [
+        "Set include to the source globs that must be measured",
+        "Exclude fixtures, generated code and type-only files",
+        "Check that wildcard-free patterns are meant as directories",
+        "Compare the reported file count before and after upgrading"
+      ],
+      "example": "export default defineConfig({\n  test: {\n    coverage: {\n      include: ['src/**/*.{ts,tsx}'],\n      exclude: ['**/utils/users.ts'],\n    },\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/coverage.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/coverage.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-043",
+      "topic": "coverage-and-ci",
+      "title": "Read thresholds as minimum percentages or maximum uncovered counts, and set perFile per glob",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Gating CI on coverage percentages",
+      "guidance": "A positive threshold is the minimum percentage required, for example lines: 90 means 90% of lines must be covered. A negative threshold is the maximum number of uncovered items allowed, so lines: -10 allows at most ten uncovered lines. thresholds.100 is a shortcut for setting all four metrics to 100. thresholds.perFile accepts true (every file is checked against the top-level thresholds) or an object of per-metric minimums that are checked alongside the aggregate. Glob-pattern thresholds are scoped to the matched files, and in v5 a glob no longer inherits the top-level perFile — set perFile on each glob that needs it. All files, including glob-matched ones, still count toward the global thresholds, which differs from Jest.",
+      "avoid": "Relying on thresholds.perFile to apply to a glob pattern in v5, or mixing negative and positive values by accident",
+      "prefer": "Explicit positive percentages plus perFile on each glob pattern that needs per-file checking",
+      "checklist": [
+        "Decide per metric whether the number is a minimum percentage or a negative allowance",
+        "Use thresholds.100 instead of four 100 entries",
+        "Set perFile on each glob pattern that needs per-file checking",
+        "Remember glob-matched files still count in the global totals"
+      ],
+      "example": "coverage: {\n  thresholds: {\n    lines: 80,\n    functions: 80,\n    perFile: true,\n    'src/utils/**': { lines: 80, perFile: true },\n    '**/math.ts': { 100: true },\n  },\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/coverage.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-044",
+      "topic": "coverage-and-ci",
+      "title": "Scope changed-file runs with --changed and coverage.changed",
+      "appliesTo": "Vitest 5",
+      "severity": "should",
+      "when": "Running a fast pre-commit or pull-request check instead of the whole suite",
+      "guidance": "changed (boolean | string, CLI --changed) runs only the tests affected by changed files: without a value it uses uncommitted changes including staged and unstaged ones, and --changed HEAD~1, a commit hash or a branch name compares against that ref. When used with code coverage the report contains only the files related to the changes; coverage.changed defaults to the test.changed value. Changes to files that every test file depends on rerun all tests of a project: setupFiles, globalSetup, a custom runner or environment, snapshotSerializers, .env files from envDir and the project config with everything it imports. Vitest also follows a @vitest-environment comment, the __mocks__ files used by factory-less vi.mock calls and each test's snapshot file; files passed to toMatchFileSnapshot are not tracked.",
+      "avoid": "Treating --changed as a full replacement for the complete suite on the main branch",
+      "prefer": "vitest run --changed origin/develop locally and per pull request, full suite on the default branch",
+      "checklist": [
+        "Pass an explicit ref in CI (--changed origin/main) instead of relying on the working tree",
+        "Keep the full suite on the main branch",
+        "Add forceRerunTriggers for files that must always rerun everything",
+        "Remember toMatchFileSnapshot files are not tracked by --changed"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/changed.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/coverage.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-045",
+      "topic": "coverage-and-ci",
+      "title": "Read machine-readable reports from files under .vitest, not from stdout",
+      "appliesTo": "Vitest 5",
+      "severity": "must",
+      "when": "Publishing JUnit XML, JSON or HTML test results from CI",
+      "guidance": "In v5 the json, junit and html reporters write to a scoped location under .vitest/ instead of printing to stdout: .vitest/json/output.json, .vitest/junit/output.xml and .vitest/index.html. The json and junit paths can be overridden with the outputFile option (top level or as a reporter option, where the reporter option wins); html uses its outputDir option instead of outputFile. To print to the terminal again set the reporter's stdout option, but note that the output can interleave with anything else written to stdout and become unparsable. Combine reporters to keep the terminal readable while writing files, and give each an entry in the outputFile object when writing several. Blob and --merge-reports also moved to .vitest/blob/.",
+      "avoid": "vitest --reporter=json | jq ... after upgrading, or stdout: true when the report is consumed by a tool",
+      "prefer": "reporters: ['default', ['json', { outputFile: './reports/json.json' }]] and read the file in CI",
+      "checklist": [
+        "Point consumers at .vitest/json/output.json and .vitest/junit/output.xml or set outputFile",
+        "Use html's outputDir option, not outputFile",
+        "Keep the default reporter in the list for terminal output",
+        "Add .vitest to .gitignore"
+      ],
+      "example": "export default defineConfig({\n  test: {\n    reporters: ['default', ['json', { outputFile: './reports/json-report.json' }], ['junit', { outputFile: './reports/junit-report.xml' }]],\n  },\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/reporters.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/outputfile.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/reporters.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-046",
+      "topic": "coverage-and-ci",
+      "title": "Shard with --shard and merge results with the blob reporter",
+      "appliesTo": "Vitest 5 CI pipelines",
+      "severity": "should",
+      "when": "Splitting a long test suite across CI machines or operating systems",
+      "guidance": "--shard=<index>/<count> divides the suite into count equal parts and runs only part index, for example vitest run --shard=1/3; it cannot be used with --watch. Each shard writes machine-readable results with --reporter=blob, which stores them in .vitest/blob/ (or --outputFile) and records the shard and label in the default file name to avoid collisions; use VITEST_BLOB_LABEL or the blob reporter's label option to distinguish operating systems. A final job runs vitest --merge-reports --reporter=junit to merge every blob in the folder into any reporter except blob. Merge attachmentsDir separately when attachments are used, and remember neither blob nor --merge-reports works in watch mode.",
+      "avoid": "Uploading per-shard JUnit files and expecting CI to merge them, or sharding without the blob reporter",
+      "prefer": "vitest run --shard=$INDEX/$TOTAL --reporter=blob, then vitest --merge-reports --reporter=junit in a final job",
+      "checklist": [
+        "Use --reporter=blob on every shard",
+        "Add --shard=<index>/<count> with a distinct index per machine",
+        "Label shards with VITEST_BLOB_LABEL when several environments report",
+        "Merge with --merge-reports and any reporter except blob"
+      ],
+      "example": "# per CI machine\nvitest run --shard=1/3 --reporter=blob\n\n# final job\nvitest --merge-reports=reports --reporter=json --reporter=default",
+      "exampleLang": "bash",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/cli.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/reporters.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-047",
+      "topic": "coverage-and-ci",
+      "title": "Gate CI on allowOnly and ignore the .vitest artifact directory",
+      "appliesTo": "Vitest 5 CI pipelines",
+      "severity": "must",
+      "when": "Preparing a pipeline that runs the suite on every push",
+      "guidance": "allowOnly defaults to !process.env.CI, so a leftover test.only fails the run on CI while it still runs locally; do not set allowOnly: true in CI and prefer failing over silently running a subset. Vitest detects CI through std-env, so the variable must be present in the job environment. Reports, attachments, failure screenshots and blob files now live under a single .vitest directory at the project root, which makes one .gitignore entry enough, but also means any upload-artifact step must point at the new paths instead of .vitest-reports, .vitest-attachements or html/. Set CI=true explicitly when a CI provider does not define it.",
+      "avoid": "allowOnly: true in a shared config, or CI steps still archiving html/, .vitest-reports or .vitest-attachements",
+      "prefer": "Default allowOnly, CI=true in the job environment, and .vitest/ in .gitignore plus the artifact step",
+      "checklist": [
+        "Never set allowOnly: true in CI",
+        "Ensure CI=true is exported in the job environment",
+        "Add .vitest to .gitignore",
+        "Update artifact paths to .vitest/"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/allowonly.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/reporters.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-048",
+      "topic": "v5-upgrades",
+      "title": "Work through the Vitest 5 package changes before touching configuration",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "must",
+      "when": "Upgrading a Vitest 4 project",
+      "guidance": "Start with the environment: Vitest 5 needs Vite >= 6.4.0 and Node.js >= 22.12.0, and vite became a required peer dependency, so Yarn projects must install it explicitly. Then handle the package moves: @vitest/browser-webdriverio moved to the community organization, @vitest/runner and @vitest/ws-client are deprecated, and vitest no longer depends on @vitest/expect — the assertion code is bundled into vitest, so the standalone package no longer shares state with Vitest's expect and assertions must go through the vitest entry point. Check those dependencies before running the migration guide's behavior changes.",
+      "avoid": "Upgrading vitest on Node 20, or mixing the standalone @vitest/expect with vitest's own expect",
+      "prefer": "Node 22.12+, vite >= 6.4.0 as a direct dependency, and @vitest/browser-webdriverio replaced by the community package",
+      "checklist": [
+        "Raise Node.js and Vite to the supported versions",
+        "Add vite to package.json when using Yarn",
+        "Replace @vitest/browser-webdriverio",
+        "Import expect, expect.extend and chai from vitest"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/index.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-049",
+      "topic": "v5-upgrades",
+      "title": "Repoint imports of the removed vitest entrypoints",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "must",
+      "when": "A test, config or reporter imports from a deprecated vitest subpath",
+      "guidance": "Vitest 5 removes the entry points that were deprecated in 4.1, and they are no longer in the package exports map, so the import fails to resolve: vitest/coverage and vitest/reporters move to vitest/node, vitest/environments and vitest/snapshot move to vitest/runtime, vitest/runners becomes TestRunner from vitest, vitest/suite becomes static methods on TestRunner (for example TestRunner.getCurrentTest()), and vitest/mocker is removed with @vitest/mocker as the package to use directly. vitest/internal/module-runner is removed without a replacement. The pack rule VITEST-009 flags imports of these subpaths.",
+      "avoid": "import { ... } from 'vitest/coverage' or from 'vitest/suite' anywhere in the repository",
+      "prefer": "Import reporters and coverage from vitest/node, environment and snapshot helpers from vitest/runtime, TestRunner from vitest",
+      "checklist": [
+        "Search for vitest/coverage, vitest/reporters, vitest/environments, vitest/snapshot, vitest/runners, vitest/suite, vitest/mocker",
+        "Repoint each import to vitest/node, vitest/runtime, vitest or @vitest/mocker",
+        "Replace the vitest/suite helpers with static TestRunner methods"
+      ],
+      "example": "// before\nimport { JUnitReporter } from 'vitest/reporters'\nimport { TestRunner } from 'vitest/runners'\n\n// after\nimport { JUnitReporter } from 'vitest/node'\nimport { TestRunner } from 'vitest'",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/api/vi.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-050",
+      "topic": "v5-upgrades",
+      "title": "Re-check tests that record mock calls outside the test body now that clearMocks is true",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "must",
+      "when": "A mock is asserted on after being called in a setup file, at module scope or in beforeAll",
+      "guidance": "clearMocks now defaults to true, so vi.clearAllMocks() runs before every test and drops the recorded history of every mock while keeping implementations. Tests that record calls outside the test body — in a setup file, at the top level of a module or in beforeAll — are the ones that break, because that history is cleared before the asserting test runs. Either move the call into the test body or set clearMocks: false to restore the Vitest 4 behavior. Remember that clearMocks only clears history; mockReset and restoreMocks stay opt-in and behave as before.",
+      "avoid": "Asserting toHaveBeenCalledTimes(n) on calls made in beforeAll without accounting for the new default",
+      "prefer": "Keep the default clearMocks: true and move recorded calls into the test, or set clearMocks: false deliberately",
+      "checklist": [
+        "Search for calls recorded in setup files, module scope and beforeAll",
+        "Decide per project whether to keep the new default",
+        "Set clearMocks: false in the config to keep Vitest 4 behavior"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/config/clearmocks.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-051",
+      "topic": "v5-upgrades",
+      "title": "Rewrite benchmarks to the test-context fixture API",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "must",
+      "when": "A project has *.bench files or benchmark configuration",
+      "guidance": "The benchmarking API was rewritten: bench is no longer a top-level import from vitest but a fixture destructured from the test context inside a regular test(), awaited as bench(name, fn).run(). bench.skip, bench.only and bench.todo are removed (use test.skip/only/todo on the surrounding test), benchmark.reporters and benchmark.outputFile are removed (benchmark output is part of the default and json reporters, configured through test.reporters), benchmark.compare and --compare are removed in favor of the per-bench writeResult option read back with bench.from() inside bench.compare(), and benchmark.outputJson plus --outputJson are replaced by --reporter=json --outputFile=<path>. The Vitest instance mode property is always 'test' now.",
+      "avoid": "import { bench } from 'vitest', bench.skip/only/todo, or benchmark.reporters/compare/outputJson config",
+      "prefer": "test('sort', async ({ bench }) => { await bench('sort', () => {...}).run() })",
+      "checklist": [
+        "Move bench calls into a test and destructure bench from the context",
+        "Replace bench.skip/only/todo with the test.* variants",
+        "Move reporter configuration to test.reporters",
+        "Replace --compare/--outputJson with writeResult and --reporter=json --outputFile"
+      ],
+      "example": "import { test } from 'vitest'\n\ntest('sort', async ({ bench }) => {\n  await bench('sort', () => {\n    ;[3, 1, 2].sort()\n  }).run()\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/benchmarking.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-052",
+      "topic": "v5-upgrades",
+      "title": "Update -t patterns and generated test titles for the new formatting",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "should",
+      "when": "Using testNamePattern, -t, test.each/test.for titles or snapshots of inspected values",
+      "guidance": "testNamePattern (the -t flag) now matches the test's full name with the suite chain joined by ' > ', the same string reporters print; Vitest 4 joined segments with a single space. Only patterns that span the boundary between two segments change meaning, so -t 'math adds' becomes -t 'math > adds', or match a single segment ('-t adds') or use a wildcard ('-t math.*adds'). test.each/test.for titles and inspected values are formatted with pretty-format instead of loupe: a string interpolated through a $ placeholder is no longer wrapped in quotes, and the length limit for interpolated values is controlled by the new taskTitleValueFormatTruncate option (default 40). Snapshot entries that captured inspected values or generated titles may need updating.",
+      "avoid": "-t 'describe test' patterns, or assertions/snapshots that rely on quoted placeholder values and loupe rendering",
+      "prefer": "-t 'describe > test' or a single-segment match, and re-generated snapshots after reviewing the rendered output",
+      "checklist": [
+        "Grep CI scripts and package.json for -t/testNamePattern patterns",
+        "Re-check test.each/test.for titles that interpolate strings",
+        "Set taskTitleValueFormatTruncate when long values must stay readable",
+        "Review snapshot diffs after the upgrade"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/cli.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-053",
+      "topic": "v5-upgrades",
+      "title": "Audit browser-mode tests for the v5 behavior changes",
+      "appliesTo": "Vitest 5 browser mode",
+      "severity": "must",
+      "when": "A browser project was written against Vitest 4",
+      "guidance": "Several browser behaviors changed. Automocked modules now stay automocked: exports of a vi.mock call without a factory return undefined unless you pass { spy: true } to keep the real implementation while tracking calls. Locators are strict by default (exact, case-sensitive text). toHaveTextContent requires exact equality and no longer accepts a RegExp, which moved to the new toMatchTextContent. render is asynchronous in vitest-browser-vue and vitest-browser-svelte and must be awaited. browser.api is replaced by the top-level api option (default port 23315), the reference-screenshot directory moved to browser.expect.toMatchScreenshot.screenshotDirectory, and locators passed to browser commands are serialized as a { selector, locator } object.",
+      "avoid": "A factory-less vi.mock that relied on real implementations, render(Component) without await in vitest-browser-vue/svelte, or browser.api",
+      "prefer": "vi.mock('./mod.js', { spy: true }), exact or regex-aware locator/matcher choices, and the top-level api option",
+      "checklist": [
+        "Add { spy: true } to factory-less vi.mock calls that need real implementations",
+        "Replace RegExp and partial matches in toHaveTextContent with toMatchTextContent",
+        "Await render in vitest-browser-vue and vitest-browser-svelte",
+        "Move browser.api settings to api and screenshotDirectory to browser.expect.toMatchScreenshot",
+        "Destructure { selector } from locator arguments in custom commands"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/browser/index.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/mocking/modules.md"
+      ]
+    },
+    {
+      "id": "VITEST-BP-054",
+      "topic": "v5-upgrades",
+      "title": "Sweep the remaining v5 behavior changes: assertions, config lookup, ids and artifacts",
+      "appliesTo": "Vitest 5 upgrade",
+      "severity": "should",
+      "when": "Finishing the Vitest 5 migration",
+      "guidance": "Finish with the changes that are easy to miss. toThrow('') now matches any error message because an empty string behaves like any other substring; to assert an empty message use .not.toThrow(/^$/). expect.poll rejects when the callback or assertion does not settle within timeout, and unawaited asynchronous assertions fail the test. Vitest no longer searches parent directories for a config file: run vitest --config ../vitest.config.ts from a subdirectory and scope discovery with --dir. VITEST_POOL_ID and VITEST_WORKER_ID are now 1-based (1 to the worker count), populateGlobal returns property descriptors in originals (restore them with Object.defineProperty), resolveConfig returns the resolved Vite config with the Vitest config on its test property, DOM global assignments now propagate to the underlying window, and Vitest UI requires a token-authenticated URL.",
+      "avoid": "A CI job that cd's into a subdirectory and relies on the parent config, or ids used as a 0-based array index",
+      "prefer": "--config ../vitest.config.ts with --dir, 1-based worker ids, and Object.defineProperty when restoring populated globals",
+      "checklist": [
+        "Replace toThrow('') with an explicit pattern",
+        "Pass --config and --dir when running from a subdirectory",
+        "Update any code that assumes VITEST_POOL_ID/VITEST_WORKER_ID start at 0",
+        "Update custom environments that restore populateGlobal originals",
+        "Replace destructuring of resolveConfig's { vitestConfig, viteConfig } pair"
+      ],
+      "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",
+      "sources": [
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/common-errors.md",
+        "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/environment.md"
+      ]
+    }
+  ]
 }

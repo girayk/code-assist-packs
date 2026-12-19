@@ -13,3 +13,34 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 - [nextjs-index.md](https://github.com/girayk/code-assist/blob/main/docs/research/nextjs-index.md)
 - [next-release-review.md](https://github.com/girayk/code-assist/blob/main/docs/research/next-release-review.md)
 - [nextjs-coverage.md](https://github.com/girayk/code-assist/blob/main/docs/research/framework-inventory/nextjs-coverage.md)
+
+## Best practices
+
+72 entries across 10 topics (`NEXT-BP-001`–`NEXT-BP-072`). `core` renders inline
+in the main guide; the other topics render as per-topic guides. Each entry gives
+the exact Next.js 16 App Router API names, the concrete trigger, the trade-off,
+a checklist, and — on about half of them — a short code example.
+
+| Topic | Entries | Range |
+| --- | --- | --- |
+| core | 7 | NEXT-BP-001 – NEXT-BP-007 |
+| app-router-and-layouts | 8 | NEXT-BP-008 – NEXT-BP-015 |
+| server-vs-client | 7 | NEXT-BP-016 – NEXT-BP-022 |
+| caching-and-revalidation | 8 | NEXT-BP-023 – NEXT-BP-030 |
+| server-actions-and-mutations | 7 | NEXT-BP-031 – NEXT-BP-037 |
+| auth-and-proxy-middleware | 7 | NEXT-BP-038 – NEXT-BP-044 |
+| streaming-and-suspense | 7 | NEXT-BP-045 – NEXT-BP-051 |
+| metadata-and-seo | 7 | NEXT-BP-052 – NEXT-BP-058 |
+| performance-and-images | 7 | NEXT-BP-059 – NEXT-BP-065 |
+| security-and-deployment | 7 | NEXT-BP-066 – NEXT-BP-072 |
+
+### Rules added in this pass
+
+| ID | requirement |
+| --- | --- |
+| NEXT-REVALIDATE-001 | `revalidateTag` from `next/cache` requires a cacheLife profile as its second argument; the single-argument form is deprecated and is a TypeScript error. |
+| NEXT-ROUTER-001 | `useRouter` imported from `next/router` throws `NextRouter was not mounted` inside the `app` directory (check scoped to `app/**` files, so `pages/` usage stays valid); use `next/navigation` instead. |
+
+The engine-independent contract inventory lives in [sdk-contracts.md](sdk-contracts.md)
+(40 numbered rows plus the patch-drift and deferred sections); the evidence
+basis for the practices is in [evidence.md](evidence.md).

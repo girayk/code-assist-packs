@@ -1,0 +1,1461 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "bullmq",
+  "dependency": "bullmq",
+  "version": "6.7.16",
+  "requires": {},
+  "evidence": [
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L75-L97",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1333-L1418",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L127-L170",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue.ts#L371-L377",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L1301-L1301",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L435-L452",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L22-L24",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/queue.test.ts#L299-L309",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job.test.ts#L133-L190",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job.test.ts#L202-L210",
+    "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job_scheduler.test.ts#L3357-L3385"
+  ],
+  "selectors": [
+    {
+      "feature": "queueName",
+      "kind": "new",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "BULLMQ-002",
+          "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L90-L92",
+          "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/queue.test.ts#L299-L309",
+          "requirement": "new Queue() requires a queue name: an empty or missing name throws 'Queue name must be provided'.",
+          "fix": "Pass a non-empty queue name such as new Queue('emails', { connection })."
+        }
+      }
+    },
+    {
+      "feature": "workerName",
+      "kind": "new",
+      "from": "bullmq",
+      "names": [
+        "Worker"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "BULLMQ-003",
+          "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L90-L92",
+          "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/queue.test.ts#L299-L309",
+          "requirement": "new Worker() requires the same non-empty queue name as the Queue it consumes; an empty name throws 'Queue name must be provided' from the shared QueueBase constructor.",
+          "fix": "Pass the same non-empty queue name used by the producer: new Worker('emails', processor, { connection })."
+        }
+      }
+    },
+    {
+      "feature": "queueEventsName",
+      "kind": "new",
+      "from": "bullmq",
+      "names": [
+        "QueueEvents"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "BULLMQ-004",
+          "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L90-L92",
+          "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/queue.test.ts#L299-L309",
+          "requirement": "new QueueEvents() requires a non-empty queue name; an empty name throws 'Queue name must be provided' from the shared QueueBase constructor.",
+          "fix": "Pass the queue name being observed: new QueueEvents('emails', { connection })."
+        }
+      }
+    },
+    {
+      "feature": "jobOptionsRemovedDebounce",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "add"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "debounce"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "BULLMQ-005",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1399-L1408",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job.test.ts#L202-L210",
+            "requirement": "The deprecated debounce job option was removed in BullMQ v6; passing it throws 'Debounce option has been removed. Use deduplication option instead'.",
+            "fix": "Replace { debounce: { id } } with { deduplication: { id } } in the job options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobOptionsExclusiveFailureFlags",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "add"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "removeDependencyOnFailure",
+            "failParentOnFailure",
+            "continueParentOnFailure",
+            "ignoreDependencyOnFailure"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "BULLMQ-006",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1334-L1360",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job.test.ts#L133-L170",
+            "requirement": "removeDependencyOnFailure, failParentOnFailure, continueParentOnFailure and ignoreDependencyOnFailure cannot be combined; more than one throws 'The following options cannot be used together'.",
+            "fix": "Pass at most one of those four dependency failure flags in the job options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobOptionsPriority",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "add"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "priority"
+          ],
+          "expect": "number",
+          "integer": true,
+          "max": 2097151,
+          "when": {
+            "field": "priority",
+            "truthy": true
+          },
+          "rule": {
+            "id": "BULLMQ-007",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1377-L1385",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job.test.ts#L172-L190",
+            "requirement": "priority must be an integer between 0 and 2097151 (PRIORITY_LIMIT); floats throw 'Priority should not be float' and larger values throw 'Priority should be between 0 and 2097151'.",
+            "fix": "Pass an integer priority such as { priority: 10 } (0..2097151)."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobOptionsRemovedRepeat",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "add"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "repeat"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "BULLMQ-008",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L438-L438",
+            "requirement": "The legacy repeat option on Queue#add was removed in BullMQ v6 together with the Repeat class and the repeatable-jobs APIs; recurring jobs must use Job Schedulers.",
+            "fix": "Replace { repeat: { every } } on queue.add() with a Job Scheduler: await queue.upsertJobScheduler(id, { every }, { name, data, opts })."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "queueRemovedMembers",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "getRepeatableJobs",
+        "removeRepeatable",
+        "removeRepeatableByKey"
+      ],
+      "allowDeferred": true,
+      "prohibit": {
+        "id": "BULLMQ-009",
+        "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L437-L438",
+        "requirement": "The legacy repeatable-jobs methods getRepeatableJobs, removeRepeatable and removeRepeatableByKey were removed in BullMQ v6; the Queue#client, redisVersion, databaseType and Worker#blockingClient property removals are documented in docs/sdk-contracts.md.",
+        "fix": "Use queue.getBackend() for backend access and queue.upsertJobScheduler()/getJobSchedulers()/removeJobScheduler() for recurring jobs."
+      }
+    },
+    {
+      "feature": "workerResumeAwait",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Worker"
+      ],
+      "members": [
+        "resume"
+      ],
+      "allowDeferred": true,
+      "requireAwait": {
+        "id": "BULLMQ-010",
+        "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L440-L440",
+        "requirement": "Worker#resume() became asynchronous in BullMQ v6 and returns Promise<void>; a non-awaited call does not wait for the worker to resume processing.",
+        "fix": "Await the call: await worker.resume()."
+      }
+    },
+    {
+      "feature": "removedRepeatClass",
+      "kind": "new",
+      "from": "bullmq",
+      "names": [
+        "Repeat"
+      ],
+      "prohibit": {
+        "id": "BULLMQ-011",
+        "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L438-L438",
+        "requirement": "The Repeat class was removed in BullMQ v6, so 'new Repeat(...)' is no longer exported.",
+        "fix": "Use Job Schedulers (queue.upsertJobScheduler(id, repeatOptions, jobTemplate)) instead of Repeat."
+      }
+    },
+    {
+      "feature": "jobSchedulerPatternAndEvery",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "upsertJobScheduler"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "pattern",
+            "every"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "BULLMQ-012",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L137-L141",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job_scheduler.test.ts#L3357-L3366",
+            "requirement": "A job scheduler cannot define both pattern (cron) and every (fixed interval); both throw 'Both .pattern and .every options are defined for this repeatable job'.",
+            "fix": "Pass either { pattern: '0 * * * *' } or { every: 60000 }, never both."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobSchedulerMissingSchedule",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "upsertJobScheduler"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "pattern",
+            "every"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "BULLMQ-013",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L143-L147",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job_scheduler.test.ts#L3368-L3372",
+            "requirement": "A job scheduler requires either pattern or every; omitting both throws 'Either .pattern or .every options must be defined for this repeatable job'.",
+            "fix": "Add { pattern: '...' } or { every: ms } to the repeat options passed to upsertJobScheduler."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobSchedulerImmediatelyAndStartDate",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Queue"
+      ],
+      "members": [
+        "upsertJobScheduler"
+      ],
+      "allowDeferred": true,
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "immediately",
+            "startDate"
+          ],
+          "expect": "exclusiveKeys",
+          "rule": {
+            "id": "BULLMQ-014",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L149-L153",
+            "test": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/tests/job_scheduler.test.ts#L3374-L3385",
+            "requirement": "immediately and startDate cannot be combined in job scheduler repeat options; both throw 'Both .immediately and .startDate options are defined for this repeatable job'.",
+            "fix": "Use either { immediately: true } or { startDate: new Date(...) }, not both."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jobRemovedDiscard",
+      "kind": "instance",
+      "from": "bullmq",
+      "names": [
+        "Job"
+      ],
+      "members": [
+        "discard"
+      ],
+      "prohibit": {
+        "id": "BULLMQ-015",
+        "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L447-L447",
+        "requirement": "Job#discard() was removed from the Node.js API in BullMQ v6.",
+        "fix": "Throw UnrecoverableError from the processor to move a job straight to the failed state."
+      }
+    }
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=14.18.0",
+          "rule": {
+            "id": "BULLMQ-001",
+            "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L22-L24",
+            "requirement": "The declared Node.js engine range must overlap the range supported by this bullmq release (>=14.18.0).",
+            "fix": "Declare engines.node with Node.js 14.18 or newer, or select a bullmq release compatible with your runtime."
+          }
+        }
+      }
+    ]
+  },
+  "bestPractices": [
+    {
+      "id": "BULLMQ-BP-001",
+      "topic": "core",
+      "title": "Pass an explicit connection to every Queue, Worker, QueueEvents and FlowProducer",
+      "appliesTo": "Redis backend (default)",
+      "severity": "must",
+      "when": "Constructing any BullMQ class to talk to Redis",
+      "guidance": "Every class takes the datastore connection in its options object: { connection: { host, port, username, password, db, tls } } or an existing client/adapter. A Worker validates this eagerly and throws \"Worker requires a connection\" when connection is undefined or null, but Queue, QueueEvents and FlowProducer silently fall back to localhost:6379 - a frequent cause of producers writing to one Redis while workers read from another. Build one options object from configuration and inject it into every Queue, Worker, QueueEvents and FlowProducer, and pass the same connection into FlowProducer child nodes via queuesOptions when needed. Reuse a single adapted client when your provider limits connections: BullMQ duplicates it internally for blocking classes, so the client must support duplicate().",
+      "avoid": "Letting Queue default to localhost:6379 while Worker points at a different host, or hardcoding connection literals in each module",
+      "prefer": "One connection-options factory in config injected into every BullMQ constructor",
+      "checklist": [
+        "Worker always receives { connection } (use { connection: {} } to accept the localhost:6379 default deliberately)",
+        "Queue, Worker, QueueEvents and FlowProducer read the same connection config source",
+        "A client passed as connection implements duplicate() for blocking classes",
+        "Both the producer service and the worker service are configured for the same db/username/tls"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, Worker, QueueEvents } from 'bullmq';\n\nconst connection = { host: process.env.REDIS_HOST, port: 6379, db: 0 };\n\nconst queue = new Queue('emails', { connection });\nconst events = new QueueEvents('emails', { connection });\nconst worker = new Worker('emails', async job => sendEmail(job.data), {\n  connection,\n  concurrency: 10,\n});",
+      "source": "https://docs.bullmq.io/guide/connections.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L296-L298",
+        "https://docs.bullmq.io/guide/going-to-production.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-002",
+      "topic": "core",
+      "title": "Use maxRetriesPerRequest: null on connections used by blocking classes",
+      "appliesTo": "ioredis connections passed to Worker and QueueEvents",
+      "severity": "must",
+      "when": "Sharing an existing ioredis client, or tuning retry options for a queue",
+      "guidance": "Worker and QueueEvents issue blocking commands, so their client must not give up on a command: ioredis is expected to run with maxRetriesPerRequest: null. When BullMQ builds the connection from plain options for a blocking class it forces maxRetriesPerRequest to null (and warns if you supplied a value), but when you pass an already-constructed client instance it validates the client options and throws \"BullMQ: Your redis options maxRetriesPerRequest must be null.\". Create shared clients with new IORedis({ maxRetriesPerRequest: null }), or keep separate connection options for producers (which may fail fast) and consumers (which must not).",
+      "avoid": "new IORedis({ maxRetriesPerRequest: 3 }) shared with a Worker",
+      "prefer": "new IORedis({ maxRetriesPerRequest: null }) for blocking classes; a fail-fast client only for producers",
+      "checklist": [
+        "Any ioredis instance passed to Worker/QueueEvents has maxRetriesPerRequest: null",
+        "The default retryStrategy from BullMQ (1s..20s exponential) is kept or replaced deliberately",
+        "Worker logs are checked for the maxRetriesPerRequest override warning"
+      ],
+      "exampleLang": "ts",
+      "example": "import IORedis from 'ioredis';\nimport { Worker } from 'bullmq';\n\nconst connection = new IORedis({ maxRetriesPerRequest: null });\n\nconst worker = new Worker('emails', async job => sendEmail(job.data), {\n  connection,\n});",
+      "source": "https://docs.bullmq.io/guide/going-to-production.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-connection.ts#L294-L305",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-connection.ts#L24-L30",
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-003",
+      "topic": "core",
+      "title": "Never use ioredis keyPrefix - use BullMQ's prefix option instead",
+      "severity": "must",
+      "when": "Namespacing keys when several applications share one Redis instance or database",
+      "guidance": "ioredis' keyPrefix rewrites every key and does not understand BullMQ's key/argument layout, so BullMQ detects it on a client instance and throws \"BullMQ: ioredis does not support ioredis prefixes, use the prefix option instead.\". Use the BullMQ option instead: new Queue('emails', { prefix: 'myapp' }). The prefix is part of the queue identity - every Queue, Worker, QueueEvents, FlowProducer node (its own prefix field) and job scheduler that must see the same jobs has to use the identical prefix, otherwise jobs are invisible to each other.",
+      "avoid": "new IORedis({ keyPrefix: 'myapp:' }) handed to BullMQ",
+      "prefer": "{ prefix: 'myapp' } on every BullMQ class for that queue",
+      "checklist": [
+        "No keyPrefix in any ioredis/node-redis client options passed to BullMQ",
+        "The prefix is declared once per queue and shared by producers, workers and event listeners",
+        "FlowProducer child nodes that target the same queue carry the same prefix"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, Worker } from 'bullmq';\n\nconst opts = { connection, prefix: 'myapp' };\n\nconst queue = new Queue('emails', opts);\nconst worker = new Worker('emails', async job => sendEmail(job.data), opts);",
+      "source": "https://docs.bullmq.io/guide/connections.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-connection.ts#L247-L253"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-004",
+      "topic": "core",
+      "title": "Run Redis with maxmemory-policy=noeviction and AOF persistence",
+      "appliesTo": "Redis backend (Redis, Valkey, Dragonfly)",
+      "severity": "must",
+      "when": "Provisioning the Redis instance used by BullMQ in production",
+      "guidance": "BullMQ cannot work correctly if Redis evicts keys arbitrarily: maxmemory-policy=noeviction is the only supported setting, because keys that vanish mid-flight corrupt job state and break the Lua scripts that perform atomic transitions. Also enable persistence - AOF (Append Only File) with about 1s fsync is a robust and fast default - otherwise queued jobs are lost on restart; many managed Redis offerings ship without persistence. Both requirements are Redis-specific: on the PostgreSQL backend the equivalents are explicit schema migrations and sizing max_connections, not Redis flags.",
+      "avoid": "Using a cache-oriented Redis with allkeys-lru or volatile-lru eviction and no persistence",
+      "prefer": "A dedicated Redis (or logical db) with maxmemory-policy noeviction and AOF enabled",
+      "checklist": [
+        "CONFIG GET maxmemory-policy returns noeviction",
+        "appendonly yes with an appropriate appendfsync value",
+        "Redis memory alerts configured so noeviction never turns into write failures",
+        "Benchmarked the persistence overhead against your throughput target"
+      ],
+      "exampleLang": "bash",
+      "example": "redis-cli CONFIG SET maxmemory-policy noeviction\nredis-cli CONFIG SET appendonly yes\nredis-cli CONFIG GET maxmemory-policy",
+      "source": "https://docs.bullmq.io/guide/going-to-production.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-005",
+      "topic": "core",
+      "title": "Use non-empty queue names without ':' and share them verbatim across producer and consumer",
+      "severity": "must",
+      "when": "Naming a queue or referencing it from Worker, QueueEvents, FlowProducer or job schedulers",
+      "guidance": "The shared QueueBase constructor rejects a falsy name with \"Queue name must be provided\" and any name containing a colon with \"Queue name cannot contain :\", because \":\" is the key separator used in every BullMQ key and in flow job keys. Queue names are also identity: new Queue('emails') and new Worker('email', ...) are two different queues and the second one silently consumes nothing. Derive names from one constant/enum (e.g. export const QUEUE = 'emails') and reuse it for Queue, Worker, QueueEvents, FlowProducer queueName fields and upsertJobScheduler callers.",
+      "avoid": "Inline string literals like 'emails' vs 'email' vs 'emails:' in different modules",
+      "prefer": "A single exported queue-name constant plus a prefix, passed to every class and flow node",
+      "checklist": [
+        "Queue names are non-empty and contain no \":\"",
+        "Queue, Worker, QueueEvents and flow queueName all reference the same constant",
+        "Names are stable in production: renaming a queue strands the existing keys"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, Worker, QueueEvents } from 'bullmq';\n\nexport const EMAIL_QUEUE = 'emails';\n\nconst queue = new Queue(EMAIL_QUEUE, { connection });\nconst events = new QueueEvents(EMAIL_QUEUE, { connection });\nconst worker = new Worker(EMAIL_QUEUE, async job => sendEmail(job.data), { connection });",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L90-L96",
+      "sources": [
+        "https://docs.bullmq.io/guide/connections.md",
+        "https://docs.bullmq.io/guide/queues.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-006",
+      "topic": "core",
+      "title": "Migrate legacy repeatable jobs to Job Schedulers before upgrading to v6",
+      "appliesTo": "Upgrading from BullMQ v5 to v6",
+      "severity": "must",
+      "when": "Planning or performing a BullMQ 5.x to 6.x upgrade",
+      "guidance": "v6 removes the legacy repeatable-job APIs: the repeat option on Queue#add and Queue#addBulk, the Repeat class, Queue#getRepeatableJobs(), Queue#removeRepeatable() and Queue#removeRepeatableByKey(). Legacy repeatable metadata left in Redis is not silently tolerated - v6 raises an error instead of running with partially compatible behaviour. Upgrade to the latest v5 first, read existing definitions with queue.getRepeatableJobs(), recreate each one as queue.upsertJobScheduler(id, { pattern | every, limit, startDate, endDate, tz }, { name, data, opts }), verify with getJobSchedulers(), remove the old definition, and only then deploy v6 producers and workers.",
+      "avoid": "Deploying v6 over a Redis database that still holds v5 repeatable-job keys",
+      "prefer": "A v5 migration step that recreates every repeatable job as a Job Scheduler before v6 ships",
+      "checklist": [
+        "Every Queue.add/addBulk call no longer passes repeat",
+        "no import of Repeat remains; upsertJobScheduler/getJobSchedulers/removeJobScheduler are used instead",
+        "repeat.utc: true converted to tz: 'UTC'",
+        "Legacy repeatable keys deleted while still on v5, verified by getJobSchedulers()"
+      ],
+      "exampleLang": "ts",
+      "example": "// while still on v5: read, recreate, remove\nfor (const repeatable of await queue.getRepeatableJobs()) {\n  await queue.upsertJobScheduler(repeatable.key, {\n    pattern: repeatable.pattern,\n    every: repeatable.every,\n    tz: repeatable.tz,\n  }, { name: repeatable.name, data: repeatable.data });\n  await queue.removeRepeatableByKey(repeatable.key);\n}",
+      "source": "https://docs.bullmq.io/guide/migrations/migrate-from-v5-to-v6.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L438-L438",
+        "https://docs.bullmq.io/guide/job-schedulers.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-007",
+      "topic": "redis-configuration",
+      "title": "Make producers fail fast while workers keep reconnecting forever",
+      "appliesTo": "Redis connections created from options (ioredis semantics)",
+      "severity": "should",
+      "when": "A Queue#add call happens inside an HTTP request or other latency-sensitive path",
+      "guidance": "BullMQ reconnects automatically, and by design queue.add() does not reject when Redis is unreachable - it waits for the reconnection. That is wrong for a REST producer, where the caller cannot block indefinitely: pass enableOfflineQueue: false (and optionally a low maxRetriesPerRequest such as 1, default is 20) so add() throws and you can answer 503 and retry later. Workers need the opposite: maxRetriesPerRequest: null and the offline queue left enabled so they wait for Redis. BullMQ's default retryStrategy for connections it creates is Math.max(Math.min(Math.exp(times), 20000), 1000) (1s..20s exponential). Note the documented limitation: the Redis instance must be online while the Queue is instantiated.",
+      "avoid": "One ioredis client with enableOfflineQueue: false shared by both the HTTP producer and the Worker",
+      "prefer": "Producer connection { enableOfflineQueue: false, maxRetriesPerRequest: 1 } and worker connection { maxRetriesPerRequest: null }",
+      "checklist": [
+        "Producer Queue connection sets enableOfflineQueue: false",
+        "add() call sites map a connection failure to 503/retry rather than a 500",
+        "Worker connection keeps reconnecting (maxRetriesPerRequest: null, offline queue on)",
+        "Tested: Redis down at startup, transient disconnect mid-processing, graceful shutdown with active jobs"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue } from 'bullmq';\n\nconst queue = new Queue(\"transcoding\", {\n  connection: { host: \"redis.internal\", enableOfflineQueue: false, maxRetriesPerRequest: 1 },\n});\n\napp.post(\"/jobs\", async (req, res) => {\n  try {\n    const job = await queue.add(\"myjob\", req.body);\n    res.status(201).json({ id: job.id });\n  } catch (err) {\n    res.status(503).json({ error: \"queue unavailable\" });\n  }\n});",
+      "source": "https://docs.bullmq.io/patterns/failing-fast-when-redis-is-down.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/going-to-production.md",
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-008",
+      "topic": "redis-configuration",
+      "title": "Attach an 'error' listener to every Queue, Worker, QueueEvents and FlowProducer",
+      "severity": "must",
+      "when": "Wiring a BullMQ class into a service",
+      "guidance": "BullMQ classes are EventEmitters and emit 'error' on connection and backend problems. Without a listener, Node treats the emitted error as an unhandled 'error' event and the worker can stop processing jobs. Register a listener that logs with queue/worker identity and increments an error metric on each Queue, Worker, QueueEvents and FlowProducer instance, and keep the listener attached for the whole process lifetime.",
+      "avoid": "Creating a Worker with no error listener and discovering the crash only under a Redis blip",
+      "prefer": "worker.on('error', err => logger.error({ err }, 'bullmq worker error')) on every instance",
+      "checklist": [
+        "Queue, Worker, QueueEvents and FlowProducer each have an 'error' listener",
+        "The listener logs the queue name, worker id and error stack",
+        "Errors are wired into your alerting/metrics pipeline"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('emails', processor, { connection });\nworker.on('error', err => logger.error({ err, queue: 'emails' }, 'worker error'));\nworker.on('failed', (job, err) => logger.warn({ jobId: job?.id, err }, 'job failed'));\nconst queue = new Queue('emails', { connection });\nqueue.on('error', err => logger.error({ err, queue: 'emails' }, 'queue error'));",
+      "source": "https://docs.bullmq.io/guide/going-to-production.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/workers.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-009",
+      "topic": "redis-configuration",
+      "title": "Use a hash-tag prefix or a braced queue name on Redis Cluster",
+      "appliesTo": "Redis Cluster",
+      "severity": "must",
+      "when": "Running BullMQ against Redis Cluster instead of a single instance",
+      "guidance": "BullMQ's atomic operations span several keys, which breaks Redis Cluster rules unless all of a queue's keys land in the same hash slot. Use a hash tag (a substring inside braces) either as the queue prefix - new Queue('cluster', { prefix: '{myprefix}' }) - or as the queue name itself, new Queue('{cluster}'). Every class for that queue must use the same prefix. Give different queues different prefixes so their slots are distributed across nodes instead of all landing on one.",
+      "avoid": "Several queues sharing the single prefix '{myprefix}' across a cluster",
+      "prefer": "A per-queue hash-tag prefix such as prefix: `{${queueName}}` applied uniformly",
+      "checklist": [
+        "Prefix or queue name contains a {hash-tag}",
+        "All classes and flow nodes for a queue use the identical prefix",
+        "Each queue uses a distinct hash tag to spread load across slots/nodes"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue } from 'bullmq';\n\nconst queue = new Queue('cluster', { prefix: '{myprefix}', connection });\n// or wrap the queue name itself:\nconst queue2 = new Queue('{cluster}', { connection });",
+      "source": "https://docs.bullmq.io/patterns/redis-cluster.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-010",
+      "topic": "redis-configuration",
+      "title": "Install ioredis explicitly, or plug in a node-redis / Bun / Valkey Glide adapter",
+      "appliesTo": "BullMQ v6 peer dependencies",
+      "severity": "must",
+      "when": "Installing bullmq in a new project, or when BullMQ must create its own Redis connections",
+      "guidance": "Since v6 ioredis is an optional peer dependency (>=5.0.0), not a direct dependency: if BullMQ cannot load it while building a connection from options it throws \"BullMQ could not load the optional 'ioredis' package. Install it with `npm install ioredis`, or provide a different Redis client instance ...\". Install ioredis, or avoid it entirely by wrapping your own client with one of the shipped adapters - createNodeRedisClient(rawClient) (peer redis >= 5.0.0), createBunRedisClient(rawClient), createValkeyGlideClient(rawGlideClient) - or by implementing IRedisClient yourself. For a process-wide choice, set RedisConnection.clientFactory = opts => adaptedClient once at startup so every connection BullMQ creates uses your client. Also check the Redis server version: BullMQ requires >= 5.0.0 and throws \"Redis version needs to be greater or equal than 5.0.0 Current: <version>\" otherwise.",
+      "avoid": "Assuming ioredis is installed transitively, or creating node-redis/Bun clients inside BullMQ",
+      "prefer": "Explicit ioredis dependency, or an adapter-wrapped client via connection or RedisConnection.clientFactory",
+      "checklist": [
+        "ioredis (>=5) is a direct dependency, or the client is adapter-wrapped",
+        "Peer adapters installed where used (redis >=5, @valkey/valkey-glide, pg >=8)",
+        "Redis server version is >= 5.0.0 (or skipVersionCheck is set deliberately)",
+        "RedisConnection.clientFactory set before any BullMQ class is constructed when used"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, createNodeRedisClient } from 'bullmq';\nimport { createClient } from 'redis';\n\nconst connection = createNodeRedisClient(createClient({ url: 'redis://localhost:6379' }));\nconst queue = new Queue('emails', { connection });",
+      "source": "https://docs.bullmq.io/guide/connections.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-connection.ts#L95-L102",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-connection.ts#L438-L448",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L96-L101",
+        "https://docs.bullmq.io/guide/going-to-production.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-011",
+      "topic": "redis-configuration",
+      "title": "Reach backend-specific clients only through getBackend()",
+      "appliesTo": "BullMQ v6",
+      "severity": "should",
+      "when": "Code needs the raw Redis client, redisVersion, databaseType or the worker blocking client",
+      "guidance": "v6 removed the Redis escape hatches from the high-level classes: Queue#client, Queue#redisVersion, Queue#databaseType, Worker#blockingClient and FlowProducer#client no longer exist, and the optional Connection constructor argument was replaced by an optional BackendFactory. Use queue.getBackend(), which returns the actual backend (RedisQueueBackend on Redis): await queue.getBackend().client, getBackend().blockingClient on a Worker, plus redisVersion, databaseType and connection. Treat anything reached this way as outside the datastore-agnostic contract - it differs on the PostgreSQL backend and may change. For custom backends, pass a BackendFactory as the last constructor argument (or use withBackend(factory) to keep job typing).",
+      "avoid": "Reading queue.client or worker.blockingClient (removed in v6)",
+      "prefer": "await queue.getBackend().client, and the high-level Queue/Worker API everywhere else",
+      "checklist": [
+        "No references to Queue#client, Queue#redisVersion, Queue#databaseType, Worker#blockingClient, FlowProducer#client",
+        "Backend specifics isolated behind one small helper module",
+        "Custom backend factories typed as BackendFactory<MyBackend, MyConnectionOptions>"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue } from 'bullmq';\n\nconst queue = new Queue('myqueue', { connection: { host: 'localhost', port: 6379 } });\nconst backend = queue.getBackend();\nconst client = await backend.client;\nawait client.set('some-key', 'some-value');",
+      "source": "https://docs.bullmq.io/guide/connections.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L439-L439",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-base.ts#L124-L132"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-012",
+      "topic": "redis-configuration",
+      "title": "Adopt the PostgreSQL backend deliberately and run its migrations from one deployment step",
+      "appliesTo": "PostgreSQL backend (createPostgresBackend)",
+      "severity": "should",
+      "when": "You prefer not to operate Redis, or jobs must live next to relational data",
+      "guidance": "Pass createPostgresBackend as the last constructor argument - new Queue(name, opts, createPostgresBackend), new Worker(name, processor, opts, createPostgresBackend), new QueueEvents(name, opts, createPostgresBackend), new FlowProducer(opts, createPostgresBackend) - or register it process-wide with setDefaultBackendFactory(createPostgresBackend), or bind it while keeping job types with withBackend(createPostgresBackend). Requirements: PostgreSQL 13+ (14+ recommended; older servers throw UnsupportedPostgresVersionError unless skipVersionCheck) and the optional pg peer. Connections never migrate: call runMigrations(client) from exactly one deployment step - it is idempotent and serialized by an advisory lock; a client older than the recorded schema major fails with SchemaVersionMismatchError and schema downgrades are unsupported. Objects live in the bullmq schema by default; the schema option is honoured only when BullMQ builds the pool - with your own pg.Pool you own its search_path and its lifecycle (BullMQ never closes a pool it did not create).",
+      "avoid": "Expecting connections to create or upgrade the schema, or relying on schema: with a self-managed pg.Pool",
+      "prefer": "withBackend(createPostgresBackend) plus runMigrations() in a dedicated deploy/migrate step",
+      "checklist": [
+        "PostgreSQL >= 13 and pg installed as a direct dependency",
+        "runMigrations(client) executed once per deployment, never per worker boot",
+        "Dedicated schema (or database) chosen; search_path configured when passing your own pool",
+        "max_connections sized for pools plus one dedicated LISTEN connection per backend",
+        "removeOnComplete/removeOnFail configured so job tables do not grow unbounded"
+      ],
+      "exampleLang": "ts",
+      "example": "import { createPostgresBackend, withBackend, runMigrations } from 'bullmq';\n\nconst { Queue, Worker } = withBackend(createPostgresBackend);\nconst opts = { connection: 'postgres://user:pass@localhost:5432/mydb' };\n\nconst queue = new Queue('my-queue', opts);\nconst worker = new Worker('my-queue', async job => job.data.value * 2, opts);\n\n// from one deployment step, with a pg.Client you opened yourself:\nawait runMigrations(client);",
+      "source": "https://docs.bullmq.io/guide/postgresql.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L96-L101",
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-013",
+      "topic": "queues-and-jobs",
+      "title": "Configure removeOnComplete and removeOnFail so finished jobs do not pile up forever",
+      "severity": "must",
+      "when": "Adding any job type that is kept in Redis/PostgreSQL after completion",
+      "guidance": "By default every completed and failed job is kept forever. Set removeOnComplete to a small count (a handful for visibility) and removeOnFail to a much larger count or age so failed jobs stay available for inspection and manual retry. Both accept true (remove immediately), a number (keep the N most recent) or a KeepJobs object { age, count } where age is in seconds. Removal is lazy: jobs are only removed when the next job completes or fails. Remember that a removed job no longer exists, so it cannot block a later job with the same jobId.",
+      "avoid": "Shipping without removeOnComplete/removeOnFail and growing the completed/failed sets without bound",
+      "prefer": "{ removeOnComplete: 1000, removeOnFail: 5000 } (or { age, count }) in defaultJobOptions",
+      "checklist": [
+        "removeOnComplete set to a count or { age, count }",
+        "removeOnFail kept larger than removeOnComplete for debugging and retries",
+        "Policy set once in Queue defaultJobOptions, overridden only where needed",
+        "Job-id idempotency reviewed wherever removal is enabled"
+      ],
+      "exampleLang": "ts",
+      "example": "await myQueue.add('test', { foo: 'bar' }, {\n  removeOnComplete: { age: 3600, count: 1000 },\n  removeOnFail: { age: 24 * 3600, count: 5000 },\n});",
+      "source": "https://docs.bullmq.io/guide/queues/auto-removal-of-jobs.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/going-to-production.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-014",
+      "topic": "queues-and-jobs",
+      "title": "Keep sensitive data out of job data and bound payload size with sizeLimit",
+      "severity": "must",
+      "when": "A job payload contains credentials, PII, or a large blob",
+      "guidance": "Job data is stored in clear text in Redis (or in PostgreSQL tables), so treat the queue as a public store: never put secrets, tokens or unencrypted PII in job.data - pass a reference (id, URL) and resolve it in the processor, and if sensitive data is unavoidable encrypt the specific fields before add() and decrypt inside the processor. Keep payloads small; split large work into flow trees rather than stuffing megabytes into one job. The job option sizeLimit enforces a hard ceiling: BullMQ throws \"The size of job <name> exceeds the limit <n> bytes\" when the serialized data exceeds it, measured in UTF-8 bytes.",
+      "avoid": "Passing raw passwords, API keys or full user records in job.data",
+      "prefer": "Small job payloads containing identifiers, with sizeLimit set per queue",
+      "checklist": [
+        "No secret/PII fields in job data (grep the payload types)",
+        "Sensitive fields encrypted before add() if they must travel through the queue",
+        "sizeLimit set on defaultJobOptions for queues with variable payload sizes",
+        "Large work modelled as flows instead of oversized single jobs"
+      ],
+      "exampleLang": "ts",
+      "example": "const queue = new Queue('reports', {\n  connection,\n  defaultJobOptions: { sizeLimit: 8192 },\n});\n\n// pass a reference, not the secret data:\nawait queue.add('build-report', { reportId, requestedBy });",
+      "source": "https://docs.bullmq.io/guide/going-to-production.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1341-L1349"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-015",
+      "topic": "queues-and-jobs",
+      "title": "Use non-numeric, colon-free custom jobId values for idempotent enqueue",
+      "severity": "must",
+      "when": "You need \"add once\" semantics or dedupe by business key",
+      "guidance": "Job ids are unique per queue: adding a job whose id already exists is ignored and emits a duplicated event, which makes jobId the standard BullMQ idempotency mechanism. The value is validated when the job is created: it cannot be '0' or start with '0:' (queue.ts throws \"JobId cannot be '0' or start with '0:'\"), it cannot be an integer string (\"Custom Id cannot be integers\") and it cannot contain ':' except in the legacy a:b:c form (\"Custom Id cannot contain :\"). Prefer business keys, hashes or UUIDs. Note that with the default removeOnFail: false a failed job keeps its id, so re-adding the same jobId is ignored - call job.retry() on the existing job or remove it first; and with auto-removal a removed job no longer blocks a re-add.",
+      "avoid": "jobId: '0', jobId: '123', or jobId strings containing ':'",
+      "prefer": "A hash, a UUID or a plain key such as 'invoice-4711' - never a colon-separated composite",
+      "checklist": [
+        "Custom jobIds are stable, non-numeric and colon-free",
+        "The duplicated event (QueueEvents) is handled or logged",
+        "Retry path uses job.retry() / job.remove() rather than re-adding the same id",
+        "Behaviour with removeOnComplete/removeOnFail documented for the idempotency key"
+      ],
+      "exampleLang": "ts",
+      "example": "import { createHash } from 'node:crypto';\n\nconst key = createHash(\"sha256\").update(email.toLowerCase()).digest(\"hex\");\nawait queue.add('send-welcome', { email }, { jobId: key });",
+      "source": "https://docs.bullmq.io/patterns/throttle-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue.ts#L375-L379",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1362-L1375",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/guide/jobs/job-ids.md",
+        "https://docs.bullmq.io/patterns/idempotent-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-016",
+      "topic": "queues-and-jobs",
+      "title": "Centralize retry, backoff and cleanup policy in Queue defaultJobOptions",
+      "severity": "should",
+      "when": "Several producers add jobs to the same queue",
+      "guidance": "Options passed to new Queue(name, { defaultJobOptions }) apply to every job added through that instance unless the individual add() call overrides them. Put attempts, backoff, removeOnComplete, removeOnFail and sizeLimit there so producers cannot drift apart, and override per call only where a job genuinely differs. The same idea applies to Job Scheduler templates, whose opts argument accepts job options and is inherited by every job the scheduler produces.",
+      "avoid": "Repeating the same retry/removal object at every queue.add() call site",
+      "prefer": "defaultJobOptions on the Queue (and opts in the scheduler template) as the single policy definition",
+      "checklist": [
+        "attempts and backoff specified once in defaultJobOptions",
+        "removeOnComplete/removeOnFail specified once in defaultJobOptions",
+        "Per-call overrides are intentional and documented",
+        "Scheduler templates set the same baseline in their opts argument"
+      ],
+      "exampleLang": "ts",
+      "example": "const myQueue = new Queue('foo', {\n  connection,\n  defaultJobOptions: {\n    attempts: 3,\n    backoff: { type: 'exponential', delay: 1000 },\n    removeOnComplete: 1000,\n    removeOnFail: 5000,\n  },\n});\n\nawait myQueue.add('test-retry', { foo: 'bar' });",
+      "source": "https://docs.bullmq.io/guide/retrying-failing-jobs.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/queues/auto-removal-of-jobs.md",
+        "https://docs.bullmq.io/guide/job-schedulers.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-017",
+      "topic": "queues-and-jobs",
+      "title": "Design every job to be idempotent and atomic",
+      "severity": "must",
+      "when": "Jobs perform side effects such as database writes, emails or third-party API calls",
+      "guidance": "At-least-once delivery is inherent: a job can run again after a retry, a stall, or a worker crash, so the final system state must be the same whether the job succeeds on the first attempt or on the third. Keep each processor small and atomic - one logical effect per job - and split multi-step work into a flow tree so each step can fail and retry on its own. Make side effects idempotent with a unique database constraint, an upsert, or a stable idempotency key derived from the job id or payload; and record the outcome so a re-run can detect that the work already happened.",
+      "avoid": "One giant processor performing several writes/calls where a partial failure cannot be retried safely",
+      "prefer": "One effect per job, guarded by a uniqueness constraint or idempotency key; flows for multi-step work",
+      "checklist": [
+        "Re-running the same job twice leaves the system unchanged",
+        "Side effects keyed by jobId or a business key with a unique constraint",
+        "Multi-step work split into flow children",
+        "External API calls use an idempotency key where the provider supports it"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('send-welcome', async job => {\n  // idempotent write: re-running the job is a no-op\n  await db.query(\n    \"INSERT INTO sent_emails (key, email) VALUES ($1, $2) ON CONFLICT (key) DO NOTHING\",\n    [job.id, job.data.email],\n  );\n});",
+      "source": "https://docs.bullmq.io/patterns/idempotent-jobs.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/flows.md",
+        "https://docs.bullmq.io/guide/retrying-failing-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-018",
+      "topic": "queues-and-jobs",
+      "title": "Use integer priorities in 0..2097151 and remember 0 means no explicit priority",
+      "severity": "should",
+      "when": "A queue mixes urgent and bulk jobs and must process urgent ones first",
+      "guidance": "Prioritized jobs use values from 1 to 2^21-1 (2097151), where a lower number is a higher priority (Unix nice-like). priority: 0 means no explicit priority, but such jobs are always processed before any prioritized job, so in practice 0 is the highest priority of all. The value is validated when the job is created: a non-integer throws \"Priority should not be float\" and a value above the limit throws \"Priority should be between 0 and 2097151\". Priorities are stored per queue; keep the scheme in a small enum so callers agree on what is urgent, and remember retried jobs keep their priority.",
+      "avoid": "Fractional priorities, priorities above 2097151, or scattering magic numbers across producers",
+      "prefer": "A shared enum of small integers, reserving 0 for the most urgent class",
+      "checklist": [
+        "All priority values are integers between 0 and 2097151",
+        "Priority classes are defined once (e.g. HIGH=0, NORMAL=10, BULK=100)",
+        "Very high priority numbers are not mistaken for \"more important\""
+      ],
+      "exampleLang": "ts",
+      "example": "export const PRIORITY = { URGENT: 1, NORMAL: 10, BULK: 100 } as const;\n\nawait queue.add('invoice', data, { priority: PRIORITY.URGENT });\nawait queue.add('invoice', data, { priority: PRIORITY.BULK });",
+      "source": "https://docs.bullmq.io/guide/architecture.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1377-L1385",
+        "https://docs.bullmq.io/guide/retrying-failing-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-019",
+      "topic": "workers-and-concurrency",
+      "title": "Give every Worker a processor function, or start it explicitly with autorun: false + run()",
+      "severity": "must",
+      "when": "Creating a Worker instance",
+      "guidance": "A Node.js Worker starts processing as soon as it is constructed (autorun defaults to true) and must therefore be given a processor: async (job, token, signal) => result. To control startup, pass { autorun: false } and call worker.run() once your process is ready; run() throws \"No process function is defined.\" if no processor was supplied and \"Worker is already running.\" if it is called twice. A processor should be async and may report progress with job.updateProgress(value) (number or JSON-serializable object) and return a value that becomes the job's returnvalue.",
+      "avoid": "Creating a Worker without a processor and expecting it to consume jobs",
+      "prefer": "new Worker(name, processor, { connection }) with autorun: false + run() where startup ordering matters",
+      "checklist": [
+        "Every Worker receives a processor (or is used for manual fetching only)",
+        "autorun: false is paired with an awaited worker.run() in the startup path",
+        "The processor is async and awaited fully",
+        "Startup errors from run() are handled, not swallowed"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Worker } from 'bullmq';\n\nconst worker = new Worker('emails', async job => {\n  await job.updateProgress(42);\n  return sendEmail(job.data);\n}, { connection, autorun: false });\n\nworker.run();",
+      "source": "https://docs.bullmq.io/guide/workers.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L622-L629",
+        "https://docs.bullmq.io/patterns/manually-fetching-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-020",
+      "topic": "workers-and-concurrency",
+      "title": "Scale with more workers; use the concurrency factor only for async work and sandbox CPU-bound jobs",
+      "severity": "should",
+      "when": "Sizing throughput for a queue",
+      "guidance": "concurrency (default 1) lets a single worker process several jobs at once, but only while those processor calls await I/O - Node is single-threaded, so CPU-heavy processors get no parallelism from it and also block lock renewal. Two levers are recommended together: raise concurrency for I/O-bound processors (worker.concurrency = 5 can be adjusted at runtime, and invalid values throw \"concurrency must be a finite number greater than 0\"), and run a fleet of workers in separate processes/machines for both throughput and high availability. For CPU-bound work use sandboxed processors - new Worker(name, '/path/processor.js', { connection }) or a URL instance, optionally with useWorkerThreads: true - so the processor runs in its own process/thread while bookkeeping continues in the parent.",
+      "avoid": "Setting concurrency: 50 on a CPU-bound processor and expecting more throughput",
+      "prefer": "High concurrency for I/O-bound jobs, sandboxed processor files for CPU-bound jobs, plus multiple worker processes",
+      "checklist": [
+        "concurrency chosen per workload type (I/O vs CPU)",
+        "CPU-bound processors moved to a sandboxed processor file (with useWorkerThreads evaluated)",
+        "At least two worker processes/machines for availability",
+        "concurrency stays within sane limits for sandboxed workers too"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Worker } from 'bullmq';\nimport path from 'node:path';\n\n// I/O-bound: concurrency helps\nconst ioWorker = new Worker('emails', async job => sendEmail(job.data), {\n  connection, concurrency: 50,\n});\n\n// CPU-bound: sandbox it\nconst cpuWorker = new Worker('render', path.join(__dirname, 'render_processor.js'), {\n  connection, useWorkerThreads: true,\n});",
+      "source": "https://docs.bullmq.io/guide/workers/concurrency.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/workers/sandboxed-processors.md",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L590-L598"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-021",
+      "topic": "workers-and-concurrency",
+      "title": "Keep the event loop free so job locks get renewed and jobs never go stale",
+      "severity": "must",
+      "when": "Writing a processor that uses CPU, or tuning lockDuration / stalledInterval / maxStalledCount",
+      "guidance": "While a job is active the worker holds a lock for lockDuration (default 30000 ms) and renews it every lockRenewTime (default lockDuration/2). If the process is too busy to renew, the job is considered stalled, moved back to waiting and picked up by another worker; after maxStalledCount stalls (default 1) it goes to the failed set. Always yield to the event loop (await I/O, chunk long CPU loops) and move heavy CPU work into sandboxed processors. Worker options are validated at construction: maxStalledCount must be a number >= 0, stalledInterval > 0 and drainDelay > 0, each with its own thrown message; the default stalledInterval is 30000 ms and drainDelay is 5 s.",
+      "avoid": "Synchronous CPU loops or blocking calls inside the processor",
+      "prefer": "Frequent awaits (or a sandboxed processor) plus lockDuration sized to the longest legitimate job",
+      "checklist": [
+        "No long synchronous work in the processor",
+        "lockDuration > longest expected job execution time",
+        "maxStalledCount and stalledInterval set deliberately when overridden",
+        "Failed jobs with a \"stalled\" reason are alerted on"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('render', async job => {\n  for (const chunk of chunks(job.data)) {\n    processChunk(chunk);            // bounded work\n    await new Promise(r => setImmediate(r)); // yield to the event loop\n  }\n}, { connection, lockDuration: 60000, stalledInterval: 30000, maxStalledCount: 1 });",
+      "source": "https://docs.bullmq.io/guide/workers/stalled-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L303-L345",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L317-L340"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-022",
+      "topic": "workers-and-concurrency",
+      "title": "Use await worker.waitUntilReady() in tests, and getBackend() for the client",
+      "appliesTo": "BullMQ v6",
+      "severity": "should",
+      "when": "Waiting for a worker to be ready before asserting on job processing",
+      "guidance": "Worker#waitUntilReady() waits until the worker can start processing jobs and is documented as mainly useful in tests. In v6 it resolves to void - it no longer returns the Redis client, so any code that did const client = await worker.waitUntilReady() must switch to worker.getBackend().client. Production code should rely on autorun plus events instead of polling readiness; jobs added before a worker is ready simply wait in the queue.",
+      "avoid": "await worker.waitUntilReady() used to obtain a Redis client (v5 pattern)",
+      "prefer": "await worker.waitUntilReady() only as a test synchronization point; getBackend().client for the client",
+      "checklist": [
+        "No code assigns the return value of waitUntilReady()",
+        "Tests await worker.waitUntilReady() before adding/asserting",
+        "Raw client access goes through worker.getBackend().client"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('emails', processor, { connection });\nawait worker.waitUntilReady(); // resolves to void in v6\nconst client = await worker.getBackend().client;",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L439-L439",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L557-L566",
+        "https://docs.bullmq.io/guide/connections.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-023",
+      "topic": "workers-and-concurrency",
+      "title": "Pick the right emitter: local Worker events vs cluster-wide QueueEvents",
+      "severity": "should",
+      "when": "Building progress reporting, dashboards or completion side effects",
+      "guidance": "Local listeners on Worker only see events from that process ('completed', 'failed', 'progress', 'drained'), while QueueEvents is implemented on Redis streams and delivers events from every worker, surviving disconnections without losing events. Use QueueEvents for cross-worker reactions (dashboards, websockets, SSE) and close it on shutdown so its connection is released. The event stream is auto-trimmed to roughly 10000 events by default - configure it with the streams.events.maxLen option - and queue.trimEvents(n) trims manually. Publish progress from the processor with job.updateProgress(value); Worker 'failed' also receives the previous state, and QueueEvents 'failed' carries jobId and failedReason.",
+      "avoid": "Using a local Worker listener to observe jobs processed in other processes or machines",
+      "prefer": "Worker listeners for process-local hooks, QueueEvents (closed at shutdown) for global reactions",
+      "checklist": [
+        "Global listeners use QueueEvents and are closed during shutdown",
+        "streams.events.maxLen set when high event volume is expected",
+        "job.updateProgress payloads are JSON-serializable",
+        "Progress/completion side effects tolerate duplicate delivery"
+      ],
+      "exampleLang": "ts",
+      "example": "import { QueueEvents } from 'bullmq';\n\nconst queueEvents = new QueueEvents('Paint', { connection });\nqueueEvents.on('completed', ({ jobId, returnvalue }) => sendToDashboard({ jobId, returnvalue }));\nqueueEvents.on('failed', ({ jobId, failedReason }) => sendToDashboard({ jobId, failedReason }));\n// on shutdown:\nawait queueEvents.close();",
+      "source": "https://docs.bullmq.io/guide/events.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/workers.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-024",
+      "topic": "workers-and-concurrency",
+      "title": "When fetching jobs manually, own the lock: unique token, extendLock and the stalled checker",
+      "severity": "must",
+      "when": "A Worker is created without a processor and jobs are moved by hand",
+      "guidance": "Manual processing uses worker.getNextJob(token) plus job.moveToCompleted(value, token, fetchNext) or job.moveToFailed(err, token, fetchNext). The token identifies lock ownership for that job - generate a UUID per job - and the lock lasts lockDuration (default 30 s). Automatic renewal does not exist on the manual path, so either finish within lockDuration or extend explicitly with await job.extendLock(token, ms); otherwise the job returns to waiting and another worker can pick it up. Run await worker.startStalledCheckTimer() when you use manual processing so expired locks are recovered (a job is failed after maxStalledCount stalls, 1 by default).",
+      "avoid": "Reusing a single constant token for every job, or never extending the lock in long manual processing",
+      "prefer": "A per-job UUID token, extendLock for long work, and startStalledCheckTimer() enabled",
+      "checklist": [
+        "A fresh token per fetched job (e.g. randomUUID())",
+        "extendLock called whenever processing can exceed lockDuration",
+        "worker.startStalledCheckTimer() started for manual workers",
+        "worker.close() called after the manual loop exits"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Worker, randomUUID } from 'bullmq';\n\nconst worker = new Worker('my-queue', { connection });\nawait worker.startStalledCheckTimer();\nconst token = randomUUID();\nconst job = await worker.getNextJob(token);\nif (job) {\n  await job.extendLock(token, 30000);\n  await job.moveToCompleted('some return value', token, false);\n}\nawait worker.close();",
+      "source": "https://docs.bullmq.io/patterns/manually-fetching-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L312-L315"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-025",
+      "topic": "workers-and-concurrency",
+      "title": "Enable worker metrics consistently across every worker and alert on failures",
+      "severity": "should",
+      "when": "You need throughput and failure-rate history without an external dashboard",
+      "guidance": "Workers can count completed/failed jobs per minute and store the counters in the queue datastore. Enable it with metrics: { maxDataPoints: MetricsTime.ONE_WEEK * 2 } - the setting must be identical on all workers of a queue for consistent data - then read history with queue.getMetrics('completed' | 'failed', start, end). One-minute buckets make two weeks of data cost roughly 120 KB of RAM per queue, and older points are discarded automatically. Combine metrics with alerts on failed jobs, stalled jobs and a growing waiting backlog.",
+      "avoid": "Different metrics settings per worker, or no alerting on the failed-rate",
+      "prefer": "metrics.maxDataPoints on every worker plus alerts on failed/stalled/waiting-backlog",
+      "checklist": [
+        "metrics.maxDataPoints set identically on all workers of the queue",
+        "queue.getMetrics() surfaced in a dashboard or periodic report",
+        "Alerts exist for failed-job rate, stalled jobs and waiting backlog"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, Worker, MetricsTime } from 'bullmq';\n\nconst worker = new Worker('Paint', async job => paint(job.data), {\n  connection,\n  metrics: { maxDataPoints: MetricsTime.ONE_WEEK * 2 },\n});\n\nconst queue = new Queue('Paint', { connection });\nconst metrics = await queue.getMetrics('failed', 0, MetricsTime.ONE_WEEK);",
+      "source": "https://docs.bullmq.io/guide/metrics.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/going-to-production.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-026",
+      "topic": "retries-and-backoff",
+      "title": "Enable retries with attempts plus a fixed or exponential backoff",
+      "severity": "must",
+      "when": "A job depends on a flaky I/O dependency",
+      "guidance": "A job is failed when its processor throws or when it has been stalled maxStalledCount times. Set attempts to the total number of executions (a value > 1 enables retries); without backoff a failed job is retried immediately, which usually hammers a failing dependency. Built-in strategies: type 'fixed' delays delay ms after every attempt, type 'exponential' delays 2^(attempts-1) * delay ms (e.g. delays 1s, 2s, 4s for a 1s seed); a bare number (backoff: 3000) is treated as fixed delay. Set attempts/backoff in defaultJobOptions so the whole queue shares the policy, and keep delays above zero.",
+      "avoid": "attempts: 3 with no backoff, retrying a failing API in a tight loop",
+      "prefer": "attempts: 3 with backoff: { type: 'exponential', delay: 1000 } in defaultJobOptions",
+      "checklist": [
+        "attempts > 1 wherever retries are intended",
+        "backoff type and delay chosen per dependency (fixed vs exponential)",
+        "Delays sized against the downstream recovery time and worker capacity",
+        "Attempts/backoff declared in defaultJobOptions"
+      ],
+      "exampleLang": "ts",
+      "example": "await queue.add('send-email', data, {\n  attempts: 3,\n  backoff: { type: 'exponential', delay: 1000 },\n});",
+      "source": "https://docs.bullmq.io/guide/retrying-failing-jobs.md",
+      "sources": [
+        "https://docs.bullmq.io/patterns/stop-retrying-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-027",
+      "topic": "retries-and-backoff",
+      "title": "Add jitter between 0 and 1 to backoff to avoid synchronized retry storms",
+      "severity": "should",
+      "when": "Many jobs fail at the same time against the same dependency",
+      "guidance": "backoff.jitter is a percentage in [0, 1]: with delay 1000 and jitter 0.5 retries wait a random delay between 1000 ms and 500 ms; 0 (the default) means no randomness, 1 means a delay anywhere between 0 and the maximum value the built-in strategy computes. Jitter smooths thundering herds after an outage. The value is validated when the job is created and a value below 0 or above 1 throws \"Jitter should be between 0 and 1\".",
+      "avoid": "Thousands of jobs retrying at exactly the same instant after a downstream outage",
+      "prefer": "backoff: { type: 'exponential', delay: 3000, jitter: 0.5 }",
+      "checklist": [
+        "jitter set to a value in [0, 1]",
+        "Effect of jitter on worst-case total retry window reviewed",
+        "No jitter value outside 0..1 anywhere in options (throws at add time)"
+      ],
+      "exampleLang": "ts",
+      "example": "await queue.add('test-retry', { foo: 'bar' }, {\n  attempts: 8,\n  backoff: { type: 'exponential', delay: 3000, jitter: 0.5 },\n});",
+      "source": "https://docs.bullmq.io/guide/retrying-failing-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1410-L1417"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-028",
+      "topic": "retries-and-backoff",
+      "title": "Implement custom backoff in the Worker and reference the type name when adding jobs",
+      "severity": "must",
+      "when": "Retry delays must depend on the error, the job or an external signal",
+      "guidance": "Define settings.backoffStrategy(attemptsMade, type, err, job) on the Worker; it returns the delay in milliseconds. Returning 0 requeues the job at the end of the waiting list (or back into the prioritized set when priority > 0); returning -1 stops retrying and moves the job to failed. Jobs must then be added with a matching backoff type - { type: 'custom' } or your own name - and an unknown type throws \"Unknown backoff strategy <type>. If a custom backoff strategy is used, specify it when the queue is created.\". Use the second argument to route several named strategies through one function.",
+      "avoid": "Adding backoff: { type: 'custom' } while the worker has no backoffStrategy configured",
+      "prefer": "One backoffStrategy function switching on type, with matching type names in job options",
+      "checklist": [
+        "Every custom backoff type used by producers is handled in settings.backoffStrategy",
+        "Return 0 vs -1 semantics chosen deliberately",
+        "Unknown types throw a clear error rather than silently retrying"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('foo', async job => doSomeProcessing(), {\n  connection,\n  settings: {\n    backoffStrategy: (attemptsMade, type) => {\n      if (type === 'custom1') return attemptsMade * 1000;\n      return attemptsMade * 2000;\n    },\n  },\n});\nawait queue.add('job', data, { attempts: 3, backoff: { type: 'custom1' } });",
+      "source": "https://docs.bullmq.io/guide/retrying-failing-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/backoffs.ts#L68-L80"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-029",
+      "topic": "retries-and-backoff",
+      "title": "Throw UnrecoverableError to fail a job immediately without burning attempts",
+      "severity": "must",
+      "when": "The processor detects a permanent failure (validation error, 4xx, deleted resource)",
+      "guidance": "Throwing new UnrecoverableError(message) moves the job straight to failed, overriding the attempts option so no further retries happen. This is also the v6 replacement for the removed Job#discard(): v6 deleted Job#discard() from the Node.js API, so processors that used it must throw UnrecoverableError instead. When combining manual rate limiting with attempts, check job.attemptsStarted >= job.opts.attempts and throw UnrecoverableError instead of RateLimitError.",
+      "avoid": "Retrying a permanently invalid job three times and delaying real failures",
+      "prefer": "throw new UnrecoverableError(reason) for permanent failures, plain Error for transient ones",
+      "checklist": [
+        "Permanent-failure branches throw UnrecoverableError",
+        "No Job#discard() calls remain (removed in v6)",
+        "Manual rate-limit loops check attemptsStarted against opts.attempts"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Worker, UnrecoverableError } from 'bullmq';\n\nconst worker = new Worker('foo', async job => {\n  if (!isValid(job.data)) {\n    throw new UnrecoverableError('payload failed validation');\n  }\n  await doSomeProcessing(job.data);\n}, { connection });",
+      "source": "https://docs.bullmq.io/patterns/stop-retrying-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L447-L447",
+        "https://docs.bullmq.io/patterns/timeout-jobs.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-030",
+      "topic": "retries-and-backoff",
+      "title": "Always throw Error objects, and know which exceptions do not consume an attempt",
+      "severity": "must",
+      "when": "Writing error handling inside a processor",
+      "guidance": "BullMQ requires processors to fail by throwing an Error instance - throwing strings or plain objects confuses stacktrace handling and failedReason. Use real Error subclasses (an ESLint no-throw-literal rule helps). Three built-in exceptions are control flow, not failures: RateLimitError (put back to wait and honour the rate limit), DelayedError (move to delayed) and WaitingChildrenError. job.attemptsMade increases only for other errors, whereas job.attemptsStarted increases every time the job becomes active - use attemptsStarted when you must cap real executions.",
+      "avoid": "throw \"failed\" or throwing arbitrary objects from a processor",
+      "prefer": "Error / UnrecoverableError subclasses, with RateLimitError and DelayedError only for control flow",
+      "checklist": [
+        "Every thrown value in a processor is an Error",
+        "RateLimitError/DelayedError/WaitingChildrenError used only for control flow",
+        "attemptsMade vs attemptsStarted used correctly when counting executions"
+      ],
+      "exampleLang": "ts",
+      "example": "import { RateLimitError, UnrecoverableError } from 'bullmq';\n\nconst worker = new Worker('myQueue', async job => {\n  const [isRateLimited, duration] = await doExternalCall();\n  if (isRateLimited) {\n    await worker.rateLimit(duration);\n    if (job.attemptsStarted >= (job.opts.attempts ?? 1)) {\n      throw new UnrecoverableError('attempts exhausted');\n    }\n    throw new RateLimitError();\n  }\n}, { connection, limiter: { max: 1, duration: 500 } });",
+      "source": "https://docs.bullmq.io/patterns/stop-retrying-jobs.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/retrying-failing-jobs.md",
+        "https://docs.bullmq.io/guide/rate-limiting.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-031",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Replace the removed debounce option with deduplication",
+      "appliesTo": "BullMQ v6",
+      "severity": "must",
+      "when": "Migrating code that passed { debounce: { id } } to Queue#add, or relied on Job#debounceId",
+      "guidance": "v6 removed the deprecated debounce option, the Job#debounceId property and the debounced event. Both Queue#add and job scheduler templates now reject the key outright: passing debounce throws \"Debounce option has been removed. Use deduplication option instead\". Use { deduplication: { id, ttl, extend, replace, keepLastIfActive } } in job options, read Job#deduplicationId, and listen for the deduplicated event on QueueEvents instead of the removed debounced event.",
+      "avoid": "{ debounce: { id: \"legacy\" } } (throws in v6) or queueEvents.on(\"debounced\", ...)",
+      "prefer": "{ deduplication: { id } } plus queueEvents.on(\"deduplicated\", ...)",
+      "checklist": [
+        "No debounce key in any job options or scheduler template",
+        "No Job#debounceId reads; use Job#deduplicationId",
+        "Listeners moved from 'debounced' to 'deduplicated'"
+      ],
+      "exampleLang": "ts",
+      "example": "await queue.add('send', data, { deduplication: { id: `customer-${id}` } });\n\nconst queueEvents = new QueueEvents('emails', { connection });\nqueueEvents.on('deduplicated', ({ jobId, deduplicationId, deduplicatedJobId }) => {\n  logger.info({ jobId, deduplicationId, deduplicatedJobId }, 'job deduplicated');\n});",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/guide/jobs/deduplication.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1399-L1408",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L161-L169",
+        "https://docs.bullmq.io/guide/migrations/migrate-from-v5-to-v6.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-032",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Pick the deduplication mode from (ttl, extend, replace, reschedule)",
+      "severity": "should",
+      "when": "Duplicate work must be suppressed for a window, or collapsed to the newest call",
+      "guidance": "All deduplication modes share a mandatory id: an empty deduplication object throws \"Deduplication id must be provided\". Simple mode { id } suppresses duplicates until the existing job completes or fails - right for long-running work that must not overlap. Throttle mode { id, ttl } ignores duplicates for ttl milliseconds - right for rapid repetitive requests (e.g. per webhook burst). Debounce mode { id, ttl, extend: true, replace: true } plus a job delay keeps only the newest job with the latest data. reschedule: true (independent of extend, ignored when replace is true) moves the existing delayed job using the incoming delay while keeping its id and data.",
+      "avoid": "A fixed ttl when the real requirement is \"only the latest request must run\"",
+      "prefer": "Simple mode for overlap suppression, ttl for throttling, extend+replace+delay for debouncing",
+      "checklist": [
+        "Every deduplication object has a non-empty id",
+        "Mode chosen explicitly: id-only / ttl / ttl+extend+replace+delay / reschedule",
+        "ttl values justified against the expected arrival rate",
+        "deduplicated events monitored to confirm duplicates are being suppressed"
+      ],
+      "exampleLang": "ts",
+      "example": "// simple mode: dedupe until the job finishes\nawait queue.add('house', { color: 'white' }, { deduplication: { id: 'house' } });\n\n// debounce mode: keep only the newest payload, at most one job\nawait queue.add('house', { color: 'white' }, {\n  deduplication: { id: 'house', ttl: 5000, extend: true, replace: true },\n  delay: 5000,\n});",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/guide/jobs/deduplication.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/types/deduplication-options.ts#L4-L49",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1387-L1391"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-033",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Use keepLastIfActive when every change must eventually be processed exactly once",
+      "severity": "should",
+      "when": "Events arrive faster than the job runs (cache invalidation, sync, deploy triggers, webhooks)",
+      "guidance": "With { deduplication: { id, keepLastIfActive: true } } a job added while an existing job with the same id is active does not join the queue immediately: its data is stored and a single new job is created with the most recent data when the active one completes or fails. That guarantees at most 2 jobs per deduplication id (1 active + 1 waiting), no parallel execution, and that the latest state always gets processed. ttl is ignored in this mode - the dedup key lives for the job lifecycle and is cleaned up on completion/failure. Limitations enforced at runtime: it is rejected on flow nodes that have a parent (\"keepLastIfActive deduplication cannot be used on flow nodes with a parent\") and deduplication in general cannot be combined with a parent (\"Deduplication and parent options cannot be used together\").",
+      "avoid": "A plain throttle ttl that drops the last update and leaves stale state behind",
+      "prefer": "{ deduplication: { id, keepLastIfActive: true } } for state-sync style jobs",
+      "checklist": [
+        "keepLastIfActive used for \"latest data wins, must run at least once\" semantics",
+        "Deduplication id derived from the logical resource, not the request",
+        "Not combined with parent/flow-node options",
+        "Verified that one job per change is not required (coalescing is acceptable)"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Queue, Worker } from 'bullmq';\n\nconst queue = new Queue('deployments', { connection });\nawait queue.add('deploy', { ref }, { deduplication: { id: 'deploy', keepLastIfActive: true } });\n\nconst worker = new Worker('deployments', async job => deploy(job.data.ref), { connection });",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/guide/jobs/deduplication.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/types/deduplication-options.ts#L33-L48",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/flow-producer.ts#L437-L443",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1392-L1396"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-034",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Release deduplication keys explicitly and inspect owners from the processor",
+      "severity": "should",
+      "when": "Deduplication must end before the ttl expires or before the job finishes",
+      "guidance": "Call await job.removeDeduplicationKey() inside the processor (it returns whether the key was removed by this job) or await queue.removeDeduplicationKey(id) to end the dedup window early - e.g. as soon as the job becomes active so that the next change can be queued while this one runs. queue.getDeduplicationJobId(id) returns the id of the job that currently holds the key, and the QueueEvents deduplicated event reports { jobId, deduplicationId, deduplicatedJobId }. Deduplication options are intentionally absent from JobSchedulerTemplateOptions: a scheduler-generated job could be blocked by deduplication, so to dedupe scheduled work have the scheduler produce a trigger job whose processor adds the deduplicated job.",
+      "avoid": "Putting deduplication in a scheduler template, or letting a ttl outlive the semantics you need",
+      "prefer": "job.removeDeduplicationKey() in the processor, or a scheduler trigger job that adds a deduplicated job",
+      "checklist": [
+        "Dedup lifecycle planned: when the key should be released",
+        "job.removeDeduplicationKey() return value checked when it matters",
+        "Scheduled + deduplicated work implemented with a trigger job, not a template option",
+        "deduplicated events logged for observability"
+      ],
+      "exampleLang": "ts",
+      "example": "const worker = new Worker('Paint', async job => {\n  await job.removeDeduplicationKey(); // allow the next change to be queued now\n  return paint(job.data);\n}, { connection });\n\nconst jobId = await queue.getDeduplicationJobId('customValue');",
+      "source": "https://docs.bullmq.io/patterns/deduplication.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/docs/gitbook/guide/jobs/deduplication.md",
+        "https://docs.bullmq.io/guide/job-schedulers.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-035",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Rate-limit with the worker limiter, and use worker.rateLimit + RateLimitError for reactive limits",
+      "severity": "must",
+      "when": "A queue must respect an API quota, either statically or after 429 responses",
+      "guidance": "Set limiter: { max, duration } on the Worker: the limiter is global - 10 workers with max 10 / duration 1000 still process 10 jobs per second in total - and rate-limited jobs stay in the waiting state without failing. For reactive limiting (a downstream 429), call await worker.rateLimit(duration) and then throw a RateLimitError: the job returns to wait and does not consume an attempt, but you must still pass limiter options to the worker so the check runs. queue.getRateLimitTtl() tells you whether a queue is currently limited and queue.removeRateLimitKey() resets the counter. Group-key rate limiters were removed in v3.",
+      "avoid": "Sleeping inside the processor to throttle, or forgetting to throw RateLimitError after worker.rateLimit()",
+      "prefer": "limiter on the Worker for static quotas, worker.rateLimit() + RateLimitError for 429-driven limits",
+      "checklist": [
+        "limiter declared on the Worker (not only on the Queue)",
+        "worker.rateLimit(duration) always followed by throw new RateLimitError()",
+        "attempts capped explicitly with UnrecoverableError when attempts must still apply",
+        "Rate-limit TTL exposed in monitoring via queue.getRateLimitTtl()"
+      ],
+      "exampleLang": "ts",
+      "example": "import { Worker, RateLimitError } from 'bullmq';\n\nconst worker = new Worker('myQueue', async job => {\n  const [isRateLimited, duration] = await doExternalCall();\n  if (isRateLimited) {\n    await worker.rateLimit(duration);\n    throw new RateLimitError();\n  }\n  return handle(job.data);\n}, { connection, limiter: { max: 10, duration: 1000 } });",
+      "source": "https://docs.bullmq.io/guide/rate-limiting.md",
+      "sources": [
+        "https://docs.bullmq.io/patterns/stop-retrying-jobs.md",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L303-L313"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-036",
+      "topic": "deduplication-and-rate-limits",
+      "title": "Cap a whole queue with global concurrency and global rate limit",
+      "severity": "should",
+      "when": "The maximum parallelism or request rate must hold across every worker of a queue",
+      "guidance": "Queue-level settings bound the whole queue: await queue.setGlobalConcurrency(4) caps how many jobs are active at once across all workers, and await queue.setGlobalRateLimit(max, duration) caps how many jobs start per period. Read them back with getGlobalConcurrency() / getGlobalRateLimit(), and clear them with removeGlobalConcurrency() / removeGlobalRateLimit(). A worker concurrency or limiter never overrides these values - they only bound that single worker. Use queue.getRateLimitTtl() to see how long the current limit runs and removeRateLimitKey() to reset it.",
+      "avoid": "Trying to enforce a hard fleet-wide cap by summing per-worker concurrency values",
+      "prefer": "setGlobalConcurrency/setGlobalRateLimit on the Queue plus per-worker concurrency for local sizing",
+      "checklist": [
+        "Fleet-wide caps set with setGlobalConcurrency/setGlobalRateLimit",
+        "Per-worker concurrency still set for resource sizing",
+        "Global values verified with getGlobalConcurrency/getGlobalRateLimit",
+        "Rate limit TTL monitored during throttling incidents"
+      ],
+      "exampleLang": "ts",
+      "example": "const queue = new Queue('emails', { connection });\nawait queue.setGlobalConcurrency(4);\nawait queue.setGlobalRateLimit(10, 1000);\nconst { max, duration } = await queue.getGlobalRateLimit();",
+      "source": "https://docs.bullmq.io/guide/queues/global-concurrency.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/queues/global-rate-limit.md",
+        "https://docs.bullmq.io/guide/rate-limiting.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-037",
+      "topic": "flows-and-schedulers",
+      "title": "Model multi-step work as a FlowProducer tree and read child results in the parent",
+      "severity": "should",
+      "when": "A job depends on several other jobs finishing first, possibly in other queues",
+      "guidance": "flowProducer.add({ name, queueName, data, opts, children }) adds the whole tree atomically; the parent stays in waiting-children until every child completes and only then moves to wait (or delayed/prioritized) to be processed. Children may target different queues and any depth. Inside the parent use job.getChildrenValues() for the returned values, job.getDependencies({ processed: { count, cursor } }) for paginated direct children, and job.getDependenciesCount() for counts by group (failed/ignored/processed/unprocessed). FlowProducer is constructed with its own options object: new FlowProducer({ connection }). Use flowProducer.addBulk([...]) for many flows in a single round trip.",
+      "avoid": "Manually chaining jobs with ad-hoc status polling when BullMQ's parent/child dependency exists",
+      "prefer": "A FlowProducer tree, with the parent aggregating job.getChildrenValues()",
+      "checklist": [
+        "Parent/child relationships declared through FlowProducer, not manual coordination",
+        "Parent reads child output via getChildrenValues/getDependencies",
+        "Child queues configured with their own defaultJobOptions where needed",
+        "Parent processors tolerate a missing child value (failed/ignored children)"
+      ],
+      "exampleLang": "ts",
+      "example": "import { FlowProducer, Worker } from 'bullmq';\n\nconst flowProducer = new FlowProducer({ connection });\nawait flowProducer.add({\n  name: 'renovate-interior', queueName: 'renovate',\n  children: [\n    { name: 'paint', queueName: 'steps', data: { place: 'ceiling' } },\n    { name: 'fix', queueName: 'steps', data: { place: 'floor' } },\n  ],\n});\n\nconst worker = new Worker('renovate', async job => {\n  const values = await job.getChildrenValues();\n  return Object.values(values).reduce((a, b) => a + b, 0);\n}, { connection });",
+      "source": "https://docs.bullmq.io/guide/flows.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/flows/get-flow-tree.md",
+        "https://docs.bullmq.io/guide/flows/adding-bulks.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-038",
+      "topic": "flows-and-schedulers",
+      "title": "Choose exactly one dependency-failure option per child job",
+      "severity": "must",
+      "when": "A flow child can fail and you must decide what happens to its parent",
+      "guidance": "Four job options control failure propagation and are mutually exclusive - passing more than one throws \"The following options cannot be used together: ...\": failParentOnFailure marks the parent failed (lazily, as UnrecoverableError with message \"child {childKey} failed\" when a worker picks the parent up, and it propagates up the tree if configured on ancestors); continueParentOnFailure makes the parent start as soon as that child fails - pair it with job.getIgnoredChildrenFailures() to tell the paths apart and job.removeUnprocessedChildren() to drop children that never started; ignoreDependencyOnFailure drops the failed child dependency so the parent proceeds when the remaining children finish; removeDependencyOnFailure removes the child from the parent dependencies entirely. Choose one per node and document the intent.",
+      "avoid": "Combining failParentOnFailure with ignoreDependencyOnFailure (throws at add time)",
+      "prefer": "One documented flag per child, with the parent processor branching on getIgnoredChildrenFailures()",
+      "checklist": [
+        "At most one of the four flags on any job",
+        "Parent processor handles the failure path (getIgnoredChildrenFailures / removeUnprocessedChildren)",
+        "Recursive propagation reviewed for deep trees",
+        "Cancelled siblings cleaned up where continueParentOnFailure is used"
+      ],
+      "exampleLang": "ts",
+      "example": "const flow = new FlowProducer({ connection });\nawait flow.add({\n  name: 'root-job', queueName: 'topQueue',\n  children: [\n    {\n      name: 'child-job', queueName: 'childrenQueue',\n      opts: { continueParentOnFailure: true },\n    },\n  ],\n});",
+      "source": "https://docs.bullmq.io/guide/flows/fail-parent.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/flows/continue-parent.md",
+        "https://docs.bullmq.io/guide/flows/ignore-dependency.md",
+        "https://docs.bullmq.io/guide/flows/remove-dependency.md",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/types/job-options.ts#L15-L35",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1334-L1360"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-039",
+      "topic": "flows-and-schedulers",
+      "title": "Create recurring work with upsertJobScheduler and satisfy its three option rules",
+      "severity": "must",
+      "when": "A queue needs cron or interval-driven jobs in BullMQ v6",
+      "guidance": "await queue.upsertJobScheduler(id, repeatOpts, { name, data, opts }) creates or updates a Job Scheduler idempotently (that is why it is an upsert, safe to call on every deploy); getJobScheduler(id), getJobSchedulers(start, end, asc) and removeJobScheduler(id) manage them - the scheduler id is returned as the key property. Three option rules are enforced: pattern and every are exclusive (both throw \"Both .pattern and .every options are defined for this repeatable job\"), at least one is required (\"Either .pattern or .every options must be defined for this repeatable job\"), and immediately cannot be combined with startDate (\"Both .immediately and .startDate options are defined for this repeatable job\"). A scheduler only produces a new job when the previous one starts processing, so a busy queue can lag behind the interval, and while active it always keeps one job in the delayed state. Scheduler job ids are reserved - a custom jobId cannot be used on the produced jobs.",
+      "avoid": "Calling queue.add(..., { repeat }) or mixing pattern and every in one scheduler definition",
+      "prefer": "upsertJobScheduler with a stable id, a job template in the third argument, and exactly one schedule mode",
+      "checklist": [
+        "Scheduler id is stable and used as the key for get/remove calls",
+        "Exactly one of pattern or every is provided",
+        "immediately and startDate are not combined",
+        "Template opts carry attempts/backoff/removeOn* (no custom jobId)",
+        "Capacity checked so a busy queue does not skip intervals"
+      ],
+      "exampleLang": "ts",
+      "example": "const firstJob = await queue.upsertJobScheduler('my-scheduler-id', { pattern: '0 15 3 * * *' }, {\n  name: 'my-job-name',\n  data: { foo: 'bar' },\n  opts: { attempts: 5, backoff: { type: \"exponential\", delay: 3000 }, removeOnFail: 1000 },\n});\n\nconst removed = await queue.removeJobScheduler('my-scheduler-id');",
+      "source": "https://docs.bullmq.io/guide/job-schedulers.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/job-schedulers/manage-job-schedulers.md",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job-scheduler.ts#L137-L153",
+        "https://docs.bullmq.io/guide/migrations/migrate-from-v5-to-v6.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-040",
+      "topic": "flows-and-schedulers",
+      "title": "Use tz: 'UTC' for cron time zones and understand the immediate first run and endDate rules",
+      "severity": "should",
+      "when": "A schedule must run in a specific timezone, be limited, or stop at an end date",
+      "guidance": "v6 removes the cron-parser options utc, currentDate and nthDayOfWeek from RepeatOptions: to run a cron pattern in UTC pass { pattern: '0 15 3 * * *', tz: 'UTC' } instead of the legacy repeat.utc: true. 'immediately' is deprecated since 5.19 - a newly inserted scheduler always produces its first job immediately (with every, jobs are due from the moment the scheduler was added or offset ms after the next multiple, never clock-aligned), while upserting an existing scheduler follows the interval; combining immediately with every only logs a warning. limit caps the total number of repetitions, and endDate must be in the future or upsertJobScheduler throws \"End date must be greater than current timestamp\". An every scheduler compares endDate with the scheduling time rather than the due time, so it can still produce at most one job past endDate (#5190).",
+      "avoid": "Passing utc: true (removed) or relying on immediately to control the first run",
+      "prefer": "{ pattern, tz: 'UTC' } plus startDate/limit, with endDate always in the future",
+      "checklist": [
+        "tz used for any non-server-local cron schedule",
+        "No utc/currentDate/nthDayOfWeek options remain",
+        "startDate used instead of immediately when the first run must be deferred",
+        "endDate validated to be in the future before upsert",
+        "last job just after endDate tolerated when using every"
+      ],
+      "exampleLang": "ts",
+      "example": "await queue.upsertJobScheduler('utc-cron-job', {\n  pattern: '0 15 3 * * *',\n  tz: 'UTC',\n  limit: 10,\n}, { name: \"utc-execution-job\", data: { message: \"Runs at 03:15 UTC\" } });",
+      "source": "https://docs.bullmq.io/guide/job-schedulers/repeat-options.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/interfaces/repeat-options.ts#L6-L67",
+        "https://docs.bullmq.io/guide/migrations/migrate-from-v5-to-v6.md",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue.ts#L482-L486"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-041",
+      "topic": "flows-and-schedulers",
+      "title": "Never put deduplication options on flow nodes",
+      "severity": "must",
+      "when": "Adding a flow whose children could be deduplicated against existing jobs",
+      "guidance": "A flow child that gets deduplicated against an existing job may not be attached to its parent, so the parent can become eligible before the requested child work has finished. FlowProducer therefore rejects deduplication on parents: any node with children that carries deduplication options throws \"Deduplication options cannot be used on flow nodes with children\", and keepLastIfActive is rejected on nodes that have a parent. The FlowJob types already omit debounce, deduplication and repeat from child options. Also keep flow jobIds colon-free, since the flow job key uses \":\" as its separator. If a step must be deduplicated, do it inside the job that adds it, or give the child a stable custom jobId instead.",
+      "avoid": "opts: { deduplication: { id } } on flow children, or keepLastIfActive on a nested node",
+      "prefer": "Plain flow nodes with stable colon-free jobIds; deduplication handled at the enqueue boundary",
+      "checklist": [
+        "No deduplication object in any FlowJob node options",
+        "Flow node jobIds contain no \":\" (except legacy separator forms)",
+        "Flow options typed as FlowChildJob / FlowJob so removed keys are compile errors",
+        "Deduplication, when required, applied when enqueueing the flow root"
+      ],
+      "exampleLang": "ts",
+      "example": "const flow = new FlowProducer({ connection });\nawait flow.add({\n  name: 'root-job', queueName: 'topQueue',\n  // no deduplication here\n  children: [\n    { name: 'paint', queueName: 'steps', data: { place: 'ceiling' }, opts: { jobId: 'ceiling' } },\n  ],\n});",
+      "source": "https://docs.bullmq.io/guide/flows.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/flow-producer.ts#L599-L604",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/flow-producer.ts#L437-L443",
+        "https://docs.bullmq.io/guide/flows/adding-bulks.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-042",
+      "topic": "flows-and-schedulers",
+      "title": "Bound flow inspection cost and pass per-queue options deliberately",
+      "severity": "should",
+      "when": "Inspecting a flow tree in an API/dashboard, or configuring queues used by a flow",
+      "guidance": "flow.getFlow({ id, queueName, depth, maxChildren }) returns the job plus its children, grandchildren and so on. depth counts tree levels including the root (depth: 1 returns only the root), and maxChildren limits each group (processed, unprocessed, failed, ignored) separately - on Redis, groups scanned with SSCAN/HSCAN treat it as a COUNT hint, so a node may return more children than requested. Pass queue behaviour explicitly in the second argument of add(): { queuesOptions: { [queueName]: { defaultJobOptions: { removeOnComplete: true } } } }. Removing a job in a flow removes its descendants; removing a child also drops the parent dependency and can unblock the parent; if any affected job is locked nothing is removed and an exception is thrown. addBulk is not all-or-nothing, and the Node.js SDK does not report per-flow rejections yet (#5191), so validate flow roots before bulk adds.",
+      "avoid": "Unbounded getFlow() calls on large trees, or relying on imported Queue instances for flow options",
+      "prefer": "getFlow() with depth/maxChildren plus an explicit queuesOptions map on every FlowProducer#add",
+      "checklist": [
+        "getFlow always bounded by depth and maxChildren",
+        "queuesOptions passed in the add() options argument when queue defaults matter",
+        "Removal of locked flow jobs handled (exception path)",
+        "addBulk results not assumed to be all-or-nothing"
+      ],
+      "exampleLang": "ts",
+      "example": "const tree = await flow.getFlow({ id: topJob.id, queueName: \"topQueueName\", depth: 2, maxChildren: 2 });\n\nawait flow.add(treeSpec, {\n  queuesOptions: { [queueName]: { defaultJobOptions: { removeOnComplete: true } } },\n});",
+      "source": "https://docs.bullmq.io/guide/flows/get-flow-tree.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/flows/adding-bulks.md",
+        "https://docs.bullmq.io/guide/flows.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-043",
+      "topic": "graceful-shutdown",
+      "title": "Close workers on SIGINT and SIGTERM before the process exits",
+      "severity": "must",
+      "when": "Deploying or restarting a Node.js process that runs BullMQ workers",
+      "guidance": "Killing a worker without waiting for its active jobs marks them as stalled: another worker picks them up after roughly 30 seconds (the default stalled interval) - correct, but wasteful and surprising. Listen to both SIGINT (Ctrl+C, foreground/development) and SIGTERM (Kubernetes, systemd, PM2, daemons) and await worker.close() before exiting. In the Node.js SDK close() waits for active jobs with no built-in timeout, so bound shutdown by the platform grace period (Kubernetes terminationGracePeriodSeconds, systemd TimeoutStopSec); a job that outlives the grace period may still become stalled and be reprocessed. Since v2 a QueueScheduler is no longer needed for stalled job recovery or delayed jobs.",
+      "avoid": "process.exit(0) inside the signal handler before awaiting worker.close()",
+      "prefer": "await worker.close() then exit, driven by SIGINT and SIGTERM handlers",
+      "checklist": [
+        "Both SIGINT and SIGTERM handlers registered",
+        "worker.close() awaited before process exit",
+        "Platform grace period >= longest expected job duration (or jobs made shorter)",
+        "No QueueScheduler needed for a v2+ deployment"
+      ],
+      "exampleLang": "ts",
+      "example": "const gracefulShutdown = async signal => {\n  logger.info({ signal }, \"closing server\");\n  await worker.close();\n  // other asynchronous closings\n  process.exit(0);\n};\nprocess.on(\"SIGINT\", () => gracefulShutdown(\"SIGINT\"));\nprocess.on(\"SIGTERM\", () => gracefulShutdown(\"SIGTERM\"));",
+      "source": "https://docs.bullmq.io/guide/workers/graceful-shutdown.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/going-to-production.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-044",
+      "topic": "graceful-shutdown",
+      "title": "Close in order: workers, then queues/QueueEvents/FlowProducer, then shared clients",
+      "severity": "must",
+      "when": "Tearing down a process that owns several BullMQ instances and a shared connection",
+      "guidance": "Stop consuming first (await worker.close()), then close the producers and event emitters (await queue.close(), await queueEvents.close(), await flowProducer.close()), and only then release a client you created yourself. That ordering avoids commands issued on a connection that is already going away. On the Redis backend, close a shared adapted client through the wrapper returned by the adapter (connection.disconnect() or await connection.quit()); never call close() on a raw Bun RedisClient behind the wrapper, because the wrapper cannot flag the shutdown as intentional - in-flight commands reject with ConnectionClosedError and it tries to reconnect. On the PostgreSQL backend BullMQ closes a pool it created from a connection string/config, but never closes a pg.Pool you passed in - you must end it.",
+      "avoid": "Closing the shared Redis client or pg.Pool first and letting workers fail on their next command",
+      "prefer": "worker.close() then queue/queueEvents.close() then your own client/pool teardown",
+      "checklist": [
+        "Worker closed before the queue and before shared clients",
+        "QueueEvents/FlowProducer closed to release their connections",
+        "Self-created Redis client or pg.Pool closed last, through the adapter wrapper when applicable",
+        "Shutdown awaited in a single place (no double-close races)"
+      ],
+      "exampleLang": "ts",
+      "example": "// Graceful shutdown\nawait worker.close();\nawait queueEvents.close();\nawait queue.close();\n// only then release a client you own\nconnection.disconnect(); // or: await connection.quit();",
+      "source": "https://docs.bullmq.io/guide/connections.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/events.md",
+        "https://docs.bullmq.io/guide/postgresql.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-045",
+      "topic": "graceful-shutdown",
+      "title": "Pause or drain instead of obliterating, and know the obliterate preconditions",
+      "severity": "should",
+      "when": "You need to stop processing, clear a queue, or reset state between test runs",
+      "guidance": "queue.pause() pauses globally - no worker takes new jobs, active ones finish - while worker.pause(true) pauses a single worker and returns immediately without waiting for its active jobs. queue.drain() removes waiting jobs (queue.drain(true) also clears delayed ones) and queue.clean(grace, limit, state) removes completed/failed jobs older than grace. queue.obliterate() removes every key of the queue but refuses to run on an active queue: it throws \"Cannot obliterate non-paused queue\" unless the queue is paused and \"Cannot obliterate queue with active jobs\" unless { force: true } is passed. On Redis, parents living in other queues are released (moved back to wait when they have no pending children); on PostgreSQL they stay in waiting-children (#5189).",
+      "avoid": "queue.obliterate() on a live queue as a \"cleanup\" routine or without force/pause handling",
+      "prefer": "pause + drain/clean for operations; obliterate({ force: true }) only in tests or explicit admin actions",
+      "checklist": [
+        "pause() called before obliterate(), or force evaluated deliberately",
+        "drain()/clean() used for routine cleanup",
+        "Admin obliterate endpoints authenticated and audited",
+        "Flow parents in other queues accounted for when obliterating"
+      ],
+      "exampleLang": "ts",
+      "example": "const queue = new Queue('paint', { connection });\nawait queue.pause();\nawait queue.obliterate({ force: true });\n// routine cleanup instead:\nawait queue.clean(3600 * 1000, 1000, \"completed\");",
+      "source": "https://docs.bullmq.io/guide/queues/removing-jobs.md",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/redis-queue-backend.ts#L2247-L2251",
+        "https://docs.bullmq.io/guide/workers/pausing-queues.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-046",
+      "topic": "graceful-shutdown",
+      "title": "Await the lifecycle methods that became async in v6 and start each emitter only once",
+      "severity": "must",
+      "when": "Calling worker.pause()/resume(), queue.resume(), or starting QueueEvents manually",
+      "guidance": "Worker#pause(doNotWaitActive?) and Worker#resume() return Promise<void> in v6 - a non-awaited resume() does not wait for the worker to resume processing, and a non-awaited pause() does not wait for active jobs. The same applies to Queue#resume(). QueueEvents#run() (used when autorun: false) throws \"Queue Events is already running.\" if it is started twice, so give each emitter a single owner and guard the lifecycle behind one helper. Because pause() also invalidates the stalled-checker loop, resuming is required before expecting stall detection to continue.",
+      "avoid": "worker.resume() / queue.resume() called without await, or double-starting a QueueEvents emitter",
+      "prefer": "await every pause()/resume()/run() call, with one lifecycle owner per emitter",
+      "checklist": [
+        "All pause()/resume() calls awaited",
+        "QueueEvents run() started exactly once (autorun: false path guarded)",
+        "Shutdown and startup paths cannot start or close the same instance twice"
+      ],
+      "exampleLang": "ts",
+      "example": "await worker.pause(true);   // returns immediately, active jobs continue\nawait worker.resume();      // async in v6\n\nconst queue = new Queue(\"emails\", { connection });\nawait queue.resume();",
+      "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/CHANGELOG.md#L440-L440",
+      "sources": [
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/worker.ts#L1298-L1301",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/queue-events.ts#L353-L368",
+        "https://docs.bullmq.io/guide/workers/pausing-queues.md"
+      ]
+    },
+    {
+      "id": "BULLMQ-BP-047",
+      "topic": "graceful-shutdown",
+      "title": "Install process-level uncaughtException/unhandledRejection handlers so workers survive",
+      "severity": "should",
+      "when": "Running workers inside a long-lived Node.js service",
+      "guidance": "Node.js terminates the process on an unhandled exception or rejection by default, which kills every worker in that process and leaves their active jobs to be recovered as stalled. Register process handlers that log with enough context (promise, reason, active job/queue identity) so the process keeps running and the failure is visible. Together with an error listener on each BullMQ instance this is the documented baseline for production runtime robustness.",
+      "avoid": "Letting an unhandled rejection in a side task take down the whole worker process",
+      "prefer": "process.on(uncaughtException) and process.on(unhandledRejection) handlers that log and continue",
+      "checklist": [
+        "uncaughtException handler installed and logging",
+        "unhandledRejection handler installed and logging",
+        "Handlers do not swallow errors silently (they emit to metrics/alerting)"
+      ],
+      "exampleLang": "ts",
+      "example": "process.on(\"uncaughtException\", err => {\n  logger.error({ err }, \"Uncaught exception\");\n});\nprocess.on(\"unhandledRejection\", (reason, promise) => {\n  logger.error({ promise, reason }, \"Unhandled rejection\");\n});",
+      "source": "https://docs.bullmq.io/guide/going-to-production.md",
+      "sources": [
+        "https://docs.bullmq.io/guide/workers.md"
+      ]
+    }
+  ]
+}

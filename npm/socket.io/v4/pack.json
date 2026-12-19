@@ -1,0 +1,1016 @@
+{
+  "format": 1,
+  "type": "framework",
+  "name": "socketio",
+  "dependency": "socket.io",
+  "version": "4.8.4",
+  "requires": {},
+  "evidence": [
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/package.json#L81-L83",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket-types.ts#L39-L51",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L235-L245",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L294-L311",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/broadcast-operator.ts#L209-L216",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/broadcast-operator.ts#L324-L340",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L64-L66",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L462-L470",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L539-L549",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L569-L590",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/test/namespaces.ts#L388-L394",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/test/socket.ts#L880-L891",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L310-L349",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L471-L519",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L485-L495",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L596-L602",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L779-L812",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L1003-L1034",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L1204-L1207",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L879-L887",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L219-L227",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L461-L468",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L485-L489",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/engine.io/lib/engine.io.ts#L59-L65",
+    "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/engine.io/lib/server.ts#L971-L981"
+  ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": ">=10.2.0",
+          "rule": {
+            "id": "SOCKETIO-010",
+            "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/package.json#L81-L83",
+            "requirement": "The consumer Node.js engine declaration must overlap the range supported by socket.io 4.8.4 (engines.node \">=10.2.0\").",
+            "fix": "Run socket.io 4.8.4 on Node.js 10.2.0 or newer, or raise the package engines.node declaration to >=10.2.0."
+          }
+        }
+      }
+    ]
+  },
+  "selectors": [
+    {
+      "feature": "reservedEventNameBroadcast",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["emit", "emitWithAck", "*.emit", "*.emitWithAck"],
+      "fluent": ["of", "to", "in", "except", "timeout", "compress", "volatile", "local", "sockets", "broadcast"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "notEquals",
+          "values": ["connect", "connect_error", "disconnect", "disconnecting", "newListener", "removeListener"],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "SOCKETIO-001",
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket-types.ts#L39-L51",
+          "test": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/test/namespaces.ts#L388-L394",
+          "requirement": "emit() and emitWithAck() throw Error(\"<event>\" is a reserved event name) when the event name is one of connect, connect_error, disconnect, disconnecting, newListener, removeListener. Guards: lib/socket.ts#L239-L241, lib/broadcast-operator.ts#L213-L215 (reached by io.emit, io.to(...).emit, io.timeout(...).emit and io.of(...).emit through lib/namespace.ts#L462-L470).",
+          "fix": "Rename the event to an application-specific name (for example \"session:ended\" instead of \"disconnect\") and keep the reserved names for the library's own lifecycle events."
+        }
+      }
+    },
+    {
+      "feature": "reservedEventNameSocketCallback",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["emit", "emitWithAck", "*.emit", "*.emitWithAck"],
+      "fluent": ["of", "to", "in", "except", "timeout", "compress", "volatile", "local", "sockets", "broadcast"],
+      "callback": {
+        "methods": ["on", "once", "addListener", "prependListener", "use"],
+        "param": 0,
+        "maxParams": 3
+      },
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "notEquals",
+          "values": ["connect", "connect_error", "disconnect", "disconnecting", "newListener", "removeListener"],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "SOCKETIO-002",
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L235-L245",
+          "test": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/test/socket.ts#L880-L891",
+          "requirement": "Socket#emit() and Socket#emitWithAck() throw Error(\"<event>\" is a reserved event name) for the reserved set connect, connect_error, disconnect, disconnecting, newListener, removeListener (lib/socket.ts#L239-L241, lib/socket-types.ts#L39-L51).",
+          "fix": "Rename the event sent to the socket (for example \"session:ended\") and reserve connect, connect_error, disconnect, disconnecting, newListener and removeListener for Socket.IO itself."
+        }
+      }
+    },
+    {
+      "feature": "reservedEventNameServerSide",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["serverSideEmit", "serverSideEmitWithAck", "*.serverSideEmit", "*.serverSideEmitWithAck"],
+      "fluent": ["of", "to", "in", "except", "timeout", "compress", "volatile", "local", "sockets", "broadcast"],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "notEquals",
+          "values": ["connect", "connection", "new_namespace"],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "SOCKETIO-003",
+          "advisory": true,
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L64-L66",
+          "requirement": "serverSideEmit() and serverSideEmitWithAck() throw Error(\"<event>\" is a reserved event name) when the event name is connect, connection or new_namespace (lib/namespace.ts#L543-L545; serverSideEmitWithAck delegates at #L569-L590, io.serverSideEmit at lib/index.ts#L1003-L1010).",
+          "fix": "Use a cluster-specific event name such as \"cluster:refresh\" for server-to-server events; connect, connection and new_namespace are reserved by Socket.IO."
+        }
+      }
+    },
+    {
+      "feature": "serverConstructorFunctionArgument",
+      "kind": "new",
+      "from": "socket.io",
+      "names": ["Server", "default"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "notFunction", "allowMissing": true },
+        "rule": {
+          "id": "SOCKETIO-004",
+          "advisory": true,
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L485-L495",
+          "requirement": "When the constructor receives a function it forwards it to attach() (lib/index.ts#L343-L344) which throws Error: You are trying to attach socket.io to an express request handler function. Please pass a http.Server instance.",
+          "fix": "Pass an http.Server instance instead of an Express/request-handler function: const httpServer = createServer(app); const io = new Server(httpServer, opts);"
+        }
+      }
+    },
+    {
+      "feature": "attachOrListenFunctionArgument",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default"],
+      "members": ["attach", "listen"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "notFunction", "allowMissing": true },
+        "rule": {
+          "id": "SOCKETIO-005",
+          "advisory": true,
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L485-L495",
+          "requirement": "attach() (and listen(), which delegates at lib/index.ts#L471-L477) throw Error: You are trying to attach socket.io to an express request handler function. Please pass a http.Server instance. when the first argument is a function.",
+          "fix": "Pass the http.Server (or a port number) to attach()/listen(): httpServer.listen(3000); const io = new Server(httpServer);"
+        }
+      }
+    },
+    {
+      "feature": "removedServerAndNamespaceApis",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["origins", "set", "clients", "of.origins", "of.set", "of.clients"],
+      "fluent": ["of", "to", "in", "except", "local", "sockets", "broadcast", "volatile", "compress", "timeout"],
+      "prohibit": {
+        "id": "SOCKETIO-006",
+        "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L346-L348",
+        "requirement": "origins(), set() and clients() were removed in Socket.IO v3/v4: Server/Namespace expose no such methods (CORS via the cors option at lib/index.ts#L346-L348, client listing via allSockets() at lib/index.ts#L1042-L1044 and lib/namespace.ts#L606). Calling them throws TypeError: x is not a function.",
+        "fix": "Replace origins() with the cors server option, io.set(key, value) with constructor options new Server(httpServer, opts), and clients(cb) with await io.fetchSockets() or socket ids from io.of(nsp).allSockets()."
+      }
+    },
+    {
+      "feature": "removedSocketApis",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["set", "get", "binary"],
+      "callback": {
+        "methods": ["on", "once", "addListener", "prependListener", "use"],
+        "param": 0,
+        "maxParams": 3
+      },
+      "prohibit": {
+        "id": "SOCKETIO-007",
+        "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/socket.ts#L889-L930",
+        "requirement": "Socket#binary() and the v2 Socket#set(key, value)/Socket#get(key) store were removed; the 4.x Socket instance keeps state in socket.data and exposes only getters such as socket.connected, socket.disconnected, socket.conn, socket.request and socket.rooms (lib/socket.ts#L889-L930). Calling them throws TypeError: x is not a function.",
+        "fix": "Use socket.data for per-socket state (included in fetchSockets() results) and drop binary(false): the binary packet flag is handled automatically by the default parser."
+      }
+    },
+    {
+      "feature": "attachOrListenMissingArgument",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default"],
+      "members": ["attach", "listen"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "present" },
+        "rule": {
+          "id": "SOCKETIO-008",
+          "advisory": true,
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/engine.io/lib/server.ts#L971-L981",
+          "requirement": "attach()/listen() with no server argument reach initEngine (lib/index.ts#L596-L602) and engine.io attach (packages/engine.io/lib/engine.io.ts#L59-L65), which calls server.listeners(\"request\") and throws TypeError: Cannot read properties of undefined (reading 'listeners').",
+          "fix": "Always pass the http.Server instance or a port number: io.attach(httpServer) or io.listen(3000)."
+        }
+      }
+    },
+    {
+      "feature": "namespaceMiddlewareArgument",
+      "kind": "instance",
+      "from": "socket.io",
+      "names": ["Server", "default", "Namespace"],
+      "members": ["use", "of.use"],
+      "fluent": ["of"],
+      "argumentContract": {
+        "argument": 0,
+        "test": { "kind": "function", "allowMissing": true },
+        "rule": {
+          "id": "SOCKETIO-009",
+          "advisory": true,
+          "source": "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/namespace.ts#L219-L227",
+          "requirement": "Namespace#use(fn) only pushes the argument into this._fns (lib/namespace.ts#L219-L227, reached from io.use() at lib/index.ts#L879-L887) without validating it, so a non-function middleware fails later at connection time instead of throwing a documented error.",
+          "fix": "Pass a (socket, next) => void function to io.use()/namespace.use(); validate middleware factories before registering them."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "SOCKETIO-BP-001",
+      "topic": "core",
+      "title": "Create the HTTP server explicitly and pass it to the Server constructor",
+      "severity": "must",
+      "when": "Bootstrapping a Socket.IO server in a Node.js application",
+      "guidance": "Create the http.Server yourself and reuse it: const httpServer = createServer(app); const io = new Server(httpServer, opts); httpServer.listen(3000). The constructor also accepts a port number (new Server(3000)) or a detached server, but that creates a private http.Server that answers 404 to every other route. Passing an Express handler throws Error: You are trying to attach socket.io to an express request handler function. Please pass a http.Server instance. Beware that the first constructor argument is discriminated by the presence of a .listen method: an object without .listen is treated as ServerOptions and nothing is attached.",
+      "avoid": "new Server(3000) or io.listen(3000) inside an app that already owns an http.Server, or passing the Express app function to new Server(app) / io.attach(app)",
+      "prefer": "const httpServer = createServer(app); const io = new Server(httpServer, { ... }); httpServer.listen(3000);",
+      "checklist": [
+        "Create one http.Server with createServer(app) and reuse it for HTTP and WebSocket traffic",
+        "Pass the server instance (not a port, not the Express app) as the first constructor argument",
+        "Call httpServer.listen(port) after both the Express routes and the Socket.IO listeners are registered",
+        "Export the io instance from a single module so every handler uses the same server"
+      ],
+      "example": "import { createServer } from \"http\";\nimport { Server } from \"socket.io\";\nimport { app } from \"./app\";\n\nconst httpServer = createServer(app);\nconst io = new Server(httpServer, { cors: { origin: [\"https://example.com\"] } });\n\nio.on(\"connection\", (socket) => {\n  socket.on(\"chat:message\", (body, cb) => {\n    io.to(\"room:1\").emit(\"chat:message\", body);\n    cb({ ok: true });\n  });\n});\n\nhttpServer.listen(3000);",
+      "source": "https://socket.io/docs/v4/server-initialization/",
+      "sources": [
+        "https://socket.io/docs/v4/server-options/",
+        "https://socket.io/docs/v4/server-api/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-002",
+      "topic": "core",
+      "title": "Keep the path option identical on the client and the server",
+      "severity": "must",
+      "when": "Changing the default /socket.io/ endpoint or deploying behind a path-rewriting proxy",
+      "guidance": "The path option defaults to /socket.io/ (a trailing slash is stripped by the server) and captured requests are matched by prefix. The server and the client values must match, otherwise the handshake never completes: the client polls a URL the server does not answer and the connection ends in a transport error or a 404. When a reverse proxy rewrites paths, configure the same final path on both sides rather than relying on the rewrite to add or remove a segment.",
+      "avoid": "Setting path: \"/realtime\" on the server only, or letting a proxy strip the /socket.io prefix without matching client configuration",
+      "prefer": "One shared constant (for example SOCKET_PATH = \"/realtime\") used by new Server(httpServer, { path }) and io(url, { path })",
+      "checklist": [
+        "Define the path once and import it in both the server and the client",
+        "Remember the default is /socket.io/ and that the server strips a trailing slash",
+        "Confirm the proxy forwards the polling and upgrade requests of that path",
+        "Check the browser network tab for the exact URL when the connection fails"
+      ],
+      "example": "import { Server } from \"socket.io\";\nimport { io } from \"socket.io-client\";\n\nexport const SOCKET_PATH = \"/realtime\";\n\nconst server = new Server(httpServer, { path: SOCKET_PATH });\nconst socket = io(\"https://api.example.com\", { path: SOCKET_PATH });",
+      "source": "https://socket.io/docs/v4/server-options/",
+      "sources": [
+        "https://socket.io/docs/v4/client-options/",
+        "https://socket.io/docs/v4/troubleshooting-connection-issues/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-003",
+      "topic": "core",
+      "title": "Disable serveClient when the client bundle is served by your own build",
+      "severity": "should",
+      "when": "Shipping a bundled or CDN-hosted socket.io-client",
+      "guidance": "serveClient defaults to true and makes the server answer the client bundles under the socket.io path: socket.io.js, socket.io.min.js and socket.io.msgpack.min.js (plus their source maps). That is convenient during development but exposes source maps in production and duplicates whatever your bundler already ships. Set serveClient: false and distribute the client through your own assets; keep it enabled only when you rely on the standalone build served by the server.",
+      "avoid": "Leaving serveClient at its default true in production while the frontend already bundles socket.io-client",
+      "prefer": "new Server(httpServer, { serveClient: false }) together with a versioned socket.io-client dependency in the frontend",
+      "checklist": [
+        "Decide who serves the client bundle: the Node process or the CDN/bundler",
+        "Set serveClient: false when you bundle socket.io-client yourself",
+        "Pin the same major version of the client and the server"
+      ],
+      "example": "const io = new Server(httpServer, {\n  path: \"/socket.io/\",\n  serveClient: false,\n});",
+      "source": "https://socket.io/docs/v4/server-options/",
+      "sources": ["https://socket.io/docs/v4/client-installation/"]
+    },
+    {
+      "id": "SOCKETIO-BP-004",
+      "topic": "core",
+      "title": "Size pingInterval, pingTimeout and connectTimeout for your network",
+      "severity": "should",
+      "when": "Tuning heartbeat and handshake timeouts for production traffic",
+      "guidance": "Defaults: pingInterval 25000 ms, pingTimeout 20000 ms (raised in 4.0.0) and connectTimeout 45000 ms. Every pingInterval a ping is sent and a missing pong within pingTimeout closes the connection with disconnect reason \"ping timeout\". A very small pingInterval (for example 1000) adds noticeable load with thousands of clients; a very small pingTimeout makes a briefly unresponsive server trigger reconnection storms, and pingInterval + pingTimeout above 60 seconds can produce warnings on React Native. connectTimeout bounds how long a client may take to join a namespace; when it expires the client is closed with reason \"forced server close\", so keep middleware faster than that.",
+      "avoid": "pingInterval: 1000 with thousands of sockets, or long async work in io.use() that outlives connectTimeout",
+      "prefer": "Measure round-trip times, then set pingInterval/pingTimeout with headroom and keep middleware well below connectTimeout",
+      "checklist": [
+        "Know the defaults: pingInterval 25000, pingTimeout 20000, connectTimeout 45000",
+        "Handle the \"ping timeout\" and \"forced server close\" disconnect reasons",
+        "Raise connectTimeout if a middleware legitimately calls a slow dependency"
+      ],
+      "example": "const io = new Server(httpServer, {\n  pingInterval: 25000,\n  pingTimeout: 20000,\n  connectTimeout: 45000,\n});\n\nio.on(\"connection\", (socket) => {\n  socket.on(\"disconnect\", (reason) => {\n    if (reason === \"ping timeout\" || reason === \"forced server close\") metrics.inc(reason);\n  });\n});",
+      "source": "https://socket.io/docs/v4/server-options/",
+      "sources": [
+        "https://socket.io/docs/v4/server-socket-instance/",
+        "https://socket.io/docs/v4/troubleshooting-connection-issues/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-005",
+      "topic": "core",
+      "title": "Prefer WebSocket-only transport when you control both client and server",
+      "severity": "should",
+      "when": "Building a first-party client that talks to your own Socket.IO server",
+      "guidance": "By default the client starts with HTTP long-polling and upgrades to WebSocket. With transports: [\"websocket\"] the client opens a single persistent connection: no repeated polling requests, lower latency, and no need for sticky sessions behind a load balancer. The trade-off is compatibility: long-polling is the most widely supported fallback, so clients behind restrictive proxies or legacy networks may fail to connect. Keep the default (polling then upgrade) when you serve third-party or unknown networks, and enable WebTransport only as an additional option alongside WebSocket.",
+      "avoid": "Disabling long-polling in a public API consumed by untrusted browsers without a fallback path",
+      "prefer": "transports: [\"websocket\"] for first-party apps, plus sticky sessions if long-polling stays enabled on multiple nodes",
+      "checklist": [
+        "Decide whether stickiness or compatibility is the harder constraint",
+        "Set transports on the client, not only on the server",
+        "If long-polling stays enabled on more than one node, configure session affinity at the load balancer"
+      ],
+      "example": "import { io } from \"socket.io-client\";\n\nconst socket = io(\"https://api.example.com\", {\n  transports: [\"websocket\"],\n  withCredentials: true,\n});",
+      "source": "https://socket.io/docs/v4/using-multiple-nodes/",
+      "sources": [
+        "https://socket.io/docs/v4/client-options/",
+        "https://socket.io/docs/v4/server-options/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-006",
+      "topic": "auth-and-middleware",
+      "title": "Authenticate every connection in io.use() from socket.handshake.auth",
+      "severity": "must",
+      "when": "Accepting connections from clients that must present credentials",
+      "guidance": "A middleware passed to io.use((socket, next) => ...) runs once per connection before the socket joins the namespace. The client sends credentials with the auth option (object or callback) and the server reads them from socket.handshake.auth; socket.handshake also exposes headers, query, address, secure, issued and url. On failure call next(new Error(\"not authorized\")); the connection is refused and the client receives connect_error with err.message and any err.data you attach. Because the handshake object is captured before the upgrade, checking the token in the middleware works for both long-polling and WebSocket.",
+      "avoid": "Reading tokens from query strings or headers only, or authorizing inside the connection handler after the socket is already in the namespace",
+      "prefer": "io.use(async (socket, next) => { const token = socket.handshake.auth.token; ... next(); })",
+      "checklist": [
+        "Have the client pass credentials with auth: { token }",
+        "Verify the token in an io.use() middleware and reject with next(err)",
+        "Attach structured details to the Error as err.data for the client",
+        "Store the resolved identity in socket.data",
+        "Cover the rejection path on the client with socket.on(\"connect_error\")"
+      ],
+      "example": "io.use(async (socket, next) => {\n  try {\n    const claims = await verifyJwt(socket.handshake.auth?.token);\n    socket.data.userId = claims.sub;\n    next();\n  } catch {\n    const err = new Error(\"not authorized\");\n    err.data = { code: \"INVALID_TOKEN\" };\n    next(err);\n  }\n});",
+      "source": "https://socket.io/docs/v4/middlewares/",
+      "sources": [
+        "https://socket.io/docs/v4/server-socket-instance/",
+        "https://socket.io/docs/v4/client-options/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-007",
+      "topic": "auth-and-middleware",
+      "title": "Always call next() in middleware: the socket is not connected yet",
+      "severity": "must",
+      "when": "Writing an io.use() middleware that awaits I/O or branches on authorization",
+      "guidance": "Middlewares run sequentially and each one must call next() or next(new Error(...)). If next is never called the connection hangs until the connectTimeout (45000 ms by default) and the client is closed with reason \"forced server close\". During middleware execution the socket is not connected: no \"disconnect\" event will be emitted for it and socket.on handlers attached there will not fire, so clean up your own resources instead of relying on socket events. Wrap awaits in try/catch so an exception cannot swallow the next() call.",
+      "avoid": "Early-returning from a middleware without next(), or awaiting a promise that can reject outside try/catch",
+      "prefer": "try { ...; next(); } catch (e) { next(e); }",
+      "checklist": [
+        "Every code path of the middleware calls next() or next(err)",
+        "Await statements are inside try/catch and forward errors to next(err)",
+        "Do not attach socket.on(\"disconnect\") handlers inside a middleware expecting them to fire on rejection"
+      ],
+      "example": "io.use(async (socket, next) => {\n  try {\n    const user = await loadUser(socket.handshake.auth?.token);\n    if (!user) return next(new Error(\"not authorized\"));\n    socket.data.userId = user.id;\n    next();\n  } catch (e) {\n    next(e instanceof Error ? e : new Error(\"auth failed\"));\n  }\n});",
+      "source": "https://socket.io/docs/v4/middlewares/",
+      "sources": [
+        "https://socket.io/docs/v4/server-options/",
+        "https://socket.io/docs/v4/server-socket-instance/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-008",
+      "topic": "auth-and-middleware",
+      "title": "Register middleware per namespace and run it in a deliberate order",
+      "severity": "must",
+      "when": "Serving several namespaces or dynamic namespaces",
+      "guidance": "io.use() registers on the \"/\" namespace only. A custom namespace needs io.of(\"/admin\").use(...), and a dynamic namespace returned by io.of(/pattern/) or io.of(fn) is a parent namespace whose use() propagates to every child created later. Middleware order is registration order, and the first next(err) short-circuits the remaining middlewares, so place logging last and cheap rejection first. Do not assume a middleware registered on \"/\" protects another namespace.",
+      "avoid": "Registering auth once with io.use() and assuming io.of(\"/admin\") inherits it",
+      "prefer": "A shared middleware function registered explicitly on each namespace, or on the parent namespace of a dynamic one",
+      "checklist": [
+        "Register auth on every namespace that accepts connections",
+        "For dynamic namespaces register on the parent namespace object returned by io.of()",
+        "Order middlewares from cheapest rejection to most expensive logging"
+      ],
+      "example": "const auth = (socket, next) => {\n  if (!socket.handshake.auth?.token) return next(new Error(\"not authorized\"));\n  next();\n};\n\nio.use(auth);\nio.of(\"/admin\").use(auth);\n\nconst parent = io.of(/^\\/tenant-\\d+$/);\nparent.use(auth);",
+      "source": "https://socket.io/docs/v4/namespaces/",
+      "sources": [
+        "https://socket.io/docs/v4/middlewares/",
+        "https://socket.io/docs/v4/server-api/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-009",
+      "topic": "auth-and-middleware",
+      "title": "Use io.engine.use() for Express-style middleware",
+      "severity": "should",
+      "when": "Reusing express-session, passport, helmet or similar HTTP middleware",
+      "guidance": "Socket.IO middlewares are not compatible with Express middlewares: there is no req/res cycle. Since 4.6.0 the underlying Engine.IO server accepts Express-style middleware through io.engine.use((req, res, next) => ...) and runs it for every incoming HTTP request, including the WebSocket upgrade. If the middleware should only run for the handshake, detect it with req._query.sid === undefined and skip the polling requests.",
+      "avoid": "io.use(session({ ... })) or io.use(helmet()) — Express middleware silently never runs there",
+      "prefer": "io.engine.use(session({ ... })) for HTTP-level concerns and io.use() for Socket.IO authentication",
+      "checklist": [
+        "Move HTTP-only concerns (sessions, security headers, request logging) to io.engine.use()",
+        "Guard them with req._query.sid === undefined when they must not run on every poll",
+        "Keep token verification for namespaces in io.use()"
+      ],
+      "example": "import session from \"express-session\";\nimport helmet from \"helmet\";\n\nio.engine.use(helmet());\nio.engine.use(\n  session({ secret: process.env.SESSION_SECRET, resave: false, saveUninitialized: true }),\n);",
+      "source": "https://socket.io/docs/v4/middlewares/"
+    },
+    {
+      "id": "SOCKETIO-BP-010",
+      "topic": "auth-and-middleware",
+      "title": "Store per-socket identity in socket.data",
+      "severity": "should",
+      "when": "Associating a user id, roles or tenant with a connected socket",
+      "guidance": "socket.data is the supported per-socket container: whatever you assign in a middleware is available in the connection handler, it is restored by connection state recovery, and it is returned on RemoteSocket.data entries from fetchSockets(). That makes it usable for cross-node queries such as fetching every socket of a user. Assigning arbitrary properties (socket.user = ...) also works at runtime but is not part of the typed API and does not travel with fetchSockets().",
+      "avoid": "Storing identity only in module-level Maps keyed by socket.id, which break across nodes and after reconnection",
+      "prefer": "socket.data.userId = user.id in the middleware, read later in handlers and in (await io.fetchSockets()).map(s => s.data)",
+      "checklist": [
+        "Set socket.data in the authentication middleware",
+        "Read socket.data (never a global Map) in event handlers",
+        "Use io.fetchSockets() / io.in(room).fetchSockets() when you need data from other nodes"
+      ],
+      "example": "io.use((socket, next) => {\n  socket.data.userId = socket.handshake.auth.userId;\n  next();\n});\n\nio.on(\"connection\", async (socket) => {\n  const sockets = await io.in(`user:${socket.data.userId}`).fetchSockets();\n  sockets.forEach((remote) => remote.emit(\"presence:sync\", { count: sockets.length }));\n});",
+      "source": "https://socket.io/docs/v4/server-socket-instance/",
+      "sources": [
+        "https://socket.io/docs/v4/server-api/",
+        "https://socket.io/docs/v4/connection-state-recovery"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-011",
+      "topic": "cors-and-security",
+      "title": "Configure the cors option explicitly — v3+ ships no default CORS",
+      "severity": "must",
+      "when": "A browser client is served from a different origin than the Socket.IO server",
+      "guidance": "Since Socket.IO v3 you must enable Cross-Origin Resource Sharing yourself. Pass cors: { origin: [\"https://example.com\"], methods: [\"GET\", \"POST\"], allowedHeaders: [...], credentials: true } to the Server constructor; the object is forwarded to the cors package. origin accepts a boolean, a string, a RegExp, an array of strings/RegExps or a function (origin, callback). The generated middleware is also applied to the client bundles served by serveClient. Watch the ordering: credentials: true cannot be combined with origin: \"*\" in a browser.",
+      "avoid": "cors: { origin: \"*\" } combined with credentials: true, or a hand-written Access-Control-* header middleware",
+      "prefer": "cors: { origin: [\"https://app.example.com\"], credentials: true }",
+      "checklist": [
+        "List the exact front-end origins instead of a wildcard",
+        "Set credentials: true only when cookies or authorization headers are used",
+        "Pass withCredentials: true on the client for credentialed requests",
+        "Remember the cors middleware also covers the served client files"
+      ],
+      "example": "const io = new Server(httpServer, {\n  cors: {\n    origin: [\"https://app.example.com\"],\n    methods: [\"GET\", \"POST\"],\n    allowedHeaders: [\"my-custom-header\"],\n    credentials: true,\n  },\n});",
+      "source": "https://socket.io/docs/v4/handling-cors/",
+      "sources": ["https://socket.io/docs/v4/server-options/"]
+    },
+    {
+      "id": "SOCKETIO-BP-012",
+      "topic": "cors-and-security",
+      "title": "Treat CORS as browser hygiene and use allowRequest plus middleware for access control",
+      "severity": "must",
+      "when": "Protecting a Socket.IO endpoint from unauthorized clients",
+      "guidance": "The cors option only affects browsers and only HTTP long-polling: WebSocket connections are not subject to CORS restrictions and non-browser clients ignore the headers entirely. Real access control needs the allowRequest(req, callback) option, which is called for every handshake and upgrade request, plus an io.use() authentication middleware. Use allowRequest for network-origin checks (callback(null, true|false)) and the middleware for tenant and user authorization.",
+      "avoid": "Relying on cors: { origin: [...] } to keep unauthorized clients or bots out",
+      "prefer": "allowRequest: (req, callback) => callback(null, isAllowedOrigin(req.headers.origin)) combined with io.use() token verification",
+      "checklist": [
+        "Implement allowRequest(req, cb) for IP/origin gating of the handshake",
+        "Complete authorization in io.use() on every namespace",
+        "Do not assume a non-browser client sends an Origin header"
+      ],
+      "example": "const io = new Server(httpServer, {\n  allowRequest: (req, callback) => {\n    const allowed = isTrustedOrigin(req.headers.origin);\n    callback(null, allowed);\n  },\n});\n\nio.use((socket, next) => {\n  verifyJwt(socket.handshake.auth?.token).then(() => next()).catch(() => next(new Error(\"not authorized\")));\n});",
+      "source": "https://socket.io/docs/v4/handling-cors/",
+      "sources": [
+        "https://socket.io/docs/v4/server-options/",
+        "https://socket.io/docs/v4/middlewares/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-013",
+      "topic": "cors-and-security",
+      "title": "Cap message size and enable per-message compression deliberately",
+      "severity": "should",
+      "when": "Accepting binary or large JSON payloads over WebSocket",
+      "guidance": "maxHttpBufferSize defaults to 1e6 (1 MB) and defines the maximum size of a single message in bytes; a larger message closes the socket, so raise it only for trusted payload classes. perMessageDeflate is disabled by default; when enabled, frames above the threshold (default 1024 bytes) are compressed per message at the cost of CPU and memory. Validate payload sizes in your handlers as well, because the limit is per message, not per event or per connection.",
+      "avoid": "Raising maxHttpBufferSize to hundreds of megabytes globally to make one upload feature work",
+      "prefer": "Keep a small maxHttpBufferSize and stream large files over HTTP, enabling perMessageDeflate only when text traffic is large",
+      "checklist": [
+        "Know the 1 MB default and raise it only for verified payload shapes",
+        "Enable perMessageDeflate only after measuring CPU on representative traffic",
+        "Validate payload shape and size in the event handler"
+      ],
+      "example": "const io = new Server(httpServer, {\n  maxHttpBufferSize: 1e6,\n  perMessageDeflate: { threshold: 2048 },\n});",
+      "source": "https://socket.io/docs/v4/server-options/",
+      "sources": ["https://socket.io/docs/v4/performance-tuning/"]
+    },
+    {
+      "id": "SOCKETIO-BP-014",
+      "topic": "cors-and-security",
+      "title": "Keep allowEIO3 disabled unless legacy Engine.IO v3 clients must connect",
+      "severity": "should",
+      "when": "Upgrading clients from Socket.IO 2.x to 4.x",
+      "guidance": "allowEIO3 defaults to false, which means clients using Engine.IO protocol v3 (Socket.IO 2.x) are rejected with Unsupported protocol version. Enable it only for the duration of a client migration, and remember the rest of the 2.x API is also gone (origins, io.set, socket.binary, Namespace.connected), so an upgraded server cannot fully emulate v2 behaviour.",
+      "avoid": "Turning allowEIO3 on permanently to avoid migrating clients",
+      "prefer": "Migrate clients to socket.io-client 4.x; if unavoidable, enable allowEIO3 for a bounded rollout window",
+      "checklist": [
+        "Keep the server and client majors aligned (server 4.x with client 4.x)",
+        "Enable allowEIO3 only during a documented migration window",
+        "Remove the option once the old clients are gone"
+      ],
+      "example": "const io = new Server(httpServer, {\n  allowEIO3: process.env.EIO3_MIGRATION === \"1\",\n});",
+      "source": "https://socket.io/docs/v4/server-options/",
+      "sources": ["https://socket.io/docs/v4/migrating-from-2-x-to-3-0/"]
+    },
+    {
+      "id": "SOCKETIO-BP-015",
+      "topic": "rooms-and-namespaces",
+      "title": "Model room names as string channels and join them at connection time",
+      "severity": "must",
+      "when": "Broadcasting to a subset of clients such as a user, a conversation or a tenant",
+      "guidance": "Rooms are a server-only concept: arbitrary string channels a socket joins with socket.join(room) and leaves with socket.leave(room). Use a stable prefix scheme (user:<id>, project:<id>, conversation:<id>) so membership can be recomputed on reconnect. Sockets leave every room automatically upon disconnection, so no teardown is needed; the Set still contains the private room equal to socket.id. Room names are not coerced to strings anymore in 4.x, so pass strings.",
+      "avoid": "Room names built from raw user input without a prefix, or numeric room ids that different features can collide on",
+      "prefer": "socket.join(`project:${projectId}`) and io.to(`project:${projectId}`).emit(\"project:updated\", payload)",
+      "checklist": [
+        "Use a prefixed, collision-free room naming scheme",
+        "Join rooms from server state (database/claims), never from untrusted membership claims",
+        "Recompute memberships when the socket reconnects",
+        "Pass string room names"
+      ],
+      "example": "io.on(\"connection\", async (socket) => {\n  const userId = socket.data.userId;\n  socket.join(`user:${userId}`);\n  for (const projectId of await projectIdsOf(userId)) {\n    socket.join(`project:${projectId}`);\n  }\n});\n\napp.post(\"/projects/:id/notify\", (req, res) => {\n  io.to(`project:${req.params.id}`).emit(\"project:updated\", { at: Date.now() });\n  res.json({ ok: true });\n});",
+      "source": "https://socket.io/docs/v4/rooms/",
+      "sources": ["https://socket.io/docs/v4/broadcasting-events/"]
+    },
+    {
+      "id": "SOCKETIO-BP-016",
+      "topic": "rooms-and-namespaces",
+      "title": "Remember that socket.to(room).emit() excludes the sender",
+      "severity": "should",
+      "when": "Relaying a client event to the room the client belongs to",
+      "guidance": "socket.to(room) and socket.in(room) are the same operator: they broadcast to every socket in the room except the sender (implemented as except(socket.id)). io.to(room).emit(...) reaches everyone including the sender. Choose deliberately: an optimistic client that already rendered its own message usually wants socket.to(room).emit(...), while an authoritative broadcast from a REST endpoint uses io.to(room).emit(...).",
+      "avoid": "Mixing io.to(room) and socket.to(room) in the same feature, which produces duplicated or missing messages depending on the code path",
+      "prefer": "socket.to(room).emit(...) for client-originated fan-out, io.to(room).emit(...) for server-originated broadcasts",
+      "checklist": [
+        "Decide whether the sender receives its own event",
+        "Keep one helper that chooses socket.to() or io.to() for a given feature",
+        "Test with two tab clients to confirm the sender does / does not receive it"
+      ],
+      "example": "io.on(\"connection\", (socket) => {\n  socket.on(\"chat:message\", (payload) => {\n    // every other member of the room, but not the sender\n    socket.to(`conversation:${payload.conversationId}`).emit(\"chat:message\", payload);\n  });\n});",
+      "source": "https://socket.io/docs/v4/rooms/",
+      "sources": [
+        "https://socket.io/docs/v4/broadcasting-events/",
+        "https://socket.io/docs/v4/emit-cheatsheet/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-017",
+      "topic": "rooms-and-namespaces",
+      "title": "Compose to() chains as unions and subtract with except()",
+      "severity": "must",
+      "when": "Targeting several rooms at once or excluding a subset",
+      "guidance": "io.to(\"room1\").to(\"room2\").emit(...) performs a union: a socket that belongs to both rooms receives the event exactly once. io.except(\"room3\") removes a room from the operator. Since 4.0 these operators are immutable: to(), in(), except() and timeout() return a new BroadcastOperator, so ignoring the return value silently broadcasts to the wrong set. to() and except() also accept an array of rooms.",
+      "avoid": "const b = io.to(\"room1\"); b.to(\"room2\"); b.emit(...) — the second to() result is discarded",
+      "prefer": "io.to([\"room1\", \"room2\"]).except(\"room3\").emit(\"event\", payload)",
+      "checklist": [
+        "Always chain from the returned operator value",
+        "Rely on union deduplication instead of de-duplicating on the client",
+        "Use except() to remove rooms (or an array of rooms) from the target set"
+      ],
+      "example": "io.to([\"team:7\", \"team:9\"])\n  .except(`user:${blockedUserId}`)\n  .emit(\"team:announcement\", { text: \"Deploy in 5 minutes\" });",
+      "source": "https://socket.io/docs/v4/rooms/",
+      "sources": [
+        "https://socket.io/docs/v4/broadcasting-events/",
+        "https://socket.io/docs/v4/migrating-from-3-x-to-4-0/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-018",
+      "topic": "rooms-and-namespaces",
+      "title": "Treat socket.rooms as a Set and read it in the disconnecting handler",
+      "severity": "must",
+      "when": "Inspecting or reporting the rooms of a socket",
+      "guidance": "socket.rooms is a getter returning a Set<Room> backed by the adapter; it always contains the private room equal to socket.id. It is not an array, so .length and indexing are undefined. On the \"disconnect\" event the socket has already left every room (size 0); on \"disconnecting\" the Set still contains the rooms, which is the right place to announce departure to the affected rooms.",
+      "avoid": "socket.rooms.length or socket.rooms[0], or reading socket.rooms inside the disconnect handler and expecting the previous rooms",
+      "prefer": "for (const room of socket.rooms) { ... } inside socket.on(\"disconnecting\", ...)",
+      "checklist": [
+        "Iterate with for..of or spread, never index access",
+        "Ignore the entry equal to socket.id when reasoning about business rooms",
+        "Use the disconnecting event for room-based cleanup or presence updates"
+      ],
+      "example": "io.on(\"connection\", (socket) => {\n  socket.on(\"disconnecting\", (reason) => {\n    for (const room of socket.rooms) {\n      if (room !== socket.id) {\n        socket.to(room).emit(\"presence:left\", { id: socket.id, reason });\n      }\n    }\n  });\n});",
+      "source": "https://socket.io/docs/v4/server-socket-instance/",
+      "sources": ["https://socket.io/docs/v4/rooms/"]
+    },
+    {
+      "id": "SOCKETIO-BP-019",
+      "topic": "rooms-and-namespaces",
+      "title": "Separate concerns with namespaces and authorize dynamic namespace names",
+      "severity": "should",
+      "when": "Splitting admin traffic from user traffic, or serving per-tenant namespaces",
+      "guidance": "A namespace (io.of(\"/admin\")) has its own middlewares, adapter binding and room space, which makes it a natural boundary for different client populations. Dynamic namespaces can be created from a RegExp (io.of(/^\\/tenant-\\d+$/)) or a function (io.of((name, auth, next) => next(null, allowed))). The RegExp form lets any client create a namespace by connecting to a matching name, so prefer the function form when creation must be authorized; the RegExp must not carry g or y flags, since stateful regular expressions are rejected. Enable cleanupEmptyChildNamespaces (4.6.0+) so child namespaces created from a dynamic parent are removed when their last socket leaves.",
+      "avoid": "io.of(/^\\/.*$/) with no authorization hook, or unbounded dynamic namespaces without cleanupEmptyChildNamespaces",
+      "prefer": "io.of((name, auth, next) => next(null, mayJoin(name, auth))) plus cleanupEmptyChildNamespaces: true",
+      "checklist": [
+        "Give each client population its own namespace with its own middleware",
+        "Prefer the function-form dynamic namespace when creation depends on identity",
+        "Enable cleanupEmptyChildNamespaces to bound memory growth",
+        "Never pass a RegExp with the g or y flag to io.of()"
+      ],
+      "example": "const io = new Server(httpServer, { cleanupEmptyChildNamespaces: true });\n\nio.of((name, auth, next) => {\n  next(null, /^\\/tenant-\\d+$/.test(name) && isMemberOf(auth?.token, name));\n});\n\nio.of(\"/admin\").use(requireAdmin);",
+      "source": "https://socket.io/docs/v4/namespaces/",
+      "sources": [
+        "https://socket.io/docs/v4/server-options/",
+        "https://socket.io/docs/v4/memory-usage/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-020",
+      "topic": "delivery-and-acks",
+      "title": "Design for at-most-once delivery by default",
+      "severity": "must",
+      "when": "Deciding what a successful emit() actually guarantees",
+      "guidance": "Socket.IO guarantees message ordering, not delivery. By default the guarantee is at most once: if the connection breaks while an event is in flight the event is neither retried nor recovered, the client buffers events while it is disconnected, and there is no buffer on the server — events missed by a disconnected client are not sent upon reconnection. Ordering holds across transports, including during the long-polling to WebSocket upgrade. Anything that must not be lost (payments, state transitions) needs persistence and a replay path.",
+      "avoid": "Assuming io.emit() reaches a reconnecting client, or treating the emit callback as proof of delivery",
+      "prefer": "Persist the event, emit it, and replay from your own store using an offset when the client reconnects",
+      "checklist": [
+        "Classify events into best-effort and must-not-be-lost",
+        "Persist must-not-be-lost events before emitting them",
+        "Give the client a way to request what it missed after reconnection"
+      ],
+      "example": "// best-effort presence vs durable events\nio.emit(\"presence:update\", { count: io.engine.clientsCount });\n\nawait db.events.insert({ id, room: `project:${projectId}`, payload });\nio.to(`project:${projectId}`).emit(\"project:updated\", { id, payload });",
+      "source": "https://socket.io/docs/v4/delivery-guarantees",
+      "sources": ["https://socket.io/docs/v4/client-offline-behavior/"]
+    },
+    {
+      "id": "SOCKETIO-BP-021",
+      "topic": "delivery-and-acks",
+      "title": "Get client-to-server at-least-once delivery with retries and ackTimeout",
+      "severity": "should",
+      "when": "A client sends an event that must reach the server even over a flaky connection",
+      "guidance": "On the client, io({ retries: 3, ackTimeout: 10000 }) makes the client re-send the event up to retries + 1 times until it receives an acknowledgement. That requires the server to acknowledge: an acknowledgement callback is the last argument of socket.on(event, (payload, cb) => ...) or the awaited promise of emitWithAck on the server side. Pending events are still lost if the user refreshes the tab, so keep the client-side buffer short and make handlers idempotent (dedupe on an event id).",
+      "avoid": "Setting retries without acknowledging on the server (the client keeps re-sending) or non-idempotent handlers that duplicate rows",
+      "prefer": "Client: io({ retries: 3, ackTimeout: 10000 }); server: socket.on(\"orders:create\", async (order, cb) => { ... cb({ id }); })",
+      "checklist": [
+        "Enable retries together with ackTimeout on the client",
+        "Acknowledge every retried event on the server",
+        "Make the handler idempotent with a client-generated event id"
+      ],
+      "example": "// client\nconst socket = io({ retries: 3, ackTimeout: 10000 });\nsocket.emit(\"orders:create\", { eventId: uuid(), sku }, (ack) => console.log(ack));\n\n// server\nio.on(\"connection\", (socket) => {\n  socket.on(\"orders:create\", async (payload, cb) => {\n    const order = await createOrderOnce(payload.eventId, payload.sku);\n    cb({ ok: true, id: order.id });\n  });\n});",
+      "source": "https://socket.io/docs/v4/delivery-guarantees",
+      "sources": [
+        "https://socket.io/docs/v4/client-options/",
+        "https://socket.io/docs/v4/emitting-events/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-022",
+      "topic": "delivery-and-acks",
+      "title": "Get server-to-client at-least-once delivery with persisted events and an auth offset",
+      "severity": "should",
+      "when": "Server events must survive a client disconnection",
+      "guidance": "Assign every event a unique id, persist it, broadcast it, and keep the last processed id on the client. On reconnection the client sends it back in the auth payload so the server can replay the gap: read socket.handshake.auth.offset in the connection handler and emit everything with a greater id. This is application-level logic — Socket.IO only provides ordering and the handshake channel. Combined with connection state recovery it also covers the packets missed during short disconnections.",
+      "avoid": "In-memory replay queues on a single node, which lose events on restart and miss events from other nodes",
+      "prefer": "Persist events with a monotonic id per room, keep socket.auth.offset on the client, replay from socket.handshake.auth.offset on connect",
+      "checklist": [
+        "Persist each room event with a unique, ordered id",
+        "Update socket.auth.offset on the client after handling each event",
+        "Replay missed events from socket.handshake.auth.offset in the connection handler",
+        "Query the store by room and id so the replay works across nodes"
+      ],
+      "example": "// client\nconst socket = io({ auth: { offset: undefined } });\nsocket.on(\"my-event\", ({ id, data }) => {\n  handle(data);\n  socket.auth.offset = id;\n});\n\n// server\nio.on(\"connection\", async (socket) => {\n  const offset = socket.handshake.auth.offset;\n  if (offset) {\n    for (const event of await db.events.after(offset, socket.data.rooms)) {\n      socket.emit(\"my-event\", event);\n    }\n  }\n});",
+      "source": "https://socket.io/docs/v4/delivery-guarantees",
+      "sources": [
+        "https://socket.io/docs/v4/client-options/",
+        "https://socket.io/docs/v4/server-socket-instance/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-023",
+      "topic": "delivery-and-acks",
+      "title": "Use timeout() with acknowledgement callbacks, and emitWithAck for promises",
+      "severity": "should",
+      "when": "Waiting for one or many clients to acknowledge an event",
+      "guidance": "socket.emit(event, payload, cb) registers an acknowledgement callback. Adding socket.timeout(5000) injects an error argument: cb(err) receives Error(\"operation has timed out\") when the client does not answer, so the callback signature becomes (err, ...args). socket.emitWithAck(event, ...args) returns a promise; with timeout() it rejects with that error. Broadcasts acknowledge differently: io.timeout(1000).emit(event, (err, responses) => ...) yields one response per client and an error when some clients did not answer, and there is no acknowledgement at all for a broadcast without a timeout.",
+      "avoid": "io.emit(event, payload, cb) without timeout(), or expecting a single value from a broadcast ack callback",
+      "prefer": "await socket.timeout(5000).emitWithAck(\"event\", payload) for request/response paths, io.timeout(1000).emit(event, (err, responses) => ...) for fan-out",
+      "checklist": [
+        "Always pair an ack callback with timeout(ms) when you expect an answer",
+        "Expect (err, value) from socket acks and (err, responses) from broadcast acks",
+        "Handle the Error(\"operation has timed out\") case explicitly",
+        "Never rely on a broadcast acknowledgement without calling timeout() first"
+      ],
+      "example": "io.on(\"connection\", (socket) => {\n  socket.on(\"ping:request\", async () => {\n    try {\n      const record = await socket.timeout(1000).emitWithAck(\"ping:snapshot\");\n      return record;\n    } catch (e) {\n      // e.message === \"operation has timed out\" when the client is too slow\n    }\n  });\n});\n\nio.timeout(1000).emit(\"config:reload\", (err, responses) => {\n  if (err) logger.warn({ responses }, \"some clients did not acknowledge\");\n});",
+      "source": "https://socket.io/docs/v4/emit-cheatsheet/",
+      "sources": [
+        "https://socket.io/docs/v4/broadcasting-events/",
+        "https://socket.io/docs/v4/server-api/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-024",
+      "topic": "scaling-and-adapters",
+      "title": "Replace the in-memory adapter before running more than one server",
+      "severity": "must",
+      "when": "Running several Socket.IO nodes (cluster, PM2, Kubernetes replicas)",
+      "guidance": "The default adapter keeps rooms in the Node process memory, so a broadcast only reaches the clients of the node that emitted it. Install an adapter package and wire it up: new Server(httpServer, { adapter: createAdapter(pubClient, subClient) }) or io.adapter(createAdapter(pubClient, subClient)). The adapter holds the sids (Map<SocketId, Set<Room>>) and rooms (Map<Room, Set<SocketId>>) maps per namespace per node — read them for inspection only through io.of(\"/\").adapter.rooms, never as shared state between processes.",
+      "avoid": "Emitting from a REST handler served by another node with the default adapter, or mutating adapter.rooms directly",
+      "prefer": "The adapter option (or io.adapter(...)) with createAdapter from the official Redis, Redis Streams, Mongo, Postgres or Cluster adapter package",
+      "checklist": [
+        "Install the adapter package and create the pub/sub clients per node",
+        "Pass the adapter to the Server constructor, not to a later io.emit path",
+        "Remember connection state recovery support depends on the chosen adapter",
+        "Never treat adapter.rooms / adapter.sids as cross-node shared state"
+      ],
+      "example": "import { createClient } from \"redis\";\nimport { createAdapter } from \"@socket.io/redis-adapter\";\n\nconst pubClient = createClient({ url: process.env.REDIS_URL });\nconst subClient = pubClient.duplicate();\nawait Promise.all([pubClient.connect(), subClient.connect()]);\n\nconst io = new Server(httpServer, { adapter: createAdapter(pubClient, subClient) });",
+      "source": "https://socket.io/docs/v4/adapter/",
+      "sources": [
+        "https://socket.io/docs/v4/redis-adapter/",
+        "https://socket.io/docs/v4/rooms/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-025",
+      "topic": "scaling-and-adapters",
+      "title": "Enable sticky sessions at the load balancer, or disable HTTP long-polling",
+      "severity": "must",
+      "when": "Multiple Socket.IO nodes sit behind a load balancer or ingress",
+      "guidance": "HTTP long-polling issues several HTTP requests per session; without session affinity they can land on a different node and the handshake fails (400 with Session ID unknown). Configure sticky sessions at the load balancer (cookie or IP hash: nginx ip_hash, HAProxy/Traefik cookie affinity, Kubernetes Ingress affinity) or let the client use transports: [\"websocket\"], which opens a single connection and needs no affinity. The Redis adapter does not remove this requirement — it routes events, not the initial handshake.",
+      "avoid": "Round-robin load balancing with long-polling enabled, and assuming the adapter fixes the handshake",
+      "prefer": "Sticky sessions in the LB config, or transports: [\"websocket\"] on the client",
+      "checklist": [
+        "Pick session affinity (cookie or IP hash) in the LB configuration",
+        "Verify with two nodes that a polling session always reaches the same node",
+        "If you disable long-polling, test clients in restricted networks"
+      ],
+      "example": "# nginx.conf\nupstream io_nodes {\n  ip_hash;\n  server 127.0.0.1:3000;\n  server 127.0.0.1:3001;\n}\nserver {\n  location /socket.io/ {\n    proxy_set_header Upgrade $http_upgrade;\n    proxy_set_header Connection \"upgrade\";\n    proxy_http_version 1.1;\n    proxy_pass http://io_nodes;\n  }\n}",
+      "exampleLang": "nginx",
+      "source": "https://socket.io/docs/v4/using-multiple-nodes/",
+      "sources": [
+        "https://socket.io/docs/v4/adapter/",
+        "https://socket.io/docs/v4/redis-adapter/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-026",
+      "topic": "scaling-and-adapters",
+      "title": "Use the cluster-wide utility methods to act on sockets from anywhere",
+      "severity": "should",
+      "when": "Forcing sockets into rooms, disconnecting them or querying them from a REST endpoint or another node",
+      "guidance": "Since 4.0 the utility methods are routed through the adapter and reach every node: io.socketsJoin(room), io.socketsLeave(room), io.disconnectSockets(close) and io.fetchSockets(). Combine them with in()/except() to narrow the target set, for example io.in(\"room1\").disconnectSockets(true). disconnectSockets(true) closes the underlying Engine.IO connection and therefore affects the socket in every namespace it joined, while false only leaves the namespace. fetchSockets() returns RemoteSocket objects (id, rooms, data, handshake, emit).",
+      "avoid": "Iterating sockets on one node and calling socket.disconnect() in a loop, or keeping references to sockets across requests",
+      "prefer": "await io.in(\"tenant:42\").fetchSockets() and io.in(\"tenant:42\").disconnectSockets(true)",
+      "checklist": [
+        "Use socketsJoin/socketsLeave instead of looping over sockets",
+        "Prefer disconnectSockets(false) unless the whole connection must be dropped",
+        "Read socket state through fetchSockets() rather than stored references"
+      ],
+      "example": "// revoke access for a tenant from a REST handler\napp.post(\"/tenants/:id/revoke\", async (req, res) => {\n  const room = `tenant:${req.params.id}`;\n  const sockets = await io.in(room).fetchSockets();\n  io.in(room).socketsLeave(room);\n  io.to(room).emit(\"access:revoked\");\n  io.in(room).disconnectSockets(false);\n  res.json({ disconnected: sockets.length });\n});",
+      "source": "https://socket.io/docs/v4/adapter/",
+      "sources": [
+        "https://socket.io/docs/v4/server-api/",
+        "https://socket.io/docs/v4/emit-cheatsheet/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-027",
+      "topic": "scaling-and-adapters",
+      "title": "Broadcast from other processes through the adapter's emitter package",
+      "severity": "should",
+      "when": "A worker, queue consumer or microservice must emit to connected clients",
+      "guidance": "Do not store socket instances to emit from background jobs: they are bound to one process and one connection lifetime. Install the emitter package that matches your adapter and publish instead: emitter.emit(...), emitter.to(\"room1\").emit(...), emitter.of(\"/admin\").to(\"room1\").emit(...), plus the utility methods socketsJoin, socketsLeave, disconnectSockets and serverSideEmit. The emitter is unidirectional: the emitting process does not receive acknowledgements from clients.",
+      "avoid": "Passing socket objects into bull/queue workers, or opening an extra Socket.IO server in the worker just to emit",
+      "prefer": "emitter.to(`user:${id}`).emit(\"notification:created\", payload) from the worker process",
+      "checklist": [
+        "Use the emitter package paired with the adapter in use",
+        "Create one long-lived emitter per process and reuse it",
+        "Keep the same room naming scheme between servers and emitter",
+        "Do not expect acknowledgements from emitter broadcasts"
+      ],
+      "example": "import { Emitter } from \"@socket.io/redis-emitter\";\nimport { createClient } from \"redis\";\n\nconst redis = createClient({ url: process.env.REDIS_URL });\nawait redis.connect();\nconst emitter = new Emitter(redis);\n\nexport async function notifyUser(userId, payload) {\n  emitter.to(`user:${userId}`).emit(\"notification:created\", payload);\n}",
+      "source": "https://socket.io/docs/v4/adapter/",
+      "sources": [
+        "https://socket.io/docs/v4/redis-adapter/",
+        "https://socket.io/docs/v4/emit-cheatsheet/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-028",
+      "topic": "scaling-and-adapters",
+      "title": "Observe room lifecycle through adapter events instead of mutating adapter maps",
+      "severity": "should",
+      "when": "Auditing room membership or building presence features",
+      "guidance": "Each adapter instance emits create-room (room), delete-room (room), join-room (room, id) and leave-room (room, id) since 3.1.0; subscribe with io.of(\"/\").adapter.on(\"join-room\", (room, id) => ...). Use these events — or your own code right after socket.join()/socket.leave() — for presence and audit logs. The rooms and sids maps are not meant to be modified directly, and in a multi-server setup they are per node, so a global presence view must be derived from your own store or from fetchSockets().",
+      "avoid": "Deleting entries from io.of(\"/\").adapter.rooms to remove a socket from a room",
+      "prefer": "io.of(\"/\").adapter.on(\"join-room\", ...) plus socket.join()/socket.leave() for mutations",
+      "checklist": [
+        "Use socket.join()/socket.leave() as the only mutation path",
+        "Listen to adapter events for audit and metrics",
+        "Derive global presence from a shared store or fetchSockets(), not from adapter.rooms"
+      ],
+      "example": "io.of(\"/\").adapter.on(\"join-room\", (room, id) => {\n  if (room.startsWith(\"user:\")) metrics.inc(\"sockets_in_user_rooms\");\n});\nio.of(\"/\").adapter.on(\"leave-room\", (room, id) => {\n  if (room.startsWith(\"user:\")) audit.record(\"leave\", { room, id });\n});",
+      "source": "https://socket.io/docs/v4/rooms/",
+      "sources": ["https://socket.io/docs/v4/adapter/"]
+    },
+    {
+      "id": "SOCKETIO-BP-029",
+      "topic": "reconnection-and-recovery",
+      "title": "Enable connection state recovery explicitly with a bounded maxDisconnectionDuration",
+      "severity": "should",
+      "when": "Clients should keep their id, rooms and data across short disconnections",
+      "guidance": "Connection state recovery is opt-in: pass connectionStateRecovery: { maxDisconnectionDuration: 2 * 60 * 1000 } to the Server constructor. On an unexpected disconnection the server stores the socket id, its rooms and socket.data, together with the missed packets, for at most maxDisconnectionDuration. Use a sensible window — the docs warn against Infinity — and remember the feature is backed by the SessionAwareAdapter, so the Redis (Pub/Sub) adapter does not support it while Redis Streams and MongoDB adapters do.",
+      "avoid": "connectionStateRecovery: { maxDisconnectionDuration: Infinity } — unbounded memory, and it is not silently enabled by default",
+      "prefer": "connectionStateRecovery: { maxDisconnectionDuration: 120000, skipMiddlewares: false } on a server that does not use the Redis Pub/Sub adapter",
+      "checklist": [
+        "Enable connectionStateRecovery explicitly on the Server",
+        "Choose maxDisconnectionDuration from your reconnect statistics",
+        "Verify the adapter in use supports it",
+        "Persist the data you rely on anyway — recovery is a cache, not storage"
+      ],
+      "example": "const io = new Server(httpServer, {\n  connectionStateRecovery: {\n    maxDisconnectionDuration: 2 * 60 * 1000,\n    skipMiddlewares: false,\n  },\n});",
+      "source": "https://socket.io/docs/v4/connection-state-recovery",
+      "sources": [
+        "https://socket.io/docs/v4/redis-streams-adapter/",
+        "https://socket.io/docs/v4/mongo-adapter/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-030",
+      "topic": "reconnection-and-recovery",
+      "title": "Check socket.recovered on both sides and always keep a resync path",
+      "severity": "must",
+      "when": "Relying on connection state recovery after a disconnection",
+      "guidance": "Recovery will not always be successful. On the server, socket.recovered tells you whether the id, rooms and data were restored for a reconnecting client; on the client, socket.recovered tells you whether the missed events were replayed. The server must have emitted at least one event for the offset to be initialized. Treat a recovered connection as a fast path and implement a fallback that reloads state from your own store when socket.recovered is false.",
+      "avoid": "Assuming a reconnecting client always resumes its session, or skipping the state reload when socket.recovered is false",
+      "prefer": "if (socket.recovered) { /* fast path */ } else { /* reload state from the database */ }",
+      "checklist": [
+        "Branch on socket.recovered on the server and on the client",
+        "Implement the non-recovered path as a full resync",
+        "Emit at least one event if you need the recovery offset to be initialized"
+      ],
+      "example": "// server\nio.on(\"connection\", async (socket) => {\n  if (socket.recovered) {\n    return; // id, rooms and data were restored\n  }\n  socket.emit(\"session:state\", await loadState(socket.data.userId));\n});\n\n// client\nsocket.on(\"connect\", () => {\n  if (!socket.recovered) socket.emit(\"session:resync\");\n});",
+      "source": "https://socket.io/docs/v4/connection-state-recovery",
+      "sources": [
+        "https://socket.io/docs/v4/server-socket-instance/",
+        "https://socket.io/docs/v4/client-offline-behavior/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-031",
+      "topic": "reconnection-and-recovery",
+      "title": "Set skipMiddlewares: false when recovered sessions must be re-authorized",
+      "severity": "must",
+      "when": "Authentication or authorization runs in io.use() and connection state recovery is enabled",
+      "guidance": "The server default merge fills skipMiddlewares: true for connectionStateRecovery (even though some documentation snippets show false), so after a successful recovery the io.use() middlewares are skipped and the stored socket.data is reused as-is. A user blocked or revoked during the disconnection window would reconnect without passing your checks. Pass skipMiddlewares: false explicitly when authorization must always run, and accept the extra cost of the middleware once per recovered connection.",
+      "avoid": "Leaving skipMiddlewares at the merged default true while relying on middleware for blocks, bans or revocations",
+      "prefer": "connectionStateRecovery: { maxDisconnectionDuration: 120000, skipMiddlewares: false }",
+      "checklist": [
+        "Decide whether re-authorization on recovery is a security requirement",
+        "Pass skipMiddlewares: false explicitly to re-run io.use() middlewares",
+        "Keep middleware cheap because it runs again on every recovery"
+      ],
+      "example": "const io = new Server(httpServer, {\n  connectionStateRecovery: {\n    maxDisconnectionDuration: 2 * 60 * 1000,\n    skipMiddlewares: false,\n  },\n});",
+      "source": "https://socket.io/docs/v4/connection-state-recovery",
+      "sources": [
+        "https://github.com/socketio/socket.io/blob/c239eb5d8945cee40a696a26e4aca00016f9565f/packages/socket.io/lib/index.ts#L329-L336",
+        "https://socket.io/docs/v4/server-options/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-032",
+      "topic": "reconnection-and-recovery",
+      "title": "Keep reconnection enabled and avoid manual disconnects on recoverable flows",
+      "severity": "should",
+      "when": "Designing disconnect and reconnect handling on the client",
+      "guidance": "Only unexpected disconnections are recoverable: a server-side socket.disconnect() (reason \"server namespace disconnect\") or a client-side socket.disconnect() (reason \"client namespace disconnect\") is not stored, so it cannot be recovered. Keep the client reconnection options near their defaults — reconnection is enabled by default, reconnectionDelay 1000 ms, reconnectionDelayMax 5000 ms, randomizationFactor 0.5 — and tune them for your infrastructure instead of disabling reconnection.",
+      "avoid": "Calling socket.disconnect() from the server during a deploy while expecting clients to resume their session",
+      "prefer": "Let the transport drop (or use disconnectSockets(false)) when the session should stay recoverable; tune reconnectionDelay / reconnectionDelayMax",
+      "checklist": [
+        "Do not call socket.disconnect() on the server if the session must survive",
+        "Keep client reconnection enabled and tune the delay options",
+        "Distinguish recoverable disconnects (transport close, ping timeout) from deliberate ones"
+      ],
+      "example": "// client\nconst socket = io({\n  reconnection: true,\n  reconnectionDelay: 1000,\n  reconnectionDelayMax: 5000,\n  randomizationFactor: 0.5,\n});\n\n// server: leave the namespace instead of killing the connection\nio.in(`tenant:${tenantId}`).disconnectSockets(false);",
+      "source": "https://socket.io/docs/v4/server-socket-instance/",
+      "sources": [
+        "https://socket.io/docs/v4/connection-state-recovery",
+        "https://socket.io/docs/v4/client-options/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-033",
+      "topic": "error-handling",
+      "title": "Surface middleware rejections on the client as connect_error",
+      "severity": "must",
+      "when": "The client must react to failed authentication or authorization",
+      "guidance": "When a middleware calls next(err) the connection is refused and the client receives a connect_error event whose argument is the serialized error: err.message is the message you passed and err.data is whatever you attached to the Error object on the server. Handle connect_error explicitly to stop retry loops on permanent failures (expired token) and to refresh credentials on transient ones; otherwise the client simply keeps reconnecting.",
+      "avoid": "next(new Error(\"not authorized\")) without any client-side connect_error handler",
+      "prefer": "server: err.data = { code: \"INVALID_TOKEN\" }; next(err) — client: socket.on(\"connect_error\", (err) => ...)",
+      "checklist": [
+        "Attach a machine-readable code to err.data on the server",
+        "Handle connect_error on the client before the first connection",
+        "Stop reconnecting when the error is permanent (socket.disconnect() on the client)"
+      ],
+      "example": "// server\nio.use((socket, next) => {\n  const err = new Error(\"not authorized\");\n  err.data = { code: \"TOKEN_EXPIRED\" };\n  next(err);\n});\n\n// client\nsocket.on(\"connect_error\", (err) => {\n  if (err.data?.code === \"TOKEN_EXPIRED\") {\n    refreshToken().then(() => socket.connect());\n  } else {\n    socket.disconnect();\n  }\n});",
+      "source": "https://socket.io/docs/v4/middlewares/",
+      "sources": [
+        "https://socket.io/docs/v4/client-socket-instance/",
+        "https://socket.io/docs/v4/client-options/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-034",
+      "topic": "error-handling",
+      "title": "Branch on the disconnect reason instead of treating every close the same",
+      "severity": "should",
+      "when": "Cleaning up presence, locks or subscriptions when a socket disconnects",
+      "guidance": "The disconnect and disconnecting events receive a reason: \"server namespace disconnect\" (socket.disconnect() called on the server), \"client namespace disconnect\" (client called socket.disconnect()), \"server shutting down\" (server closed), \"ping timeout\", \"transport close\", \"transport error\", \"parse error\", \"forced close\" and \"forced server close\" (the client did not join a namespace within connectTimeout). Use reason to separate intentional logouts from network drops and to decide whether a session should be recoverable.",
+      "avoid": "Assuming every disconnect is a network drop, or deleting durable state on a transient transport close",
+      "prefer": "socket.on(\"disconnect\", (reason) => metrics.inc(`disconnect.${reason}`)) plus a switch on the reasons that matter to you",
+      "checklist": [
+        "Log or measure the disconnect reason",
+        "Do room/user cleanup in disconnecting when socket.rooms is still populated",
+        "Treat transport close and ping timeout as transient (recoverable)",
+        "Treat server/client namespace disconnect as deliberate"
+      ],
+      "example": "io.on(\"connection\", (socket) => {\n  socket.on(\"disconnect\", (reason) => {\n    if (reason === \"transport close\" || reason === \"ping timeout\") {\n      schedulePresenceExpiry(socket.data.userId, 30_000);\n    } else {\n      markOffline(socket.data.userId);\n    }\n  });\n});",
+      "source": "https://socket.io/docs/v4/server-socket-instance/",
+      "sources": ["https://socket.io/docs/v4/rooms/"]
+    },
+    {
+      "id": "SOCKETIO-BP-035",
+      "topic": "error-handling",
+      "title": "Handle per-packet rejections with socket.use() and a socket error listener",
+      "severity": "should",
+      "when": "Guarding individual events with a socket middleware",
+      "guidance": "socket.use(([event, ...args], next) => ...) runs for every incoming packet on a connected socket. Calling next(new Error(...)) drops the packet and emits an \"error\" event on that socket, so the client never receives a response; calling neither next nor next(err) silently ignores the packet — no handler, no error, no acknowledgement. Always register socket.on(\"error\", ...) next to the middleware and decide whether to disconnect the client.",
+      "avoid": "next(new Error(\"unauthorized\")) with no socket error listener, or a middleware path that forgets to call next()",
+      "prefer": "socket.use in the connection handler plus socket.on(\"error\", (err) => socket.disconnect()) for fatal violations",
+      "checklist": [
+        "Call next() for allowed packets and next(err) for rejected ones",
+        "Register socket.on(\"error\") in the same connection handler",
+        "Prefer authorizing in the event handler when the client needs an explicit rejection ack"
+      ],
+      "example": "io.on(\"connection\", (socket) => {\n  socket.use(([event, ...args], next) => {\n    if (!isAllowed(socket.data.userId, event)) {\n      return next(new Error(\"unauthorized event\"));\n    }\n    next();\n  });\n\n  socket.on(\"error\", (err) => {\n    logger.warn({ userId: socket.data.userId, err: err.message }, \"socket packet rejected\");\n  });\n});",
+      "source": "https://socket.io/docs/v4/server-socket-instance/",
+      "sources": ["https://socket.io/docs/v4/middlewares/"]
+    },
+    {
+      "id": "SOCKETIO-BP-036",
+      "topic": "error-handling",
+      "title": "Drain with io.close() at shutdown and stop accepting connections first",
+      "severity": "should",
+      "when": "Gracefully terminating the Node process or a deployment pod",
+      "guidance": "io.close() disconnects every connected socket with reason \"server shutting down\", closes the namespace adapters, the Engine.IO server and the attached httpServer. Because the sockets are closed immediately, notify or flush anything important before calling it (for example emit a maintenance event and wait for acknowledgements). Stop the HTTP listener from accepting new connections first, then close, then exit.",
+      "avoid": "process.exit(0) without closing Socket.IO, or calling io.close() before notifying clients about the restart",
+      "prefer": "await io.close() after an explicit notification/ack round and httpServer.close()",
+      "checklist": [
+        "Notify clients and wait for the acknowledgement before closing",
+        "Call await io.close() during graceful shutdown (SIGTERM)",
+        "Close external resources (adapter clients, database pools) after io.close()"
+      ],
+      "example": "process.on(\"SIGTERM\", async () => {\n  await io.timeout(2000).emitWithAck(\"server:maintenance\").catch(() => {});\n  httpServer.close();\n  await io.close();\n  await Promise.all([pubClient.quit(), subClient.quit()]);\n  process.exit(0);\n});",
+      "source": "https://socket.io/docs/v4/server-api/",
+      "sources": [
+        "https://socket.io/docs/v4/server-instance/",
+        "https://socket.io/docs/v4/adapter/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-037",
+      "topic": "error-handling",
+      "title": "Rewrite v2/v3 API shapes before upgrading to Socket.IO 4.x",
+      "severity": "must",
+      "when": "Migrating a codebase from Socket.IO 2.x or 3.x to 4.x",
+      "guidance": "Removed or changed in the 3.0/4.0 waves: io.origins() becomes the cors option; io.set(key, value) is gone (pass constructor options); io.clients(cb) and namespace.clients(cb) become allSockets(): Promise<Set<SocketId>> or fetchSockets(); namespace.connected becomes namespace.sockets (Map<SocketId, Socket>); socket.binary(false) and the v2 socket.set()/socket.get() store are gone (use socket.data); socket.rooms is a Set<Room>; room names are no longer coerced to strings; io.to() and friends are immutable in 4.0. socket.use(), socket.connected and socket.disconnected still exist and must not be replaced.",
+      "avoid": "Search-and-replace upgrades that keep io.origins(...), io.set(...) or socket.binary(...) in the code path",
+      "prefer": "A migration checklist per API: cors option, constructor options, allSockets()/fetchSockets(), sockets Map, socket.data, Set<Room>",
+      "checklist": [
+        "Replace io.origins() with the cors server option",
+        "Replace io.set() with constructor options",
+        "Replace clients(cb) with allSockets() or fetchSockets()",
+        "Replace namespace.connected with namespace.sockets (a Map)",
+        "Remove socket.binary()/socket.set()/socket.get() in favour of socket.data"
+      ],
+      "example": "// v2 (removed)\nio.origins(\"https://example.com:*\");\nio.set(\"transports\", [\"websocket\"]);\nio.clients((err, ids) => {});\n\n// v4\nconst io = new Server(httpServer, {\n  cors: { origin: [\"https://example.com\"] },\n  transports: [\"websocket\"],\n});\nconst ids = await io.allSockets();          // Set<SocketId>\nconst sockets = await io.fetchSockets();    // RemoteSocket[]",
+      "source": "https://socket.io/docs/v4/migrating-from-2-x-to-3-0/",
+      "sources": [
+        "https://socket.io/docs/v4/migrating-from-3-x-to-4-0/",
+        "https://socket.io/docs/v4/server-api/"
+      ]
+    },
+    {
+      "id": "SOCKETIO-BP-038",
+      "topic": "error-handling",
+      "title": "Turn on the debug scopes and export client counts for incident triage",
+      "severity": "info",
+      "when": "Debugging handshake, namespace or transport problems in an environment",
+      "guidance": "Socket.IO uses the debug package: enable DEBUG=socket.io:client*,socket.io* for the server-side scopes (and DEBUG=engine,socket.io* to include Engine.IO) or localStorage.debug in the browser to see packet-level traces of the handshake, namespace join and upgrades. For dashboards, export io.engine.clientsCount and your own per-room gauges derived from adapter events; avoid walking adapter.rooms from hot paths.",
+      "avoid": "Adding console.log everywhere inside handlers, or enabling DEBUG=* in production without rate limits",
+      "prefer": "DEBUG=socket.io* in staging, plus io.engine.clientsCount and adapter events in your metrics pipeline",
+      "checklist": [
+        "Enable DEBUG=socket.io* (and engine) for the failing process only",
+        "Expose io.engine.clientsCount on the metrics endpoint",
+        "Track room-level gauges from adapter join-room/leave-room events"
+      ],
+      "example": "# terminal\nDEBUG=socket.io:client*,socket.io* node server.js\n\n# express health/metrics route\napp.get(\"/metrics\", (req, res) => {\n  res.json({ clients: io.engine.clientsCount, rooms: roomGauge.value() });\n});",
+      "exampleLang": "bash",
+      "source": "https://socket.io/docs/v4/logging-and-debugging/",
+      "sources": [
+        "https://socket.io/docs/v4/adapter/",
+        "https://socket.io/docs/v4/server-options/"
+      ]
+    }
+  ]
+}
