@@ -16,10 +16,14 @@
       "feature": "controllerRenderProp",
       "kind": "jsx",
       "from": "react-hook-form",
-      "names": ["Controller"],
+      "names": [
+        "Controller"
+      ],
       "checks": [
         {
-          "fields": ["render"],
+          "fields": [
+            "render"
+          ],
           "expect": "function",
           "rule": {
             "id": "RHF-001",
@@ -35,10 +39,14 @@
       "feature": "useControllerProps",
       "kind": "call",
       "from": "react-hook-form",
-      "names": ["useController"],
+      "names": [
+        "useController"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "RHF-002",
           "advisory": true,
@@ -52,10 +60,14 @@
       "feature": "useFieldArrayProps",
       "kind": "call",
       "from": "react-hook-form",
-      "names": ["useFieldArray"],
+      "names": [
+        "useFieldArray"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "RHF-003",
           "advisory": true,
@@ -64,6 +76,252 @@
           "fix": "Pass { name } and either control or a surrounding FormProvider."
         }
       }
+    },
+    {
+      "feature": "useFormModeOption",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useForm",
+        "default.useForm"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "mode"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "onSubmit",
+            "onBlur",
+            "onChange",
+            "onTouched",
+            "all"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "RHF-005",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/form.ts#L51-L53",
+            "requirement": "useForm({ mode }) must be one of the five keys of VALIDATION_MODE: 'onSubmit' (default), 'onBlur', 'onChange', 'onTouched' or 'all'. Any other string is outside FormMode; the validation flags derived from it never match, so validation silently happens only on submit.",
+            "fix": "Use mode: 'onSubmit' | 'onBlur' | 'onChange' | 'onTouched' | 'all' and keep the value as a literal or a typed Mode constant."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useFormReValidateModeOption",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useForm",
+        "default.useForm"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "reValidateMode"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "onChange",
+            "onBlur",
+            "onSubmit"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "RHF-006",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/form.ts#L123-L123",
+            "requirement": "useForm({ reValidateMode }) is typed Exclude<Mode, 'onTouched' | 'all'>, so only 'onChange' (default), 'onBlur' and 'onSubmit' are valid re-validation triggers after a failed submit.",
+            "fix": "Set reValidateMode to 'onChange', 'onBlur' or 'onSubmit'."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useFormCriteriaModeOption",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useForm",
+        "default.useForm"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "criteriaMode"
+          ],
+          "expect": "oneOf",
+          "values": [
+            "firstError",
+            "all"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "RHF-007",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/form.ts#L63-L63",
+            "requirement": "useForm({ criteriaMode }) is CriteriaMode = 'firstError' | 'all'; any other value disables the error collection logic that decides whether only the first or every failing rule per field is reported.",
+            "fix": "Use criteriaMode: 'firstError' (default) or 'all' when every failing rule should be listed in errors[name].types."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useFormUnknownOptions",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useForm",
+        "default.useForm"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "mode",
+            "disabled",
+            "reValidateMode",
+            "defaultValues",
+            "values",
+            "errors",
+            "resetOptions",
+            "resolver",
+            "context",
+            "shouldFocusError",
+            "shouldUnregister",
+            "shouldUseNativeValidation",
+            "progressive",
+            "criteriaMode",
+            "delayError",
+            "formControl",
+            "validate"
+          ],
+          "expect": "allowedKeys",
+          "rule": {
+            "id": "RHF-008",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/form.ts#L116-L140",
+            "requirement": "useForm(options) only reads the UseFormProps keys; an unknown option such as defaultNames, resolverOptions or shouldValidate is ignored at runtime, so the intended behaviour never takes effect.",
+            "fix": "Use a documented UseFormProps key: mode, disabled, reValidateMode, defaultValues, values, errors, resetOptions, resolver, context, shouldFocusError, shouldUnregister, shouldUseNativeValidation, progressive, criteriaMode, delayError, formControl or validate."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useFormBooleanOptions",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useForm",
+        "default.useForm"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "disabled",
+            "shouldFocusError",
+            "shouldUnregister",
+            "shouldUseNativeValidation",
+            "progressive"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "RHF-009",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/form.ts#L130-L133",
+            "requirement": "disabled, shouldFocusError, shouldUnregister, shouldUseNativeValidation and progressive are boolean options of UseFormProps; a truthy non-boolean literal such as the string 'false' is read as true by the option logic.",
+            "fix": "Pass real booleans: shouldFocusError: false, shouldUnregister: true, shouldUseNativeValidation: false, progressive: false, disabled: false."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "controllerNameProp",
+      "kind": "jsx",
+      "from": "react-hook-form",
+      "names": [
+        "Controller"
+      ],
+      "checks": [
+        {
+          "fields": [
+            "name"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "RHF-010",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/controller.ts#L82-L96",
+            "requirement": "<Controller> requires a name prop that identifies the field; useController reads props.name to register, watch and validate the field, so a missing name registers nothing and its errors can never be displayed.",
+            "fix": "Pass name=\"email\" (or a typed FieldPath) alongside control and render, for example <Controller name=\"email\" control={control} render={({ field }) => <input {...field} />} />."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useFieldArrayNameProp",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useFieldArray",
+        "default.useFieldArray"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "name"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "RHF-011",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/fieldArray.ts#L6-L17",
+            "requirement": "useFieldArray({ name, control? }) requires name (FieldArrayPath) to locate the array in the form values; without it control._getFieldArray(undefined) cannot read or update the field array.",
+            "fix": "Pass the array path: useFieldArray({ control, name: 'items' }) or useFieldArray({ name: 'items' }) inside a FormProvider."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useControllerNameProp",
+      "kind": "call",
+      "from": "react-hook-form",
+      "names": [
+        "useController",
+        "default.useController"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "name"
+          ],
+          "expect": "nonEmptyString",
+          "rule": {
+            "id": "RHF-012",
+            "evidenceVersion": "7.94.0",
+            "advisory": true,
+            "source": "https://github.com/react-hook-form/react-hook-form/blob/236477d0660dc03c99f8f194a0c3399dce7fe229/src/types/controller.ts#L35-L40",
+            "requirement": "useController({ name, control?, rules?, defaultValue? }) requires name (FieldPath) because the hook registers, watches and validates the field by that path; a missing name registers nothing and its fieldState stays empty.",
+            "fix": "Pass name: useController({ name: 'email', control }) or useController({ name: 'email' }) inside a FormProvider."
+          }
+        }
+      ]
     }
   ],
   "manifest": {
@@ -83,5 +341,651 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "RHF-BP-001",
+      "topic": "core",
+      "title": "Create one useForm per form and drive the form through handleSubmit",
+      "appliesTo": "useForm, form, handleSubmit",
+      "severity": "must",
+      "when": "Building a form component",
+      "guidance": "useForm() returns the form methods bound to one form instance: destructure the methods you need (register, handleSubmit, formState, control, reset, setError, getValues, watch) and pass handleSubmit to the native <form onSubmit>. handleSubmit validates every registered field first, calls your success handler with the typed data when valid and your invalid handler otherwise, and tracks isSubmitting for the duration of an async success handler. Never call the success handler directly from a button click, and never create a second useForm for the same DOM form.",
+      "avoid": "<form onSubmit={submit}> where submit calls onSubmit(data) without handleSubmit validation",
+      "prefer": "<form onSubmit={handleSubmit(onValid, onInvalid)}> with a single useForm()",
+      "checklist": [
+        "Exactly one useForm() per form instance",
+        "handleSubmit wraps the submit handler on the <form>",
+        "onInvalid handler is provided when the user needs feedback",
+        "Async submit handlers return a promise so isSubmitting is accurate"
+      ],
+      "example": "const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>()\n\nconst onSubmit: SubmitHandler<FormValues> = async (data) => { await api.save(data) }\n\n<form onSubmit={handleSubmit(onSubmit)}>\n  <input {...register('email', { required: true })} />\n  {errors.email && <p>{errors.email.message}</p>}\n  <button disabled={isSubmitting}>Save</button>\n</form>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/handlesubmit.md",
+        "https://react-hook-form.com/get-started.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-002",
+      "topic": "core",
+      "title": "Supply defaultValues to useForm instead of copying state into inputs",
+      "appliesTo": "useForm defaultValues / editing flows",
+      "severity": "must",
+      "when": "Initialising a create or edit form",
+      "guidance": "defaultValues gives the form its initial values and is what reset() restores to (reset with no arguments reverts to the defaults passed to useForm). Pass a complete shape for the fields you edit; React Hook Form caches the defaults and compares against them to compute isDirty and dirtyFields. For data loaded asynchronously, either pass an async defaultValues function (supported in v7) or call reset(serverData) after loading, and keep defaultValues stable across renders (defined outside the component or memoised) so isDirty does not flip.",
+      "avoid": "value={editing.email} + onChange setEditing(...) for every field in an edit form",
+      "prefer": "useForm<FormValues>({ defaultValues: { email: '', name: '' } }) or useForm({ defaultValues: load })",
+      "checklist": [
+        "defaultValues covers every field the form edits",
+        "defaultValues is not recreated with new values on every render",
+        "Async data is loaded through reset or an async defaultValues function",
+        "isDirty reflects differences from defaultValues"
+      ],
+      "example": "const { register } = useForm<FormValues>({\n  defaultValues: { email: '', name: '' },\n})\n\n// or async\nconst { reset } = useForm<FormValues>()\nuseEffect(() => { fetchUser(id).then((user) => reset(user)) }, [id, reset])",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/editing-saved-data.md",
+        "https://react-hook-form.com/docs/useform/reset.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-003",
+      "topic": "core",
+      "title": "Prefer uncontrolled inputs registered with register and use Controller only for controlled components",
+      "appliesTo": "register vs Controller",
+      "severity": "must",
+      "when": "Wiring an input to the form",
+      "guidance": "React Hook Form is built around uncontrolled inputs: spread {...register('email')} onto a native <input>, <select> or <textarea> and the DOM keeps the value while the library tracks validation and form state. Reserve <Controller> or useController for components that own their value through props (third-party pickers, masked inputs, React Native) or HTML inputs whose value you must watch for derived UI. Do not mirror every field in useState: it re-renders the form on each keystroke and defeats the subscription model.",
+      "avoid": "const [value, setValue] = useState(''); <input value={value} onChange={(e) => setValue(e.target.value)} /> plus register",
+      "prefer": "Native inputs: {...register('email')}; controlled libraries: <Controller name=\"picker\" control={control} render={...} />",
+      "checklist": [
+        "Native inputs use {...register('name')}",
+        "Controller/useController only wraps controlled components",
+        "No parallel useState mirrors for registered fields",
+        "Uncontrolled inputs have no value prop"
+      ],
+      "example": "<input {...register('email')} />\n\n<Controller\n  name=\"color\"\n  control={control}\n  render={({ field }) => <ColorPicker {...field} />}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/advanced-usage/controlled-and-uncontrolled.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/register.md",
+        "https://react-hook-form.com/docs/usecontroller/controller.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-004",
+      "topic": "core",
+      "title": "Register and unregister fields deliberately with shouldUnregister semantics in mind",
+      "appliesTo": "register/unregister and conditional fields",
+      "severity": "should",
+      "when": "Fields are mounted and unmounted by conditional rendering or multi-step forms",
+      "guidance": "Registered inputs keep their value in the form state even if the DOM node is removed; by default React Hook Form keeps values for unmounted fields (shouldUnregister: false for native inputs), while Controller fields with shouldUnregister default to unregistering when unmounted. Set shouldUnregister globally or per field to decide whether hidden fields keep their values, and use unregister('field') explicitly after removing a field from the form. For conditional fields prefer keeping the input mounted and hidden, or re-register with keepValue when remounting.",
+      "avoid": "Conditional {show && <input {...register('nickname')} />} while expecting the value to disappear without unregister or shouldUnregister",
+      "prefer": "useForm({ shouldUnregister: true }) or unregister('nickname') when a field is removed",
+      "checklist": [
+        "Unmounted fields have an explicit value-preservation policy",
+        "unregister is called when a field is permanently removed",
+        "Multi-step forms keep registered values across steps",
+        "Conditional fields are re-registered with the right default when remounted"
+      ],
+      "example": "const { register, unregister } = useForm<FormValues>({ shouldUnregister: true })\n\nuseEffect(() => {\n  if (!showNickname) unregister('nickname')\n}, [showNickname, unregister])",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/advanced-usage/conditional-fields.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/unregister.md",
+        "https://react-hook-form.com/docs/useform/register.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-005",
+      "topic": "core",
+      "title": "Keep form state in React Hook Form, not in a parallel state machine",
+      "appliesTo": "Form architecture",
+      "severity": "should",
+      "when": "Adding derived UI or submission state to a form",
+      "guidance": "React Hook Form already tracks values, errors, touched, dirty and submitting flags. Derive UI from formState (isDirty, isValid, isSubmitting, touchedFields, dirtyFields) and from watch/useWatch for rendering dependent inputs. Keeping a second copy of the same state in useState or a reducer creates two sources of truth that drift after reset, setValue or server errors; use the library's own methods (setValue, setError, resetField, trigger) to mutate form state instead.",
+      "avoid": "useState copies of every field plus a custom errors object updated in onChange",
+      "prefer": "Read formState flags and use setValue/setError/resetField to mutate form state",
+      "checklist": [
+        "Field values exist once, inside the form",
+        "Derived UI reads formState or useWatch",
+        "Mutations go through setValue/setError/reset",
+        "No reducer duplicates the form model"
+      ],
+      "example": "const { formState: { isDirty, isSubmitting } } = useForm<FormValues>({ defaultValues })\nconst name = useWatch({ control, name: 'name' })\n\n<p>{name}</p>\n<button disabled={!isDirty || isSubmitting}>Save</button>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/get-started.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/formstate.md",
+        "https://react-hook-form.com/advanced-usage/isolating-subscriptions.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-006",
+      "topic": "registration-and-controller",
+      "title": "Pass validation rules at registration time and keep names as typed field paths",
+      "appliesTo": "register(name, options)",
+      "severity": "must",
+      "when": "Registering a native input",
+      "guidance": "register('email', { required: 'Email is required', pattern: /.../, minLength: 3, validate }) attaches validation rules to the field and returns props (name, ref, onChange, onBlur) to spread onto the element. Declare required, pattern, min, max, minLength, maxLength, validate and valueAsNumber/valueAsDate in the options object; use a typed field name (Path<FormValues>) so nested names like 'address.city' stay type-checked. Rules are per-field and independent from a schema resolver.",
+      "avoid": "Registering without rules and validating manually inside handleSubmit",
+      "prefer": "register('age', { valueAsNumber: true, min: { value: 18, message: 'Must be 18+' } })",
+      "checklist": [
+        "Validation rules live in register options or a resolver, not both duplicated",
+        "Messages are user-facing strings (or come from the schema)",
+        "valueAsNumber/valueAsDate used when the field should not be a string",
+        "Field names are typed paths of the form value type"
+      ],
+      "example": "<input\n  {...register('age', {\n    valueAsNumber: true,\n    min: { value: 18, message: 'You must be at least 18' },\n    required: 'Age is required',\n  })}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/register.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/formstate.md",
+        "https://react-hook-form.com/get-started.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-007",
+      "topic": "registration-and-controller",
+      "title": "Use Controller's render prop with field, fieldState and formState slices",
+      "appliesTo": "<Controller> in JSX/TSX",
+      "severity": "must",
+      "when": "Wrapping a controlled component",
+      "guidance": "The render prop of <Controller> receives { field, fieldState, formState }: spread field (value, onChange, onBlur, name, ref) into the controlled component, read fieldState.error for the field-level error message, and use formState only for the flags you need (the controller re-renders only when its own props change). Controller requires name, control (or a surrounding FormProvider) and render; the render prop must return a React element. Use rules or a resolver for validation, and defaultValue for the initial value of that field.",
+      "avoid": "<Controller name=\"x\" render={() => <input />} /> ignoring field props so the input is never connected to the form",
+      "prefer": "<Controller name=\"x\" control={control} render={({ field, fieldState }) => <MaskedInput {...field} error={fieldState.error} />} />",
+      "checklist": [
+        "field is spread into the wrapped component",
+        "fieldState.error renders the message for that field",
+        "name and control (or FormProvider) are always provided",
+        "render returns a React element"
+      ],
+      "example": "<Controller\n  name=\"phone\"\n  control={control}\n  rules={{ required: 'Phone is required' }}\n  render={({ field, fieldState }) => (\n    <MaskedInput {...field} placeholder=\"+1...\" aria-invalid={!!fieldState.error} />\n  )}\n/>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/usecontroller/controller.md",
+      "sources": [
+        "https://react-hook-form.com/docs/usecontroller.md",
+        "https://react-hook-form.com/advanced-usage/controlled-and-uncontrolled.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-008",
+      "topic": "registration-and-controller",
+      "title": "Build custom controlled inputs with useController and forward the returned props",
+      "appliesTo": "useController",
+      "severity": "should",
+      "when": "A reusable input component should stay form-aware",
+      "guidance": "useController({ name, control, rules, defaultValue, disabled }) returns the same field/fieldState/metadata contract as Controller without the JSX wrapper, so reusable input components can call it internally. It requires name and either control or an enclosing FormProvider. The field object already tracks focus and ref; spread it onto the input, use fieldState.invalid/error for styling and accessibility, and avoid copying field.value into local state.",
+      "avoid": "A custom input that accepts value/onChange props and duplicates the wiring instead of using useController",
+      "prefer": "const { field, fieldState } = useController({ name, control }); <input {...field} aria-invalid={fieldState.invalid} />",
+      "checklist": [
+        "useController is passed name plus control or used under FormProvider",
+        "field props are spread onto the input",
+        "fieldState drives aria-invalid and error text",
+        "No local state mirrors field.value"
+      ],
+      "example": "export function TextField({ name, control }: { name: FieldPath<FormValues>; control: Control<FormValues> }) {\n  const { field, fieldState } = useController({ name, control })\n  return (\n    <>\n      <input {...field} aria-invalid={fieldState.invalid} />\n      {fieldState.error && <span role=\"alert\">{fieldState.error.message}</span>}\n    </>\n  )\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/usecontroller.md",
+      "sources": [
+        "https://react-hook-form.com/docs/usecontroller/controller.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-009",
+      "topic": "registration-and-controller",
+      "title": "Share form methods with nested fields through FormProvider and useFormContext",
+      "appliesTo": "FormProvider / useFormContext",
+      "severity": "should",
+      "when": "Deeply nested components need register, control or formState",
+      "guidance": "FormProvider {...methods} puts the whole useForm return value in React context for descendants, and useFormContext<FormValues>() retrieves it with the right generics. Use it to avoid prop-drilling control into every level, but keep the provider as low in the tree as possible: every consumer re-renders when the context value changes (the methods object is stable, so this is mostly about formState subscriptions), and isolated subscriptions via useWatch/useFormState remain preferable for performance. A component using useFormContext must be rendered inside the provider or the hook returns null.",
+      "avoid": "Passing control through five layers of props, or calling useFormContext outside the provider",
+      "prefer": "<FormProvider {...methods}><AddressFields /></FormProvider> and const { register } = useFormContext<FormValues>()",
+      "checklist": [
+        "FormProvider wraps exactly the subtree that needs the methods",
+        "useFormContext is only called below the provider",
+        "useFormContext is generically typed with the form value type",
+        "Local field subscriptions use useWatch instead of context where possible"
+      ],
+      "example": "export function AddressFields() {\n  const { register } = useFormContext<FormValues>()\n  return <input {...register('address.city')} />\n}\n\n<FormProvider {...methods}>\n  <AddressFields />\n</FormProvider>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/formprovider.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useformcontext.md",
+        "https://react-hook-form.com/advanced-usage/formprovider-performance.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-010",
+      "topic": "registration-and-controller",
+      "title": "Expose errors accessibly and keep labels associated with inputs",
+      "appliesTo": "Accessibility",
+      "severity": "should",
+      "when": "Rendering form controls and error messages",
+      "guidance": "Associate every input with a label (htmlFor/id or a wrapping label), set aria-invalid from the field error state and reference the message with aria-describedby so screen readers announce it. Render error text in a role=\"alert\" or aria-live container, and use <ErrorMessage errors={errors} name=\"email\" /> or fieldState.error to keep messages consistent. Native validation can be disabled with shouldUseNativeValidation: false when the app renders its own error UI.",
+      "avoid": "Placeholder-only labels and error text with no ARIA link to the input",
+      "prefer": "<label htmlFor=\"email\">Email</label><input id=\"email\" {...register('email')} aria-invalid={!!errors.email} aria-describedby=\"email-error\" />",
+      "checklist": [
+        "Every input has an associated label",
+        "aria-invalid reflects the field error",
+        "Error text is linked via aria-describedby and announced",
+        "Focus moves to the first invalid field on submit"
+      ],
+      "example": "<label htmlFor=\"email\">Email</label>\n<input\n  id=\"email\"\n  {...register('email')}\n  aria-invalid={!!errors.email}\n  aria-describedby={errors.email ? 'email-error' : undefined}\n/>\n{errors.email && <p id=\"email-error\" role=\"alert\">{errors.email.message}</p>}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/advanced-usage/accessibility.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/error-messages.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-011",
+      "topic": "validation-and-schemas",
+      "title": "Use a resolver so the schema is the single source of validation truth",
+      "appliesTo": "useForm({ resolver }) with Zod, Valibot or Yup",
+      "severity": "should",
+      "when": "Validation rules are shared with an API or already expressed as a schema",
+      "guidance": "A resolver is a function (values, context, options) => { values, errors } that useForm calls on submit and on re-validation; it replaces per-field rules with the schema's own rules. @hookform/resolvers provides zodResolver(schema), valibotResolver(schema), yupResolver(schema) and others with the same signature. Keep rule messages inside the schema, derive the form value type from the schema (z.infer<typeof schema>), and do not also duplicate the same rules in register() options: the resolver is authoritative when both are present.",
+      "avoid": "Half the rules in register() and half in the schema, with drifting messages and types",
+      "prefer": "useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) })",
+      "checklist": [
+        "The resolver is created with zodResolver/valibotResolver/yupResolver from @hookform/resolvers",
+        "Form values type is inferred from the schema",
+        "Field rules are not duplicated in register options",
+        "Schema errors are shown through formState.errors"
+      ],
+      "example": "import { useForm } from 'react-hook-form'\nimport { zodResolver } from '@hookform/resolvers/zod'\nimport { z } from 'zod'\n\nconst schema = z.object({ email: z.string().email(), age: z.number().min(18) })\ntype FormValues = z.infer<typeof schema>\n\nconst { register, handleSubmit, formState: { errors } } = useForm<FormValues>({\n  resolver: zodResolver(schema),\n})",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/integrations/zod.md",
+      "sources": [
+        "https://react-hook-form.com/integrations/resolvers.md",
+        "https://react-hook-form.com/advanced-usage/custom-hook-with-resolver.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-012",
+      "topic": "validation-and-schemas",
+      "title": "Put cross-field and context-dependent validation in the schema or resolver, not in field rules",
+      "appliesTo": "Schema-level validation",
+      "severity": "should",
+      "when": "Validation depends on another field or on external context",
+      "guidance": "Per-field register rules and useController rules only see their own value. Confirm-password equality, date ranges and conditional requirements belong in the schema (zod refine/superRefine, Valibot pipe checks) or in the resolver's context argument: useForm({ resolver: zodResolver(schema), context: { currentUser } }) and read context in the resolver. Schema-level errors are reported on a path you choose (errors.root or a specific field path), so render errors.root for form-level failures.",
+      "avoid": "validate: (value, formValues) => ... closures that read stale values from a ref",
+      "prefer": "schema.superRefine((values, ctx) => { if (values.password !== values.confirm) ctx.addIssue({ path: ['confirm'], message: 'Passwords must match' }) })",
+      "checklist": [
+        "Cross-field checks live in the schema or resolver",
+        "Resolver context is passed through useForm's context option",
+        "Form-level errors are rendered from errors.root",
+        "Schema refinements map to a specific field path"
+      ],
+      "example": "const schema = z.object({ password: z.string().min(8), confirm: z.string() })\n  .superRefine((values, ctx) => {\n    if (values.password !== values.confirm) {\n      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['confirm'], message: 'Passwords must match' })\n    }\n  })",
+      "exampleLang": "ts",
+      "source": "https://react-hook-form.com/integrations/zod.md",
+      "sources": [
+        "https://react-hook-form.com/integrations/resolvers.md",
+        "https://react-hook-form.com/docs/useform.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-013",
+      "topic": "validation-and-schemas",
+      "title": "Choose criteriaMode: 'all' when a field must report every failing rule",
+      "appliesTo": "criteriaMode",
+      "severity": "info",
+      "when": "A field has several rules or schema issues and users need the full list",
+      "guidance": "By default (criteriaMode: 'firstError') React Hook Form reports only the first failing rule per field. With criteriaMode: 'all' the error object also carries types (a map of every failing rule type) and the first message is still available; render the full list from types when needed. This only affects how many issues per field are collected; cross-field validation still belongs in the resolver.",
+      "avoid": "Building custom aggregation outside the form while criteriaMode stays 'firstError'",
+      "prefer": "useForm({ criteriaMode: 'all' }) and render Object.values(errors.email.types)",
+      "checklist": [
+        "criteriaMode is set only where multiple messages per field are needed",
+        "Types map is available when criteriaMode is 'all'",
+        "The schema resolver reports issues per path",
+        "UI renders the first message or all types deliberately"
+      ],
+      "example": "const { register, formState: { errors } } = useForm<FormValues>({ criteriaMode: 'all' })\n\n{errors.email?.types && Object.values(errors.email.types).map((msg) => <p key={msg}>{msg}</p>)}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/formstate.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-014",
+      "topic": "validation-and-schemas",
+      "title": "Trigger validation explicitly for wizard steps and dependent fields",
+      "appliesTo": "trigger / isValid",
+      "severity": "should",
+      "when": "Multi-step forms or fields that unlock other fields",
+      "guidance": "trigger('step1Fields') validates the listed fields (or all fields when no name is given) without submitting and resolves to a boolean, which is the right primitive for a 'Next' button in multi-step forms. isValid stays false until validation runs at least once; enable it with mode: 'onChange' or subscribe to formState.isValidating/isValid for the fields you validate on demand, so the UI can show pending states instead of blocking submission incorrectly.",
+      "avoid": "Calling handleSubmit to advance a wizard step and ignoring its second handler",
+      "prefer": "const ok = await trigger(['firstName', 'lastName']); if (ok) setStep(2)",
+      "checklist": [
+        "trigger receives the fields belonging to the current step",
+        "Advanced steps check validation before navigating",
+        "Async validation states are shown to the user",
+        "Step progress is not derived from handleSubmit side effects"
+      ],
+      "example": "const { trigger, formState: { isValidating } } = useForm<FormValues>({ mode: 'onChange' })\n\nconst next = async () => {\n  const ok = await trigger(['firstName', 'lastName'])\n  if (ok) setStep((step) => step + 1)\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/trigger.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/multi-step-forms.md",
+        "https://react-hook-form.com/docs/useform/formstate.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-015",
+      "topic": "validation-and-schemas",
+      "title": "Use async validation deliberately and keep debouncing out of the validation function",
+      "appliesTo": "validate rules and async resolvers",
+      "severity": "info",
+      "when": "Uniqueness checks or server-backed validation",
+      "guidance": "validate in register/useController rules can return a Promise<boolean | string>, and async resolvers may fail with errors; React Hook Form awaits them before submitting. Debounce the user input (for example with a debounced onChange or a watcher) instead of every keystroke hitting the network, and keep the validation function deterministic for the value it receives: it must not depend on stale props captured in a closure. Display isValidating while an async check is in flight.",
+      "avoid": "An async validate that fetches on every onChange without debounce",
+      "prefer": "Debounce the input, then validate: async (value) => (await api.unique(value)) || 'Already taken'",
+      "checklist": [
+        "Async checks are debounced or triggered on blur",
+        "isValidating is surfaced in the UI",
+        "Async validation errors go to errors via the resolver or register rule",
+        "Validation functions do not capture stale props"
+      ],
+      "example": "register('username', {\n  validate: async (value) =>\n    (await api.isUsernameAvailable(value)) || 'Username is already taken',\n})",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/register.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/trigger.md",
+        "https://react-hook-form.com/faqs.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-016",
+      "topic": "field-arrays-and-watch",
+      "title": "Manage dynamic lists with useFieldArray and key rows by the generated id",
+      "appliesTo": "useFieldArray",
+      "severity": "must",
+      "when": "A form contains repeatable rows",
+      "guidance": "useFieldArray({ control, name: 'items' }) returns fields, append, prepend, insert, remove, swap, move, update and replace. Render rows from fields and use field.id as the React key: the id is generated by the library and stays stable across reorder and remove, so inputs keep focus and DOM state. Register each cell with the array path in brackets ({...register(`items.${index}.name`)}); index from map over fields is only for the input names.",
+      "avoid": "value.map((_, i) => <input key={i} ... />) with local state arrays outside the form",
+      "prefer": "const { fields, append, remove } = useFieldArray({ control, name: 'items' }); fields.map((field, index) => <input key={field.id} {...register(`items.${index}.name`)} />)",
+      "checklist": [
+        "useFieldArray is given name plus control or FormProvider context",
+        "React keys come from field.id, not array index",
+        "Cell names use the items.${index}.field pattern",
+        "Row actions use append/remove/insert/swap/move"
+      ],
+      "example": "const { fields, append, remove } = useFieldArray({ control, name: 'items' })\n\n{fields.map((field, index) => (\n  <div key={field.id}>\n    <input {...register(`items.${index}.name`)} />\n    <button type=\"button\" onClick={() => remove(index)}>Remove</button>\n  </div>\n))}\n<button type=\"button\" onClick={() => append({ name: '' })}>Add</button>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/usefieldarray.md",
+      "sources": [
+        "https://react-hook-form.com/docs/usefieldarray/fieldarray.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-017",
+      "topic": "field-arrays-and-watch",
+      "title": "Keep field-array default values and errors in the nested shape React Hook Form expects",
+      "appliesTo": "useFieldArray defaults and errors",
+      "severity": "should",
+      "when": "Initialising or validating an array field",
+      "guidance": "Provide the array in defaultValues as a real array ([{ name: '' }]) so fields has rows at mount; appending to an undefined default is fine but the initial list would be empty. Validation errors for array items live at errors.items[index].name (and a rules-level array error at errors.items.root or errors.items.message), so guard both when rendering. shouldUnregister: true removes array item values when a row unmounts, which is rarely what a reorderable list wants.",
+      "avoid": "defaultValues: { items: undefined } with code that maps over items[index] before appending",
+      "prefer": "defaultValues: { items: [{ name: '' }] } and errors.items?.[index]?.name",
+      "checklist": [
+        "defaultValues contains the array shape for existing rows",
+        "Errors are read from errors.items?.[index]?.field",
+        "shouldUnregister is set deliberately for arrays",
+        "Array-level validation errors are rendered once above the list"
+      ],
+      "example": "useForm<FormValues>({ defaultValues: { items: [{ name: '' }] } })\n\n{errors.items?.[index]?.name && <p>{errors.items[index].name?.message}</p>}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/usefieldarray.md",
+      "sources": [
+        "https://react-hook-form.com/docs/usefieldarray/fieldarray.md",
+        "https://react-hook-form.com/advanced-usage/conditional-fields.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-018",
+      "topic": "field-arrays-and-watch",
+      "title": "Watch individual fields with useWatch to keep re-renders scoped",
+      "appliesTo": "useWatch vs watch",
+      "severity": "must",
+      "when": "UI depends on one or a few field values",
+      "guidance": "watch('name') called during render subscribes the whole form component to that value and re-renders it on every change; useWatch({ control, name: 'name' }) is a separate hook whose subscription re-renders only the component that calls it. Use useWatch in a child component for dependent UI (counters, conditional sections, computed previews), and pass exact: true or a list of names to limit updates. The top-level watch returned from useForm remains useful for imperative reads inside handlers via getValues.",
+      "avoid": "const values = watch() at the top of a large form component, re-rendering everything on each keystroke",
+      "prefer": "const country = useWatch({ control, name: 'country' }) inside the small dependent component",
+      "checklist": [
+        "Dependent UI reads values through useWatch",
+        "watch() is not called with no arguments in the form root",
+        "useWatch receives control or runs under FormProvider",
+        "Imperative reads inside handlers use getValues"
+      ],
+      "example": "function ShippingFields({ control }: { control: Control<FormValues> }) {\n  const country = useWatch({ control, name: 'country' })\n  return country === 'US' ? <StateSelect control={control} /> : null\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/usewatch.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/watch.md",
+        "https://react-hook-form.com/advanced-usage/isolating-subscriptions.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-019",
+      "topic": "field-arrays-and-watch",
+      "title": "Subscribe to formState flags instead of re-rendering the whole form for them",
+      "appliesTo": "useFormState and formState subscriptions",
+      "severity": "should",
+      "when": "A small part of the UI shows isDirty, isValid or submitCount",
+      "guidance": "formState is a Proxy: accessing a property in the form root subscribes that component to it, and returning formState from useForm destructures only the flags you read there. When a distant component needs a flag, use useFormState({ control, name? }) so only that component re-renders, or pass a targeted selector in <FormState subscribe={{ dirty: true }}>. Read the properties before rendering (do not pass formState into a child wholesale) to keep subscription tracking honest.",
+      "avoid": "Passing the whole formState object down and reading arbitrary flags deep in the tree",
+      "prefer": "const { isDirty } = useFormState({ control }) inside the component that shows the flag",
+      "checklist": [
+        "formState properties are destructured in the component that needs them",
+        "useFormState is used for isolated subscriptions",
+        "The whole formState object is not forwarded to children",
+        "Only required flags are subscribed"
+      ],
+      "example": "function SaveButton({ control }: { control: Control<FormValues> }) {\n  const { isDirty, isSubmitting } = useFormState({ control })\n  return <button disabled={!isDirty || isSubmitting}>Save</button>\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useformstate.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/formstate.md",
+        "https://react-hook-form.com/advanced-usage/isolating-subscriptions.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-020",
+      "topic": "state-reset-and-errors",
+      "title": "Use reset to load saved data and resetField to clear a single field",
+      "appliesTo": "reset / resetField",
+      "severity": "must",
+      "when": "Editing server data or clearing one input",
+      "guidance": "reset(data) replaces the form values and updates the default values used for isDirty comparisons; reset() with no argument reverts to the defaults passed to useForm. resetField('name') clears one field back to its default and can keep error, dirty or touched state through its options. Pass resetOptions to keep dirty values or errors when you need a partial reset: reset(nextValues, { keepDirtyValues: true, keepErrors: true }). Do not try to reset by mutating each useState copy.",
+      "avoid": "setValue for every field in a loop to load an edit form",
+      "prefer": "reset(serverUser) after fetch; resetField('email') for a single input",
+      "checklist": [
+        "Loaded data is applied with reset(data)",
+        "reset() without arguments restores defaultValues",
+        "Single-field clears use resetField",
+        "resetOptions are chosen deliberately when keeping state"
+      ],
+      "example": "useEffect(() => {\n  fetchUser(id).then((user) => reset(user, { keepDefaultValues: false }))\n}, [id, reset])\n\n<button type=\"button\" onClick={() => resetField('email')}>Clear email</button>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/reset.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/resetfield.md",
+        "https://react-hook-form.com/advanced-usage/editing-saved-data.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-021",
+      "topic": "state-reset-and-errors",
+      "title": "Report server-side validation errors with setError and clear them with clearErrors",
+      "appliesTo": "setError / clearErrors and server actions",
+      "severity": "should",
+      "when": "The API rejects a submission for business reasons (duplicate email, stale record)",
+      "guidance": "When the server returns field errors, map them onto the form with setError('email', { type: 'server', message: 'Already in use' }); form-level failures use setError('root.server', { message }) and are read from errors.root. clearErrors('email') or clearErrors() removes them before the next attempt. On server actions, return the same shape and call setError in the client action handler; do not throw and lose field mapping. Server-returned messages must still be rendered through the same error components.",
+      "avoid": "Showing a generic toast for a duplicate-email error while the email field stays valid",
+      "prefer": "onSubmit: catch (err) => Object.entries(err.fieldErrors).forEach(([name, message]) => setError(name, { type: 'server', message }))",
+      "checklist": [
+        "Field-level server errors go through setError with a type",
+        "Form-level errors use the root path and render errors.root",
+        "clearErrors is called before a new submit",
+        "Error components render both client and server messages"
+      ],
+      "example": "const onSubmit = handleSubmit(async (data) => {\n  const res = await fetch('/api/users', { method: 'POST', body: JSON.stringify(data) })\n  if (res.status === 409) {\n    setError('email', { type: 'server', message: 'Already in use' })\n    return\n  }\n})",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/seterror.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/server-errors.md",
+        "https://react-hook-form.com/advanced-usage/server-actions.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-022",
+      "topic": "state-reset-and-errors",
+      "title": "Render errors from the exact path in formState.errors and fail loudly on unexpected shapes",
+      "appliesTo": "Error model",
+      "severity": "must",
+      "when": "Displaying validation errors",
+      "guidance": "errors is a nested object mirroring the field paths: a scalar field error is errors.email with message, type, ref and types; nested objects mirror the structure (errors.address.city); array items are errors.items[index]; form-level errors live under errors.root. Errors appear only after validation runs for the field, so render them conditionally. <ErrorMessage errors={errors} name=\"email\" render={({ message }) => <p>{message}</p>} /> and <FormState.Subscribe> are the built-in renderers.",
+      "avoid": "errors.message at the root for a field error, or a single global error string for every field",
+      "prefer": "errors.email?.message, errors.address?.city?.message, errors.items?.[index]?.name?.message, errors.root?.server?.message",
+      "checklist": [
+        "Each error is read from its exact field path",
+        "Array item errors use the index path",
+        "Form-level errors render errors.root",
+        "Messages are rendered only when the error exists"
+      ],
+      "example": "{errors.email && <p role=\"alert\">{errors.email.message}</p>}\n{errors.address?.city && <p>{errors.address.city.message}</p>}\n{errors.root?.server && <p>{errors.root.server.message}</p>}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/formstate.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/error-messages.md",
+        "https://react-hook-form.com/docs/useformstate/errormessage.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-023",
+      "topic": "state-reset-and-errors",
+      "title": "Preserve or discard state during reset intentionally with resetOptions",
+      "appliesTo": "reset(values, options)",
+      "severity": "should",
+      "when": "Refreshing a form after a save or a background update",
+      "guidance": "reset(values, options) accepts resetOptions: keepErrors, keepDirty, keepDirtyValues, keepValues, keepDefaultValues, keepIsSubmitted, keepTouched, keepIsValid, keepSubmitCount. Use keepDirtyValues: true when a background refresh must not overwrite what the user is typing, and keepErrors/keepTouched when only the values should change. For editing forms where defaults must move to the saved record, pass keepDefaultValues: false (the default) so isDirty resets cleanly after a successful save.",
+      "avoid": "reset(savedRecord) after every keystroke-driven refetch, wiping user edits",
+      "prefer": "reset(nextRecord, { keepDirtyValues: true }) for background refreshes",
+      "checklist": [
+        "Reset options match the intent (refresh vs discard)",
+        "User edits are preserved on background refreshes",
+        "isDirty resets after a successful save",
+        "Touched/errors state is kept or cleared deliberately"
+      ],
+      "example": "// background refresh that keeps in-progress edits\nreset(freshRecord, { keepDirtyValues: true })\n\n// after save: move defaults to the saved record\nreset(savedRecord)",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform/reset.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform/resetdefaultvalues.md",
+        "https://react-hook-form.com/advanced-usage/editing-saved-data.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-024",
+      "topic": "performance-and-typescript",
+      "title": "Keep formState subscriptions minimal and isolated to the components that read them",
+      "appliesTo": "formState, useFormState, FormState.Subscribe",
+      "severity": "must",
+      "when": "A form is large or formState flags are shown in small widgets",
+      "guidance": "Every formState property read in a component subscribes that component to it; reading the whole object in the form root re-renders the entire form on each validation tick. Destructure only the flags you render in that component, move consumers of isDirty/isValid/submitCount into leaf components that use useFormState({ control }) or <FormState.Subscribe>, and avoid passing formState down as a prop. watch() without a selector has the same effect for values: use useWatch in the component that needs the value.",
+      "avoid": "const formState = useForm(); if (formState.isValid) ... inside the form root that renders every field",
+      "prefer": "const { isDirty } = useFormState({ control }); in a leaf component",
+      "checklist": [
+        "Leaf components subscribe to the flags they display",
+        "The form root does not destructure unused formState flags",
+        "watch() with no selector is not called in the root",
+        "FormState.Subscribe or useFormState isolates subscriptions"
+      ],
+      "example": "function DirtyBadge({ control }: { control: Control<FormValues> }) {\n  const { isDirty } = useFormState({ control })\n  return isDirty ? <span>Unsaved</span> : null\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/advanced-usage/isolating-subscriptions.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useformstate.md",
+        "https://react-hook-form.com/advanced-usage/formprovider-performance.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-025",
+      "topic": "performance-and-typescript",
+      "title": "Memoise the components that wrap FormProvider or are re-created on every render",
+      "appliesTo": "FormProvider trees",
+      "severity": "info",
+      "when": "Nested components re-render on every parent render",
+      "guidance": "The methods object returned by useForm is stable, but the component tree under FormProvider still re-renders whenever the provider's parent re-renders. Keep the provider low in the tree, memoise field-group components with React.memo when their props are stable, and avoid creating new context values or inline objects in the render path of the form root. Measure with the React Profiler before adding memoisation everywhere.",
+      "avoid": "Wrapping the entire page in FormProvider so unrelated UI re-renders on every keystroke",
+      "prefer": "Place FormProvider around the fields subtree and memoise leaf field groups that do not depend on changing props",
+      "checklist": [
+        "FormProvider wraps only the fields subtree",
+        "Field groups are memoised when props are stable",
+        "No new objects are created per render in the provider value",
+        "Re-render costs are checked with the React Profiler"
+      ],
+      "example": "const AddressFields = React.memo(function AddressFields() {\n  const { register } = useFormContext<FormValues>()\n  return <input {...register('address.city')} />\n})\n\n<FormProvider {...methods}>\n  <AddressFields />\n</FormProvider>",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/advanced-usage/formprovider-performance.md",
+      "sources": [
+        "https://react-hook-form.com/docs/formprovider.md",
+        "https://react-hook-form.com/advanced-usage/isolating-subscriptions.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-026",
+      "topic": "performance-and-typescript",
+      "title": "Type useForm with the form value type and declare useFormProps when extracting custom hooks",
+      "appliesTo": "TypeScript generics",
+      "severity": "must",
+      "when": "A form is written in TypeScript",
+      "guidance": "useForm<FormValues>() makes names registered with register and paths accepted by watch/setValue/reset type-checked against the form shape; the generic accepts (values, context, transformedValues) when a resolver transforms values. Extract reusable hooks with UseFormProps<FormValues, Context> as the parameter type and return UseFormReturn<FormValues, Context> so callers keep the same typed methods. Field names in components take FieldPath<FormValues> and controllers take FieldPathValue types; this is also how path typos are caught at compile time instead of producing unregistered fields.",
+      "avoid": "useForm() without a generic and string field names that silently drift from the value type",
+      "prefer": "useForm<FormValues, Context>() plus export function useLoginForm(props?: UseFormProps<LoginValues>)",
+      "checklist": [
+        "useForm is called with the form value type",
+        "Custom hooks use UseFormProps and UseFormReturn generics",
+        "Field name props are typed FieldPath<FormValues>",
+        "Resolver output type matches the handleSubmit data type"
+      ],
+      "example": "export function useLoginForm(props?: UseFormProps<LoginValues>) {\n  return useForm<LoginValues>({\n    defaultValues: { email: '', password: '' },\n    ...props,\n  })\n}",
+      "exampleLang": "ts",
+      "source": "https://react-hook-form.com/ts.md",
+      "sources": [
+        "https://react-hook-form.com/docs/useform.md",
+        "https://react-hook-form.com/get-started.md"
+      ]
+    },
+    {
+      "id": "RHF-BP-027",
+      "topic": "performance-and-typescript",
+      "title": "Keep defaultValues, rules and resolver objects stable across renders",
+      "appliesTo": "Referential stability of useForm inputs",
+      "severity": "should",
+      "when": "Props or state feed defaultValues, rules or a resolver",
+      "guidance": "React Hook Form reads defaultValues and options when the form is initialised and when reset/re-validation uses them; a fresh object literal on every render (inline defaultValues: { email: '' }) re-subscribes or re-initialises more than necessary, and an inline resolver closure re-validates with a new identity. Define static defaults and rules at module scope, memoise values derived from props with useMemo, and pass dynamic options (context, resolver context) as values that change only when the inputs change. For editing forms keyed by id, remount the form with a key rather than mutating defaults.",
+      "avoid": "useForm({ defaultValues: props.user ?? { name: '' } }) creating a new object on every render",
+      "prefer": "const defaultValues = useMemo(() => props.user ?? EMPTY, [props.user]); useForm({ defaultValues })",
+      "checklist": [
+        "Static defaults and rules live outside the component",
+        "Prop-derived defaults are memoised or applied with reset",
+        "Resolver identity is stable unless its context changed",
+        "Editing flows remount with key instead of mutating defaults"
+      ],
+      "example": "const EMPTY = { email: '', name: '' }\n\nfunction ProfileForm({ user }: { user?: FormValues }) {\n  const defaultValues = useMemo(() => user ?? EMPTY, [user])\n  const { register } = useForm<FormValues>({ defaultValues })\n  return <input {...register('email')} />\n}",
+      "exampleLang": "tsx",
+      "source": "https://react-hook-form.com/docs/useform.md",
+      "sources": [
+        "https://react-hook-form.com/advanced-usage/custom-hook-with-resolver.md",
+        "https://react-hook-form.com/faqs.md"
+      ]
+    }
+  ]
 }

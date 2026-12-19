@@ -1,35 +1,90 @@
-# Release evidence for 12.41.0
+# Evidence — `pg-boss` 12.41.0 (pack line `pg-boss`)
 
-The [npm release metadata](https://registry.npmjs.org/pg-boss/12.41.0) and the [upstream tag](https://github.com/timgit/pg-boss/tree/12.41.0) identify [commit `1867b043fde7cf79c5cadd24a955e3478a391b89`](https://github.com/timgit/pg-boss/commit/1867b043fde7cf79c5cadd24a955e3478a391b89). The package manifest's npm `gitHead`, the tag target, and the commit in the npm provenance statement match. The package tarball digest also matches the registry and provenance statement.
+Pinned pack version: `12.41.0`. Offline archive release: `12.43.0`.
 
-| Rule | Status | Evidence |
+- Baseline commit of the pinned pack release (`PGBOSS-001` … `PGBOSS-006`): `1867b043fde7cf79c5cadd24a955e3478a391b89`
+- Full commit of the archive checkout (new rules, best practices, all documents here): `4e8931d6a43221e22f6436853fbd048dd66723a4`
+
+## Archive delta (12.41.0 → 12.43.0)
+
+The pack stays at `12.41.0`. The six baseline rule IDs keep the `1867b043…` permalinks they were
+published with, and the manifest compatibility range (`>=22.12.0`) is unchanged in 12.43.0
+(`package.json#L11-L13`). The offline archive is the next minor release, `12.43.0`; the two new
+selectors, the 24 `bestPractices` entries and every line range in this directory were verified line by
+line against that checkout. The contracts the baseline rules assert are the same code at both commits:
+
+| Baseline rule | Contract at 12.41.0 (`1867b043…`) | Same contract at 12.43.0 (`4e8931d6…`) |
 | --- | --- | --- |
-| PGBOSS-001 | Hold | The constructor forwards to the configuration guard. The upstream integration test constructs and starts an instance using an options object. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512) and [upstream test](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/configTest.ts#L321-L326). |
-| PGBOSS-002 | Paired | The positional and object overloads use the same slot. The upstream test asserts that calling send without arguments rejects. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L12-L18) and [upstream test](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/sendTest.ts#L7-L14). |
-| PGBOSS-003 | Document | The API reference requires the name, and validation asserts the name before selecting the handler overload. The upstream test rejects a call without arguments. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16) and [upstream test](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/workTest.ts#L12-L18). |
-| PGBOSS-004 | Paired | The scheduler test asserts rejection for omitted, null, empty, blank, and non-string expressions. The local check covers absence, empty strings and provable non-string values. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/scheduling.md#L151-L160) and [upstream test](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/scheduleTest.ts#L879-L887). |
-| PGBOSS-005 | Document | The reference specifies an array and the implementation checks Array.isArray. The upstream test asserts that three jobs were inserted from an array. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L338-L344) and [upstream test](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/insertTest.ts#L38-L48). |
-| PGBOSS-006 | Manifest | The release manifest declares Node.js 22.12.0 or later. The check compares declared semver ranges. [Source](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13). |
+| `PGBOSS-001` | constructor requires a connection string or options object (`src/attorney.ts#L506-L512`) | `Attorney.getConfig(value)` is still the constructor's first call (`src/index.ts#L112-L115`); options are documented in `docs/api/constructor.md#L1-L22` |
+| `PGBOSS-002` | `send()` needs a queue name (`docs/api/jobs.md#L12-L18`) | `checkSendArgs` asserts `boss requires all jobs to have a queue name` (`src/attorney.ts#L164-L173`); paired test `test/sendTest.ts#L7-L14` |
+| `PGBOSS-003` | `work()` needs a queue name (`docs/api/workers.md#L11-L16`) | `checkWorkArgs` asserts `queue name is required` (`src/attorney.ts#L442-L448`); paired test `test/workTest.ts#L12-L18` |
+| `PGBOSS-004` | `schedule()` needs a non-empty expression (`docs/api/scheduling.md#L151-L160`) | `schedule(name, cron, …)` documents `cron` as *required* (`docs/api/scheduling.md#L151-L160`); paired test `test/scheduleTest.ts#L879-L887` |
+| `PGBOSS-005` | `insert()` needs an array (`docs/api/jobs.md#L338-L344`) | `assert(Array.isArray(jobs), 'jobs argument should be an array')` (`src/manager.ts#L2378-L2382`) |
+| `PGBOSS-006` | `engines.node: ">=22.12.0"` (`package.json#L1-L13`) | identical `engines` block (`package.json#L11-L13`) |
 
-### Scope and examples
+## Status legend
 
-Named aliases and namespace access resolve to the same `PgBoss` origin. The selectors use a single rule ID per contract. Queue lifecycle and overload-dependent callbacks require more context. The [implementation](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L437-L454) accepts a handler in either the second or third position and treats a nullish options placeholder as empty in the three-argument form. [Queue creation](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/manager.ts#L3243-L3246) can fall back to a name on its options object.
+- **Paired** — a paired upstream test rejects the same argument condition as the rule.
+- **Hold** — the implementation forwards to a guard, but no upstream test pins the rejection; the rule
+  stays advisory.
+- **Document** — the API guard rejects the input; the source of the contract is the documented API
+  reference and/or the guard code rather than a dedicated rejection test.
+- **Manifest** — decided from package metadata.
+- **Advisory (paired test)** — the rule reports only an explicit literal misuse; a paired upstream test
+  exercises the same guard.
 
-The snippets use `import { PgBoss } from 'pg-boss'` and a synthetic `boss` instance made with `new PgBoss(connectionString)`. `readValue()` stands in for an opaque application value. Start the instance and create the queue before running the job operations.
+## Per-rule evidence (8 rules)
 
-| API | Invalid input | Valid neighbor | Unresolved input |
-| --- | --- | --- | --- |
-| Constructor | `new PgBoss()` | `new PgBoss(readValue())` | `new PgBoss(condition ? readValue() : undefined)` |
-| Send | `boss.send()` | `boss.send({ name: 'reports' })` | `boss.send(condition ? 'reports' : undefined)` |
-| Work | `boss.work(undefined, async () => {})` | `boss.work('reports', async () => {})` | `boss.work(condition ? 'reports' : undefined, async () => {})` |
-| Schedule | `boss.schedule('reports', '')` | `boss.schedule('reports', '0 * * * *')` | `boss.schedule('reports', readValue())` |
-| Insert | `boss.insert('reports', false)` | `boss.insert('reports', [{ data: { count: 1 } }])` | `boss.insert('reports', readValue())` |
-| Node range | `18.x` | `^22.12.0` | `team-runtime` |
+| Rule | Layer | Status | Evidence | Source | Test |
+| --- | --- | --- | --- | --- | --- |
+| `PGBOSS-001` | `new PgBoss(...)` argument 0 | Hold (advisory) | The constructor forwards to the configuration guard; an upstream integration test constructs and starts an instance from an options object. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/configTest.ts#L321-L326 |
+| `PGBOSS-002` | `boss.send(...)` argument 0 | **Paired** (blocking) | The positional and object overloads use the same slot; the upstream test asserts that calling `send` without arguments rejects. Guard: `boss requires all jobs to have a queue name`. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L12-L18 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/sendTest.ts#L7-L14 |
+| `PGBOSS-003` | `boss.work(...)` argument 0 | **Paired / Document** (blocking) | The API reference requires the name, and validation asserts the name before selecting the handler overload (`queue name is required`); the upstream test rejects a call without arguments. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/workTest.ts#L12-L18 |
+| `PGBOSS-004` | `boss.schedule(name, cron, …)` argument 1 | **Paired** (blocking) | The scheduler test asserts rejection for omitted, null, empty, blank and non-string expressions; the local check covers absence, empty strings and provable non-string values. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/scheduling.md#L151-L160 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/scheduleTest.ts#L879-L887 |
+| `PGBOSS-005` | `boss.insert(name, jobs)` argument 1 | **Document** (blocking) | The reference specifies an array and the implementation checks `Array.isArray(jobs)` with `jobs argument should be an array`; the upstream test asserts three jobs were inserted from an array. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L338-L344 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/insertTest.ts#L38-L48 |
+| `PGBOSS-006` | `manifest` `engines.node` | **Manifest** (blocking) | The release manifest declares Node.js 22.12.0 or later; the check compares declared semver ranges. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13 | — |
+| `PGBOSS-007` | `boss.send(name, data, …)` argument 1 | Advisory (paired test) — **new** | `checkSendArgs` asserts `typeof data !== 'function'` with the message `send() cannot accept a function as the payload. Did you intend to use work()?`. The rule uses the `notFunction` argument test with `allowMissing: true`, so the object overload `send({ name, data, options })` (no second argument) is never reported. | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L16-L23 |
+| `PGBOSS-008` | `boss.send(name, data, options)` argument 2 | Advisory (paired test) — **new** | `checkSendArgs` asserts `typeof options === 'object'` with `options should be an object`; `null` and an omitted third argument are valid (normalized with `options = options || {}`), so the rule passes `allowMissing: true` and `allowNull: true`. A function literal in this position is a `Closure` value that the `plainObject` check treats as inactive, so the rule reports provable non-object literals (numbers, strings, booleans, arrays). | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L171-L179 | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L25-L32 |
 
-## Deferred (needs engine support)
+### Why `PGBOSS-007` and `PGBOSS-008` stay advisory
 
-| Candidate | Remaining work |
+Both have a paired upstream rejection test (`test/sendTest.ts#L16-L23` and `#L25-L32`), but those tests
+assert `.rejects.toThrow()` without matching the message, and the guard messages live in
+`src/attorney.ts`. They are therefore recorded as advisory so no blocking finding rests on a test that
+does not pin the error text; promoting them later is a one-line change once a message-level assertion
+exists upstream.
+
+## Deliberate zero-false-positive omissions
+
+| Candidate | Why it stayed out |
 | --- | --- |
-| Queue creation and worker handlers | Resolve alternate argument positions and the options form of a queue name. |
-| Queue and database lifecycle | Track startup, queue creation, completion, and registration order per instance. [Upstream rejection tests](https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/databaseTest.ts#L61-L71) exercise operations before startup. |
-| Job and schedule validation | Resolve individual job properties, validate recurrence syntax and time zones, and correlate registered queue names with workers and send calls. |
+| `boss.createQueue({ name: 'q' })` / `createQueue()` with no name | `manager.createQueue` accepts `name \|\| options.name` (`src/manager.ts#L3416-L3420`), so a single-argument options object is a legal runtime call although the types only document `createQueue(name, options?)`. A `nonEmptyString` test on argument 0 would flag that object literal, so no rule was added; `PGBOSS-BP-006` documents the requirement instead. |
+| `boss.work(name)` with no handler / non-function handler | `work(name, options, handler)` and `work(name, handler)` shift the handler between argument 1 and argument 2 (`src/attorney.ts#L442-L460`). A per-argument function test cannot tell an options object at position 1 from a missing handler, so any rule would false-positive on the three-argument form. Documented in `PGBOSS-BP-016`. |
+| Constructor connection details (`connectionString` vs `host`/`port`/`database`/`user`/`password`, `PG*` env vars, `db` adapter) | All forms are valid and the environment can supply them; requiring an inline string would false-positive on `new PgBoss({ db })` or on `new PgBoss(process.env.DATABASE_URL)`. Documented in `PGBOSS-BP-002`. |
+| `boss.on('error')` listener missing | Not structurally provable: the listener can be attached in another module or a wrapper. `PGBOSS-BP-001` documents it. |
+| `send()` to a queue that was never created (`Queue <name> does not exist`) | The rejection depends on database state, not on source shape; a static rule would false-positive whenever `createQueue()` runs in a migration or another service. Documented in `PGBOSS-BP-006`. |
+| `schedule()` with an unknown time zone, invalid `missed`/`precision` | Rejected at runtime (`docs/api/scheduling.md#L151-L206`) but the values are often threaded from configuration; only provable literals could be flagged and the time-zone table is not part of the pack's static data. Documented in `PGBOSS-BP-021`. |
+| `transactional` combined with `perJobResults`, `transactionTimeoutSeconds` without `transactional` | Rejected by `validateTransactionalConfig` (`src/attorney.ts#L485-L499`), but the options object is usually built from variables; a field combination rule would need `exclusiveKeys`-style checks on an options object that may be spread. Documented in `PGBOSS-BP-017`. |
+| Queue lifecycle and background jobs (`start`/`stop` ordering, worker registration order, `drain` semantics) | Requires per-instance state and call-order tracking, which the selector engine does not model; the baseline "Deferred" list already records queue creation and worker handlers as needing engine support. |
+| `priority`/`orderByCreatedOn` fetch options deprecated since 12.30.0 | Deprecated, not removed, and still accepted with a `DeprecationWarning`; a `prohibit` rule would be a false positive on code that works. Documented in `PGBOSS-BP-019`. |
+
+## Scope and examples
+
+The snippets use `import { PgBoss } from 'pg-boss'` and a synthetic `boss` instance made with
+`new PgBoss(connectionString)`. `readValue()` and `payload` stand in for opaque application values.
+Start the instance and create the queue before running the job operations.
+
+| Rule | Invalid input | Valid neighbor | Unresolved input |
+| --- | --- | --- | --- |
+| `PGBOSS-001` constructor | `new PgBoss()` | `new PgBoss(readValue())` | `new PgBoss(condition ? readValue() : undefined)` |
+| `PGBOSS-002` send | `boss.send()` | `boss.send({ name: 'reports' })` | `boss.send(condition ? 'reports' : undefined)` |
+| `PGBOSS-003` work | `boss.work(undefined, async () => {})` | `boss.work('reports', async () => {})` | `boss.work(condition ? 'reports' : undefined, async () => {})` |
+| `PGBOSS-004` schedule | `boss.schedule('reports', '')` | `boss.schedule('reports', '0 * * * *')` | `boss.schedule('reports', readValue())` |
+| `PGBOSS-005` insert | `boss.insert('reports', false)` | `boss.insert('reports', [{ data: { count: 1 } }])` | `boss.insert('reports', readValue())` |
+| `PGBOSS-006` node range | `18.x` | `^22.12.0` | `team-runtime` |
+| `PGBOSS-007` send payload | `boss.send('reports', () => true)` | `boss.send('reports', { count: 1 })` | `boss.send('reports', payload)` |
+| `PGBOSS-008` send options | `boss.send('reports', { count: 1 }, 42)` | `boss.send('reports', { count: 1 }, { retryLimit: 2 })` | `boss.send('reports', { count: 1 }, options)` |
+
+Best-practice documents split by topic: `pg-boss/<topic>.md` for `core` (inline),
+`queues-and-v12-lifecycle`, `sending-and-deduplication`, `workers-and-retries`,
+`schedules-and-operations`.

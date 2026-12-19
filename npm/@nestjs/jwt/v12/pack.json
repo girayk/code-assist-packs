@@ -87,6 +87,569 @@
           "fix": "Pass an options object to JwtModule.registerAsync."
         }
       }
+    },
+    {
+      "feature": "jwtAsync",
+      "kind": "instance",
+      "names": [
+        "JwtService"
+      ],
+      "from": "@nestjs/jwt",
+      "members": [
+        "signAsync",
+        "verifyAsync"
+      ],
+      "requireAwait": {
+        "id": "NEST-JWT-004",
+        "advisory": true,
+        "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L68-L117",
+        "requirement": "JwtService.signAsync and verifyAsync return a Promise; the token or the verified payload only exists after the promise settles, so the call must be awaited or returned.",
+        "fix": "await the signAsync/verifyAsync call (or return the promise) before using the token or the decoded payload."
+      }
+    },
+    {
+      "feature": "jwtModuleAsyncSource",
+      "kind": "call",
+      "names": [
+        "JwtModule.registerAsync"
+      ],
+      "from": "@nestjs/jwt",
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "useFactory",
+            "useClass",
+            "useExisting"
+          ],
+          "expect": "atLeastOnePresent",
+          "rule": {
+            "id": "NEST-JWT-005",
+            "advisory": true,
+            "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L39-L70",
+            "requirement": "JwtModule.registerAsync builds its JWT_MODULE_OPTIONS provider from useFactory, useClass or useExisting; with none of them the provider is registered with a token that resolves to nothing, so Nest cannot inject the options at startup.",
+            "fix": "Add one of useFactory (with inject), useClass or useExisting to the registerAsync options."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "jwtSecretProvider",
+      "kind": "call",
+      "names": [
+        "JwtModule.register"
+      ],
+      "from": "@nestjs/jwt",
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "secretOrKeyProvider"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "when": {
+            "field": "secretOrKeyProvider",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NEST-JWT-006",
+            "advisory": true,
+            "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L215-L233",
+            "requirement": "secretOrKeyProvider is called as a function on every sign and verify, so a non-function value makes the first token operation throw a TypeError.",
+            "fix": "Pass a (requestType, tokenOrPayload, options) => key function to secretOrKeyProvider, or use secret/privateKey/publicKey instead."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEST-JWT-BP-001",
+      "topic": "core",
+      "title": "Register JwtModule once and treat its options as application configuration",
+      "appliesTo": "JwtModule.register / JwtModule.registerAsync and the JWT_MODULE_OPTIONS provider",
+      "severity": "must",
+      "when": "Two or more modules inject JwtService, or signing and verifying keys can drift apart",
+      "guidance": "register() and registerAsync() each return a DynamicModule that carries its own JWT_MODULE_OPTIONS value (createJwtProvider stores the options object with useValue) and whose module, JwtModule, declares and exports JwtService. Every call therefore creates a separate module instance with its own options: two registrations that disagree on secret, privateKey or signOptions silently sign with one key and verify with another. Register once in a shared module, pass global: true if every module needs it, and import that module elsewhere instead of registering again.",
+      "avoid": "Calling JwtModule.register({ secret: ... }) in several feature modules with different secrets or different signOptions.",
+      "prefer": "A single JwtModule.registerAsync() in an AuthModule, re-exported (or marked global: true) for the rest of the application.",
+      "checklist": [
+        "One JwtModule registration per application",
+        "Secret, keys and signOptions come from a single configuration source",
+        "The registering module is exported or declared global so feature modules share the same options"
+      ],
+      "example": "import { Module } from '@nestjs/common';\nimport { JwtModule } from '@nestjs/jwt';\nimport { AuthService } from './auth.service.js';\n\n@Module({\n  imports: [\n    JwtModule.register({\n      global: true,\n      secret: process.env.JWT_SECRET,\n      signOptions: { expiresIn: '15m' },\n    }),\n  ],\n  providers: [AuthService],\n  exports: [AuthService],\n})\nexport class AuthModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L19-L25",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L14-L17",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.providers.ts#L7-L9"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-002",
+      "topic": "core",
+      "title": "Sign object payloads and carry the user id in the sub claim",
+      "appliesTo": "The payload argument of JwtService.sign and JwtService.signAsync",
+      "severity": "must",
+      "when": "Minting a token for an authenticated subject, with an expiry or any other sign option in play",
+      "guidance": "sign() and signAsync() accept a string, Buffer or object payload, but a string payload is rejected with \"Payload as string is not allowed with the following sign options: ...\" as soon as any sign option other than secret or privateKey is present, including options merged in from the module signOptions. A string payload therefore cannot carry expiresIn, notBefore or audience. Sign an object instead: the Nest authentication docs mint access tokens from { username, sub: userId }, and the object payload keeps expiresIn, issuer and audience working per token.",
+      "avoid": "jwtService.sign(userId, { expiresIn: '1h' }) or a module-level signOptions.expiresIn combined with string payloads.",
+      "prefer": "jwtService.signAsync({ sub: user.id, username: user.username }, { expiresIn: '15m' }).",
+      "checklist": [
+        "Payload is an object literal or a typed object, never a bare string",
+        "The subject identifier is stored in the registered sub claim",
+        "No object-only sign options (expiresIn, notBefore, audience, issuer, subject, jwtid, noTimestamp) are paired with a string payload"
+      ],
+      "example": "@Injectable()\nexport class AuthService {\n  constructor(private readonly jwtService: JwtService) {}\n\n  async login(user: { id: string; username: string }): Promise<{ access_token: string }> {\n    const payload = { sub: user.id, username: user.username };\n    return { access_token: await this.jwtService.signAsync(payload) };\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L53-L63",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L27-L33",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L515-L566",
+        "https://docs.nestjs.com/llms-full.txt#passport-auth"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-003",
+      "topic": "core",
+      "title": "Await or return every signAsync and verifyAsync call",
+      "appliesTo": "JwtService.signAsync and JwtService.verifyAsync",
+      "severity": "must",
+      "when": "A service, script or seed job calls the async token methods",
+      "guidance": "signAsync() and verifyAsync() always return a Promise: both wrap the jsonwebtoken callback form in new Promise(...) and resolve with the encoded token or the decoded payload. A statement-level call that is not awaited discards the result and hides rejections, so a failed signing or an invalid token becomes an unhandled rejection instead of an error at the call site. Await the call, or return the promise unchanged so the caller awaits it.",
+      "avoid": "jwtService.signAsync(payload); as a bare statement, or assigning the Promise where a string is expected.",
+      "prefer": "const token = await this.jwtService.signAsync(payload); or return this.jwtService.signAsync(payload);",
+      "checklist": [
+        "Every signAsync/verifyAsync call is awaited or returned",
+        "Callers of async helpers are themselves async",
+        "No token value is read before the Promise resolves"
+      ],
+      "example": "async issue(userId: string): Promise<string> {\n  const token = await this.jwtService.signAsync({ sub: userId });\n  return token;\n}\n\nasync read(token: string): Promise<{ sub: string }> {\n  const payload = await this.jwtService.verifyAsync<{ sub: string }>(token);\n  return payload;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L68-L117",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L143-L168",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L567-L594"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-004",
+      "topic": "core",
+      "title": "Set a default lifetime in signOptions and override it per call",
+      "appliesTo": "JwtModuleOptions.signOptions.expiresIn and the per-call sign options",
+      "severity": "should",
+      "when": "The application issues access tokens with different lifetimes for different clients or flows",
+      "guidance": "mergeJwtOptions spreads the module signOptions first and the per-call options second, after deleting the Nest-only secret, privateKey and publicKey fields, so a call-time option always wins and module defaults fill the rest. Put the common lifetime in signOptions.expiresIn and override it only where a shorter or longer token is needed. Tokens without exp never expire on the verifier side, which is why the Nest authentication guidance keeps access tokens short-lived.",
+      "avoid": "Minting tokens with no expiry at all, or repeating the same expiresIn literal at every sign call.",
+      "prefer": "signOptions: { expiresIn: '15m' } at registration, then signAsync(payload, { expiresIn: '2m' }) only for the exceptional flow.",
+      "checklist": [
+        "signOptions.expiresIn is set at registration",
+        "Every per-call override states why it differs from the default",
+        "Refresh or long-lived tokens are separate, deliberate registrations"
+      ],
+      "example": "JwtModule.register({\n  secret: process.env.JWT_SECRET,\n  signOptions: { expiresIn: '15m', issuer: 'store-api' },\n});\n\n// per-call override: the password-reset link token lives two minutes\nconst resetToken = await this.jwtService.signAsync(\n  { sub: user.id, purpose: 'password-reset' },\n  { expiresIn: '2m' },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L189-L202",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L12-L28",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-005",
+      "topic": "core",
+      "title": "Keep the global flag deliberate instead of making every module global",
+      "appliesTo": "JwtModuleOptions.global and JwtModuleAsyncOptions.global",
+      "severity": "should",
+      "when": "Deciding whether feature modules should import the JwtModule themselves",
+      "guidance": "Both register() and registerAsync() copy options.global straight into the returned DynamicModule's global field, so the flag is only read by Nest's module container: it re-exports the module's providers everywhere without an import. Set global: true when many modules inject JwtService and there is exactly one registration; otherwise leave it off and import the module, which keeps the dependency visible in the module graph and avoids two global registrations fighting over JwtService.",
+      "avoid": "global: true on more than one JwtModule registration, or global: true on a registration that also re-exports other providers.",
+      "prefer": "One registration, global: true only if the alternative is an import list repeated in a dozen modules.",
+      "checklist": [
+        "At most one global JwtModule registration",
+        "Feature modules either rely on that global registration or import the module explicitly",
+        "No second register() call exists that could shadow a global one"
+      ],
+      "example": "@Module({\n  imports: [JwtModule.registerAsync({ global: true, useFactory: jwtOptions })],\n})\nexport class AuthModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L27-L37",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L40-L47"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-006",
+      "topic": "signing-and-keys",
+      "title": "Choose symmetric keys for a single issuer and PEM key pairs for shared verification",
+      "appliesTo": "JwtModuleOptions.secret, privateKey and publicKey",
+      "severity": "must",
+      "when": "Deciding how the application's tokens are signed and who verifies them",
+      "guidance": "getSecretKey resolves the key for a sign call as privateKey, then secret, and for a verify call as publicKey, then secret. A shared secret is therefore used for both directions, while privateKey signs and publicKey verifies: a resource server that only verifies needs publicKey and never holds the signing key. The Nest authentication guidance makes the same split: HS256 with a shared secret suits an API that signs and verifies its own tokens, and an ES256 private key lets other services verify with the public half.",
+      "avoid": "Sharing one HMAC secret with every service that only needs to verify tokens.",
+      "prefer": "privateKey (PEM or KeyObject) at the issuer, publicKey at the verifiers, with signOptions.algorithm matching the key type.",
+      "checklist": [
+        "Signing key stays on the issuer only",
+        "Verify-only services are configured with publicKey, not secret",
+        "signOptions.algorithm matches the configured key type"
+      ],
+      "example": "JwtModule.register({\n  privateKey: await readFile('keys/access-private.pem', 'utf8'),\n  publicKey: await readFile('keys/access-public.pem', 'utf8'),\n  signOptions: { algorithm: 'RS256', expiresIn: '15m' },\n  verifyOptions: { algorithms: ['RS256'] },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L215-L233",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L64-L99",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-007",
+      "topic": "signing-and-keys",
+      "title": "Remove the deprecated secretOrPrivateKey option",
+      "appliesTo": "JwtModuleOptions.secretOrPrivateKey",
+      "severity": "avoid",
+      "when": "An existing module configuration still sets secretOrPrivateKey",
+      "guidance": "secretOrPrivateKey is marked @deprecated in JwtModuleOptions for a reason: overrideSecretFromOptions runs after the key has been resolved from secretOrKeyProvider, options.secret, options.privateKey, options.publicKey or options.secret, and replaces that result with options.secretOrPrivateKey while logging a deprecation warning on every single sign and verify call. That means a leftover secretOrPrivateKey silently defeats a key rotation or a provider you configured on purpose.",
+      "avoid": "Keeping secretOrPrivateKey next to a new secret or secretOrKeyProvider 'for compatibility'.",
+      "prefer": "Replace secretOrPrivateKey with secret, privateKey/publicKey, or a secretOrKeyProvider function.",
+      "checklist": [
+        "No secretOrPrivateKey in any register() or registerAsync() result",
+        "No deprecation warning from JwtService in the application log",
+        "The replacement option is the one getSecretKey should resolve"
+      ],
+      "example": "// before\nJwtModule.register({ secretOrPrivateKey: process.env.JWT_SECRET });\n\n// after\nJwtModule.register({ secret: process.env.JWT_SECRET });",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L204-L213",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L12-L28",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L278-L323"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-008",
+      "topic": "signing-and-keys",
+      "title": "Use secretOrKeyProvider for rotating or per-tenant keys, and keep it off the sync path",
+      "appliesTo": "JwtModuleOptions.secretOrKeyProvider and JwtService sign/verify versus signAsync/verifyAsync",
+      "severity": "must",
+      "when": "Keys rotate, come from a vault or KMS, or differ per tenant",
+      "guidance": "secretOrKeyProvider has the highest precedence in getSecretKey: when it is defined, secret, privateKey and publicKey are never consulted, and it receives the JwtSecretRequestType (SIGN or VERIFY) plus the payload or token, so one function can return a different key per purpose. It may return a Promise, but sign() and verify() cannot consume one: they detect a Promise, log a warning and throw WrongSecretProviderError. Use signAsync()/verifyAsync() whenever the provider can be async.",
+      "avoid": "An async provider combined with jwtService.sign()/verify(), or a provider that returns a Promise only sometimes.",
+      "prefer": "A provider that takes (requestType, tokenOrPayload) and returns a key or a Promise of a key, paired with signAsync/verifyAsync everywhere.",
+      "checklist": [
+        "Provider branches on JwtSecretRequestType.SIGN versus VERIFY",
+        "All call sites use signAsync/verifyAsync when the provider can be async",
+        "WrongSecretProviderError is handled rather than ignored"
+      ],
+      "example": "JwtModule.register({\n  secretOrKeyProvider: async (requestType: JwtSecretRequestType, subject: string) => {\n    const keyId = requestType === JwtSecretRequestType.SIGN ? 'access-sign' : 'access-verify';\n    return vault.read(keyId);\n  },\n});\n\n// with an async provider the sync methods throw WrongSecretProviderError\nconst token = await this.jwtService.signAsync({ sub: userId });",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L215-L233",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L45-L51",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L128-L134",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.errors.ts#L1-L1"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-009",
+      "topic": "signing-and-keys",
+      "title": "Pass KeyObject instances so keys are not re-parsed on every token operation",
+      "appliesTo": "secret, privateKey and publicKey as string, Buffer or KeyObject",
+      "severity": "should",
+      "when": "The service signs or verifies many tokens per second with PEM keys",
+      "guidance": "JwtSecret, privateKey and publicKey accept any jsonwebtoken secret, including a Node.js KeyObject. The README recommends createSecretKey(), createPrivateKey() and createPublicKey() for performance, and the upstream tests cover KeyObject values at module level and per call. Building the KeyObject once when the options are created avoids re-parsing the PEM text on each sign and verify.",
+      "avoid": "Passing the same PEM string on every call, or re-reading the key file inside the secret provider per request.",
+      "prefer": "createPrivateKey()/createPublicKey()/createSecretKey() once in the options factory and reuse the KeyObject.",
+      "checklist": [
+        "Keys are created once, not per sign/verify call",
+        "Key material is still passed through the options factory rather than a module-level literal",
+        "KeyObject values work with both the sync and async methods"
+      ],
+      "example": "import { createPrivateKey, createPublicKey, createSecretKey } from 'node:crypto';\n\nJwtModule.register({\n  secret: createSecretKey(Buffer.from(process.env.JWT_SECRET!, 'utf8')),\n});\n\nJwtModule.register({\n  privateKey: createPrivateKey(process.env.JWT_PRIVATE_PEM!),\n  publicKey: createPublicKey(process.env.JWT_PUBLIC_PEM!),\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L195-L203",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L197-L277"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-010",
+      "topic": "signing-and-keys",
+      "title": "Remember that per-call keys win over module options but lose to secretOrKeyProvider",
+      "appliesTo": "JwtSignOptions.secret/privateKey and JwtVerifyOptions.secret/publicKey per call",
+      "severity": "info",
+      "when": "A single call must sign or verify with a key that differs from the module configuration",
+      "guidance": "getSecretKey checks secretOrKeyProvider first, then options.secret, then the per-call privateKey or publicKey, then the module secret, then the module privateKey or publicKey. Per-call keys therefore override module options for that one call, but never override a configured provider. mergeJwtOptions then deletes secret, and either privateKey or publicKey, before handing the options to jsonwebtoken, so those Nest-only fields never reach the library.",
+      "avoid": "Assuming a per-call secret changes which key a secretOrKeyProvider returns.",
+      "prefer": "Per-call keys for narrow, explicit cases (impersonation, a different tenant) and a provider when key choice is dynamic.",
+      "checklist": [
+        "Per-call key overrides are intentional and documented in the call site",
+        "No module also configures secretOrKeyProvider when per-call keys are expected to apply",
+        "Nest-only key fields are not expected to appear in the jsonwebtoken options"
+      ],
+      "example": "// module has secret, but this one token is signed for another tenant\nconst tenantToken = await this.jwtService.signAsync(\n  { sub: user.id, tenant: 'acme' },\n  { secret: await tenants.signingKey('acme'), expiresIn: '5m' },\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L221-L228",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L189-L202",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L457-L493",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L158-L178"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-011",
+      "topic": "signing-and-keys",
+      "title": "Pin the signing algorithm and the accepted verification algorithms explicitly",
+      "appliesTo": "signOptions.algorithm and verifyOptions.algorithms",
+      "severity": "must",
+      "when": "Tokens cross a service boundary or the key type could accept more than one algorithm",
+      "guidance": "signOptions and verifyOptions are forwarded to jsonwebtoken unchanged apart from the deleted Nest-only key fields, so algorithm and algorithms are the only place where the package can be told which signature schemes to use. Leaving them out gives the decision back to jsonwebtoken's defaults and to the token header. Set signOptions.algorithm to match the configured key and verifyOptions.algorithms to the accepted list, so a token claiming another algorithm is rejected before its signature is trusted.",
+      "avoid": "Verifying with no verifyOptions.algorithms while the key type could serve several algorithms.",
+      "prefer": "signOptions: { algorithm: 'RS256' } together with verifyOptions: { algorithms: ['RS256'] }.",
+      "checklist": [
+        "signOptions.algorithm matches the configured key",
+        "verifyOptions.algorithms lists only the accepted algorithms",
+        "The signing and verifying configurations agree in one registration"
+      ],
+      "example": "JwtModule.register({\n  privateKey: signingKey,\n  publicKey: signingKeyPublic,\n  signOptions: { algorithm: 'RS256', expiresIn: '15m' },\n  verifyOptions: { algorithms: ['RS256'] },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L189-L202",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L52-L63",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/package.json#L62-L65"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-012",
+      "topic": "verification-and-guards",
+      "title": "Verify tokens in one guard or strategy and answer 401 from there",
+      "appliesTo": "JwtService.verify/verifyAsync called from a Nest guard or Passport strategy",
+      "severity": "must",
+      "when": "A route must require a valid bearer token",
+      "guidance": "JwtService.verify() and verifyAsync() do not return a failure value: jsonwebtoken throws, and @nestjs/jwt propagates that throw out of the service. Verification belongs in one guard (or a Passport strategy's validate step) that extracts the token, awaits verifyAsync, and converts a rejection into a 401 before the handler runs. The Nest authentication docs describe the same shape: the strategy verifies the signature and decodes the JSON, and validate() maps the claims to a user object.",
+      "avoid": "Calling jwtService.verify() inside controllers or services and letting the jsonwebtoken error escape as a 500.",
+      "prefer": "A CanActivate guard that awaits verifyAsync in a try/catch and throws UnauthorizedException, or a Passport JWT strategy with the same behaviour.",
+      "checklist": [
+        "One guard or strategy owns token extraction and verification",
+        "A verification failure becomes 401, not 500",
+        "The verified payload is attached to the request for handlers to read"
+      ],
+      "example": "@Injectable()\nexport class JwtAuthGuard implements CanActivate {\n  constructor(private readonly jwtService: JwtService) {}\n\n  async canActivate(ctx: ExecutionContext): Promise<boolean> {\n    const req = ctx.switchToHttp().getRequest();\n    const [scheme, token] = (req.headers.authorization ?? '').split(' ');\n    if (scheme !== 'Bearer' || !token) throw new UnauthorizedException();\n    try {\n      req.user = await this.jwtService.verifyAsync(token);\n      return true;\n    } catch {\n      throw new UnauthorizedException();\n    }\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L119-L141",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L143-L168",
+        "https://docs.nestjs.com/llms-full.txt#passport-auth"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-013",
+      "topic": "verification-and-guards",
+      "title": "Map the re-exported jsonwebtoken error classes to distinct 401 responses",
+      "appliesTo": "TokenExpiredError, NotBeforeError and JsonWebTokenError from @nestjs/jwt",
+      "severity": "should",
+      "when": "A guard or interceptor reports why a token was rejected",
+      "guidance": "@nestjs/jwt re-declares TokenExpiredError, NotBeforeError and JsonWebTokenError from jsonwebtoken as values, so instanceof checks keep working under ESM and a client can tell an expired token (refresh it) from a malformed or wrongly signed one (sign in again). Distinguishing them keeps refresh logic on the client correct and keeps the failure reason out of the response body.",
+      "avoid": "A single catch-all that answers 500, or an error message echoing the jsonwebtoken failure text to the client.",
+      "prefer": "catch (error) with instanceof TokenExpiredError and instanceof JsonWebTokenError branches, each raising a 401 with a stable client-facing code.",
+      "checklist": [
+        "Errors are matched with instanceof against the re-exported classes",
+        "Expired tokens are distinguishable from invalid ones",
+        "No internal error text is returned to the caller"
+      ],
+      "example": "import { JsonWebTokenError, TokenExpiredError } from '@nestjs/jwt';\n\ntry {\n  req.user = await this.jwtService.verifyAsync(token);\n  return true;\n} catch (error) {\n  if (error instanceof TokenExpiredError) {\n    throw new UnauthorizedException({ code: 'token_expired' });\n  }\n  if (error instanceof JsonWebTokenError) {\n    throw new UnauthorizedException({ code: 'invalid_token' });\n  }\n  throw new UnauthorizedException({ code: 'missing_credentials' });\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/index.ts#L9-L21",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L105-L126",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-014",
+      "topic": "verification-and-guards",
+      "title": "Constrain verification with algorithms, issuer and audience",
+      "appliesTo": "verifyOptions passed to JwtModule.register/registerAsync or to verify/verifyAsync",
+      "severity": "must",
+      "when": "The application verifies tokens it did not mint, or shares one key across several token audiences",
+      "guidance": "verifyOptions is merged with the per-call options and forwarded to jsonwebtoken, so algorithms, issuer, audience, subject, clockTolerance and maxAge are all available. Restricting algorithms keeps a token from choosing its own signature scheme, and checking issuer and audience keeps a token minted for another service (or another purpose) from being accepted here. The Nest authentication guidance takes the same position: issuer and audience are required when the key comes from an identity provider, and clockTolerance is for another issuer's clock.",
+      "avoid": "Verifying with only a secret and no algorithms, issuer or audience restriction.",
+      "prefer": "verifyOptions: { algorithms: ['RS256'], issuer: 'store-api', audience: 'store-web' } at registration, overridden per call only where needed.",
+      "checklist": [
+        "algorithms is an explicit allow-list",
+        "issuer and audience are checked for tokens from another source",
+        "clockTolerance is only widened for a known clock skew"
+      ],
+      "example": "JwtModule.register({\n  publicKey: identityProviderPublicKey,\n  verifyOptions: {\n    algorithms: ['RS256'],\n    issuer: 'https://issuer.example.com',\n    audience: 'store-api',\n    clockTolerance: '30s',\n    maxAge: '1h',\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L119-L141",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L60-L63",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-015",
+      "topic": "verification-and-guards",
+      "title": "Use decode only for inspection, never as an authorisation check",
+      "appliesTo": "JwtService.decode",
+      "severity": "avoid",
+      "when": "Reading claims for logging, debugging, routing or client-side hints",
+      "guidance": "decode() is a thin pass-through to jsonwebtoken.decode: it splits the token and returns the payload (or the header, payload and signature object with complete: true) without touching the signature or the expiry, and returns null for a malformed token. Anything read from decode() is attacker-controlled input, so it can drive logging or UI hints but never a permission decision or a lookup key that grants access.",
+      "avoid": "const user = jwtService.decode(token) followed by trusting user.sub or user.roles.",
+      "prefer": "decode() for diagnostics only; every access decision goes through verify()/verifyAsync() first.",
+      "checklist": [
+        "No decode() result is used for authentication or authorisation",
+        "A null decode result is handled",
+        "Anything read from a decoded token is treated as untrusted input"
+      ],
+      "example": "// diagnostics only: the signature and expiry are not checked here\nconst peeked = this.jwtService.decode<{ sub?: string }>(token);\nthis.logger.debug(`token subject ${peeked?.sub ?? 'unknown'}`);\n\n// authorisation always verifies first\nconst payload = await this.jwtService.verifyAsync<{ sub: string }>(token);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L170-L187",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.spec.ts#L646-L713",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L180-L183"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-016",
+      "topic": "verification-and-guards",
+      "title": "Call verifyAsync in guards whenever the key comes from an async provider",
+      "appliesTo": "Guards and strategies that verify tokens with a secretOrKeyProvider",
+      "severity": "must",
+      "when": "The module uses secretOrKeyProvider that can return a Promise",
+      "guidance": "verify() resolves the key and then checks whether it is a Promise: when it is, it logs \"For async version of \\\"secretOrKeyProvider\\\", please use \\\"verifyAsync\\\"\", suppresses the rejection and throws WrongSecretProviderError. A guard that calls verify() therefore fails every request instead of verifying it. Guards can be async, so await verifyAsync and let the rejection reach the error mapping.",
+      "avoid": "A synchronous canActivate() that calls jwtService.verify() against a registered async secretOrKeyProvider.",
+      "prefer": "async canActivate() that awaits jwtService.verifyAsync(token) and maps rejections to 401.",
+      "checklist": [
+        "No guard calls verify() when a provider is configured",
+        "WrongSecretProviderError is never surfaced as a 500",
+        "The guard's promise is awaited by Nest (canActivate returns a Promise)"
+      ],
+      "example": "async canActivate(ctx: ExecutionContext): Promise<boolean> {\n  const token = extractBearer(ctx.switchToHttp().getRequest());\n  if (!token) throw new UnauthorizedException();\n  try {\n    ctx.switchToHttp().getRequest().user = await this.jwtService.verifyAsync(token);\n    return true;\n  } catch (error) {\n    throw new UnauthorizedException();\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L128-L134",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L143-L168",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L64-L67"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-017",
+      "topic": "async-config-and-security",
+      "title": "Load the signing key through registerAsync instead of a literal in the module decorator",
+      "appliesTo": "JwtModule.registerAsync with useFactory and inject",
+      "severity": "must",
+      "when": "The secret or key comes from configuration, environment variables or a secret store",
+      "guidance": "registerAsync accepts useFactory with inject, so the JwtModuleOptions object can be built from ConfigService or any provider that reads the environment. Values placed directly in JwtModule.register({ secret: 'literal' }) are copied into source control, and the Nest authentication guide warns explicitly that the signing key must not be exposed publicly and belongs in a vault, an environment variable or a configuration service. Note that @nestjs/jwt does not validate the key it receives: the factory is the place to fail fast when it is missing.",
+      "avoid": "JwtModule.register({ secret: 'hard!to-guess_secret' }) committed in a module file.",
+      "prefer": "registerAsync({ imports: [ConfigModule], useFactory: (config) => ({ secret: requireSecret(config) }), inject: [ConfigService] }).",
+      "checklist": [
+        "No secret or PEM key appears as a string literal in the source tree",
+        "The factory throws when the configured key is missing",
+        "The secret is at least as strong as the deployment expects (the Nest auth guidance asks for 32 bytes or more)"
+      ],
+      "example": "JwtModule.registerAsync({\n  imports: [ConfigModule],\n  useFactory: (config: ConfigService) => {\n    const secret = config.get<string>('JWT_SECRET');\n    if (!secret || secret.length < 32) {\n      throw new Error('JWT_SECRET must be set and at least 32 characters long');\n    }\n    return { secret, signOptions: { expiresIn: '15m' } };\n  },\n  inject: [ConfigService],\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L54-L70",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L101-L125",
+        "https://docs.nestjs.com/llms-full.txt#passport-auth",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-018",
+      "topic": "async-config-and-security",
+      "title": "Pick useFactory, useClass or useExisting deliberately, and prefer useExisting to share configuration",
+      "appliesTo": "JwtModuleAsyncOptions.useFactory, useClass and useExisting",
+      "severity": "should",
+      "when": "Configuring JwtModule asynchronously in a module that already imports a configuration module",
+      "guidance": "createAsyncProviders branches on the options: useExisting and useFactory produce the options provider alone, while anything else adds a provider whose token is options.useClass. With useClass, JwtModule instantiates JwtConfigService itself; with useExisting, it injects the instance that the imported module already created, so configuration is parsed once. With useFactory, the inject list supplies the dependencies and the factory result becomes JWT_MODULE_OPTIONS. One of the three must be present, otherwise the options provider is registered with a token that resolves to nothing.",
+      "avoid": "useClass for a service that is already a provider of an imported module, or registerAsync options with none of the three keys.",
+      "prefer": "useExisting when an options factory class is already provided elsewhere; useFactory plus inject otherwise.",
+      "checklist": [
+        "Exactly one of useFactory, useClass or useExisting is set",
+        "useClass implementations implement JwtOptionsFactory.createJwtOptions()",
+        "imports and inject lists name every dependency the factory or class needs"
+      ],
+      "example": "JwtModule.registerAsync({\n  imports: [ConfigModule],\n  useExisting: JwtOptionsFactoryService,\n});\n\n// JwtOptionsFactoryService is a provider of the imported module\n@Injectable()\nexport class JwtOptionsFactoryService implements JwtOptionsFactory {\n  createJwtOptions(): JwtModuleOptions {\n    return { secret: process.env.JWT_SECRET, signOptions: { expiresIn: '15m' } };\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L39-L52",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L54-L70",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L127-L156",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L33-L47"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-019",
+      "topic": "async-config-and-security",
+      "title": "Decide the global flag from the injection pattern, not from habit",
+      "appliesTo": "JwtModuleAsyncOptions.global on the registerAsync call",
+      "severity": "info",
+      "when": "The registration is asynchronous and several feature modules need JwtService",
+      "guidance": "registerAsync also copies options.global into the returned DynamicModule, and it forwards options.imports (defaulting to an empty array) and options.extraProviders alongside the options provider. Because a global dynamic module is shared by every module without an import, it only behaves predictably while there is exactly one registration; extraProviders are registered into that same module, so keep them scoped to what the options factory itself needs.",
+      "avoid": "Two registerAsync calls that both set global: true, or extraProviders used to register unrelated application providers.",
+      "prefer": "One global registerAsync for the whole application, with imports limited to the modules the options factory depends on.",
+      "checklist": [
+        "At most one registerAsync call sets global: true",
+        "imports lists only what the options factory and its class need",
+        "extraProviders is empty or holds providers used by the factory alone"
+      ],
+      "example": "JwtModule.registerAsync({\n  global: true,\n  imports: [ConfigModule],\n  useFactory: async (config: ConfigService) => ({\n    secret: config.getOrThrow<string>('JWT_SECRET'),\n    signOptions: { expiresIn: '15m' },\n  }),\n  inject: [ConfigService],\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L27-L37",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/interfaces/jwt-module-options.interface.ts#L40-L47"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-020",
+      "topic": "async-config-and-security",
+      "title": "Rate-limit and monitor the endpoints that mint tokens",
+      "appliesTo": "Sign-in, refresh and token-issuing routes that call JwtService.sign/signAsync",
+      "severity": "should",
+      "when": "An unauthenticated route hands out tokens for credentials",
+      "guidance": "@nestjs/jwt signs whatever payload it is given and never rate-limits or audits the call, so the login and refresh endpoints that wrap sign/signAsync are the point where credential guessing and token flooding happen. Sign only after the credentials were verified, keep the minted token's lifetime short, and put the Nest rate-limiting guard in front of those routes so a single client cannot mint tokens in a tight loop.",
+      "avoid": "An unguarded login route that signs a token for every request, or signing a token before validating the password.",
+      "prefer": "Credentials verified first, token minted with a short expiresIn, and ThrottlerGuard applied to the sign-in and refresh routes.",
+      "checklist": [
+        "Tokens are signed only after credential verification succeeds",
+        "Sign-in, refresh and reset routes carry a rate limit",
+        "Failed sign-in attempts are logged and capped per account"
+      ],
+      "example": "@UseGuards(ThrottlerGuard)\n@Post('sign-in')\nasync signIn(@Body() dto: SignInDto) {\n  const user = await this.auth.verifyCredentials(dto.email, dto.password);\n  if (!user) throw new UnauthorizedException();\n  return { access_token: await this.jwtService.signAsync({ sub: user.id }) };\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/security/rate-limiting.md",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L27-L66",
+        "https://docs.nestjs.com/llms-full.txt#rate-limiting",
+        "https://docs.nestjs.com/security/authentication.md"
+      ]
+    },
+    {
+      "id": "NEST-JWT-BP-021",
+      "topic": "async-config-and-security",
+      "title": "Give each token type its own registration and keep short-lived tokens short",
+      "appliesTo": "Separate JwtModule registrations or distinct secretOrKeyProvider results per token purpose",
+      "severity": "should",
+      "when": "The application issues access tokens and longer-lived refresh, reset or invitation tokens",
+      "guidance": "Because every register()/registerAsync() call carries its own JWT_MODULE_OPTIONS, the clean way to separate token purposes is a separate registration (or a provider that branches on the request type and shape) rather than one long-lived default. The Nest authentication guidance keeps access tokens short-lived and refresh tokens opaque and single-use, and revokes a whole refresh family when a spent token returns; a JWT used as a refresh token cannot be revoked that way, so its lifetime and its key are the only limits you have.",
+      "avoid": "One registration whose expiresIn is a week and which serves both access and refresh tokens.",
+      "prefer": "A short-lived access-token registration plus a separate registration (different key, longer expiry, narrower claims) for reset or refresh flows.",
+      "checklist": [
+        "Access and refresh/reset tokens are distinguishable by key, expiry or payload claim",
+        "Every token type has its own expiresIn",
+        "Revocation or rotation is planned for the long-lived token type"
+      ],
+      "example": "@Module({\n  imports: [\n    JwtModule.register({\n      secret: process.env.ACCESS_TOKEN_SECRET,\n      signOptions: { expiresIn: '15m', audience: 'store-api' },\n    }),\n    JwtModule.register({\n      secret: process.env.RESET_TOKEN_SECRET,\n      signOptions: { expiresIn: '10m', audience: 'password-reset' },\n    }),\n  ],\n})\nexport class AuthModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.module.ts#L19-L25",
+      "sources": [
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/lib/jwt.service.ts#L189-L202",
+        "https://docs.nestjs.com/security/authentication.md",
+        "https://github.com/nestjs/jwt/blob/11a32a6a01fb90c6bdd941186d85078b9e6d55d4/README.md#L101-L156"
+      ]
     }
   ]
 }

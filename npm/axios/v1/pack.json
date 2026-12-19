@@ -41,6 +41,963 @@
         "requirement": "CancelToken is a class and must be constructed with new; calling it as a function throws a TypeError.",
         "fix": "Use new axios.CancelToken(executor), or prefer an AbortController signal."
       }
+    },
+    {
+      "feature": "defaultInstanceRequestAwait",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "default.request",
+        "default.get",
+        "default.delete",
+        "default.head",
+        "default.options",
+        "default.post",
+        "default.put",
+        "default.patch",
+        "default.query",
+        "default.postForm",
+        "default.putForm",
+        "default.patchForm",
+        "request",
+        "get",
+        "delete",
+        "head",
+        "options",
+        "post",
+        "put",
+        "patch",
+        "query",
+        "postForm",
+        "putForm",
+        "patchForm"
+      ],
+      "requireAwait": {
+        "id": "AXIOS-003",
+        "advisory": true,
+        "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L326-L365",
+        "requirement": "Every method alias of the default axios object (get, delete, head, options, post, put, patch, query, postForm, putForm, patchForm) and axios.request are async and return the promise from this.request(). Used as a bare statement the promise is discarded, so neither the response nor a rejection ever reaches the caller.",
+        "fix": "await the call, return it to the caller, or chain .then/.catch/.finally on it; use Promise.all([...]) with the returned promises for parallel requests."
+      }
+    },
+    {
+      "feature": "instanceRequestAwait",
+      "kind": "instance",
+      "from": "axios",
+      "names": [
+        "create",
+        "default.create"
+      ],
+      "members": [
+        "request",
+        "get",
+        "delete",
+        "head",
+        "options",
+        "post",
+        "put",
+        "patch",
+        "query",
+        "postForm",
+        "putForm",
+        "patchForm"
+      ],
+      "allowDeferred": true,
+      "requireAwait": {
+        "id": "AXIOS-004",
+        "advisory": true,
+        "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/axios.js#L28-L44",
+        "requirement": "An instance returned by axios.create(config) exposes the same async request methods as the default object (each alias awaits/returns this.request()). Called as a bare statement the returned promise is discarded, so a failed request becomes an unhandled rejection and the data is never read.",
+        "fix": "await or return the instance call, or attach .then/.catch/.finally; keep the instance in a variable that the calling code can reach."
+      }
+    },
+    {
+      "feature": "requestConfigConstructionChecks",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "default",
+        "axios",
+        "axios.default",
+        "request",
+        "default.request",
+        "create",
+        "default.create"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "baseUrl",
+            "withXsrfToken"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "AXIOS-005",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L187-L194",
+            "test": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/tests/browser/options.browser.test.js#L148-L162",
+            "requirement": "axios.create(config), axios(config) and axios.request(config) accept the whole request config, but baseUrl and withXsrfToken are not config keys: axios only console.warns that they are likely misspellings of baseURL / withXSRFToken and then ignores the value, so the request is built without the base URL or XSRF setting you meant to pass.",
+            "fix": "Spell the keys baseURL and withXSRFToken. Set baseURL once on the instance and withXSRFToken only where cross-origin XSRF is really needed."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "transitional.silentJSONParsing",
+            "transitional.forcedJSONParsing",
+            "transitional.clarifyTimeoutError",
+            "transitional.legacyInterceptorReqResOrdering",
+            "transitional.advertiseZstdAcceptEncoding",
+            "transitional.validateStatusUndefinedResolves",
+            "transitional.encodeBasicAuthUsername"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "AXIOS-008",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L142-L156",
+            "test": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/tests/unit/helpers/validator.test.js#L37-L66",
+            "requirement": "Every transitional option is validated with validators.boolean when a request is dispatched (assertOptions without allowUnknown). A non-boolean value such as the string 'true' or the number 1 throws AxiosError 'option <key> must be a boolean' with code ERR_BAD_OPTION_VALUE.",
+            "fix": "Pass real booleans for silentJSONParsing, forcedJSONParsing, clarifyTimeoutError, legacyInterceptorReqResOrdering, advertiseZstdAcceptEncoding, validateStatusUndefinedResolves and encodeBasicAuthUsername."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "validateStatus"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "allowNull": true,
+          "rule": {
+            "id": "AXIOS-011",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26",
+            "requirement": "validateStatus must be a function (or null/undefined). settle() only skips the call when the value is falsy, so any other truthy value such as true, a status number or an array is invoked as a function inside the adapter and throws a TypeError instead of producing an AxiosError with a response.",
+            "fix": "Pass a predicate, for example validateStatus: (status) => status >= 200 && status < 400. Use validateStatus: null to accept every status, or omit the key to keep the 2xx-only default."
+          },
+          "when": {
+            "field": "validateStatus",
+            "truthy": true
+          }
+        }
+      ]
+    },
+    {
+      "feature": "urlConfigArgumentChecks",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "default.get",
+        "get",
+        "default.delete",
+        "delete",
+        "default.head",
+        "head",
+        "default.options",
+        "options"
+      ],
+      "checks": [
+        {
+          "argument": 1,
+          "fields": [
+            "baseUrl",
+            "withXsrfToken"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "AXIOS-006",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L187-L194",
+            "requirement": "The config argument of axios.get/delete/head/options is checked for spelling on dispatch: baseUrl and withXsrfToken only produce a console warning ('baseUrl is likely a misspelling of baseURL') and are otherwise ignored, so the per-request base URL or XSRF setting never reaches the request.",
+            "fix": "Spell the keys baseURL and withXSRFToken in the request config passed as the second argument."
+          }
+        },
+        {
+          "argument": 1,
+          "fields": [
+            "transitional.silentJSONParsing",
+            "transitional.forcedJSONParsing",
+            "transitional.clarifyTimeoutError",
+            "transitional.legacyInterceptorReqResOrdering",
+            "transitional.advertiseZstdAcceptEncoding",
+            "transitional.validateStatusUndefinedResolves",
+            "transitional.encodeBasicAuthUsername"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "AXIOS-009",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L142-L156",
+            "requirement": "A per-request transitional object is validated with validators.boolean on dispatch, so a non-boolean value such as 'false' or 0 throws AxiosError 'option <key> must be a boolean' with code ERR_BAD_OPTION_VALUE before the request is sent.",
+            "fix": "Pass real booleans in the transitional object of the request config."
+          }
+        },
+        {
+          "argument": 1,
+          "fields": [
+            "validateStatus"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "allowNull": true,
+          "rule": {
+            "id": "AXIOS-012",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26",
+            "requirement": "A per-request validateStatus is called as a function by settle() whenever it is truthy, so a non-function such as true, 200 or [200, 201] throws a TypeError when the response arrives instead of resolving or rejecting with an AxiosError.",
+            "fix": "Pass a predicate such as (status) => status < 500, or null to accept every status."
+          },
+          "when": {
+            "field": "validateStatus",
+            "truthy": true
+          }
+        }
+      ]
+    },
+    {
+      "feature": "dataMethodConfigArgumentChecks",
+      "kind": "call",
+      "from": "axios",
+      "names": [
+        "default.post",
+        "post",
+        "default.put",
+        "put",
+        "default.patch",
+        "patch",
+        "default.query",
+        "query",
+        "default.postForm",
+        "postForm",
+        "default.putForm",
+        "putForm",
+        "default.patchForm",
+        "patchForm"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "baseUrl",
+            "withXsrfToken"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "AXIOS-007",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L187-L194",
+            "requirement": "The config argument of axios.post/put/patch/query/postForm/putForm/patchForm is checked for spelling on dispatch: baseUrl and withXsrfToken only produce a console warning and are otherwise ignored, so the per-request base URL or XSRF setting silently has no effect.",
+            "fix": "Spell the keys baseURL and withXSRFToken in the request config passed as the third argument."
+          }
+        },
+        {
+          "argument": 2,
+          "fields": [
+            "transitional.silentJSONParsing",
+            "transitional.forcedJSONParsing",
+            "transitional.clarifyTimeoutError",
+            "transitional.legacyInterceptorReqResOrdering",
+            "transitional.advertiseZstdAcceptEncoding",
+            "transitional.validateStatusUndefinedResolves",
+            "transitional.encodeBasicAuthUsername"
+          ],
+          "expect": "boolean",
+          "allowMissing": true,
+          "rule": {
+            "id": "AXIOS-010",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L142-L156",
+            "requirement": "A per-request transitional object on a data-carrying method is validated with validators.boolean on dispatch, so a non-boolean value such as 'true' throws AxiosError 'option <key> must be a boolean' with code ERR_BAD_OPTION_VALUE.",
+            "fix": "Pass real booleans in the transitional object of the third (config) argument."
+          }
+        },
+        {
+          "argument": 2,
+          "fields": [
+            "validateStatus"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "allowNull": true,
+          "rule": {
+            "id": "AXIOS-013",
+            "advisory": true,
+            "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26",
+            "requirement": "A per-request validateStatus on a data-carrying method is called as a function by settle() whenever it is truthy, so a non-function such as true or 200 throws a TypeError when the response arrives instead of an AxiosError.",
+            "fix": "Pass a predicate such as (status) => status >= 200 && status < 300, or null to accept every status."
+          },
+          "when": {
+            "field": "validateStatus",
+            "truthy": true
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "AXIOS-BP-001",
+      "topic": "core",
+      "title": "Create a configured axios instance per service instead of mutating global axios.defaults",
+      "appliesTo": "axios 1.x, any app that talks to more than one host",
+      "severity": "must",
+      "when": "An application talks to more than one API host or needs app-wide baseURL, timeout and headers",
+      "guidance": "axios.create(config) returns an instance that merges the config you pass over the library defaults and exposes the same request and response API as the default axios object. Give each service its own instance with baseURL, timeout and default headers instead of writing to axios.defaults: global defaults apply to every request in the process, and axios.defaults.headers.common['Authorization'] is sent to every host you call, including third-party APIs you do not control. Config resolves in the order library defaults, then instance defaults, then the per-request config, so a single request can always override the instance. The create documentation calls an instance the recommended way to use axios in any application larger than a single file.",
+      "avoid": "Setting axios.defaults.baseURL or axios.defaults.headers.common['Authorization'] in a process that calls more than one host",
+      "prefer": "One axios.create({ baseURL, timeout, headers }) instance per upstream service, exported from a shared module",
+      "checklist": [
+        "Export one instance per upstream service from a shared module",
+        "Set baseURL and timeout on the instance, not on axios.defaults",
+        "Keep credentials on the instance that talks to the API that issued them",
+        "Override per request through the config argument, which always wins"
+      ],
+      "example": "import axios from 'axios';\n\nexport const api = axios.create({\n  baseURL: 'https://api.example.com',\n  timeout: 5000,\n  headers: { Accept: 'application/json' },\n});\n\n// per-request override of the instance default\nexport const loadReport = () => api.get('/reports', { timeout: 30000 });",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/create-an-instance.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/config-defaults.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-002",
+      "topic": "core",
+      "title": "Await or return every axios request so failures are observable",
+      "appliesTo": "every axios request call",
+      "severity": "must",
+      "when": "Calling axios.get/post/put/patch/delete/request or the same method on an instance",
+      "guidance": "Every request method returns a Promise that resolves to the response object or rejects with an AxiosError, and axios is built on the native promise API. Calling a method as a bare statement discards that promise: the data is lost and a rejection surfaces as an unhandled rejection instead of an error you can handle. Always await the call inside an async function, return it to the caller, or attach .then/.catch/.finally. Use Promise.all for parallel requests and accept its fail-fast behaviour, or Promise.allSettled when partial failures are acceptable. axios.all is only a deprecated alias of Promise.all, so prefer the standard Promise combinators.",
+      "avoid": "axios.get('/users'); or api.post('/log', body); as statement-level calls",
+      "prefer": "const { data } = await api.get('/users'); or return api.get('/users')",
+      "checklist": [
+        "Every request promise is awaited, returned or chained",
+        "Parallel work uses Promise.all or Promise.allSettled instead of axios.all",
+        "No request is started in a loop without collecting its promise"
+      ],
+      "example": "const [users, posts] = await Promise.all([\n  api.get('/users'),\n  api.get('/posts'),\n]);\n\nconst results = await Promise.allSettled([api.get('/a'), api.get('/b')]);\nfor (const r of results) {\n  if (r.status === 'rejected') console.error(r.reason);\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/promises.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/api-reference.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-003",
+      "topic": "core",
+      "title": "Do not expect request `data` to be inherited from defaults",
+      "appliesTo": "axios 1.x config merging",
+      "severity": "should",
+      "when": "Trying to share common request-body fields across every call",
+      "guidance": "mergeConfig treats url, method and data as request-only keys, so they are read from the request config and never inherited or deep-merged from library or instance defaults. Everything else follows library defaults, then instance defaults, then the request config. If every request needs shared body fields, add them in a request interceptor or in transformRequest, and scope that logic to the requests that need it so tenant ids, tokens or personal data are not sent to unrelated endpoints. headers merge deeply and case-insensitively, params merge without recursive merging, and validateStatus is taken wholesale from the request config rather than merged.",
+      "avoid": "axios.defaults.data = { tenantId } and expecting every POST body to carry it",
+      "prefer": "Add shared body fields in a scoped request interceptor or a per-service transformRequest",
+      "checklist": [
+        "Shared body fields live in an interceptor or transformRequest, never in defaults.data",
+        "Interceptor logic that adds body fields is limited to the endpoints that need them",
+        "Instance defaults are reviewed for values that must not leak to other services"
+      ],
+      "example": "api.interceptors.request.use((config) => {\n  if (config.method === 'post' && config.url === '/orders') {\n    config.data = { ...(config.data ?? {}), tenantId: currentTenant() };\n  }\n  return config;\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/config-defaults.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/mergeConfig.js#L156-L188"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-004",
+      "topic": "core",
+      "title": "Import only the v1 public surface: the default export plus documented named exports",
+      "appliesTo": "axios 1.x module boundary",
+      "severity": "must",
+      "when": "Writing an import statement or reaching for an axios internal module",
+      "guidance": "lib/axios.js says the module should only have a default export, and index.d.ts exports the instance as the default with documented named classes, functions, types and the HttpStatusCode constant. Use import axios from 'axios'; the v0.x form import { axios } from 'axios' no longer resolves. The internal lib/* modules (adapters, core, helpers, cancel, defaults) are not exported: deep imports such as axios/lib/adapters/http.js break on any release, and the upgrade guide lists internals as intentionally no longer exported. Read the public surface from the API reference, and use HttpStatusCode constants with the RFC 9110 names ContentTooLarge and UnprocessableContent instead of the deprecated PayloadTooLarge and UnprocessableEntity aliases.",
+      "avoid": "import { axios } from 'axios' or import httpAdapter from 'axios/lib/adapters/http.js'",
+      "prefer": "import axios, { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios'",
+      "checklist": [
+        "The module is imported with the default import form",
+        "No axios/lib/* internal path is imported",
+        "Status comparisons use HttpStatusCode constants with the RFC 9110 names"
+      ],
+      "example": "import axios, { AxiosError, AxiosHeaders, HttpStatusCode } from 'axios';\n\nif (axios.isAxiosError(error) && error.response?.status === HttpStatusCode.ContentTooLarge) {\n  // 413\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/getting-started/upgrade-guide.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/api-reference.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/axios.js#L46-L89"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-005",
+      "topic": "core",
+      "title": "Set an explicit timeout; the default 0 never times out",
+      "appliesTo": "axios 1.x request config",
+      "severity": "should",
+      "when": "Creating an instance or issuing a request that could stall",
+      "guidance": "timeout is a number of milliseconds and defaults to 0, which creates no timeout at all, so a stalled request can hang until the platform gives up. Set a default timeout on every instance and override it per request for slow endpoints. The Node.js http adapter reads the timeout once per request: a numeric string is parsed with parseInt so '30' works, a negative value times out immediately as an elapsed timeout, and a value that cannot be parsed rejects with ERR_BAD_OPTION_VALUE and the message 'error trying to parse `config.timeout` to int'. Use timeoutErrorMessage when the default 'timeout of Nms exceeded' message is not enough for your callers.",
+      "avoid": "Relying on the default timeout of 0 for production traffic",
+      "prefer": "axios.create({ timeout: 5000 }) plus per-request overrides for slower endpoints",
+      "checklist": [
+        "Every instance sets a finite timeout",
+        "Slow endpoints override the timeout explicitly instead of disabling it",
+        "timeout values are numbers or numeric strings, never objects or durations from a date library"
+      ],
+      "example": "const api = axios.create({ baseURL: 'https://api.example.com', timeout: 5000 });\n\nawait api.get('/long-report', {\n  timeout: 30000,\n  timeoutErrorMessage: 'report endpoint timed out after 30s',\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/defaults/index.js#L145-L149",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/adapters/http.js#L1344-L1361"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-006",
+      "topic": "core",
+      "title": "Consume the documented response schema and lower-cased response headers",
+      "appliesTo": "axios 1.x responses in browsers and Node.js",
+      "severity": "should",
+      "when": "Reading the value resolved by a request",
+      "guidance": "Every request resolves to { data, status, statusText, headers, config, request, duration }. data is the transformed payload (the default transformResponse parses JSON), status and statusText come from the server, headers is an AxiosHeaders whose names are lower-cased, config is the merged config used for the request, request is the underlying platform request (http.ClientRequest in Node.js, XMLHttpRequest in the browser) and duration is the elapsed adapter time in milliseconds, set by axios on every response. Destructure the fields you need instead of forwarding the whole response object, and read headers case-insensitively through headers.get('content-type') or headers['content-type'].",
+      "avoid": "Assuming response.headers keeps the server's capitalisation, or passing the whole response into domain logic",
+      "prefer": "const { data, status, headers } = await api.get('/users/1')",
+      "checklist": [
+        "Callers read response.data for the payload, not the response object",
+        "Header reads use lower-case names or headers.get()",
+        "response.duration is treated as elapsed adapter time only, not server processing time"
+      ],
+      "example": "const { data, status, headers } = await api.get('/users/1');\nconst contentType = headers.get('content-type');\nconsole.log(status, contentType, data);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/response-schema.md"
+    },
+    {
+      "id": "AXIOS-BP-007",
+      "topic": "instances-and-interceptors",
+      "title": "Register interceptors on a scoped instance and remove them with eject or clear",
+      "appliesTo": "axios 1.x interceptor managers",
+      "severity": "should",
+      "when": "Adding logging, auth or error handling that must apply to some requests only",
+      "guidance": "InterceptorManager.use(fulfilled, rejected, options) returns an opaque numeric id; pass it back to eject(id) on the same manager when the interceptor is no longer needed. Ejecting an unknown id, or the same id twice, does nothing, and a stale id never removes a different interceptor even after other ejections or a clear. clear() empties the whole chain. Do not index into manager.handlers or assign to it: handlers is an implementation detail, and a handler slot replaced with null is skipped until the next use() restores an array. In SPA route changes, tests and request-scoped handlers an un-ejected interceptor accumulates, so keep the id and eject it in a cleanup path.",
+      "avoid": "axios.interceptors.request.use(...) inside a component or request handler without keeping the returned id",
+      "prefer": "const id = api.interceptors.request.use(fn); ... api.interceptors.request.eject(id);",
+      "checklist": [
+        "The id returned by use() is stored where the cleanup path can read it",
+        "Interceptors are registered on the instance that needs them, not on the global axios object",
+        "Tests that add interceptors eject them or call clear() in teardown"
+      ],
+      "example": "const id = api.interceptors.request.use((config) => {\n  config.headers.set('X-Trace-Id', traceId);\n  return config;\n});\n\n// later, when the span ends\napi.interceptors.request.eject(id);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/interceptors.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/InterceptorManager.js#L77-L152"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-008",
+      "topic": "instances-and-interceptors",
+      "title": "Account for request interceptors running LIFO and response interceptors FIFO",
+      "appliesTo": "axios 1.x interceptor chains",
+      "severity": "should",
+      "when": "More than one interceptor is registered on the same request or response chain",
+      "guidance": "Axios builds a single promise chain from the two stacks: request interceptors run in reverse registration order (the last one added runs first, LIFO) and response interceptors run in registration order (the first one added runs first, FIFO). Only the last interceptor's result is returned, every interceptor receives its predecessor's result, and when a fulfilled handler throws the next rejection handler in the chain runs while the remaining fulfilled handlers are skipped. transitional.legacyInterceptorReqResOrdering defaults to true, which is what produces the documented LIFO order; setting it to false reverses the request chain, so audit every interceptor pair before changing it.",
+      "avoid": "Assuming registration order for request interceptors, or flipping legacyInterceptorReqResOrdering without auditing both chains",
+      "prefer": "Register request interceptors in the order you want them applied in reverse, and document the chain order next to the registrations",
+      "checklist": [
+        "The order dependency between interceptors is written down, not implied",
+        "Auth and header interceptors are registered knowing the last one runs first",
+        "Changing legacyInterceptorReqResOrdering is covered by a test of the full chain"
+      ],
+      "example": "// last registered request interceptor runs first\napi.interceptors.request.use(signRequest);   // runs second\napi.interceptors.request.use(attachToken);   // runs first",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/interceptors.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L222-L241",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/defaults/transitional.js#L3-L11"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-009",
+      "topic": "instances-and-interceptors",
+      "title": "Request interceptors must return the config object they were given",
+      "appliesTo": "axios 1.x request interceptors",
+      "severity": "must",
+      "when": "Writing a request interceptor",
+      "guidance": "A request interceptor receives the merged InternalAxiosRequestConfig and must return the config; returning undefined replaces the pending config with undefined and the request breaks. Mutate the received config, which is a writable null-prototype object, or return another writable null-prototype object: axios dispatches that object as-is and later writes headers and data on it. Any other shape, such as an object literal, a { ...config } spread or a class instance, is copied into a filtered null-prototype snapshot before dispatch, which drops the original identity, prototype, instanceof checks and property attributes, and always strips __proto__, constructor and prototype. Header mutation should go through config.headers.set(...) or the AxiosHeaders accessors rather than direct property assignment.",
+      "avoid": "api.interceptors.request.use((config) => { config.headers.set('X', '1'); }); // returns undefined",
+      "prefer": "Mutate config and end the interceptor with return config;",
+      "checklist": [
+        "Every code path through the interceptor returns config or a replacement",
+        "Headers are set through config.headers.set() or an AxiosHeaders accessor",
+        "The interceptor does not rely on the config object's identity when returning a copy"
+      ],
+      "example": "api.interceptors.request.use((config) => {\n  config.headers.set('X-Request-Id', crypto.randomUUID());\n  config.headers.setContentType('application/json');\n  return config;\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/interceptors.md"
+    },
+    {
+      "id": "AXIOS-BP-010",
+      "topic": "instances-and-interceptors",
+      "title": "Keep one response contract and re-reject errors that cannot be recovered",
+      "appliesTo": "axios 1.x response interceptors",
+      "severity": "should",
+      "when": "Writing a response interceptor, or unwrapping response.data",
+      "guidance": "A response interceptor's fulfilled handler decides what every caller awaits. Return the response object to keep the documented { data, status, headers, config } schema, or deliberately return response.data and type the result accordingly; mixing both contracts across interceptors and direct calls is the usual cause of 'response.data is undefined'. A rejected handler that consumed an error must either recover by returning a value or response, or re-throw: return Promise.reject(error) so the error keeps travelling through the remaining response interceptors and reaches the caller as the original AxiosError with its config, response and code intact. Throwing a new plain Error replaces those fields.",
+      "avoid": "A response interceptor that returns nothing, or a rejection handler that logs and returns undefined",
+      "prefer": "return response; in the fulfilled handler and return Promise.reject(error); in the rejected handler",
+      "checklist": [
+        "The fulfilled handler has one documented return shape",
+        "Every rejection path returns a rejected promise or a deliberate recovery value",
+        "Unwrapping response.data is done in exactly one place and the types say so"
+      ],
+      "example": "api.interceptors.response.use(\n  (response) => response,\n  (error) => {\n    if (error.response?.status === 401) return refreshAndReplay(error);\n    return Promise.reject(error);\n  }\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/interceptors.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-011",
+      "topic": "instances-and-interceptors",
+      "title": "Use synchronous: true and runWhen to scope cheap request interceptors",
+      "appliesTo": "axios 1.x request interceptor options",
+      "severity": "should",
+      "when": "A request interceptor only mutates headers or should run for a subset of requests",
+      "guidance": "Request interceptors are asynchronous by default: each one adds a promise hop, so a busy main thread delays the request even for pure header mutation. Pass { synchronous: true } as the third argument of use() for interceptors that must run immediately before dispatch, and { runWhen: (config) => boolean } to skip an interceptor per request when the predicate returns false. When a synchronous interceptor throws, axios calls that interceptor's paired onRejected handler and stops the remaining request interceptors; a handler that returns normally means the error is handled and dispatch continues with the last valid config, so omit the handler, or throw or return a rejected promise when the failure must block the request.",
+      "avoid": "Marking an async token-refresh interceptor synchronous, or logging a validation error and letting the request continue",
+      "prefer": "use(mutateHeaders, null, { synchronous: true }) for pure mutations and runWhen for request filters",
+      "checklist": [
+        "synchronous: true is only used for interceptors that never await",
+        "Validation failures in a synchronous interceptor re-throw or return a rejected promise",
+        "RunWhen predicates are pure and depend only on the config"
+      ],
+      "example": "api.interceptors.request.use(\n  (config) => {\n    if (!config.headers.has('Authorization')) throw new Error('Authorization is required');\n    return config;\n  },\n  (error) => Promise.reject(error),\n  { synchronous: true }\n);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/interceptors.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/Axios.js#L222-L265"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-012",
+      "topic": "instances-and-interceptors",
+      "title": "Update instance defaults after creation, and keep header buckets plain",
+      "appliesTo": "axios 1.21+ header defaults",
+      "severity": "should",
+      "when": "The auth token, base URL or timeout changes at runtime",
+      "guidance": "An instance created with axios.create() owns a mutable defaults object: writing instance.defaults.headers.common['Authorization'] = `Bearer ${token}` affects the next request, while requests already in flight keep the config they started with, and per-request config still wins. Do not copy instance defaults into axios.defaults, which would send credentials to every host in the process. In v1.21+ only plain objects, null-prototype objects and AxiosHeaders instances are accepted under headers.common and the lower-case method keys (headers.get, headers.post, and so on): any other value, such as an instance of your own class, is sent as a literal header value on every request instead of acting as a bucket.",
+      "avoid": "instance.defaults.headers.post = new MyHeaderBag(), or copying instance defaults into axios.defaults",
+      "prefer": "instance.defaults.headers.common['Authorization'] = token, with plain objects or AxiosHeaders for the buckets",
+      "checklist": [
+        "Runtime token updates write to the instance defaults, not to axios.defaults",
+        "header buckets are plain objects, null-prototype objects or AxiosHeaders instances",
+        "Custom header bags are spread into a plain object or wrapped with new AxiosHeaders({...})"
+      ],
+      "example": "const api = axios.create({ baseURL: 'https://api.example.com' });\n\nexport function setToken(token: string) {\n  api.defaults.headers.common['Authorization'] = `Bearer ${token}`;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/create-an-instance.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/config-defaults.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-013",
+      "topic": "errors-and-cancellation",
+      "title": "Narrow errors with axios.isAxiosError and branch on response, request and config",
+      "appliesTo": "axios 1.x error handling",
+      "severity": "must",
+      "when": "Handling a rejected request",
+      "guidance": "A rejected axios request is normally an AxiosError carrying message, name, code, config, request and, when a response arrived, response and status. axios.isAxiosError(payload) checks the isAxiosError flag, so it also recognises errors created by another copy of axios, unlike instanceof. Order the branches from most to least specific: error.response means the server answered with a status outside validateStatus (read response.data, response.status, response.headers and response.duration), error.request means the request was made but nothing came back, and the remaining case is a setup failure such as a bad option or an invalid URL. error.config is the merged config that produced the request. Remember that network errors, timeouts and cancellations have no error.response at all.",
+      "avoid": "if (error.response.status) without checking error.response, or catch blocks that assume every thrown value is an AxiosError",
+      "prefer": "if (axios.isAxiosError(error) && error.response) { ... } else if (error.request) { ... } else { ... }",
+      "checklist": [
+        "isAxiosError is used instead of instanceof AxiosError",
+        "error.response is checked before it is read",
+        "Non-Axios throws from user code in the same catch block are handled"
+      ],
+      "example": "try {\n  await api.get('/users/1');\n} catch (error) {\n  if (axios.isAxiosError(error) && error.response) {\n    console.error(error.response.status, error.response.data);\n  } else if (axios.isAxiosError(error) && error.request) {\n    console.error('no response', error.code);\n  } else {\n    console.error(error);\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md"
+    },
+    {
+      "id": "AXIOS-BP-014",
+      "topic": "errors-and-cancellation",
+      "title": "Branch on error.code and opt in to ETIMEDOUT with transitional.clarifyTimeoutError",
+      "appliesTo": "axios 1.x error codes",
+      "severity": "should",
+      "when": "Distinguishing timeouts, cancellations, network failures and bad responses",
+      "guidance": "error.code is the machine-readable reason. ECONNABORTED is the default timeout code in the http and xhr adapters; ETIMEDOUT is used by those adapters when transitional.clarifyTimeoutError is true and always by the fetch adapter; ERR_CANCELED marks an aborted signal or cancel token; ERR_NETWORK is a transport failure (in browsers also CORS or mixed content); ECONNREFUSED comes from the Node http adapter with the original error on error.cause; ERR_BAD_REQUEST covers 4xx rejections and ERR_BAD_RESPONSE covers 5xx or an unparsable body; ERR_INVALID_URL marks a malformed url or baseURL; ERR_NOT_SUPPORT an unsupported feature or adapter; ERR_DEPRECATED a removed option; ERR_BAD_OPTION and ERR_BAD_OPTION_VALUE a config assertion. Compare against these constants instead of parsing message strings.",
+      "avoid": "Matching on error.message text such as 'timeout of' to classify failures",
+      "prefer": "if (error.code === 'ECONNABORTED' || error.code === 'ETIMEDOUT') { ... }",
+      "checklist": [
+        "Handlers compare error.code, not error.message",
+        "Timeout handling accepts the code produced by every adapter in use",
+        "Codes are documented next to the handler that depends on them"
+      ],
+      "example": "axios.defaults.transitional = { clarifyTimeoutError: true };\n\ntry {\n  await api.get('/slow');\n} catch (error) {\n  if (axios.isAxiosError(error) && (error.code === 'ETIMEDOUT' || error.code === 'ECONNABORTED')) {\n    console.error('timed out');\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/AxiosError.js#L263-L276"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-015",
+      "topic": "errors-and-cancellation",
+      "title": "Cancel requests with an AbortController signal; CancelToken is deprecated",
+      "appliesTo": "axios 1.x cancellation",
+      "severity": "must",
+      "when": "A request must be aborted on navigation, supersession or a caller deadline",
+      "guidance": "Create an AbortController, pass controller.signal as the request's signal option, and call controller.abort() when the work is no longer needed. One controller cancels every request that shared its signal, and a signal that is already aborted rejects immediately without dispatching the request. CancelToken still exists for legacy code (axios.CancelToken with source() or an executor function, plus the legacy subscribe/unsubscribe/toAbortSignal helpers) but the API reference marks it deprecated in favour of AbortController and says it will be removed; axios.Cancel is only an alias of axios.CanceledError. Note that aborting rejects with a CanceledError, so a cancelled request lands in your catch block unless you filter it out.",
+      "avoid": "new axios.CancelToken((c) => { cancel = c }) in new code",
+      "prefer": "const controller = new AbortController(); api.get('/x', { signal: controller.signal }); controller.abort();",
+      "checklist": [
+        "New code passes signal from an AbortController, never cancelToken",
+        "Every controller is aborted on teardown, timeout or supersession",
+        "The signal is created per logical operation and shared deliberately"
+      ],
+      "example": "const controller = new AbortController();\n\nconst pending = api.get('/search', { signal: controller.signal });\n\n// user types again\ncontroller.abort();\nawait pending.catch((error) => {\n  if (!axios.isCancel(error)) throw error;\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/cancellation.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/api-reference.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-016",
+      "topic": "errors-and-cancellation",
+      "title": "Detect cancellation with axios.isCancel before treating it as a failure",
+      "appliesTo": "axios 1.x cancellation errors",
+      "severity": "should",
+      "when": "A catch block may receive an error from a request that was aborted",
+      "guidance": "An aborted request rejects with a CanceledError: name 'CanceledError', code ERR_CANCELED, message 'canceled' unless you pass your own, and the __CANCEL__ flag set. axios.isCancel(value) tests that flag, so it recognises CanceledError and the legacy cancel payload; error.code === 'ERR_CANCELED' covers cancellation from either an AbortSignal or a CancelToken. Because CanceledError extends AxiosError it also passes axios.isAxiosError, so check isCancel first and treat cancellation as a normal outcome: no retry, no error report, no user-facing toast. TypeScript's isCancel<T, D, P>() narrows the error while keeping the response data, request data and params types.",
+      "avoid": "Reporting cancelled requests to error tracking, or retrying them",
+      "prefer": "if (axios.isCancel(error)) return; before any other error handling",
+      "checklist": [
+        "isCancel is checked before isAxiosError branches that would log the error",
+        "Cancellation is not retried by interceptor or wrapper retry logic",
+        "Aborting the same signal cancels every request that uses it"
+      ],
+      "example": "try {\n  await api.get('/search', { signal: controller.signal });\n} catch (error) {\n  if (axios.isCancel(error)) return; // expected\n  throw error;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/cancellation.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/cancel/CanceledError.js#L15-L19",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/cancel/isCancel.js#L3-L5"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-017",
+      "topic": "errors-and-cancellation",
+      "title": "Use error.config for retry and refresh, but mask it with redact before serialising",
+      "appliesTo": "axios 1.x error reporting",
+      "severity": "should",
+      "when": "Logging an AxiosError, sending it to telemetry, or replaying the failed request",
+      "guidance": "AxiosError#toJSON() returns message, name, stack, config, code and status, and message is enumerable, so JSON.stringify(error) and most loggers include the request config with its headers (Authorization included) and auth object. Pass a redact array of config key names in the request config so toJSON() replaces matching values with [REDACTED ****] case-insensitively at any depth; list a parent key such as auth or proxy to mask the whole value. redact matches key names only, so credentials inside a url string are not masked, and objects that define their own toJSON() such as URL are serialised as-is. redact affects error serialisation only, never the request. The wrapped low-level error stays on error.cause, non-enumerable, and its stack is appended to error.stack after a 'Caused by:' line.",
+      "avoid": "logger.error(error.toJSON()) with the Authorization header still in error.config.headers",
+      "prefer": "Pass redact: ['authorization', 'auth', 'proxy'] and log only the fields you need",
+      "checklist": [
+        "Requests that carry credentials pass a redact array",
+        "Telemetry sends error.code, error.status and error.message rather than the whole config",
+        "Credentials are kept out of url strings, which redact never masks"
+      ],
+      "example": "await api.get('/users/1', {\n  headers: { Authorization: `Bearer ${token}` },\n  redact: ['authorization', 'auth'],\n});\n\n// error.toJSON().config.headers.Authorization === '[REDACTED ****]'",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/AxiosError.js#L230-L259"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-018",
+      "topic": "errors-and-cancellation",
+      "title": "Use validateStatus for expected non-2xx responses instead of catching rejections",
+      "appliesTo": "axios 1.x status handling",
+      "severity": "should",
+      "when": "An endpoint returns 404, 409 or 422 as part of normal control flow",
+      "guidance": "By default axios resolves only for statuses 200-299 and rejects the rest with ERR_BAD_REQUEST for 4xx and ERR_BAD_RESPONSE for 5xx. Pass validateStatus: (status) => boolean to widen or narrow that range, for example (s) => s < 500 so 4xx bodies arrive as data. Two traps: the value is called as a function by settle() whenever it is truthy, so a truthy non-function such as true, 200 or an array throws a TypeError instead of an AxiosError; and an explicit validateStatus: undefined resolves every status while transitional.validateStatusUndefinedResolves is true, which is the default. Use validateStatus: null or a predicate returning true when every status really should resolve, and set validateStatusUndefinedResolves: false if you want explicit undefined to fall back to the default validator.",
+      "avoid": "validateStatus: true, or passing validateStatus through a helper that may turn it into undefined",
+      "prefer": "validateStatus: (status) => status < 500, or validateStatus: null to accept all statuses",
+      "checklist": [
+        "validateStatus is a function, null, or omitted",
+        "Accepted non-2xx statuses are handled from response.status, not from catch",
+        "Any wrapper that forwards validateStatus never forwards undefined by accident"
+      ],
+      "example": "const response = await api.get('/users/missing', {\n  validateStatus: (status) => status < 500,\n});\n\nif (response.status === 404) return null;\nreturn response.data;",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/settle.js#L14-L26",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/response-schema.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-019",
+      "topic": "retries-and-timeouts",
+      "title": "Implement retries yourself in an interceptor or wrapper; axios has no retry option",
+      "appliesTo": "axios 1.x",
+      "severity": "must",
+      "when": "Transient failures should be retried",
+      "guidance": "axios ships no retry option and does not retry 5xx, 429 or network failures on its own. The official retry page implements retries in a response interceptor: read error.config, keep a bounded attempt counter on the config (for example config._retryCount), and re-dispatch with api(config) so the same config, headers and abort signal are reused. Stop as soon as the error is not retryable (4xx other than 429, cancellation, invalid URL, config assertions). Keep the counter small, reset it per logical operation, and never put retry logic in a request interceptor, where the failure cannot be observed. A thin wrapper around the instance is equally valid when you prefer not to add a global response interceptor.",
+      "avoid": "Assuming axios retries failed requests, or adding an unbounded retry loop that re-sends the same config forever",
+      "prefer": "A response interceptor with a bounded _retryCount on error.config and api(config) re-dispatch",
+      "checklist": [
+        "Retry logic lives in one response interceptor or wrapper, not scattered across call sites",
+        "The attempt counter is bounded and stored on the config",
+        "Non-retryable errors stop the loop immediately"
+      ],
+      "example": "api.interceptors.response.use(undefined, async (error) => {\n  const config = error.config;\n  const status = error.response?.status;\n  const retryable = !error.response || status === 429 || (status >= 500 && status < 600);\n  if (!retryable || (config._retryCount ?? 0) >= 3) return Promise.reject(error);\n  config._retryCount = (config._retryCount ?? 0) + 1;\n  return api(config);\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/retry.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-020",
+      "topic": "retries-and-timeouts",
+      "title": "Retry only idempotent requests and transient failure classes",
+      "appliesTo": "axios 1.x retry design",
+      "severity": "must",
+      "when": "Deciding whether a failed request may be sent again",
+      "guidance": "Retry only when repeating the request cannot duplicate a side effect: GET, HEAD, OPTIONS and idempotent PUT or DELETE, and only for network errors with no error.response, 5xx and 429. Do not retry non-idempotent POST bodies such as charges or order creation unless the endpoint is protected by an idempotency key, and do not retry errors that prove the request itself is wrong: ERR_CANCELED, ERR_INVALID_URL, ERR_BAD_OPTION, ERR_BAD_OPTION_VALUE, ERR_NOT_SUPPORT or ERR_DEPRECATED. Re-dispatch the original error.config rather than rebuilding the request, so params, headers, timeout and the abort signal survive, and offer a per-request opt-out flag so a caller can veto a retry for a specific mutation.",
+      "avoid": "Retrying every rejected request, including POSTs to payment or order endpoints",
+      "prefer": "An allowlist of retryable failures plus a config._noRetry opt-out flag",
+      "checklist": [
+        "Only idempotent methods or idempotency-key protected endpoints are retried",
+        "Configuration and cancellation errors are never retried",
+        "A per-request opt-out lets a caller disable retries"
+      ],
+      "example": "if (config._noRetry) return Promise.reject(error);\nconst method = (config.method ?? 'get').toLowerCase();\nconst idempotent = ['get', 'head', 'options', 'put', 'delete'].includes(method);\nif (!idempotent) return Promise.reject(error);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/retry.md"
+    },
+    {
+      "id": "AXIOS-BP-021",
+      "topic": "retries-and-timeouts",
+      "title": "Use exponential backoff and honour Retry-After",
+      "appliesTo": "axios 1.x retry design",
+      "severity": "should",
+      "when": "Retrying after a failure",
+      "guidance": "Retrying immediately can overload a server that is already struggling. Wait progressively longer between attempts, for example 100 * 2 ** attempt milliseconds, and cap the total wait so one request cannot hang on the retry loop. When the failure is a 429 that carries a Retry-After header, prefer the server's value converted to milliseconds and fall back to your own backoff when the header is missing or unparsable. Count the attempt before waiting and stop before the wait when the budget is exhausted, so the last failure is re-rejected immediately. Keep the delay cancellable: race the timer against the request's abort signal so navigation or a user cancel does not keep a retry loop alive.",
+      "avoid": "Looping on api(config) with no delay, or sleeping through a cancellation",
+      "prefer": "Exponential backoff that reads Retry-After on 429 and aborts with the request signal",
+      "checklist": [
+        "Backoff grows per attempt and is capped",
+        "429 responses use Retry-After when it is present and parseable",
+        "The delay is abandoned when the request signal aborts"
+      ],
+      "example": "const delay = (ms: number, signal?: AbortSignal) =>\n  new Promise<void>((resolve, reject) => {\n    const timer = setTimeout(resolve, ms);\n    signal?.addEventListener('abort', () => {\n      clearTimeout(timer);\n      reject(new DOMException('Aborted', 'AbortError'));\n    });\n  });",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/retry.md"
+    },
+    {
+      "id": "AXIOS-BP-022",
+      "topic": "retries-and-timeouts",
+      "title": "Bound every retry loop with a per-attempt timeout and an overall budget",
+      "appliesTo": "axios 1.x timeout and retry design",
+      "severity": "should",
+      "when": "Combining retries with slow or stalled endpoints",
+      "guidance": "A retry loop without a per-attempt timeout multiplies the worst-case wait: attempts times a hung connection. Set a timeout on the instance, use smaller per-attempt overrides where needed, and decide explicitly whether a timeout counts as retryable (it normally does for idempotent requests). Remember what timeout measures: response.duration and the timeout window start when the adapter is invoked, after request interceptors and transformRequest have run, and stop when the adapter settles, so interceptor work and your own backoff sleeps are outside every timeout - budget them yourself. Track total elapsed time against your own deadline, not only the attempt count.",
+      "avoid": "A retry loop whose total worst-case time is attempts multiplied by an unbounded timeout",
+      "prefer": "Finite timeout per attempt plus an overall deadline checked before each retry",
+      "checklist": [
+        "Every attempt inherits a finite timeout from the instance",
+        "The retry loop has both an attempt limit and an elapsed-time budget",
+        "Backoff sleeps are counted against the caller's deadline"
+      ],
+      "example": "const deadline = Date.now() + 20_000;\n// inside the retry branch\nif (Date.now() + backoff > deadline) return Promise.reject(error);\nawait delay(backoff, config.signal);\nreturn api(config);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/response-schema.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/retry.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-023",
+      "topic": "retries-and-timeouts",
+      "title": "Pick one timeout error-code contract across the adapters you use",
+      "appliesTo": "axios 1.x timeouts",
+      "severity": "should",
+      "when": "Code classifies timeouts from error.code",
+      "guidance": "The http and xhr adapters reject timeouts with ECONNABORTED by default; setting transitional.clarifyTimeoutError to true switches those adapters to ETIMEDOUT. The fetch adapter always rejects timeouts with ETIMEDOUT, regardless of the flag. If one handler must work across adapters, either accept both codes or set clarifyTimeoutError: true on the instance and still tolerate ECONNABORTED for the paths where the flag does not apply. The message defaults to 'timeout of Nms exceeded' and can be replaced with timeoutErrorMessage. A timeout error has no response, so read error.config and error.code rather than error.response.",
+      "avoid": "Handling only ETIMEDOUT while the instance still uses the default ECONNABORTED timeout code",
+      "prefer": "instance-level transitional: { clarifyTimeoutError: true } plus a handler that accepts both codes",
+      "checklist": [
+        "The instance sets clarifyTimeoutError explicitly if ETIMEDOUT is expected",
+        "Handlers accept the code each adapter in use actually produces",
+        "timeoutErrorMessage is set where callers need a domain-specific message"
+      ],
+      "example": "const api = axios.create({\n  timeout: 5000,\n  transitional: { clarifyTimeoutError: true },\n});\n\n// handler\nif (error.code === 'ETIMEDOUT' || error.code === 'ECONNABORTED') { /* timed out */ }",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/adapters/http.js#L860-L874",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/defaults/transitional.js#L3-L11"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-024",
+      "topic": "security-and-serialization",
+      "title": "Cap response and request body sizes for hosts you do not fully trust",
+      "appliesTo": "Node.js http and fetch adapters",
+      "severity": "must",
+      "when": "Calling an API outside your own trust boundary, with decompression enabled",
+      "guidance": "maxContentLength and maxBodyLength default to -1, which means unlimited, and decompress defaults to true, so a small gzip, deflate, brotli or zstd body can expand to gigabytes and exhaust the Node.js process. Set both limits on the instance or per request whenever the server is not fully trusted. The Node.js http adapter enforces both chunk-by-chunk during streaming decompression and rejects with ERR_BAD_RESPONSE ('maxContentLength size of N exceeded'); the fetch adapter enforces them when the size is declared or the body can be tracked; the XHR adapter does not enforce them at all, so a browser that needs a cap must use adapter: 'fetch'. For responseType: 'stream' the http adapter still applies maxContentLength, and response.duration then measures only the time until the stream is available.",
+      "avoid": "Leaving maxContentLength and maxBodyLength at -1 while calling third-party or user-supplied URLs",
+      "prefer": "axios.create({ maxContentLength: 10 * 1024 * 1024, maxBodyLength: 10 * 1024 * 1024 })",
+      "checklist": [
+        "Instances that call untrusted hosts set both limits",
+        "Browser code that needs a cap uses adapter: 'fetch'",
+        "decompress is disabled only deliberately, never as a substitute for a size cap"
+      ],
+      "example": "const untrusted = axios.create({\n  maxContentLength: 10 * 1024 * 1024,\n  maxBodyLength: 10 * 1024 * 1024,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/misc/security.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-025",
+      "topic": "security-and-serialization",
+      "title": "Never spread user-controlled config keys into an axios call",
+      "appliesTo": "Node.js servers that forward requests",
+      "severity": "must",
+      "when": "A handler forwards, merges or spreads request input into an axios config",
+      "guidance": "Several config keys decide where the request goes: baseURL, url, allowAbsoluteUrls, socketPath, proxy, httpAgent, httpsAgent, transport and adapter. socketPath makes axios talk to a local UNIX socket and ignore the URL's host and port, which bypasses hostname allowlists; restrict it with allowedSocketPaths or reject it from untrusted input. baseURL is a URL-construction convenience, not a security boundary: a user-controlled relative url can contain .. segments that the platform URL parser normalises outside the intended path prefix, and allowAbsoluteUrls: false does not validate relative paths. Build the final URL yourself, validate its origin and pathname against an allowlist, and pass only the fields you allow.",
+      "avoid": "axios({ ...req.query }) or axios.create({ ...parsedBody }) with unknown keys",
+      "prefer": "Explicitly pick url, method, params, headers and body from validated input",
+      "checklist": [
+        "No request body or query object is spread into an axios config",
+        "socketPath is rejected or constrained with allowedSocketPaths",
+        "The resolved URL is validated by origin and pathname, not by baseURL alone"
+      ],
+      "example": "// only allowlisted keys reach axios\nconst { id } = paramsSchema.parse(input);\nconst url = new URL(`/v1/users/${encodeURIComponent(id)}`, API_ORIGIN);\nif (url.origin !== API_ORIGIN) throw new Error('blocked');\nawait api.get(url.href);",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/misc/security.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-026",
+      "topic": "security-and-serialization",
+      "title": "Configure proxies explicitly and remember HTTP/2 cannot be proxied",
+      "appliesTo": "Node.js http adapter",
+      "severity": "should",
+      "when": "The environment needs an egress proxy, or httpVersion: 2 is in use",
+      "guidance": "Set proxy explicitly on the instance, or rely on http_proxy, https_proxy and no_proxy (IPv4 and IPv6 CIDR ranges are supported, with bracketed IPv6 accepted). proxy: false ignores the environment variables and connects directly. For https targets axios establishes a CONNECT tunnel through the proxy and sends Proxy-Authorization only on the CONNECT request; origin TLS options come from the configured httpsAgent, or from https.globalAgent.options when no agent is set, and a request-specific agent must carry every CA it needs. On Node versions with native environment proxy support, an agent with proxyEnv lets Node own the environment proxy handling. HTTP/2 requests (httpVersion: 2) ignore proxy environment variables and reject an explicit proxy object with ERR_NOT_SUPPORT, and the HTTP/2 adapter does not follow redirects.",
+      "avoid": "Assuming an environment proxy covers httpVersion: 2 requests, or re-adding TLS options only to httpsAgent partially",
+      "prefer": "Explicit proxy config on the instance, or one agent with proxyEnv and a verified CA set",
+      "checklist": [
+        "Egress proxy configuration lives on the instance defaults",
+        "no_proxy covers internal hosts and CIDR ranges",
+        "HTTP/2 endpoints are documented as unproxied and redirect-free"
+      ],
+      "example": "const api = axios.create({\n  proxy: { protocol: 'http', host: 'proxy.corp.net', port: 3128 },\n});\n\n// direct connection that ignores env proxies\nconst direct = axios.create({ proxy: false });",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/http2.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/adapters/http.js#L1239-L1248"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-027",
+      "topic": "security-and-serialization",
+      "title": "Use auth only for HTTP Basic, send tokens as headers, and declare secret headers to strip on redirect",
+      "appliesTo": "axios 1.x authentication",
+      "severity": "must",
+      "when": "Attaching credentials to a request",
+      "guidance": "The auth option sets an Authorization header with HTTP Basic credentials and overwrites any Authorization header you set yourself; it also wins over credentials embedded in the URL, which the Node http and fetch adapters read when auth is absent. Bearer tokens and API keys belong in a custom Authorization or X-API-Key header, ideally set from a request interceptor so the token is read fresh so each request can carry the current one. On redirects the Node adapter strips standard credentials on a cross-origin hop, so list custom secret headers in sensitiveHeaders (a non-array value rejects with ERR_BAD_OPTION_VALUE) and they are removed case-insensitively for a different origin. beforeRedirect runs after that stripping, so re-add credentials only for a trusted https destination and check options.protocol first.",
+      "avoid": "auth: { username: apiKey } for a bearer token, or re-adding Authorization in beforeRedirect without checking the protocol",
+      "prefer": "auth only for Basic; Authorization/X-API-Key headers plus sensitiveHeaders: ['x-api-key']",
+      "checklist": [
+        "Basic credentials go through auth; tokens go through a header",
+        "Every custom secret header is named in sensitiveHeaders",
+        "beforeRedirect never re-adds credentials on a downgraded destination"
+      ],
+      "example": "const api = axios.create({\n  baseURL: 'https://api.example.com',\n  sensitiveHeaders: ['X-API-Key'],\n});\n\napi.interceptors.request.use((config) => {\n  config.headers.set('X-API-Key', currentKey());\n  return config;\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/authentication.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/misc/security.md"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-028",
+      "topic": "security-and-serialization",
+      "title": "Declare cookies and XSRF explicitly with withCredentials and withXSRFToken",
+      "appliesTo": "browser xhr and fetch adapters",
+      "severity": "should",
+      "when": "Calling another origin from a browser and expecting cookies or an XSRF header",
+      "guidance": "withCredentials makes cross-site requests send credentials such as cookies, HTTP auth and TLS client certificates, and the server must answer with Access-Control-Allow-Credentials: true and a specific Access-Control-Allow-Origin. withXSRFToken controls the XSRF header separately: undefined, the default, sets it only for same-origin requests; true always sets it; false never sets it; and a function decides per request from the internal config. Newer axios versions no longer enable the XSRF header merely because withCredentials is true, so set both flags deliberately. axios reads the cookie named by xsrfCookieName and sets the header named by xsrfHeaderName, and the check is strict: the string 'false' does not disable XSRF, only boolean false does.",
+      "avoid": "Relying on withCredentials alone to get the XSRF header on a cross-origin request",
+      "prefer": "Set withXSRFToken only for the origins that validate XSRF, and withCredentials only where cookies are needed",
+      "checklist": [
+        "withXSRFToken is left undefined unless cross-origin XSRF is required",
+        "withCredentials is set only where the CORS response allows credentials",
+        "xsrfCookieName and xsrfHeaderName match the server's cookie and header names"
+      ],
+      "example": "const api = axios.create({\n  baseURL: 'https://api.example.com',\n  withCredentials: true,\n  withXSRFToken: (config) => config.url?.startsWith('/admin') ?? false,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/misc/security.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/helpers/resolveConfig.js#L97-L115"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-029",
+      "topic": "security-and-serialization",
+      "title": "Keep secrets out of error logs, serialised configs and URLs",
+      "appliesTo": "axios 1.x error reporting",
+      "severity": "must",
+      "when": "Logging, reporting or persisting errors and request configs",
+      "guidance": "error.config carries your headers and auth object, and AxiosError#toJSON() includes config together with message, name, code, status and stack, so logging an error dumps credentials. Pass redact: ['authorization', 'auth', 'proxy'] in the request config so toJSON() masks those keys recursively and case-insensitively. redact does not mask credentials inside a url string and does not scan objects that define their own toJSON(), so keep secrets out of URLs as well. Never log the raw config object, and treat request and response headers as secrets whenever they carry tokens or cookies. Message-level redaction is narrower: only the invalid-URL error masks userinfo, query values and fragment contents before building its message.",
+      "avoid": "Logging error.toJSON() or error.config directly from a request that carries an Authorization header",
+      "prefer": "Log error.code, error.status and error.message, and pass redact for the config fields you must keep",
+      "checklist": [
+        "Requests with credentials pass a redact array",
+        "Error logging sends selected fields, not the whole error object",
+        "Credentials are sent in headers or auth, never in the URL"
+      ],
+      "example": "await api.get('/users/1', {\n  headers: { Authorization: `Bearer ${token}` },\n  redact: ['authorization', 'auth', 'proxy'],\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/misc/security.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/error-handling.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/lib/core/AxiosError.js#L230-L259"
+      ]
+    },
+    {
+      "id": "AXIOS-BP-030",
+      "topic": "security-and-serialization",
+      "title": "Let axios derive the body content type and keep transforms and params serialization explicit",
+      "appliesTo": "axios 1.x serialization",
+      "severity": "should",
+      "when": "Sending objects, FormData, URL-encoded bodies or query params",
+      "guidance": "The default transformRequest derives Content-Type from the data: a plain object becomes application/json, URLSearchParams becomes application/x-www-form-urlencoded;charset=utf-8, an object sent with a multipart/form-data content type becomes FormData, and post, put and patch requests that still have no content type fall back to application/x-www-form-urlencoded. Do not set Content-Type: multipart/form-data by hand for browser, worker or React Native FormData - the runtime adds the boundary; use postForm/putForm/patchForm or a Node FormData, and set formDataHeaderPolicy: 'content-only' for FormData objects you do not fully trust. The default transformResponse parses JSON when forcedJSONParsing is on (the default) without a responseType, or when responseType is 'json'; silentJSONParsing: false with responseType: 'json' makes invalid JSON reject with ERR_BAD_RESPONSE. Custom transforms must return a string or a Buffer, ArrayBuffer, FormData, Stream, Blob or File. params are percent-encoded by default with : $ , and + kept readable, nested objects use bracket notation, null becomes an empty string and undefined is dropped; use paramsSerializer: { encode } or { serialize } when a backend needs another format, and never pass circular params, which reject with ERR_BAD_OPTION_VALUE.",
+      "avoid": "Setting 'Content-Type': 'multipart/form-data' by hand, or assuming response.data is already an object when responseType was forced to 'json' with silentJSONParsing off",
+      "prefer": "Pass the object or FormData and let the default transform set the header; configure paramsSerializer.encode when a backend needs strict RFC 3986 encoding",
+      "checklist": [
+        "No manual multipart Content-Type on browser FormData",
+        "responseType: 'json' plus transitional.silentJSONParsing: false is set where invalid JSON must reject",
+        "paramsSerializer is used for backend-specific encodings and params is never circular"
+      ],
+      "example": "await api.postForm('/upload', { file, description: 'report' });\n\nawait api.get('/search', {\n  params: { filter: JSON.stringify({ startedAt: '2026-01-23' }) },\n  paramsSerializer: { encode: encodeURIComponent },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/request-config.md",
+      "sources": [
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/getting-started/upgrade-guide.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/x-www-form-urlencoded-format.md",
+        "https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/docs/pages/advanced/multipart-form-data-format.md"
+      ]
     }
   ]
 }

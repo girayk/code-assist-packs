@@ -1,25 +1,93 @@
-# @nestjs/bullmq module visibility evidence
+# Evidence — `@nestjs/bullmq` 12.0.2 (pack line `nest-bullmq`)
 
-The verified npm release is [12.0.2](https://registry.npmjs.org/@nestjs%2fbullmq/12.0.2). The upstream tag `@nestjs/bullmq@12.0.2` resolves to `e1161aa41c204d583d8d4869a6234efc942464c8`. The npm metadata reports the same `gitHead`. The published tarball integrity and compiled registration and token code were checked.
+Pinned pack version: `12.0.2`. Offline archive release: `12.0.2` — **no version delta**; the
+pack version, the archive release and the published tarball metadata all describe the same
+release, and npm's `gitHead` resolves to the pinned commit below.
 
-## Rule evidence
+Full pinned commit: `e1161aa41c204d583d8d4869a6234efc942464c8` (nestjs/bull).
 
-| Rule | Status | Evidence |
-| --- | --- | --- |
-| NEST-QUEUE-004 | Hold | [Registration and exports](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209). [Upstream runtime test](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L23-L46). The test resolves a queue exported by the dynamic module and asserts its name. The queue token depends on the queue name. The Redis configuration key selects connection options. These positive assertions support an advisory. |
+What changed in this enrichment pass: `selectors[1]` (`NEST-QUEUE-005`) and `selectors[2]`
+(`NEST-QUEUE-006`) were appended, and the new top-level `bestPractices` array (24 entries, 4
+topics) was added. `format`, `type`, `name`, `dependency`, `version`, `requires`, `evidence`,
+`selectors[0]`, `participants` (including the two blocking contracts) and `features` are
+byte-identical to the baseline. There is no `manifest` block: the published
+`packages/bullmq/package.json` declares no `engines` field, so no manifest rule exists — the
+verification harness exempts the two pre-existing blocking contracts (`NEST-QUEUE-001`,
+`NEST-QUEUE-002`) precisely because they shipped without a test permalink.
 
-## Supporting source and test lines
+Status legend:
 
-- [Redis configuration key lookup](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L144-L160)
-- [`packages/bullmq/lib/bull.providers.ts` lines 193–210](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L193-L210)
-- [`packages/bullmq/lib/decorators/inject-queue.decorator.ts` lines 1–11](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/decorators/inject-queue.decorator.ts#L1-L11)
-- [`packages/bull-shared/lib/utils/get-queue-token.util.ts` lines 1–3](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bull-shared/lib/utils/get-queue-token.util.ts#L1-L3)
-- [`packages/bullmq/e2e/module.e2e-spec.ts` lines 49–86](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L49-L86)
-- [`packages/bullmq/e2e/shutdown.e2e-spec.ts` lines 29–60](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/shutdown.e2e-spec.ts#L29-L60)
-- [`packages/bullmq/e2e/shutdown.e2e-spec.ts` lines 74–81](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/shutdown.e2e-spec.ts#L74-L81)
+- **Test** — a paired upstream test (the `test` URL) exercises the failure.
+- **Document (advisory)** — the rule is advisory: it blocks only on an explicit, non-nullish
+  misuse that the engine can prove from one file, never on a shape it cannot resolve; the
+  evidence is the documented runtime contract at the cited lines.
+- **Contract (blocking extends)** — a pre-existing blocking `participants.contracts` rule of
+  kind `extends`; preserved verbatim, intentionally shipped without a `test` permalink.
+- **Manifest** — the rule would be decided from package metadata; none in this pack.
 
-## Deferred (needs engine support)
+## Per-rule evidence (5 rules)
 
-| Area | Remaining work |
-| --- | --- |
-| Provider visibility | Read all variadic queue registrations and resolve registerQueueAsync and custom queue-token providers. A separate runtime test injects the second registered queue and checks that adding a job succeeds. |
+| Rule | Layer | Status | Evidence | Source | Test |
+| --- | --- | --- | --- | --- | --- |
+| `NEST-QUEUE-001` | `participants.contracts` — processor base class | Contract (blocking extends) | A `@Processor()` provider must extend `WorkerHost`. `BullExplorer.registerWorkers()` collects providers carrying `PROCESSOR_METADATA` and then checks `instance instanceof WorkerHost`; anything else throws `InvalidProcessorClassError` with the message `Processor class ("<name>") should inherit from the abstract "WorkerHost" class.` ([explorer lines 112-114](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L114), [error class](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/errors/invalid-processor-class.error.ts#L4-L10)). Preserved unchanged from the baseline. | https://docs.nestjs.com/techniques/queues | — (blocking contract preserved without a test permalink) |
+| `NEST-QUEUE-002` | `participants.contracts` — queue events listener base class | Contract (blocking extends) | A `@QueueEventsListener()` provider must extend `QueueEventsHost`. `BullExplorer.registerQueueEventListeners()` checks `instance instanceof QueueEventsHost` and otherwise throws `InvalidQueueEventsListenerClassError` with the message `Queue events listener class ("<name>") should inherit from the abstract "QueueEventsHost" class.` ([explorer lines 308-311](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L308-L311), [error class](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/errors/invalid-queue-events-listener-class.error.ts#L4-L10)). Preserved unchanged from the baseline. | https://docs.nestjs.com/techniques/queues | — (blocking contract preserved without a test permalink) |
+| `NEST-QUEUE-004` | `features[0].rule` — queue visibility | Document (advisory) | `registerQueue()` returns a dynamic module that exports only its queue providers, and the queue token is derived from the queue name (`BullQueue_<name>`, or `BullQueue_default`). The upstream e2e test registers a queue and resolves it with `getQueueToken('test')`, asserting `queue.name`. `BullExplorer.getQueueOptions` logs `No Queue was found with the given name (<name>). Check your configuration.` and rethrows when neither the queue nor the shared configuration resolves ([explorer lines 132-147](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L132-L147)). Advisory: visibility depends on module imports that a single-file selector cannot enumerate. | https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L194-L209 | https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L23-L46 |
+| `NEST-QUEUE-005` | `selectors[1]` — `call` + `argumentContract` (`plainObject`, `allowMissing: true`) on argument 0 | Document (advisory) | `registerQueue(...options)`, `registerQueueAsync(...options)`, `registerFlowProducer(...options)` and `registerFlowProducerAsync(...options)` all treat each argument as an options object: `createQueueOptionProviders` maps `option => ({ ...optionalDepHolder.getDependencyRef(option.name), ...option })`, and the provider factory reads `option.name`, `option.configKey` and `option.processors`. A string (the most common mistake — confusing `registerQueue({ name: 'audio' })` with `@InjectQueue('audio')`), an array or a number has none of those properties, so `getQueueOptionsToken(undefined)` and `getQueueToken(undefined)` fall back to `BullMQQueueOptions_default` / `BullQueue_default` and the queue is registered under `default` instead of failing. Advisory: the mistake is a silent mis-registration, not a throw, and there is no upstream test asserting a rejection for it. | https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164 | — |
+| `NEST-QUEUE-006` | `selectors[2]` — `call` + `argumentContract` (`anyOf` `nonEmptyString` \| `plainObject`) on argument 0 | Document (advisory) | Both overloads require a first argument. `forRoot(keyOrConfig, bullConfig)` normalizes to `[configKey, sharedBullConfig]` and immediately destructures `const { extraOptions, ...config } = sharedBullConfig;`, so `BullModule.forRoot()` throws a `TypeError` while the module file is evaluated; `forRootAsync(keyOrAsyncConfig, asyncBullConfig)` passes `[asyncSharedBullConfig]` to `getUniqImports`, which maps `option => option.imports`, so `BullModule.forRootAsync()` throws the same way. The `anyOf` test deliberately allows **either** a non-empty string (the documented named-configuration form `forRoot('alternative-config', {...})`) **or** a plain object, so only a call with no usable first argument can be flagged. Advisory: no upstream test asserts this exact TypeError. | https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141 | — |
+
+### Supporting source and test lines
+
+- [Shared-configuration token derivation](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/utils/get-shared-config-token.util.ts#L1-L5)
+- [Queue options token derivation](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/utils/get-queue-options-token.util.ts#L1-L3)
+- [Queue token derivation (`@nestjs/bull-shared`)](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bull-shared/lib/utils/get-queue-token.util.ts#L1-L3)
+- [Queue provider factory and `options.name || item.name`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L193-L214)
+- [`@InjectQueue` = `Inject(getQueueToken(name))`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/decorators/inject-queue.decorator.ts#L10-L11)
+- [Explorer: `PROCESSOR_METADATA` scan and `WorkerHost` check](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L69-L130)
+- [Explorer: `targetQueueName = queueName || 'default'`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L102-L105)
+- [Explorer: request-scoped processor resolution through `loadPerContext`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L184-L210)
+- [`BullRegistrar.onModuleInit` and `manualRegistration`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.registrar.ts#L14-L37)
+- [Shutdown ordering: workers close in `onModuleDestroy`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L56-L62)
+- [Shutdown ordering: queue `onApplicationShutdown`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L103-L115)
+- [Upstream e2e: full flow (processor + queue events listener)](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L641-L698)
+- [Upstream e2e: manual registration and the `.worker` / `.queueEvents` getters](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L729-L767)
+- [Upstream e2e: processor discovery through `useClass`, `useValue`, `useFactory`](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/module.e2e-spec.ts#L838-L946)
+- [Upstream e2e: an active job finishes while the application closes](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/e2e/shutdown.e2e-spec.ts#L16-L84)
+
+## Deliberate zero-false-positive omissions
+
+Every candidate below was read against `packages/bullmq/lib/**` and then left out because the
+implementation does not reject the shape, or because the engine cannot prove the condition
+from a single file without flagging valid code. Candidates that are still worth knowing are
+covered by the `bestPractices` entries named in the last column.
+
+| Candidate rule | What the implementation actually does | Why it stayed out (zero-FP) | Covered instead by |
+| --- | --- | --- | --- |
+| `@Processor()` with no queue name must be rejected | Not a rejection: `Processor(queueNameOrOptions?)` builds `{ name: queueName }`, and the explorer resolves `targetQueueName = queueName \|\| 'default'`. An unnamed processor is a documented, working way to consume the default queue. | Flagging it would block valid code that intentionally uses the `default` queue registered by `registerQueue({})`. | `NEST-BULLMQ-BP-002` (one queue-name constant), and the "must have an explicit `name`" half of it is guidance only |
+| `@InjectQueue()` with no name must be rejected | Not a rejection: `InjectQueue(name?)` is `Inject(getQueueToken(name))`, and `getQueueToken(undefined)` yields the literal token `BullQueue_default`, which `registerQueue({})` provides. | Same reasoning: an unnamed queue is legal and injectable. | `NEST-BULLMQ-BP-002`, `sdk-contracts.md` §2 |
+| `registerQueue({})` without `name` must be rejected | `createQueueAndWorkers` uses `options.name ?? 'default'`, and both `getQueueOptionsToken(undefined)` and `getQueueToken(undefined)` return their `_default` variants. Registering the default queue without a name is valid. | The only provable part is the *argument-shape* misuse, which `NEST-QUEUE-005` already expresses; requiring `name` inside the object literal would fire on `registerQueue({ connection })` configurations that legitimately target the default queue. | `NEST-QUEUE-005`, `NEST-BULLMQ-BP-002` |
+| `registerQueue()` called with no arguments | `registerQueue(...options)` does `[].concat(options)` and returns a dynamic module whose `providers` and `exports` are both empty. Nothing throws; it simply registers no queue. | A call with zero arguments is harmless at compile time and the engine's `plainObject` test with `allowMissing: true` already leaves it unresolved, so the rule cannot fire on it. | — |
+| `configKey` without a matching `forRoot(key, ...)` (`MissingBullSharedConfigurationError`) | Real throw: the conditional dependency holder throws when `depToken !== optionalDepToken && !this._dependencyRef`, with the message `Configuration "<key>" referenced from the "Queue(<name>)" options does not exist.` | The throw depends on a *different* call in a different file (`forRoot('key', ...)` in the application module); a single-file selector cannot see it, and flagging every non-default `configKey` would fire on correctly configured apps. | `NEST-BULLMQ-BP-004`, `sdk-contracts.md` §1 |
+| `@Processor` class that does not extend `WorkerHost` | Real throw: `InvalidProcessorClassError` ([explorer lines 112-114](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L114)). | Already carried by the blocking `participants.contracts` rule `NEST-QUEUE-001`; adding a second selector for the same condition would duplicate the report. | `NEST-QUEUE-001`, `NEST-BULLMQ-BP-013` |
+| `@QueueEventsListener` class that does not extend `QueueEventsHost` | Real throw: `InvalidQueueEventsListenerClassError` ([explorer lines 308-311](https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L308-L311)). | Same: already covered by `NEST-QUEUE-002`. | `NEST-QUEUE-002`, `NEST-BULLMQ-BP-017` |
+| Processor without a `process()` method | `WorkerHost` declares `abstract process(job, token?)`, so a subclass that omits it does not compile; at runtime the explorer binds `instance.process` unconditionally. | The failure is a TypeScript error, not a runtime rejection the engine can prove without resolving the class hierarchy. | `NEST-BULLMQ-BP-013` |
+| `@Process('name')` handler routing | Bull-only API: BullMQ routes every job on the queue into the single `process` method; the NestJS queues chapter warns about it explicitly. | `@Process` is not imported from `@nestjs/bullmq`, so a `prohibit` selector on this pack's origin cannot see it, and a global prohibition would be outside this pack's scope. | `NEST-BULLMQ-BP-015`, `sdk-contracts.md` §6 |
+| `this.worker` / `this.queueEvents` read before registration | Real throw (`"Worker" has not yet been initialized. ...`), asserted by the upstream e2e test. | The failure depends on *when* the getter is read relative to `BullModule`'s `onModuleInit`; the engine has no lifecycle-ordering selector for a property access. | `NEST-BULLMQ-BP-018`, `sdk-contracts.md` §5 |
+| Event handler on a request-scoped provider is ignored | `handleWorkerEvents` logs a warning and returns when `!wrapper.isDependencyTreeStatic()`; `registerQueueEventListeners` does the same. Warn-only, no throw. | Whether a provider is request-scoped depends on the whole dependency tree, which a single-file selector cannot compute. | `NEST-BULLMQ-BP-017`, `sdk-contracts.md` §5 |
+| `@Processor(name, workerOptions)` with a non-object second argument | `Processor(queueName, maybeWorkerOptions)` stores the second argument under `WORKER_METADATA` only when truthy, and the explorer spreads it into the worker options; a non-object would spread to nothing. | A non-object second argument is not representable in TypeScript and has no upstream test; the zero-FP bar is not met for a condition nobody can write in type-checked code. | `NEST-BULLMQ-BP-016` |
+| BullMQ job-option misuse (`attempts: 0`, invalid `backoff`, `repeat`, `priority` out of range) | Options are forwarded verbatim to the BullMQ `Queue`/`Worker` constructors; validation lives in `bullmq`, which is not the pinned repository here. | The pack's offline evidence covers `nestjs/bull` only; asserting bullmq's own validation would not be verifiable against the pinned commit. `attempts: 0` is still an explicit literal the engine could see, but no offline source pins the rejection. | `NEST-BULLMQ-BP-008`, `-009`, `-010`, `-011`, `-012` |
+| `enableShutdownHooks()` missing | Without it Nest never runs the shutdown hooks on a signal, so the drain ordering never happens. | Absence of a call in one file is not provable as a defect (hooks may be enabled in another entry file), and `NEST-LIFE-001` in the `@nestjs/core` pack already owns the argument shape of that call. | `NEST-BULLMQ-BP-020` |
+| Manifest rule on `engines.node` | The published `packages/bullmq/package.json` has no `engines` field, and the manifest metadata reports `engines: null`. | There is no upstream range to compare against, so a manifest rule would invent a requirement. | `README.md` (Versions and pins) |
+
+## Scope and examples
+
+| Rule | Invalid | Valid neighbor | Left unresolved (advisory) |
+| --- | --- | --- | --- |
+| `NEST-QUEUE-001` | `@Processor('audio') class P { async process(job: Job) {} }` (registered as a provider, no `WorkerHost`) | `@Processor('audio') class P extends WorkerHost { async process(job: Job) {} }` | processor supplied through `useFactory` whose returned class the selector cannot resolve |
+| `NEST-QUEUE-002` | `@QueueEventsListener('audio') class E {}` (registered as a provider, no `QueueEventsHost`) | `@QueueEventsListener('audio') class E extends QueueEventsHost {}` | listener reached through an aliased provider token |
+| `NEST-QUEUE-004` | `@InjectQueue('audio')` in a module that neither registers `'audio'` nor imports a module exporting it | `@InjectQueue('audio')` next to `imports: [BullModule.registerQueue({ name: 'audio' })]` | queue registered in another file through a variable name, or exported transitively |
+| `NEST-QUEUE-005` | `BullModule.registerQueue('audio')`, `BullModule.registerQueue(['audio'])`, `BullModule.registerQueueAsync('audio')`, `BullModule.registerFlowProducer(42)` | `BullModule.registerQueue({ name: 'audio' })`, `BullModule.registerQueue({ name: 'a' }, { name: 'b' })`, `BullModule.registerQueue()` | `BullModule.registerQueue(queueOptions)` (variable), `BullModule.registerQueue(...queueConfigs)` (spread), `BullModule.registerQueue(isProd ? prodOpts : devOpts)` |
+| `NEST-QUEUE-006` | `BullModule.forRoot()`, `BullModule.forRootAsync()` | `BullModule.forRoot({ connection })`, `BullModule.forRoot('alternative-config', { connection })`, `BullModule.forRootAsync({ useFactory: () => ({ connection }) })` | `BullModule.forRoot(await loadConfig())`, `BullModule.forRoot(configFromEnv)`, `BullModule.forRootAsync(asyncConfig)` (any non-literal first argument) |
+
+Best-practice documents split by topic: `nest-bullmq/<topic>.md` for `queues-and-producers`,
+`workers-and-processors` and `flows-and-reliability`; the `core` entries render inline in the
+release guide.

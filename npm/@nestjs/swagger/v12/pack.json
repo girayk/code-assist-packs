@@ -12,6 +12,24 @@
     "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/lib/document-builder.ts#L153-L171",
     "https://github.com/nestjs/swagger/blob/37db774e171896d77b61c85e3c8218648a5e835d/e2e/validate-schema.e2e-spec.ts#L418-L424"
   ],
+  "manifest": {
+    "declarations": [
+      {
+        "feature": "nodeEngineCompatibility",
+        "field": "engines",
+        "member": "node",
+        "compatibility": {
+          "range": "^20.19.0 || >=22.12.0",
+          "rule": {
+            "id": "NEST-OAS-003",
+            "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/package.json#L38-L40",
+            "requirement": "The consumer Node.js engine declaration must overlap the range declared by @nestjs/swagger 12 (^20.19.0 || >=22.12.0).",
+            "fix": "Declare a Node.js range that overlaps ^20.19.0 || >=22.12.0."
+          }
+        }
+      }
+    ]
+  },
   "selectors": [
     {
       "feature": "openApi",
@@ -75,6 +93,599 @@
           "fix": "Prefix the document extension key with x-."
         }
       }
+    },
+    {
+      "feature": "openApi",
+      "kind": "instance",
+      "names": [
+        "DocumentBuilder"
+      ],
+      "from": "@nestjs/swagger",
+      "members": [
+        "addExtension"
+      ],
+      "argumentContract": {
+        "member": "addExtension",
+        "argument": 2,
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "root",
+            "info"
+          ],
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "NEST-OAS-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L153-L171",
+          "requirement": "The third argument of DocumentBuilder.addExtension is ExtensionLocation = 'root' | 'info' (default 'root'). Any other value writes the extension onto this.document[location] instead of the document root: a name no document field matches throws a TypeError, and an array-valued field such as tags or servers drops the property when the document is serialized.",
+          "fix": "Pass 'root' or 'info' as the third argument, or omit it to keep the default 'root'."
+        }
+      }
+    },
+    {
+      "feature": "openApi",
+      "kind": "instance",
+      "names": [
+        "DocumentBuilder"
+      ],
+      "from": "@nestjs/swagger",
+      "members": [
+        "addSecurityRequirements"
+      ],
+      "argumentContract": {
+        "member": "addSecurityRequirements",
+        "argument": 1,
+        "test": {
+          "kind": "array",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "NEST-OAS-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L219-L235",
+          "requirement": "addSecurityRequirements(name, requirements) copies requirements verbatim into the security requirement object, which is a Record<string, string[]>; a non-array second argument produces a document that fails OpenAPI validation. Omit it to document the scheme without scopes.",
+          "fix": "Pass the scope names as an array of strings, for example addSecurityRequirements('oauth2', ['pets:write']), or omit the second argument."
+        }
+      }
+    },
+    {
+      "feature": "openApi",
+      "kind": "call",
+      "names": [
+        "SwaggerModule.setup"
+      ],
+      "from": "@nestjs/swagger",
+      "checks": [
+        {
+          "argument": 3,
+          "fields": [
+            "patchDocumentOnRequest"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "rule": {
+            "id": "NEST-OAS-006",
+            "advisory": true,
+            "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L378-L398",
+            "requirement": "SwaggerCustomOptions.patchDocumentOnRequest is called as a function while serving swagger-ui-init.js (and again for the JSON/YAML definition routes), so a non-function value throws on the first documentation request.",
+            "fix": "Pass a function such as (req, res, document) => document (or an async function), or remove the option."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEST-OAS-BP-001",
+      "topic": "core",
+      "title": "Create the OpenAPI document lazily with a factory function",
+      "appliesTo": "SwaggerModule.setup() third argument, SwaggerModule.createDocument()",
+      "severity": "should",
+      "when": "setup() runs during bootstrap and createDocument() would otherwise scan every module, controller and DTO before the server listens.",
+      "guidance": "SwaggerModule.setup(path, app, documentOrFactory, options) accepts a document object or a function returning one. With an object, createDocument() already ran during bootstrap; with a factory, serveDocuments() calls getBuiltDocument() only the first time a documentation route is requested, and memoizes the result for later requests. The lazy form also keeps generation after the rest of bootstrap, so app.enableVersioning() and app.setGlobalPrefix() are in effect when paths are computed. The same factory is what the official bootstrap snippet uses.",
+      "avoid": "Computing SwaggerModule.createDocument(app, config) inline and passing the finished object to setup().",
+      "prefer": "const documentFactory = () => SwaggerModule.createDocument(app, config); SwaggerModule.setup('api', app, documentFactory);",
+      "checklist": [
+        "setup() receives a function, not a pre-built document",
+        "createDocument() is the only call inside that function",
+        "enableVersioning()/setGlobalPrefix() run before the app is used"
+      ],
+      "example": "import { NestFactory } from '@nestjs/core';\nimport { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';\nimport { AppModule } from './app.module';\n\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  app.setGlobalPrefix('api');\n  app.enableVersioning();\n\n  const config = new DocumentBuilder()\n    .setTitle('Cats example')\n    .setVersion('1.0')\n    .build();\n\n  const documentFactory = () => SwaggerModule.createDocument(app, config);\n  SwaggerModule.setup('api', app, documentFactory);\n\n  await app.listen(process.env.PORT ?? 3000);\n}\nawait bootstrap();",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/introduction.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L323-L333",
+        "https://docs.nestjs.com/openapi/other-features.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-002",
+      "topic": "core",
+      "title": "Mount the docs UI and definitions only outside production",
+      "appliesTo": "SwaggerModule.setup() UI, static asset, JSON and YAML routes",
+      "severity": "must",
+      "when": "The same build runs in production and setup() is called unconditionally during bootstrap.",
+      "guidance": "setup() registers plain HTTP adapter routes: the UI at the path you pass, its static assets, plus the definitions at `${finalPath}-json` and `${finalPath}-yaml` (or jsonDocumentUrl / yamlDocumentUrl). They are added straight to the adapter, so Nest guards never run for them and middleware sees them only if it is registered before setup() is called; app.use('/api', ...) covers the UI path and leaves the other two open. Guard the call with a NODE_ENV check, or put your own middleware in front of all three paths. If only the machine-readable contract should ship, keep `raw: ['json']` and set `ui: false`.",
+      "avoid": "Calling setup() in every environment and assuming a global guard or the UI path prefix protects the definition routes.",
+      "prefer": "if (process.env.NODE_ENV !== 'production') { SwaggerModule.setup('api', app, documentFactory); }",
+      "checklist": [
+        "setup() is skipped (or wrapped) in production",
+        "All three paths are protected when it is not skipped: UI, -json, -yaml",
+        "Any protecting middleware is registered before setup()"
+      ],
+      "example": "import { SwaggerModule } from '@nestjs/swagger';\n\nconst documentFactory = () => SwaggerModule.createDocument(app, config);\n\nif (process.env.NODE_ENV !== 'production') {\n  SwaggerModule.setup('api', app, documentFactory);\n} else {\n  SwaggerModule.setup('api', app, documentFactory, {\n    ui: false,\n    raw: ['json'],\n  });\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/introduction.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L454-L458",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L483-L503",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L552-L558"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-003",
+      "topic": "core",
+      "title": "Treat `ui` and `raw` as two independent switches",
+      "appliesTo": "SwaggerCustomOptions.ui, SwaggerCustomOptions.raw, deprecated swaggerUiEnabled",
+      "severity": "should",
+      "when": "You want to hide the interactive Swagger UI but keep serving the JSON definition (or the reverse).",
+      "guidance": "setup() resolves `const ui = options?.ui ?? options?.swaggerUiEnabled ?? true` and `const raw = options?.raw ?? true`. serveSwaggerUi() exists only when `ui` is truthy, and serveDefinitions() exists only when `raw === true` or `raw` is a non-empty array; inside it JSON is served when `raw === true || raw.includes('json')` and YAML when `raw === true || raw.includes('yaml')`. So `ui: false` keeps the definitions reachable, `raw: false` or `raw: []` drops them while the UI keeps working, and `raw: ['json']` serves only JSON. swaggerUiEnabled is the deprecated spelling of `ui`; do not set both to different values.",
+      "avoid": "{ ui: false, raw: false } when the goal was only to hide the interactive UI.",
+      "prefer": "{ ui: false, raw: ['json'] } serves /api-json without the UI.",
+      "checklist": [
+        "`ui` and `raw` are chosen separately for the environment",
+        "raw is true, false or a non-empty array of 'json' / 'yaml'",
+        "swaggerUiEnabled is not mixed with ui"
+      ],
+      "example": "const options: SwaggerCustomOptions = {\n  ui: false,\n  raw: ['json'],\n  jsonDocumentUrl: 'api/openapi.json',\n};\nSwaggerModule.setup('api', app, documentFactory, options);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/interfaces/swagger-custom-options.interface.ts#L28-L37",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L560-L561",
+        "https://docs.nestjs.com/openapi/introduction.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-004",
+      "topic": "core",
+      "title": "Enable versioning and the global prefix before the document is scanned",
+      "appliesTo": "app.enableVersioning(), app.setGlobalPrefix(), SwaggerModule.createDocument()",
+      "severity": "must",
+      "when": "The app uses URI versioning or a global prefix and the document is generated eagerly at bootstrap.",
+      "guidance": "SwaggerExplorer builds every path with routePathFactory.create({ methodPath, methodVersion, modulePath, globalPrefix, controllerVersion, ctrlPath, versioningOptions: applicationConfig.getVersioning() }). The version segments and the prefix therefore come from the ApplicationConfig at scan time: a document built before app.enableVersioning() or app.setGlobalPrefix() runs contains paths without those segments. The lazy factory form of setup() (BP-001) sidesteps the ordering question because generation happens after bootstrap. SwaggerDocumentOptions.ignoreGlobalPrefix is the supported way to keep a prefix out of the paths on purpose, and DocumentBuilder.setBasePath() is deprecated because the prefix is now automatic.",
+      "avoid": "const document = SwaggerModule.createDocument(app, config) placed above app.enableVersioning() in bootstrap.",
+      "prefer": "Call enableVersioning()/setGlobalPrefix() first, or hand setup() a factory so the document is built on demand.",
+      "checklist": [
+        "enableVersioning() and setGlobalPrefix() run before any eager createDocument()",
+        "Generated paths contain the expected prefix and version segment",
+        "ignoreGlobalPrefix is used deliberately, not to hide an ordering bug"
+      ],
+      "example": "const app = await NestFactory.create(AppModule);\napp.setGlobalPrefix('api');\napp.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });\n\nconst config = new DocumentBuilder().setTitle('Cats').setVersion('1').build();\n// lazy: built after the configuration above is active\nconst documentFactory = () => SwaggerModule.createDocument(app, config);\nSwaggerModule.setup('docs', app, documentFactory);",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/introduction.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-explorer.ts#L416-L443"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-005",
+      "topic": "core",
+      "title": "Install `@fastify/static` when the app runs on Fastify",
+      "appliesTo": "SwaggerModule.setup() static asset serving with the Fastify adapter",
+      "severity": "must",
+      "when": "The Nest application uses the Fastify adapter and setup() serves the Swagger UI.",
+      "guidance": "serveStatic() branches on `httpAdapter.getType() === 'fastify'`. In that branch it registers an async plugin that loads `@fastify/static` through loadPackage(..., () => import('@fastify/static')) with root = the swagger-ui-dist directory, prefix = the docs path and decorateReply: false. Without the package the UI assets cannot be served, while the JSON/YAML definition routes keep working because serveDefinitions() does not go through serveStatic(). The Express/Node branch uses app.useStaticAssets() instead, so the extra package is only needed for Fastify. Use customSwaggerUiPath when the swagger-ui-dist assets live somewhere else.",
+      "avoid": "Registering Swagger UI on a Fastify app without the @fastify/static peer dependency.",
+      "prefer": "Add @fastify/static to the dependencies before calling SwaggerModule.setup() on Fastify.",
+      "checklist": [
+        "@fastify/static is installed for Fastify apps",
+        "customSwaggerUiPath is set when assets are not resolvable from swagger-ui-dist",
+        "The docs route is reachable on the deployed adapter"
+      ],
+      "example": "npm install --save @fastify/static\n# then, as usual:\n# SwaggerModule.setup('api', app, documentFactory);",
+      "exampleLang": "bash",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L266-L293",
+      "sources": [
+        "https://docs.nestjs.com/openapi/introduction.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-006",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Import mapped-type helpers from `@nestjs/swagger`",
+      "appliesTo": "PartialType, PickType, OmitType, IntersectionType and their plugin metadata",
+      "severity": "must",
+      "when": "A DTO derives from another DTO and the project also relies on the CLI plugin or on $ref-based schemas.",
+      "guidance": "The swagger helpers in lib/type-helpers wrap the @nestjs/mapped-types ones: after inheriting validation and transformation metadata they copy the parent's @ApiProperty metadata, clone the plugin metadata factory with clonePluginMetadataFactory() and register the derived class name with setMappedTypeClassName() (for example `PickCreateCatDtoAge`). Only keys the parent actually documents are spelled into that name. Importing PartialType or PickType from @nestjs/mapped-types gives you a class the swagger metadata loader and schema explorer do not know, so the derived DTO shows up empty or duplicates the parent. Use `PickType(CreateCatDto, ['age'] as const)` so the key tuple stays typed.",
+      "avoid": "import { PartialType } from '@nestjs/mapped-types' in a DTO consumed by Swagger.",
+      "prefer": "import { PartialType, PickType, OmitType, IntersectionType } from '@nestjs/swagger'.",
+      "checklist": [
+        "Mapped types are imported from @nestjs/swagger",
+        "Derived DTOs appear under their own schema name in components.schemas",
+        "Key lists are passed as `as const` tuples where required"
+      ],
+      "example": "import { PartialType, OmitType, PickType } from '@nestjs/swagger';\n\nexport class UpdateCatDto extends PartialType(\n  OmitType(CreateCatDto, ['name'] as const),\n) {}\n\nexport class UpdateCatAgeDto extends PickType(CreateCatDto, ['age'] as const) {}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/cli-plugin.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/type-helpers/pick-type.helper.ts#L1-L23",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/type-helpers/mapped-types.utils.ts#L18-L45",
+        "https://docs.nestjs.com/openapi/mapped-types.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-007",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Give every DTO a unique schema name or an explicit `@ApiSchema({ name })`",
+      "appliesTo": "component schema names, @ApiSchema({ name }), getSchemaPath()",
+      "severity": "must",
+      "when": "Two classes from different modules share a class name with different properties.",
+      "guidance": "components.schemas is keyed by the class name unless @ApiSchema({ name }) overrides it (getSchemaMetadata reads the last @ApiSchema metadata entry, falling back to type.name). When a name is written twice with different content, exploreModelSchema logs `Duplicate DTO detected` with the note `Consider using unique class names or applying @ApiExtraModels() decorator with custom schema names.` and `Note: this will throw an error in the next major version.` The last definition wins, so one of your endpoints silently points at the wrong schema. getSchemaPath() resolves the same name (it reads @ApiSchema too), so an override keeps hand-written $refs, allOf and oneOf pointing at the right component.",
+      "avoid": "Two DTO classes named CreateUserDto with different fields in one application.",
+      "prefer": "@ApiSchema({ name: 'AdminCreateUserRequest' }) on the second class, and getSchemaPath() for every $ref.",
+      "checklist": [
+        "No duplicated DTO class names across modules",
+        "Custom schema names are declared with @ApiSchema({ name })",
+        "Every hand-written $ref is built with getSchemaPath()"
+      ],
+      "example": "import { ApiSchema, getSchemaPath } from '@nestjs/swagger';\n\n@ApiSchema({ name: 'AdminCreateUserRequest' })\nexport class CreateUserDto {\n  @ApiProperty()\n  email: string;\n}\n\n// elsewhere\n@ApiOkResponse({ schema: { $ref: getSchemaPath(CreateUserDto) } })",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/services/schema-object-factory.ts#L506-L514",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/utils/get-schema-path.util.ts#L5-L25",
+        "https://docs.nestjs.com/openapi/types-and-parameters.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-008",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Break circular relations with a lazy type function",
+      "appliesTo": "@ApiProperty({ type: () => ClassType }) on mutually referencing models",
+      "severity": "must",
+      "when": "Two models reference each other and the property type cannot be resolved when the decorator runs.",
+      "guidance": "When a property's type cannot be resolved to a constructor, schema-object-factory raises `A circular dependency has been detected` for that property key and closes with: `To resolve this, use a lazy resolver for the property type (\"type: () => ClassType\") on each side of the relationship, or break the cycle by introducing a reference via @ApiExtraModels.` The message is prefixed with the class chain while the recursion unwinds, so `[RootDto] [ChildDto] ...` identifies the models involved. A lazy function keeps the construction order out of the picture because the arrow is only invoked during document generation. Arrays need the same wrapper: `type: () => [Node]`.",
+      "avoid": "@ApiProperty() node: Node on both sides of a bidirectional relation.",
+      "prefer": "@ApiProperty({ type: () => Node }) node: Node on at least one side.",
+      "checklist": [
+        "At least one side of every cycle uses a lazy type function",
+        "Both directions still produce a $ref to the other schema",
+        "No circular-dependency error at document generation"
+      ],
+      "example": "export class Node {\n  @ApiProperty({ type: () => [Node], required: false })\n  children?: Node[];\n\n  @ApiProperty({ type: () => Node, required: false })\n  parent?: Node;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/services/schema-object-factory.ts#L727-L747",
+      "sources": [
+        "https://docs.nestjs.com/openapi/types-and-parameters.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-009",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Name files so the CLI plugin really visits them",
+      "appliesTo": "PluginOptions.dtoFileNameSuffix, controllerFileNameSuffix, nest-cli.json plugins",
+      "severity": "must",
+      "when": "The CLI plugin is enabled but a DTO or controller gets no generated decorators.",
+      "guidance": "The transformer visits a file only when isFilenameMatched(options.dtoFileNameSuffix, sf.fileName) is true (model visitor) or isFilenameMatched(options.controllerFileNameSuffix, sf.fileName) is true (controller visitor); anything else is returned untouched. Defaults in merge-options.ts are `['.dto.ts', '.entity.ts']` and `['.controller.ts']`; a plain string is normalized to a one-element array, and any `.ts` pattern is removed with the warning `Skipping <key> option \".ts\" because it can cause unwanted behaviour.` so `.ts` cannot be used as a catch-all. The plugin is a compile step: delete the dist folder (or clear the Jest cache) after changing its options.",
+      "avoid": "Keeping models in `src/models/user.ts` while relying on the default dtoFileNameSuffix patterns.",
+      "prefer": "Name the file `user.entity.ts` or add the suffix to dtoFileNameSuffix in nest-cli.json.",
+      "checklist": [
+        "Every DTO file matches a dtoFileNameSuffix pattern",
+        "Every controller file matches a controllerFileNameSuffix pattern",
+        "No `.ts` entry is used as a suffix pattern",
+        "dist/ is rebuilt after changing plugin options"
+      ],
+      "example": "{\n  \"collection\": \"@nestjs/schematics\",\n  \"sourceRoot\": \"src\",\n  \"compilerOptions\": {\n    \"plugins\": [\n      {\n        \"name\": \"@nestjs/swagger\",\n        \"options\": { \"dtoFileNameSuffix\": [\".dto.ts\", \".entity.ts\"] }\n      }\n    ]\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/plugin/merge-options.ts#L51-L63",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/plugin/compiler-plugin.ts#L29-L39",
+        "https://docs.nestjs.com/openapi/cli-plugin.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-010",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Use the plugin shims deliberately and keep class-validator decorators",
+      "appliesTo": "PluginOptions.introspectComments, classValidatorShim, dtoKeyOfComment, autoFillEnumName, skipAutoHttpCode",
+      "severity": "should",
+      "when": "You rely on the CLI plugin for descriptions, examples and validation keywords.",
+      "guidance": "The plugin derives @ApiProperty() from TypeScript types, so it documents but never validates: runtime validation still needs class-validator decorators. `classValidatorShim` (default true) merges validation metadata, and only for property declarations or signatures. `introspectComments` (default false) turns a doc comment into the key named by `dtoKeyOfComment` (default 'description') and an @example tag into the example, but only when the key is still missing, so an explicit @ApiProperty({ description }) always wins. Controller comments go to `controllerKeyOfComment` (default 'summary'). `autoFillEnumName` adds enumName for enum properties, `skipAutoHttpCode` stops the generated @HttpCode(), `skipDefaultValues` drops defaults from initializers, and `esmCompatible` adjusts emitted import paths when it is not detected.",
+      "avoid": "Removing class-validator decorators because the plugin now generates @ApiProperty().",
+      "prefer": "Enable introspectComments for descriptions, keep validators, and override a single property with @ApiProperty() when the inference is wrong.",
+      "checklist": [
+        "Runtime validation still uses class-validator decorators",
+        "introspectComments / classValidatorShim settings are intentional",
+        "At least one explicit @ApiProperty() override exists where inference is wrong"
+      ],
+      "example": "export class CreateUserDto {\n  /** A list of user's roles\n   * @example ['admin']\n   */\n  roles: RoleEnum[] = [];\n\n  @IsEmail()\n  email: string;\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/cli-plugin.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/plugin/visitors/model-class.visitor.ts#L437-L443",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/plugin/visitors/model-class.visitor.ts#L1241-L1266"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-011",
+      "topic": "dtos-and-cli-plugin",
+      "title": "Use `@ApiPropertyOptional()` for optional fields and `@ApiHideProperty()` to exclude one",
+      "appliesTo": "@ApiPropertyOptional(), @ApiHideProperty(), @ApiResponseProperty()",
+      "severity": "should",
+      "when": "A DTO property is optional (`name?: type`), read-only, or must stay out of the document.",
+      "guidance": "@ApiPropertyOptional(options) is literally ApiProperty({ ...options, required: false }), and @ApiResponseProperty(options) adds `readOnly: true`. The schema object factory builds the schema-level `required` array from the properties whose `required` is not false (and is not an array), so marking a property optional removes it from that list while keeping it in `properties`. The CLI plugin treats @ApiHideProperty() as final: the property is skipped, and when both @ApiHideProperty() and @ApiProperty() sit on one property the hide decorator wins (that conflict is only logged when the plugin's debug option is on).",
+      "avoid": "@ApiProperty() on an optional field, which leaves the key in the schema's required list.",
+      "prefer": "@ApiPropertyOptional() on optional fields and @ApiHideProperty() to drop internal fields.",
+      "checklist": [
+        "Optional properties use @ApiPropertyOptional() or required: false",
+        "The schema's required list matches the DTO",
+        "Internal properties are excluded with @ApiHideProperty()"
+      ],
+      "example": "export class CreateCatDto {\n  @ApiProperty()\n  name: string;\n\n  @ApiPropertyOptional({ default: true })\n  isEnabled?: boolean;\n\n  @ApiHideProperty()\n  internalRevision: number;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-property.decorator.ts#L162-L169",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/services/schema-object-factory.ts#L494-L504",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/plugin/visitors/model-class.visitor.ts#L246-L275",
+        "https://docs.nestjs.com/openapi/types-and-parameters.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-012",
+      "topic": "auth-and-security",
+      "title": "Declare the security scheme under the exact name the decorator references",
+      "appliesTo": "@ApiBearerAuth(), @ApiBasicAuth(), @ApiCookieAuth(), @ApiOAuth2(), @ApiSecurity() with DocumentBuilder security helpers",
+      "severity": "must",
+      "when": "An operation declares a security requirement but components.securitySchemes has no matching entry.",
+      "guidance": "The decorators only record a requirement object keyed by name; the scheme itself comes from DocumentBuilder. The defaults line up: addBearerAuth(options, name = 'bearer') with @ApiBearerAuth(name = 'bearer'); addBasicAuth(options, name = 'basic') with @ApiBasicAuth(name = 'basic'); addOAuth2(options, name = 'oauth2') with @ApiOAuth2(); addCookieAuth(cookieName = 'connect.sid', options, securityName = 'cookie') with @ApiCookieAuth(); addApiKey(options, name = 'api_key'). Rename both sides or neither: addSecurity('jwt', { type: 'http', scheme: 'bearer' }) pairs with @ApiSecurity('jwt'). A requirement naming a scheme that is missing from components.securitySchemes leaves the UI with no way to authorize.",
+      "avoid": "@ApiBearerAuth('jwt') next to a plain addBearerAuth(), which registers the scheme as 'bearer'.",
+      "prefer": "addBearerAuth({ bearerFormat: 'JWT' }, 'jwt') together with @ApiBearerAuth('jwt').",
+      "checklist": [
+        "Every name used in a security decorator exists in components.securitySchemes",
+        "Custom names are passed to both the decorator and the DocumentBuilder helper",
+        "The scheme object declares type and the matching scheme/in/name fields"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .addBearerAuth({ description: 'JWT access token' }, 'bearer')\n  .addBasicAuth()\n  .build();\n\n@ApiBearerAuth()\n@ApiTags('cats')\n@Controller('cats')\nexport class CatsController {}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/security.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-bearer.decorator.ts#L6-L8",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L237-L249",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L294-L308"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-013",
+      "topic": "auth-and-security",
+      "title": "Pass OAuth2 scopes as an array of strings",
+      "appliesTo": "@ApiSecurity(name, requirements), @ApiOAuth2(scopes), DocumentBuilder.addSecurityRequirements(name, requirements)",
+      "severity": "must",
+      "when": "An operation or the whole document declares scopes for a requirement.",
+      "guidance": "SecurityRequirementObject is Record<string, string[]>. @ApiSecurity(name, requirements = []) stores `{ [name]: requirements }` as-is, and DocumentBuilder.addSecurityRequirements(name, requirements = []) concatenates `{ ...securityRequirement }` into document.security. A bare string is therefore emitted where the OpenAPI Security Requirement Object requires an array, and the document fails validation. Omitting the second argument yields `[]`, which documents the scheme with no scopes. Both helpers also accept a full requirement object, which is copied verbatim: @ApiSecurity({ oauth2: ['pets:write'] }) or addSecurityRequirements({ api_key: [] }).",
+      "avoid": "addSecurityRequirements('oauth2', 'pets:write') or @ApiOAuth2('pets:write').",
+      "prefer": "@ApiOAuth2(['pets:write']) and addSecurityRequirements('oauth2', ['pets:write']).",
+      "checklist": [
+        "The scopes argument is always an array",
+        "Document-level requirements are declared with addSecurityRequirements",
+        "Per-operation requirements come from @ApiOAuth2 / @ApiSecurity"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .addOAuth2({\n    flows: {\n      implicit: {\n        authorizationUrl: 'https://example.org/oauth/authorize',\n        scopes: { 'pets:write': 'Write pets' },\n      },\n    },\n  })\n  .addSecurityRequirements('oauth2', ['pets:write'])\n  .build();",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L219-L235",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-security.decorator.ts#L9-L17",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/interfaces/open-api-spec.interface.ts#L332-L334"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-014",
+      "topic": "auth-and-security",
+      "title": "Adjust the built-in schemes through their options argument",
+      "appliesTo": "DocumentBuilder.addBearerAuth(options, name), addOAuth2(options, name), addApiKey(options, name), addCookieAuth(cookieName, options, securityName)",
+      "severity": "should",
+      "when": "The bearer, oauth2 or apiKey scheme needs a different format, description or location.",
+      "guidance": "addBearerAuth(options = { type: 'http' }, name = 'bearer') calls addSecurity(name, { scheme: 'bearer', bearerFormat: 'JWT', ...options }), so your options are spread last and override the defaults. addOAuth2(options, name) pre-seeds `type: 'oauth2'` and `flows: {}`; addApiKey(options, name) pre-seeds `type: 'apiKey'`, `in: 'header'` and `name` (the same string as the component key); addBasicAuth options pre-seed `type: 'http'` and `scheme: 'basic'`; addCookieAuth options pre-seed `type: 'apiKey'`, `in: 'cookie'` and `name: cookieName`. Because the spread wins, `{ ...options }` can override `type` or `scheme` into an inconsistent combination, so pass only the fields you mean to change or use addSecurity(name, options) for anything unusual.",
+      "avoid": "addBearerAuth({ scheme: 'basic' }) to document basic auth instead of addBasicAuth().",
+      "prefer": "addBearerAuth({ bearerFormat: 'opaque', description: 'API token' }) to tweak the bearer scheme.",
+      "checklist": [
+        "Scheme-specific fields are passed through the helper's options argument",
+        "type/scheme fields are not overridden into a hybrid definition",
+        "addSecurity() is used for schemes with no dedicated helper"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .addBearerAuth({ bearerFormat: 'JWT', description: 'Access token' })\n  .addApiKey({}, 'x-api-key')\n  .addCookieAuth('session-id')\n  .build();",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L237-L249",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L265-L278",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L280-L308"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-015",
+      "topic": "auth-and-security",
+      "title": "Shape the served document per request with `patchDocumentOnRequest`",
+      "appliesTo": "SwaggerCustomOptions.patchDocumentOnRequest",
+      "severity": "should",
+      "when": "Tenants, environments or roles need a different view of the same generated document.",
+      "guidance": "patchDocumentOnRequest runs for every documentation response. serveSwaggerInitJs awaits `swaggerOptions.patchDocumentOnRequest(req, res, document)` before buildSwaggerInitJS, and serveDefinitions awaits it before JSON.stringify for the JSON route and jsyaml.dump for the YAML route, so it can be async. It has to be a function: a truthy non-function value throws on the first documentation request. Always return the document (or a Promise of it); the returned object is what gets serialized. Keep the hook pure and cheap, because it runs on every request to swagger-ui-init.js and to the definition URLs.",
+      "avoid": "patchDocumentOnRequest: true or a pre-built document returned unchanged on every request.",
+      "prefer": "patchDocumentOnRequest: (req, res, document) => ({ ...document, servers: [{ url: tenantBaseUrl(req) }] })",
+      "checklist": [
+        "patchDocumentOnRequest is a function returning the document",
+        "Async work inside it is awaited by the caller",
+        "The operation is cheap enough to run on every documentation request"
+      ],
+      "example": "SwaggerModule.setup('api', app, documentFactory, {\n  patchDocumentOnRequest: async (req, res, document) => {\n    const tenant = tenantOf(req);\n    return {\n      ...document,\n      servers: [{ url: `https://${tenant}.example.com` }],\n    };\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/interfaces/swagger-custom-options.interface.ts#L56-L67",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L378-L398",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L483-L503"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-016",
+      "topic": "auth-and-security",
+      "title": "Choose between document-wide and per-operation security on purpose",
+      "appliesTo": "DocumentBuilder.addSecurityRequirements() versus @ApiSecurity/@ApiBearerAuth on classes and handlers",
+      "severity": "should",
+      "when": "Only some endpoints require credentials, or one endpoint needs a different scheme than the rest.",
+      "guidance": "addSecurityRequirements() appends to the document-level `security` array, which covers every operation that does not declare its own. @ApiSecurity (and the @ApiBearerAuth/@ApiBasicAuth/@ApiCookieAuth/@ApiOAuth2 shortcuts that call it) are class and method decorators: exploreGlobalMetadata reads the class-level record and merges it into each operation of that controller, while a method-level record replaces it. Under OpenAPI semantics an operation-level security array replaces the document-level one rather than adding to it, which is what the transformer comment states when two route patterns collapse onto one path and it has to merge requirements. So an endpoint that declares one scheme loses a document-wide requirement unless you repeat it.",
+      "avoid": "addSecurityRequirements('bearer') plus one @ApiSecurity('api_key') endpoint, expecting both to apply there.",
+      "prefer": "@ApiSecurity on each controller that needs it, or document-level security with explicit per-operation overrides that repeat everything.",
+      "checklist": [
+        "Document-level requirements are intentional and repeated on overridden operations",
+        "Class-level decorators cover a whole controller",
+        "Every decorated name exists in components.securitySchemes"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .addBearerAuth()\n  .addSecurityRequirements('bearer')\n  .build();\n\n// This endpoint replaces the document requirement with api_key only.\n@ApiSecurity('api_key')\n@Get('webhooks')\nlist() {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-explorer.ts#L345-L361",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-transformer.ts#L86-L106",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-security.decorator.ts#L9-L41",
+        "https://docs.nestjs.com/openapi/security.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-017",
+      "topic": "operations-and-responses",
+      "title": "Set `operationIdFactory` when operationIds must be stable and unique",
+      "appliesTo": "SwaggerDocumentOptions.operationIdFactory and linkNameFactory",
+      "severity": "should",
+      "when": "Client generators key on operationId, or two controllers expose methods with the same name.",
+      "guidance": "The default factory builds `Controller_method_version` when a version is present, `Controller_method` otherwise, and falls back to `methodKey` when the class name is empty. Methods reachable through several route aliases get `method[<index>]` as their methodKey, and RequestMethod.ALL handlers get one operationId per verb with the verb appended. Passing `operationIdFactory: (controllerKey, methodKey) => methodKey` produces `createUser` instead of `UsersController_createUser`. Keep the factory deterministic so repeated builds produce identical ids, and remember linkNameFactory uses the same inputs with the default `${controllerKey}_${methodKey}_from_${fieldKey}` for response links.",
+      "avoid": "An operationIdFactory that depends on an index, a timestamp or a random value.",
+      "prefer": "operationIdFactory: (controllerKey, methodKey) => `${controllerKey.replace(/Controller$/, '')}_${methodKey}`",
+      "checklist": [
+        "Generated operationIds are unique across the document",
+        "The factory is deterministic for the same inputs",
+        "linkNameFactory is adjusted if links are used"
+      ],
+      "example": "const options: SwaggerDocumentOptions = {\n  operationIdFactory: (controllerKey: string, methodKey: string) => methodKey,\n};\nconst documentFactory = () => SwaggerModule.createDocument(app, config, options);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-explorer.ts#L82-L102",
+      "sources": [
+        "https://docs.nestjs.com/openapi/introduction.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-018",
+      "topic": "operations-and-responses",
+      "title": "Register models no controller references with `@ApiExtraModels()`",
+      "appliesTo": "@ApiExtraModels(), SwaggerDocumentOptions.extraModels, getSchemaPath() and refs()",
+      "severity": "must",
+      "when": "A response or request uses a generic wrapper, a hand-written $ref, or oneOf/allOf members that no handler type points at directly.",
+      "guidance": "components.schemas is filled from the models the explorer reaches, plus the class-level and method-level @ApiExtraModels() lists and the extraModels option of createDocument() (SwaggerScanner.addExtraModels calls exploreModelSchema for each entry). A generic like PaginatedDto<CatDto> is invisible to reflection, so build the schema by hand with getSchemaPath(PaginatedDto) / getSchemaPath(CatDto) inside allOf or oneOf and list both models with @ApiExtraModels(). getSchemaPath returns `#/components/schemas/<name>` and honours @ApiSchema({ name }); refs(A, B) returns the same as { $ref } objects. Without the registration the $ref points at a component that is not in the document.",
+      "avoid": "{ $ref: getSchemaPath(PaginatedDto) } in a response without any model registration.",
+      "prefer": "@ApiExtraModels(PaginatedDto, CatDto) on the controller, then allOf with getSchemaPath() entries.",
+      "checklist": [
+        "Every model used in a hand-written $ref is registered as an extra model",
+        "Generic wrappers list both the wrapper and its type argument",
+        "Component names in $refs match @ApiSchema({ name }) overrides"
+      ],
+      "example": "export const ApiPaginatedResponse = <TModel extends Type<any>>(model: TModel) =>\n  applyDecorators(\n    ApiExtraModels(PaginatedDto, model),\n    ApiOkResponse({\n      schema: {\n        title: `PaginatedResponseOf${model.name}`,\n        allOf: [\n          { $ref: getSchemaPath(PaginatedDto) },\n          { properties: { results: { type: 'array', items: { $ref: getSchemaPath(model) } } } },\n        ],\n      },\n    }),\n  );",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/openapi/operations.md",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-scanner.ts#L289-L296",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-extra-models.decorator.ts#L6-L33",
+        "https://docs.nestjs.com/openapi/types-and-parameters.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-019",
+      "topic": "operations-and-responses",
+      "title": "Prefix extension keys with lowercase `x-` and use valid locations",
+      "appliesTo": "@ApiExtension(key, value) and DocumentBuilder.addExtension(key, value, location)",
+      "severity": "must",
+      "when": "An operation, controller or the root document is annotated with a vendor extension.",
+      "guidance": "@ApiExtension throws `Extension key is not prefixed. Please ensure you prefix it with `x-`.` when the key does not start with `x-`; DocumentBuilder.addExtension repeats the check on `!extensionKey.startsWith('x-')` and throws `Extension key is not prefixed. Please ensure you prefix it with `x-`.` as well. Both checks are case sensitive and require the dash, so `X-Trace` and `xTrace` are rejected. addExtension's third argument is ExtensionLocation = 'root' | 'info' with a default of 'root'; any other value indexes a document field that does not exist, so the assignment throws a TypeError. @ApiQuery() and @ApiParam() accept an `extensions` bag whose keys are prefixed for you when they are missing one.",
+      "avoid": "@ApiExtension('Trace', {...}) and addExtension('x-trace', value, 'tags').",
+      "prefer": "@ApiExtension('x-trace', {...}) and addExtension('x-trace', value, 'info').",
+      "checklist": [
+        "Every extension key starts with lowercase `x-`",
+        "addExtension uses 'root' or 'info' (or omits the argument)",
+        "Extension values are JSON-serializable"
+      ],
+      "example": "@ApiExtension('x-trace', { enabled: true })\n@Controller('cats')\nexport class CatsController {}\n\nconst config = new DocumentBuilder()\n  .addExtension('x-owner', { team: 'platform' })\n  .addExtension('x-doc', { version: 2 }, 'info')\n  .build();",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L153-L171",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/decorators/api-extension.decorator.ts#L19-L24",
+        "https://docs.nestjs.com/openapi/operations.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-020",
+      "topic": "operations-and-responses",
+      "title": "Declare shared responses and parameters once on the DocumentBuilder",
+      "appliesTo": "DocumentBuilder.addGlobalResponse() and addGlobalParameters()",
+      "severity": "should",
+      "when": "Every endpoint returns the same error envelope, or every request carries the same header.",
+      "guidance": "addGlobalResponse(...responses) groups ApiResponseOptions by `status` (default 'default') and stores them under a symbol key on the document; the explorer reads them back for every operation, so one entry replaces dozens of identical @ApiResponse({ status: 500, ... }) decorators. addGlobalParameters(...parameters) appends the same parameter objects to each operation, and the method's own comment records that examples must be placed under `schema`, since top-level `example`/`examples` are ignored. Both live on the base document produced by DocumentBuilder, so they apply to every createDocument() call that uses that configuration, and a handler-level @ApiResponse or @ApiQuery for the same status/name still takes precedence.",
+      "avoid": "Copying @ApiResponse({ status: 500, description: 'Internal server error' }) onto every handler.",
+      "prefer": "addGlobalResponse({ status: 500, description: 'Internal server error' }) in the DocumentBuilder chain.",
+      "checklist": [
+        "Shared error responses are declared once with addGlobalResponse",
+        "Shared headers/query parameters use addGlobalParameters",
+        "Parameter examples live under schema, not at the parameter top level"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .setTitle('Cats')\n  .addGlobalParameters({ name: 'tenantId', in: 'header' })\n  .addGlobalResponse({ status: 500, description: 'Internal server error' })\n  .build();",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L181-L217",
+      "sources": [
+        "https://docs.nestjs.com/openapi/other-features.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-021",
+      "topic": "operations-and-responses",
+      "title": "Set the OpenAPI version the features you use actually need",
+      "appliesTo": "DocumentBuilder.setOpenAPIVersion(), @ApiWebhook(), addTag(name, description, externalDocs, options)",
+      "severity": "must",
+      "when": "You use webhooks, tag hierarchy fields (parent/kind) or 3.1/3.2 only keywords.",
+      "guidance": "createDocument() reads `config.openapi` and falls back to '3.0.0', and setOpenAPIVersion only accepts a `\\d+.\\d+.\\d+` string, warning `The OpenApi version is invalid. Expecting format \"x.x.x\"` otherwise. Webhooks exist as a top-level field only since 3.1: with an older version, @ApiWebhook handlers are folded into `paths`, and one that collides with a route logs a warning that it shares its path and method with a route and is left out of the document. From 3.1 the document is converted away from `nullable`; non-standard HTTP methods move under `additionalOperations` only from 3.2 and are dropped from older documents. Tag parent/kind belong to the 3.2 Tag Object and can only be declared through addTag(), never through @ApiTags().",
+      "avoid": "Passing { parent: 'Animals' } to addTag() while the document still declares openapi: 3.0.0.",
+      "prefer": "setOpenAPIVersion('3.2.0') before using tag hierarchy fields, and '3.1.0' before @ApiWebhook().",
+      "checklist": [
+        "setOpenAPIVersion is called with an x.y.z version string",
+        "Webhooks are only used with OpenAPI 3.1 or later",
+        "Tag hierarchy fields are declared with addTag(), not @ApiTags()"
+      ],
+      "example": "const config = new DocumentBuilder()\n  .setOpenAPIVersion('3.2.0')\n  .addTag('Animals', 'Everything about animals', { url: 'https://example.org/animals' }, { kind: 'nav' })\n  .addTag('Cats', 'Cat operations', { url: 'https://example.org/cats' }, { parent: 'Animals' })\n  .build();",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L185-L241",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L69-L82",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L131-L151",
+        "https://docs.nestjs.com/openapi/operations.md"
+      ]
+    },
+    {
+      "id": "NEST-OAS-BP-022",
+      "topic": "operations-and-responses",
+      "title": "Decide where the global prefix lives: document paths or docs URLs",
+      "appliesTo": "SwaggerDocumentOptions.ignoreGlobalPrefix and SwaggerCustomOptions.useGlobalPrefix",
+      "severity": "should",
+      "when": "The app calls app.setGlobalPrefix() and the generated paths or the docs URL do not match the deployed routes.",
+      "guidance": "createDocument() prepends the app's global prefix to every scanned path unless `ignoreGlobalPrefix: true`: SwaggerScanner derives `globalPrefix` from getGlobalPrefix(app) and the explorer passes it to routePathFactory.create. setup() is independent: `useGlobalPrefix: true` prefixes the docs path and the definition URLs with the same prefix (`${globalPrefix}${validatePath(path)}`), while jsonDocumentUrl and yamlDocumentUrl default to `${finalPath}-json` and `${finalPath}-yaml`. Enabling one side and not the other is a common reason for a UI whose definition request 404s. setBasePath() is deprecated precisely because the prefix is now automatic.",
+      "avoid": "setGlobalPrefix('api') with SwaggerModule.setup('api', ...) and no useGlobalPrefix, then expecting the UI under /api/api.",
+      "prefer": "Keep document paths prefixed (default) and set useGlobalPrefix: true, or ignoreGlobalPrefix: true plus an unprefixed docs path; pick one.",
+      "checklist": [
+        "Document paths and the docs URL agree about the prefix",
+        "ignoreGlobalPrefix is only set when paths must not carry it",
+        "jsonDocumentUrl/yamlDocumentUrl account for the prefix when useGlobalPrefix is on"
+      ],
+      "example": "app.setGlobalPrefix('api');\n\nconst documentFactory = () =>\n  SwaggerModule.createDocument(app, config, { ignoreGlobalPrefix: false });\n\nSwaggerModule.setup('docs', app, documentFactory, {\n  useGlobalPrefix: true,\n  jsonDocumentUrl: 'docs/json',\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-scanner.ts#L89-L91",
+      "sources": [
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L540-L558",
+        "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L121-L129",
+        "https://docs.nestjs.com/openapi/other-features.md"
+      ]
     }
   ]
 }

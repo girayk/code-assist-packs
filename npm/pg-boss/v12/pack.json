@@ -112,6 +112,59 @@
           "fix": "Pass a job array after the queue name, or call send() for an individual job."
         }
       }
+    },
+    {
+      "feature": "sendPayload",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": [
+        "PgBoss"
+      ],
+      "members": [
+        "send"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "notFunction",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "PGBOSS-007",
+          "advisory": true,
+          "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157",
+          "test": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L16-L23",
+          "requirement": "PgBoss.send() cannot take a function as its second argument. In the positional form the second argument is the job payload, and the API guard rejects a function with 'send() cannot accept a function as the payload. Did you intend to use work()?'. The object overload send({ name }) has no second argument and is unaffected.",
+          "fix": "Pass a JSON-serializable payload as the second argument, or register the handler with PgBoss.work(name, handler)."
+        }
+      }
+    },
+    {
+      "feature": "sendOptions",
+      "kind": "instance",
+      "from": "pg-boss",
+      "names": [
+        "PgBoss"
+      ],
+      "members": [
+        "send"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "plainObject",
+          "allowMissing": true,
+          "allowNull": true
+        },
+        "rule": {
+          "id": "PGBOSS-008",
+          "advisory": true,
+          "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L171-L179",
+          "test": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L25-L32",
+          "requirement": "PgBoss.send(name, data, options) expects an options object (or null / omitted) as its third argument. A non-object third argument is rejected by the API guard with 'options should be an object'.",
+          "fix": "Pass an options object as the third argument, or omit it when the queue defaults are enough."
+        }
+      }
     }
   ],
   "manifest": {
@@ -131,5 +184,574 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-001",
+      "topic": "core",
+      "title": "Attach an error listener, then await start() before any other call",
+      "severity": "must",
+      "when": "Bootstrapping a PgBoss instance, or sending/working before the instance is started.",
+      "guidance": "`new PgBoss(...)` resolves the configuration but does not verify the connection, so every operation (`send`, `insert`, `work`, `fetch`, `createQueue`, `schedule`) requires a completed `start()`; before it, or after `stop()` closed the pool, they reject with `Database not opened. Call start() before using pg-boss, or again after stop()`. `start()` resolves the same instance, creates or migrates the schema inside advisory locks, and begins supervision. pg-boss emits `error` during scheduling, maintenance and polling: with no listener, Node throws it and the process exits, so register `boss.on('error', handler)` after construction and before `start()`. When the database may not be up yet, pass `{ attempts: N }` to `start()`; the wait starts at 1 second and doubles to 30 seconds, and a configuration the guard refuses (`AssertionError`) is not retried.",
+      "avoid": "`const boss = new PgBoss(url); boss.send(...)` without `await boss.start()`, or an instance without an `error` listener.",
+      "prefer": "One bootstrapped instance: `boss.on('error', …); await boss.start({ attempts: 10 })`, exposed through DI.",
+      "checklist": [
+        "`boss.on('error', …)` is registered before `start()`.",
+        "`await boss.start()` completes before the first `send`/`work`/`createQueue`.",
+        "`start({ attempts })` is used where the database can come up after the app.",
+        "`stop()` is awaited on shutdown and the instance is not reused after the pool closed."
+      ],
+      "example": "const boss = new PgBoss(process.env.DATABASE_URL!);\nboss.on('error', (err) => logger.error({ err }, 'pg-boss error'));\nboss.on('warning', ({ message, data }) => logger.warn({ data }, message));\n\nawait boss.start({ attempts: 10 });\n\nawait boss.createQueue('email-welcome');\nawait boss.send('email-welcome', { userId });",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/events.md#L5-L16",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L3960-L3966",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L3-L36"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-002",
+      "topic": "core",
+      "title": "Configure the connection from the environment and size the pool deliberately",
+      "severity": "must",
+      "when": "Constructing PgBoss in application code, tests or a worker process.",
+      "guidance": "The constructor accepts either a connection string or an options object. With `connectionString` pg-boss parses and uses it instead of `host`, `port`, `ssl`, `database`, `user` and `password`; the standard PostgreSQL environment variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`) work the same way, so no credential belongs in source. `max` caps the connections shared by every operation of the instance (default 10) — remember that workers, maintenance, `LISTEN/NOTIFY`, schedules and your own queries share that pool, so a worker-heavy service needs a higher value than a producer. `application_name` defaults to `pgboss:` plus the first 8 characters of the instance id, which is what lets `getInstances()` and `pg_stat_activity` join on it. To reuse an existing pool pass a `db` adapter with `executeSql`; that bypasses the connection options. `schema` defaults to `pgboss`.",
+      "avoid": "A hardcoded `postgres://user:pass@host/db` literal in the constructor, or one instance per request.",
+      "prefer": "`new PgBoss({ connectionString: process.env.DATABASE_URL, max })` from validated configuration, one instance per process.",
+      "checklist": [
+        "Connection settings come from environment/configuration, never from source literals.",
+        "`max` is sized for workers + maintenance + application queries.",
+        "`application_name` is left at its default (or deliberately named) so instances are identifiable.",
+        "A shared pool is passed as a `db` adapter and its `executeSql` contract is covered by a test."
+      ],
+      "example": "const boss = new PgBoss({\n  connectionString: process.env.DATABASE_URL,\n  max: Number(process.env.PGBOSS_POOL_MAX ?? 10),\n  schema: process.env.PGBOSS_SCHEMA ?? 'pgboss',\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L47-L74",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L96-L98",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/index.ts#L110-L120"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-003",
+      "topic": "core",
+      "title": "Stop the instance gracefully and understand what stop() waits for",
+      "severity": "must",
+      "when": "The process receives SIGTERM/SIGINT, a deployment rolls pods, or a test tears the instance down.",
+      "guidance": "`stop(options)` stops all background processing (maintenance, scheduling, `LISTEN/NOTIFY`) and every polling worker. By default it waits for active handlers to finish (`graceful: true`) for up to `timeout` milliseconds (default 30 000); a job that is not ready when the timeout runs out is failed without running its handler, spending an attempt. `close: true` (default) then closes a pg-boss-owned pool and later calls reject with `Database not opened`; pass `close: false` to keep `send()`/`fetch()` usable and close later. A `stop()` that throws is terminal for that instance — do not call it again. With `graceful: false` active jobs are failed at once and the timeout is ignored. Make `stop()` the last lifecycle step of the process (or of the test) so no in-flight job is settled after the pool closed.",
+      "avoid": "`process.exit(0)` in a signal handler while handlers are running, or `stop()` followed by more `send()` calls without `close: false`.",
+      "prefer": "`await boss.stop()` (optionally `{ graceful, timeout }`) in the shutdown path, after HTTP traffic is drained.",
+      "checklist": [
+        "The shutdown path awaits `stop()`.",
+        "`timeout` matches the platform's termination grace period.",
+        "`close: false` is used only when the process still needs `send()`/`fetch()` afterwards.",
+        "A failed `stop()` is treated as terminal for the instance."
+      ],
+      "example": "process.once('SIGTERM', async () => {\n  server.close();\n  await boss.stop({ graceful: true, timeout: 25_000 });\n  process.exit(0);\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L37-L87",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/index.ts#L339-L386"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-004",
+      "topic": "core",
+      "title": "Share one PgBoss instance per process and inject it, rather than creating instances ad hoc",
+      "severity": "should",
+      "when": "Several modules (or request handlers) need to send jobs or register workers.",
+      "guidance": "Each PgBoss instance owns its own pool (`max` connections), its own supervisor, cron monitor and notifier. Creating an instance per request or per module multiplies connections and background passes, and makes the registered instances show up repeatedly in `getInstances()`. Create one instance at bootstrap, start it once, and hand it to the modules that need it (a NestJS provider or a small wrapper with `send`/`work` helpers). If several entry points only need to produce jobs, consider sharing the connection pool via the `db` adapter option or separating producer and worker processes; `getInstances()` reports every instance that registered itself so stray duplicates are visible in operations.",
+      "avoid": "`new PgBoss(...)` inside a request handler, a service constructor called per request, or one instance per queue.",
+      "prefer": "One started instance created at bootstrap and injected; producer-only code paths reuse it.",
+      "checklist": [
+        "Exactly one PgBoss instance is created per process (per connection pool).",
+        "Producers receive the instance instead of constructing their own.",
+        "`getInstances()` shows the expected number of live instances."
+      ],
+      "example": "export const PGBOSS = Symbol('PGBOSS');\n\nexport const pgBossProvider = {\n  provide: PGBOSS,\n  useFactory: async () => {\n    const boss = new PgBoss({ connectionString: process.env.DATABASE_URL });\n    boss.on('error', (err) => logger.error(err));\n    return boss.start();\n  },\n};",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L59-L68",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L202-L230"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-005",
+      "topic": "core",
+      "title": "Run pg-boss 12 on Node.js 22.12 or later as an ESM package",
+      "severity": "info",
+      "when": "Adding pg-boss to a project, a Docker image or a CI matrix.",
+      "guidance": "pg-boss 12 declares `engines.node: \">=22.12.0\"` and publishes ESM only (`type: module`, `main: ./dist/index.js`, `types: ./dist/index.d.ts`) with a `pg-boss` CLI binary. A CommonJS test runner or a bundler that transpiles to CJS needs `require(esm)` support or an ESM test setup; on an older Node.js the package installs but the runtime floor is not met. The database side needs PostgreSQL 13+ (CockroachDB, Citus and embedded PGlite are supported through `backend`), and the schema objects are installed by `start()` unless `migrate: false` is set for a role that may not change the schema.",
+      "avoid": "Pinning pg-boss 12 in a project whose `engines.node` allows Node 18/20, or importing it from a CJS bundle.",
+      "prefer": "`engines.node` overlapping `>=22.12.0` and an ESM (or `require(esm)`-capable) runtime.",
+      "checklist": [
+        "The consumer's `engines.node` overlaps `>=22.12.0`.",
+        "The project resolves pg-boss as ESM.",
+        "The PostgreSQL server version is 13 or later (or a supported backend is selected)."
+      ],
+      "example": "{\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=22.12.0\" },\n  \"dependencies\": { \"pg-boss\": \"^12.41.0\" }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/package.json#L1-L13",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L128-L140"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-006",
+      "topic": "queues-and-v12-lifecycle",
+      "title": "Create every queue with createQueue() before sending to it or working it",
+      "severity": "must",
+      "when": "A queue is new, an environment is provisioned from scratch, or a send/work call targets a queue name that was never created.",
+      "guidance": "In pg-boss 12 a queue must exist before jobs can be sent to it: `send()`, `insert()` and `upsert()` on a missing queue reject with `Queue <name> does not exist` (error code `QUEUE_NOT_FOUND`), and a dead-letter target that does not exist rejects with `Dead letter queue <name> does not exist`. `createQueue(name, options)` creates the queue and stores its policy and defaults, so it belongs in the bootstrap path (after `start()`) or in a migration step, and it is safe to run on every boot. `work()` tolerates a queue that is created later, but the first `send()` will not: create the queue before any producer can run. When a queue is created with a dead-letter queue, create the dead-letter queue first — a queue cannot be its own dead letter.",
+      "avoid": "Assuming `send()` auto-creates a queue, or pointing `deadLetter` at a queue that does not exist yet.",
+      "prefer": "`await boss.createQueue('orders'); await boss.createQueue('orders-dlq');` before any `send()`/`work()`.",
+      "checklist": [
+        "Every queue name used by `send`, `insert` or `work` is created in bootstrap or migration code.",
+        "Dead-letter queues are created before the queues that reference them.",
+        "`boss.getQueue(name)` / `getQueues()` result is checked in health checks when needed."
+      ],
+      "example": "await boss.start();\nawait boss.createQueue('orders-dlq');\nawait boss.createQueue('orders', { retryLimit: 5, deadLetter: 'orders-dlq' });\n\nconst id = await boss.send('orders', { orderId: 42 }); // rejects if 'orders' was never created",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L1318-L1372",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L3416-L3437",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/queueTest.ts#L56-L60"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-007",
+      "topic": "queues-and-v12-lifecycle",
+      "title": "Pick the queue policy for its concurrency semantics — it cannot be changed later",
+      "severity": "must",
+      "when": "Creating a queue whose jobs must not overlap, must run once at a time, or must keep FIFO order per key.",
+      "guidance": "`createQueue(name, { policy })` selects one of the documented policies: `standard` (default: deferral, priority, throttling; concurrent jobs allowed), `short` (one job in `created`, unlimited active), `singleton` (one active job, unlimited queued), `stately` (one job per state), `exclusive` (one job queued or active) and `key_strict_fifo` (FIFO per `singletonKey`, which every job on the queue must set). `updateQueue()` changes only the options you pass and cannot change `policy` or `partition`, so a wrong policy is a migration, not a configuration tweak. `stately` handles retries differently: only one job may be in `retry`, so a second failing active job goes straight to `failed` — add a dead-letter queue for retries. `key_strict_fifo` cost grows with the number of distinct keys holding queued jobs, so keep it for keys that build a backlog.",
+      "avoid": "Creating every queue as `standard` and then relying on job-level uniqueness to prevent overlapping work.",
+      "prefer": "Choose the policy from the required concurrency: `singleton`/`exclusive` for non-overlapping work, `key_strict_fifo` for per-entity ordering.",
+      "checklist": [
+        "Each queue's policy matches its concurrency requirement.",
+        "`stately` queues that must retry have a dead-letter queue.",
+        "`key_strict_fifo` producers always set `singletonKey`.",
+        "A policy change is planned as a new queue, not an `updateQueue()` call."
+      ],
+      "example": "await boss.createQueue('invoices', { policy: 'exclusive' });            // never queued or active twice\nawait boss.createQueue('tenant-sync', { policy: 'key_strict_fifo' });   // FIFO per tenant\nawait boss.send('tenant-sync', data, { singletonKey: `tenant-${id}` });",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L27-L59",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L192-L204",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L3420-L3426"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-008",
+      "topic": "queues-and-v12-lifecycle",
+      "title": "Set retry, expiration and retention defaults on the queue, and override per job only when needed",
+      "severity": "should",
+      "when": "A queue's jobs share a retry or retention expectation, or per-job options are being repeated at every send site.",
+      "guidance": "Every job inherits the retry, expiration and retention settings of its queue unless the job overrides them. Queue-level defaults keep send sites short and make behaviour changeable with one `updateQueue()` call: `retryLimit` (default 2), `retryDelay` (default 0 seconds), `retryBackoff`/`retryDelayMax`, `expireInSeconds` (default 900, must be 1 … 1 209 600), `retentionSeconds` (default 14 days in `created`/`retry`), `deleteAfterSeconds` (default 7 days after completion; `0` keeps completed jobs forever). Keep `deleteAfterSeconds` above a few minutes if throughput counts matter, because the monitor counts a completed job on its first pass at least 10 seconds after the job finishes and never counts one deleted before that. `updateQueue()` changes only the properties passed and accepts `null` to clear `deadLetter`, `retryDelayMax` and `heartbeatSeconds`; a call with no properties is rejected with `no properties found to update`.",
+      "avoid": "Repeating the same `{ retryLimit, retryDelay, expireInSeconds }` object at every `send()` call, or `deleteAfterSeconds: 0` on a high-throughput queue.",
+      "prefer": "Queue-level defaults in `createQueue()`, per-job overrides only where a single job differs.",
+      "checklist": [
+        "Retry, expiration and retention values are set on the queue.",
+        "Send sites override only what genuinely differs.",
+        "`deleteAfterSeconds` leaves enough time for stats collection.",
+        "`updateQueue()` calls pass at least one property."
+      ],
+      "example": "await boss.createQueue('reports', {\n  retryLimit: 3,\n  retryDelay: 30,\n  retryBackoff: true,\n  expireInSeconds: 900,\n  deleteAfterSeconds: 3600,\n});\n\nawait boss.send('reports', { month }, { priority: 10 }); // inherits the rest",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L186-L204",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L30-L45",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L3490-L3495"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-009",
+      "topic": "queues-and-v12-lifecycle",
+      "title": "Use expiration as the runtime bound and a heartbeat to detect dead workers quickly",
+      "severity": "should",
+      "when": "Jobs can run for minutes or longer, or a crashed worker must not hold a job until it expires.",
+      "guidance": "Expiration and heartbeat catch different failures. `expireInSeconds` is the longest a job may stay active — set it to the maximum a job should ever take, allowing for the slowest conditions; after it pg-boss treats the attempt as stale regardless of the worker. `heartbeatSeconds` (must be >= 10) is a worker-liveness check: the worker signals while it runs and, when the signal stops, the job is retried on another worker. Detection time is `heartbeatSeconds` plus up to the longer of `monitorIntervalSeconds` and `superviseIntervalSeconds` (both default 60 s), so lower those too if seconds matter. A worker that only looked dead keeps running its handler, so a job can run twice: handlers must be idempotent, and a heartbeat that finds the job no longer held aborts `job.signal` so the handler can stop early.",
+      "avoid": "A long `expireInSeconds` with no heartbeat (a crashed worker's job waits the whole expiration), or a very short `expireInSeconds` for a slow job.",
+      "prefer": "`expireInSeconds` = worst-case runtime + `heartbeatSeconds` for long jobs, with idempotent handlers.",
+      "checklist": [
+        "`expireInSeconds` reflects the worst-case job duration.",
+        "`heartbeatSeconds` is set (>= 10) for jobs whose failure detection must be faster than expiration.",
+        "Monitor/supervise intervals are lowered when heartbeat detection must be fast.",
+        "Handlers are idempotent and honour `job.signal`."
+      ],
+      "example": "await boss.createQueue('video-transcode', { expireInSeconds: 7200, heartbeatSeconds: 60 });\n\nawait boss.work('video-transcode', async ([job]) => {\n  await transcode(job.data, { signal: job.signal }); // aborted when the claim is lost\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L133-L190",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L50-L58",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L390-L398"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-010",
+      "topic": "queues-and-v12-lifecycle",
+      "title": "Pause, resume and delete queues through the lifecycle API instead of SQL",
+      "severity": "should",
+      "when": "Draining a queue during a deploy, pausing a broken integration, or removing a queue that is no longer used.",
+      "guidance": "`pauseQueue(name)` stops fetches for a queue without losing its jobs and `resumeQueue(name)` restores them; a `drain()` does not wait for a paused queue's backlog because there is nothing to fetch. `deleteQueue(name)` removes the queue and is refused while another queue uses it as its dead-letter queue (`Queue <name> was not deleted: …`) or while its tables stay locked; `updateQueue(name, { deadLetter: null })` clears the reference first. `getQueues()`, `getQueue(name)` and `getQueueStats(name, options)` report the stored queue configuration and counters, and `getBlockedKeys(name, options)` lists keys a failed `key_strict_fifo` job is holding back. Change queue settings with `updateQueue()` and remove individual jobs with `deleteJob()`/`cancel()`/`resume()`, never with hand-written SQL against the `pgboss` schema: its layout is an implementation detail of the schema version.",
+      "avoid": "`DELETE FROM pgboss.job …` or `UPDATE pgboss.queue …` from application code.",
+      "prefer": "`pauseQueue`/`resumeQueue`/`updateQueue`/`deleteJob`/`cancel`/`resume` and the `getQueue*` readers.",
+      "checklist": [
+        "Queue pausing and draining use `pauseQueue`/`resumeQueue`.",
+        "Dead-letter references are cleared before `deleteQueue`.",
+        "No application SQL writes to the `pgboss` schema.",
+        "Health/monitoring reads `getQueueStats`/`getWarnings` rather than querying job tables."
+      ],
+      "example": "await boss.pauseQueue('emails');           // stop fetching, keep jobs\nawait boss.resumeQueue('emails');\n\nawait boss.updateQueue('orders', { deadLetter: null });\nawait boss.deleteQueue('orders');\n\nconst [{ queuedCount, activeCount }] = await boss.getQueueStats('orders');",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L206-L251",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L3520-L3545",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/index.ts#L614-L658"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-011",
+      "topic": "sending-and-deduplication",
+      "title": "Use the send() overload that matches the call site, with a plain object payload",
+      "severity": "must",
+      "when": "Enqueuing a job from a service, controller or another job's handler.",
+      "guidance": "`send(name, data, options)` takes the queue name, an optional JSON-serializable payload and an optional options object; `send({ name, data, options })` takes a single request object and rejects a second argument (`send object API only accepts 1 argument`). The name is required in both forms (`boss requires all jobs to have a queue name`) and the payload may not be a function — the guard answers `send() cannot accept a function as the payload. Did you intend to use work()?`. The options argument must be an object or `null` (`options should be an object`) and `priority` must be an integer. `send()` resolves the new job id, or `null` when a throttle or queue policy rejected the job, so branch on `null` instead of treating every call as accepted. Wrap payloads in an object so the shape can grow without breaking older workers.",
+      "avoid": "`boss.send('queue', () => doWork())`, `boss.send()` with no name, or `boss.send({ name }, { extra: true })`.",
+      "prefer": "`const id = await boss.send('queue', { entityId }, options); if (id === null) { /* throttled */ }`",
+      "checklist": [
+        "Every `send` names an existing queue.",
+        "Payloads are JSON-serializable objects, never functions or class instances with cyclic data.",
+        "The `null` result of a throttled or policy-rejected send is handled.",
+        "The object overload is called with exactly one argument."
+      ],
+      "example": "const id = await boss.send('email-welcome', { userId: 7 }, { retryLimit: 2, priority: 5 });\nif (id === null) logger.info('already queued in this window');\n\nconst other = await boss.send({ name: 'email-welcome', data: { userId: 8 } });",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L197",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L12-L30",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L192-L204"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-012",
+      "topic": "sending-and-deduplication",
+      "title": "Deduplicate with singletonKey, queue policies or the throttle helpers",
+      "severity": "must",
+      "when": "The same work may be requested several times within a window, or only one job per entity should exist.",
+      "guidance": "pg-boss offers two deduplication layers. Queue policies (`singleton`, `stately`, `exclusive`, `key_strict_fifo`) decide how many jobs may be queued or active at once, optionally per `singletonKey`. Sending-time throttles decide whether a job is created at all: `singletonSeconds` with an optional `singletonKey` keeps one job per time slot and resolves `null` for the others; `singletonNextSlot` schedules a throttled job for the next slot; `sendThrottled(name, data, options, seconds, key)` and `sendDebounced(name, data, options, seconds, key)` are shorthands for those options. `update()`/`upsert()` require exactly one of `id` or `singletonKey` (`… requires exactly one of id or singletonKey`) and `match` is only valid with `singletonKey` (`newest`, `oldest`, `all`). Choose the layer by intent: a policy prevents overlapping work, a throttle collapses repeated requests.",
+      "avoid": "Checking for an existing job with a SELECT before every send, or relying on `singletonSeconds` to prevent concurrent execution.",
+      "prefer": "`exclusive`/`singleton` policy plus `singletonKey`, or `sendThrottled`/`sendDebounced` for request bursts.",
+      "checklist": [
+        "The dedupe mechanism matches the goal (no overlap vs one per window).",
+        "`singletonKey` is a stable server-side id, not a random value.",
+        "`null` results from throttled sends are handled.",
+        "`update()`/`upsert()` calls pass exactly one of `id` or `singletonKey` and `match` only with a key."
+      ],
+      "example": "await boss.createQueue('sync-tenant', { policy: 'exclusive' });\nawait boss.send('sync-tenant', { tenantId }, { singletonKey: `tenant-${tenantId}` });\n\n// at most one reminder per user per 5 minutes\nawait boss.sendThrottled('reminder', { userId }, null, 300, `user-${userId}`);",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L155-L190",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L226-L252",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L230-L240"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-013",
+      "topic": "sending-and-deduplication",
+      "title": "Batch with insert(), defer with sendAfter(), and chain work with flow()",
+      "severity": "should",
+      "when": "Enqueuing many jobs at once, scheduling a one-off delayed job, or modelling a multi-step pipeline.",
+      "guidance": "`insert(name, jobs[], options)` creates a batch in one round trip; the second argument must be an array (the guard answers `jobs argument should be an array`) and each entry may carry `data`, `id`, `priority`, `startAfter`, `singletonKey` and the retry/expiration options. Duplicate ids inside one batch are rejected. `sendAfter(name, data, options, value)` is the shorthand for a deferred job: `value` is seconds, an ISO date-time, a relative interval or a `Date`. `flow(jobs, options)` builds a dependency graph: it requires an array of at least two jobs, a non-empty unique `ref` per job, a non-empty `name`, at least one job with `dependsOn`, no dependency cycles, and every `dependsOn` entry must name a `ref` in the same flow. Deferred or dependent jobs are not fetched until they become ready, and `drain()` does not wait for them.",
+      "avoid": "An `await boss.send(...)` in a loop for a batch of hundreds of jobs, or a flow whose children depend on a parent that can fail without a dead letter.",
+      "prefer": "`insert()` for batches, `sendAfter()` for single deferrals, `flow()` for pipelines with explicit `ref`/`dependsOn`.",
+      "checklist": [
+        "Batch inserts pass an array of job objects with unique ids.",
+        "Deferred work uses `sendAfter`/`startAfter` rather than a timer in application code.",
+        "Every `flow()` job has a unique `ref`; dependencies reference existing refs and form no cycle.",
+        "Flow failures are handled (dead letter, redrive) rather than retried blindly."
+      ],
+      "example": "await boss.insert('reports', [{ data: { id: 1 } }, { data: { id: 2 } }]);\nawait boss.sendAfter('reminder', { userId }, null, 300);\n\nawait boss.flow([\n  { ref: 'order', name: 'orders-sync', data: { orderId } },\n  { ref: 'invoice', name: 'invoices-create', data: { orderId }, dependsOn: ['order'] },\n]);",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L342-L428",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/manager.ts#L2378-L2382",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L276-L300"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-014",
+      "topic": "sending-and-deduplication",
+      "title": "Send inside the caller's transaction with a db adapter",
+      "severity": "should",
+      "when": "A job must be created only if the surrounding database write commits (outbox pattern, order + email).",
+      "guidance": "Every per-call operation accepts `options.db`, an adapter with `executeSql(text, values)`; the ORM adapters (`fromKysely`, `fromPrisma`, Drizzle and Knex adapters) wrap a transaction so the job is inserted on the same connection. Passing the transaction as `{ db: tx }` makes the enqueue atomic with the business write: if the transaction rolls back, no job exists. Two caveats: an adapter that returns no rows for multi-statement SQL (Kysely's driver) or rejects it (Prisma) cannot be the constructor-level `db` while `migrate` or `supervise` are on — they are for per-call options; and with a shared pool as constructor `db`, `application_name`/`max` no longer describe the instance. Inside a transactional worker, `tx` from the handler is the adapter to use for `send`.",
+      "avoid": "Enqueuing before the transaction commits (a job for a rolled-back order), or passing a Prisma/Kysely transaction as the constructor `db`.",
+      "prefer": "`await boss.send('email', data, { db: tx })` with an ORM transaction adapter from `pg-boss/adapters`.",
+      "checklist": [
+        "Jobs that mirror a write are sent with the same transaction (`{ db: tx }`).",
+        "ORM adapters are used for per-call `db` options, not as the constructor `db` while `migrate`/`supervise` are on.",
+        "The transactional worker path uses the handler's `tx` adapter."
+      ],
+      "example": "import { fromKysely } from 'pg-boss';\n\nawait db.transaction().execute(async (tx) => {\n  await tx.insertInto('orders').values(order).execute();\n  await boss.send('orders-created', { orderId: order.id }, { db: fromKysely(tx) });\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/adapters.md#L1-L40",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L75-L95"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-015",
+      "topic": "sending-and-deduplication",
+      "title": "Write handlers that tolerate at-least-once delivery",
+      "severity": "should",
+      "when": "A handler has side effects (emails, payments, external API calls, row inserts).",
+      "guidance": "pg-boss delivers at least once. A job can run again after a retry, an expiration, a heartbeat that went stale (the original worker keeps running while another picks the retry), a connection drop during completion, or a `redrive`. Because a worker's completion, failure and heartbeat apply only to the attempt it claimed, and `retryCount` identifies that attempt, a late result from the first attempt is discarded rather than completing twice. Make handlers idempotent: key side effects on `job.id` (or a business key in `job.data`), use unique constraints or upserts, and check `job.signal` to stop work whose claim was lost. Keeping `batchSize` at 1 and `perJobResults` off makes a batch all-or-nothing, so one failing job re-runs its siblings too.",
+      "avoid": "`await stripe.charges.create(...)` with no idempotency key, or assuming a job runs exactly once.",
+      "prefer": "Idempotency keys derived from `job.id`/business keys, plus unique constraints in the database.",
+      "checklist": [
+        "Every side effect is idempotent or guarded by a unique key.",
+        "Long handlers honour `job.signal`.",
+        "Batch handlers assume the whole batch re-runs after a failure (unless `perJobResults` is on).",
+        "Retries, redrives and dead-letter replays are part of the test plan."
+      ],
+      "example": "await boss.work('charge-card', { batchSize: 1 }, async ([job]) => {\n  await stripe.charges.create(\n    { amount: job.data.amount, currency: 'usd' },\n    { idempotencyKey: `charge:${job.id}` },\n  );\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L140-L152",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L380-L398",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L581-L600"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-016",
+      "topic": "workers-and-retries",
+      "title": "Remember that a work() handler receives an array of jobs and fails its batch by throwing",
+      "severity": "must",
+      "when": "Registering a worker with boss.work(name, handler) or boss.work(name, options, handler).",
+      "guidance": "A `work()` handler is called with an array of jobs, even with the default `batchSize` of 1, so destructure `async ([job]) => …`. Returning resolves the batch and stores the return value as the job `output` when `batchSize` is 1; throwing fails every job in the batch, which then retries or moves to the dead-letter queue under the queue's settings. With `batchSize > 1` the batch is all-or-nothing unless `perJobResults` is on. The handler may receive `(jobs, tx)` under `transactional`, may use `job.signal`, and may `deleteJob()` when done. Register workers with `work(name, options, handler)` and call `await boss.start()` first; `work()` validates its queue name (`queue name is required`), requires a callable handler (`expected callback to be a function`) and an options object (`expected config to be an object`).",
+      "avoid": "`boss.work('q', async (job) => job.data.x)` (treating the argument as a single job) or swallowing errors in an empty catch.",
+      "prefer": "`await boss.work('q', async ([job]) => { … })` with errors thrown so the retry policy applies.",
+      "checklist": [
+        "Handlers destructure the batch array.",
+        "Errors are thrown (or reported through `perJobResults`), never swallowed.",
+        "`batchSize` is set explicitly when more than one job per fetch is intended.",
+        "`work()` is registered after `start()`."
+      ],
+      "example": "await boss.work('email-welcome', async ([job]) => {\n  await emailer.sendWelcomeEmail(job.data); // throw => retry/dead letter\n  return { sentAt: new Date().toISOString() }; // stored as job output\n});\n\nawait boss.work('resize', { batchSize: 10 }, async (jobs) => {\n  for (const job of jobs) await resize(job.data);\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L11-L30",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L365-L380",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L442-L460"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-017",
+      "topic": "workers-and-retries",
+      "title": "Use perJobResults for partial batches and transactional to commit writes with the job",
+      "severity": "should",
+      "when": "A batch handler must settle jobs individually, or a handler's database writes must commit with the job's completion.",
+      "guidance": "`perJobResults: true` settles each job of a batch on its own: the handler resolves an array of `JobResult` objects `{ id, status, output? }` where `status` is `completed`, `failed` or `deadletter`; a job left out of the array is failed with `no disposition returned by handler`, a non-array result fails the whole batch, and throwing still fails the whole batch. `transactional: true` runs the handler and the job's completion in one transaction and passes a second argument (`tx`, with `executeSql`); `send(..., { db: tx })` inside the handler commits with the job. The two options contradict each other and are rejected together (`transactional cannot be combined with perJobResults`), and `transactionTimeoutSeconds` is rejected unless `transactional` is set. Expiration still bounds the job and heartbeats still refresh it while the handler runs.",
+      "avoid": "Returning `undefined` from a `perJobResults` handler (every job is failed), or opening your own transaction inside a `transactional` handler.",
+      "prefer": "`perJobResults` for independent items in a batch; `transactional` when writes and completion must be atomic.",
+      "checklist": [
+        "Every job in the batch appears in the `perJobResults` array.",
+        "`transactional` handlers use the provided `tx` adapter for all writes and `send` calls.",
+        "`transactional` and `perJobResults` are never combined.",
+        "`transactionTimeoutSeconds`, when used, comes with `transactional`."
+      ],
+      "example": "await boss.work('resize-image', { batchSize: 10, perJobResults: true }, async (jobs) =>\n  jobs.map((job) => {\n    try {\n      return { id: job.id, status: 'completed', output: resize(job.data) };\n    } catch (err) {\n      return { id: job.id, status: err.fatal ? 'deadletter' : 'failed', output: err };\n    }\n  }),\n);\n\nawait boss.work('charge-customer', { transactional: true }, async ([job], tx) => {\n  await tx.executeSql('INSERT INTO ledger (customer, amount) VALUES ($1, $2)', [job.data.customer, job.data.amount]);\n  await boss.send('send-receipt', { customer: job.data.customer }, { db: tx });\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L30-L75",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L485-L499",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L11-L29"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-018",
+      "topic": "workers-and-retries",
+      "title": "Bound local concurrency and group tiers instead of starting more workers than the pool can serve",
+      "severity": "should",
+      "when": "One process runs many workers, or a tenant must not monopolize the workers of a queue.",
+      "guidance": "`localConcurrency` caps how many batches one worker handles at the same time (default 1) and `localGroupConcurrency` caps batches per group (a number or `{ default, tiers }`), with `group.id`/`group.tier` set on the job. Together with `localGroupConcurrency` and `localConcurrency`, these limits bound the work a single process takes, which is what keeps the connection pool (`max`) from being exhausted by handlers that also query the same database. Group concurrency is validated when the worker registers (`localGroupConcurrency` must be an integer >= 1 or `{ default, tiers }` with integer values). `pollingIntervalSeconds` sets the fetch cadence; with `notify: true` queues and `useListenNotify` the notifier wakes workers early, and `notifyPollingIntervalSeconds` cannot be lower than `pollingIntervalSeconds` (the worker test asserts both rejections).",
+      "avoid": "Registering dozens of workers with default concurrency on a small pool, or setting `notifyPollingIntervalSeconds` below `pollingIntervalSeconds`.",
+      "prefer": "A few workers with explicit `localConcurrency`/`localGroupConcurrency`, `group` tiers on jobs, and a pool sized for them.",
+      "checklist": [
+        "Concurrent batch limits are set per worker and per group.",
+        "Job `group` values match the configured tiers.",
+        "Pool size (`max`) covers handlers' own queries plus pg-boss operations.",
+        "`notifyPollingIntervalSeconds` >= `pollingIntervalSeconds` when LISTEN/NOTIFY is used."
+      ],
+      "example": "await boss.createQueue('tenant-sync', { notify: true });\nawait boss.send('tenant-sync', data, { group: { id: `tenant-${id}`, tier: 'enterprise' } });\n\nawait boss.work('tenant-sync', {\n  localConcurrency: 4,\n  localGroupConcurrency: { default: 1, tiers: { enterprise: 2 } },\n  pollingIntervalSeconds: 2,\n}, async ([job]) => sync(job.data));",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L222-L258",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L141-L167",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/workTest.ts#L36-L48"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-019",
+      "topic": "workers-and-retries",
+      "title": "Operate failures with dead letters, retries and redrive instead of ad-hoc requeueing",
+      "severity": "should",
+      "when": "Jobs fail repeatedly, a dead-letter queue fills up, or a batch of failed jobs must be replayed.",
+      "guidance": "A job that exhausts `retryLimit` is marked `failed`; when the queue has a `deadLetter` queue the job is copied there so the payload survives for inspection. `retry(name, id, options)` puts a failed job back in the queue, `redrive(name, options)` replays the dead-letter queue of a queue (use `previewRedrive(name, options)` to see what would move first), `cancel()` stops a queued job, `resume()` returns a cancelled job, and `deleteJob()` removes jobs permanently. `findJobs(name, options)` (which replaces the deprecated `getJobById()`) filters by state, queue and time windows; the `where` object must use the accepted fields and cannot be combined with the legacy top-level filters. Prefer fixing the cause and redriving over editing job rows, and keep dead-letter queues with a retention long enough to inspect.",
+      "avoid": "`getJobById()` in new code, hand-written `UPDATE pgboss.job SET state = 'created'`, or a dead-letter queue without retention.",
+      "prefer": "`retry()`/`redrive()`/`previewRedrive()`/`findJobs()` for failure operations, with a monitored dead-letter queue.",
+      "checklist": [
+        "Queues that can fail permanently have a dead-letter queue.",
+        "Failed jobs are inspected with `findJobs()` and replayed with `retry()`/`redrive()`.",
+        "New code does not call the deprecated `getJobById()`.",
+        "Dead-letter retention is long enough to triage."
+      ],
+      "example": "const failed = await boss.findJobs('orders', { state: 'failed', limit: 50 });\n\nawait boss.retry('orders', failed.map((j) => j.id));\n\nconst preview = await boss.previewRedrive('orders-dlq');\nawait boss.redrive('orders-dlq');",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L581-L660",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/index.ts#L600-L612",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L756-L776"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-020",
+      "topic": "workers-and-retries",
+      "title": "Use fetch/complete/fail only when the worker lifecycle is yours, and drain() for run-and-exit processes",
+      "severity": "info",
+      "when": "A serverless function, cron script or queue consumer needs to pull jobs itself, or a process should work off the backlog and exit.",
+      "guidance": "The `work()` API owns fetching, heartbeats, completion and retries. Reach for the manual API only when the runtime dictates it: `fetch(name, options)` claims jobs (respect `expireInSeconds`, because a claimed job stays active), `complete(name, id, data, options)` settles it with optional output, `fail(name, id, data, options)` fails it, and `touch(name, id, options)` refreshes the claim. For a process that should work the queues and exit (a cron job, a serverless invocation, a test), use `drain(options)` or `drain(name, options)`: it runs the registered workers until none finds a ready job and resolves `{ processed, failed, timedOut }`; `timeoutSeconds` bounds it, deferred jobs and retries waiting out `retryDelay` are not waited for, and workers keep polling afterwards until `stop()` or `offWork()`. A scale-to-zero deployment should call `supervise()` at the start of each run because no long-lived instance runs maintenance.",
+      "avoid": "Mixing `fetch()` with a polling `work()` on the same queue, or forgetting to complete a fetched job.",
+      "prefer": "`work()` for long-lived consumers, `drain()` for run-and-exit, `fetch`/`complete`/`fail`/`touch` only when the platform demands it.",
+      "checklist": [
+        "A queue is consumed either by `work()` or by manual fetch, not both.",
+        "Fetched jobs are always settled with `complete()`/`fail()` or covered by `touch()`.",
+        "Run-and-exit processes use `drain()` and then `stop()`.",
+        "Scale-to-zero runs call `supervise()` before draining."
+      ],
+      "example": "// serverless / cron entry point\nawait boss.start();\nawait boss.supervise();\nawait boss.work('reports', async ([job]) => generate(job.data));\nconst { processed, failed, timedOut } = await boss.drain({ timeoutSeconds: 540 });\nawait boss.stop();\nlogger.info({ processed, failed, timedOut }, 'drain finished');",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/workers.md#L440-L470",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L444-L470",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/jobs.md#L793-L860"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-021",
+      "topic": "schedules-and-operations",
+      "title": "Create cron schedules with an explicit time zone and a missed-run policy",
+      "severity": "must",
+      "when": "A queue must receive a job on a cron expression or an RRULE.",
+      "guidance": "`schedule(name, cron, data, options)` creates a schedule that sends a job to the queue, or updates it when it already exists; `cron` is a required non-empty string (a cron expression or an RRULE). Options take every `send()` option plus `tz` (UTC by default), `key` for a second schedule on the same queue, `missed` (`skip`, the default, or `once`) and `precision` (`minute` or `second`). An unrecognized time zone is rejected so a typo cannot be stored and fail later on the cron pass; `null`/empty values count as not given, and any other invalid `missed`/`precision` value is rejected. `unschedule(name)` removes the unkeyed schedule and `unschedule(name, key)` a keyed one; `getSchedules(name, key, options)` and `previewSchedule(cron, options)` inspect schedules. Scheduling runs on an instance with `schedule: true` (the default) — a deployment that disables it needs its own trigger.",
+      "avoid": "`schedule('queue', '')`, a cron expression relying on the server's local time zone, or keyed schedules removed without their key.",
+      "prefer": "`await boss.schedule('reports', '0 3 * * *', null, { tz: 'America/Chicago', key: 'us' })` with an explicit `missed` policy.",
+      "checklist": [
+        "Every schedule passes an explicit `tz`.",
+        "The queue exists before the schedule is created.",
+        "`missed` and `precision` are chosen deliberately.",
+        "At least one instance runs with `schedule: true`."
+      ],
+      "example": "await boss.createQueue('reports');\nawait boss.schedule('reports', '0 3 * * *', { region: 'us' }, { tz: 'America/Chicago', key: 'us', missed: 'once' });\nawait boss.schedule('reports', '0 18 * * *', { region: 'eu' }, { tz: 'Europe/Berlin', key: 'eu' });\n\nawait boss.unschedule('reports', 'eu');",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/scheduling.md#L151-L206",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/index.ts#L738-L746",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/scheduling.md#L207-L228"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-022",
+      "topic": "schedules-and-operations",
+      "title": "Monitor with events, warnings and queue stats instead of polling the job tables",
+      "severity": "should",
+      "when": "Operating pg-boss in production: alerting on backlog, dead letters, stalled workers or schema problems.",
+      "guidance": "The instance is an EventEmitter: listen for `error` (required), `warning`, `wip`, `stopped`, `bam` and `flow`. Warnings carry `message` and `data` and are emitted for backlog (`warningQueueSize`, per queue via `createQueue`/`updateQueue`), slow queries, stale heartbeats and startup conditions; set `persistWarnings: true` (with `warningRetentionDays`) to keep a history readable through `getWarnings()`, and `persistQueueStats` with `getQueueStats(name, options)` for counters. `getQueues()`/`getQueue(name)` show stored configuration, `getInstances()` shows registered instances with their `application_name`, and `getBamStatus()`/`getBamEntries()` report background migration commands. Scraping these APIs (or exporting `persistQueueStats` rows) keeps monitoring independent of the internal table layout.",
+      "avoid": "A dashboard that queries `pgboss.job` directly, or a service with no handler for the `error` event.",
+      "prefer": "`boss.on('warning', …)` + `persistWarnings` + `getQueueStats`/`getInstances` for health and alerting.",
+      "checklist": [
+        "`error` and `warning` listeners are wired to the logger/metrics.",
+        "`warningQueueSize` is tuned per queue so backlog warnings are meaningful.",
+        "`persistWarnings`/`persistQueueStats` are enabled where audit or dashboards are required.",
+        "Health checks read `getInstances()`/`getQueueStats()`, not internal tables."
+      ],
+      "example": "boss.on('warning', ({ message, data }) => metrics.increment('pgboss.warning', { message }));\nconst [instance] = await boss.getInstances({ limit: 10 });\nconst stats = await boss.getQueueStats('orders');\nconst warnings = await boss.getWarnings({ limit: 20 });",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/events.md#L17-L40",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L314-L340",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L202-L258"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-023",
+      "topic": "schedules-and-operations",
+      "title": "Keep exactly one migrating instance and let the others start against the installed schema",
+      "severity": "should",
+      "when": "Several instances start at once, or the database role of a service may not change the schema.",
+      "guidance": "With `migrate: true` (default), `start()` installs or migrates the schema, taking advisory locks so concurrent pods do not race, and resolves only after the migration script has run — on a large job table that can take a few seconds. The instance also runs the commands migrations leave for the background (index builds, data migrations) reported by `getBamStatus()`. Set `migrate: false` for instances whose role cannot change the schema or that should not pay for migrations; `start()` then throws when the schema is missing or older than the release, and accepts a newer schema with a `schema_newer` warning. `supervise: false` skips flows, maintenance and monitoring, and `schedule: false` stops cron monitoring on that instance — turn these off only in deliberate setups (or tests) and keep at least one instance running each background role. For offline review use `getMigrationPlans()`/`getConstructionPlans()` and the `pg-boss` CLI.",
+      "avoid": "Every replica configured identically with `migrate: true` in a role that cannot alter the schema, or all instances with `supervise: false`.",
+      "prefer": "One migrating/ supervising instance per database; workers use `migrate: false` where the role forbids DDL.",
+      "checklist": [
+        "A dedicated instance (or deploy step) owns `migrate`.",
+        "At least one instance keeps `supervise: true` and `schedule: true`.",
+        "Roles that cannot run DDL use `migrate: false`.",
+        "Pending background commands are visible via `getBamStatus()`."
+      ],
+      "example": "// worker pods: no DDL, no background jobs\nconst boss = new PgBoss({ connectionString: process.env.DATABASE_URL, migrate: false });\n\n// the migrator/supervisor pod\nconst supervisor = new PgBoss({ connectionString: process.env.DATABASE_URL, migrate: true, supervise: true, schedule: true });",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/constructor.md#L169-L190",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L3-L36",
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L106-L125"
+      ]
+    },
+    {
+      "appliesTo": "pg-boss 12.4x (v12 line)",
+      "id": "PGBOSS-BP-024",
+      "topic": "schedules-and-operations",
+      "title": "Test with the built-in spies and stop the instance in teardown",
+      "severity": "should",
+      "when": "Writing integration tests for code that sends or processes pg-boss jobs.",
+      "guidance": "pg-boss ships spies for deterministic tests: pass `__test__enableSpies: true` to the constructor, call `boss.getSpy(name)` for a queue, and use `spy.waitForJob(selector, state)` / `spy.waitForJobWithId(id, state)` with a state of `created`, `active`, `completed` or `failed` instead of sleeping and polling. `spy.clear()` resets the observed transitions between assertions. Calling `getSpy()` without enabling spies throws. Use a dedicated schema per test file (`schema: 'test_' + id`) so parallel runs do not share queues, create the queues in a `beforeAll`/`beforeEach` (`await boss.createQueue('q')`), and `await boss.stop()` in teardown so workers and the pool are released. For tests that must not run a real database, drive `supervise()` directly instead of waiting for the background timer.",
+      "avoid": "`await new Promise(r => setTimeout(r, 500))` before asserting a job ran, or leaving instances started between test files.",
+      "prefer": "`__test__enableSpies: true` + `spy.waitForJob(...)` + a per-suite schema + `await boss.stop()` in teardown.",
+      "checklist": [
+        "Spies are enabled only in test configuration.",
+        "Assertions wait on spy states, not on sleeps.",
+        "Each test file uses its own `schema`.",
+        "Teardown awaits `boss.stop()`."
+      ],
+      "example": "const boss = new PgBoss({\n  connectionString: process.env.DATABASE_URL,\n  schema: `test_${process.pid}`,\n  __test__enableSpies: true,\n});\nawait boss.start();\nawait boss.createQueue('q');\nconst spy = boss.getSpy('q');\n\nawait boss.send('q', { id: 1 });\nconst job = await spy.waitForJob((data) => data.id === 1, 'completed');\nexpect(job.state).toBe('completed');\nawait boss.stop();",
+      "exampleLang": "ts",
+      "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/testing.md#L1-L60",
+      "sources": [
+        "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/testing.md#L110-L125"
+      ]
+    }
+  ]
 }

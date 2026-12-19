@@ -87,6 +87,639 @@
           "fix": "Pass a factory function as the second argument to registerAs."
         }
       }
+    },
+    {
+      "feature": "configuration",
+      "kind": "call",
+      "names": [
+        "ConfigModule.forRoot"
+      ],
+      "from": "@nestjs/config",
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "validate"
+          ],
+          "expect": "function",
+          "allowMissing": true,
+          "when": {
+            "field": "validate",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NEST-CONFIG-004",
+            "advisory": true,
+            "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L223",
+            "requirement": "ConfigModule.forRoot calls options.validate(config) whenever validate is truthy, so a truthy non-function throws a TypeError while the application bootstraps.",
+            "fix": "Pass a validate function, or remove validate and use validationSchema instead."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "configuration",
+      "kind": "call",
+      "names": [
+        "ConfigModule.forRoot"
+      ],
+      "from": "@nestjs/config",
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "validationSchema.~standard"
+          ],
+          "expect": "present",
+          "when": {
+            "field": "validationSchema",
+            "truthy": true
+          },
+          "rule": {
+            "id": "NEST-CONFIG-005",
+            "advisory": true,
+            "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L35-L43",
+            "requirement": "validationSchema is read as a Standard Schema: validateWithStandardSchema calls schema['~standard'].validate(...), so a schema without the ~standard property throws a TypeError during bootstrap.",
+            "fix": "Pass a Standard Schema object (Zod, Valibot, Joi 18+, ArkType) or use the validate function option instead."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEST-CONFIG-BP-001",
+      "topic": "core",
+      "title": "Call ConfigModule.forRoot() once in the root module and set isGlobal: true",
+      "appliesTo": "AppModule imports with ConfigModule.forRoot({ isGlobal: true })",
+      "severity": "must",
+      "when": "More than one feature module injects ConfigService",
+      "guidance": "forRoot() loads the env files, merges process.env and returns a dynamic module whose ConfigService provider carries the cache, skipProcessEnv and validated-env settings (lib/config.module.ts L313-L353). Only `global: options.isGlobal` (L347-L353) makes that configured service visible outside the importing module: ConfigHostModule is @Global and exports the raw tokens, but a feature module that imports plain ConfigModule gets a ConfigService without those settings. Calling forRoot() again is allowed (envVariablesLoaded waits for every pending load, L81-L83 and L356-L360), yet every call adds its own validated-env layer, so keep one root call and use forFeature() for feature-specific files.",
+      "avoid": "Feature modules importing plain ConfigModule while the real options live in a single forRoot() call somewhere else.",
+      "prefer": "ConfigModule.forRoot({ isGlobal: true, ... }) in AppModule and no ConfigModule import in feature modules.",
+      "checklist": [
+        "forRoot() is called once, in the root module",
+        "isGlobal: true is set when feature modules inject ConfigService",
+        "cache / skipProcessEnv / validate live in that one call"
+      ],
+      "example": "import { Module } from '@nestjs/common';\nimport { ConfigModule } from '@nestjs/config';\n\n@Module({\n  imports: [\n    ConfigModule.forRoot({\n      isGlobal: true,\n      cache: true,\n      envFilePath: ['.env.local', '.env'],\n    }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L347-L353",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L81-L83"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-002",
+      "topic": "core",
+      "title": "Await ConfigModule.envVariablesLoaded before reading process.env in a factory",
+      "appliesTo": "Dynamic-module factories and provider factories that read process.env",
+      "severity": "must",
+      "when": "A factory branches on a variable that comes from a .env file",
+      "guidance": "forRoot() is asynchronous: it awaits loadEnv() — including an async validate function or a Standard Schema — before it builds the dynamic module (lib/config.module.ts L99-L112), and the env-file variables are written into process.env only after validation (assignVariablesToProcess, L473-L498). ConfigModule.envVariablesLoaded resolves once every forRoot() call in progress has finished loading its environment (L81-L83, L356-L360), and it is the same promise ConditionalModule.registerWhen() waits for (lib/conditional.module.ts L59-L61). Without it a factory can run against an empty process.env and pick the wrong branch.",
+      "avoid": "`process.env.STORAGE === 'S3'` evaluated inside a module factory while forRoot() is still loading.",
+      "prefer": "await ConfigModule.envVariablesLoaded, then read process.env.",
+      "checklist": [
+        "Factories that branch on env vars await envVariablesLoaded first",
+        "No top-level env read that depends on a .env file"
+      ],
+      "example": "export async function getStorageModule(): Promise<DynamicModule> {\n  await ConfigModule.envVariablesLoaded;\n  return process.env.STORAGE === 'S3' ? S3StorageModule : DefaultStorageModule;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L99-L112",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L356-L360",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/conditional.module.ts#L59-L61"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-003",
+      "topic": "core",
+      "title": "Read validated configuration through ConfigService rather than raw process.env",
+      "appliesTo": "Services and guards that consume configuration values",
+      "severity": "should",
+      "when": "A value is produced, converted or defaulted by validation",
+      "guidance": "ConfigService.get() resolves in three steps: the internal config object that holds loaded factories and validated-env layers (getFromInternalConfig, lib/config.service.ts L362-L367), the validated-env layer (L173-L180), then process.env unless skipProcessEnv is set (L182-L190). Coercions and defaults declared in a validation schema only exist in that validated layer (lib/config.module.ts L300-L312), so a raw process.env read sees the unconverted string or misses the default entirely. set() writes through to process.env and publishes on changes$ (L272-L300), which code reading process.env cannot observe.",
+      "avoid": "Number(process.env.PORT) scattered over services while ConfigModule already validates and converts PORT.",
+      "prefer": "this.configService.get<number>('PORT') — or getOrThrow for required keys — inside the consumer.",
+      "checklist": [
+        "Consumers inject ConfigService instead of reading process.env",
+        "Conversions declared in the schema are not repeated by hand"
+      ],
+      "example": "@Injectable()\nexport class DatabaseService {\n  constructor(private readonly config: ConfigService) {}\n\n  port(): number {\n    // served from the validated-env layer when a schema or validate() set it\n    return this.config.get<number>('PORT') ?? 5432;\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L162-L193",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L300-L312",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L362-L367",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-004",
+      "topic": "core",
+      "title": "Type ConfigService with an interface and use the validated generic only under validation",
+      "appliesTo": "Constructor injection of ConfigService<K, WasValidated>",
+      "severity": "must",
+      "when": "Injecting ConfigService into a provider",
+      "guidance": "ConfigService takes two type arguments: K describes the configuration and narrows the accepted keys, and WasValidated decides whether get()/getOrThrow() may still resolve to no value (lib/config.service.ts L56-L59, L110-L132). ConfigService<Env, true> is a promise to the compiler that every key resolves; it is only correct when a validate function or validationSchema rejects missing keys, because without validation get() can come back empty while typed as present. With the default second argument the declared result keeps the missing-value union (L33-L36), which forces the caller to handle absence. `{ infer: true }` reads the value type from K, including dot paths into nested objects (L117-L124).",
+      "avoid": "ConfigService<any, true> used to silence null checks when nothing validates the environment.",
+      "prefer": "ConfigService<EnvironmentVariables> for optional keys; ConfigService<EnvironmentVariables, true> only when validation guarantees them.",
+      "checklist": [
+        "The K interface lists exactly the keys the application reads",
+        "WasValidated=true is backed by validate or validationSchema",
+        "No ConfigService<any, true>"
+      ],
+      "example": "interface EnvironmentVariables {\n  PORT: number;\n  DATABASE_URL: string;\n}\n\n@Injectable()\nexport class DatabaseService {\n  constructor(\n    private readonly config: ConfigService<EnvironmentVariables, true>,\n  ) {}\n\n  port(): number {\n    return this.config.get('PORT', { infer: true });\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L56-L59",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L110-L132",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-005",
+      "topic": "core",
+      "title": "Pass { infer: true } as the only key of the options object",
+      "appliesTo": "ConfigService.get(path, { infer: true }) and getOrThrow(path, { infer: true })",
+      "severity": "should",
+      "when": "The second argument to get() is an options object",
+      "guidance": "get() decides whether its second argument is options or a default value with isGetOptionsObject(): an object counts as options only when `infer` is truthy and it has exactly one key (lib/config.service.ts L376-L380, used at L167-L171). An object with extra keys is treated as a default value, so get('PORT', { infer: true, optional: true }) hands back that very object when PORT is missing instead of a number. getOrThrow() forwards its arguments to get() (L250-L257), so the same rule applies there. Express optionality with the interface or a schema default instead of extra option keys.",
+      "avoid": "get('PORT', { infer: true, optional: true }) — a multi-key object becomes the default value.",
+      "prefer": "get('PORT', { infer: true }) with `{}` as the only key, and optional keys read without extra options.",
+      "checklist": [
+        "Every { infer: true } object has exactly one key",
+        "Default values are passed as a separate second argument"
+      ],
+      "example": "@Injectable()\nexport class ApiConfigService {\n  constructor(\n    private readonly config: ConfigService<EnvironmentVariables, true>,\n  ) {}\n\n  get port(): number {\n    // one key only: the object is read as options, not as a default value\n    return this.config.get('PORT', { infer: true });\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L376-L380",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L167-L171",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-006",
+      "topic": "core",
+      "title": "Use getOrThrow() for keys the application cannot start without",
+      "appliesTo": "ConfigService.getOrThrow(propertyPath, defaultValue?, { infer: true }?)",
+      "severity": "must",
+      "when": "A required environment variable or namespace property is read",
+      "guidance": "getOrThrow() calls get() and throws `TypeError: Configuration key \"<path>\" does not exist` when the key resolves to no value (lib/config.service.ts L250-L266). It accepts the same arguments as get() — a property path, an optional default value and `{ infer: true }` — and its return type already drops the missing-value case (L200-L241). Prefer it over a non-null assertion on get(), which defers the failure to first use of the value. Validating at startup is still the better place for required variables: doing both gives an early bootstrap error and a local guarantee.",
+      "avoid": "const url = this.config.get<string>('DATABASE_URL')!;",
+      "prefer": "const url = this.config.getOrThrow<string>('DATABASE_URL');",
+      "checklist": [
+        "Required keys are read with getOrThrow",
+        "No non-null assertion on get()",
+        "Required variables are also declared in the validation schema"
+      ],
+      "example": "@Injectable()\nexport class JwtConfig {\n  constructor(private readonly config: ConfigService) {}\n\n  get secret(): string {\n    // throws 'Configuration key \"JWT_SECRET\" does not exist' when missing\n    return this.config.getOrThrow<string>('JWT_SECRET');\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L250-L266",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L200-L211",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-007",
+      "topic": "namespaces-and-typing",
+      "title": "Group related settings in a registerAs() file and load it through forRoot({ load })",
+      "appliesTo": "Configuration files such as src/config/database.config.ts",
+      "severity": "should",
+      "when": "The application reads more than a couple of related settings",
+      "guidance": "registerAs(token, factory) returns the factory with three non-writable properties defined on it: the namespace token (PARTIAL_CONFIGURATION_KEY), KEY = getConfigToken(token), which renders as CONFIGURATION(<token>), and asProvider() (lib/utils/register-as.util.ts L28-L51, lib/utils/get-config-token.util.ts L4-L6, lib/utils/get-registration-token.util.ts L6-L8). List the returned value in the `load` array of forRoot() (lib/interfaces/config-module-options.interface.ts L83-L87); createConfigProvider() registers the factory under KEY (lib/utils/create-config-factory.util.ts L10-L18). Inside the factory process.env already holds the merged env-file and process variables (lib/config.module.ts L180-L203).",
+      "avoid": "One growing configuration() factory that returns a single flat object for the whole application.",
+      "prefer": "One registerAs('database', () => ({ host, port })) file per concern, all listed in load.",
+      "checklist": [
+        "Each concern has its own registerAs() file",
+        "Every namespace is listed in forRoot({ load: [...] })",
+        "The namespace name matches the first path segment used to read it"
+      ],
+      "example": "// src/config/database.config.ts\nimport { registerAs } from '@nestjs/config';\n\nexport default registerAs('database', () => ({\n  host: process.env.DATABASE_HOST,\n  port: Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432,\n}));\n\n// app.module.ts\n@Module({\n  imports: [\n    ConfigModule.forRoot({ isGlobal: true, load: [databaseConfig] }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/register-as.util.ts#L28-L51",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/create-config-factory.util.ts#L10-L18",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L83-L87"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-008",
+      "topic": "namespaces-and-typing",
+      "title": "Inject a namespace through @Inject(nsConfig.KEY) and type it with ConfigType",
+      "appliesTo": "Constructor injection of registerAs() namespaces",
+      "severity": "must",
+      "when": "A provider needs a whole namespace object rather than single keys",
+      "guidance": "KEY is the injection token createConfigProvider() uses for a registered factory, so `@Inject(databaseConfig.KEY) private readonly db: ConfigType<typeof databaseConfig>` yields a strongly typed object without a string path (lib/utils/register-as.util.ts L44-L45, lib/utils/create-config-factory.util.ts L10-L18). ConfigType unwraps the factory return type and also unwraps a Promise, which matters for async factories (lib/types/config.type.ts L4-L10). forRoot() re-exports every loaded provider token (lib/config.module.ts L347-L353), so the token resolves anywhere ConfigService resolves.",
+      "avoid": "this.configService.get('database') as DatabaseConfig repeated in every service.",
+      "prefer": "@Inject(databaseConfig.KEY) private readonly dbConfig: ConfigType<typeof databaseConfig>.",
+      "checklist": [
+        "The namespace is injected with its KEY token",
+        "The field type is ConfigType<typeof namespaceConfig>",
+        "No `as` cast on a namespace read"
+      ],
+      "example": "@Injectable()\nexport class DatabaseService {\n  constructor(\n    @Inject(databaseConfig.KEY)\n    private readonly dbConfig: ConfigType<typeof databaseConfig>,\n  ) {}\n\n  host(): string {\n    return this.dbConfig.host;\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/register-as.util.ts#L14-L21",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/types/config.type.ts#L4-L10",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-009",
+      "topic": "namespaces-and-typing",
+      "title": "Convert env strings inside the factory instead of at every call site",
+      "appliesTo": "Configuration factories reading process.env",
+      "severity": "should",
+      "when": "A factory reads a number, boolean or structured value from process.env",
+      "guidance": "Every value that reaches a factory through process.env is a string: env files are parsed by dotenv.parse (lib/utils/get-default-parser.util.ts L4) and assignVariablesToProcess() writes booleans and numbers as strings as well (lib/config.module.ts L487-L497). Convert once in the factory — `Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432` — so consumers receive real numbers and booleans. A Standard Schema library can do the conversion for env variables (Zod `z.coerce.number()`), but values produced by `load` factories are never validated automatically, so the factory is where a file-derived value must be checked or defaulted.",
+      "avoid": "`port: process.env.PORT` returned as a string and compared with `< 3000` later.",
+      "prefer": "`port: Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432` inside the factory.",
+      "checklist": [
+        "Numeric and boolean values are converted in the factory",
+        "Each conversion has an explicit default",
+        "Consumers do not re-parse the same value"
+      ],
+      "example": "export default registerAs('database', () => ({\n  host: process.env.DATABASE_HOST,\n  port: Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432,\n  ssl: process.env.DATABASE_SSL === 'true',\n}));",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L487-L497",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/get-default-parser.util.ts#L1-L4",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-010",
+      "topic": "namespaces-and-typing",
+      "title": "Reuse a namespace in another module's forRootAsync with asProvider()",
+      "appliesTo": "nsConfig.asProvider() passed to forRootAsync()/forRoot() of an integrating module",
+      "severity": "info",
+      "when": "An integrating module needs the namespace as its options object",
+      "guidance": "registerAs() attaches asProvider() to the factory; calling it returns `{ imports: [ConfigModule.forFeature(factory)], useFactory: (config) => config, inject: [getConfigToken(token)] }` (lib/utils/register-as.util.ts L46-L50). Passing that object to TypeOrmModule.forRootAsync() and friends wires the namespace in without repeating the factory or its token by hand. forFeature() merges the same provider into the host configuration (lib/config.module.ts L118-L157), so the values stay available through ConfigService as well. The token string itself is CONFIGURATION(<token>) (lib/utils/get-config-token.util.ts L4-L6), which is only needed when wiring a provider manually.",
+      "avoid": "Hand-written { useFactory: (config: ConfigService) => config.get('database'), inject: [ConfigService] } adapters for every integration.",
+      "prefer": "TypeOrmModule.forRootAsync(databaseConfig.asProvider()).",
+      "checklist": [
+        "Integrating modules receive nsConfig.asProvider() instead of a ConfigService adapter",
+        "The manual token, when needed, is nsConfig.KEY"
+      ],
+      "example": "@Module({\n  imports: [\n    ConfigModule.forRoot({ isGlobal: true, load: [databaseConfig] }),\n    TypeOrmModule.forRootAsync(databaseConfig.asProvider()),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/register-as.util.ts#L46-L50",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/get-config-token.util.ts#L1-L6",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-011",
+      "topic": "namespaces-and-typing",
+      "title": "Know where a factory is merged: registerAs() nests under its token, a plain factory lands at the root",
+      "appliesTo": "Mixing registerAs() namespaces and plain configuration factories in `load`",
+      "severity": "should",
+      "when": "The `load` array contains both registerAs() values and plain factory functions",
+      "guidance": "mergePartial() passes the registered token to mergeConfigObject(), which does `setProperty(host, token, partial)` when a token exists and `Object.assign(host, partial)` when it does not (lib/config.module.ts L500-L508, lib/utils/merge-configs.util.ts L6-L16). A registerAs('database') namespace is therefore read as 'database.host', while a plain `export default () => ({ port })` factory lands at the root as 'port'. A symbol token is stored under the symbol key itself and must be read with that token rather than a string path (setProperty keeps non-string keys whole, lib/utils/property-path.util.ts L140-L159).",
+      "avoid": "Mixing both styles for the same keys, or reading a registerAs() namespace without its prefix.",
+      "prefer": "Either all namespaces read as 'database.host' or plain root factories read as 'host', consistently.",
+      "checklist": [
+        "Each loaded factory is either registerAs() or a plain root factory, documented as such",
+        "Read paths match the merge style",
+        "Symbol namespaces are read with the exported symbol, not a string"
+      ],
+      "example": "// registerAs('database', ...) is merged under its token:\nconst host = this.config.get<string>('database.host');\n\n// a plain `export default () => ({ port })` factory is merged at the root:\nconst port = this.config.get<number>('port');",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/merge-configs.util.ts#L6-L16",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L500-L508",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/property-path.util.ts#L140-L159"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-012",
+      "topic": "validation-and-schemas",
+      "title": "Set either validate or validationSchema, never both",
+      "appliesTo": "ConfigModule.forRoot() options that enable validation",
+      "severity": "must",
+      "when": "forRoot() receives both a validate function and a validationSchema",
+      "guidance": "loadEnv() tests `options.validate` first and reaches the `validationSchema` branch only through an `else if` (lib/config.module.ts L214-L223). A schema passed next to a validate function is therefore silently ignored: no schema defaults, no schema coercions, no schema errors — only the function runs, and its return value becomes what ConfigService serves. Older releases threw on the combination, and this pack's blocking rule NEST-CONFIG-001 reports it statically, so keep exactly one of the two options and delete the other.",
+      "avoid": "ConfigModule.forRoot({ validate: validateEnv, validationSchema: envSchema }) — the schema is ignored.",
+      "prefer": "Either { validate: validateEnv } or { validationSchema: envSchema }, one per forRoot() call.",
+      "checklist": [
+        "Only one of validate / validationSchema is passed",
+        "The option that was silently ignored has been deleted",
+        "The chosen option covers every required variable"
+      ],
+      "example": "@Module({\n  imports: [\n    ConfigModule.forRoot({\n      isGlobal: true,\n      // one validation option only\n      validationSchema: z.object({ PORT: z.coerce.number().default(3000) }),\n    }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L223",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L41-L51",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L72-L76"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-013",
+      "topic": "validation-and-schemas",
+      "title": "Validate environment variables with a Standard Schema library through validationSchema",
+      "appliesTo": "validationSchema option accepting Zod, Valibot, Joi 18+ or ArkType schemas",
+      "severity": "must",
+      "when": "The application cannot start without certain environment variables",
+      "guidance": "validateWithStandardSchema() awaits schema['~standard'].validate(config, options) and treats a truthy `issues` value as failure, so loadEnv() throws `Config validation error: <messages>` (lib/utils/validate-with-schema.util.ts L35-L53, lib/config.module.ts L217-L227). Each issue is rendered as `PATH: message` and the messages are joined by newlines, so every failing variable is reported at once. Object schemas strip the keys they do not declare, so undeclared variables are merged back in afterwards, minus process.env-only keys when skipProcessEnv is set (L402-L429). A variable without a default is the way to make it required.",
+      "avoid": "Hand-rolled if/throw checks over process.env that report only the first missing variable.",
+      "prefer": "validationSchema: z.object({ PORT: z.coerce.number().default(3000) })",
+      "checklist": [
+        "The schema library implements Standard Schema (Zod, Valibot, Joi 18+, ArkType)",
+        "Every required variable is declared without a default",
+        "Coercions replace ad-hoc parsing in consumers"
+      ],
+      "example": "import { z } from 'zod';\n\n@Module({\n  imports: [\n    ConfigModule.forRoot({\n      validationSchema: z.object({\n        NODE_ENV: z\n          .enum(['development', 'production', 'test'])\n          .default('development'),\n        PORT: z.coerce.number().default(3000),\n        DATABASE_URL: z.string().url(),\n      }),\n    }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L35-L53",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L217-L227"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-014",
+      "topic": "validation-and-schemas",
+      "title": "Pass library-specific schema settings under validationOptions.libraryOptions",
+      "appliesTo": "validationOptions for Joi or another Standard Schema library",
+      "severity": "should",
+      "when": "The schema library needs options such as Joi allowUnknown or abortEarly",
+      "guidance": "validationOptions is typed against the Standard Schema spec, so library-specific settings live one level down in `libraryOptions` (lib/interfaces/config-module-options.interface.ts L78-L81). For Joi schemas getLibraryOptions() merges its historical defaults `allowUnknown: true` and `abortEarly: false` underneath the libraryOptions you pass, and merges your `messages` over its redaction templates (lib/utils/validate-with-schema.util.ts L78-L95). Top-level keys such as `allowUnknown` are never read, so the Joi schema keeps rejecting the unrelated entries that process.env always carries. Joi support requires Joi 18 or later, the first release that implements Standard Schema.",
+      "avoid": "validationOptions: { allowUnknown: true } — the key is ignored and Joi keeps its own defaults.",
+      "prefer": "validationOptions: { libraryOptions: { abortEarly: true } }",
+      "checklist": [
+        "Library settings are nested under libraryOptions",
+        "Joi is at version 18 or later",
+        "Only options the library actually documents are set"
+      ],
+      "example": "ConfigModule.forRoot({\n  validationSchema: Joi.object({ PORT: Joi.number().required() }),\n  validationOptions: {\n    // allowUnknown: true and abortEarly: false are merged in by @nestjs/config\n    libraryOptions: { abortEarly: true },\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L78-L95",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L78-L81",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-015",
+      "topic": "validation-and-schemas",
+      "title": "Keep the default Joi message templates so a rejected secret is not printed",
+      "appliesTo": "validationOptions.libraryOptions.messages for secret-bearing variables",
+      "severity": "should",
+      "when": "A schema rule (pattern, enum, min length) can fail on a credential",
+      "guidance": "Validation messages end up in the bootstrap error and therefore in logs. formatIssues() strips the rejected value from every message by replacing the JSON-quoted, double-quoted and single-quoted forms with [redacted] (lib/utils/validate-with-schema.util.ts L97-L136), and the default Joi templates replace the built-in pattern messages, which quote the value, with `{{#label}} fails to match the required pattern: {{#regex}}` (L15-L27). Overriding those templates in libraryOptions.messages brings the value back into the message. Only the value is redacted, never the variable name, so keep names descriptive instead of secret-bearing.",
+      "avoid": "Custom Joi messages that interpolate {{#value}} for a token, password or key rule.",
+      "prefer": "Leave libraryOptions.messages unset, or override it with templates that do not interpolate the value.",
+      "checklist": [
+        "No custom validation message interpolates the rejected value",
+        "Secret variables are validated with pattern/enum rules whose default messages stay in place"
+      ],
+      "example": "ConfigModule.forRoot({\n  validationSchema: Joi.object({\n    JWT_SECRET: Joi.string()\n      .pattern(/^[A-Za-z0-9]{32,}$/)\n      .required(),\n  }),\n  // the default templates keep the rejected value out of the error\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L19-L27",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L124-L136",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-016",
+      "topic": "validation-and-schemas",
+      "title": "Write validate as a module-scope function that returns the object ConfigService should serve",
+      "appliesTo": "The validate option of ConfigModule.forRoot()",
+      "severity": "must",
+      "when": "Using the validate function instead of a validation schema",
+      "guidance": "loadEnv() awaits options.validate(config) and, when the result is an object, serves it as the validated-env layer (lib/config.module.ts L214-L216, L237-L265); a thrown error or a rejected promise prevents bootstrapping (tests/e2e/validate-function.spec.ts). The returned object is what ConfigService serves for those keys, and its string, boolean and number members are written back to process.env, so a function that returns {} hides the variables it was given. Keep it synchronous and free of Nest providers — it runs before the injector exists — and remember that predefined process variables are part of its input unless ignoreEnvVars or validatePredefined: false is set (L199-L203).",
+      "avoid": "A validate function that mutates its argument and returns nothing, or returns only the keys it checked.",
+      "prefer": "Take config: Record<string, unknown>, build the validated instance, throw on error, return it.",
+      "checklist": [
+        "validate returns the full validated object",
+        "Errors are thrown, not logged",
+        "The function needs no injected providers",
+        "Async work is awaited (an async validate function is supported)"
+      ],
+      "example": "export function validateEnv(config: Record<string, unknown>) {\n  const validated = plainToInstance(EnvironmentVariables, config, {\n    enableImplicitConversion: true,\n  });\n  const errors = validateSync(validated, { skipMissingProperties: false });\n  if (errors.length > 0) {\n    throw new Error(errors.toString());\n  }\n  return validated;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L216",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L199-L203"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-017",
+      "topic": "validation-and-schemas",
+      "title": "Remember that validationSchema validates environment variables, not values loaded by load",
+      "appliesTo": "Settings coming from custom configuration files, YAML or registerAs() factories",
+      "severity": "should",
+      "when": "A setting comes from a load factory rather than from an env file or process.env",
+      "guidance": "Validation runs inside loadEnv() over the merged env-file and process.env object, before createDynamicModule() resolves the `load` factories (lib/config.module.ts L214-L235 versus L276-L282). Custom configuration files and registerAs() namespaces are therefore never validated: a YAML file or a factory that returns an out-of-range port boots happily. Validate inside the factory by throwing, or move the value into an environment variable so the schema can see it.",
+      "avoid": "Assuming validationSchema covers a value that a load factory computed from a file.",
+      "prefer": "Throw inside the factory (or validate right after load) for file-derived settings.",
+      "checklist": [
+        "File-derived settings are validated in the factory or after load",
+        "Secrets and ranges that matter are expressed as env variables when a schema is used"
+      ],
+      "example": "export default registerAs('http', () => {\n  const config = load(readFileSync(configPath, 'utf8')) as HttpConfig;\n  if (config.port < 1024 || config.port > 49151) {\n    throw new Error('HTTP port must be between 1024 and 49151');\n  }\n  return config;\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#configuration",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L235",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L276-L282"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-018",
+      "topic": "env-files-and-caching",
+      "title": "List env files most-specific first: the first file that defines a key wins",
+      "appliesTo": "ConfigModule.forRoot({ envFilePath }) with a string or an array of paths",
+      "severity": "must",
+      "when": "More than one env file is configured",
+      "guidance": "readEnvFiles() walks the paths in order and keeps the first value it sees for a key, skipping files that do not exist, `__proto__` keys and keys that are already present (lib/utils/read-env-files.util.ts L10-L37). Keys from the first file also come first in the merged object, which is the order chained ${VAR} references are expanded in. A single string path is wrapped into a one-element array, and a missing envFilePath falls back to .env resolved against process.cwd() (lib/config.module.ts L162-L164). Files are read synchronously while forRoot() runs, so they must exist at boot time.",
+      "avoid": "envFilePath: ['.env', '.env.local'] — the generic file wins over the local override.",
+      "prefer": "envFilePath: ['.env.local', '.env'] with .env.local git-ignored.",
+      "checklist": [
+        "The most specific file comes first in envFilePath",
+        "Local override files are git-ignored",
+        "No key is defined in two files with the intent that the second one wins"
+      ],
+      "example": "ConfigModule.forRoot({\n  // .env.local wins over .env for every key it defines\n  envFilePath: ['.env.local', '.env'],\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/read-env-files.util.ts#L10-L37",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L162-L164"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-019",
+      "topic": "env-files-and-caching",
+      "title": "Rely on process.env precedence and use override: true only when the file must win",
+      "appliesTo": "override, validatePredefined and skipProcessEnv options of forRoot()",
+      "severity": "must",
+      "when": "A variable exists both in the runtime environment and in a .env file",
+      "guidance": "When predefined variables are validated (the default: validatePredefined is true and ignoreEnvVars is not set) the merged input is `{ ...config, ...env }`, so a variable already exported in the shell beats the env file; with override: true the order flips to `{ ...env, ...config }` (lib/config.module.ts L199-L203). With validatePredefined: false a predefined variable keeps its process.env value and is served unvalidated (L246-L255), which is the documented replacement for the deprecated ignoreEnvVars. skipProcessEnv: true stops ConfigService.get() from reading process.env, except for variables the validation schema declares (lib/config.service.ts L182-L190, lib/config.module.ts L323-L325).",
+      "avoid": "Setting override: true to fix a missing variable when the real cause is a stale shell export.",
+      "prefer": "Keep the default process.env precedence and document the variable in .env.example.",
+      "checklist": [
+        "Precedence is documented: shell env beats .env by default",
+        "override: true is used only where the file must win",
+        "skipProcessEnv and validatePredefined are chosen deliberately"
+      ],
+      "example": "ConfigModule.forRoot({\n  envFilePath: '.env',\n  // default: an exported variable wins over .env\n  override: false,\n  // default: variables set before the import are validated too\n  validatePredefined: true,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L199-L203",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L182-L190",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L96-L101"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-020",
+      "topic": "env-files-and-caching",
+      "title": "Turn on cache: true for hot paths, knowing the cache key is the path string",
+      "appliesTo": "ConfigModule.forRoot({ cache: true }) and ConfigService.get()",
+      "severity": "should",
+      "when": "ConfigService.get() is called repeatedly for process.env values",
+      "guidance": "forRoot({ cache: true }) sets isCacheEnabled on the ConfigService provider (lib/config.module.ts L320-L322). get() then memoises what it read from process.env in a Map keyed by the property path exactly as it was passed (lib/config.service.ts L76-L77, L332-L360), so get('database.host') and get('database') are different entries. set() refreshes the entry for its path (L291-L293). Values resolved from loaded factories or the validated-env layer are returned before the cache is consulted, so caching only affects process.env lookups.",
+      "avoid": "Enabling the cache while mutating process.env directly — the cached value keeps winning.",
+      "prefer": "cache: true together with ConfigService.set() for changes, or no cache in tests that rewrite process.env.",
+      "checklist": [
+        "cache: true is enabled where lookups are hot",
+        "process.env is not mutated behind ConfigService when the cache is on"
+      ],
+      "example": "ConfigModule.forRoot({\n  cache: true, // process.env lookups are memoised per property path\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L332-L360",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L320-L322",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-021",
+      "topic": "env-files-and-caching",
+      "title": "Keep secrets out of committed env files and skip file loading where the platform injects variables",
+      "appliesTo": "envFilePath, ignoreEnvFile and repository .gitignore rules",
+      "severity": "must",
+      "when": "The application runs in a deployed environment with injected variables",
+      "guidance": "An env file is parsed into the same keys process.env would hold, and its values are written into process.env after validation (lib/config.module.ts L473-L498), so a committed .env leaks every secret it holds into the repository and into any log that dumps the environment. Commit only `.env.example` with key names and let real values come from the runtime environment. ignoreEnvFile: true skips reading files entirely ({} instead of readEnvFiles, L180-L182) while process.env stays fully available, which is also the right setting when Node's own --env-file flag or process.loadEnvFile() loaded the file before AppModule was imported.",
+      "avoid": "Committing .env with production credentials, or baking envFilePath at a shared secret-store path into the image.",
+      "prefer": "A git-ignored .env for local work, ignoreEnvFile: true in production with platform-injected variables.",
+      "checklist": [
+        ".env is git-ignored and .env.example documents every key",
+        "Production starts with ignoreEnvFile: true or with platform variables",
+        "No secret is required to exist in a committed file"
+      ],
+      "example": "# .gitignore\n.env\n.env.local\n\n# production: variables come from the platform, no env file is read\nNODE_ENV=production node dist/main.js",
+      "exampleLang": "bash",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L180-L182",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L473-L498"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-022",
+      "topic": "env-files-and-caching",
+      "title": "Use parser only to replace the file format, and convert the Buffer before parsing",
+      "appliesTo": "The parser option of ConfigModule.forRoot()",
+      "severity": "should",
+      "when": "Env files use a format other than dotenv, or Node's parseEnv() is used",
+      "guidance": "parser receives the contents of each env file as a Buffer and must return a flat key/value object; the default is dotenv.parse (lib/types/parser.type.ts L1, lib/utils/get-default-parser.util.ts L4, lib/config.module.ts L165-L182). Node's util.parseEnv() accepts only a string, so wrap it: `parser: (buffer) => parseEnv(buffer.toString())`. Node's parser is not fully dotenv-compatible — a UTF-8 BOM stays in the first key, a quote inside a quoted value ends it — and it returns keys sorted by name, which breaks chained expansions, so never combine it with expandVariables.",
+      "avoid": "parser: util.parseEnv (it receives a Buffer), or a parser that returns nested objects instead of flat strings.",
+      "prefer": "parser: (buffer) => parseEnv(buffer.toString()), with expandVariables left off.",
+      "checklist": [
+        "The parser converts the Buffer to a string first",
+        "The parser returns a flat object of string values",
+        "expandVariables is not combined with a non-dotenv parser"
+      ],
+      "example": "import { parseEnv } from 'node:util';\n\nConfigModule.forRoot({\n  envFilePath: '.env',\n  parser: (buffer) => parseEnv(buffer.toString()),\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L165-L182",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/types/parser.type.ts#L1-L1",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/get-default-parser.util.ts#L1-L4"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-023",
+      "topic": "env-files-and-caching",
+      "title": "Enable expandVariables deliberately, and pass an options object rather than a non-boolean value",
+      "appliesTo": "The expandVariables option of ConfigModule.forRoot()",
+      "severity": "should",
+      "when": "Env files contain ${OTHER_VAR} references",
+      "guidance": "Expansion runs inside loadEnv() on the parsed file object before validation, using dotenv-expand with your options object when expandVariables is an object (lib/config.module.ts L175-L194, L362-L400). Only an object is forwarded to dotenv-expand; any other truthy value enables expansion with defaults, so a string such as 'false' turns expansion on. With override: true the keys defined by the file are removed from the processEnv copy first so the file value is expanded instead of the stale process value, and a self-reference such as PATH=/opt/bin:$PATH keeps its previous value through a renamed alias (L372-L393).",
+      "avoid": "expandVariables: 'true' (a string), or expanding values that are read before validation runs.",
+      "prefer": "expandVariables: true, or expandVariables: { processEnv: {} } to keep expanded values out of process.env.",
+      "checklist": [
+        "expandVariables is a boolean or an options object, never a string",
+        "Chained references are resolvable in file order",
+        "The processEnv target is chosen on purpose"
+      ],
+      "example": "ConfigModule.forRoot({\n  // .env: APP_URL=mywebsite.com, SUPPORT_EMAIL=support@${APP_URL}\n  expandVariables: true,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L175-L194",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L362-L400"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-024",
+      "topic": "env-files-and-caching",
+      "title": "Gate optional modules with ConditionalModule.registerWhen() and give it a timeout when config loads slowly",
+      "appliesTo": "ConditionalModule.registerWhen(module, condition, { timeout, debug })",
+      "severity": "should",
+      "when": "A module should be imported only when an environment variable allows it",
+      "guidance": "registerWhen() awaits ConfigModule.envVariablesLoaded and then evaluates the condition against process.env (lib/conditional.module.ts L59-L61). A string condition is true unless the variable equals 'false', case-insensitively, so an unset variable loads the module (L53-L58); a function receives the process.env reference and returns a boolean. The wait is guarded by a timer that throws `Nest was not able to resolve the config variables within <timeout> milliseconds...` when the promise never resolves (L43-L47), and the default timeout is 5000 ms with debug defaulting to true (L39). ConfigModule must be loaded somewhere in the application: without it envVariablesLoaded never resolves and every registerWhen() call throws.",
+      "avoid": "Calling registerWhen() without loading ConfigModule, or expecting an unset variable to keep the module out.",
+      "prefer": "ConditionalModule.registerWhen(FooModule, 'USE_FOO') next to ConfigModule.forRoot(), with an explicit timeout when a slow async factory delays the load.",
+      "checklist": [
+        "ConfigModule.forRoot() is part of the application",
+        "Loading the module when the variable is unset is intentional",
+        "timeout covers the slowest async config factory"
+      ],
+      "example": "@Module({\n  imports: [\n    ConfigModule.forRoot({ isGlobal: true }),\n    ConditionalModule.registerWhen(FooModule, 'USE_FOO'),\n    ConditionalModule.registerWhen(\n      FooBarModule,\n      (env: NodeJS.ProcessEnv) => !!env['foo'] && !!env['bar'],\n      { timeout: 10_000 },\n    ),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/conditional.module.ts#L34-L47",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#configuration",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/conditional.module.ts#L53-L61"
+      ]
+    },
+    {
+      "id": "NEST-CONFIG-BP-025",
+      "topic": "env-files-and-caching",
+      "title": "Change configuration at runtime with ConfigService.set() and observe changes$",
+      "appliesTo": "ConfigService.set(path, value) and the changes$ observable",
+      "severity": "should",
+      "when": "A value has to change after bootstrap, or code needs to react to a change",
+      "guidance": "set() writes the value into the internal config object, mirrors it into process.env for string paths, updates the cache when caching is enabled, emits { path, oldValue, newValue } on changes$ and re-expands the env-file variables that reference the changed key (lib/config.service.ts L272-L300, L101-L103, L466-L474). A chain of self-referencing variables that would grow a value past 128 KiB throws `Environment variable \"<key>\" is too long after variable expansion` (L25, L455-L458). changes$ is an Observable, so unsubscribe or complete it when the consumer is destroyed.",
+      "avoid": "Assigning process.env directly: ConfigService, its cache and changes$ never see that update.",
+      "prefer": "this.config.set('FEATURE_FLAG', 'on') in a provider, with changes$ for the reactions.",
+      "checklist": [
+        "Runtime changes go through ConfigService.set()",
+        "Subscriptions to changes$ are cleaned up",
+        "Expansion chains cannot grow without bound"
+      ],
+      "example": "@Injectable()\nexport class FeatureFlagService implements OnModuleDestroy {\n  private readonly until = new Subject<void>();\n\n  constructor(private readonly config: ConfigService) {\n    this.config.changes$\n      .pipe(takeUntil(this.until))\n      .subscribe(c => console.log(c.path, c.oldValue, c.newValue));\n  }\n\n  enable(): void {\n    this.config.set('FEATURE_FLAG', 'on');\n  }\n\n  onModuleDestroy(): void {\n    this.until.next();\n    this.until.complete();\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L272-L300",
+      "sources": [
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L101-L103",
+        "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L455-L458"
+      ]
     }
   ]
 }

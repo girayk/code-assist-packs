@@ -89,6 +89,229 @@
           "fix": "Pass addResources('en', 'translation', resources) instead of the dotted form removed in i18next 27."
         }
       }
+    },
+    {
+      "feature": "initAwait",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.init",
+        "init"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-007",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L297-L304",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L7-L10",
+        "requirement": "i18next.init() returns a promise that settles once the resources are loaded; a bare call discards it.",
+        "fix": "Await the init() promise (or pass its finished callback) before the first t() call."
+      }
+    },
+    {
+      "feature": "changeLanguageAwait",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.changeLanguage",
+        "changeLanguage"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-008",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L520-L534",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L12-L17",
+        "requirement": "i18next.changeLanguage() returns a promise that settles once the new language's bundles are loaded.",
+        "fix": "Await changeLanguage(), or pass the callback as its second argument, before reading translations."
+      }
+    },
+    {
+      "feature": "loadNamespacesAwait",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.loadNamespaces",
+        "loadNamespaces"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-009",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L666-L687",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L26-L31",
+        "requirement": "i18next.loadNamespaces() returns a promise that settles when the namespaces are loaded.",
+        "fix": "Await loadNamespaces() before t() reads the namespace, or pass its callback."
+      }
+    },
+    {
+      "feature": "loadLanguagesAwait",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.loadLanguages",
+        "loadLanguages"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-010",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L689-L722",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L19-L24",
+        "requirement": "i18next.loadLanguages() returns a promise that settles when the added languages are loaded.",
+        "fix": "Await loadLanguages() before switching to a language whose bundles are still loading, or pass its callback."
+      }
+    },
+    {
+      "feature": "reloadResourcesAwait",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.reloadResources",
+        "reloadResources"
+      ],
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-011",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L338-L367",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L33-L38",
+        "requirement": "i18next.reloadResources() returns a promise that settles when the bundles are re-read.",
+        "fix": "Await reloadResources(), or pass the callback as its last argument, before relying on refreshed texts."
+      }
+    },
+    {
+      "feature": "removedInitOptions",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.init",
+        "init"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "compatibilityJSON",
+            "initImmediate",
+            "showSupportNotice"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "I18NEXT-012",
+            "advisory": true,
+            "source": "https://www.i18next.com/misc/migration-guide.md",
+            "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/typescript/misc/surface.test.ts#L33-L35",
+            "requirement": "compatibilityJSON, initImmediate and showSupportNotice are removed from i18next 27; passing them is silently ignored.",
+            "fix": "Remove the option: use initAsync instead of initImmediate, drop compatibilityJSON, and drop showSupportNotice."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedEscapedInterpolationOptions",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.init",
+        "init"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "interpolation.prefixEscaped",
+            "interpolation.suffixEscaped",
+            "interpolation.nestingPrefixEscaped",
+            "interpolation.nestingSuffixEscaped"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "I18NEXT-013",
+            "advisory": true,
+            "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/CHANGELOG.md#L156-L158",
+            "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/interpolation.test.js#L140-L144",
+            "requirement": "interpolation.prefixEscaped/suffixEscaped/nestingPrefixEscaped/nestingSuffixEscaped were removed in i18next 27 and are ignored.",
+            "fix": "Pass the literal delimiters as interpolation.prefix, suffix, nestingPrefix and nestingSuffix."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "removedInterpolationFormatFunction",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "default.init",
+        "init"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "interpolation.format"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "I18NEXT-014",
+            "advisory": true,
+            "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L194-L200",
+            "requirement": "init() always installs the Formatter and overwrites options.interpolation.format; a format function passed to init never runs.",
+            "fix": "Register custom formats with i18next.services.formatter.add()/addCached() after init, or use() a formatter plugin."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "instanceAwait",
+      "kind": "instance",
+      "from": "i18next",
+      "names": [
+        "createInstance",
+        "default.createInstance"
+      ],
+      "members": [
+        "init",
+        "changeLanguage",
+        "loadNamespaces",
+        "loadLanguages",
+        "reloadResources"
+      ],
+      "fluent": [
+        "use"
+      ],
+      "allowDeferred": true,
+      "requireAwaitUnlessCallback": true,
+      "requireAwait": {
+        "id": "I18NEXT-015",
+        "advisory": true,
+        "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L810-L814",
+        "test": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.reloadResources.test.js#L20-L25",
+        "requirement": "An instance from createInstance() has the same promise-returning init(), changeLanguage(), loadNamespaces(), loadLanguages() and reloadResources(); a bare call discards the promise.",
+        "fix": "Await the call (or pass its callback) before reading translations from the instance."
+      }
+    },
+    {
+      "feature": "onEventName",
+      "kind": "call",
+      "from": "i18next",
+      "names": [
+        "on",
+        "default.on"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "I18NEXT-016",
+          "advisory": true,
+          "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/EventEmitter.js#L17-L24",
+          "requirement": "i18next.on(event, listener) splits the event name with events.split(' '), so a missing or non-string event throws a TypeError.",
+          "fix": "Pass an event name such as 'initialized', 'languageChanged', 'loaded', 'failedLoading' or 'missingKey'."
+        }
+      }
     }
   ],
   "manifest": {
@@ -108,5 +331,732 @@
         }
       }
     ]
-  }
+  },
+  "bestPractices": [
+    {
+      "id": "I18NEXT-BP-001",
+      "topic": "core",
+      "title": "Keep one module-scope instance and use createInstance() for isolation",
+      "appliesTo": "i18next 27 core (Node.js, browser, worker)",
+      "severity": "must",
+      "when": "Deciding where the i18next instance lives in an app or a test suite",
+      "guidance": "The default export `i18next` is one pre-built instance (an I18n created at module load) and is the documented singleton: call use() and init() on it once at startup and import it everywhere instead of constructing instances per component. For an isolated configuration - one instance per test, a second config in the same process, one per request on a server - call i18next.createInstance(options). Since v27 the logger and the post-processors belong to the instance: an instance from createInstance() does not see what the default instance registered with use(), so register plugins on each instance you create. cloneInstance() is the cheap per-request option: it shares the store, the services and the initial configuration, takes its own language and namespace defaults, and keeps its parent's logger and post-processors; forkResourceStore: true gives it a private copy of the resource data instead of the shared store.",
+      "avoid": "Creating a new instance inside a render function, or assuming plugins registered on the default instance reach a createInstance() instance",
+      "prefer": "One module-scope instance for the app; createInstance() for an isolated config or a test; cloneInstance() per request on a server",
+      "checklist": [
+        "Import the default instance from 'i18next' and initialize it once at startup",
+        "Use createInstance() for an independent configuration or a test instance",
+        "Use cloneInstance() (optionally { forkResourceStore: true }) for per-request clones with their own language",
+        "Call use() on every instance that needs the backend, logger, detector or post-processor"
+      ],
+      "example": "import i18next from 'i18next';\nimport Backend from 'i18next-http-backend';\n\nawait i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'], defaultNS: 'common' });\n\n// isolated instance: registers its own plugins (v27 logger/post-processors are per instance)\nconst admin = i18next.createInstance();\nawait admin.use(Backend).init({ fallbackLng: ['en'], ns: ['admin'] });\n\n// per-request clone of the shared instance: shares store, plugins and config\nexport function forRequest(lng: string) {\n  const requestI18n = i18next.cloneInstance({ lng });\n  return (key: string) => requestI18n.t(key);\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L810-L814",
+      "sources": [
+        "https://www.i18next.com/overview/api.md",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L816-L834"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-002",
+      "topic": "core",
+      "title": "Await init() before the first t() call - init() returns a promise",
+      "appliesTo": "i18next 27 core init lifecycle",
+      "severity": "must",
+      "when": "Starting an app, a request or a test that loads translations through a backend or detector",
+      "guidance": "init() returns a promise that resolves with the bound t function once the resources for the initial language and its namespaces are loaded. Until it settles, t() returns '' (and logs 't: called before init()'), and a lookup in a namespace that is still loading returns the key with only a debug warning ('namespace ... was not yet loaded'). Await the promise in an async bootstrap, or use the older callback form init(options, (err, t) => ...). The promise never rejects on a load error: a failed read arrives as the 'failedLoading' event and in the callback's err argument, so attach a failedLoading listener when a missing bundle must be handled. init() is also the place a language detector is consulted, so the language may only be known after it resolves.",
+      "avoid": "Bare `i18next.init({...})` followed immediately by `i18next.t('key')`, or reading translations in module top-level code before init",
+      "prefer": "`await i18next.init(options)` in an async bootstrap, or gate rendering on the resolved promise",
+      "checklist": [
+        "Await init() (or use its callback) before the first t() call",
+        "Handle 'failedLoading' or the callback error instead of expecting a rejection",
+        "Read i18next.language / resolvedLanguage after init() settles, not before"
+      ],
+      "example": "import i18next from 'i18next';\nimport Backend from 'i18next-http-backend';\n\nexport async function bootstrap() {\n  i18next.on('failedLoading', (lng, ns, msg) => console.error('load failed', lng, ns, msg));\n  await i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'], defaultNS: 'common' });\n  return i18next.t('ready'); // safe: common is loaded\n}",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/api.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L297-L304",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L603-L609"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-003",
+      "topic": "core",
+      "title": "Set fallbackLng explicitly - v27 defaults it to false",
+      "appliesTo": "i18next 27 core configuration",
+      "severity": "must",
+      "when": "Choosing which language supplies a text that is missing in the requested one",
+      "guidance": "In v27 fallbackLng defaults to false: i18next loads only the requested language and its language part ('de' for 'de-CH'), saveMissing writes to the current language, and an unsupported language with supportedLngs leaves `language` unset. The implicit 'dev' fallback of v26 is gone. Set fallbackLng to the language your source texts are written in. Pass an array for several fallbacks in order, or an object that maps a language to its own list with 'default' as the shared fallback. A plain string is normalised to an array, so fallbackLng: 'en' and ['en'] behave the same. A fallbackLng function receives the code and returns a string, array or object; note that a function does not count as 'configured' for the v27 safe language-code check, so list accepted codes in supportedLngs.",
+      "avoid": "Relying on the removed default 'dev' fallback, or leaving fallbackLng unset in an app whose source language is not the requested one",
+      "prefer": "`fallbackLng: ['en']`, or a per-language object, naming the source language",
+      "checklist": [
+        "Name the source language: fallbackLng: ['en']",
+        "Use an array or object when one language falls back to different ones",
+        "List accepted codes in supportedLngs: a fallbackLng function does not make a code configured for the v27 safety check"
+      ],
+      "example": "i18next.init({\n  lng: 'de-CH',\n  fallbackLng: ['de', 'en'], // de-CH -> de -> en; no implicit 'dev' any more\n  supportedLngs: ['en', 'de', 'de-CH'],\n  load: 'all', // look up de-CH, de, then fallbackLng\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L9-L15",
+      "sources": [
+        "https://www.i18next.com/misc/migration-guide.md",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L247-L253"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-004",
+      "topic": "core",
+      "title": "Constrain languages with supportedLngs and validate codes that come from outside",
+      "appliesTo": "i18next 27 core language selection",
+      "severity": "must",
+      "when": "Accepting a language from a URL, cookie, header or language detector",
+      "guidance": "supportedLngs is the allow-list: a code outside it is not loaded and changeLanguage() falls back instead. `load` decides which variants are looked up for a code: 'all' (default) tries en-US, then en, then the fallback; 'currentOnly' only the exact code; 'languageOnly' only the language part. Since v27 any language code from lng, changeLanguage(), a language detector, loadLanguages(), loadResources() or reloadResources() that is not configured (supportedLngs, preload, resources, or a fallbackLng that is not a function) must have the shape of isSafeLanguageCode(): letters, digits, '-', '_', '@' and '.', no '..', at most 128 characters, and never a prototype key. Markup such as a tag with angle brackets is refused, so it cannot reach <html lang> or a backend path; with a fixed list, changeLanguage() moves to the detector's next code, the fallback language or none. List an unusual code ('b+sr+Latn') in supportedLngs to use it. isSafeLanguageCode() is exported for plugins that read a language from a request.",
+      "avoid": "Passing an unvalidated ?lng= value straight to changeLanguage(), or leaving supportedLngs false in a server that reads languages from requests",
+      "prefer": "supportedLngs: ['en', 'en-US', 'de'] plus changeLanguage() for every external code (or isSafeLanguageCode() before it)",
+      "checklist": [
+        "List the languages you ship in supportedLngs and pick load: 'all' | 'currentOnly' | 'languageOnly' deliberately",
+        "Never pass a raw request language into changeLanguage() without supportedLngs or isSafeLanguageCode()",
+        "Remember a refused code logs a warning only in debug mode",
+        "Use nonExplicitSupportedLngs only when you know how it maps variants"
+      ],
+      "example": "import i18next, { isSafeLanguageCode } from 'i18next';\n\nawait i18next.init({ supportedLngs: ['en', 'de', 'de-CH'], fallbackLng: ['en'], lng: 'en' });\n\nconst requested = new URLSearchParams(location.search).get('lng');\nawait i18next.changeLanguage(requested && isSafeLanguageCode(requested) ? requested : undefined);",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/utils.js#L27-L31",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L49-L57",
+        "https://www.i18next.com/misc/migration-guide.md",
+        "https://www.i18next.com/overview/configuration-options.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-005",
+      "topic": "core",
+      "title": "Initialize once; switch language with changeLanguage() and leave initAsync alone",
+      "appliesTo": "i18next 27 core lifecycle",
+      "severity": "must",
+      "when": "Changing the language, or re-running init after startup",
+      "guidance": "init() builds the services (store, language utils, plural resolver, interpolator, backend connector, detector) and is meant to run once per instance; a second call logs 'init: i18next is already initialized. You should call init just once!'. To switch language call changeLanguage(lng) and await it - it loads the missing bundles and updates language, languages and resolvedLanguage. For a different configuration use createInstance() or cloneInstance(), and hydrate() for server-rendered store data. initAsync (default true) defers the initial load to a setTimeout, so t() works directly after init() only with a synchronous backend and initAsync: false; the v26-and-older initImmediate option is gone, so any initImmediate: false in existing code is now silently ignored.",
+      "avoid": "Calling i18next.init() again to change the language, or keeping initImmediate: false in a config that is read by v27",
+      "prefer": "await i18next.changeLanguage(lng) to switch languages; initAsync: false only with a backend that loads synchronously",
+      "checklist": [
+        "Call init() once per instance and changeLanguage() afterwards",
+        "Replace initImmediate with initAsync (and drop it if a bundled `resources` object is passed)",
+        "Use createInstance()/cloneInstance() for a second configuration instead of a second init()",
+        "Set initAsync: false only with a backend whose read() returns synchronously (e.g. i18next-fs-backend)"
+      ],
+      "example": "i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'] }); // initAsync defaults to true\nawait i18next.changeLanguage('de'); // do not call init() again\nconsole.log(i18next.language, i18next.languages, i18next.resolvedLanguage);\n\n// a synchronous backend lets t() work immediately\ni18next.use(FsBackend).init({ initAsync: false, lng: 'en' });\ni18next.t('key');",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L282-L301",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L5-L5",
+        "https://www.i18next.com/overview/configuration-options.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-006",
+      "topic": "core",
+      "title": "Register loggers and post-processors on every instance that needs them",
+      "appliesTo": "i18next 27 multi-instance setups",
+      "severity": "should",
+      "when": "Using a logger, a post-processor or a formatter plugin with createInstance()/cloneInstance()",
+      "guidance": "In v27 the logger and the post-processors belong to the instance. use() of a logger or a post-processor on the default `i18next` no longer affects instances from createInstance(), and one instance's init() no longer rewires the logging of the others, so a plugin registered once at module scope is not visible to a fresh instance. A clone (cloneInstance(), e.g. one per request with i18next-http-middleware) keeps its parent's logger and post-processors - including the ones the parent registers later - and what it registers itself stays its own; it logs through its parent's logger unless you pass debug or prefix, which gives it a copy. In debug mode a postProcess name that is not registered on the instance logs a warning instead of silently doing nothing. Only one backend, languageDetector, i18nFormat and formatter is kept per instance: a second use() of the same type replaces the first and warns.",
+      "avoid": "Registering a post-processor or logger on the default instance and expecting a createInstance() instance (or another library's instance) to use it",
+      "prefer": "Call use() on each instance; rely on cloneInstance() to inherit the parent's logger and post-processors",
+      "checklist": [
+        "Register the backend, detector, logger and post-processors with use() on each instance that needs them",
+        "Pass debug/prefix to cloneInstance() when a clone must log differently",
+        "Watch the debug warning about a postProcess name that is not registered on the instance",
+        "Keep one backend/detector/formatter per instance: a second use() replaces the first"
+      ],
+      "example": "import i18next from 'i18next';\nimport sprintf from 'i18next-sprintf-postprocessor';\n\nconst instance = i18next.createInstance();\nawait instance.use(sprintf).init({ postProcess: 'sprintf', fallbackLng: ['en'] });\n// v26 shared the post-processor; v27 requires the use() on the instance itself\n\nconst requestClone = instance.cloneInstance({ lng: 'de' }); // inherits sprintf, own language",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/misc/migration-guide.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L373-L413",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L826-L842"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-007",
+      "topic": "initialization-and-resources",
+      "title": "Bundle resources as { lng: { ns: {} } } or load them through a backend - not both",
+      "appliesTo": "i18next 27 resource loading",
+      "severity": "should",
+      "when": "Deciding how translation files reach i18next at startup",
+      "guidance": "`resources` is nested by language, then namespace, then key: { en: { common: { save: 'Save' } } }. When resources is set (and partialBundledLanguages is off), init loads nothing from a backend and t() is ready as soon as init() resolves. resources and a backend never fall back to each other: a key missing from the bundled object is not fetched later. For files loaded on demand register a backend with use() and drop resources - i18next-resources-to-backend turns a dynamic import() into a backend so the bundler splits translation files, i18next-http-backend fetches them over HTTP with `backend: { loadPath }`. Keep the namespace list in `ns` aligned with the files that exist, because init loads exactly those namespaces for the resolved language and its fallbacks.",
+      "avoid": "Passing a flat object with dotted keys as `resources`, or mixing `resources` with a backend and expecting the backend to fill the gaps",
+      "prefer": "resources: { en: { common: {...} } } for bundled builds; a backend plugin (and no resources) for lazy loading",
+      "checklist": [
+        "Nest resources as language -> namespace -> keys",
+        "Use a backend plugin (resources-to-backend, http-backend, fs-backend) when files should load on demand",
+        "Do not expect resources and a backend to back each other up: compose a chained backend if you need an order",
+        "List every namespace you want loaded on init in ns"
+      ],
+      "example": "// bundled\ni18next.init({\n  lng: 'en',\n  ns: ['common'],\n  defaultNS: 'common',\n  resources: { en: { common: { save: 'Save' } }, de: { common: { save: 'Speichern' } } },\n});\n\n// lazy, split by the bundler\ni18next.use(resourcesToBackend((lng: string, ns: string) => import(`./locales/${lng}/${ns}.json`)))\n  .init({ lng: 'de', ns: ['common'], defaultNS: 'common' });",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/how-to/add-or-load-translations.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L31-L31",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L186-L186"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-008",
+      "topic": "initialization-and-resources",
+      "title": "Pass resources: {} when translations are added after init without a backend",
+      "appliesTo": "i18next 27 resource store",
+      "severity": "should",
+      "when": "Calling addResource()/addResourceBundle() on an instance that has neither resources nor a backend",
+      "guidance": "Without `resources` (even an empty object) and without a backend, init() treats the instance as one that must load its translations, logs 'No backend was added via i18next.use. Will not load resources.' in debug mode, and leaves the store without a base to fall back on. Pass `resources: {}` (or a real object) on init when your texts are added later with addResourceBundle(), addResource() or addResources(), and when a cache or i18next-http-middleware fills the store. The instance keeps the same store object, so values added after init are visible to t() immediately - no reload is needed. The same rule applies to an instance that later receives server-rendered resources via hydrate().",
+      "avoid": "init({ lng: 'de' }) followed by addResourceBundle('de', 'common', {...}) with no `resources` on init",
+      "prefer": "init({ lng: 'de', resources: {} }) when the store is filled after init",
+      "checklist": [
+        "Pass resources: {} on init when adding translations later without a backend",
+        "Prefer addResourceBundle(lng, ns, bundle) for a whole namespace over many addResource() calls",
+        "Remember a name is added to options.ns by the write methods, so t('key', { ns }) works after adding"
+      ],
+      "example": "i18next.init({ lng: 'de', resources: {} });            // no backend: give the store a base\ni18next.addResourceBundle('de', 'common', { button: { save: 'Speichern' } });\ni18next.t('button.save', { ns: 'common' });             // -> \"Speichern\"",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/how-to/add-or-load-translations.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L265-L276"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-009",
+      "topic": "initialization-and-resources",
+      "title": "Call the resource-store methods with language, namespace and key as separate strings",
+      "appliesTo": "i18next 27 resource store API",
+      "severity": "must",
+      "when": "Adding, reading or replacing translations at runtime",
+      "guidance": "v27 removed the dotted form. addResource(lng, ns, key, value, options), addResources(lng, ns, resources), addResourceBundle(lng, ns, resources, deep, overwrite, options) and getResource(lng, ns, key, options) take language, namespace and key as separate arguments; the three write methods throw a TypeError when an argument is not a string, which is how the removed addResource('en.translation.key', value) call is rejected. A language code may now contain a '.' (de_DE.UTF-8) because it is a separate argument. addResourceBundle() replaces the bundle's top level by default (siblings of a replaced key survive), deep: true merges nested objects key by key and deep: true with overwrite: true replaces existing leaves, including numbers, booleans and null (27.2.0). addResources() keeps numbers, booleans and objects since v27. The write methods return the instance for chaining and are synchronous; addResource(lng, ns, key, value, { silent: true }) skips the 'added' event.",
+      "avoid": "Calling addResource('en.translation.title', 'Hello') or addResourceBundle('en.translation', {...}) as in v26",
+      "prefer": "addResource('en', 'translation', 'title', 'Hello'); addResourceBundle('en', 'translation', bundle, true, true)",
+      "checklist": [
+        "Pass language, namespace and key as separate string arguments",
+        "Use addResourceBundle() for a whole namespace and addResource() for one key",
+        "Pick deep/overwrite deliberately: default replaces the top level, deep merges, deep+overwrite replaces leaves",
+        "Do not rely on getResource() to reject the dotted form: it has no guard and silently misreads the arguments"
+      ],
+      "example": "i18next.addResource('en', 'translation', 'title', 'Hello');\ni18next.addResources('en', 'translation', { save: 'Save', cancel: 'Cancel' });\ni18next.addResourceBundle('en', 'common', { button: { save: 'Save' } }, true, true);\nconst title = i18next.getResource('en', 'translation', 'title');",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/ResourceStore.js#L82-L133",
+      "sources": [
+        "https://www.i18next.com/overview/api.md",
+        "https://www.i18next.com/misc/migration-guide.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-010",
+      "topic": "initialization-and-resources",
+      "title": "Mix bundled and backend translations with partialBundledLanguages",
+      "appliesTo": "i18next 27 resource loading",
+      "severity": "should",
+      "when": "Some languages or namespaces ship in the bundle while the rest is fetched",
+      "guidance": "`partialBundledLanguages: true` tells i18next that `resources` holds only part of the translations and that a backend must load the rest; without it, resources count as complete and the backend is never asked. Combined with `ns: []` no namespace is loaded on init (not even the default 'translation'), so startup does not fetch anything you did not bundle: add the bundled part with addResourceBundle() and pull the remote part with loadNamespaces()/loadLanguages(). With partialBundledLanguages on, hasLoadedNamespace() consults the backend connector instead of answering true just because resources exist, so gate rendering on awaited load calls or on hasLoadedNamespace(ns).",
+      "avoid": "Setting resources for one language and expecting a backend to fill in the others without partialBundledLanguages",
+      "prefer": "partialBundledLanguages: true together with ns: [] and resources: {} (plus the bundled bundles you ship)",
+      "checklist": [
+        "Set partialBundledLanguages: true whenever resources cover only part of the texts",
+        "Combine with ns: [] to skip the initial namespace fetch, then add bundles and loadNamespaces()",
+        "Gate rendering on the awaited load or on hasLoadedNamespace(ns) once partial bundling is on",
+        "Remember per-namespace/per-language decisions: load only what the current route shows"
+      ],
+      "example": "i18next.use(Backend).init({\n  partialBundledLanguages: true,\n  ns: [],            // nothing loaded on init\n  resources: {},     // bundled part added below, the rest from the backend\n  fallbackLng: ['en'],\n});\ni18next.addResourceBundle('de', 'common', { button: { save: 'Speichern' } });\nawait i18next.loadNamespaces(['admin']);",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/configuration-options.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L31-L31",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L653-L653"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-011",
+      "topic": "initialization-and-resources",
+      "title": "Refresh backend-loaded translations with reloadResources()",
+      "appliesTo": "i18next 27 resource store",
+      "severity": "should",
+      "when": "A long-running process whose translation files change while it runs",
+      "guidance": "reloadResources(lngs?, ns?, cb?) returns a promise that settles when the connector has re-read the bundles. Without arguments it reloads the current languages plus every language the backend loaded or tried to load for this instance and its clones (never 'cimode'), and it retries bundles whose first load failed. Narrow it explicitly when you know what changed: reloadResources(['de'], ['common']) or reloadResources(null, ['common']) for all languages. The promise resolves even when a read fails - handle 'failedLoading' or the callback's err argument for that. A backend with its own reloadInterval (i18next-http-backend, i18next-chained-backend) calls the same path through services.utils.reloadResources(), which is why plugins should not call backendConnector.read()/loaded() themselves.",
+      "avoid": "Reading backendConnector internals or restarting the process to pick up changed translation files",
+      "prefer": "await i18next.reloadResources(lngs, ns) (or nothing for everything the backend knows)",
+      "checklist": [
+        "Await reloadResources() before relying on refreshed texts",
+        "Pass languages and/or namespaces when only some changed",
+        "Handle failures through 'failedLoading': the promise does not reject",
+        "Let a periodically reloading backend use services.utils.reloadResources() instead of reading itself"
+      ],
+      "example": "i18next.on('loaded', (loaded) => console.log('reloaded', loaded));\nawait i18next.reloadResources();                  // everything the backend knows, incl. clones\nawait i18next.reloadResources(['de'], ['common']); // just one namespace in one language",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L338-L367",
+      "sources": [
+        "https://www.i18next.com/overview/api.md",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L201-L205"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-012",
+      "topic": "interpolation-and-plurals",
+      "title": "Keep escaping on for HTML output and never put user input in {{- var}}",
+      "appliesTo": "i18next 27 interpolation",
+      "severity": "must",
+      "when": "Inserting values into a translated text that is rendered as HTML or into attributes",
+      "guidance": "interpolation.escapeValue defaults to true and escapes &, <, >, \" and ' in every inserted value; since v27 '/' is no longer escaped, so '$10/month' survives. Turn escaping off only where the output is not HTML or something else escapes it later - React escapes its children, which is why react-i18next setups pass escapeValue: false. The placeholder {{- var}} inserts one value unescaped. Inside the options of a nested $t(key, { \"name\": \"{{- var}}\" }) an attacker-controlled value can break out of the JSON literal and inject options such as lng or ns; since 27.2.3 a {{var}} in those options is escaped for JSON whatever escapeValue is, so use {{var}} inside nesting options and reserve {{- }} for values your own code produces. With debug: true i18next warns when a text uses {{- inside a $t() options block.",
+      "avoid": "interpolation: { escapeValue: false } on a server-rendered page that inserts request data, or {{- userName}} inside $t() options",
+      "prefer": "Default escapeValue: true for HTML; escapeValue: false only where the renderer escapes; {{var}} inside nesting options",
+      "checklist": [
+        "Keep interpolation.escapeValue at its default true for anything rendered as HTML",
+        "Pass interpolation: { escapeValue: false } per call or per app only where the output is not HTML",
+        "Use {{var}} (not {{- var}}) inside $t() options for any value that came from outside",
+        "Escape user input yourself if you must disable escaping for HTML output"
+      ],
+      "example": "// translation.json: { \"greeting\": \"Hello {{name}}\", \"raw\": \"Signed {{- html}}\" }\ni18next.t('greeting', { name: '<img onerror=alert(1)>' });   // -> \"Hello &lt;img onerror=alert(1)&gt;\"\ni18next.t('raw', { html: trustedMarkupFromYourOwnCode });    // unescaped: own code only\n\n// nesting: the value is escaped for the options JSON and then HTML-escaped once\n// translation.json: { \"title\": \"$t(greeting, { \\\"name\\\": \\\"{{userName}}\\\" })\" }\ni18next.t('title', { userName: 'Tom & Jerry' });",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/misc/security-notes.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L62-L63",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/utils.js#L152-L166",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Interpolator.js#L170-L185"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-013",
+      "topic": "interpolation-and-plurals",
+      "title": "Leave skipOnVariables at its default true for values you did not create",
+      "appliesTo": "i18next 27 interpolation",
+      "severity": "must",
+      "when": "Passing request, user or third-party data as an interpolation value",
+      "guidance": "With the default skipOnVariables: true a value that contains {{...}} or $t(...) is inserted as text and never resolved again, so user input cannot pull in other keys. Setting it to false makes i18next resolve that syntax inside values - that is what t('k', { val: '$t(other)' }) and nesting inside inserted values need - so set it only for values your own code produces. A variable that is missing (undefined) keeps its raw {{name}} placeholder and is logged once per string and variable in debug mode, unless missingInterpolationHandler(text, value) returns something; a variable passed as undefined inside an object that has the key becomes an empty string instead. maxReplaces (default 1000) bounds the replacements a single text may run, so a self-referencing value cannot loop forever.",
+      "avoid": "interpolation: { skipOnVariables: false } on a template that interpolates values from a request",
+      "prefer": "Keep skipOnVariables: true; set it to false only for values your code builds, and use missingInterpolationHandler for gaps",
+      "checklist": [
+        "Keep skipOnVariables: true when any value comes from outside",
+        "Turn it off only for values your own code creates (containing $t() or placeholders)",
+        "Provide every placeholder, or register missingInterpolationHandler, to avoid raw {{name}} in the UI",
+        "Keep maxReplaces below its default only if you know how deep nesting goes"
+      ],
+      "example": "i18next.t('key2', { val: '$t(key1)' }); // needs skipOnVariables: false - own values only\ni18next.init({ interpolation: { maxReplaces: 1000, skipOnVariables: true } });\n\ni18next.t('greeting', {\n  name: userInput,                     // stays text, {{...}} inside is not resolved\n  missingInterpolationHandler: (text, match) => '?',\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Interpolator.js#L259-L287",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L74-L75",
+        "https://www.i18next.com/translation-function/interpolation.md",
+        "https://www.i18next.com/misc/security-notes.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-014",
+      "topic": "interpolation-and-plurals",
+      "title": "Add custom formats with services.formatter.add()/addCached() after init",
+      "appliesTo": "i18next 27 formatting",
+      "severity": "must",
+      "when": "Needing a format that the built-ins (number, currency, datetime, relativetime, list) do not cover",
+      "guidance": "The old interpolation.format callback is gone: since v26 the built-in Formatter is always installed and init() assigns options.interpolation.format = formatter.format, so a function passed there never runs. Register your own formats on the instance formatter, after init() (the formatter exists from then on): i18next.services.formatter.add('lowercase', (value, lng, options) => ...) for a plain format, or addCached('slug', (lng, options) => (value) => ...) to build an expensive Intl formatter once per language and options - since 27.2.13 the function you return receives the value, so do not read it from options. Formats chain left to right ({{name, lowercase, slug}}), a missing format name logs a warning, and a plain format can also be called directly as i18next.format(value, 'uppercase'). A replacement for everything (alwaysFormat: true) is a plugin object with type: 'formatter' and init/format/add/addCached, registered with use().",
+      "avoid": "Passing interpolation: { format: (value, format, lng) => ... } to init(), or calling services.formatter before init()",
+      "prefer": "services.formatter.add()/addCached() after init, or use() a formatter plugin object",
+      "checklist": [
+        "Never pass interpolation.format to init: register the format on services.formatter instead",
+        "Add formats after init(), where the instance formatter exists",
+        "Use addCached for Intl-backed formats and read the value from the returned function's argument",
+        "Use a `type: 'formatter'` plugin with alwaysFormat: true only when every value needs formatting"
+      ],
+      "example": "await i18next.init({ fallbackLng: ['en'], interpolation: { alwaysFormat: false } });\n\ni18next.services.formatter.add('lowercase', (value) => String(value).toLowerCase());\ni18next.services.formatter.addCached('slug', (lng, options) => {\n  const nf = new Intl.NumberFormat(lng, options);\n  return (value) => nf.format(value as number);\n});\n// translation.json: { \"file\": \"File: {{name, lowercase}}\" }\ni18next.t('file', { name: 'My Report' }); // -> \"File: my report\"",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L194-L200",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Formatter.js#L119-L125",
+        "https://www.i18next.com/translation-function/formatting.md",
+        "https://www.i18next.com/misc/migration-guide.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-015",
+      "topic": "interpolation-and-plurals",
+      "title": "Format numbers, dates and lists with the built-in formats instead of pre-formatting strings",
+      "appliesTo": "i18next 27 formatting",
+      "severity": "should",
+      "when": "Rendering a number, currency, date, relative time or list inside a translated sentence",
+      "guidance": "{{val, number}}, {{val, currency(USD)}}, {{val, datetime}}, {{val, relativetime}} and {{val, list}} delegate to Intl.NumberFormat, DateTimeFormat, RelativeTimeFormat and ListFormat in the language of the call, so the separators and currency position follow the locale instead of the developer's guess. Format options go in the placeholder (currency(EUR), number(minimumFractionDigits: 2)), in the call options, or per value with formatParams - the last one is what a text with two values needs ({{localValue, currency}} or {{altValue, currency}}). Pass lng (or formatParams: { val: { lng: 'de' } }) to format in another language than the current one. interpolation.formatSeparator (default ',') separates value and format; if you change it, change CustomTypeOptions.interpolationFormatSeparator too. Built-in formatters are cached (cacheInBuiltFormats, at most 1000 entries since 27.0.1).",
+      "avoid": "Pre-formatting numbers with toFixed()/toLocaleString() and interpolating the string, which ignores the call's language",
+      "prefer": "Keep the number in the value and let {{val, number}} / {{val, currency(USD)}} / {{val, datetime}} format it",
+      "checklist": [
+        "Pass raw numbers and Dates as interpolation values, not pre-formatted strings",
+        "Use formatParams when one sentence has several formatted values",
+        "Override the language per call or per value with lng/locale when needed",
+        "Mirror a custom formatSeparator in CustomTypeOptions.interpolationFormatSeparator"
+      ],
+      "example": "// translation.json: { \"total\": \"Total: {{val, number}}\", \"price\": \"Price: {{val, currency(USD)}}\",\n//                     \"due\": \"Due on {{val, datetime}}\" }\nawait i18next.init({ lng: 'de', fallbackLng: ['en'] });\ni18next.t('total', { val: 1000 });                    // \"Total: 1.000\"\ni18next.t('price', { val: 2000 });                    // \"Price: 2.000,00 $\"\ni18next.t('due', { val: new Date(Date.UTC(2012, 11, 20)), formatParams: { val: { weekday: 'long' } } });",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/translation-function/formatting.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Formatter.js#L104-L116",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L66-L66"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-016",
+      "topic": "interpolation-and-plurals",
+      "title": "Drive plurals with count and let Intl.PluralRules pick the form",
+      "appliesTo": "i18next 27 plurals",
+      "severity": "must",
+      "when": "A text whose wording depends on a number",
+      "guidance": "Pass the number as `count`: i18next resolves the plural category for the language with Intl.PluralRules and appends the suffix to the key - item_one, item_other, plus _zero, _two, _few, _many where the language uses them. pluralSeparator (default '_') is the separator. Without count only the plain key is looked up, so t('item') never finds item_one and a plural key without count resolves to the key. count: 0 prefers a key_zero form when one exists. Since 27.1.0 a missing category falls back to the same language's _other form before the next fallback language (CLDR lateral inheritance), so _one/_other files are enough for fr, es, it and pt even for exact millions; a form filled in from _other is not reported as missing. {{count}} is available as an interpolation value, and a BigInt count works (27.2.9).",
+      "avoid": "One key per number, or building plural text by concatenating a translated stem with a suffix",
+      "prefer": "One key per meaning with the CLDR forms your languages need (item_one, item_other, ...) and t('item', { count })",
+      "checklist": [
+        "Pass count on every call that resolves a plural key",
+        "Use the forms Intl.PluralRules reports for the language (en: one/other; ar: zero..other)",
+        "Add a _zero form when zero should read differently",
+        "Keep pluralSeparator identical in init and in CustomTypeOptions"
+      ],
+      "example": "// translation.json: { \"item_one\": \"{{count}} item\", \"item_other\": \"{{count}} items\", \"item_zero\": \"No items\" }\ni18next.t('item', { count: 1 }); // \"1 item\"\ni18next.t('item', { count: 5 }); // \"5 items\"\ni18next.t('item', { count: 0 }); // \"No items\"\n\nnew Intl.PluralRules('ar').resolvedOptions().pluralCategories;\n// [\"zero\", \"one\", \"two\", \"few\", \"many\", \"other\"]",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/translation-function/plurals.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L534-L540",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L572-L622",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L19-L19"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-017",
+      "topic": "interpolation-and-plurals",
+      "title": "Use ordinal and context variants instead of inventing extra keys",
+      "appliesTo": "i18next 27 plurals and context",
+      "severity": "should",
+      "when": "Expressing 1st/2nd/3rd, or a variant that depends on gender, role or view state",
+      "guidance": "ordinal: true switches the lookup to the language's ordinal categories; the suffixes are _ordinal_one, _ordinal_two, _ordinal_few, _ordinal_other (1st, 2nd, 3rd, 4th/11th in English). `context` selects a key_<context> variant: an empty string is ignored, numbers are accepted, and contextSeparator (default '_') is the separator. Combining both, the lookup order is the context-and-plural key, then the plain plural key, then the context-only key, so a file with only friend_male_one/friend_male_other still resolves. Use contexts for the handful of grammatical variants of one sentence; use separate keys or separate namespaces for per-view or per-user text choices.",
+      "avoid": "Encoding ordinals or grammatical variants as separate key names ('placeFirst', 'placeSecond') or concatenating 'st'/'nd'/'rd'",
+      "prefer": "ordinal: true for ordinals and context: 'male' | 'female' | ... for variants on the same key",
+      "checklist": [
+        "Pass count with ordinal: true for ordinal forms and key the forms _ordinal_one/_ordinal_two/...",
+        "Use context (not a hand-written key suffix) for grammatical variants and pass contextSeparator consistently",
+        "Combine context and count only when the variant itself is plural",
+        "Keep context values to a small closed set"
+      ],
+      "example": "// translation.json: { \"place_ordinal_one\": \"{{count}}st place\", \"place_ordinal_two\": \"{{count}}nd place\",\n//                     \"place_ordinal_few\": \"{{count}}rd place\", \"place_ordinal_other\": \"{{count}}th place\",\n//                     \"friend_male\": \"A friend\", \"friend_female\": \"A friend (f)\" }\ni18next.t('place', { count: 21, ordinal: true }); // \"21st place\"\ni18next.t('place', { count: 11, ordinal: true }); // \"11th place\"\ni18next.t('friend', { context: 'male' });         // \"A friend\"",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/translation-function/context.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L536-L539",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L590-L607",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L20-L20"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-018",
+      "topic": "interpolation-and-plurals",
+      "title": "Give keys a defaultValue in code, including per plural form",
+      "appliesTo": "i18next 27 translation lookup",
+      "severity": "should",
+      "when": "Calling t() with a key that a translation file may not contain yet",
+      "guidance": "When a key is not found, t() returns the key string itself - usable in development, ugly in production. Pass a default value instead: the second string argument (t('key', 'Fallback text')) or { defaultValue }. For a plural call the defaults follow the same suffixes: defaultValue_other, defaultValue_zero and so on, with the plain defaultValue used after the form-specific one; an explicit '' default counts and returns an empty string, unlike an empty translation, which falls back because returnEmptyString defaults to false in v27. A defaultValue that differs from the stored text is only written back when updateMissing is on. parseMissingKeyHandler(key, defaultValue, options) can turn a missing key into display text (a humanised key, for instance) and appendNamespaceToMissingKey prefixes the namespace when the key itself is returned.",
+      "avoid": "Relying on the raw key string as the user-facing fallback, or on defaultValue_zero/defaultValue_other being ignored",
+      "prefer": "defaultValue per call (or per plural form) and parseMissingKeyHandler for keys that are missing in every language",
+      "checklist": [
+        "Pass defaultValue for every key that may be missing in a language",
+        "Use defaultValue_<form> when each plural form needs its own fallback text",
+        "Use parseMissingKeyHandler for a systematic fallback for untranslated keys",
+        "Set returnEmptyString: true only when an empty translation must render as empty"
+      ],
+      "example": "// translation.json: { \"item_one\": \"{{count}} item\", \"item_other\": \"{{count}} items\" }\ni18next.t('missing', 'Fallback text');                       // \"Fallback text\"\ni18next.t('item', {\n  count: 2,\n  defaultValue_one: '{{count}} item',   // used when item_one is missing\n  defaultValue_other: '{{count}} items', // used when item_other is missing\n});\ni18next.init({\n  parseMissingKeyHandler: (key) => key.split('.').pop() ?? key,\n});",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/translation-function/essentials.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L180-L201",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L274-L287",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L42-L46"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-019",
+      "topic": "interpolation-and-plurals",
+      "title": "Compose texts with $t() nesting and use returnObjects for objects and arrays",
+      "appliesTo": "i18next 27 nesting and object lookup",
+      "severity": "should",
+      "when": "A sentence that reuses another key, or a key whose value is a list or an object",
+      "guidance": "$t(key) inside a translation nests another key; options can follow as JSON after a comma - $t(boys, {\"count\": {{boys}} }) - and must be valid JSON; a nested key from another namespace is $t(common:app). Nesting inside an inserted value (t('k', { val: '$t(other)' })) only works with skipOnVariables: false and must not carry user input. A key whose value is an object or an array needs returnObjects: true (per call or in init) to be returned; without it v27 treats the hit like a missing key and returns the default value or the key, logging a debug warning (v26 returned a sentence). joinArrays: ', ' turns an array into one text, and a returnObjects lookup on a parent key resolves each child through t(), so interpolation, plurals and nesting apply inside the returned values.",
+      "avoid": "Interpolating a nested key's value with string concatenation, or destructuring a t() result that is an object without returnObjects",
+      "prefer": "Use $t() for composition and returnObjects/joinArrays for keys that hold structures",
+      "checklist": [
+        "Nest with $t(key) or $t(ns:key) instead of concatenating translations in code",
+        "Pass nesting options as valid JSON and keep {{var}} (escaped) inside them",
+        "Set returnObjects: true wherever a key holds an object or an array, and type it in CustomTypeOptions",
+        "Use joinArrays when the array should render as one sentence"
+      ],
+      "example": "// translation.json: { \"welcome\": \"Welcome to $t(app)\", \"app\": \"i18next\",\n//                     \"steps\": [\"Install\", \"Translate into {{language}}\"] }\ni18next.t('welcome');                                      // \"Welcome to i18next\"\ni18next.t('steps', { returnObjects: true, language: 'German' });\n// [\"Install\", \"Translate into German\"]\ni18next.t('steps', { joinArrays: ' > ', language: 'German' });\n// \"Install > Translate into German\"",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/translation-function/nesting.md",
+      "sources": [
+        "https://www.i18next.com/translation-function/objects-and-arrays.md",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L236-L267",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Interpolator.js#L348-L364"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-020",
+      "topic": "namespaces-and-backends",
+      "title": "Split texts into namespaces and choose nsSeparator/keySeparator deliberately",
+      "appliesTo": "i18next 27 namespaces",
+      "severity": "should",
+      "when": "Organising translation files and choosing the key syntax",
+      "guidance": "`ns` lists the namespaces to load (default ['translation']), `defaultNS` is the one t() uses without a prefix, and `fallbackNS` is consulted when a key is missing in the current namespace. A key in another namespace is selected with the ns:key prefix or with { ns: 'other' }; natural-language keys must use the option form because a sentence may contain ':'. keySeparator (default '.') splits nested keys; keySeparator: false means flat keys only, and since v27 a key is never split at the literal text 'false' (t('nestedfalsec') no longer resolves nested.c) - a selector path is then joined with '.' like a key prefix. nsSeparator: false disables namespace prefixes; pluralSeparator and contextSeparator (both '_') shape the suffixes. ns: [] loads no namespace on init. Whenever you change a separator, mirror it in CustomTypeOptions so the typed keys still match.",
+      "avoid": "Mixing nested and flat keys in one namespace, or changing keySeparator without changing CustomTypeOptions",
+      "prefer": "One namespace per feature with nested keys, defaultNS set explicitly, separators mirrored in the type options",
+      "checklist": [
+        "Name namespaces by feature or page and load them on demand",
+        "Set defaultNS explicitly and use { ns } or the ns: prefix for the others",
+        "Use keySeparator: false only for flat key sets, and remember selectors then join with '.'",
+        "Mirror keySeparator/nsSeparator/pluralSeparator/contextSeparator in CustomTypeOptions"
+      ],
+      "example": "await i18next.init({\n  ns: ['common', 'admin'],\n  defaultNS: 'common',\n  fallbackNS: ['common'],\n  keySeparator: '.',   // \"button.save\" -> button.save\n  nsSeparator: ':',    // \"admin:title\"\n});\ni18next.t('button.save');                  // common:button.save\ni18next.t('title', { ns: 'admin' });       // admin:title\ni18next.t('admin:title');                  // same, as a prefix",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/principles/namespaces.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L7-L20",
+        "https://www.i18next.com/misc/migration-guide.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-021",
+      "topic": "namespaces-and-backends",
+      "title": "Register one backend with use() before init and tune its read limits",
+      "appliesTo": "i18next 27 backend plugins",
+      "severity": "should",
+      "when": "Loading translation files through a backend plugin",
+      "guidance": "i18next.use(Backend).init(options) registers the backend; init() then loads the namespaces in `ns` for the language resolved by lng, the detector and fallbackLng. Only one backend is kept per instance - a second use() of type 'backend' replaces the first and logs a warning. A backend declares its calling convention with callbackApi: true means read(language, namespace, callback) and create(languages, namespace, key, fallbackValue, callback, options); false means read()/create() return a promise or a value. Leaving callbackApi out still works but is guessed from the parameter count (default and rest parameters break that) and logs a deprecation warning. The connector reads at most maxParallelReads (10) bundles at once, retries a failed read up to maxRetries (5) times with retryTimeout (350 ms, doubled per attempt), emits 'failedLoading' for a read that keeps failing, and remembers the 1000 most recent failures so they are not re-read. backend: { ... } carries the plugin's own options (loadPath, ...).",
+      "avoid": "Calling i18next.use(Backend) after init(), or registering two backends and expecting a chain (use a chained backend instead)",
+      "prefer": "use(Backend) before init(), backend: { ... } for plugin options, and tune maxParallelReads/maxRetries for large file sets",
+      "checklist": [
+        "Register the backend with use() before init() and keep one backend per instance",
+        "Declare callbackApi on a custom backend instead of relying on Function.length",
+        "Tune maxParallelReads/maxRetries/retryTimeout when many files are read or the network is slow",
+        "Handle 'failedLoading' for a bundle that never arrives"
+      ],
+      "example": "i18next\n  .use(Backend) // callbackApi declared by the plugin\n  .init({\n    fallbackLng: ['en'],\n    ns: ['common'],\n    backend: { loadPath: '/locales/{{lng}}/{{ns}}.json' },\n    maxParallelReads: 20,\n    maxRetries: 3,\n    retryTimeout: 500,\n  });",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/plugins-and-utils.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/BackendConnector.js#L28-L34",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/BackendConnector.js#L174-L208",
+        "https://www.i18next.com/overview/configuration-options.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-022",
+      "topic": "namespaces-and-backends",
+      "title": "Load namespaces on demand and gate rendering on the promise or hasLoadedNamespace()",
+      "appliesTo": "i18next 27 lazy loading",
+      "severity": "should",
+      "when": "Showing a namespace that is not part of the initial load (route change, lazy component, request)",
+      "guidance": "loadNamespaces(ns, cb?) pushes the namespaces into options.ns and returns a promise that settles when the connector has finished; loadLanguages(lngs, cb?) does the same for whole languages and adds them to preload. Both accept a string or an array, and return Promise.resolve() early when there is nothing to do - loadNamespaces() before init() does nothing and calls back. Await them before rendering, or use hasLoadedNamespace(ns, { lng, precheck }) - a synchronous boolean that is false before init(), true for cimode, true when the bundle is present or when no backend is involved, and true once a load has finished or failed (loadNotPending). A t() lookup in a namespace that is not loaded yet returns the key and logs a warning about the namespace not being loaded, so the gate is worth the extra call.",
+      "avoid": "Calling loadNamespaces() without awaiting it and rendering the namespace in the same tick",
+      "prefer": "await i18next.loadNamespaces(ns) before rendering, or check hasLoadedNamespace(ns) in the render path",
+      "checklist": [
+        "Await loadNamespaces()/loadLanguages() (or pass the callback) before rendering the texts",
+        "Use hasLoadedNamespace(ns, { precheck }) as the synchronous gate in render code",
+        "Load only the namespaces the current route needs",
+        "Remember loadNamespaces() before init() is a no-op that still calls back"
+      ],
+      "example": "const [ready, setReady] = useState(() => i18next.hasLoadedNamespace('admin'));\nuseEffect(() => {\n  if (i18next.hasLoadedNamespace('admin')) return;\n  i18next.loadNamespaces('admin').then(() => setReady(true));\n}, []);\nif (!ready) return <Spinner />;\nreturn <>{i18next.t('title', { ns: 'admin' })}</>;",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/api.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L621-L664",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L666-L687",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L689-L722"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-023",
+      "topic": "namespaces-and-backends",
+      "title": "Extract new keys with the CLI instead of saveMissing at runtime",
+      "appliesTo": "i18next 27 missing keys",
+      "severity": "avoid",
+      "when": "Deciding how new keys get into the translation files",
+      "guidance": "i18next-cli extract writes the keys your code uses into the translation files before the app runs, which keeps the files under review. saveMissing: true instead sends every key t() does not find to the backend's create() (or to missingKeyHandler) while the app runs, so anyone who can trigger a t() call with a new key can write to your translation files; the configuration page says to disable saveMissing in production. When runtime saving is wanted, configure it explicitly: missingKeyHandler(lngs, ns, key, fallbackValue, updateMissing, options) takes over the handling, saveMissingTo picks the language ('fallback' default, 'current', 'all'), saveMissingPlurals (default true) sends every plural form, updateMissing re-sends keys whose defaultValue changed, and missingKeyNoValueFallbackToKey stores an empty value instead of the key. parseMissingKeyHandler decides what is displayed for a missing key, independent of saving.",
+      "avoid": "Shipping saveMissing: true to production, or inventing an ad-hoc missing-key mechanism instead of missingKeyHandler",
+      "prefer": "i18next-cli extract for the write path; missingKeyHandler/parseMissingKeyHandler only where runtime handling is really needed",
+      "checklist": [
+        "Keep saveMissing off in production builds",
+        "Use i18next-cli extract to add new keys to the source language",
+        "Use missingKeyHandler (not a custom wrapper around t()) when a missing key must be reported",
+        "Use parseMissingKeyHandler when a missing key must render something readable"
+      ],
+      "example": "i18next.init({\n  saveMissing: false, // the CLI extracts new keys instead\n  parseMissingKeyHandler: (key) => key.split('.').pop() ?? key,\n});\n\n// development only: report missing keys to your own handler\nif (import.meta.env.DEV) {\n  i18next.init({\n    saveMissing: true,\n    saveMissingTo: 'current',\n    missingKeyHandler: (lngs, ns, key, fallbackValue) => {\n      console.warn('missing', { lngs, ns, key, fallbackValue });\n    },\n  });\n}",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/configuration-options.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Translator.js#L289-L378"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-024",
+      "topic": "namespaces-and-backends",
+      "title": "Put a cache in front of the backend and refresh it through reloadResources()",
+      "appliesTo": "i18next 27 backend and cache plugins",
+      "severity": "should",
+      "when": "Avoiding repeated backend reads for translation files that rarely change",
+      "guidance": "A cache layer (i18next-localstorage-cache, i18next-fs-backend as cache, or a cache slot in i18next-chained-backend) is configured under `cache` ({ enabled: true, ... }) and stores what the real backend read by calling the cache plugin's save(language, namespace, data). resources and a backend never fall back to each other, so the order 'cache, then backend, then bundled resources' has to be composed in a chained backend rather than by passing both `resources` and a backend. A backend or cache that refreshes on an interval should go through reloadResources() (or services.utils.reloadResources()) instead of calling backendConnector.read()/loaded() itself, so retries, the 1000-entry failure memory and the 'loaded' event keep working. Await reloadResources() before assuming the refreshed texts are in the store.",
+      "avoid": "Rolling your own reload by reaching into services.backendConnector, or expecting `resources` to act as a cache for a backend",
+      "prefer": "A cache or chained backend for the read path, and reloadResources() for the refresh path",
+      "checklist": [
+        "Configure the cache plugin under `cache` with enabled: true",
+        "Compose cache + backend + resources in a chained backend; do not pass resources as a cache",
+        "Refresh through reloadResources() so retries and events still work",
+        "Await the reload promise before reading the refreshed texts"
+      ],
+      "example": "i18next\n  .use(ChainedBackend)\n  .init({\n    fallbackLng: ['en'],\n    ns: ['common'],\n    backend: {\n      backends: [LocalStorageBackend, HttpBackend],\n      backendOptions: [{ expirationTime: 24 * 60 * 60 * 1000 }, { loadPath: '/locales/{{lng}}/{{ns}}.json' }],\n    },\n  });\n\nawait i18next.reloadResources(); // refresh every language the connector knows",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/how-to/cache-and-fallback.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L201-L205",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/BackendConnector.js#L110-L126"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-025",
+      "topic": "typescript-and-v27",
+      "title": "Declare your resources in CustomTypeOptions to get typed keys",
+      "appliesTo": "i18next 27 TypeScript",
+      "severity": "must",
+      "when": "Using TypeScript with i18next 27 and wanting keys, options and return types checked",
+      "guidance": "Add a declaration file (for example src/@types/i18next.d.ts) that augments CustomTypeOptions in module 'i18next' with `resources` (the source language's namespaces) and `defaultNS`. Export the resource object `as const` so its keys are literal types; when a backend loads the JSON instead, import each namespace's JSON into the declaration file. i18next-cli types generates resources.d.ts plus the i18next.d.ts that registers it, and both are regenerated on each run. Mirror the runtime options you change in CustomTypeOptions - keySeparator, nsSeparator, pluralSeparator, contextSeparator, returnNull, returnEmptyString, returnObjects, interpolationPrefix/Suffix/FormatSeparator, unescapePrefix/Suffix - otherwise the key union and the return type disagree with what t() does at runtime. TypeScript 5 or later is supported (the package peer range is ^5 || ^6 || ^7); typed keys also work without strictNullChecks.",
+      "avoid": "Casting t() results, or templating key strings together, instead of declaring resources so the keys are checked",
+      "prefer": "declaration file with CustomTypeOptions.resources and defaultNS, mirrored by the generated resources.d.ts",
+      "checklist": [
+        "Export resources `as const` (or generate resources.d.ts with i18next-cli types)",
+        "Declare module 'i18next' -> interface CustomTypeOptions { resources; defaultNS } in one @types file",
+        "Mirror every changed separator or return* option in CustomTypeOptions",
+        "Keep one declaration file per tsconfig; use ResourceNamespaceMap across monorepo packages"
+      ],
+      "example": "// src/i18n.ts\nimport i18next from 'i18next';\nimport common from './locales/en/common.json';\nexport const resources = { en: { common } } as const;\n\nawait i18next.init({ lng: 'en', ns: ['common'], defaultNS: 'common', resources });\n\n// src/@types/i18next.d.ts\nimport type { resources } from '../i18n';\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'common';\n    resources: (typeof resources)['en'];\n    returnEmptyString: false;\n    keySeparator: '.';\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/typescript.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/options.d.ts#L31-L57"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-026",
+      "topic": "typescript-and-v27",
+      "title": "Use ResourceNamespaceMap for per-package namespaces in a monorepo",
+      "appliesTo": "i18next 27 TypeScript monorepos",
+      "severity": "should",
+      "when": "Several packages of one monorepo each declare namespace types for a shared i18next instance",
+      "guidance": "CustomTypeOptions.resources is a single property of an interface, so two packages that both declare it collide with TS2717 and the usual workaround was to declare every dependency's namespaces in the leaf app. Declare interface ResourceNamespaceMap in each package's i18next.d.ts instead: TypeScript merges interface members across separate module augmentations, so packages/ui can declare its own namespace and the app its own, without knowing about each other. Scalar options (defaultNS, returnNull, enableSelector, parseInterpolation, ...) stay on CustomTypeOptions. ResourceNamespaceMap works alongside CustomTypeOptions.resources - both feed TypeOptions['resources'] - so an existing single declaration keeps working. If two packages declare the same namespace key with different literal types, that key is silently dropped from the merged namespace and t() then rejects it as an unknown key.",
+      "avoid": "Declaring CustomTypeOptions.resources in more than one package of the same compile unit (TS2717), or declaring unused namespaces as any in the leaf app",
+      "prefer": "One ResourceNamespaceMap entry per package plus scalar options on CustomTypeOptions in the app's declaration file",
+      "checklist": [
+        "Declare each package's namespaces in its own i18next.d.ts under ResourceNamespaceMap",
+        "Keep defaultNS and other scalar options on CustomTypeOptions",
+        "Make sure two packages do not redeclare the same namespace key with different literal types",
+        "Use separate tsconfigs and declaration files when the monorepo has several i18next instances"
+      ],
+      "example": "// packages/ui/i18next.d.ts\nimport type uiTranslations from './translations/en/ui.json';\ndeclare module 'i18next' {\n  interface ResourceNamespaceMap { '@repo/ui': typeof uiTranslations; }\n}\n\n// apps/frontend/i18next.d.ts\nimport type common from './translations/en/common.json';\ndeclare module 'i18next' {\n  interface ResourceNamespaceMap { common: typeof common; }\n  interface CustomTypeOptions { defaultNS: 'common'; }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/options.d.ts#L33-L57",
+      "sources": [
+        "https://www.i18next.com/overview/typescript.md"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-027",
+      "topic": "typescript-and-v27",
+      "title": "Honour strictInterpolationChecks and type wrappers with ParseKeysWithoutVariables",
+      "appliesTo": "i18next 27 TypeScript",
+      "severity": "must",
+      "when": "Upgrading a typed codebase to i18next 27",
+      "guidance": "strictInterpolationChecks defaults to true in v27: for a resource string with variables, t('greeting') is a type error while t('greeting', { name }) compiles, so the raw {{name}} cannot reach the UI. A helper that passes a key on to t() without options must type its key as ParseKeysWithoutVariables<'ns'> - the keys t() accepts without options; a plural key is left out when its forms need count. Variables filled in by interpolation.defaultVariables at runtime are declared with defaultVariables in CustomTypeOptions and become optional in the options. A plural key needs count when its forms use it, also inside a union of keys and through getFixedT. returnEmptyString is false in the types too, so a key whose value is '' is typed as the key. Set strictInterpolationChecks: false only as a stopgap, and remember parseInterpolation: 'icu' | 'mf2' changes which variables are required.",
+      "avoid": "Silencing the v27 type errors with strictInterpolationChecks: false, or casting the key in a wrapper instead of typing it with ParseKeysWithoutVariables",
+      "prefer": "Pass the interpolation options on every t() call; type key-passing wrappers with ParseKeysWithoutVariables",
+      "checklist": [
+        "Pass the variables a resource string declares on every t() call",
+        "Type wrappers that forward keys to t() with ParseKeysWithoutVariables<'ns'>",
+        "Declare runtime-filled variables with defaultVariables in CustomTypeOptions",
+        "Pass count for plural keys and keep strictInterpolationChecks on"
+      ],
+      "example": "// translation.json: { \"greeting\": \"Hello {{name}}\", \"plain\": \"Settings\" }\nt('greeting');                    // v27 type error: options required\nt('greeting', { name: user.name }); // ok\n\nimport type { ParseKeysWithoutVariables } from 'i18next';\nconst label = (key: ParseKeysWithoutVariables<'common'>) => t(key); // plain keys only\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions { defaultVariables: { appName: string }; }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/options.d.ts#L165-L180",
+      "sources": [
+        "https://www.i18next.com/overview/typescript.md",
+        "https://www.i18next.com/misc/migration-guide.md",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/typescript/misc/surface.test.ts#L25-L30"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-028",
+      "topic": "typescript-and-v27",
+      "title": "Turn the selector API on with enableSelector and keep it opt-in",
+      "appliesTo": "i18next 27 TypeScript",
+      "severity": "should",
+      "when": "Working with very large namespaces, or wanting go-to-definition and faster type checks",
+      "guidance": "enableSelector: true lets t() take a selector function - t($ => $.key) - which the types check against your resources and which editors can follow. 'optimize' skips type-level processing of the resources for very large namespaces, and 'strict' requires the namespace as the first segment of every selector path (mutually exclusive with 'optimize'). String keys stay first-class in v27: the selector API is opt-in in CustomTypeOptions and at runtime (enableSelector in init), and the migration guide withdrew the plan to deprecate string-key types. Set enableSelector to the same value in init() and in CustomTypeOptions. Under 'strict' the runtime rewrites a leading segment that matches the scope's namespace list into a namespace prefix, so keys whose name equals a sibling namespace need care. keyFromSelector() is exported for helpers that need the same resolution.",
+      "avoid": "Enabling enableSelector: 'strict' in a codebase whose keys share names with sibling namespaces, or mixing selector and string keys without setting the option in both places",
+      "prefer": "enableSelector: true (or 'optimize'/'strict') in init and CustomTypeOptions, with selector keys as the default style",
+      "checklist": [
+        "Set enableSelector in init() and CustomTypeOptions to the same value",
+        "Use t($ => $.key) selectors where editors should follow keys; keep string keys where they read better",
+        "Pick 'optimize' for very large resources and 'strict' only when every path starts with the namespace",
+        "Re-check keys equal to a sibling namespace name before enabling 'strict'"
+      ],
+      "example": "await i18next.init({ fallbackLng: ['en'], ns: ['common'], defaultNS: 'common', enableSelector: true });\nconst title = i18next.t(($) => $.common.title); // checked against resources, go-to-definition works\n\n// i18next.d.ts\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    enableSelector: true; // or 'optimize' | 'strict'\n    defaultNS: 'common';\n    resources: (typeof resources)['en'];\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/typescript/selector-api.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/defaults.js#L22-L29",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/options.d.ts#L233-L266"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-029",
+      "topic": "typescript-and-v27",
+      "title": "Scope t with getFixedT()/keyPrefix and type helpers with TFunction",
+      "appliesTo": "i18next 27 TypeScript",
+      "severity": "should",
+      "when": "Passing a scoped t function into components, services or non-React helpers",
+      "guidance": "getFixedT(lng, ns, keyPrefix, fixedOpts?) returns a t bound to a language (or a list of languages), a namespace (or namespaces) and an optional key prefix: getFixedT(null, null, 'user.form')('title') reads user.form.title. Every argument can be null, and lng/ns may be arrays, which are treated as fallback lists (a list of languages sets lngs, an exact lookup order without fallbacks). On the returned t, keyPrefix: '' in the call options overrides the bound prefix - that is how you reach an ns:key key while a prefix is bound. Since v27 getFixedT() works before init() (t() returns '' until init). Type a helper that receives a t function as TFunction<'ns', 'prefix'> rather than a bare function type, so the keys stay checked; in React, react-i18next's useTranslation() returns a t of the same shape and is where hooks belong.",
+      "avoid": "Passing the global i18next.t around and re-prefixing keys by hand, or typing helper parameters as (key: string) => string",
+      "prefer": "A getFixedT()/keyPrefix-bound t typed as TFunction<'ns', 'prefix'> at the boundary of each module",
+      "checklist": [
+        "Bind language and namespace with getFixedT() (or keyPrefix) instead of prefixing keys by hand",
+        "Type t-taking parameters as TFunction<'ns', 'prefix'>",
+        "Use keyPrefix: '' in the call options to reach an ns:key key while a prefix is bound",
+        "Keep React hooks (useTranslation, Trans) in react-i18next: core only exposes getFixedT()"
+      ],
+      "example": "import type { TFunction } from 'i18next';\n\nconst tUser = i18next.getFixedT(null, 'common', 'user.form');\ntUser('title');                 // common:user.form.title\ntUser('admin:title', { keyPrefix: '' }); // override the bound prefix\n\nexport function formatError(t: TFunction<'common', 'user.form'>, code: string) {\n  return t('error', { code });\n}",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/overview/api.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L550-L601",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/t.d.ts#L1029-L1035"
+      ]
+    },
+    {
+      "id": "I18NEXT-BP-030",
+      "topic": "typescript-and-v27",
+      "title": "Account for the v27 surface: removed options, the exports map, Node 22 and TypeScript 5-7",
+      "appliesTo": "i18next 27 upgrade",
+      "severity": "must",
+      "when": "Upgrading an app, a library or a plugin to i18next 27",
+      "guidance": "Removed or inert in v27: compatibilityJSON (gone from the types, no effect since v24), interpolation.prefixEscaped/suffixEscaped/nestingPrefixEscaped/nestingSuffixEscaped (pass the literal delimiters as prefix/suffix/nestingPrefix/nestingSuffix), initImmediate (renamed initAsync in v24, mapping removed in v26), showSupportNotice (removed with the console notice in v26) and the legacy interpolation.format function (replaced by the Formatter in v26). The dotted resource-store calls throw, the logger and post-processors are per instance, fallbackLng defaults to false, returnEmptyString defaults to false, an object hit without returnObjects returns the key, and the default escape no longer escapes '/'. The root index.js CommonJS shim is gone: the exports map serves dist/esm with index.d.mts for import and dist/cjs with index.d.ts for require. Node.js 22 or later is required, and the optional TypeScript peer range is ^5 || ^6 || ^7. React bindings are not part of core - useTranslation, Trans and useSSR live in react-i18next (17.1.13 or later, or 18, on i18next 27).",
+      "avoid": "Keeping initImmediate/compatibilityJSON/showSupportNotice/*Escaped options, or importing i18next's root index.js in a CommonJS build",
+      "prefer": "Remove the inert options, import through the exports map, target Node 22 or later and TypeScript 5-7",
+      "checklist": [
+        "Delete compatibilityJSON, initImmediate, showSupportNotice and the *Escaped interpolation options",
+        "Replace interpolation.format with services.formatter.add()/addCached()",
+        "Import 'i18next' (resolved by the exports map); the root index.js shim no longer exists",
+        "Declare Node.js >= 22 in engines and use react-i18next 17.1.13+ or 18 for React hooks"
+      ],
+      "example": "i18next.init({\n  // v26 / earlier                        -> v27\n  // initImmediate: false                -> initAsync: false\n  // compatibilityJSON: 'v4'             -> remove\n  // showSupportNotice: false            -> remove\n  // interpolation: { prefixEscaped }    -> interpolation: { prefix: '{{' }\n  initAsync: true,\n  fallbackLng: ['en'],\n  interpolation: { prefix: '{{', suffix: '}}', nestingPrefix: '$t(', nestingSuffix: ')' },\n});",
+      "exampleLang": "ts",
+      "source": "https://www.i18next.com/misc/migration-guide.md",
+      "sources": [
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/CHANGELOG.md#L153-L159",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/CHANGELOG.md#L433-L439",
+        "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/package.json#L16-L51"
+      ]
+    }
+  ]
 }

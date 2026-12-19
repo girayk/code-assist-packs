@@ -115,6 +115,619 @@
           "fix": "Declare the field resolver as a method."
         }
       }
+    },
+    {
+      "feature": "graphqlModuleOptions",
+      "kind": "call",
+      "names": [
+        "GraphQLModule.forRoot"
+      ],
+      "from": "@nestjs/graphql",
+      "argumentContract": {
+        "argument": 0,
+        "within": {
+          "decorator": {
+            "from": "@nestjs/common",
+            "name": "Module"
+          },
+          "field": "imports"
+        },
+        "test": {
+          "kind": "function",
+          "path": [
+            "driver"
+          ]
+        },
+        "rule": {
+          "id": "NEST-GQL-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L109-L127",
+          "requirement": "GraphQLModule.forRoot requires a driver class: assertDriver throws Missing \"driver\" option when the options object has none, and the class is bound to AbstractGraphQLDriver through useClass.",
+          "fix": "Add driver: ApolloDriver, ApolloFederationDriver, ApolloGatewayDriver or MercuriusDriver to the forRoot options object."
+        }
+      }
+    },
+    {
+      "feature": "graphqlModuleOptions",
+      "kind": "call",
+      "names": [
+        "GraphQLModule.forRootAsync"
+      ],
+      "from": "@nestjs/graphql",
+      "argumentContract": {
+        "argument": 0,
+        "within": {
+          "decorator": {
+            "from": "@nestjs/common",
+            "name": "Module"
+          },
+          "field": "imports"
+        },
+        "test": {
+          "kind": "function",
+          "path": [
+            "driver"
+          ]
+        },
+        "rule": {
+          "id": "NEST-GQL-006",
+          "advisory": true,
+          "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L129-L148",
+          "requirement": "GraphQLModule.forRootAsync reads the driver class from the async options object itself: assertDriver runs before the options are resolved and the factory result is typed Omit<T, driver>.",
+          "fix": "Pass driver as a top-level property of the forRootAsync options, next to useFactory, useClass or useExisting."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEST-GQL-BP-001",
+      "topic": "core",
+      "title": "Pass a driver class to GraphQLModule.forRoot instead of relying on a default driver",
+      "appliesTo": "GraphQLModule.forRoot / GraphQLModule.forRootAsync options",
+      "severity": "must",
+      "when": "Registering the GraphQL module in an application or feature module",
+      "guidance": "forRoot and forRootAsync both call the private assertDriver(options) before returning the dynamic module, and it throws Error('Missing \"driver\" option. In the latest version of \"@nestjs/graphql\" package (v10) a new required configuration property called \"driver\" has been introduced...') when options.driver is missing. The class is bound as the AbstractGraphQLDriver provider with useClass, so it must be a constructor: ApolloDriver, ApolloFederationDriver or ApolloGatewayDriver from @nestjs/apollo, MercuriusDriver, MercuriusFederationDriver or MercuriusGatewayDriver from @nestjs/mercurius, or your own AbstractGraphQLDriver subclass. forRootAsync reads the driver from the async options object itself, not from the value the factory resolves (that value is typed Omit<T, 'driver'>). The generic parameter (forRoot<ApolloDriverConfig>) is what types every other option.",
+      "avoid": "GraphQLModule.forRoot({ typePaths: ['./**/*.graphql'] }) with no driver, or returning { driver } from useFactory.",
+      "prefer": "Put driver: ApolloDriver next to the other options and type the call with the matching driver config interface.",
+      "checklist": [
+        "driver is a top-level property of the forRoot / forRootAsync options object",
+        "The generic parameter matches the driver (ApolloDriverConfig, ApolloFederationDriverConfig, ApolloGatewayDriverConfig, MercuriusDriverConfig)",
+        "The driver package is installed next to @nestjs/graphql (@nestjs/apollo or @nestjs/mercurius)"
+      ],
+      "example": "import { Module } from '@nestjs/common';\nimport { GraphQLModule } from '@nestjs/graphql';\nimport { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';\n\n@Module({\n  imports: [\n    GraphQLModule.forRoot<ApolloDriverConfig>({\n      driver: ApolloDriver,\n      autoSchemaFile: true,\n      sortSchema: true,\n    }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L241-L251",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L109-L127",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-002",
+      "topic": "core",
+      "title": "Pick one schema strategy: autoSchemaFile for code first, typePaths or typeDefs for schema first",
+      "appliesTo": "GqlModuleOptions.autoSchemaFile, typePaths, typeDefs, schema",
+      "severity": "must",
+      "when": "Configuring how the GraphQL schema is produced at module init",
+      "guidance": "GraphQLFactory.generateSchema branches on options.autoSchemaFile first: when it is set, the schema is built from the decorated classes by GraphQLSchemaBuilder and the merged typePaths/typeDefs are never used, so declaring both strategies silently discards your SDL files. Without autoSchemaFile the merged SDL (typePaths globs loaded by GraphQLTypesLoader plus inline typeDefs) is turned into an executable schema with makeExecutableSchema, merged into a ready-made schema option when one is given, and the resolvers discovered plus the resolvers option are bound on top. sortSchema applies lexicographicSortSchema in both branches, and transformSchema runs last, so a schema transform sees the finished schema either way.",
+      "avoid": "Setting autoSchemaFile together with typePaths and expecting the SDL files to be merged into the generated schema.",
+      "prefer": "Code first: autoSchemaFile: true (or a path). Schema first: typePaths: ['./**/*.graphql'] plus definitions.",
+      "checklist": [
+        "Only one of autoSchemaFile and typePaths/typeDefs drives the schema",
+        "Code-first classes carry the right decorators (@ObjectType, @InputType, @Resolver)",
+        "Schema-first resolvers are written against the SDL types and registered as providers"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  // code first: the schema is generated from decorators\n  autoSchemaFile: true,\n  sortSchema: true,\n}),\n\n// schema first: the SDL files are the source of truth\nGraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  typePaths: ['./**/*.graphql'],\n  definitions: { path: join(process.cwd(), 'src/graphql.ts') },\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.factory.ts#L70-L107",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.factory.ts#L108-L147",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-003",
+      "topic": "core",
+      "title": "Configure the module asynchronously with forRootAsync when options come from config or env",
+      "appliesTo": "GraphQLModule.forRootAsync (useFactory, useClass, useExisting, inject, imports)",
+      "severity": "must",
+      "when": "GraphQL options depend on ConfigService, environment variables or any other provider",
+      "guidance": "forRootAsync creates the GRAPHQL_MODULE_OPTIONS provider from useFactory (+ inject/imports), from useClass implementing GqlOptionsFactory#createGqlOptions(), or from useExisting to reuse an existing provider instead of a private copy. assertDriver runs on the async options object before anything is resolved, so driver stays a top-level property while the rest of the configuration lives in the factory result (typed Omit<T, 'driver'>). On init the module awaits the resolved options, merges the driver defaults and normalizes them, resolves typePaths and only then generates the schema and starts the driver, which means factory-provided typePaths work the same as static ones.",
+      "avoid": "Reading process.env inline in a static forRoot and scattering process.env checks across the codebase.",
+      "prefer": "forRootAsync with useFactory + inject: [ConfigService], or useClass with a GqlOptionsFactory provider.",
+      "checklist": [
+        "driver is declared on the forRootAsync options object, not inside the factory result",
+        "useFactory declares every dependency it reads in inject",
+        "The class form implements GqlOptionsFactory with createGqlOptions()"
+      ],
+      "example": "GraphQLModule.forRootAsync<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  imports: [ConfigModule],\n  useFactory: async (config: ConfigService) => ({\n    autoSchemaFile: true,\n    sortSchema: true,\n    path: config.get<string>('GRAPHQL_PATH') ?? '/graphql',\n    introspection: config.get('NODE_ENV') !== 'production',\n  }),\n  inject: [ConfigService],\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L129-L148",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/gql-module-options.interface.ts#L167-L187",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-004",
+      "topic": "core",
+      "title": "Set graphiql explicitly instead of the deprecated playground boolean",
+      "appliesTo": "ApolloDriverConfig.graphiql / playground, GqlModuleOptions.path",
+      "severity": "should",
+      "when": "Deciding whether the landing page / IDE is served with the GraphQL endpoint",
+      "guidance": "The graphql-playground package was removed in @nestjs/graphql v14: playground survives only as a deprecated boolean alias for GraphiQL. The Apollo driver resolves useGraphiQL = options.graphiql ?? options.playground ?? (process.env.NODE_ENV !== 'production'); when that is truthy it appends a GraphiQL landing-page plugin whose url defaults to options.path, otherwise it appends ApolloServerPluginLandingPageDisabled. Because the fallback depends on NODE_ENV, leaving both unset means production behavior is decided by the environment rather than by your code. graphiql also accepts a GraphiQLOptions object (endpoint, subscriptionEndpoint, headers) and graphiql wins when both options are set.",
+      "avoid": "playground: true in new code, or relying on NODE_ENV alone to hide the IDE.",
+      "prefer": "graphiql: false in production configuration and graphiql: { ... } where you want a customized IDE.",
+      "checklist": [
+        "No new playground option is added",
+        "graphiql is set for production deployments",
+        "The IDE url follows the module path when useGlobalPrefix is on"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  // explicitly off; the default would enable the IDE outside production\n  graphiql: false,\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L117-L172",
+      "sources": [
+        "https://docs.nestjs.com/graphql/quick-start.md",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/interfaces/apollo-driver-config.interface.ts#L23-L83"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-005",
+      "topic": "core",
+      "title": "Scope endpoints with include and registerIn when one app serves several GraphQL schemas",
+      "appliesTo": "GqlModuleOptions.include and the registerIn option of type decorators and type factories",
+      "severity": "should",
+      "when": "Registering more than one GraphQLModule endpoint in the same application",
+      "guidance": "By default GraphQLModule scans the whole application for resolvers. include limits that scan to the listed modules, but in the code-first approach it only filters resolvers: types decorated with @ObjectType, @InputType, @InterfaceType, @ArgsType, or registered through registerEnumType/createUnionType, still appear in every generated schema. registerIn scopes such a type to one module (registerIn: () => CatsModule), and the schema builder passes options.include down as includeModules so the generated schema only contains the types assigned to it. Pass the factory form whenever the type and the module import each other: it defers module resolution and avoids circular-import failures.",
+      "avoid": "Splitting endpoints with include alone while shared @ObjectType classes keep leaking into every schema.",
+      "prefer": "include: [CatsModule] on the endpoint plus registerIn: () => CatsModule on the types that belong to it.",
+      "checklist": [
+        "Each GraphQLModule.forRoot call that scopes endpoints sets include",
+        "Types that must not be shared declare registerIn",
+        "registerIn uses a factory when type and module reference each other"
+      ],
+      "example": "@ObjectType({ registerIn: () => CatsModule })\nexport class Cat {\n  @Field()\n  name: string;\n}\n\nregisterEnumType(CatBreed, {\n  name: 'CatBreed',\n  registerIn: () => CatsModule,\n});\n\nGraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  include: [CatsModule],\n}),",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/quick-start.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/object-type.decorator.ts#L38-L50",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql-schema.builder.ts#L41-L74"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-006",
+      "topic": "schema-and-resolvers",
+      "title": "Choose the autoSchemaFile form deliberately and sort the generated schema",
+      "appliesTo": "autoSchemaFile (boolean, path, { path, federation }), sortSchema, transformAutoSchemaFile",
+      "severity": "should",
+      "when": "Using the code-first approach and deciding where the generated SDL lives",
+      "guidance": "autoSchemaFile accepts true, a path string, or a SchemaFileConfig object { path, federation }. With true the schema exists only in memory; with a path GraphQLSchemaBuilder prints it (header line plus printSchema) and writes the file on every application start, after applying transformSchema when transformAutoSchemaFile is also true and after lexicographicSortSchema when sortSchema is set. Without sortSchema the types appear in definition order, so moving a class to another module produces a spurious diff in the committed file. buildSchemaOptions.addNewlineAtEnd controls whether a trailing newline is written.",
+      "avoid": "autoSchemaFile: 'src/schema.gql' committed to git with no sortSchema, producing noisy reorder diffs.",
+      "prefer": "autoSchemaFile: true for tests and ephemeral environments, a sorted file only where the SDL is reviewed.",
+      "checklist": [
+        "autoSchemaFile is true, a string path, or { path, federation }",
+        "sortSchema: true whenever the generated file is committed",
+        "The generated file is either git-ignored or reviewed as an artifact"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: join(process.cwd(), 'src/schema.gql'),\n  sortSchema: true,\n  transformAutoSchemaFile: true,\n  transformSchema: (schema) => upperDirectiveTransformer(schema, 'upper'),\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql-schema.builder.ts#L75-L90",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/schema-file-config.interface.ts#L23-L37",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.factory.ts#L70-L107",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-007",
+      "topic": "schema-and-resolvers",
+      "title": "Register types that no resolver reaches through buildSchemaOptions.orphanedTypes",
+      "appliesTo": "buildSchemaOptions.orphanedTypes (code first)",
+      "severity": "must",
+      "when": "A code-first type or enum is never referenced by a resolver or field",
+      "guidance": "The code-first schema is built from the object graph reachable from the root types, so a class that nothing references is omitted from the generated schema. Federation makes this concrete: entity stubs that are reached only through _entities, such as an @extends type resolved with @ResolveReference(), are not reachable from the root types and must be listed in buildSchemaOptions.orphanedTypes, otherwise the subgraph schema is generated without them. GraphQLSchemaFactory#create accepts the same BuildSchemaOptions for offline SDL generation, so the list belongs next to the resolver classes it documents.",
+      "avoid": "Adding a dummy @Query that returns the type just to force it into the schema.",
+      "prefer": "buildSchemaOptions: { orphanedTypes: [User, Order] } next to autoSchemaFile.",
+      "checklist": [
+        "Every type reachable only from _entities is listed in orphanedTypes",
+        "orphanedTypes also lists enums and input types that no field references",
+        "The offline SDL generation script passes the same list"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloFederationDriverConfig>({\n  driver: ApolloFederationDriver,\n  autoSchemaFile: { federation: 2 },\n  buildSchemaOptions: {\n    orphanedTypes: [User, Order],\n  },\n}),",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/generating-sdl.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/build-schema-options.interface.ts#L12-L58",
+        "https://docs.nestjs.com/graphql/federation.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-008",
+      "topic": "schema-and-resolvers",
+      "title": "Write @ResolveField handlers as methods and enable fieldResolverEnhancers sparingly",
+      "appliesTo": "@ResolveField handlers, GqlModuleOptions.fieldResolverEnhancers",
+      "severity": "should",
+      "when": "A field needs its own resolver, or guards/interceptors/filters should run for field resolvers",
+      "guidance": "In the GraphQL context Nest does not run enhancers (guards, interceptors, filters) at field level by default: fieldResolverEnhancers defaults to an empty array in the driver, and the resolvers explorer reads it once to build a { guards, filters, interceptors } lookup that only applies to non-root resolver methods. Turning enhancers on makes them run once per resolved row, which is expensive on large lists, so enable only the kind you need and skip the rest with a helper that reads info.parentType.name. @ResolveField() must decorate a method: attaching it to an accessor descriptor does not install resolver metadata (NEST-GQL-004).",
+      "avoid": "fieldResolverEnhancers: ['guards', 'interceptors', 'filters'] on a schema with list fields that resolve thousands of items.",
+      "prefer": "Enable the one enhancer you need and short-circuit per-field work with isResolvingGraphQLField(context).",
+      "checklist": [
+        "Every @ResolveField handler is declared as a method",
+        "fieldResolverEnhancers lists only the enhancers field resolvers actually need",
+        "Per-field guards return early when info.parentType.name is Query or Mutation"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  fieldResolverEnhancers: ['guards'],\n}),\n\n@Resolver(() => Recipe)\nexport class RecipesResolver {\n  @ResolveField(() => String)\n  title(@Parent() recipe: Recipe): string {\n    return recipe.title.trim();\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/services/resolvers-explorer.service.ts#L658-L679",
+      "sources": [
+        "https://docs.nestjs.com/graphql/other-features.md",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/resolve-field.decorator.ts#L100-L115"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-009",
+      "topic": "schema-and-resolvers",
+      "title": "Return class instances from resolvers that feed an @InterfaceType, or supply resolveType",
+      "appliesTo": "@InterfaceType abstract classes, resolveType option, interface resolvers",
+      "severity": "should",
+      "when": "An object type implements a GraphQL interface in the code-first approach",
+      "guidance": "The code-first interface is an abstract class decorated with @InterfaceType(). The default resolveType() generated by the library determines the concrete type from the value returned by the resolver, which means resolvers must return class instances, not plain JavaScript object literals; a literal or a database row cast to the interface has no constructor identity to inspect. Passing resolveType(value) in the decorator options replaces that default and lets you branch on a discriminator field. Interface resolvers (a @Resolver() class for the interface) supply fields shared by every implementing type.",
+      "avoid": "returning { __typename, id } plain objects for a field typed as an interface and expecting the default resolveType to work.",
+      "prefer": "Map rows into entity instances, or declare @InterfaceType({ resolveType: (value) => ... }) explicitly.",
+      "checklist": [
+        "Resolvers return instances of the concrete @ObjectType class",
+        "Each implementing class declares implements the interface in its @ObjectType options",
+        "resolveType is provided when values arrive from an ORM or a cache"
+      ],
+      "example": "@InterfaceType({\n  resolveType: (value: SearchResult) => (value.kind === 'recipe' ? Recipe : Ingredient),\n})\nexport abstract class SearchResult {\n  @Field(() => ID)\n  id: string;\n}\n\n@ObjectType({ implements: () => [SearchResult] })\nexport class Recipe extends SearchResult {\n  @Field()\n  title: string;\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/interfaces.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/interface-type.decorator.ts#L36-L60"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-010",
+      "topic": "schema-and-resolvers",
+      "title": "Declare custom scalars once and choose the date and number scalar modes explicitly",
+      "appliesTo": "@Scalar + CustomScalar, buildSchemaOptions.scalarsMap, dateScalarMode, numberScalarMode",
+      "severity": "should",
+      "when": "A field uses Date, a numeric type with a fixed representation, or a domain-specific value",
+      "guidance": "A scalar class implements CustomScalar<K, V> and is registered with @Scalar('Date', () => Date); ScalarsExplorerService collects those classes and GraphQLSchemaBuilder merges them into buildSchemaOptions.scalarsMap, skipping a type that the scalarsMap already covers, so an explicit map entry wins over a decorated scalar of the same type. dateScalarMode selects 'isoDate' (the default) or 'timestamp', and numberScalarMode selects 'float' (the default) or 'integer'. Registering the same scalar through both mechanisms is legal but only the scalarsMap entry is used. Schema-first and code-first share the same classes when @Scalar is given without a type function.",
+      "avoid": "Two different Date scalars (one decorated, one in scalarsMap) with different serialization, depending on discovery order.",
+      "prefer": "One scalar class per GraphQL type, plus explicit dateScalarMode/numberScalarMode in buildSchemaOptions.",
+      "checklist": [
+        "Each custom scalar has one implementation registered in one place",
+        "dateScalarMode is chosen explicitly when the client expects epoch milliseconds",
+        "Scalar parseValue/serialize handle null and invalid input"
+      ],
+      "example": "@Scalar('Date', () => Date)\nexport class DateScalar implements CustomScalar<number, Date> {\n  description = 'Date custom scalar type';\n\n  parseValue(value: number): Date {\n    return new Date(value);\n  }\n\n  serialize(value: Date): number {\n    return value.getTime();\n  }\n\n  parseLiteral(ast: ValueNode): Date | null {\n    return ast.kind === Kind.INT ? new Date(parseInt(ast.value, 10)) : null;\n  }\n}\n\nGraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  buildSchemaOptions: { dateScalarMode: 'isoDate', numberScalarMode: 'float' },\n}),",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/scalars.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql-schema.builder.ts#L41-L74",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/build-schema-options.interface.ts#L12-L58"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-011",
+      "topic": "schema-and-resolvers",
+      "title": "Schema first: generate TypeScript definitions from the SDL instead of writing them by hand",
+      "appliesTo": "GqlModuleOptions.definitions, GraphQLDefinitionsFactory#generate",
+      "severity": "should",
+      "when": "Using typePaths and needing TypeScript classes or interfaces that match the SDL",
+      "guidance": "With definitions.path set, the module regenerates the TypeScript definitions from the SDL AST on every start; the file is only written when its content differs from what is on disk, so an unchanged schema produces no churn. outputAs defaults to 'interface' and 'class' generates classes. emitTypenameField, skipResolverArgs, defaultScalarType, customScalarTypeMapping, enumsAsTypes, emitDescriptions, typeName and additionalHeader tune the output. GraphQLDefinitionsFactory#generate runs the same generation from a script, with watch: true to regenerate when a .graphql file changes, which keeps the loop out of application startup.",
+      "avoid": "Hand-written interfaces that drift from the .graphql files, or a definitions.path that is regenerated only by luck.",
+      "prefer": "definitions: { path, outputAs: 'class' } or a generate-typings script run in watch mode during development.",
+      "checklist": [
+        "definitions.path points at a generated file that is either committed or git-ignored consistently",
+        "outputAs matches how the resolvers use the generated types",
+        "A standalone script regenerates definitions without booting the application"
+      ],
+      "example": "import { GraphQLDefinitionsFactory } from '@nestjs/graphql';\nimport { join } from 'node:path';\n\nconst definitionsFactory = new GraphQLDefinitionsFactory();\ndefinitionsFactory.generate({\n  typePaths: ['./src/**/*.graphql'],\n  path: join(process.cwd(), 'src/graphql.ts'),\n  outputAs: 'class',\n  watch: true,\n});",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/quick-start.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.factory.ts#L229-L245"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-012",
+      "topic": "schema-and-resolvers",
+      "title": "Let the optional CLI plugin fill in @Field metadata for model and DTO classes",
+      "appliesTo": "@nestjs/graphql CLI plugin (typeFileNameSuffix, introspectComments)",
+      "severity": "info",
+      "when": "Code-first models carry repetitive @Field decorators, or reflection cannot express optionality",
+      "guidance": "TypeScript's metadata reflection cannot tell which properties a class has or whether a property is optional. The Nest GraphQL CLI plugin hooks the TypeScript compilation: it annotates properties of object type, input type and args classes with @Field unless @HideField is used, sets nullable from the question mark, sets the type from the declared type (arrays included) and can generate descriptions from comments when introspectComments is enabled. Files are only analysed when their name ends with .input.ts, .args.ts, .entity.ts or .model.ts unless typeFileNameSuffix is configured. The plugin is opt-in and annotation is additive: an explicit @Field() option always wins.",
+      "avoid": "Fighting the plugin with @HideField on every internal property in files it does not analyse.",
+      "prefer": "Enable the plugin, name model files with a recognised suffix, and keep explicit @Field() only where you override.",
+      "checklist": [
+        "Model file names match the configured typeFileNameSuffix list",
+        "Properties that must stay out of the schema use @HideField",
+        "introspectComments is enabled only where comments are safe to publish"
+      ],
+      "example": "{\n  \"compilerOptions\": {\n    \"plugins\": [\n      {\n        \"name\": \"@nestjs/graphql\",\n        \"options\": {\n          \"typeFileNameSuffix\": [\".input.ts\", \".args.ts\", \".entity.ts\", \".model.ts\"],\n          \"introspectComments\": true\n        }\n      }\n    ]\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://docs.nestjs.com/graphql/cli-plugin.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/plugin/merge-options.ts#L22-L28",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/plugin/compiler-plugin.ts#L9-L24"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-013",
+      "topic": "context-and-dataloaders",
+      "title": "Build the GraphQL context per request in the context option and read it with @Context",
+      "appliesTo": "GqlModuleOptions.context, @Context(), GqlExecutionContext",
+      "severity": "must",
+      "when": "Resolvers, guards or interceptors need the request, the response or a per-user value",
+      "guidance": "The Apollo driver always installs a context function. Without the context option it uses async (contextOrRequest) => ({ req: contextOrRequest.req ?? contextOrRequest }). When context is a function, its result is awaited and req is assigned onto it; when context is a plain object, each request receives a copy of it made with Object.create(Object.getPrototypeOf(ctx)) so methods of class-based contexts survive. The driver never hands out the original object: with one shared object every request would see the first request's req, and over graphql-ws, which does not copy the context, the per-request state Nest assigns to it (for example the context id). Read the result with @Context() in resolvers or GqlExecutionContext.create(context).getContext() in guards.",
+      "avoid": "Exporting a module-level object as context: { req } and mutating it per request.",
+      "prefer": "context: ({ req, res }) => ({ req, res, user: ... }), keeping the context factory a pure function of the request.",
+      "checklist": [
+        "The context option returns a fresh object per operation",
+        "Nothing in resolvers mutates the context object itself",
+        "Guards and interceptors use GqlExecutionContext.create(context)"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  context: ({ req, res }) => ({ req, res }),\n}),\n\n@Query(() => String)\nuserAgent(@Context('req') req: Request): string {\n  return req.headers['user-agent'] ?? '';\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L638-L668",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L670-L687",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-014",
+      "topic": "context-and-dataloaders",
+      "title": "Create DataLoaders per request as request-scoped providers to batch nested fields",
+      "appliesTo": "DataLoader instances injected into field resolvers, Scope.REQUEST providers",
+      "severity": "must",
+      "when": "A field resolver is called once per parent row and each call queries the same table",
+      "guidance": "A query for 50 posts with their authors runs the author resolver 50 times, and if each call issues its own query the request sends 51 queries: the N+1 problem. DataLoader collects the keys the resolvers ask for in one tick and loads them with a single batch function call. Keep one loader per table and register it with Scope.REQUEST so Nest creates a new instance for every request: a request's batches then never mix with another viewer's, and nothing the loader cached outlives the operation. The request scope bubbles up, so the resolvers injecting the loader are request-scoped too, which is the trade-off to weigh before injecting a loader into a singleton service.",
+      "avoid": "A module-scoped singleton DataLoader shared across users and requests.",
+      "prefer": "@Injectable({ scope: Scope.REQUEST }) loader classes with one method per batched lookup.",
+      "checklist": [
+        "Each loader is a request-scoped provider",
+        "The batch function returns one result per requested key, in the same order",
+        "Field resolvers that need a loader receive it through the constructor"
+      ],
+      "example": "@Injectable({ scope: Scope.REQUEST })\nexport class UsersLoader {\n  private readonly byId: DataLoader<string, User | undefined>;\n\n  constructor(private readonly users: UsersService) {\n    this.byId = new DataLoader(async (ids: readonly string[]) => {\n      const rows = await this.users.findByIds([...ids]);\n      return ids.map((id) => rows.find((row) => row.id === id));\n    });\n  }\n\n  load(id: string): Promise<User | undefined> {\n    return this.byId.load(id);\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#graphql-api",
+      "sources": [
+        "https://docs.nestjs.com/graphql/resolvers.md",
+        "https://docs.nestjs.com/graphql/other-features.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-015",
+      "topic": "context-and-dataloaders",
+      "title": "Disable the DataLoader cache for loaders used by subscriptions",
+      "appliesTo": "new DataLoader(batchFn, { cache: false }) in fields served by @Subscription()",
+      "severity": "should",
+      "when": "A field resolver that batches with DataLoader also runs for subscription events",
+      "guidance": "In GraphQL a request is one operation, and a subscription is one request for as long as it runs, whatever else its socket carries. With DataLoader's cache enabled, the later events of that subscription are served the rows its first event loaded, so a comment that arrives after its author publishes a post still lists the author's posts as they were. Passing { cache: false } keeps the batching of a single tick while re-reading the rows for each event. When a field's arguments change the query (for example a first argument), keep one loader per argument value instead of one loader per field.",
+      "avoid": "A cached loader shared by a subscription's event stream, returning stale rows for every event after the first.",
+      "prefer": "{ cache: false } for subscription-facing loaders and a Map of loaders keyed by the argument that changes the query.",
+      "checklist": [
+        "Loaders used by subscription resolvers pass cache: false",
+        "Field arguments that change the query get their own loader",
+        "A test asserts the row count is re-read on each subscription event"
+      ],
+      "example": "@Injectable({ scope: Scope.REQUEST })\nexport class CommentsLoader {\n  private readonly byFirst = new Map<number, DataLoader<string, CommentRow[]>>();\n\n  constructor(private readonly db: CommentsService) {}\n\n  byPost(postId: string, first: number): Promise<CommentRow[]> {\n    let loader = this.byFirst.get(first);\n    if (!loader) {\n      loader = new DataLoader(\n        (ids: readonly string[]) => this.db.firstOfEach([...ids], first),\n        { cache: false },\n      );\n      this.byFirst.set(first, loader);\n    }\n    return loader.load(postId);\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#graphql-api",
+      "sources": [
+        "https://docs.nestjs.com/graphql/subscriptions.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-016",
+      "topic": "context-and-dataloaders",
+      "title": "Carry per-connection state through the extra field when the client connects over graphql-ws",
+      "appliesTo": "subscriptions['graphql-ws'].onConnect, context: ({ extra }) => ...",
+      "severity": "should",
+      "when": "A WebSocket client authenticates, or the context factory has to run for subscription operations",
+      "guidance": "With graphql-ws the onConnect callback receives the connection context, which contains connectionParams and extra; additional values must be stored on extra, because the graphql-ws server hands that object to the context factory for every operation it serves. The Apollo driver passes options.context to the GqlSubscriptionService, and because there is no HTTP request behind a subscription the socket's upgrade request stands in for req, which the context factory can read as extra.request. credentials carried in connectionParams stay on the connection context, so onConnect is where the token is validated and rejected.",
+      "avoid": "Reading req.headers inside a subscription resolver, or mutating a shared context object in onConnect.",
+      "prefer": "Validate the token in onConnect, store the user on extra, and read { extra } in the context factory.",
+      "checklist": [
+        "onConnect rejects connections with an invalid token instead of letting them open",
+        "Session values are stored on extra, not on the connection context",
+        "The context factory reads extra.request when it needs the upgrade request"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  subscriptions: {\n    'graphql-ws': {\n      onConnect: (context: Context<any>) => {\n        const { connectionParams, extra } = context;\n        if (!isValid(connectionParams.authToken)) {\n          throw new Error('Token is not valid');\n        }\n        extra.user = { id: connectionParams.userId };\n      },\n    },\n  },\n  context: ({ req, res, extra }) => ({\n    req: req ?? extra?.request,\n    res,\n    user: extra?.user,\n  }),\n}),",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/subscriptions.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/services/gql-subscription.service.ts#L26-L78",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-017",
+      "topic": "errors-and-security",
+      "title": "Mask unexpected errors in formatError and know how the driver wraps it",
+      "appliesTo": "ApolloDriverConfig.formatError, autoTransformHttpErrors, preserveHttpStatusForExecutionErrors",
+      "severity": "must",
+      "when": "Configuring error responses for a GraphQL API that is reachable from outside",
+      "guidance": "The Apollo driver wraps formatError during mergeDefaultOptions. Unless autoTransformHttpErrors is false, an HttpException thrown by a resolver is unwrapped with unwrapResolverError and remapped: 400 becomes BAD_REQUEST, 422 BAD_USER_INPUT, 401 UNAUTHENTICATED, 403 FORBIDDEN and every other status INTERNAL_SERVER_ERROR with the status in extensions; your own formatError is called after that transform, so read extensions.code from the transformed value. The same wrapper is applied to the graphql-ws server started next to Apollo Server, where a formatter that throws is replaced by a generic Internal server error. In production, replace the message of INTERNAL_SERVER_ERROR results so unexpected stack details never reach the client.",
+      "avoid": "formatError: (error) => error on a public production endpoint.",
+      "prefer": "Keep intentional codes and messages, and rewrite INTERNAL_SERVER_ERROR to a generic message.",
+      "checklist": [
+        "formatError returns a shaped error for INTERNAL_SERVER_ERROR",
+        "Unexpected codes are not silently dropped from logged errors",
+        "autoTransformHttpErrors is turned off only with a replacement mapping plan"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  autoTransformHttpErrors: true,\n  formatError: (error) =>\n    process.env.NODE_ENV === 'production' &&\n    error.extensions?.code === 'INTERNAL_SERVER_ERROR'\n      ? {\n          message: 'Internal server error',\n          path: error.path,\n          extensions: { code: 'INTERNAL_SERVER_ERROR' },\n        }\n      : error,\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L571-L592",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#graphql-api",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/interfaces/apollo-driver-config.interface.ts#L23-L83"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-018",
+      "topic": "errors-and-security",
+      "title": "Turn introspection off deliberately, including on the subscriptions server",
+      "appliesTo": "GqlModuleOptions.introspection, debug, graphiql, subscriptions['graphql-ws']",
+      "severity": "must",
+      "when": "Deploying a GraphQL endpoint to production",
+      "guidance": "introspection defaults to true unless NODE_ENV is production, and the Apollo driver resolves it the same way for WebSocket operations: nodeEnv (or process.env.NODE_ENV) decides the default, options.introspection overrides it. When introspection is disabled the driver composes a NoIntrospection validation rule that refuses __schema and __type with the Apollo Server message and code INTROSPECTION_DISABLED, and it applies that rule, your validationRules and your formatError to every operation the graphql-ws server receives, queries and mutations included, because those bypass Apollo Server's own pipeline. Apollo Server plugins and options such as maxRecursiveSelections are not applied there, so a plugin used as a gate can be bypassed over WebSocket.",
+      "avoid": "Relying on an Apollo Server plugin alone to block introspection or expensive operations for WebSocket clients.",
+      "prefer": "Set introspection: false explicitly for production and disable graphiql alongside it.",
+      "checklist": [
+        "Production configuration sets introspection: false",
+        "graphiql is off wherever introspection is off",
+        "Checks that must bind WebSocket clients live in subscriptions['graphql-ws']"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  introspection: false,\n  graphiql: false,\n  subscriptions: {\n    'graphql-ws': {\n      onSubscribe: (_ctx, _id, payload) => rejectIntrospection(payload),\n    },\n  },\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L192-L234",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/gql-module-options.interface.ts#L143-L164",
+        "https://docs.nestjs.com/graphql/quick-start.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-019",
+      "topic": "errors-and-security",
+      "title": "Cap operation cost with a complexity plugin in the code-first approach",
+      "appliesTo": "@Plugin() providers using graphql-query-complexity, @Field/@Query/@Mutation complexity options",
+      "severity": "should",
+      "when": "Clients can request deeply nested or widely expanded selections",
+      "guidance": "Query complexity lets you express the cost of each field as a number and reject operations above a maximum. The documented pattern is a provider annotated with @Plugin() (from @nestjs/apollo) that implements ApolloServerPlugin, injects GraphQLSchemaHost to read the schema after init, and hooks didResolveOperation to call getComplexity with estimators: fieldExtensionsEstimator() reads the complexity declared on a field, and simpleEstimator({ defaultComplexity: 1 }) is the fallback. Declare field-level cost with @Field({ complexity: 3 }) or an estimator function, and operation-level cost in the @Query/@Mutation options object. Remember that Apollo Server plugins only run for HTTP operations, not for operations served over graphql-ws.",
+      "avoid": "A complexity estimator that only reads field extensions while most fields declare no complexity and the default is unset.",
+      "prefer": "A @Plugin() provider with fieldExtensionsEstimator plus simpleEstimator and an explicit maximum.",
+      "checklist": [
+        "The plugin is registered as a provider so @Plugin() discovery finds it",
+        "At least one default estimator gives every field a cost",
+        "The maximum is configurable per environment"
+      ],
+      "example": "@Plugin()\nexport class ComplexityPlugin implements ApolloServerPlugin {\n  constructor(private readonly gqlSchemaHost: GraphQLSchemaHost) {}\n\n  async requestDidStart(): Promise<GraphQLRequestListener<BaseContext>> {\n    const maxComplexity = 20;\n    const { schema } = this.gqlSchemaHost;\n\n    return {\n      async didResolveOperation({ request, document }) {\n        const complexity = getComplexity({\n          schema,\n          operationName: request.operationName,\n          query: document,\n          variables: request.variables,\n          estimators: [\n            fieldExtensionsEstimator(),\n            simpleEstimator({ defaultComplexity: 1 }),\n          ],\n        });\n        if (complexity > maxComplexity) {\n          throw new GraphQLError(\n            `Query is too complex: ${complexity}. Maximum allowed complexity: ${maxComplexity}`,\n          );\n        }\n      },\n    };\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/complexity.md",
+      "sources": [
+        "https://docs.nestjs.com/graphql/plugins.md"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-020",
+      "topic": "errors-and-security",
+      "title": "Authorize subscription start-up over WebSocket; subscriptions are refused over HTTP",
+      "appliesTo": "subscriptions['graphql-ws'].onConnect / onSubscribe, @Subscription() handlers",
+      "severity": "must",
+      "when": "An application exposes subscriptions next to its queries and mutations",
+      "guidance": "graphql-js executes a subscription operation handed to it like a query: it calls the resolve function of the root field and never subscribe, which is where Nest runs the guards, interceptors and filters of the handler. The Apollo driver therefore registers a plugin that answers build-request-time subscription operations over HTTP with 400 and the message 'Subscription operations are not supported over HTTP. Use a WebSocket connection instead.' Because the graphql-ws server executes the operations it receives outside Apollo Server (queries and mutations too), its guards do run, but plugin-based checks do not: validate the token in onConnect and refuse unwanted operations in onSubscribe, as the subscription resolver's own resolve side is only reachable for an active subscription.",
+      "avoid": "Relying on an HTTP interceptor or an Apollo Server plugin to protect a subscription field.",
+      "prefer": "onConnect for authentication plus onSubscribe for operation allow-listing, and guards on the handler for per-operation rules.",
+      "checklist": [
+        "onConnect rejects unauthenticated sockets",
+        "onSubscribe rejects operations the socket may not run",
+        "Handlers keep their own guards, since resolve only runs after subscribe"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  subscriptions: {\n    'graphql-ws': {\n      onConnect: (ctx) => authenticate(ctx),\n      onSubscribe: (_ctx, _id, payload) => {\n        const operation = getOperationAST(parse(payload.query ?? ''));\n        if (operation?.operation !== 'subscription') {\n          return new Error('Only subscription operations are accepted');\n        }\n      },\n    },\n  },\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-base.driver.ts#L504-L541",
+      "sources": [
+        "https://docs.nestjs.com/graphql/subscriptions.md",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/interfaces/apollo-driver-config.interface.ts#L30-L48"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-021",
+      "topic": "federation-and-plugins",
+      "title": "Build subgraphs with a federation driver and split gateway from server options in the gateway",
+      "appliesTo": "ApolloFederationDriver/ApolloGatewayDriver (+ Mercurius), autoSchemaFile.federation, gateway/server options",
+      "severity": "must",
+      "when": "One service is a federated subgraph, or the service composes other subgraphs",
+      "guidance": "A subgraph registers GraphQLModule with ApolloFederationDriver (or MercuriusFederationDriver) and builds its schema with buildSubgraphSchema from @apollo/subgraph; in code first, autoSchemaFile: { federation: 2 } makes Nest add the @link directive to the generated schema, and @Directive('@key(fields: \"id\")') on the entity plus a @ResolveReference() method gives the gateway its entity resolver. ApolloGatewayDriver takes { driver, gateway: { supergraphSdl }, server: { ... } }: gateway holds the composition config, while server holds Apollo Server options and omits the schema-shaping options (typeDefs, typePaths, include, resolvers, autoSchemaFile, transformSchema, definitions, schema, subscriptions, buildSchemaOptions, fieldResolverEnhancers, driver). The gateway does not generate a schema of its own and does not forward subscriptions to subgraphs.",
+      "avoid": "Passing autoSchemaFile or resolvers directly to the ApolloGatewayDriver options instead of server, or expecting gateway subscriptions to work.",
+      "prefer": "Subgraph: federation driver + autoSchemaFile { federation: 2 } + @ResolveReference(). Gateway: gateway.supergraphSdl and server options.",
+      "checklist": [
+        "Each subgraph registers a federation driver, never ApolloDriver",
+        "Entity types carry @key and the resolver exposes @ResolveReference",
+        "Gateway configuration separates gateway from server"
+      ],
+      "example": "@Resolver(() => User)\nexport class UsersResolver {\n  constructor(private readonly usersService: UsersService) {}\n\n  @ResolveReference()\n  resolveReference(reference: { __typename: string; id: number }): User {\n    return this.usersService.findById(reference.id);\n  }\n}\n\nGraphQLModule.forRoot<ApolloGatewayDriverConfig>({\n  driver: ApolloGatewayDriver,\n  server: { context: ({ req }) => ({ req }) },\n  gateway: {\n    supergraphSdl: new IntrospectAndCompose({\n      subgraphs: [\n        { name: 'users', url: 'http://user-service/graphql' },\n        { name: 'posts', url: 'http://post-service/graphql' },\n      ],\n    }),\n  },\n}),",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/graphql/federation.md",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/interfaces/apollo-gateway-driver-config.interface.ts#L14-L67",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo-federation.driver.ts#L31-L64"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-022",
+      "topic": "federation-and-plugins",
+      "title": "Keep every @Plugin() provider a singleton",
+      "appliesTo": "@Plugin() classes from @nestjs/apollo, PluginsExplorerService, ApolloDriver plugins",
+      "severity": "must",
+      "when": "Registering an Apollo Server plugin as a Nest provider",
+      "guidance": "ApolloDriver and ApolloFederationDriver extend the plugins option with every provider whose class carries the @Plugin() metadata: PluginsExplorerService scans the modules in options.include and returns the matching instances. Apollo Server receives those instances once, so a plugin whose dependency tree is not static (a request- or transient-scoped provider, or a plugin that depends on a request-scoped provider) throws at startup with the message that the class must be static (singleton). Plugins are also only applied to the HTTP pipeline: the graphql-ws server runs queries and mutations outside Apollo Server, so a plugin-based check is not a boundary for WebSocket clients.",
+      "avoid": "Injecting a request-scoped service into a @Plugin() provider, or moving a plugin into a module outside include and expecting discovery.",
+      "prefer": "Singleton plugin providers declared in a module that the GraphQL endpoint includes.",
+      "checklist": [
+        "The plugin provider is statically scoped",
+        "Its module is reachable through options.include when include is used",
+        "Nothing that must bind WebSocket clients lives only in a plugin"
+      ],
+      "example": "@Plugin()\nexport class LoggingPlugin implements ApolloServerPlugin {\n  async requestDidStart(): Promise<GraphQLRequestListener<any>> {\n    return {\n      async willSendResponse() {\n        // runs for HTTP operations only\n      },\n    };\n  }\n}\n\n@Module({ providers: [LoggingPlugin] })\nexport class CommonModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/services/plugins-explorer.service.ts#L19-L36",
+      "sources": [
+        "https://docs.nestjs.com/graphql/plugins.md",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/drivers/apollo.driver.ts#L26-L54"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-023",
+      "topic": "federation-and-plugins",
+      "title": "Apply directives through transformSchema and the @Directive decorator; directiveResolvers is ignored",
+      "appliesTo": "GqlModuleOptions.directiveResolvers (deprecated), transformSchema, @Directive()",
+      "severity": "must",
+      "when": "A schema directive has to do something at runtime, such as transforming a field value",
+      "guidance": "Setting the directiveResolvers option logs a warning during schema generation: the option is ignored and has had no effect since v9.2.0, so the resolvers passed through it are never called. Directives are applied by transforming the schema: attach the directive to a field, type or handler with @Directive('@upper') (or an array of SDL strings) and pass transformSchema, built with mapSchema plus getDirective from @graphql-tools/utils, to the module options. @Directive validates its SDL eagerly by parsing 'type String ' + sdl and throws DirectiveParsingError ('Directive SDL \"...\" is invalid. Please, pass a valid directive definition.') otherwise, so a directive must include the leading @.",
+      "avoid": "directiveResolvers: { upper: (...) => ... } and @Directive('upper') without the leading @.",
+      "prefer": "transformSchema: (schema) => upperDirectiveTransformer(schema, 'upper') plus @Directive('@upper').",
+      "checklist": [
+        "No directiveResolvers option is configured",
+        "Each @Directive argument is a complete directive SDL starting with @",
+        "transformSchema is registered on the module that owns the schema"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloDriverConfig>({\n  driver: ApolloDriver,\n  autoSchemaFile: true,\n  transformSchema: (schema) => upperDirectiveTransformer(schema, 'upper'),\n}),\n\n@Query(() => String)\n@Directive('@upper')\ntitle(): string {\n  return 'hello';\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.factory.ts#L45-L49",
+      "sources": [
+        "https://docs.nestjs.com/graphql/directives.md",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/directive.decorator.ts#L13-L48"
+      ]
+    },
+    {
+      "id": "NEST-GQL-BP-024",
+      "topic": "federation-and-plugins",
+      "title": "Treat the gateway transformSchema as a schema shaper, not an access-control layer",
+      "appliesTo": "ApolloGatewayDriverConfig.transformSchema, transformAutoSchemaFile, MercuriusGatewayDriver",
+      "severity": "should",
+      "when": "A composed supergraph schema has to be rewritten before it is exposed",
+      "guidance": "In the Apollo gateway, transformSchema runs on the supergraph schema produced by the gateway for the initial composition and again for every schema update the gateway emits; while an update is being transformed, or when the transform fails, the previous transformed schema stays in use. It is not an access-control boundary: operations are validated (and their root type and variable values checked) against the transformed schema, but the gateway still plans and executes them against the composed supergraph, introspection is answered from the untransformed supergraph, and resolvers the transform attaches are never invoked, so authorization belongs in the subgraphs. MercuriusGatewayDriver refuses the option outright because it composes its schema at runtime. On a subgraph, transformAutoSchemaFile: true applies transformSchema to the schema that is printed into autoSchemaFile as well.",
+      "avoid": "Implementing field-level authorization with a gateway directive transformer while the subgraph stays open.",
+      "prefer": "Enforce authorization in the subgraphs and use the gateway transform only for compatibility or documentation shaping.",
+      "checklist": [
+        "Authorization rules live in the subgraphs, not in the gateway transform",
+        "MercuriusGatewayDriver configuration does not set transformSchema",
+        "Subgraphs that print SDL set transformAutoSchemaFile when the transform must appear in the file"
+      ],
+      "example": "GraphQLModule.forRoot<ApolloGatewayDriverConfig>({\n  driver: ApolloGatewayDriver,\n  gateway: {\n    supergraphSdl: new IntrospectAndCompose({\n      subgraphs: [\n        { name: 'users', url: 'http://user-service/graphql' },\n        { name: 'posts', url: 'http://post-service/graphql' },\n      ],\n    }),\n  },\n  // shapes the composed schema for clients; it does not authorize anything\n  transformSchema: (schema) => stripInternalDirectives(schema),\n}),",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/apollo/lib/interfaces/apollo-gateway-driver-config.interface.ts#L45-L66",
+      "sources": [
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/mercurius/lib/drivers/mercurius-gateway.driver.ts#L13-L24",
+        "https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql-schema.builder.ts#L75-L90"
+      ]
     }
   ]
 }

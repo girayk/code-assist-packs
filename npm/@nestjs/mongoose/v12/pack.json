@@ -88,6 +88,96 @@
         "list": true,
         "field": "name"
       }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "MongooseModule.forFeatureAsync"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "array",
+          "allowMissing": true
+        },
+        "rule": {
+          "id": "NEST-MONGOOSE-003",
+          "advisory": true,
+          "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L124",
+          "requirement": "MongooseModule.forFeatureAsync expects an array of async model factory definitions; a nullish or non-array value is rejected by the provider builder before Nest can resolve anything.",
+          "fix": "Pass an array of { name, useFactory, inject?, imports?, collection?, discriminators?, waitForModelInit? } entries, or omit the argument for an empty feature."
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "MongooseModule.forRootAsync"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "NEST-MONGOOSE-004",
+          "advisory": true,
+          "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L105-L111",
+          "requirement": "MongooseModule.forRootAsync expects an options object carrying useFactory, useClass or useExisting; the connection name is read from that object immediately, so a missing, nullish or non-object argument fails before the connection is created.",
+          "fix": "Pass an object such as { useFactory: () => ({ uri }) } with optional imports/inject/connectionName, or { useClass } / { useExisting } for a MongooseOptionsFactory. Use MongooseModule.forRoot(uri) when the connection string is already known."
+        }
+      }
+    },
+    {
+      "kind": "decorator",
+      "names": [
+        "InjectModel"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "targets": [
+        "parameter",
+        "property"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "NEST-MONGOOSE-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L14",
+          "requirement": "InjectModel builds its injection token from the model name it is given (\"<name>Model\" or \"<connection>Connection/<name>Model\"); without a non-empty name the token cannot match any provider that forFeature/forFeatureAsync registers.",
+          "fix": "Pass the registered model name, e.g. @InjectModel(Cat.name) or @InjectModel(Cat.name, 'cats')."
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "names": [
+        "SchemaFactory.createForClass",
+        "DefinitionsFactory.createForClass"
+      ],
+      "feature": "mongooseRegistration",
+      "from": "@nestjs/mongoose",
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonNullish"
+        },
+        "rule": {
+          "id": "NEST-MONGOOSE-006",
+          "advisory": true,
+          "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L18-L23",
+          "requirement": "SchemaFactory.createForClass delegates to DefinitionsFactory.createForClass, which throws when the target class is missing: 'Target class \"undefined\" passed in to the \"DefinitionsFactory#createForClass()\" method is \"undefined\".'",
+          "fix": "Pass the @Schema() decorated class, e.g. SchemaFactory.createForClass(Cat)."
+        }
+      }
     }
   ],
   "features": [
@@ -146,6 +236,590 @@
         "requirement": "Check that the model name is visible to the owning module on the requested Mongoose connection.",
         "fix": "Register the model with MongooseModule.forFeature on the requested connection, or make its model provider visible through a module import."
       }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "NEST-MONGOOSE-BP-001",
+      "topic": "core",
+      "title": "Build the connection options from configuration, never from a hardcoded URI",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "The root module registers the connection with forRoot() or forRootAsync().",
+      "guidance": "forRoot(uri, options) stores the URI in the connection provider's factory and hands it to mongoose.createConnection() when the provider is instantiated, so a URI written in source is a production credential in version control. Use forRootAsync() with the options object: useFactory (plus imports/inject) or useClass/useExisting with a class implementing MongooseOptionsFactory. Read the URI with ConfigService.getOrThrow() so a missing variable fails startup with the config error instead of connecting to the wrong database, and return the connection tuning options (retryAttempts, retryDelay, serverSelectionTimeoutMS, tls/auth options) from the same object so the URI and its credentials can never drift apart. connectionName is not part of MongooseModuleFactoryOptions: it belongs on the async options object, next to useFactory, not in the returned value.",
+      "avoid": "MongooseModule.forRoot('mongodb://user:pass@host/db') committed in AppModule, or a literal fallback URI such as process.env.MONGODB_URI || 'mongodb://localhost/test' in production code.",
+      "prefer": "MongooseModule.forRootAsync({ imports: [ConfigModule], inject: [ConfigService], useFactory: (config: ConfigService) => ({ uri: config.getOrThrow<string>('MONGODB_URI') }) })",
+      "checklist": [
+        "No MongoDB URI literal anywhere in src/, including test-only fallbacks used in production paths.",
+        "The URI and its auth/TLS options are read from the same config object.",
+        "getOrThrow (not get) is used so a missing variable aborts bootstrap.",
+        "connectionName, when needed, is set on the async options and not in the factory result."
+      ],
+      "example": "@Module({\n  imports: [\n    MongooseModule.forRootAsync({\n      imports: [ConfigModule],\n      inject: [ConfigService],\n      useFactory: (config: ConfigService) => ({\n        uri: config.getOrThrow<string>('MONGODB_URI'),\n        retryAttempts: 5,\n        serverSelectionTimeoutMS: 5000,\n      }),\n    }),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L105-L156",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/mongoose-options.interface.ts#L44-L61",
+        "https://docs.nestjs.com/llms-full.txt#configuration"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-002",
+      "topic": "core",
+      "title": "Derive connection and model tokens instead of typing them",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "A custom provider, factory inject array, guard or test double needs the connection or model token.",
+      "guidance": "getConnectionToken(name?) returns the constant 'DatabaseConnection' when the name is omitted, empty or already 'DatabaseConnection', and '<name>Connection' otherwise. getModelToken(model, connectionName?) returns '<model>Model' for the default connection and '<connectionToken>/<model>Model' for a named one, so the same model name registered on two connections yields two different tokens and an omitted name never matches a named connection. @InjectModel(name, connectionName) and @InjectConnection(name) are thin Inject() wrappers over exactly these functions, so any hand-written token string is a copy that can drift; a typo resolves to nothing and surfaces only at bootstrap as an unresolved dependency. Call the functions in custom providers, in useFactory inject arrays, and in test overrides.",
+      "avoid": "{ provide: 'DatabaseConnection', useValue: conn } or @Inject('CatModel') with a literal token string.",
+      "prefer": "inject: [getConnectionToken('cats')], @InjectModel(Cat.name, 'cats'), provide: getModelToken(Cat.name)",
+      "checklist": [
+        "No token string containing 'Model' or 'Connection' is written by hand.",
+        "Custom providers inject getConnectionToken(...)/getModelToken(...) results.",
+        "Test overrides use getModelToken(...) with the same name and connection as the module.",
+        "The connection name passed to getModelToken matches the one passed to forFeature."
+      ],
+      "example": "providers: [\n  CatsService,\n  {\n    provide: getConnectionToken('cats'),\n    useFactory: () => conn,\n  },\n  {\n    provide: CatsRepository,\n    useFactory: (model: Model<Cat>) => new CatsRepository(model),\n    inject: [getModelToken(Cat.name, 'cats')],\n  },\n]",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L23",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.decorators.ts#L7-L14",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.constants.ts#L1-L3",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-003",
+      "topic": "core",
+      "title": "Let Nest close the Mongoose connection in its own shutdown hook",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "The application registers one or more connections and must shut down cleanly.",
+      "guidance": "MongooseCoreModule is a @Global() module that implements onApplicationShutdown(): it resolves the connection token from ModuleRef and awaits connection.close() when something is registered under it. Nest only runs that hook when shutdown hooks actually run (app.enableShutdownHooks() for process signals, app.close() in tests and bootstrap), so wire them up rather than adding a close() call of your own: a second close() in a service's onModuleDestroy races with in-flight queries and with the module's own close. Because the provider token is the connection token, registering two connections under the same name (or two unnamed ones) overrides the provider, and only the surviving connection is tracked for shutdown.",
+      "avoid": "mongoose.disconnect() or connection.close() inside an onModuleDestroy handler that already runs next to the module's shutdown hook.",
+      "prefer": "app.enableShutdownHooks() in main.ts and await app.close() in tests; no manual close() in application code.",
+      "checklist": [
+        "main.ts calls app.enableShutdownHooks() or relies on app.close().",
+        "No service calls connection.close() or mongoose.disconnect().",
+        "Every connection has a unique name when more than one is registered.",
+        "End-to-end tests call await app.close()."
+      ],
+      "example": "async function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  app.enableShutdownHooks();\n  await app.listen(3000);\n}\n\n// in tests\nafterEach(async () => {\n  await app.close();\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L234-L239",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L31-L37",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L94-L102",
+        "https://docs.nestjs.com/llms-full.txt#lifecycle-events"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-004",
+      "topic": "core",
+      "title": "Meet the v12 runtime floor: ESM-only package, Nest 11/12 and Mongoose 7-9",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "Upgrading to @nestjs/mongoose 12 or bundling it into an application.",
+      "guidance": "The published package is type: module with a single exports entry ('.' -> dist/index.js plus dist/index.d.ts) and declares peers @nestjs/common and @nestjs/core ^11.0.0 || ^12.0.0, mongoose ^7.0.0 || ^8.0.0 || ^9.0.0 and rxjs ^7.0.0; the 12.0.x line is developed and tested against mongoose 9 and Nest 12. A CommonJS build that require()s the package, a mongoose pin below 7, or a Nest 10 app cannot satisfy those peers. Import only from the package root - there is no deep-export subpath - and expect the whole public surface there: MongooseModule, InjectModel, InjectConnection, getModelToken, getConnectionToken, Schema, Prop, SchemaFactory, DefinitionsFactory, Virtual, raw, ParseObjectIdPipe, IsObjectIdPipe.",
+      "avoid": "require('@nestjs/mongoose') from a CommonJS bundle, a mongoose@6 lockfile entry, or deep imports such as @nestjs/mongoose/dist/lib/decorators.",
+      "prefer": "\"type\": \"module\" in the app, mongoose ^9, @nestjs/core ^12, and root imports from '@nestjs/mongoose'.",
+      "checklist": [
+        "package.json declares mongoose ^7/^8/^9 and @nestjs/core ^11/^12.",
+        "The build output is ESM (or the bundler transpiles the package).",
+        "Every import comes from '@nestjs/mongoose', with no dist/ subpaths.",
+        "No code depends on internals that are not exported from lib/index.ts."
+      ],
+      "example": "// package.json (application)\n{\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"@nestjs/common\": \"^12.0.0\",\n    \"@nestjs/core\": \"^12.0.0\",\n    \"@nestjs/mongoose\": \"^12.0.2\",\n    \"mongoose\": \"^9.0.0\",\n    \"rxjs\": \"^7.0.0\"\n  }\n}",
+      "exampleLang": "json",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/package.json#L62-L67",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/package.json#L17-L25",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/package.json#L44-L56",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/index.ts#L1-L8",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-005",
+      "topic": "core",
+      "title": "Choose waitForModelInit deliberately instead of letting index builds fail silently",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "Schemas declare unique or otherwise build-critical indexes and the app must not serve traffic before they exist.",
+      "guidance": "By default a model provider resolves as soon as Mongoose compiles the model: Nest never waits for Model.init(), so a unique index that cannot be built over existing duplicates, a conflicting index option or a missing permission is swallowed in the background and the app serves requests anyway. Set waitForModelInit: true in the connection options to make every model provider await Model.init() before resolving, or set it on a single forFeature()/forFeatureAsync() entry where it overrides the connection setting in either direction; a model's discriminators follow the model's setting. A failed build then fails startup with the driver error (for example E11000). Two caveats are built into the provider: the wait is skipped while the connection is not yet open (lazyConnection: true), and with autoIndex: false nothing is built, so there is nothing to wait for.",
+      "avoid": "Relying on the default (off) for a model whose unique index is a correctness guarantee, or setting waitForModelInit: true while autoIndex is disabled and expecting indexes to be built.",
+      "prefer": "waitForModelInit: true on the connection plus a per-model override for models whose indexes are built by a release step.",
+      "checklist": [
+        "Models whose indexes gate correctness set waitForModelInit: true.",
+        "Models whose indexes are built by a release step set autoIndex: false / waitForModelInit: false.",
+        "Startup failure on a duplicate key (E11000) is intended and observed in a test.",
+        "lazyConnection: true deployments do not rely on waitForModelInit."
+      ],
+      "example": "@Module({\n  imports: [\n    MongooseModule.forRoot('mongodb://localhost/nest', { waitForModelInit: true }),\n    MongooseModule.forFeature([\n      { name: Cat.name, schema: CatSchema },\n      { name: Audit.name, schema: AuditSchema, waitForModelInit: false },\n    ]),\n  ],\n})\nexport class AppModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L14-L33",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L101-L110",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/mongoose-options.interface.ts#L16-L29",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/model-init.spec.ts#L119-L133",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-006",
+      "topic": "core",
+      "title": "Register the connection once and let feature modules own their models",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "Several modules need the same or different models.",
+      "guidance": "forRoot()/forRootAsync() return a dynamic module that imports MongooseCoreModule, a @Global() module owning the connection provider under the connection token, so calling it from more than one module creates extra providers under the same token and the documentation warns that unnamed or equally named connections override each other. Call it once in the root module. forFeature()/forFeatureAsync() return a dynamic module whose providers and exports are the model providers of that module only, so a model is visible to the module that registered it and to modules importing it - not to the whole app. Re-importing the same feature is safe and idempotent: the provider returns connection.models[name] when the model already exists, and the async provider turns Mongoose's OverwriteModelError into the existing model.",
+      "avoid": "MongooseModule.forRoot() in every feature module, or injecting a model in a module that neither registered it with forFeature nor imports the module that did.",
+      "prefer": "One forRootAsync() in AppModule; forFeature([{ name: Cat.name, schema: CatSchema }]) in CatsModule; other modules import CatsModule.",
+      "checklist": [
+        "Exactly one forRoot/forRootAsync call in the application (per connection name).",
+        "Each model is registered with forFeature in the module that owns it.",
+        "Consumers import the owning module instead of re-registering the model.",
+        "Exported modules/models are documented, since exports are the public surface."
+      ],
+      "example": "@Module({\n  imports: [MongooseModule.forFeature([{ name: Cat.name, schema: CatSchema }])],\n  providers: [CatsService],\n  exports: [CatsService],\n})\nexport class CatsModule {}\n\n@Module({ imports: [CatsModule], providers: [OrdersService] })\nexport class OrdersModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.module.ts#L18-L45",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L31-L37",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L101-L110",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/feature-reimport.spec.ts#L53-L64",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-007",
+      "topic": "schemas-and-models",
+      "title": "Declare every schema as an @Schema() class plus SchemaFactory.createForClass",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "A feature needs a Mongoose schema and a typed model.",
+      "guidance": "@Schema(options?) only records metadata for the class. SchemaFactory.createForClass(Class) is what builds the mongoose.Schema: it walks the prototype chain collecting @Prop() metadata, converts each entry into a schema definition, constructs new mongoose.Schema(definition, options) with the recorded @Schema() options, and then installs the @Virtual() entries. Only decorated properties exist in the schema, and properties inherited from a parent class are collected too. Type the document with HydratedDocument<T> and the injected dependency as Model<T> so queries, created documents and virtuals are checked. The options passed to @Schema() are forwarded verbatim to mongoose.Schema, e.g. timestamps, discriminatorKey, collection or autoIndex.",
+      "avoid": "A hand-written new mongoose.Schema({...}) next to decorated classes, or Model<any> losing every type.",
+      "prefer": "@Schema() class Cat { @Prop() name: string } export const CatSchema = SchemaFactory.createForClass(Cat); export type CatDocument = HydratedDocument<Cat>;",
+      "checklist": [
+        "Every schema class carries @Schema() with the options it needs.",
+        "The schema constant is created with SchemaFactory.createForClass(Class).",
+        "Document types use HydratedDocument<T> and injected models use Model<T>.",
+        "Schema files live next to the domain module that owns them."
+      ],
+      "example": "import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';\nimport { HydratedDocument } from 'mongoose';\n\nexport type CatDocument = HydratedDocument<Cat>;\n\n@Schema({ timestamps: true })\nexport class Cat {\n  @Prop({ required: true })\n  name: string;\n\n  @Prop()\n  age: number;\n}\n\nexport const CatSchema = SchemaFactory.createForClass(Cat);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/schema.factory.ts#L12-L28",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/decorators/schema.decorator.ts#L15-L22",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/schema.factory.spec.ts#L52-L75",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-008",
+      "topic": "schemas-and-models",
+      "title": "Give @Prop() an explicit type for arrays, subdocuments, unions and refs",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "A decorated property is an array, a nested class, a union/intersection type, Object or a reference to another collection.",
+      "guidance": "@Prop() falls back to the design:type metadata: Array becomes type: [] and any class is used as-is, but Object (or missing metadata) cannot be mapped, and the decorator throws CannotDetermineTypeError at import time with the message 'Cannot determine a type for the \"<Class>.<field>\" field (union/intersection/ambiguous type was used). Make sure your property is decorated with a \"@Prop({ type: TYPE_HERE })\" decorator.' Supply @Prop([String]) for primitive arrays, @Prop({ type: [Child] }) or @Prop([ChildSchema]) for subdocument arrays, and @Prop({ type: mongoose.Schema.Types.ObjectId, ref: () => Owner }) for references. The ref must be an arrow function returning the class: the definition factory calls ref() and rethrows a bare class reference as 'Unsupported syntax: Class constructor \"X\" cannot be invoked without new'.",
+      "avoid": "@Prop() tags: string[] with no element type, @Prop({ ref: Owner }), or @Prop() on a Record<string, any> / union field.",
+      "prefer": "@Prop([String]) tags: string[]; @Prop({ type: [{ type: mongoose.Schema.Types.ObjectId, ref: () => Owner }] }) owners: Owner[];",
+      "checklist": [
+        "Every array property names its element type.",
+        "Every reference uses ref: () => Class with the arrow wrapper.",
+        "Union, object and map properties pass an explicit type or raw().",
+        "No imported class triggers CannotDetermineTypeError at module load."
+      ],
+      "example": "@Schema()\nexport class Cat {\n  @Prop([String])\n  tags: string[];\n\n  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: () => Owner })\n  owner: Owner;\n\n  @Prop({ type: [mongoose.Schema.Types.ObjectId], ref: () => Owner, default: [] })\n  kittens: Owner[];\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/decorators/prop.decorator.ts#L20-L46",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L101-L128",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/errors/cannot-determine-type.error.ts#L1-L6",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/schema-definitions.factory.spec.ts#L198-L211",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-009",
+      "topic": "schemas-and-models",
+      "title": "Use discriminators to keep a polymorphic family in one collection",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "Several document kinds share one collection and a common base schema.",
+      "guidance": "A discriminator family is one collection: the base schema declares the discriminator key (@Schema({ discriminatorKey: 'kind' }), default __t) and each variant is an @Schema() class compiled with SchemaFactory. Register the family through the discriminators field of one forFeature()/forFeatureAsync() entry; the module then publishes a provider per discriminator under getModelToken(variant.name, connectionName) whose factory calls model.discriminator(name, schema, value) on the base model, so @InjectModel(ClickedLinkEvent.name) resolves to the variant model. An already registered discriminator is reused unless the discriminator or base schema sets overwriteModels, the model's waitForModelInit setting also covers its discriminators, and variants share the base collection's indexes.",
+      "avoid": "One @Schema() per event kind in separate collections when queries must span the whole family, or calling model.discriminator() by hand outside the registration.",
+      "prefer": "discriminators: [{ name: ClickedLinkEvent.name, schema: ClickedLinkEventSchema }, { name: SignUpEvent.name, schema: SignUpEventSchema }] on the base entry.",
+      "checklist": [
+        "The base schema sets discriminatorKey and the key property is a required enum of variant names.",
+        "Variants are registered through the discriminators option, not by hand.",
+        "Every variant model is injected with @InjectModel(Variant.name).",
+        "Indexes on the family are designed for the shared collection."
+      ],
+      "example": "@Schema({ discriminatorKey: 'kind' })\nexport class Event {\n  @Prop({ type: String, required: true, enum: [ClickedLinkEvent.name, SignUpEvent.name] })\n  kind: string;\n}\nexport const EventSchema = SchemaFactory.createForClass(Event);\n\nMongooseModule.forFeature([\n  {\n    name: Event.name,\n    schema: EventSchema,\n    discriminators: [\n      { name: ClickedLinkEvent.name, schema: ClickedLinkEventSchema },\n      { name: SignUpEvent.name, schema: SignUpEventSchema },\n    ],\n  },\n])",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L60-L100",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/model-definition.interface.ts#L6-L10",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/discriminator.spec.ts#L17-L44",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/src/event/event.service.ts#L10-L21",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-010",
+      "topic": "schemas-and-models",
+      "title": "Build indexes from a release step, not from every application process",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "Schemas declare indexes (unique, compound, TTL, partial) and the application runs more than one process or replica.",
+      "guidance": "Mongoose builds the indexes a schema declares when it compiles the model, unless autoIndex is off. Building an index reads the whole collection and slows every other request while it runs, so the Nest MongoDB tutorial turns autoIndex off in production (autoIndex: config.get('NODE_ENV', { infer: true }) !== 'production') and builds the indexes once per release from a plain Mongoose script: open the connection with autoIndex: false, then call connection.model(Name, Schema).createIndexes(). createIndexes() only adds what is missing; syncIndexes() also drops indexes the schema no longer declares, including ones added by hand, so choose deliberately. A unique index declared in the schema is the only real uniqueness guarantee - a check in application code cannot replace it, because two requests can both check before either writes.",
+      "avoid": "autoIndex: true in production with no release step, or checking for a duplicate with findOne() before save() and calling that uniqueness.",
+      "prefer": "autoIndex: false in production, a create-indexes release script, and the uniqueness guarantee expressed as a unique index in the schema.",
+      "checklist": [
+        "Production connection options set autoIndex: false (or per schema).",
+        "A release script calls createIndexes() (or syncIndexes() if drops are intended).",
+        "Every uniqueness rule is enforced by a unique index in the schema.",
+        "A duplicate key surfaces as a handling case (E11000 -> 409) in the service."
+      ],
+      "example": "// release step (plain Mongoose, no Nest app)\nconst connection = await createConnection(MONGODB_URI, { autoIndex: false }).asPromise();\ntry {\n  await connection.model(Product.name, ProductSchema).createIndexes();\n} finally {\n  await connection.close();\n}\n\n// AppModule\nMongooseModule.forRootAsync({\n  useFactory: () => ({ uri: MONGODB_URI, autoIndex: process.env.NODE_ENV !== 'production' }),\n})",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb-crud-api",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/model-init.spec.ts#L22-L23",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/model-init.spec.ts#L212-L219",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-011",
+      "topic": "schemas-and-models",
+      "title": "Make list queries index-backed, deterministic and lean",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A list endpoint sorts or filters on schema fields, or a read path returns documents only to serialize them.",
+      "guidance": "Every field a list endpoint sorts or filters on needs an index; an unindexed sort is a collection scan, and the tutorial's indexes exist precisely for its list query. Paginate on a stable tiebreaker - keep the sort key and _id in the cursor condition - because offset pagination skips documents that share the sort value at a page boundary. For updates, keep the fields that make the write conditional in the filter (for example { _id, version }), otherwise concurrent writes silently overwrite each other; the tutorial shows the concurrency test that fails when those fields are dropped. For read-only responses use .select() plus .lean(): a hydrated document carries change tracking, getters and virtuals for nothing, but transforms (toJSON/toObject) only run on documents, so a lean path maps in the DTO layer. Decide deletions explicitly: hard delete, a soft-delete marker filtered by every query, or a TTL index - each changes what a later read must filter.",
+      "avoid": "find().sort({ createdAt: -1 }).skip(n).limit(m) over an unindexed field, or findOneAndUpdate({ _id }, patch) without the fields the write is conditioned on.",
+      "prefer": "A compound index for the sort/filter pair, cursor pagination by _id, and .select('sku name price').lean() for read models.",
+      "checklist": [
+        "Every filter/sort combination used by a list endpoint has a supporting index.",
+        "Pagination uses a stable tiebreaker (sort key plus _id).",
+        "Conditional updates repeat the version/expected fields in the filter.",
+        "Read-only paths use .select()/.lean() and map to a DTO/serializer.",
+        "Deletion strategy (hard, soft-delete flag, TTL) is documented per entity."
+      ],
+      "example": "// read model: index-backed, deterministic, lean\nreturn this.productModel\n  .find({ price: { $gt: cursor.price }, _id: { $gt: cursor.id } })\n  .sort({ price: 1, _id: 1 })\n  .select('sku name price')\n  .limit(20)\n  .lean()\n  .exec();\n\n// conditional write: repeat the fields you depend on\nawait this.productModel.findOneAndUpdate(\n  { _id, version: expectedVersion },\n  { $set: patch, $inc: { version: 1 } },\n  { new: true },\n);",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb-crud-api",
+      "sources": [
+        "https://docs.nestjs.com/llms-full.txt#mongodb",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/src/cats/cats.service.ts#L19-L21"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-012",
+      "topic": "schemas-and-models",
+      "title": "Model embedded documents and raw definitions explicitly",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A document embeds nested objects, arrays of subdocuments or arbitrary maps.",
+      "guidance": "Embed a class schema with @Prop(NameSchema) and an array with @Prop([NameSchema]); the definition factory turns a decorated class into its own nested mongoose.Schema when that class carries @Schema({...}) options, and otherwise inlines the generated definition. For a nested object with no class, wrap the plain definition in raw({...}): it marks the object with an internal flag so @Prop() accepts it instead of throwing CannotDetermineTypeError. DefinitionsFactory.createForClass(Class) returns the generated definition when you need to patch it by hand before building the schema - the docs present it as the escape hatch for shapes decorators cannot express. Subdocuments get their own _id by default; disable it with @Schema({ _id: false }) on the child when the parent already identifies the row, and type subdocument arrays with Types.DocumentArray<T> (or Types.Subdocument<Types.ObjectId> & T) so HydratedDocument stays accurate.",
+      "avoid": "@Prop() on a Record<string, any> field, or subdocument arrays whose child schemas silently gain their own _id in every document.",
+      "prefer": "@Prop(raw({ firstName: { type: String }, lastName: { type: String } })) details: Record<string, unknown>;",
+      "checklist": [
+        "Nested classes are @Schema() classes used as @Prop(NameSchema) / @Prop([NameSchema]).",
+        "Class-less nested objects use raw({...}).",
+        "Child schemas set _id: false when the parent identifies the document.",
+        "HydratedDocument overrides cover DocumentArray/Subdocument properties."
+      ],
+      "example": "@Schema({ _id: false })\nexport class Name {\n  @Prop()\n  firstName: string;\n  @Prop()\n  lastName: string;\n}\nexport const NameSchema = SchemaFactory.createForClass(Name);\n\n@Schema()\nexport class Person {\n  @Prop(NameSchema)\n  name: Name;\n\n  @Prop([NameSchema])\n  aliases: Name[];\n\n  @Prop(raw({ notes: [{ type: String }] }))\n  details: Record<string, unknown>;\n}\nexport const PersonSchema = SchemaFactory.createForClass(Person);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L67-L99",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/utils/raw.util.ts#L3-L10",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/schema.factory.spec.ts#L16-L34",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-013",
+      "topic": "connections-and-transactions",
+      "title": "Name every connection once there are two, and repeat the name everywhere",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "The application talks to two or more MongoDB databases or wants a second isolated connection.",
+      "guidance": "Each forRoot(uri, { connectionName }) / forRootAsync({ connectionName, ... }) call creates its own connection provider under getConnectionToken(name). The documentation makes the name mandatory once there is more than one connection and warns that unnamed or equally named connections override each other. Every consumer must name the same connection: forFeature([...], 'cats'), @InjectModel(Cat.name, 'cats'), @InjectConnection('cats'), or getConnectionToken('cats')/getModelToken(Cat.name, 'cats') in a custom provider. An omitted name means the default connection ('DatabaseConnection') and never matches a named one, so a model registered on 'cats' cannot be injected without the name; connectionName is excluded from MongooseModuleFactoryOptions, so it sits on the async options object, not in the factory's return value.",
+      "avoid": "forFeature([{ name: Cat.name, schema: CatSchema }], 'cats') consumed by @InjectModel(Cat.name), or two unnamed forRoot() calls.",
+      "prefer": "Register the model and inject it with the same connection name: @InjectModel(Cat.name, 'cats') and @InjectConnection('cats').",
+      "checklist": [
+        "Every connection has a unique, non-empty connectionName when more than one is registered.",
+        "Every forFeature/forFeatureAsync call for that model passes the same name.",
+        "Every @InjectModel/@InjectConnection for that database passes the same name.",
+        "Custom providers use getConnectionToken(name)/getModelToken(name, connectionName)."
+      ],
+      "example": "@Module({\n  imports: [\n    MongooseModule.forRoot(process.env.CATS_URI!, { connectionName: 'cats' }),\n    MongooseModule.forRoot(process.env.USERS_URI!, { connectionName: 'users' }),\n    MongooseModule.forFeature([{ name: Cat.name, schema: CatSchema }], 'cats'),\n  ],\n})\nexport class AppModule {}\n\n@Injectable()\nexport class CatsService {\n  constructor(\n    @InjectModel(Cat.name, 'cats') private readonly catModel: Model<Cat>,\n    @InjectConnection('cats') private readonly connection: Connection,\n  ) {}\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L105-L111",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.module.ts#L35-L45",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L23",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/mongoose-options.interface.ts#L52-L61"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-014",
+      "topic": "connections-and-transactions",
+      "title": "Run multi-document writes in a session taken from the injected connection",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "One operation must write to several documents or collections atomically.",
+      "guidance": "Inject the connection with @InjectConnection() - with the connection name for a named connection - and call connection.startSession(), not mongoose.startSession(): the injected connection is the one Nest created and closes, while a session opened from the global default would target a different connection than your models use. Run the work through session.withTransaction(async () => { ... }) so the driver commits, aborts and retries on transient transaction errors, and pass { session } to every read and write inside the callback; a query that omits it executes outside the transaction and is not rolled back. Always await session.endSession() in a finally block. Remember transactions require a replica set / mongos, and that a document created implicitly inside a transaction cannot create its collection there in older server versions.",
+      "avoid": "mongoose.startSession() in a service, or session.startTransaction() followed by writes that forget { session }.",
+      "prefer": "const session = await this.connection.startSession(); try { await session.withTransaction(async () => { ... { session } ... }); } finally { await session.endSession(); }",
+      "checklist": [
+        "The session comes from the injected Connection, with the right connection name.",
+        "Every query inside the transaction passes { session }.",
+        "withTransaction is used so transient errors are retried.",
+        "endSession() runs in a finally block.",
+        "The deployment target is a replica set or mongos."
+      ],
+      "example": "@Injectable()\nexport class OrdersService {\n  constructor(@InjectConnection() private readonly connection: Connection) {}\n\n  async place(order: OrderDto) {\n    const session = await this.connection.startSession();\n    try {\n      await session.withTransaction(async () => {\n        await this.orderModel.create([order], { session });\n        await this.stockModel.updateOne({ sku: order.sku }, { $inc: { reserved: 1 } }, { session });\n      });\n    } finally {\n      await session.endSession();\n    }\n  }\n}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.decorators.ts#L13-L14",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L19-L23"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-015",
+      "topic": "connections-and-transactions",
+      "title": "Reject malformed ObjectIds at the edge with the shipped pipes",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A handler accepts a document id from the request and passes it to a model query.",
+      "guidance": "Mongoose converts a route id to an ObjectId when it builds the query, and when the string is not one it throws a CastError that reaches the client as a 500 - the server looks broken when the request was. ParseObjectIdPipe and IsObjectIdPipe both call Types.ObjectId.isValid(value) and throw BadRequestException('Invalid ObjectId: <value> is not a valid MongoDB ObjectId') for a value that fails; ParseObjectIdPipe returns a Types.ObjectId, IsObjectIdPipe returns the original string after validation. Pick one on the parameter (or validate with the same check in a custom pipe) so a bad id is a 400 before any query runs, and answer 404 for a well-formed id that matches no document. ObjectId.isValid is lenient about 12-character strings, so validate the 24-hex pattern explicitly when the input is untrusted.",
+      "avoid": "Passing req.params.id straight into findById() and mapping the resulting CastError to 500.",
+      "prefer": "@Param('id', ParseObjectIdPipe) id: Types.ObjectId, plus a 404 when the lookup returns null.",
+      "checklist": [
+        "Every :id parameter that reaches a query is validated (pipe or schema).",
+        "A malformed id answers 400, an unknown id answers 404.",
+        "ObjectId construction happens in one place (the pipe or a mapper).",
+        "The 24-hex form is validated when input is untrusted."
+      ],
+      "example": "@Get(':id')\nasync findOne(@Param('id', ParseObjectIdPipe) id: Types.ObjectId) {\n  const cat = await this.catsService.findById(id);\n  if (!cat) {\n    throw new NotFoundException('Cat not found');\n  }\n  return cat;\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/pipes/parse-object-id.pipe.ts#L5-L16",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/pipes/is-object-id.pipe.ts#L5-L16",
+        "https://docs.nestjs.com/llms-full.txt#mongodb-crud-api"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-016",
+      "topic": "connections-and-transactions",
+      "title": "Size retryAttempts, retryDelay and serverSelectionTimeoutMS for the environment",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "The database can be unreachable at boot (rolling deploys, CI, local development).",
+      "guidance": "The connection provider wraps connection creation in defer(...) piped through handleRetry(retryAttempts, retryDelay, verboseRetryLog): defaults are 9 attempts and a 3000 ms delay, every failure logs 'Unable to connect to the database.' (plus the driver message only when verboseRetryLog is on) with the stack trace, the retry is announced as 'Retrying (n)...' only when another attempt follows, and the final error is rethrown - through connectionErrorFactory if supplied - aborting bootstrap. A wrong host therefore costs roughly retryAttempts x retryDelay before the process dies: lower retryAttempts in tests and CI, and pair a raised attempt count with a small retryDelay in production. The module consumes uri, retryAttempts, retryDelay, connectionFactory, connectionErrorFactory, lazyConnection, onConnectionCreate, verboseRetryLog and waitForModelInit; everything else is forwarded to mongoose.createConnection as ConnectOptions, so set serverSelectionTimeoutMS there to make each attempt fail fast.",
+      "avoid": "Leaving the defaults in CI (about 27 seconds per typo in the URI), or raising retryAttempts without setting serverSelectionTimeoutMS.",
+      "prefer": "retryAttempts: 3, retryDelay: 1000, serverSelectionTimeoutMS: 5000 in tests/CI; a longer attempt budget with a short delay in production.",
+      "checklist": [
+        "Connection options set retryAttempts/retryDelay appropriate to the environment.",
+        "serverSelectionTimeoutMS is set so one attempt cannot hang for the 30 s default.",
+        "verboseRetryLog is enabled only when connection errors should be logged in full.",
+        "connectionErrorFactory, if used, returns the error object that should abort bootstrap."
+      ],
+      "example": "MongooseModule.forRootAsync({\n  useFactory: () => ({\n    uri: process.env.MONGODB_URI!,\n    retryAttempts: process.env.NODE_ENV === 'production' ? 9 : 2,\n    retryDelay: process.env.NODE_ENV === 'production' ? 3000 : 500,\n    serverSelectionTimeoutMS: 5000,\n    verboseRetryLog: process.env.NODE_ENV !== 'production',\n  }),\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L29-L33",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L43-L62",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L43-L93",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/handle-retry.spec.ts#L22-L32"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-017",
+      "topic": "connections-and-transactions",
+      "title": "Use onConnectionCreate and connectionFactory for connection-wide hooks and plugins",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "Connection lifecycle events must be observed, or a Mongoose plugin must apply to every schema on a connection.",
+      "guidance": "createMongooseConnection() calls mongoose.createConnection(uri, options) and then invokes onConnectionCreate(connection) before the connection opens, so listeners registered there see connected, open, disconnected, reconnected and disconnecting. With lazyConnection the connection object is returned as is; otherwise the provider awaits connection.asPromise(). connectionFactory(connection, name) then runs on that object and its return value is what the DI token exposes - the place to call connection.plugin(...) once for all models, provided you return the connection. Both callbacks are stripped from the options object handed to mongoose.createConnection. Per-schema hooks and plugins belong on the schema instead, because Mongoose cannot register them after a model is compiled.",
+      "avoid": "connection.on('connected', ...) in a service constructor, which registers late and again for every instance.",
+      "prefer": "onConnectionCreate for listeners and connectionFactory for connection-wide plugins, both returned from the forRootAsync factory.",
+      "checklist": [
+        "Lifecycle listeners are registered in onConnectionCreate, not in services.",
+        "connectionFactory calls connection.plugin(...) and returns the connection.",
+        "Per-schema plugins are registered on the schema (forFeatureAsync), not globally.",
+        "Nothing relies on the connection being open inside onConnectionCreate."
+      ],
+      "example": "MongooseModule.forRootAsync({\n  useFactory: () => ({\n    uri: process.env.MONGODB_URI!,\n    onConnectionCreate: (connection: Connection) => {\n      connection.on('connected', () => logger.log('mongo connected'));\n      connection.on('disconnected', () => logger.warn('mongo disconnected'));\n      return connection;\n    },\n    connectionFactory: (connection: Connection) => {\n      connection.plugin(autopopulate);\n      return connection;\n    },\n  }),\n})",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L215-L232",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L56-L85",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/mongoose-options.interface.ts#L12-L15",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-018",
+      "topic": "hooks-and-plugins",
+      "title": "Register pre/post hooks with forFeatureAsync, before the model is compiled",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "A schema needs pre('save'), post('findOneAndUpdate') or any other Mongoose middleware.",
+      "guidance": "Mongoose middleware lives on the schema, so it must be attached before connection.model(name, schema) compiles the model; the documentation states plainly that calling pre() or post() after compiling a model does not work. forFeatureAsync() is the supported place for it: the model provider's factory injects the connection (and the waitForModelInit flag), awaits your useFactory, receives the schema you return, and only then compiles the model. The factory may be async and may inject dependencies through the entry's imports/inject, which is how a hook reads configuration or a logger. A plain forFeature() entry cannot do this: the schema object is passed straight to connection.model().",
+      "avoid": "CatSchema.pre('save', ...) at module top level or in a service constructor next to forFeature([{ name: Cat.name, schema: CatSchema }]).",
+      "prefer": "forFeatureAsync([{ name: Cat.name, imports: [ConfigModule], inject: [ConfigService], useFactory: (config) => { const schema = CatSchema; schema.pre('save', ...); return schema; } }])",
+      "checklist": [
+        "Every hook is attached inside a forFeatureAsync useFactory that returns the schema.",
+        "The factory returns the same schema instance the hook was attached to.",
+        "Injected dependencies are declared in imports/inject on the factory entry.",
+        "No schema.pre/post call happens after the model provider has resolved."
+      ],
+      "example": "@Module({\n  imports: [\n    MongooseModule.forFeatureAsync([\n      {\n        name: Cat.name,\n        imports: [ConfigModule],\n        inject: [ConfigService],\n        useFactory: (config: ConfigService) => {\n          const schema = CatSchema;\n          schema.pre('save', function () {\n            console.log(`${config.get('APP_NAME')}: saving`);\n          });\n          return schema;\n        },\n      },\n    ]),\n  ],\n})\nexport class CatsModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L148",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.module.ts#L47-L61",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/interfaces/async-model-factory.interface.ts#L7-L18",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-019",
+      "topic": "hooks-and-plugins",
+      "title": "Use function expressions for hooks, getters and refs, and throw to abort a write",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "must",
+      "when": "Writing a Mongoose pre/post hook, a @Virtual() getter/setter or a ref callback.",
+      "guidance": "Mongoose invokes document middleware and virtual getters with this bound to the document or query. An arrow function captures the surrounding lexical this instead, so this.document fields are undefined and the hook either crashes or writes nothing; declare them as function expressions (schema.pre('save', function (next) { ... }) or an async function when no next is needed) and reach injected services through the closure the forFeatureAsync factory already created. To reject an operation, throw inside an async hook or call next(err); the thrown error aborts the write and rejects save()/updateOne() in the caller, where the service can translate it into an HTTP exception. The same binding rule applies to @Virtual({ get, set }) and to ref: () => Class - the definition factory deliberately calls ref() and wraps the TypeError as 'Unsupported syntax: Class constructor ... cannot be invoked without new' when a bare class is supplied.",
+      "avoid": "schema.pre('save', () => { this.updatedAt = new Date(); }) and ref: OwnerClass without the arrow wrapper.",
+      "prefer": "schema.pre('save', async function () { this.updatedAt = new Date(); }); and ref: () => OwnerClass.",
+      "checklist": [
+        "Every hook and virtual getter/setter is a function expression, not an arrow function.",
+        "Rejections throw (or call next(err)) rather than silently returning.",
+        "The caller handles the rejected save()/update() promise.",
+        "ref callbacks are arrow functions returning the class."
+      ],
+      "example": "const schema = CatSchema;\n\nschema.pre('save', async function () {\n  if (!this.name) {\n    throw new BadRequestException('name is required');\n  }\n  this.updatedAt = new Date();\n});\n\n@Virtual({\n  get: function (this: Person) {\n    return `${this.firstName} ${this.lastName}`;\n  },\n})\nfullName: string;",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/decorators/virtual.decorator.ts#L34-L46",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L107-L122",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L148",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-020",
+      "topic": "hooks-and-plugins",
+      "title": "Attach plugins per schema in forFeatureAsync, or once per connection in connectionFactory",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A Mongoose plugin (autopopulate, paginate, soft delete) must apply to one schema or to every model.",
+      "guidance": "Inside a forFeatureAsync factory you own the schema instance, so schema.plugin(myPlugin, options) before returning it applies the plugin to that model only; the provider compiles the returned schema immediately afterwards. To apply one plugin to every model of a connection, call connection.plugin(...) inside connectionFactory, which runs before any model exists - the documentation is explicit that the connection has to be reached before models are created. Neither pattern can run afterwards: Mongoose cannot add middleware to a compiled model. Keep plugin registration in the owner module of the schema or connection, not in a second module that re-imports the same feature, since only the factory that actually compiles the model defines the schema.",
+      "avoid": "CatSchema.plugin(autopopulate) at module top level, which runs at import time and may not be the instance that gets compiled.",
+      "prefer": "schema.plugin(plugin) inside the forFeatureAsync factory for one model; connection.plugin(plugin) inside connectionFactory for all models.",
+      "checklist": [
+        "Per-schema plugins are applied inside a forFeatureAsync factory that returns the schema.",
+        "Connection-wide plugins are applied in connectionFactory and the connection is returned.",
+        "Plugin registration exists in exactly one module per schema/connection.",
+        "Plugin options come from configuration, not hardcoded.",
+        "Model compiles after the plugin is attached (observed in a test)."
+      ],
+      "example": "@Module({\n  imports: [\n    MongooseModule.forFeatureAsync([\n      {\n        name: Cat.name,\n        useFactory: () => {\n          const schema = CatSchema;\n          schema.plugin(autopopulate);\n          return schema;\n        },\n      },\n    ]),\n  ],\n})\nexport class CatsModule {}",
+      "exampleLang": "ts",
+      "source": "https://docs.nestjs.com/llms-full.txt#mongodb",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L148",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L56-L58",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L215-L232"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-021",
+      "topic": "hooks-and-plugins",
+      "title": "Expose derived values as @Virtual() instead of stored columns",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A response needs a value computed from stored fields, or a populate-style virtual.",
+      "guidance": "@Virtual({ get, set, options, subPath }) records virtual metadata; SchemaFactory.createForClass() then installs it on the schema through VirtualsFactory, after the schema definition is built, and virtuals are inherited from parent classes. A virtual is never persisted, so a fullName derived from firstName and lastName cannot drift from the stored fields the way a copied column does. Use options for a populate-style virtual (ref, localField, foreignField) and subPath to name a nested path. Virtuals only exist on hydrated documents: they appear in toJSON/toObject output when the schema (or the toJSON options) enables virtuals, and a .lean() read path has none, so keep the mapping in the DTO/serializer layer there.",
+      "avoid": "A stored fullName column maintained in every write path, or expecting a virtual on a .lean() result.",
+      "prefer": "@Virtual({ get: function (this: Person) { return `${this.firstName} ${this.lastName}`; } }) fullName: string;",
+      "checklist": [
+        "Derived values are virtuals, not stored columns.",
+        "Getters/setters are function expressions that use this.",
+        "toJSON/toObject options enable virtuals if the API exposes them.",
+        "Lean read paths map the derived value in the DTO layer."
+      ],
+      "example": "@Schema()\nexport class Person {\n  @Prop()\n  firstName: string;\n\n  @Prop()\n  lastName: string;\n\n  @Virtual({\n    get: function (this: Person) {\n      return `${this.firstName} ${this.lastName}`;\n    },\n  })\n  fullName: string;\n}\nexport const PersonSchema = SchemaFactory.createForClass(Person);\n// schema.set('toJSON', { virtuals: true }) in @Schema({ toJSON: { virtuals: true } })",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/decorators/virtual.decorator.ts#L34-L46",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/schema.factory.ts#L20-L27",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/schema.factory.spec.ts#L77-L94",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-022",
+      "topic": "hooks-and-plugins",
+      "title": "Know what re-importing the same feature does to your schema",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "More than one module registers the same model name, or a shared library ships a forFeature definition.",
+      "guidance": "Model providers are idempotent about compilation. A forFeature() provider resolves connection.models[name] when the model already exists and only calls connection.model(name, schema, collection) otherwise. A forFeatureAsync() provider compiles inside a try/catch and turns Mongoose's OverwriteModelError into connection.models[name]. Discriminators are handled the same way: an existing discriminator is returned unless the discriminator or base schema sets overwriteModels. Re-importing a feature is therefore safe and does not throw, but only the factory that actually compiled the model defines its schema - a hook or plugin added in another import's factory may never be attached, and a forFeature() entry that passes a different schema object for the same name is silently ignored.",
+      "avoid": "Two modules attaching different pre('save') hooks to the same model name and expecting both to run.",
+      "prefer": "One owner module registers schema, hooks and plugins; other modules import the owner module or re-import the identical feature definition.",
+      "checklist": [
+        "One module owns each model name and its hooks/plugins.",
+        "Other modules import the owner module instead of redefining the schema.",
+        "Different collection names use different model names.",
+        "overwriteModels is set only where replacing the model is intended."
+      ],
+      "example": "// owner module\n@Module({\n  imports: [\n    MongooseModule.forFeatureAsync([\n      { name: Event.name, useFactory: () => { EventSchema.pre('save', hook); return EventSchema; } },\n    ]),\n  ],\n  exports: [MongooseModule],\n})\nexport class EventsModule {}\n\n// consumer\n@Module({ imports: [EventsModule], providers: [EventsService] })\nexport class ReportsModule {}",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L39-L76",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L101-L110",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/tests/e2e/feature-reimport.spec.ts#L53-L100",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
+    },
+    {
+      "id": "NEST-MONGOOSE-BP-023",
+      "topic": "hooks-and-plugins",
+      "title": "Override models in tests with the derived token, and close the module afterwards",
+      "appliesTo": "@nestjs/mongoose 12.0.x on NestJS 11/12 with Mongoose 7-9",
+      "severity": "should",
+      "when": "A unit or integration test instantiates a service that injects a model or connection.",
+      "guidance": "getModelToken(name, connectionName?) and getConnectionToken(name?) are plain string functions, so a test can provide a fake model or connection under exactly the token the real module would use: { provide: getModelToken(Cat.name), useValue: mockModel } with useValue, useClass or useFactory. That is the documented way to avoid a database in unit tests, and it is also why hand-written token strings in production code are a hazard - a typo makes the override miss silently. Assert on the model methods your code calls (find, create, save) rather than on Mongoose internals, and derive every token. End-to-end tests that do connect must close the testing module (await app.close()) so the module's shutdown hook closes the connection instead of leaking it.",
+      "avoid": "{ provide: 'CatModel', useValue: mock } with a literal token, or an e2e test that never closes its module.",
+      "prefer": "{ provide: getModelToken(Cat.name), useValue: { find: vi.fn(), create: vi.fn() } } and await app.close() in afterEach.",
+      "checklist": [
+        "Test doubles are registered under getModelToken(...)/getConnectionToken(...).",
+        "The connection name in the token matches the production registration.",
+        "Tests assert on the mocked model methods, not on Mongoose internals.",
+        "Every test that boots a module closes it."
+      ],
+      "example": "const moduleRef = await Test.createTestingModule({\n  providers: [\n    CatsService,\n    {\n      provide: getModelToken(Cat.name),\n      useValue: { find: vi.fn().mockResolvedValue([]), create: vi.fn() },\n    },\n  ],\n}).compile();\n\nconst service = moduleRef.get(CatsService);\nawait expect(service.findAll()).resolves.toEqual([]);",
+      "exampleLang": "ts",
+      "source": "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L14",
+      "sources": [
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L19-L23",
+        "https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L234-L239",
+        "https://docs.nestjs.com/llms-full.txt#testing",
+        "https://docs.nestjs.com/llms-full.txt#mongodb"
+      ]
     }
   ]
 }

@@ -30,6 +30,739 @@
           "fix": "Pass the client returned by openapi-fetch createClient() as the first argument."
         }
       }
+    },
+    {
+      "feature": "useQueryArguments",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useQuery"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-002",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L223-L224",
+          "requirement": "useQuery() takes the HTTP method as its first positional argument; the wrapper reads it from the call arguments, uppercases it to pick the fetch-client method and keeps the literal in the query key.",
+          "fix": "Call $api.useQuery(\"get\", \"/pets\", init?, options?, queryClient?) with the method string first; method and path are both required positionally."
+        }
+      }
+    },
+    {
+      "feature": "useSuspenseQueryArguments",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useSuspenseQuery"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-003",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L225-L226",
+          "requirement": "useSuspenseQuery() takes the HTTP method as its first positional argument before the schema path, exactly like useQuery().",
+          "fix": "Call $api.useSuspenseQuery(\"get\", \"/pets\", init?, options?, queryClient?); the lowercase method string comes first."
+        }
+      }
+    },
+    {
+      "feature": "useInfiniteQueryArguments",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useInfiniteQuery"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-004",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L227-L229",
+          "requirement": "useInfiniteQuery() takes the HTTP method as its first positional argument; the wrapper builds the query key from that literal and passes it as [method, path, init].",
+          "fix": "Call $api.useInfiniteQuery(\"get\", \"/posts\", init, { initialPageParam, getNextPageParam }, queryClient?) with the method string first."
+        }
+      }
+    },
+    {
+      "feature": "useMutationArguments",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useMutation"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-005",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L259-L260",
+          "requirement": "useMutation() takes the HTTP method as its first positional argument and builds mutationKey [method, path] from it.",
+          "fix": "Call $api.useMutation(\"post\", \"/pets\", options?, queryClient?) with the lowercase method string first."
+        }
+      }
+    },
+    {
+      "feature": "queryOptionsArguments",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "queryOptions"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-006",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219",
+          "requirement": "queryOptions() takes the HTTP method as its first positional argument; it becomes the first element of the generated queryKey [method, path, init?].",
+          "fix": "Call $api.queryOptions(\"get\", \"/pets\", init?, options?) with the method string first, then the schema path."
+        }
+      }
+    },
+    {
+      "feature": "useInfiniteQueryOptionsArgument",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useInfiniteQuery"
+      ],
+      "argumentContract": {
+        "argument": 3,
+        "test": {
+          "kind": "plainObject"
+        },
+        "rule": {
+          "id": "OPENAPI-RQ-007",
+          "advisory": true,
+          "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L228-L228",
+          "requirement": "useInfiniteQuery() destructures its 4th argument (the infinite-query options object) unconditionally, so a call with only (method, path, init) throws a TypeError before TanStack Query ever runs.",
+          "fix": "Always pass the options object as argument 4: $api.useInfiniteQuery(\"get\", \"/posts\", init, { initialPageParam, getNextPageParam, pageParamName? })."
+        }
+      }
+    },
+    {
+      "feature": "queryOptionsPassthroughKeys",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "queryOptions"
+      ],
+      "checks": [
+        {
+          "argument": 3,
+          "fields": [
+            "queryKey",
+            "queryFn"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "OPENAPI-RQ-008",
+            "advisory": true,
+            "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219",
+            "requirement": "queryOptions() spreads the trailing options object last, so a queryKey or queryFn inside it silently replaces the generated key/fetcher and breaks the [method, path, init] key contract the fetcher destructures.",
+            "fix": "Drop queryKey/queryFn from the options argument; to change the returned options, spread the result: { ...$api.queryOptions(...), select }."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "useMutationPassthroughKeys",
+      "kind": "instance",
+      "from": "openapi-react-query",
+      "names": [
+        "createClient",
+        "default"
+      ],
+      "members": [
+        "useMutation"
+      ],
+      "checks": [
+        {
+          "argument": 2,
+          "fields": [
+            "mutationKey",
+            "mutationFn"
+          ],
+          "expect": "absent",
+          "rule": {
+            "id": "OPENAPI-RQ-009",
+            "advisory": true,
+            "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L259-L276",
+            "requirement": "useMutation() spreads its options object after the generated mutationKey/mutationFn, so mutationFn or mutationKey in that object silently replaces the wrapper's fetcher and key.",
+            "fix": "Keep mutationFn/mutationKey out of the options argument; the wrapper owns them and sets mutationKey to [method, path]."
+          }
+        }
+      ]
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "OPENAPI-RQ-BP-001",
+      "topic": "core",
+      "title": "Create the typed $api wrapper once at module scope and import it",
+      "appliesTo": "React apps using openapi-react-query 0.5.x",
+      "severity": "must",
+      "when": "Wiring openapi-react-query into an app, a query module, or a server prefetch helper",
+      "guidance": "createClient(fetchClient) only closes over the fetch client and returns five members (queryOptions, useQuery, useSuspenseQuery, useInfiniteQuery, useMutation) whose queryFn/mutationFn read that client. Build the fetch client and the wrapper once in a module (for example src/api.ts) and import the same $api from components, hooks and server prefetch helpers. Calling createClient() inside a render body allocates a new wrapper and new fetcher closures on every render, and code outside the component tree (prefetching, loaders, tests) cannot share it. Keep baseUrl, headers and middleware on the openapi-fetch client, not on the wrapper.",
+      "avoid": "const $api = createClient(createFetchClient({ baseUrl })) inside a component render body",
+      "prefer": "export const $api = createClient(fetchClient) in src/api.ts, imported everywhere else",
+      "checklist": [
+        "One module creates the openapi-fetch client and calls createClient(fetchClient) once",
+        "Components, hooks, loaders and prefetchers import that $api instead of rebuilding it",
+        "baseUrl, headers and middleware stay on the openapi-fetch client"
+      ],
+      "example": "// src/api.ts\nimport createFetchClient from \"openapi-fetch\";\nimport createClient from \"openapi-react-query\";\nimport type { paths } from \"./my-openapi-3-schema\";\n\nconst fetchClient = createFetchClient<paths>({ baseUrl: \"https://myapi.dev/v1/\" });\nexport const $api = createClient(fetchClient);\n\n// src/components/pet.tsx - reuses the module-level wrapper\nimport { $api } from \"../api\";\nexport function Pet({ id }: { id: number }) {\n  const { data, error, isPending } = $api.useQuery(\"get\", \"/pets/{petId}\", {\n    params: { path: { petId: id } },\n  });\n  if (isPending) return \"Loading...\";\n  if (error) return `An error occurred: ${error.message}`;\n  return data.name;\n}",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L191-L193",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L221-L277",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L71-L78"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-002",
+      "topic": "core",
+      "title": "Pass the HTTP method and schema path as literal arguments",
+      "appliesTo": "Every $api.useQuery/useSuspenseQuery/useInfiniteQuery/useMutation/queryOptions call",
+      "severity": "must",
+      "when": "Calling any member of the client returned by createClient()",
+      "guidance": "Every member is generic over Method and Path and resolves both the request shape and the response types from the literal arguments: Method extends HttpMethod and Path extends PathsWithMethod<Paths, Method>. A value widened to string collapses PathsWithMethod to never, so data and error lose their schema types and the call stops compiling or needs casts. The same literals become the cache key ([method, path] or [method, path, init]), so a method or path assembled by concatenation also breaks invalidation and prefetching that assume the literal endpoint.",
+      "avoid": "const [method, path] = endpoint.split(' '); $api.useQuery(method, path as any)",
+      "prefer": "$api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } })",
+      "checklist": [
+        "Method comes from the schema's HttpMethod union, never a plain string variable",
+        "Path is written literally, with template parameters supplied through init.params.path",
+        "No string concatenation or endpoint lookup table widens the literals"
+      ],
+      "example": "// Good: literals drive both the typing and the cache key.\nconst { data } = $api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } });\n\n// Bad: method/path are plain strings, so PathsWithMethod<paths, string> is never.\nfunction useEndpoint(method: string, path: string) {\n  return $api.useQuery(method as any, path as any);\n}",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/query-options",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L82-L102",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L81-L92",
+        "https://openapi-ts.dev/openapi-react-query/use-query"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-003",
+      "topic": "core",
+      "title": "Generate the openapi-typescript paths type before instantiating the wrapper",
+      "appliesTo": "Project setup and schema regeneration",
+      "severity": "should",
+      "when": "Setting up a project, or after the OpenAPI document changes",
+      "guidance": "The wrapper is only as precise as the Paths generic it is created with. Run openapi-typescript against the OpenAPI document, commit the generated .d.ts, and pass that type to createFetchClient<paths>({ baseUrl }) so createClient inherits it (the generics are inferred from the fetch client when omitted). Regenerate as part of the build so new endpoints and error responses appear in the hooks. The docs also recommend enabling noUncheckedIndexedAccess in tsconfig so additionalProperties dictionaries are typed T | undefined instead of Record<string, T>, which hides missing-key bugs in responses.",
+      "avoid": "createFetchClient() with no schema type, or hand-written interfaces copied from the spec",
+      "prefer": "npx openapi-typescript ./api.yaml -o ./src/lib/api/v1.d.ts, then createFetchClient<paths>({ baseUrl })",
+      "checklist": [
+        "The paths type is imported from the openapi-typescript output, not hand-written",
+        "createFetchClient<paths>() is typed before createClient(fetchClient) wraps it",
+        "noUncheckedIndexedAccess is enabled for safer dictionary access"
+      ],
+      "example": "npx openapi-typescript ./path/to/api/v1.yaml -o ./src/lib/api/v1.d.ts",
+      "exampleLang": "bash",
+      "source": "https://openapi-ts.dev/openapi-react-query/",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/README.md#L22-L26",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/advanced.md#L109-L113",
+        "https://openapi-ts.dev/advanced"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-004",
+      "topic": "core",
+      "title": "Keep openapi-fetch init in its own argument and TanStack Query options after it",
+      "appliesTo": "useQuery, useSuspenseQuery, useInfiniteQuery, queryOptions",
+      "severity": "should",
+      "when": "Adding enabled, select, staleTime, retry, initialData or an explicit queryClient to a call",
+      "guidance": "The members take (method, path, init?, options?, queryClient?). The init argument is the openapi-fetch request init (params, body, headers) and it is embedded in the query key, while the next argument is the TanStack Query options object the wrapper forwards untouched to useQuery/useSuspenseQuery. TanStack options placed in the init slot end up in the request and in the cache key; params or body placed in the options slot never reach the request. When the endpoint needs no params, pass undefined for init and then the options object.",
+      "avoid": "$api.useQuery(\"get\", \"/pets\", { enabled: false }) - enabled lands in init and in the cache key",
+      "prefer": "$api.useQuery(\"get\", \"/pets\", undefined, { enabled: false })",
+      "checklist": [
+        "init ({ params, body, headers }) is argument 3 and TanStack options are argument 4",
+        "queryClient, when passed explicitly, is the last positional argument",
+        "No TanStack-only option (enabled, select, staleTime, retry) sits inside init"
+      ],
+      "example": "const { data } = $api.useQuery(\n  \"get\",\n  \"/pets/{petId}\",\n  { params: { path: { petId } } },                       // init -> request + query key\n  { enabled: Boolean(petId), select: (p) => p.name },    // TanStack Query options\n);",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L223-L226",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L212-L212",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L514-L528"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-005",
+      "topic": "core",
+      "title": "Do not hide the hooks behind an untyped generic API wrapper",
+      "appliesTo": "Shared data-access helpers built on top of $api",
+      "severity": "avoid",
+      "when": "Building a useApi()/fetchJson() style helper that forwards to $api",
+      "guidance": "A generic helper that accepts method: string and path: string erases the Method and Path generics that make the wrapper useful: callers get widened data/error types or reach for `as any`, the exact casts the library exists to remove. Reuse instead comes from queryOptions() for a shared typed definition, or from small custom hooks that call $api with literal method and path. When a component really needs the payload type of an endpoint, derive it with MethodResponse<typeof $api, Method, Path> instead of re-declaring the shape.",
+      "avoid": "function useApi(method: string, path: string, init?: any) { return $api.useQuery(method as any, path as any, init); }",
+      "prefer": "function usePet(id: number) { return $api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } }); }",
+      "checklist": [
+        "No helper accepts method: string / path: string and casts them into the wrapper",
+        "Shared definitions use $api.queryOptions(...) or typed per-endpoint hooks",
+        "Cross-component payload types use MethodResponse<typeof $api, ...>"
+      ],
+      "example": "import type { MethodResponse } from \"openapi-react-query\";\n\ntype Pet = MethodResponse<typeof $api, \"get\", \"/pets/{petId}\">;\n\nexport function usePet(id: number) {\n  return $api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } });\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L178-L188",
+      "sources": [
+        "https://openapi-ts.dev/openapi-react-query/query-options",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/CHANGELOG.md#L91-L91"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-006",
+      "topic": "queries-and-suspense",
+      "title": "Use queryOptions() as the reusable, typed query definition",
+      "appliesTo": "Queries shared across components, prefetching, and TanStack APIs the wrapper does not expose",
+      "severity": "should",
+      "when": "One endpoint+params combination is needed in more than one place",
+      "guidance": "queryOptions(method, path, init?, options?) returns a plain, fully typed query options object: queryKey, queryFn and any extra options you pass. Because it is a plain object it works with useQuery, useQueries, usePrefetchQuery and QueryClient.fetchQuery/prefetchQuery - the docs call it the way to use a query API openapi-react-query does not support directly, and the changelog describes it as the building block for useQueries/fetchQueries/prefetchQueries. useQuery and useSuspenseQuery are themselves built on queryOptions, so sharing the definition keeps the cache key identical between component, prefetch and invalidation.",
+      "avoid": "Re-typing the same endpoint's key and fetcher by hand in three different components",
+      "prefer": "const petOptions = (petId: number) => $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId } } });",
+      "checklist": [
+        "One queryOptions(...) definition per endpoint plus params combination",
+        "Components pass it to useQuery/useQueries; server code passes it to fetchQuery/prefetchQuery",
+        "Extra TanStack options are layered over it instead of editing the key"
+      ],
+      "example": "import { useQueries } from \"@tanstack/react-query\";\n\nexport const usePetsById = (ids: number[]) =>\n  useQueries({\n    queries: ids.map((petId) =>\n      $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId } } }),\n    ),\n  });",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/query-options",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L94-L124",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/CHANGELOG.md#L171-L171"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-007",
+      "topic": "queries-and-suspense",
+      "title": "Never hand-write a query key for a wrapped endpoint",
+      "appliesTo": "useQuery, useSuspenseQuery, useQueryClient helpers and queryOptions() overrides",
+      "severity": "must",
+      "when": "Passing a queryKey yourself, or layering options on top of queryOptions()",
+      "guidance": "The wrapper's queryFn destructures [method, path, init] from the key it is given and looks up client[method.toUpperCase()] before calling fn(path, { signal, ...init }). A key of any other shape makes the fetcher read undefined and throw, and a key that does not match the generated one creates a second cache entry for the same request. The generated key is [method, path] when init is undefined and [method, path, init] otherwise. To adjust options, spread the object returned by queryOptions() and add fields; queryKey and queryFn are deliberately omitted from its options type.",
+      "avoid": "useQuery({ queryKey: ['pets', id], queryFn: () => fetch(...) }) alongside $api.useQuery for the same endpoint",
+      "prefer": "useQuery({ ...$api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } }), select })",
+      "checklist": [
+        "Keys are read from queryOptions(...).queryKey, never typed out by hand",
+        "Invalidation, prefetch and hydration reuse the same method/path literals",
+        "No queryKey or queryFn field inside the options passed to queryOptions()"
+      ],
+      "example": "// The same key the hooks generate, with an extra TanStack option layered on top.\nconst { data } = useQuery({\n  ...$api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId } } }),\n  staleTime: 10_000,\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L194-L200",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L212-L212",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L235-L243",
+        "https://openapi-ts.dev/openapi-react-query/query-options"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-008",
+      "topic": "queries-and-suspense",
+      "title": "Reserve useSuspenseQuery for data the screen cannot render without",
+      "appliesTo": "Choosing between useQuery and useSuspenseQuery",
+      "severity": "must",
+      "when": "Deciding how a component loads its data",
+      "guidance": "useSuspenseQuery returns UseSuspenseQueryResult, whose data is non-undefined, so the component renders as if the payload were already loaded - the hook suspends while fetching and throws when the request fails. That is only correct for data the UI genuinely requires. For anything optional, deferred, or fetched on user action, use useQuery and render the loading and error state; gating with enabled keeps the hook mounted without firing the request.",
+      "avoid": "useSuspenseQuery for a badge, tooltip or counts panel that can render without the payload",
+      "prefer": "useQuery with isPending/error branches for optional data; useSuspenseQuery only for the primary record",
+      "checklist": [
+        "Suspense queries only fetch data the rendered subtree always needs",
+        "Optional or conditional fetches use useQuery, optionally with enabled",
+        "Components using useSuspenseQuery never null-check data"
+      ],
+      "example": "// Required: the page is meaningless without it.\nconst { data } = $api.useSuspenseQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } });\n\n// Optional: a panel that may load later.\nconst panel = $api.useQuery(\n  \"get\",\n  \"/pets/{petId}/history\",\n  { params: { path: { petId } } },\n  { enabled: open },\n);",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-suspense-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L146-L152",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L225-L226"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-009",
+      "topic": "queries-and-suspense",
+      "title": "Put an error boundary above every useSuspenseQuery consumer",
+      "appliesTo": "Components calling useSuspenseQuery",
+      "severity": "must",
+      "when": "Rendering a subtree that uses useSuspenseQuery",
+      "guidance": "The wrapper rethrows the openapi-fetch error inside queryFn, and useSuspenseQuery hands that rejection to React, so a failed request propagates to the nearest error boundary instead of returning an error field. Without a boundary the whole route falls to the framework default error screen. Wrap the suspense subtree in a boundary whose fallback renders the typed error (error.message in the upstream docs example) and keep a Suspense fallback for the loading state. useQuery consumers do not need this, because they read error from the result.",
+      "avoid": "<Suspense fallback={<Spinner />}><Pets /></Suspense> with no error boundary around it",
+      "prefer": "<ErrorBoundary fallbackRender={({ error }) => ...}><Suspense fallback={...}><Pets /></Suspense></ErrorBoundary>",
+      "checklist": [
+        "An error boundary wraps every Suspense / suspense-query subtree",
+        "The fallback renders the typed error (for example error.message)",
+        "A Suspense fallback is provided, or a parent route boundary handles it"
+      ],
+      "example": "<ErrorBoundary fallbackRender={({ error }) => `Error: ${error.message}`}>\n  <Suspense fallback={<Spinner />}>\n    <Pets />\n  </Suspense>\n</ErrorBoundary>",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-suspense-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L201-L203",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L556-L586"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-010",
+      "topic": "queries-and-suspense",
+      "title": "Gate optional queries with enabled instead of calling hooks conditionally",
+      "appliesTo": "useQuery, useSuspenseQuery, useInfiniteQuery",
+      "severity": "should",
+      "when": "A query should only fire once an id, filter or permission is available",
+      "guidance": "Hooks must run in the same order on every render, so a query cannot be wrapped in an if. Pass { enabled: condition } in the TanStack options argument and keep the method/path literals at the call site; the cache entry stays defined but idle until the condition turns true. The upstream suite uses exactly this form ({ enabled: false, initialData }) to assert that caller options reach TanStack. Prefer enabled over passing a fabricated empty id, which would request /pets/undefined.",
+      "avoid": "if (petId) { const { data } = $api.useQuery(...); }",
+      "prefer": "$api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } }, { enabled: Boolean(petId) })",
+      "checklist": [
+        "Hook calls stay unconditional; conditions live in options.enabled",
+        "Params are not faked (undefined, 0, empty string) just to skip a request",
+        "enabled is passed in argument 4, never inside init"
+      ],
+      "example": "const { data, isPending } = $api.useQuery(\n  \"get\",\n  \"/pets/{petId}\",\n  { params: { path: { petId } } },\n  { enabled: filters.open && petId > 0 },\n);",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L96-L102",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L514-L528"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-011",
+      "topic": "queries-and-suspense",
+      "title": "Use select to shape data and leave the cached payload untouched",
+      "appliesTo": "useQuery, useSuspenseQuery, queryOptions, useInfiniteQuery",
+      "severity": "should",
+      "when": "A component needs a subset or a derived value of a typed response",
+      "guidance": "select runs on the cached result and its return type becomes the hook's data type: the wrapper infers data from Options['select'] for useQuery, useSuspenseQuery, queryOptions and useInfiniteQuery, where select receives InfiniteData<...> so page arrays can be reversed or flattened. Keeping the transformation in select means the cache still holds the original schema payload, so other components, setQueryData and invalidation keep working against the real shape and there is no duplicated state to keep in sync.",
+      "avoid": "Copying query data into useState to compute a derived list in an effect",
+      "prefer": "$api.useQuery(\"get\", \"/pets\", init, { select: (res) => res.items.map((p) => p.name) })",
+      "checklist": [
+        "Derived shapes come from select rather than mirrored component state",
+        "Cached entries stay the raw schema payload",
+        "select return types are left to inference so data is typed from the projection"
+      ],
+      "example": "const { data: names } = $api.useQuery(\"get\", \"/pets\", undefined, {\n  select: (response) => response.items.map((pet) => pet.name),\n});\n\n// useInfiniteQuery receives InfiniteData, e.g. to render newest page first:\nconst reversed = $api.useInfiniteQuery(\"get\", \"/posts\", init, {\n  initialPageParam: 0,\n  getNextPageParam: (last) => last.nextPage,\n  select: (data) => ({ ...data, pages: [...data.pages].reverse() }),\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L29-L29",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L45-L53",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L405-L436",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L996-L1077",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/CHANGELOG.md#L100-L100"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-012",
+      "topic": "queries-and-suspense",
+      "title": "Configure infinite queries with explicit page params and cursor name",
+      "appliesTo": "useInfiniteQuery",
+      "severity": "should",
+      "when": "Paginating a list endpoint",
+      "guidance": "useInfiniteQuery(method, path, init, options, queryClient?) requires both the init object and the infinite-query options object as positional arguments; the implementation destructures options immediately, so the 4th argument is not optional at runtime. It removes pageParamName from the options (default \"cursor\"), injects it into the request's query params as pages advance - merged with whatever init.params.query already contains, starting from pageParam 0 - and forwards the rest of the options to TanStack. Always pass initialPageParam and getNextPageParam, and set pageParamName when the API's pagination parameter is named differently (limit, page, follow_cursor).",
+      "avoid": "useInfiniteQuery(\"get\", \"/posts\", init) with the options object omitted",
+      "prefer": "useInfiniteQuery(\"get\", \"/posts\", { params: { query: { limit: 10 } } }, { initialPageParam: 0, getNextPageParam: (last) => last.nextPage })",
+      "checklist": [
+        "Both init and options are passed as arguments 3 and 4",
+        "initialPageParam and getNextPageParam are set explicitly",
+        "pageParamName matches the API's pagination query parameter when it is not cursor"
+      ],
+      "example": "const { data, fetchNextPage, hasNextPage } = $api.useInfiniteQuery(\n  \"get\",\n  \"/posts\",\n  { params: { query: { limit: 10 } } },   // merged with the injected cursor param\n  {\n    initialPageParam: 0,\n    getNextPageParam: (lastPage) => lastPage.nextPage,\n    pageParamName: \"cursor\",              // default; override for page/limit params\n  },\n);",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-infinite-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L227-L246",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L911-L995",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L1078-L1163"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-013",
+      "topic": "queries-and-suspense",
+      "title": "Test wrapper hooks with a fresh QueryClient per test",
+      "appliesTo": "Unit and component tests that render $api hooks",
+      "severity": "should",
+      "when": "Writing tests for components that call $api.useQuery or $api.useMutation",
+      "guidance": "The upstream suite builds a dedicated QueryClient, disables retries through defaultOptions.queries.retry, renders hooks inside a QueryClientProvider wrapper, and clears the cache with queryClient.removeQueries() in afterEach so no entry leaks between tests. Retries are on by default in TanStack Query, so leaving them enabled turns a single mocked 500 into repeated requests and delays assertions on error states. Each member also accepts an explicit queryClient as its last positional argument, which is the escape hatch when one call must use a different client than the provider.",
+      "avoid": "Sharing one module-level QueryClient across tests, or asserting a mocked failure with retries enabled",
+      "prefer": "new QueryClient({ defaultOptions: { queries: { retry: false } } }) per test, wrapped in QueryClientProvider, cleared in afterEach",
+      "checklist": [
+        "A new QueryClient is created per test (or by a per-test helper)",
+        "retry is disabled for assertions on error states",
+        "The cache is cleared between tests via queryClient.removeQueries()"
+      ],
+      "example": "const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });\nconst wrapper = ({ children }: { children: ReactNode }) => (\n  <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>\n);\nrenderHook(() => $api.useQuery(\"get\", \"/pets\"), { wrapper });\nafterEach(() => queryClient.removeQueries());",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L40-L50",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L63-L66",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L479-L512"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-014",
+      "topic": "mutations-and-invalidation",
+      "title": "Invalidate the exact endpoints a mutation touched in onSuccess",
+      "appliesTo": "useMutation onSuccess handlers",
+      "severity": "must",
+      "when": "A successful mutation makes cached queries stale",
+      "guidance": "Cache keys come from the call site: queryKey is [method, path] or [method, path, init] and mutationKey is [method, path]. The wrapper keeps the method literal in the key exactly as written and only uppercases it when dispatching the fetch, so an invalidation must use the same lowercase method and path literals as the queries that created the entry. Invalidate the affected prefixes from onSuccess: queryClient.invalidateQueries({ queryKey: [\"get\", \"/pets\"] }) matches every /pets query, including those that carry params, because TanStack matches key prefixes by default.",
+      "avoid": "queryClient.invalidateQueries() with no key after every mutation, or invalidating with an upper-case method",
+      "prefer": "onSuccess: () => queryClient.invalidateQueries({ queryKey: [\"get\", \"/pets\"] })",
+      "checklist": [
+        "onSuccess invalidates the keys of the queries that the mutation affects",
+        "Method casing in the key matches the literal used by the queries (lowercase)",
+        "Keys reuse the same method/path literals, not concatenated strings"
+      ],
+      "example": "const { mutate } = $api.useMutation(\"post\", \"/pets\", {\n  onSuccess: () => {\n    // matches [\"get\", \"/pets\"] and [\"get\", \"/pets\", init] cache entries\n    queryClient.invalidateQueries({ queryKey: [\"get\", \"/pets\"] });\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-mutation",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L262-L262",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L212-L212",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L198-L200"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-015",
+      "topic": "mutations-and-invalidation",
+      "title": "Prefer targeted invalidation or setQueryData over clearing the whole cache",
+      "appliesTo": "useMutation onSuccess handlers and manual cache updates",
+      "severity": "avoid",
+      "when": "Deciding how a mutation should refresh the UI",
+      "guidance": "Every cache entry is keyed per endpoint, so a blanket queryClient.invalidateQueries() refetches every mounted query and puts unrelated screens back into loading state; the per-endpoint keys exist so refreshes can be precise. When the mutation response already contains the updated record, seed the affected entry with setQueryData using a key read from queryOptions(...).queryKey, then invalidate only the list or detail prefixes that changed. Reserve a keyless invalidation for genuine global resets such as logout.",
+      "avoid": "onSuccess: () => queryClient.invalidateQueries() in every mutation, or setQueryData with a hand-built key",
+      "prefer": "invalidate the one or two affected prefixes, or setQueryData on the generated queryKey",
+      "checklist": [
+        "No keyless invalidateQueries() except for genuine global resets",
+        "setQueryData targets a key taken from queryOptions(...).queryKey",
+        "Both the detail and list prefixes that changed are refreshed"
+      ],
+      "example": "const mutatePet = $api.useMutation(\"patch\", \"/pets/{petId}\", {\n  onSuccess: (pet) => {\n    const detail = $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId: pet.id } } });\n    queryClient.setQueryData(detail.queryKey, pet);\n    queryClient.invalidateQueries({ queryKey: [\"get\", \"/pets\"] });\n  },\n});",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L262-L262",
+      "sources": [
+        "https://openapi-ts.dev/openapi-react-query/use-mutation",
+        "https://openapi-ts.dev/openapi-react-query/query-options",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-016",
+      "topic": "mutations-and-invalidation",
+      "title": "Pass mutation variables as the openapi-fetch init object",
+      "appliesTo": "useMutation mutate()/mutateAsync() calls",
+      "severity": "should",
+      "when": "Calling a POST, PUT, PATCH or DELETE mutation",
+      "guidance": "The wrapper's mutationFn forwards its variables straight to client[method](path, init), and the variables type is the endpoint's init (MaybeOptionalInit). The request body, path params, query params and headers therefore travel together in one object: mutate({ body: { name: \"Rex\" } }), or mutate({ params: { path: { petId } }, body }). Path template placeholders are never interpolated by hand; they are filled from params.path, exactly as with the query hooks.",
+      "avoid": "mutate({ petId: 1, name: \"Rex\" }) - neither params.path nor body reaches the request",
+      "prefer": "mutate({ params: { path: { petId } }, body: { name: \"Rex\" } })",
+      "checklist": [
+        "mutate() receives the fetch init: { body, params: { path, query }, headers }",
+        "Path placeholders come from params.path, not string interpolation",
+        "method and path stay literal at the useMutation call site"
+      ],
+      "example": "const { mutate, isPending } = $api.useMutation(\"patch\", \"/pets/{petId}\");\nmutate({ params: { path: { petId: 7 } }, body: { name: \"Rex\" } });",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-mutation",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L263-L272",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L161-L165",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L649-L673"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-017",
+      "topic": "mutations-and-invalidation",
+      "title": "Handle mutation failures through error state or a rejected mutateAsync",
+      "appliesTo": "useMutation result handling",
+      "severity": "should",
+      "when": "A mutation can fail with a validation error, 4xx/5xx or network failure",
+      "guidance": "The wrapper throws the openapi-fetch error inside mutationFn, so with mutate() the failure lands in the hook's typed error field and in onError, while mutateAsync() returns a promise that rejects with the same error - the upstream suite asserts both paths (the error-state test and the rejects.toThrow() test). Pick one style per call site: read error/isError for fire-and-forget buttons, or await mutateAsync inside try/catch when the next step depends on the result. Never leave a mutateAsync promise unhandled, and do not blindly retry non-idempotent mutations.",
+      "avoid": "void mutateAsync(vars) without a catch, or reading error without checking isError",
+      "prefer": "await mutateAsync(vars) inside try/catch, or render {isError && error.message} with mutate()",
+      "checklist": [
+        "mutateAsync calls are awaited and wrapped in try/catch or .catch()",
+        "mutate() consumers render error/isError, not only isPending",
+        "onError/onSettled callbacks use the typed error from the schema"
+      ],
+      "example": "const { mutateAsync, isError, error } = $api.useMutation(\"post\", \"/pets\");\ntry {\n  await mutateAsync({ body: { name: \"Rex\" } });\n} catch (err) {\n  // err is the typed error response body\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L267-L269",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L675-L699",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L843-L860"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-018",
+      "topic": "ssr-and-error-typing",
+      "title": "Prefetch on the server with queryClient.prefetchQuery($api.queryOptions(...))",
+      "appliesTo": "Server rendering, route loaders and hydration boundaries",
+      "severity": "must",
+      "when": "Data must be present on the first server render and reused by the client",
+      "guidance": "queryOptions() returns a plain { queryKey, queryFn, ...options } object, so it works outside React: on the server call queryClient.prefetchQuery (or fetchQuery) with the same options a client component uses, then pass TanStack's dehydrated cache to its HydrationBoundary. Both sides must derive the identical key - same method/path literals and the same init - which is why both should import the same $api and the same queryOptions helper. The fetcher runs through the openapi-fetch client, so the server needs an absolute baseUrl; the wrapper itself has no server-only code path.",
+      "avoid": "A separate server-side key or fetcher that drifts from the client's queryOptions call",
+      "prefer": "await queryClient.prefetchQuery(petOptions(id)) with petOptions = (petId) => $api.queryOptions(...)",
+      "checklist": [
+        "Server prefetch and client render share one queryOptions definition",
+        "The openapi-fetch client used on the server has an absolute baseUrl",
+        "Hydration uses TanStack's own dehydrate/HydrationBoundary on the prefetched QueryClient"
+      ],
+      "example": "// server\nconst queryClient = new QueryClient();\nawait queryClient.prefetchQuery(\n  $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } }),\n);\n// dehydrate(queryClient) is handed to <HydrationBoundary>; the client component\n// renders the same queryOptions so the key matches and no refetch is needed.",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/query-options",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/CHANGELOG.md#L171-L171",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L94-L124"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-019",
+      "topic": "ssr-and-error-typing",
+      "title": "Render the query's data/error/isLoading state and handle empty bodies",
+      "appliesTo": "useQuery and useSuspenseQuery result rendering",
+      "severity": "must",
+      "when": "Rendering a wrapped query in a component",
+      "guidance": "The wrapper resolves data only when openapi-fetch reports no error, so a component must branch on the TanStack state instead of assuming a payload. For a 204 response, or a success with Content-Length: 0, the fetcher resolves data ?? null - data is null, not undefined - and the upstream tests assert data null and error null for both cases. Render a loading branch (isPending/isLoading), an error branch, and treat null as no content. A 200 response with a declared non-zero Content-Length and an empty body surfaces as an Error rather than data.",
+      "avoid": "return <div>{data.name}</div> with no loading or error branch, or data!.name",
+      "prefer": "if (isPending) return loading; if (error) return message; if (!data) return empty; return data.name",
+      "checklist": [
+        "Loading, error and success branches are all rendered",
+        "Empty success responses (204, Content-Length: 0) are treated as null data",
+        "No non-null assertions on data"
+      ],
+      "example": "const { data, error, isPending } = $api.useQuery(\"get\", \"/pets/{petId}\", {\n  params: { path: { petId } },\n});\nif (isPending) return \"Loading...\";\nif (error) return `An error occurred: ${error.message}`;\nif (!data) return \"Not found\";   // 204 / zero Content-Length resolves null\nreturn data.name;",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L204-L206",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L343-L366",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L368-L388",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L318-L341"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-020",
+      "topic": "ssr-and-error-typing",
+      "title": "Type errors from the spec's declared error responses and narrow before reading",
+      "appliesTo": "useQuery, useSuspenseQuery, useInfiniteQuery and useMutation error handling",
+      "severity": "must",
+      "when": "Rendering, logging or mapping an API error from a wrapped hook",
+      "guidance": "Each hook derives its error type from the schema: Response['error'] of FetchResponse<Paths[Path][Method], Init, Media> is passed as the error generic of UseQueryResult, UseSuspenseQueryResult, UseInfiniteQueryResult and UseMutationResult. The wrapper throws the openapi-fetch error object, so error.message and any documented error fields (code, ...) are typed per endpoint without casting. Always narrow first (isError, or a truthy check) because error is null on success, and never annotate it as any - that discards the per-endpoint error union that justifies using the wrapper.",
+      "avoid": "if (error) console.log((error as any).message), or a try/catch around useQuery",
+      "prefer": "const { error, isError } = $api.useQuery(...); if (isError) return error.message;",
+      "checklist": [
+        "Error handling reads the hook's error field (or catches mutateAsync)",
+        "Error types come from inference; no as-any casts on errors",
+        "error is null-checked or narrowed with isError before reading properties"
+      ],
+      "example": "const { error, isError } = $api.useQuery(\"get\", \"/pets/{petId}\", {\n  params: { path: { petId } },\n});\nif (isError) {\n  // error is the union of this endpoint's documented error response bodies\n  return `Request failed: ${error.message}`;\n}",
+      "exampleLang": "ts",
+      "source": "https://openapi-ts.dev/openapi-react-query/use-query",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L86-L102",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L272-L294",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L390-L403"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-021",
+      "topic": "ssr-and-error-typing",
+      "title": "Set retry, staleTime and other defaults once on the QueryClient",
+      "appliesTo": "App-wide TanStack Query defaults",
+      "severity": "should",
+      "when": "Standardising caching and retry behaviour across the app",
+      "guidance": "The wrapper forwards TanStack Query options untouched - the caller's options object is spread last into the returned query options, into useInfiniteQuery's options and into useMutation's options - so per-call options always win over QueryClient defaults. Put shared policy (retry, staleTime, refetchOnWindowFocus) in new QueryClient({ defaultOptions }) once and keep only genuine per-query overrides at the call site. The upstream suite disables retries exactly this way (defaultOptions.queries.retry = false) so a mocked failure settles immediately.",
+      "avoid": "Repeating { retry: false } or { staleTime: 60_000 } on every $api.useQuery call",
+      "prefer": "new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } })",
+      "checklist": [
+        "retry/staleTime defaults live in the QueryClient, not in each call",
+        "Per-call options are reserved for values that genuinely differ",
+        "Tests disable retries through the same defaultOptions switch"
+      ],
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: { queries: { retry: false, staleTime: 60_000 } },\n});\n// a per-call override still wins, because the caller's options are spread last\n$api.useQuery(\"get\", \"/pets\", undefined, { staleTime: 0 });",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L40-L46",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L218-L218",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L254-L254",
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L273-L273"
+      ]
+    },
+    {
+      "id": "OPENAPI-RQ-BP-022",
+      "topic": "ssr-and-error-typing",
+      "title": "Keep the QueryClient request-scoped on the server",
+      "appliesTo": "Server rendering and server-side prefetching",
+      "severity": "must",
+      "when": "Prefetching or rendering on a shared server runtime with more than one user",
+      "guidance": "createClient(fetchClient) holds no request state: it is a closure over the fetch client that returns the five members, so the wrapper object itself is safe to share. The cache is not - the QueryClient stores every response it fetches. A module-level QueryClient in a server process is shared across requests and users, so one request can read another user's cached data, and per-user credentials belong on a per-request fetch client anyway. Create a QueryClient (and, when auth differs per user, a fetch client) per request, prefetch into it, dehydrate, and let it be collected.",
+      "avoid": "const queryClient = new QueryClient() at module scope in a server entry point",
+      "prefer": "A per-request QueryClient created inside the handler or loader, prefetched with $api.queryOptions(...) and dehydrated",
+      "checklist": [
+        "No module-level QueryClient on the server",
+        "Per-user auth headers live on a per-request openapi-fetch client",
+        "Only the dehydrated state crosses to the browser"
+      ],
+      "example": "// per request, never module scope\nconst queryClient = new QueryClient();\nconst $api = createClient(createFetchClient<paths>({ baseUrl, headers: { authorization } }));\nawait queryClient.prefetchQuery($api.queryOptions(\"get\", \"/me\"));\nconst state = dehydrate(queryClient);",
+      "exampleLang": "ts",
+      "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L191-L193",
+      "sources": [
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L221-L277",
+        "https://openapi-ts.dev/openapi-react-query/query-options"
+      ]
     }
   ]
 }

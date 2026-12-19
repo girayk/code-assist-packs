@@ -1,0 +1,1023 @@
+{
+  "format": 1,
+  "type": "library",
+  "name": "date-fns",
+  "dependency": "date-fns",
+  "version": "4.4.0",
+  "requires": {},
+  "evidence": [
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/package.json#L15-L26",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L281-L285",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L369-L373",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/_lib/protectedTokens/index.ts#L1-L27",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L512-L518",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L418-L452",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/eachDayOfInterval/index.ts#L60-L89",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/interval/index.ts#L50-L71",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intervalToDuration/index.ts#L37-L42",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isMatch/index.ts#L304-L310",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/unicodeTokens.md#L1-L47",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L1-L8",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L56-L94",
+    "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112"
+  ],
+  "selectors": [
+    {
+      "feature": "removedEsmSubpath",
+      "kind": "import",
+      "from": "date-fns/esm",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-001",
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/package.json#L15-L26",
+        "test": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L281-L285",
+        "requirement": "date-fns 4.4.0 publishes a flat exports map with no './esm' subpath (the v2 esm layout was replaced in v3), so 'date-fns/esm' cannot be resolved: Node fails with ERR_PACKAGE_PATH_NOT_EXPORTED and bundlers fail the build.",
+        "fix": "Import from 'date-fns' or a flat subpath such as 'date-fns/format' and delete the '/esm' segment from every deep import."
+      }
+    },
+    {
+      "feature": "removedEsmFpSubpath",
+      "kind": "import",
+      "from": "date-fns/esm/fp",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-002",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L281-L285",
+        "requirement": "The v2 FP subpath 'date-fns/esm/fp' is not in the 4.4.0 exports map; the curried variants are exposed only at 'date-fns/fp' and 'date-fns/fp/<fn>'.",
+        "fix": "Import FP variants from 'date-fns/fp' (e.g. import { addDays } from 'date-fns/fp')."
+      }
+    },
+    {
+      "feature": "nonexistentTzSubpath",
+      "kind": "import",
+      "from": "date-fns/tz",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-003",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L1-L8",
+        "requirement": "date-fns 4.4.0 has no 'date-fns/tz' subpath. Time-zone support ships in the separate '@date-fns/tz' package (tz, TZDate, TZDateMini); the package exports map only lists the flat function subpaths.",
+        "fix": "Install @date-fns/tz and import { tz, TZDate } from '@date-fns/tz'."
+      }
+    },
+    {
+      "feature": "nonexistentUtcSubpath",
+      "kind": "import",
+      "from": "date-fns/utc",
+      "names": [
+        "*"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-004",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/utc/README.md#L1-L10",
+        "requirement": "date-fns 4.4.0 has no 'date-fns/utc' subpath. UTCDate and UTCDateMini ship in the separate '@date-fns/utc' package.",
+        "fix": "Install @date-fns/utc and import { UTCDate } from '@date-fns/utc'."
+      }
+    },
+    {
+      "feature": "removedDistanceHelpers",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "distanceInWords",
+        "distanceInWordsStrict",
+        "distanceInWordsToNow"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-005",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L1422-L1426",
+        "requirement": "distanceInWords, distanceInWordsStrict and distanceInWordsToNow were renamed in v2 to formatDistance, formatDistanceStrict and formatDistanceToNow (with swapped argument order). 4.4.0 exports only the format* names, so the old imports are undefined at runtime.",
+        "fix": "Call formatDistance(laterDate, earlierDate, options), formatDistanceStrict(...) or formatDistanceToNow(date, options)."
+      }
+    },
+    {
+      "feature": "removedIntervalHelpers",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "areRangesOverlapping",
+        "eachDay",
+        "getOverlappingDaysInRanges",
+        "isWithinRange"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-006",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L1355-L1359",
+        "requirement": "The pre-v2 range helpers were renamed to areIntervalsOverlapping, eachDayOfInterval, getOverlappingDaysInIntervals and isWithinInterval, and now take an { start, end } interval object instead of two date arguments. The old names are not exported by 4.4.0.",
+        "fix": "Use the *Interval function and pass an { start, end } object (build it with interval(start, end))."
+      }
+    },
+    {
+      "feature": "removedIsoWeekYearHelpers",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "addISOYears",
+        "subISOYears",
+        "setISOYear",
+        "lastDayOfISOYear"
+      ],
+      "prohibit": {
+        "id": "DATEFNS-007",
+        "advisory": true,
+        "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L1339-L1342",
+        "requirement": "'ISO year' helpers were renamed to 'ISO week year' helpers in v2: addISOWeekYears, subISOWeekYears, setISOWeekYear, lastDayOfISOWeekYear. The old names are absent from the 4.4.0 exports.",
+        "fix": "Rename the call to the matching *ISOWeekYear helper."
+      }
+    },
+    {
+      "feature": "formatFormatStringArgument",
+      "kind": "call",
+      "from": [
+        "date-fns",
+        "date-fns/format"
+      ],
+      "names": [
+        "format"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "DATEFNS-008",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376",
+          "requirement": "format(date, formatStr, options) expands formatStr immediately (formatStr.match(longFormattingTokensRegExp) then .map). A missing, null or empty format string throws a TypeError before any Date is read; the second argument has been required since v2.",
+          "fix": "Pass a non-empty Unicode-token pattern, e.g. format(date, 'yyyy-MM-dd')."
+        }
+      }
+    },
+    {
+      "feature": "parseIsoDateStringArgument",
+      "kind": "call",
+      "from": [
+        "date-fns",
+        "date-fns/parseISO"
+      ],
+      "names": [
+        "parseISO"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "DATEFNS-009",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59",
+          "test": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L124-L126",
+          "requirement": "parseISO(dateStr, options) hands its first argument straight to splitDateString(), which calls dateStr.split(). A missing or non-string value throws a TypeError; an empty string has no date part and returns Invalid Date.",
+          "fix": "Pass the ISO 8601 string from the payload and validate the result with isValid()."
+        }
+      }
+    },
+    {
+      "feature": "addDaysAmountArgument",
+      "kind": "call",
+      "from": [
+        "date-fns",
+        "date-fns/addDays"
+      ],
+      "names": [
+        "addDays"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "number"
+        },
+        "rule": {
+          "id": "DATEFNS-010",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/addDays/index.ts#L53-L68",
+          "requirement": "addDays(date, amount, options) returns an Invalid Date as soon as isNaN(amount) is true, so a missing or non-numeric amount silently produces Invalid Date. Since v3 the functions no longer check the number of arguments.",
+          "fix": "Pass a numeric amount, e.g. addDays(date, 7), derived from validated input."
+        }
+      }
+    },
+    {
+      "feature": "parseReferenceDateArgument",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "parse"
+      ],
+      "argumentContract": {
+        "argument": 2,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "DATEFNS-011",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389",
+          "test": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L512-L518",
+          "requirement": "parse(dateStr, formatStr, referenceDate, options) starts from referenceDate and overrides only the tokens present in formatStr. With no reference date, toDate(referenceDate) is Invalid Date, so parse returns Invalid Date for every input.",
+          "fix": "Always pass the anchor date, e.g. parse(value, 'yyyy-MM-dd', new Date())."
+        }
+      }
+    },
+    {
+      "feature": "eachDayOfIntervalBounds",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "eachDayOfInterval"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "start",
+            "end"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "DATEFNS-012",
+            "advisory": true,
+            "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/eachDayOfInterval/index.ts#L60-L89",
+            "requirement": "eachDayOfInterval({ start, end }, options) destructures interval.start and interval.end through normalizeInterval(). An object without both bounds normalizes to Invalid Date and the loop never runs, so a missing bound silently yields [] instead of an error.",
+            "fix": "Build the bounds with interval(start, end) or pass { start, end } with both values."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "intervalToDurationBounds",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "intervalToDuration"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "start",
+            "end"
+          ],
+          "expect": "present",
+          "rule": {
+            "id": "DATEFNS-013",
+            "advisory": true,
+            "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intervalToDuration/index.ts#L37-L42",
+            "requirement": "intervalToDuration({ start, end }, options) reads interval.start and interval.end via normalizeInterval(). A missing bound makes every differenceIn* step operate on Invalid Date, so the returned Duration is empty or wrong rather than throwing.",
+            "fix": "Pass { start, end }, ideally produced by interval(start, end)."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "intervalEndArgument",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "interval"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "DATEFNS-014",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/interval/index.ts#L50-L71",
+          "test": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/interval/test.ts#L22-L44",
+          "requirement": "interval(start, end, options) throws TypeError('End date is invalid') when the second argument normalizes to an invalid date, including when it is omitted. Use it instead of hand-written { start, end } objects so bad bounds fail at the call site.",
+          "fix": "Pass both bounds: interval(start, end) or interval(start, end, { assertPositive: true })."
+        }
+      }
+    },
+    {
+      "feature": "formatDistanceToNowDateArgument",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "formatDistanceToNow"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "present"
+        },
+        "rule": {
+          "id": "DATEFNS-015",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112",
+          "test": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistanceToNow/test.ts#L183-L185",
+          "requirement": "formatDistanceToNow(date, options) delegates to formatDistance(date, constructNow(date), options). Without a date the comparison is NaN and formatDistance throws RangeError('Invalid time value').",
+          "fix": "Pass the date to compare, e.g. formatDistanceToNow(createdAt, { addSuffix: true })."
+        }
+      }
+    },
+    {
+      "feature": "isMatchFormatStringArgument",
+      "kind": "call",
+      "from": "date-fns",
+      "names": [
+        "isMatch"
+      ],
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "nonEmptyString"
+        },
+        "rule": {
+          "id": "DATEFNS-016",
+          "advisory": true,
+          "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isMatch/index.ts#L304-L310",
+          "requirement": "isMatch(dateStr, formatStr, options) is isValid(parse(dateStr, formatStr, new Date(), options)). With an absent or empty pattern parse returns Invalid Date (or the reference date), so the call silently answers false/true instead of failing.",
+          "fix": "Always pass the pattern, e.g. isMatch('2024-01-01', 'yyyy-MM-dd')."
+        }
+      }
+    }
+  ],
+  "bestPractices": [
+    {
+      "id": "DATEFNS-BP-001",
+      "topic": "core",
+      "title": "Treat every date-fns call as pure: use the returned Date, never mutate inputs",
+      "appliesTo": "All date-fns v4 helpers",
+      "severity": "must",
+      "when": "Calling any date-fns function that takes a date and returns a date",
+      "guidance": "Every date-fns function returns a new Date instance and leaves its arguments untouched, so the return value is the result. Calling Date.prototype.setHours/setDate on a value you also pass around keeps the bug and defeats memoization. Because the functions are pure, one value can safely be passed to several helpers, cached and shared between requests; keep the same discipline in your own wrappers so a date received from a caller is never mutated in place.",
+      "avoid": "Ignoring the return value, or calling setHours/setDate/setMonth on a Date that is also passed to date-fns.",
+      "prefer": "const start = startOfDay(date); const next = addDays(start, 1); - always assign the returned Date.",
+      "checklist": [
+        "Never call setHours/setDate/setMonth on a value shared with other code.",
+        "Assign the result of every date-fns call.",
+        "Keep date-fns helpers free of side effects so they stay composable."
+      ],
+      "example": "import { addDays, startOfDay } from \"date-fns\";\n\nconst input = new Date();\nconst start = startOfDay(input); // new Date\nconst next = addDays(start, 1); // new Date\n\n// input is untouched and still holds the original instant\nconst iso = start.toISOString();",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/README.md#L16-L22"
+    },
+    {
+      "id": "DATEFNS-BP-002",
+      "topic": "core",
+      "title": "Guard untrusted dates with isValid before formatting or arithmetic",
+      "appliesTo": "Boundaries: HTTP, DB rows, JSON payloads, user input",
+      "severity": "must",
+      "when": "A date arrives as a string, number or unknown value from outside the module",
+      "guidance": "date-fns reports a non-date as Invalid Date rather than throwing everywhere. format, lightFormat, formatISO, formatISO9075, formatRFC3339, formatRFC7231, formatRelative, formatDistance and intlFormat throw RangeError('Invalid time value'), while differenceIn*, isSameDay and the startOf*/endOf* helpers silently return NaN, false or Invalid Date. Normalize at the boundary and decide once - reject, default or surface an error - instead of discovering Invalid Date deep inside a formatter.",
+      "avoid": "format(new Date(payload.date), 'yyyy-MM-dd') without checking that the constructed date is valid.",
+      "prefer": "const d = toDate(payload.date); if (!isValid(d)) throw new InputError('date'); return format(d, 'yyyy-MM-dd');",
+      "checklist": [
+        "Validate every incoming date with isValid().",
+        "Remember isValid(null) and isValid(undefined) return false, not an error.",
+        "Pick the failure policy once, at the boundary."
+      ],
+      "example": "import { format, isValid, toDate } from \"date-fns\";\n\nexport function renderDate(value: unknown) {\n  const date = toDate(value as string | number | Date);\n  if (!isValid(date)) return null;\n  return format(date, \"yyyy-MM-dd\");\n}",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isValid/index.ts#L35-L37",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L369-L373",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatISO/index.ts#L44-L56"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-003",
+      "topic": "core",
+      "title": "Pass interval objects of the shape { start, end } and build them with interval()",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Calling eachDayOfInterval, eachWeekOfInterval, intervalToDuration, areIntervalsOverlapping, isWithinInterval or clamp",
+      "guidance": "Every interval helper reads interval.start and interval.end. interval(start, end) normalizes both values and validates them, throwing TypeError('Start date is invalid'), TypeError('End date is invalid') and - with assertPositive: true - TypeError('End date must be after start date'). Since v3 a reversed interval is not an error (it is a negative interval) and an invalid bound makes the result silently empty, so validate at construction time.",
+      "avoid": "Passing { from, to }, positional bounds, or a partially built object to an interval helper.",
+      "prefer": "eachDayOfInterval(interval(startOfDay(from), endOfDay(to)))",
+      "checklist": [
+        "Use interval() for dynamic bounds.",
+        "Assert ordering yourself or pass { assertPositive: true }.",
+        "Never hand an interval a bound that may be Invalid Date."
+      ],
+      "example": "import { eachDayOfInterval, interval, startOfDay, endOfDay } from \"date-fns\";\n\nconst range = interval(startOfDay(from), endOfDay(to), { assertPositive: true });\nconst days = eachDayOfInterval(range);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/interval/index.ts#L50-L71",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/eachDayOfInterval/index.ts#L60-L89",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L295-L295"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-004",
+      "topic": "core",
+      "title": "Let DateArg normalization handle Date, TZDate, UTCDate, numbers and strings",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Dates cross a boundary (HTTP JSON, database, queue) and may arrive as timestamps or ISO strings",
+      "guidance": "In v4 every argument is a DateArg: a Date, a Date extension (TZDate, UTCDate) or a primitive (number timestamp, string). toDate/constructFrom normalize the value, and the result inherits the type of the context (options.in) or of the first object argument; an interval resolves start first, then end. Normalize once at the boundary and keep one type inside a module rather than sprinkling +new Date(x) casts, which silently change the result type when extensions are in play.",
+      "avoid": "Manual +new Date(x) casts before every call, or assuming the result is always a plain Date.",
+      "prefer": "const createdAt = toDate(row.created_at); // single normalization point",
+      "checklist": [
+        "Normalize once with toDate() at the boundary.",
+        "Do not assume a plain Date when TZDate/UTCDate values are in play.",
+        "Remember numbers are milliseconds since the epoch."
+      ],
+      "example": "import { toDate, isAfter } from \"date-fns\";\nimport { TZDate } from \"@date-fns/tz\";\n\nconst a = toDate(\"2024-09-12T00:00:00Z\"); // Date\nconst b = new TZDate(2024, 8, 12, \"Asia/Singapore\"); // TZDate\nisAfter(a, b); // both normalized",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/_lib/normalizeDates/index.ts#L1-L28",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/toDate/index.ts#L42-L51",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/constructFrom/index.ts#L42-L58"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-005",
+      "topic": "core",
+      "title": "Never rely on the ambient system time zone; pass an explicit context",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Computing day boundaries, differences or labels for users in other regions, or when tests must be zone independent",
+      "guidance": "Plain Date arithmetic uses the process time zone, so identical code produces different answers on CI (UTC) and on a developer laptop. Every zone-sensitive v4 function accepts the in option - a context function from @date-fns/tz's tz() or a Date extension - which sets the zone for both the calculation and the returned value. Pass it explicitly, or hold TZDate/UTCDate values, instead of assuming the host zone. Pin TZ=UTC in tests and still pass explicit zones for user-facing logic.",
+      "avoid": "startOfDay(new Date('2024-03-10T05:00:00Z')) compared across machines with different TZ values.",
+      "prefer": "startOfDay(date, { in: tz('America/New_York') })",
+      "checklist": [
+        "Thread options.in through every helper in a pipeline.",
+        "Pin TZ=UTC in CI and tests.",
+        "Never compare local getHours() values across zones."
+      ],
+      "example": "import { startOfDay, addDays } from \"date-fns\";\nimport { tz } from \"@date-fns/tz\";\n\nconst ctx = { in: tz(\"Asia/Singapore\") };\nconst dayStart = startOfDay(Date.now(), ctx);\nconst nextDay = addDays(dayStart, 1, ctx);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L56-L94"
+    },
+    {
+      "id": "DATEFNS-BP-006",
+      "topic": "core",
+      "title": "Import through the flat exports map under an ESM-first package",
+      "appliesTo": "date-fns 4.4.0 (type: module, sideEffects: false)",
+      "severity": "must",
+      "when": "Configuring a bundler or tsconfig, or migrating v2 code that imported date-fns/esm/...",
+      "guidance": "4.4.0 is ESM-first (type: module) with an explicit flat exports map: index.js/index.cjs, one <fn>.js/<fn>.cjs pair per function, and .d.ts/.d.cts types, plus sideEffects: false. Import either the barrel 'date-fns' (tree-shaken) or a flat subpath such as 'date-fns/format'. The v2 'date-fns/esm' and 'date-fns/esm/fp' paths and file-extension imports such as 'date-fns/addDays.js' are not in the map and fail module resolution.",
+      "avoid": "import addDays from 'date-fns/esm/addDays' or 'date-fns/addDays.js'.",
+      "prefer": "import { addDays } from 'date-fns' or import { addDays } from 'date-fns/addDays'.",
+      "checklist": [
+        "Use a resolver that honours package.json exports (no manual path mapping).",
+        "Never add '/esm' or a '.js' suffix to a date-fns specifier.",
+        "Keep tree-shaking working: no side effects at import time."
+      ],
+      "example": "// barrel (tree-shaken)\nimport { addDays, format } from \"date-fns\";\n\n// single function subpath\nimport { format as formatOnly } from \"date-fns/format\";\n\n// NOT: 'date-fns/esm/format', 'date-fns/format.js'",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/package.json#L15-L26",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L121-L121",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L281-L285"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-007",
+      "topic": "formatting-and-tokens",
+      "title": "Write format patterns with Unicode tokens, not Moment.js tokens",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Writing or reviewing any format, lightFormat, parse or isMatch pattern",
+      "guidance": "format, lightFormat, parse and isMatch use Unicode Technical Standard #35 tokens: yyyy (calendar year), MM (month), dd (day of month), HH (24-hour), hh (12-hour), mm/ss, a (AM/PM), X/x (offset), P/PP/PPP (locale long formats). Periods such as Y/YY/YYYY (local week-numbering year) and D/DD (day of year) also exist with different meanings, which is where most 'wrong date' bugs come from. Keep one token cheat-sheet in the repository instead of translating Moment patterns by hand.",
+      "avoid": "Moment-style patterns such as 'yyyy-MM-DD' or 'YYYY-MM-DD HH:mm'.",
+      "prefer": "format(date, 'yyyy-MM-dd HH:mm')",
+      "checklist": [
+        "Use yyyy for the calendar year and dd for the day of month.",
+        "Use HH for 24-hour and hh with a for 12-hour time.",
+        "Quote literal text instead of pasting words into the pattern."
+      ],
+      "example": "import { format } from \"date-fns\";\n\nformat(new Date(2024, 0, 2, 15, 5, 6), \"yyyy-MM-dd HH:mm:ss\");\n//=> '2024-01-02 15:05:06'\n\nformat(new Date(2024, 0, 2, 15, 5), \"yyyy-MM-dd hh:mm a\");\n//=> '2024-01-02 03:05 PM'",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/unicodeTokens.md#L1-L47"
+    },
+    {
+      "id": "DATEFNS-BP-008",
+      "topic": "formatting-and-tokens",
+      "title": "Never ship YYYY or DD by accident: v4 throws RangeError for those tokens",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Porting a pattern from Moment, or copying a snippet that uses YYYY / DD",
+      "guidance": "D/DD (day of year) and YY/YYYY (local week-numbering year) are rejected by format, parse and lightFormat unless useAdditionalDayOfYearTokens / useAdditionalWeekYearTokens is set: warnOrThrowProtectedError logs a warning and throws RangeError('Use `yyyy` instead of `YYYY` ...'). Passing the flag only silences the guard - the output is still the ordinal day or the week-numbering year - so fix the pattern rather than the option.",
+      "avoid": "format(date, 'YYYY-MM-DD') or silencing it with useAdditionalWeekYearTokens.",
+      "prefer": "format(date, 'yyyy-MM-dd'); keep the *Additional* flags for deliberate ordinals only.",
+      "checklist": [
+        "Replace YYYY with yyyy and DD with dd.",
+        "Reserve the *Additional options for deliberate ordinal output.",
+        "Cover the pattern with a snapshot test."
+      ],
+      "example": "import { format } from \"date-fns\";\n\n// throws RangeError: Use `yyyy` instead of `YYYY`\nformat(new Date(2024, 0, 2), \"YYYY-MM-dd\");\n\n// correct\nformat(new Date(2024, 0, 2), \"yyyy-MM-dd\"); //=> '2024-01-02'\n\n// deliberate day of year\nformat(new Date(2024, 0, 2), \"yyyy-DDD\", { useAdditionalDayOfYearTokens: true });",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/_lib/protectedTokens/index.ts#L1-L27",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/unicodeTokens.md#L1-L47",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/test.ts#L813-L855"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-009",
+      "topic": "formatting-and-tokens",
+      "title": "Quote literal text in format patterns with single quotes",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "The pattern contains words, an ISO 'T' or letters that collide with tokens",
+      "guidance": "Non-token characters pass through, but a latin letter that is not a formatter symbol raises RangeError('Format string contains an unescaped latin alphabet character `...`'). Wrap literal text in single quotes ('yyyy-MM-dd''T''HH:mm' is wrong syntax: use \"yyyy-MM-dd'T'HH:mm\"), and write a literal apostrophe as two single quotes ('' is turned into one quote inside the token loop). Prefer the ISO formatters when you only need a standard representation.",
+      "avoid": "format(date, 'yyyy-MM-ddTHH:mm') - the unquoted T throws RangeError.",
+      "prefer": "format(date, \"yyyy-MM-dd'T'HH:mm:ss\")",
+      "checklist": [
+        "Quote every literal letter in a pattern.",
+        "Escape a literal quote as two single quotes.",
+        "Prefer formatISO/formatRFC3339 for standard output."
+      ],
+      "example": "import { format, formatISO } from \"date-fns\";\n\nformat(new Date(2024, 8, 12, 8, 30), \"yyyy-MM-dd'T'HH:mm\");\n//=> '2024-09-12T08:30'\n\n// literal apostrophe: two single quotes\nformat(new Date(2024, 6, 2, 15), \"h 'o''clock\");\n//=> \"3 o'clock\"\n\nformatISO(new Date(2024, 8, 12, 8, 30));",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L390-L405",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-010",
+      "topic": "formatting-and-tokens",
+      "title": "Prefer the dedicated ISO and Intl formatters over hand-built patterns",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "You need ISO 8601, RFC 3339, RFC 7231 or locale-aware output",
+      "guidance": "formatISO, formatISO9075, formatRFC3339 and formatRFC7231 encode the standard: they validate the date and throw RangeError on Invalid Date, and they handle offset representation, millisecond precision and Z suffixes for you. intlFormat delegates to Intl.DateTimeFormat so a locale tag is enough. Hand-rolled patterns drift. Use formatISO for storage and APIs, formatRFC7231 for HTTP dates, and intlFormat when the display locale comes from the browser or Intl.",
+      "avoid": "format(date, 'yyyy-MM-dd') + 'T00:00:00Z' to approximate an ISO string.",
+      "prefer": "formatISO(date, { representation: 'complete' }) or intlFormat(date, { locale: 'ko-KR' })",
+      "checklist": [
+        "Use ISO formatters for machine-readable output.",
+        "Use intlFormat/intlFormatDistance when Intl data is sufficient.",
+        "Remember all of these throw RangeError on Invalid Date."
+      ],
+      "example": "import { formatISO, formatISO9075, formatRFC3339, intlFormat } from \"date-fns\";\n\nconst d = new Date(2024, 8, 12, 8, 30, 0);\nformatISO(d); // '2024-09-12T08:30:00+02:00'\nformatISO9075(d); // '2024-09-12 08:30:00'\nformatRFC3339(d); // '2024-09-12T08:30:00+02:00'\nintlFormat(d, { locale: \"ko-KR\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatISO/index.ts#L44-L56",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatISO9075/index.ts#L45-L57",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatRFC3339/index.ts#L40-L50",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatRFC7231/index.ts#L40-L49",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intlFormat/index.ts#L66-L69",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatISO/test.ts#L64-L66"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-011",
+      "topic": "formatting-and-tokens",
+      "title": "Use formatDistance, formatRelative and formatDuration for humanised output",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Rendering '3 days ago', 'tomorrow at 5 PM' or '1 hour 30 minutes'",
+      "guidance": "These helpers own pluralisation and locale phrases. formatDistance(laterDate, earlierDate, options) needs both dates and throws RangeError when either is Invalid; formatDistanceToNow(date) compares against constructNow(date), so it respects the date's type and zone; formatRelative compares against a base date; formatDuration takes a Duration object ({ years, months, days, ... }) and prints only non-zero units unless zero: true. formatDistanceToNow is documented @pure false because it reads the clock.",
+      "avoid": "Hand-written 'x minutes ago' strings and home-made plural rules.",
+      "prefer": "formatDistanceToNow(createdAt, { addSuffix: true, locale: enGB })",
+      "checklist": [
+        "Pass both dates to formatDistance.",
+        "Pass the locale explicitly when the UI language is not English.",
+        "Remember formatDistanceToNow depends on the current clock."
+      ],
+      "example": "import { formatDistance, formatDistanceToNow, formatDuration } from \"date-fns\";\n\nformatDistance(laterDate, earlierDate, { addSuffix: true });\nformatDistanceToNow(createdAt, { addSuffix: true });\nformatDuration({ hours: 1, minutes: 30 });\n//=> '1 hour 30 minutes'",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDuration/index.ts#L86-L113",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistance/index.ts#L100-L112",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/formatDistanceToNow/index.ts#L93-L98"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-012",
+      "topic": "formatting-and-tokens",
+      "title": "Format in a target time zone with the in option instead of shifting the timestamp",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Rendering a stored instant for a user in another zone, or producing wall-clock text in a named zone",
+      "guidance": "format(date, pattern, { in: tz('America/New_York') }) expands the tokens in that zone's wall clock and returns a string; the instant is unchanged. Emulating a zone with addHours(date, offset) produces a different instant and breaks twice a year, because DST offsets are not constant. When a helper returns a Date rather than a string, pass the same in option so the result carries the context type.",
+      "avoid": "format(new Date(+date + offsetMs), 'yyyy-MM-dd HH:mm') with a hard-coded offset.",
+      "prefer": "format(date, 'yyyy-MM-dd HH:mm', { in: tz('America/New_York') })",
+      "checklist": [
+        "Use in: tz('Area/City') rather than manual offsets.",
+        "Format and parse with the same zone.",
+        "Never persist a zone-shifted wall clock."
+      ],
+      "example": "import { format } from \"date-fns\";\nimport { tz } from \"@date-fns/tz\";\n\nformat(new Date(\"2024-09-12T00:00:00Z\"), \"yyyy-MM-dd HH:mm xxx\", {\n  in: tz(\"America/New_York\"),\n});\n//=> '2024-09-11 20:00 -04:00'",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L346-L376",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L56-L94"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-013",
+      "topic": "parsing-and-validation",
+      "title": "parseISO for ISO 8601 strings, parse for known patterns - never both",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Turning an external string into a Date",
+      "guidance": "parseISO accepts ISO 8601 date/time strings (optional time, offset, Z and additional year digits) and returns Invalid Date for anything else; it never guesses. parse(dateStr, formatStr, referenceDate, options) matches an explicit Unicode-token pattern and also returns Invalid Date on a mismatch - it throws only for an invalid pattern. Neither signals failure by throwing, so validate the result with isValid.",
+      "avoid": "parse(value, 'yyyy-MM-dd') for an API that can send full ISO timestamps, or new Date(value) for user input.",
+      "prefer": "const d = parseISO(iso); if (isValid(d)) { ... }",
+      "checklist": [
+        "Match the parser to the actual payload format.",
+        "Check isValid on the parser result.",
+        "Keep the pattern next to the API or DB contract."
+      ],
+      "example": "import { isValid, parse, parseISO } from \"date-fns\";\n\nconst fromApi = parseISO(payload.createdAt); // ISO 8601\nconst fromCsv = parse(row.date, \"dd.MM.yyyy\", new Date());\n\nif (!isValid(fromApi) || !isValid(fromCsv)) throw new Error(\"bad row\");",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L52-L59",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parseISO/index.ts#L124-L126"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-014",
+      "topic": "parsing-and-validation",
+      "title": "Always pass a reference date to parse",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Calling parse or isMatch",
+      "guidance": "parse(dateStr, formatStr, referenceDate, options) starts from the reference date and overrides only the fields the pattern contains, so parsing 'HH:mm' keeps the reference date's day, and an 'MM-dd' pattern takes the year from it. A missing reference date normalizes to Invalid Date and the whole call returns Invalid Date. isMatch(dateStr, formatStr) hides new Date() inside, which makes it clock dependent - prefer parse + isValid when the anchor matters.",
+      "avoid": "parse('14:30', 'HH:mm') with no reference date.",
+      "prefer": "parse('14:30', 'HH:mm', new Date()) or parse(value, fmt, anchor)",
+      "checklist": [
+        "Pass an explicit anchor date (constructNow(sample) in tests).",
+        "Remember unparsed fields are inherited from the reference date.",
+        "Prefer parse + isValid over isMatch for deterministic code."
+      ],
+      "example": "import { isValid, parse } from \"date-fns\";\n\nconst time = parse(\"14:30\", \"HH:mm\", new Date());\n// day/month/year come from the reference date\n\nif (!isValid(time)) throw new Error(\"bad time\");",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L361-L389",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L512-L518",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isMatch/index.ts#L304-L310"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-015",
+      "topic": "parsing-and-validation",
+      "title": "Keep parse tokens compatible - conflicting tokens throw RangeError",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Building a parse pattern with era, year, 12/24-hour, month or timezone tokens",
+      "guidance": "Each parser declares incompatibleTokens and parse throws RangeError('The format string mustn't contain `X` and `Y` at the same time') when two such tokens appear together: `a` with `H`, `G` with `R`/`u`, `y` with `Y`, `d` with `D`. Use one family per field - hh with a for 12-hour time, HH without a for 24-hour time, yyyy/yy for the calendar year. The protected-token guard (D/DD and YY/YYYY) applies to parse exactly as it does to format.",
+      "avoid": "parse(str, 'yyyy-MM-dd HH:mm a', ref) - mixing 24-hour HH with the AM/PM marker.",
+      "prefer": "parse(str, 'yyyy-MM-dd hh:mm a', ref) or drop the 'a' and use HH.",
+      "checklist": [
+        "Validate a new pattern before shipping the parse site.",
+        "Use HH or hh+a, never both families.",
+        "Test the parse with a mismatching input as well."
+      ],
+      "example": "import { parse } from \"date-fns\";\n\n// throws RangeError: mustn't contain `H` and `a` at the same time\nparse(\"13:00 PM\", \"H a\", new Date());\n\n// correct 12-hour and 24-hour forms\nparse(\"1 PM\", \"h a\", new Date());\nparse(\"13:00\", \"HH:mm\", new Date());",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/index.ts#L418-L452",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/parse/test.ts#L1194-L1215",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/unicodeTokens.md#L1-L47"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-016",
+      "topic": "parsing-and-validation",
+      "title": "Let Invalid Date propagate deliberately; never format or diff an unchecked value",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "A calculated date is handed to format, differenceIn*, isSameDay or an interval helper",
+      "guidance": "date-fns signals 'not a date' with Invalid Date, not exceptions. format, lightFormat, formatISO, formatISO9075, formatRFC3339, formatRFC7231, formatRelative, formatDistance and intlFormat throw RangeError('Invalid time value'), while arithmetic and predicates (differenceInDays, isSameDay, startOfDay, min/max) return NaN, false or Invalid Date. Choose one policy: validate at the boundary with isValid and fail once, rather than mixing thrown RangeErrors with silent NaNs.",
+      "avoid": "Relying on format's RangeError as your validation strategy.",
+      "prefer": "if (!isValid(d)) return fallback; then format(d, pattern).",
+      "checklist": [
+        "One validation point per boundary.",
+        "Log the raw input when isValid fails.",
+        "Do not use isValid as an assertion inside hot loops."
+      ],
+      "example": "import { differenceInDays, format, isValid } from \"date-fns\";\n\nif (!isValid(end) || !isValid(start)) return null;\n\nconst days = differenceInDays(end, start); // NaN only if unchecked\nreturn format(end, \"yyyy-MM-dd\");",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/index.ts#L369-L373",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isValid/index.ts#L35-L37",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/format/test.ts#L741-L745"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-017",
+      "topic": "parsing-and-validation",
+      "title": "Compare with isAfter/isBefore/isSameDay and scope day boundaries to a zone",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Deciding 'same day', 'in range' or sorting and comparing dates",
+      "guidance": "isSameDay(a, b, { in }) normalizes both arguments and compares startOfDay in the given context; without an explicit zone it uses the process zone, which is where same-day bugs appear across DST and between servers. Prefer these predicates to manual getDate()/getMonth() comparisons and to timestamp equality, sort with compareAsc/compareDesc, and express range checks with isWithinInterval(x, interval(start, end)).",
+      "avoid": "a.toDateString() === b.toDateString(), or comparing timestamps for calendar-day equality.",
+      "prefer": "isSameDay(a, b, { in: tz('America/New_York') })",
+      "checklist": [
+        "Pass the same in context to both sides of a comparison.",
+        "Use startOfDay/endOfDay for interval bounds.",
+        "Sort with compareAsc/compareDesc instead of subtraction."
+      ],
+      "example": "import { isAfter, isSameDay, isWithinInterval, interval } from \"date-fns\";\nimport { tz } from \"@date-fns/tz\";\n\nconst ctx = { in: tz(\"America/New_York\") };\nisSameDay(a, b, ctx);\nisAfter(b, a);\nisWithinInterval(x, interval(startOfDay(a, ctx), endOfDay(b, ctx)));",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/isSameDay/index.ts#L39-L50",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/startOfDay/index.ts#L33-L43",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/interval/index.ts#L50-L71"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-018",
+      "topic": "parsing-and-validation",
+      "title": "Choose differenceIn* vs differenceInCalendar* knowingly across DST",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Computing day or week distances that may span a DST transition",
+      "guidance": "differenceInDays compares full local days (calendar-day steps plus a compareLocalAsc correction), while differenceInCalendarDays counts calendar boundary crossings. Around a DST change a local day is 23 or 25 hours, so the two disagree. Use differenceInCalendarDays for 'how many calendar days apart', differenceInHours/minutes for elapsed time, and verify both sides of the transition instead of dividing a millisecond diff by 86400000.",
+      "avoid": "Math.floor(msDiff / 86400000) as a day count.",
+      "prefer": "differenceInCalendarDays(laterDate, earlierDate)",
+      "checklist": [
+        "Pick the calendar or elapsed variant deliberately.",
+        "Test with dates on both sides of a DST boundary.",
+        "Use millisecondsInDay from date-fns/constants instead of magic numbers."
+      ],
+      "example": "import { differenceInCalendarDays, differenceInHours } from \"date-fns\";\n\nconst days = differenceInCalendarDays(laterDate, earlierDate);\nconst hours = differenceInHours(laterDate, earlierDate); // 23 or 25 on a DST day",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/differenceInDays/index.ts#L63-L90",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/constants/index.ts#L77-L105"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-019",
+      "topic": "timezones-and-v4",
+      "title": "Get IANA time-zone support from @date-fns/tz, not date-fns/tz or date-fns-tz",
+      "appliesTo": "@date-fns/tz 1.x with date-fns 4.4.0",
+      "severity": "must",
+      "when": "You need a zone-aware Date type or a context function for the in option",
+      "guidance": "v4's time-zone support lives in the separate @date-fns/tz package: TZDate/TZDateMini and the tz() context function. date-fns 4.4.0 exports no tz or utc subpath, so 'import ... from date-fns/tz' fails to resolve, and the third-party date-fns-tz package targets pre-v4 versions. Add @date-fns/tz as an explicit dependency and pass tz('America/New_York') to the in option or construct TZDate values.",
+      "avoid": "import { tz } from 'date-fns/tz' (unresolvable) or mixing date-fns-tz with v4.",
+      "prefer": "import { tz, TZDate } from '@date-fns/tz'; format(date, 'yyyy-MM-dd', { in: tz('America/New_York') })",
+      "checklist": [
+        "Add @date-fns/tz as an explicit dependency.",
+        "Pass tz('Area/City') to in, or use TZDate values.",
+        "Remove date-fns-tz imports when upgrading to v4."
+      ],
+      "example": "import { format, addHours } from \"date-fns\";\nimport { tz, TZDate } from \"@date-fns/tz\";\n\nconst tzDate = new TZDate(2022, 2, 13, \"Asia/Singapore\");\naddHours(tzDate, 2).toString(); // 02:00 in Singapore\n\nformat(new Date(), \"yyyy-MM-dd HH:mm\", { in: tz(\"America/New_York\") });",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L1-L8",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/tz/README.md#L1-L10",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L18-L40"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-020",
+      "topic": "timezones-and-v4",
+      "title": "Use @date-fns/utc for zone-free calendar arithmetic",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Storing abstract dates (billing periods, birthdays, chart buckets) that must not shift with the host zone",
+      "guidance": "@date-fns/utc provides UTCDate and UTCDateMini, Date extensions whose getters and setters operate in UTC. Passing one to any date-fns function makes the calculation UTC-based and returns a UTCDate, which is the smallest way (239 B for UTCDateMini) to remove the ambient zone from date math. date-fns has no 'date-fns/utc' subpath - the package is separate and installed on its own.",
+      "avoid": "new Date(Date.UTC(...)) plus manual getUTCMonth() arithmetic spread across the codebase.",
+      "prefer": "import { UTCDate } from '@date-fns/utc'; startOfMonth(new UTCDate(2024, 0, 15))",
+      "checklist": [
+        "Use UTCDate at the boundary of calendar-only logic.",
+        "Do not mix UTCDate and plain Date without an explicit context.",
+        "Pick UTCDateMini when toString() is never called."
+      ],
+      "example": "import { startOfMonth } from \"date-fns\";\nimport { UTCDate } from \"@date-fns/utc\";\n\nconst period = startOfMonth(new UTCDate(2024, 0, 15));\nperiod instanceof UTCDate; // true",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/utc/README.md#L1-L10",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L18-L40",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L1-L8"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-021",
+      "topic": "timezones-and-v4",
+      "title": "Thread one in context through an entire pipeline instead of per-call zones",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "A business rule composes several helpers (startOfDay -> addDays -> format)",
+      "guidance": "The in option is accepted by every zone-sensitive helper and determines the type and zone of the returned value. The same context must be passed at each step: a call in the middle that omits it falls back to the ambient zone or to the first object argument's zone, and the pipeline silently mixes two calendars. Wrap the pipeline in a function that closes over the context instead of repeating { in: tz(...) } at every call.",
+      "avoid": "addDays(startOfDay(date, { in }), 1) - the second call loses the context.",
+      "prefer": "const ctx = { in: tz('Europe/Berlin') }; const next = addDays(startOfDay(date, ctx), 1, ctx);",
+      "checklist": [
+        "Pass the same options object to every step.",
+        "Give the pipeline a single zone decision point.",
+        "Cover it with a test pinned to a non-UTC zone."
+      ],
+      "example": "import { addDays, format, startOfDay } from \"date-fns\";\nimport { tz } from \"@date-fns/tz\";\n\nconst ctx = { in: tz(\"Europe/Berlin\") };\nconst next = addDays(startOfDay(date, ctx), 1, ctx);\nformat(next, \"yyyy-MM-dd HH:mm xxx\", ctx);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L56-L94"
+    },
+    {
+      "id": "DATEFNS-BP-022",
+      "topic": "timezones-and-v4",
+      "title": "Use transpose and constructFrom to re-project an instant into another date type",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "You need the same wall-clock reading in another zone, or a value of a specific Date subclass",
+      "guidance": "transpose(date, constructor) copies the wall-clock fields into a value built by the given constructor (a Date subclass, a context function or Date itself) - it is the date-fns-tz fromZonedTime/toZonedTime equivalent. constructFrom(date, value) builds a value of date's type, or of a context function's result; every date-fns helper uses it internally and Date extensions expose it through Symbol.for('constructDateFrom'). Prefer these to new Date(date.getTime()) when the result type matters.",
+      "avoid": "new Date(otherZoneDate.getTime()) to 'convert' zones.",
+      "prefer": "transpose(sgDate, tz('America/Los_Angeles')) and transpose(laDate, Date)",
+      "checklist": [
+        "Use transpose for wall-clock re-projection.",
+        "Use constructFrom to preserve the date subclass.",
+        "Never assume new Date(timestamp) carries a zone."
+      ],
+      "example": "import { transpose } from \"date-fns\";\nimport { tz } from \"@date-fns/tz\";\n\n// system zone is Asia/Singapore\nconst sgDate = new Date(2024, 8, 7, 6, 5, 4);\nconst laDate = transpose(sgDate, tz(\"America/Los_Angeles\"));\nconst back = transpose(laDate, Date);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/transpose/index.ts#L32-L50",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L96-L117",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/constructFrom/index.ts#L42-L58"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-023",
+      "topic": "timezones-and-v4",
+      "title": "Build 'now' with constructNow(date) so results inherit the date type",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "A helper compares a date to the current moment, or tests need a clock seam",
+      "guidance": "new Date() is always a plain Date in the host zone, so mixing it with a TZDate or UTCDate argument drops the context. constructNow(date) calls constructFrom(date, Date.now()) and returns 'now' in the same type and zone as the argument - which is what date-fns uses internally (isToday, formatDistanceToNow). It also leaves exactly one seam (Date.now) for tests to control the clock.",
+      "avoid": "isSameDay(date, new Date()) when date may be a TZDate.",
+      "prefer": "isSameDay(date, constructNow(date))",
+      "checklist": [
+        "Derive 'now' from a representative date value.",
+        "Stub Date.now() in tests rather than new Date().",
+        "Never mix a plain new Date() into a zoned pipeline."
+      ],
+      "example": "import { constructNow, isSameDay, isToday } from \"date-fns\";\nimport { TZDate } from \"@date-fns/tz\";\n\nconst d = new TZDate(2024, 8, 12, \"Asia/Singapore\");\nisSameDay(d, constructNow(d)); // same type and zone\nisToday(d);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/constructNow/index.ts#L32-L37"
+    },
+    {
+      "id": "DATEFNS-BP-024",
+      "topic": "timezones-and-v4",
+      "title": "Budget for TZDateMini and UTCDateMini when bundle size matters",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "info",
+      "when": "Shipping date logic to the browser or to an edge runtime",
+      "guidance": "@date-fns/tz and @date-fns/utc are size-aware: TZDateMini (761 B) and UTCDateMini (239 B) implement only getters, setters and getTimezoneOffset, while the full TZDate/UTCDate add the Date-mirroring formatter methods. Use the Mini variants for internal values and the full classes at API boundaries where consumers may print the value. date-fns itself declares sideEffects: false, so unused functions are dropped by ESM bundlers as long as you keep imports flat.",
+      "avoid": "Importing the whole locale barrel or all of date-fns/fp into a bundle for one helper.",
+      "prefer": "import { TZDateMini } from '@date-fns/tz'; new TZDateMini(2022, 2, 13, 'Asia/Singapore')",
+      "checklist": [
+        "Pick Mini variants for internal values.",
+        "Expose full Date extensions from libraries.",
+        "Re-measure the bundle after adding a locale."
+      ],
+      "example": "import { TZDateMini } from \"@date-fns/tz\";\nimport { UTCDateMini } from \"@date-fns/utc\";\n\nconst sg = new TZDateMini(2022, 2, 13, \"Asia/Singapore\");\nconst utc = new UTCDateMini(2022, 2, 13);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/timeZones.md#L1-L8",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/tz/README.md#L37-L48",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/utc/README.md#L47-L56"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-025",
+      "topic": "timezones-and-v4",
+      "title": "Re-test duration and rounding output after the v3/v4 behaviour changes",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Porting v2 code that relied on intervalToDuration, roundToNearestMinutes or interval throwing",
+      "guidance": "v3 changed results instead of throwing: intervalToDuration skips zero values and returns a compact object; roundToNearestMinutes returns Invalid Date instead of throwing when nearestTo is outside 1..30; interval helpers no longer throw when start is after end or a bound is Invalid Date (the result is a negative or invalid interval). Code that relied on those throws or on zero-filled durations has to be updated and re-tested around DST.",
+      "avoid": "Expecting { years: 1, months: 0, days: 0 } from intervalToDuration, or a throw from roundToNearestMinutes.",
+      "prefer": "const { years = 0, months = 0 } = intervalToDuration(interval(start, end));",
+      "checklist": [
+        "Update callers that assumed zero-filled duration keys.",
+        "Use interval(start, end) to validate bounds explicitly.",
+        "Add DST-crossing fixtures to the test set."
+      ],
+      "example": "import { interval, intervalToDuration, roundToNearestMinutes } from \"date-fns\";\n\nconst duration = intervalToDuration(interval(start, end));\n// { years: 1, days: 2 } - zero units are omitted\n\nroundToNearestMinutes(new Date(), { nearestTo: 0 }); // Invalid Date, no throw",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L306-L308",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L295-L295",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intervalToDuration/index.ts#L37-L42"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-026",
+      "topic": "locales-and-tree-shaking",
+      "title": "Import the specific locale you need and pass it as an option",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "must",
+      "when": "Formatting or describing dates in a non-default locale",
+      "guidance": "A locale is a plain object exported per code, e.g. enGB from 'date-fns/locale/en-GB', and re-exported from the 'date-fns/locale' barrel. date-fns never bundles all locales by default, but importing the barrel pulls every locale into the module graph (and a dynamic import of the barrel loads them all, see the webpack guide). Import one code per call, or keep a small wrapper that maps locale ids to the locales you actually ship, and pass it via options.locale so long patterns like P and PP follow it.",
+      "avoid": "import { de } from 'date-fns/locale' inside a component that only needs one language.",
+      "prefer": "import { enGB } from 'date-fns/locale/en-GB'; format(date, 'PP', { locale: enGB })",
+      "checklist": [
+        "Import the locale module that matches the code, not the barrel.",
+        "Pass locale through options, never via global state.",
+        "Keep the supported locale map in one module."
+      ],
+      "example": "import { format } from \"date-fns\";\nimport { enGB } from \"date-fns/locale/en-GB\";\n\nformat(new Date(2024, 6, 13), \"PP\", { locale: enGB });\n//=> '13 Jul 2024'",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/i18n.md#L9-L35",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/locale/en-GB/index.ts#L14-L23",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/webpack.md#L1-L10"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-027",
+      "topic": "locales-and-tree-shaking",
+      "title": "Reach for intlFormat and intlFormatDistance when Intl data is enough",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "The display locale and style come from the browser or user settings",
+      "guidance": "intlFormat(date, localeOptions) and intlFormat(date, formatOptions) wrap Intl.DateTimeFormat, and intlFormatDistance(laterDate, earlierDate, options) wraps Intl.RelativeTimeFormat; both accept the in option for the zone and need no date-fns locale object. They throw RangeError on Invalid Date and on an unknown unit. Use them for locale-driven UI strings and keep date-fns locales for the phrase tables Intl does not provide (formatDistance, formatRelative, formatDuration).",
+      "avoid": "Shipping twenty date-fns locales just to render one localized date when Intl already covers it.",
+      "prefer": "intlFormat(date, { locale: navigator.language, year: 'numeric', month: 'short', day: 'numeric' })",
+      "checklist": [
+        "Prefer Intl-based helpers when a locale tag is all you have.",
+        "Still pass in: tz('...') when the zone matters.",
+        "Guard Invalid Date before calling."
+      ],
+      "example": "import { intlFormat, intlFormatDistance } from \"date-fns\";\n\nintlFormat(date, { locale: \"en-GB\", dateStyle: \"medium\" });\nintlFormatDistance(laterDate, earlierDate, { locale: \"en-GB\", unit: \"day\" });",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intlFormat/index.ts#L66-L69",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intlFormatDistance/index.ts#L142-L156",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/intlFormat/test.ts#L91-L93"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-028",
+      "topic": "locales-and-tree-shaking",
+      "title": "Avoid setDefaultOptions in libraries, tests and request handlers",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "avoid",
+      "when": "You are about to change locale, weekStartsOn or firstWeekContainsDate for the whole process",
+      "guidance": "Default options are module-global state. setDefaultOptions(options) merges the given keys into the current defaults and deletes any key set explicitly to undefined; getDefaultOptions() returns a shallow copy, so mutating the returned object has no effect. In a shared library, in tests running in one worker, or in a server handling concurrent requests, this leaks state between callers. Pass options per call, or wrap the helpers once in a module that closes over the options, and reserve setDefaultOptions for an entry point you own.",
+      "avoid": "setDefaultOptions({ weekStartsOn: 1 }) at module scope in a shared package.",
+      "prefer": "Pass { weekStartsOn: 1, locale } explicitly, or wrap the helpers once.",
+      "checklist": [
+        "Never call setDefaultOptions inside a request handler or a library.",
+        "Pass options explicitly in tests.",
+        "Remember that setting a key to undefined deletes a default."
+      ],
+      "example": "// shared code: pass options instead of mutating globals\nimport { format, startOfWeek } from \"date-fns\";\n\nconst options = { weekStartsOn: 1 as const, locale: enGB };\nstartOfWeek(date, options);\nformat(date, \"PP\", options);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/setDefaultOptions/index.ts#L52-L77",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/getDefaultOptions/index.ts#L28-L30",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/_lib/defaultOptions/index.ts#L13-L20"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-029",
+      "topic": "locales-and-tree-shaking",
+      "title": "Use date-fns/fp only for currying; it reorders arguments and adds *WithOptions",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "Building pipelines with map/compose, or mirroring lodash/fp",
+      "guidance": "The fp submodule exposes one curried function per helper with reversed argument order; an fp function called with too few arguments returns another function. Options-taking helpers have two variants - name(options, ...args) and nameWithOptions - so pick deliberately. The generated fp modules are one more module each (the barrel re-exports every *WithOptions variant), so reach for fp when composition is the point and use the core functions otherwise; core functions tree-shake just as well.",
+      "avoid": "Mixing fp and core call styles in one module, or forgetting the reversed argument order.",
+      "prefer": "import { addYears, formatWithOptions } from 'date-fns/fp'; const fmt = formatWithOptions({ locale: enGB }, 'd MMMM yyyy');",
+      "checklist": [
+        "Remember fp reverses the argument order.",
+        "Use the *WithOptions variant when passing options.",
+        "Do not mix fp and core call styles in one module."
+      ],
+      "example": "import { addYears, formatWithOptions } from \"date-fns/fp\";\nimport { enGB } from \"date-fns/locale/en-GB\";\n\nconst addFiveYears = addYears(5);\nconst toLabel = formatWithOptions({ locale: enGB }, \"d MMMM yyyy\");\n\nconst labels = dates.map(addFiveYears).map(toLabel);",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/fp.md#L13-L42",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/gettingStarted.md#L38-L55"
+      ]
+    },
+    {
+      "id": "DATEFNS-BP-030",
+      "topic": "locales-and-tree-shaking",
+      "title": "Take shared constants from date-fns/constants and keep deep imports flat",
+      "appliesTo": "date-fns 4.4.0",
+      "severity": "should",
+      "when": "You need millisecondsInDay, daysInWeek, maxTime or want to avoid magic numbers",
+      "guidance": "date-fns/constants exports daysInWeek, daysInYear, millisecondsInSecond/Minute/Hour/Day/Week, secondsIn*, minutesIn*, maxTime/minTime and constructFromSymbol. Since v3 the constants are no longer re-exported from the package root, so import them from the subpath. Because 4.4.0 sets sideEffects: false behind an explicit exports map, keep every specifier flat - date-fns/constants, date-fns/addDays - with no /esm, no /dist and no file extension, so bundlers can tree-shake and resolve it.",
+      "avoid": "Repeating const MS_PER_DAY = 86400000 in every module, or importing daysInWeek from the package root.",
+      "prefer": "import { millisecondsInDay, maxTime } from 'date-fns/constants'",
+      "checklist": [
+        "Import constants from date-fns/constants.",
+        "Replace 86400000 / 3600000 literals with the named constants.",
+        "Keep specifiers flat and extension-free."
+      ],
+      "example": "import { millisecondsInDay, maxTime } from \"date-fns/constants\";\n\nconst twoDays = 2 * millisecondsInDay;\nconst allowed = time <= maxTime && time >= -maxTime;",
+      "exampleLang": "ts",
+      "source": "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/src/constants/index.ts#L1-L25",
+      "sources": [
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L289-L291",
+        "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/docs/gettingStarted.md#L38-L55"
+      ]
+    }
+  ]
+}
