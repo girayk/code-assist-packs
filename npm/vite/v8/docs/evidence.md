@@ -9,7 +9,7 @@ The [npm release metadata](https://registry.npmjs.org/vite/8.4.2) and the [upstr
 | VITE-003 | Hold | The configuration APIs read properties from the supplied object. The tests exercise an empty config for resolveConfig and for [resolveEnvPrefix](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L1297-L1301). [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/config.ts#L1480-L1499) and [upstream test](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L998-L1016). |
 | VITE-004 | Hold | The implementation accepts false and otherwise builds paths from the directory. The positive test asserts the values loaded from an explicit directory. [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L13-L26) and [upstream test](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/env.spec.ts#L7-L19). |
 | VITE-005 | Manifest (advisory) | The release manifest declares the supported Node.js intervals. The check compares declared semver ranges. [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196). |
-| VITE-006 | Paired | `resolveEnvPrefix` throws when the resolved prefix list contains `''`: `envPrefix option contains value '', which could lead unexpected exposure of sensitive information.` The upstream test asserts the throw for both a bare string and an array member. [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L109-L127) and [upstream test](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L1303-L1312). |
+| VITE-006 | Paired | `resolveEnvPrefix` throws when the resolved prefix list contains `''`: `envPrefix option contains value '', which could lead unexpected exposure of sensitive information.` The upstream test asserts the throw for both a bare string and an array member; the check reports both. [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L109-L127) and [upstream test](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L1303-L1312). |
 | VITE-007 | Document | `loadEnv` throws when the mode is exactly `local`, because it collides with the `.local` env-file postfix. No upstream test asserts this throw, so the rule is advisory. [Source](https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L29-L46). |
 
 ### Scope and examples
@@ -27,7 +27,7 @@ const asCallback = (base: string) => () => ({ base })
 | Config resolution | `resolveConfig(undefined, 'serve')` | `resolveConfig(defineConfig({}), 'serve')` | `resolveConfig(condition ? readValue() : undefined, 'serve')` |
 | Env directory | `loadEnv('development')` | `loadEnv('development', false)` | `loadEnv('development', condition ? readValue() : undefined)` |
 | Node range | `18.x` | `^20.19.0` | `team-runtime` |
-| Env prefix | `resolveEnvPrefix({ envPrefix: '' })` | `resolveEnvPrefix({ envPrefix: 'CUSTOM_' })` | `resolveEnvPrefix(readValue())` |
+| Env prefix | `resolveEnvPrefix({ envPrefix: '' })`, `resolveEnvPrefix({ envPrefix: ['', 'CUSTOM_'] })` | `resolveEnvPrefix({ envPrefix: 'CUSTOM_' })`, `resolveEnvPrefix({ envPrefix: ['CUSTOM_'] })` | `resolveEnvPrefix(readValue())` |
 | Env mode | `loadEnv('local', process.cwd())` | `loadEnv('development', process.cwd())` | `loadEnv(readMode(), process.cwd())` |
 
 ### Smoke fixtures
@@ -40,14 +40,14 @@ evidence). Notable
 zero-false-positive cases: `compile`-style missing arguments are not flagged by
 VITE-004; `resolveEnvPrefix({})` (no `envPrefix`) and a non-empty string prefix
 produce no findings; a `loadEnv` call with a non-`local` mode produces no
-findings. The `envPrefix` array form is accepted by VITE-006 — an empty *member*
-of an array is the one case the check cannot see (see the deferred table).
+findings. VITE-006 accepts an `envPrefix` array of non-empty strings and reports an
+empty member such as `['', 'CUSTOM_']`.
 
 ## Deferred (needs engine support)
 
 | Candidate | Remaining work |
 | --- | --- |
-| Empty `envPrefix` inside a prefix array | VITE-006 uses `anyOf: [array, nonEmptyString]`, so `envPrefix: ['', 'CUSTOM_']` (which also throws upstream) is not flagged. Expressing "no member is the empty string" needs an array item-exclusion test that the `checks` schema does not provide; `itemExpect` only supports positive element expectations. |
+| Empty `envPrefix` in `defineConfig` | VITE-006 checks `resolveEnvPrefix` only. A plugin `config` hook, `mergeConfig` or inline options can replace the value from `defineConfig`, so it does not prove a failure. |
 | Reserved env mode in a variable | VITE-007 matches the literal `'local'` argument only; `loadEnv(mode, …)` where `mode` is a variable cannot be resolved without const-folding. |
 | Effective configuration | Follow config callbacks, async factories, plugin hooks and merges. Assess the final client exposure and distinguish it from prefixes intentionally passed to `loadEnv` on the server. |
 | `build.target` / `build.rolldownOptions` shape | Option keys are nested several levels deep inside `defineConfig({...})`; the engine's `checks` are keyed on call arguments, not on object graph paths inside a config literal. |

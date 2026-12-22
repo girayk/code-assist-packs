@@ -122,6 +122,9 @@
             "array",
             "nonEmptyString"
           ],
+          "itemExpect": [
+            "nonEmptyString"
+          ],
           "allowMissing": true,
           "rule": {
             "id": "VITE-006",
@@ -182,11 +185,11 @@
     {
       "id": "VITE-BP-001",
       "topic": "core",
-      "severity": "must",
+      "severity": "should",
       "title": "Wrap vite.config in defineConfig() and keep it typed",
       "appliesTo": "vite.config.ts",
       "when": "Creating or editing the Vite configuration",
-      "guidance": "defineConfig() is the documented entry point: it returns its argument unchanged and gives TypeScript the contextual type for every option, including the discriminated build/serve forms. The config can be an object or a `(env: ConfigEnv) => UserConfig` function, where env exposes command ('build' | 'serve') and mode. Export it as the default of vite.config.ts at the project root, or point the CLI at another file with --config.",
+      "guidance": "defineConfig() is the documented entry point: it returns its argument unchanged and gives TypeScript the contextual type for every option, in the object, promise and function forms. The config can be an object or a `(env: ConfigEnv) => UserConfig` function, where env exposes command ('build' | 'serve') and mode. Export it as the default of vite.config.ts at the project root, or point the CLI at another file with --config.",
       "avoid": "export default { plugins: [...] } without the defineConfig() wrapper in a TypeScript config",
       "prefer": "export default defineConfig(({ command, mode }) => ({ plugins: [...], build: {...} }))",
       "checklist": [
@@ -195,25 +198,25 @@
         "Keep environment-specific values in env files rather than branching on process.env"
       ],
       "exampleLang": "ts",
-      "example": "import { defineConfig } from \"vite\"\n\nexport default defineConfig(({ command, mode }) => ({\n  plugins: [...],\n  build:   { sourcemap: command === \"build\" && mode !== \"production\" },\n  server:  { port: 5173 },\n}))",
+      "example": "import { defineConfig } from \"vite\"\n\nexport default defineConfig(({ command, mode }) => ({\n  plugins: [],\n  build:   { sourcemap: command === \"build\" && mode !== \"production\" },\n  server:  { port: 5173 },\n}))",
       "source": "https://vite.dev/guide/api-javascript.md",
       "sources": [
         "https://vite.dev/config/",
-        "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/config.ts#L1480-L1499"
+        "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/config.ts#L189-L202"
       ]
     },
     {
       "id": "VITE-BP-002",
       "topic": "core",
-      "severity": "must",
-      "title": "Declare a Node.js range that overlaps Vite 8's engines: ^20.19.0 || >=22.12.0",
+      "severity": "should",
+      "title": "Declare a Node.js range inside Vite 8's engines: ^20.19.0 || >=22.12.0",
       "appliesTo": "package.json engines.node",
       "when": "Creating a project or upgrading to Vite 8",
-      "guidance": "Vite 8.4 declares engines.node '^20.19.0 || >=22.12.0'. A consumer whose declared range does not overlap that interval cannot install or run Vite 8 reliably, and the mismatch usually surfaces only in CI. Set engines.node in the application package.json so the constraint is visible early, and pin the Node version in CI and local tooling to the same line.",
+      "guidance": "Vite 8.4 declares engines.node '^20.19.0 || >=22.12.0'. A Node.js version outside that range is not supported, and npm only warns about it by default, so the mismatch usually surfaces late. Set engines.node in the application package.json so the constraint is visible early, and pin the Node version in CI and local tooling to the same line.",
       "avoid": "engines.node: '18.x' or '>=16' in a project depending on Vite 8",
       "prefer": "engines.node: '^20.19.0 || >=22.12.0'",
       "checklist": [
-        "Set engines.node to a range overlapping ^20.19.0 || >=22.12.0",
+        "Set engines.node to a range inside ^20.19.0 || >=22.12.0",
         "Use the same Node version in CI and locally",
         "Re-check the range when upgrading the Vite major"
       ],
@@ -221,8 +224,7 @@
       "example": "{\n  \"engines\": { \"node\": \"^20.19.0 || >=22.12.0\" },\n  \"devDependencies\": { \"vite\": \"^8.4.2\" }\n}",
       "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L193-L195",
       "sources": [
-        "https://vite.dev/guide/migration",
-        "https://vite.dev/guide/api-javascript.md"
+        "https://vite.dev/guide/"
       ]
     },
     {
@@ -301,16 +303,16 @@
       "title": "Pass objects to mergeConfig() — resolve a config function first",
       "appliesTo": "mergeConfig(base, overrides)",
       "when": "Composing configurations in a script or a shared preset",
-      "guidance": "mergeConfig() takes two configuration objects and deep-merges them. Passing a config function (the `(env) => config` form) as either argument is a type error and the engine flags it: call the function with the config environment first (await resolveConfig or the ConfigEnv) and merge the resolved objects. If you are starting from a file, resolveConfig() applies the defaults and plugins before you merge.",
+      "guidance": "mergeConfig() takes two configuration objects and deep-merges them. Passing a config function (the `(env) => config` form) as either argument is a type error and throws 'Cannot merge config in form of callback': call the function with the config environment first and merge the object it returns. If you are starting from a file, loadConfigFromFile() loads it and calls the function for you.",
       "avoid": "mergeConfig(configFn, {})",
-      "prefer": "mergeConfig(await resolveConfig(configFn, 'serve'), { server: { port: 5173 } })",
+      "prefer": "mergeConfig(configFn({ command: 'serve', mode: 'development' }), { server: { port: 5173 } })",
       "checklist": [
         "Pass plain objects to mergeConfig()",
-        "Resolve a config callback before merging",
+        "Call a config callback before merging",
         "Merge the override second so it wins"
       ],
       "exampleLang": "ts",
-      "example": "import { mergeConfig, resolveConfig } from \"vite\"\n\nconst base = await resolveConfig({ root: \"frontend\" }, \"serve\")\nconst merged = mergeConfig(base, { server: { port: 5173 } })",
+      "example": "import { defineConfig, mergeConfig } from \"vite\"\n\nconst base = defineConfig(({ command }) => ({ base: command === \"build\" ? \"/app/\" : \"/\" }))\n\nexport default defineConfig((env) => mergeConfig(base(env), { server: { port: 5173 } }))",
       "source": "https://vite.dev/guide/api-javascript.md",
       "sources": [
         "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L673-L692",
@@ -343,7 +345,7 @@
     {
       "id": "VITE-BP-008",
       "topic": "config-and-plugins",
-      "severity": "must",
+      "severity": "should",
       "title": "The esbuild option is deprecated — migrate those options to oxc",
       "appliesTo": "Vite 8 configuration",
       "when": "A Vite 7 configuration sets esbuild.*",
@@ -356,7 +358,7 @@
         "Inspect the resolved config.oxc in configResolved to confirm the mapping"
       ],
       "exampleLang": "ts",
-      "example": "// before\n// esbuild: { jsx: \"automatic\", jsxImportSource: \"react\", jsxDev: true }\n\n// after\noxc: {\n  jsx: { runtime: \"automatic\", importSource: \"react\", development: true },\n}",
+      "example": "// before\n// esbuild: { jsx: \"automatic\", jsxImportSource: \"react\", jsxDev: true }\n\n// after\nexport default defineConfig({\n  oxc: {\n    jsx: { runtime: \"automatic\", importSource: \"react\", development: true },\n  },\n})",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/config/shared-options",
@@ -416,7 +418,7 @@
       "title": "Never set an empty envPrefix — it would expose every variable to the client",
       "appliesTo": "envPrefix option and resolveEnvPrefix()",
       "when": "Configuring which environment variables are bundled into client code",
-      "guidance": "resolveEnvPrefix() throws when the resolved prefix list contains the empty string: 'envPrefix option contains value \\'\\', which could lead unexpected exposure of sensitive information.' An empty prefix makes every process.env entry importable from the browser bundle. The default is 'VITE_'; keep it or a non-empty custom prefix, and the upstream test asserts the throw for both `envPrefix: ''` and `envPrefix: ['', 'CUSTOM_']`.",
+      "guidance": "resolveEnvPrefix() throws when the resolved prefix list contains the empty string: `envPrefix option contains value '', which could lead unexpected exposure of sensitive information.` An empty prefix makes every process.env entry importable from the browser bundle. The default is 'VITE_'; keep it or a non-empty custom prefix, and the upstream test asserts the throw for both `envPrefix: ''` and `envPrefix: ['', 'CUSTOM_']`.",
       "avoid": "envPrefix: '' or envPrefix: ['', 'CUSTOM_']",
       "prefer": "envPrefix: 'VITE_' (default) or a non-empty custom prefix",
       "checklist": [
@@ -762,7 +764,7 @@
       "title": "Review the Vite 8 default browser target before trusting the output",
       "appliesTo": "build.target / 'baseline-widely-available'",
       "when": "Upgrading from Vite 7 or setting an explicit target",
-      "guidance": "Vite 8 raised the default target: Chrome 107 -> 111, Edge 107 -> 111, Firefox 104 -> 114, Safari 16.0 -> 16.4, aligned with Baseline Widely Available as of 2026-01-01. Code is emitted with fewer downleveling transforms, so the output will not run on the older browsers Vite 7 supported. If the product still supports one of those versions, set build.target explicitly instead of relying on the default.",
+      "guidance": "Vite 8 raised the default target: Chrome 107 -> 111, Edge 107 -> 111, Firefox 104 -> 114, Safari 16.0 -> 16.4, aligned with Baseline Widely Available as of 2026-01-01. Code is emitted with fewer downleveling transforms, so the output may not run on the older browsers Vite 7 supported. If the product still supports one of those versions, set build.target explicitly instead of relying on the default.",
       "avoid": "Assuming the Vite 7 browser matrix still applies after upgrading to 8",
       "prefer": "build.target: 'baseline-widely-available' (default) or an explicitly listed target",
       "checklist": [
@@ -785,20 +787,21 @@
       "title": "Replace the removed object form of manualChunks and move to rolldownOptions",
       "appliesTo": "build.rolldownOptions.output",
       "when": "A Vite 7 config splits chunks with manualChunks",
-      "guidance": "Vite 8 removes the object form of output.manualChunks entirely and deprecates the function form; Rolldown's `codeSplitting` option is the documented replacement. Separately, build.rollupOptions is now an alias — the build options reference says to use build.rolldownOptions instead. A config that still uses the object form fails the build, and one that uses the function form keeps working with a deprecation warning.",
+      "guidance": "Vite 8 removes the object form of output.manualChunks entirely and deprecates the function form; Rolldown's `codeSplitting` option is the documented replacement. Separately, build.rollupOptions is now an alias — the build options reference says to use build.rolldownOptions instead. A config that still uses the object form fails the build, and one that uses the function form keeps working but is deprecated.",
       "avoid": "build: { rollupOptions: { output: { manualChunks: { vendor: [...] } } } }",
-      "prefer": "build: { rolldownOptions: { output: { codeSplitting: ... } } }",
+      "prefer": "build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'vendor', test: /node_modules/ }] } } } }",
       "checklist": [
         "Delete the object form of manualChunks",
         "Migrate chunking rules to Rolldown's codeSplitting",
         "Rename rollupOptions to rolldownOptions"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  build: {\n    rolldownOptions: {\n      output: {\n        // object-form manualChunks is removed in Vite 8;\n        // use Rolldown's codeSplitting option instead\n        codeSplitting: { /* see Rolldown's manual code splitting docs */ },\n      },\n    },\n  },\n})",
+      "example": "export default defineConfig({\n  build: {\n    rolldownOptions: {\n      output: {\n        // object-form manualChunks is removed in Vite 8;\n        // use Rolldown's codeSplitting option instead\n        codeSplitting: { groups: [{ name: \"vendor\", test: /node_modules/ }] },\n      },\n    },\n  },\n})",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/config/build-options",
-        "https://vite.dev/guide/build"
+        "https://vite.dev/guide/build",
+        "https://rolldown.rs/in-depth/manual-code-splitting"
       ]
     },
     {
@@ -877,12 +880,12 @@
       "appliesTo": "server.host / server.allowedHosts",
       "when": "Running the dev server, especially in a container or behind a tunnel",
       "guidance": "The dev server listens on localhost by default. Setting server.host to true or 0.0.0.0 exposes it to everyone who can reach the machine, and Vite protects against DNS rebinding by checking the Host header against server.allowedHosts. When you do need remote access, add the specific hostnames to allowedHosts rather than disabling the check; --host with a tunnel or a container port mapping is the usual reason the check trips.",
-      "avoid": "server: { host: true, allowedHosts: 'all' } on a shared or public network",
+      "avoid": "server: { host: true, allowedHosts: true } on a shared or public network",
       "prefer": "server: { allowedHosts: ['dev.internal.example.com'] }",
       "checklist": [
         "Keep server.host at localhost unless remote access is required",
         "List the exact hostnames in server.allowedHosts",
-        "Avoid disabling the host check with 'all'"
+        "Avoid disabling the host check with allowedHosts: true"
       ],
       "exampleLang": "ts",
       "example": "export default defineConfig({\n  server: {\n    host: \"localhost\",\n    allowedHosts: [\"dev.internal.example.com\"],\n  },\n})",
@@ -1034,24 +1037,23 @@
     {
       "id": "VITE-BP-038",
       "topic": "v8-upgrades",
-      "severity": "must",
-      "title": "Fix package.json type and exports — Vite 8 no longer sniffs the module format",
+      "severity": "should",
+      "title": "Vite 8 no longer picks between browser and module by file content",
       "appliesTo": "Module resolution",
       "when": "A dependency resolves to the wrong format or fails to resolve after upgrading",
-      "guidance": "Vite 8 removed module resolution by format sniffing: a file's module type now comes from the package's `type` field and its `exports`/`main` conditions rather than being guessed from its contents. A package with no \"type\": \"module\" but ESM syntax, or a dual package whose exports map is incomplete, now resolves differently. The migration guide's 'Module Type Support and Auto Detection' section covers the plugin-author side; for applications the practical fix is to declare type/exports correctly in your own packages.",
-      "avoid": "A local package that mixes ESM syntax with no \"type\" field in package.json",
-      "prefer": "Declare \"type\": \"module\" (or .cjs/.mjs extensions) and a complete exports map",
+      "guidance": "Vite 8 removed module resolution by format sniffing: when a package.json has both `browser` and `module`, Vite 7 looked at the file content and picked the ESM file, Vite 8 always follows the order of `resolve.mainFields`, where `browser` comes first. A package whose `browser` field points to a UMD file now resolves to that file. An `exports` map takes precedence over both fields, so declare one in your own packages. For a third-party package, map the field to the right file with `resolve.alias`, or change `resolve.mainFields`.",
+      "avoid": "A local package with a UMD browser field, an ESM module field and no exports map",
+      "prefer": "A complete exports map in your own packages, resolve.alias for a third-party package",
       "checklist": [
-        "Add \"type\": \"module\" to ESM-only packages",
-        "Use .cjs/.mjs extensions where the type differs per file",
+        "Look for dependencies with both browser and module fields and no exports map",
+        "Point resolve.alias at the ESM file of a third-party package that now resolves to UMD",
         "Give dual packages an explicit exports map with import/require conditions"
       ],
       "exampleLang": "json",
-      "example": "{\n  \"name\": \"@acme/ui\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"import\": \"./dist/index.mjs\",\n      \"require\": \"./dist/index.cjs\",\n      \"types\": \"./dist/index.d.ts\"\n    }\n  }\n}",
+      "example": "{\n  \"name\": \"@acme/ui\",\n  \"type\": \"module\",\n  \"exports\": {\n    \".\": {\n      \"types\": \"./dist/index.d.ts\",\n      \"import\": \"./dist/index.mjs\",\n      \"require\": \"./dist/index.cjs\"\n    }\n  }\n}",
       "source": "https://vite.dev/guide/migration",
       "sources": [
-        "https://vite.dev/guide/dep-pre-bundling",
-        "https://vite.dev/guide/features.md"
+        "https://vite.dev/config/shared-options"
       ]
     },
     {

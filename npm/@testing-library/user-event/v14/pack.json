@@ -800,7 +800,7 @@
       "topic": "core",
       "title": "Create the user-event instance inside the test, before render()",
       "appliesTo": "Jest/Vitest jsdom component tests using @testing-library/user-event 14 with a Testing Library render wrapper",
-      "severity": "must",
+      "severity": "should",
       "when": "Any test that drives DOM interaction through userEvent.",
       "guidance": "The docs recommend calling `userEvent.setup()` inside the test body before the component is rendered - inline, or returned from a local `setup(jsx)` helper - and discourage creating the instance or rendering components in `before`/`after` hooks. `setup()` performs the document workarounds once: `prepareDocument(config.document)`, `patchFocus(HTMLElement)` and `attachClipboardStubToView(defaultView)`, so the instance must exist before your component reads the stubbed `navigator.clipboard`. One instance owns one input device state (which keys are still pressed, pointer position and click count), so it must not be shared across tests: the next test would inherit pressed keys and a stale pointer.",
       "avoid": "Creating `const user = userEvent.setup()` at module scope or in `beforeAll`, or rendering in `beforeEach` and reusing the same instance in several tests.",
@@ -826,11 +826,11 @@
       "appliesTo": "Any async test that calls a userEvent.setup() instance or a direct user-event API, in particular inside loops",
       "severity": "must",
       "when": "Interacting with a list of rows, repeating an action, or asserting right after an interaction.",
-      "guidance": "Every API on a `setup()` instance is wrapped by `wrapAndBindImpl`, which returns `wrapAsync(...)` - a Promise - so each call must be awaited (or assigned, returned, `void`ed, or `.then`ed). The classic trap is `rows.forEach(async (row) => { await user.click(row) })`: `forEach` ignores the returned promises, so the loop finishes immediately, assertions run before the clicks happen, and any rejection surfaces as an unhandled rejection instead of failing the test. Use a `for...of` loop and await each step. Keep the interactions sequential - they share one device state - instead of `Promise.all`; if you really need concurrency, give each task its own `userEvent.setup()` instance, because each instance owns its own `System`.",
+      "guidance": "Every API on a `setup()` instance is wrapped by `wrapAndBindImpl`, which returns `wrapAsync(...)` - a Promise - so each call must be awaited (or its promise returned or awaited later). The classic trap is `rows.forEach(async (row) => { await user.click(row) })`: `forEach` ignores the returned promises, so the loop finishes immediately, assertions run before the clicks happen, and any rejection surfaces as an unhandled rejection instead of failing the test. Use a `for...of` loop and await each step. Keep the interactions sequential - they share one device state - instead of `Promise.all`; if you really need concurrency, give each task its own `userEvent.setup()` instance, because each instance owns its own `System`.",
       "avoid": "`items.forEach(async (item) => { await user.click(item) })`, an unawaited `user.click(...)` inside a loop body, or `Promise.all(items.map(i => user.click(i)))` on one instance.",
       "prefer": "`for (const item of items) { await user.click(item) }`, and one `userEvent.setup()` per concurrent task.",
       "checklist": [
-        "Every interaction call is awaited or explicitly handled (`void`, `return`, assignment, `.then`).",
+        "Every interaction call is awaited, or its promise is returned or awaited later.",
         "Loops that interact use `for...of` (or `for (let i...)`), never `forEach` with an async callback.",
         "Fresh instance per test, so a lingering pressed key cannot leak into the next assertion.",
         "`await Promise.all` is not used to parallelise interactions on the same instance."
@@ -1043,8 +1043,8 @@
       "appliesTo": "Tests using keyboard(), type() or tab() with special keys, shortcuts or modifier combinations",
       "severity": "must",
       "when": "Sending anything beyond plain printable characters, or sending a key by physical position.",
-      "guidance": "`keyboard(text)` parses the string with `readNextDescriptor`: `{key}` resolves a `keyboardMap` entry by its `key` case-insensitively, `[code]` resolves by its `code` case-insensitively (the physical key), and any other character is typed as itself. The brackets are escape characters and are doubled to type them literally: `{{a[[` produces `{`, `a`, `[`. Modifiers are held with a trailing `>` and released with a leading `/`: `{Shift>}A{/Shift}` is Shift down, `A`, Shift up; `{a>5}` triggers 5 keydowns, `{a>5/}` releases afterwards, `{/a}` releases a previously held key. Holding `Shift` sets `event.shiftKey` but does not change the produced character - pass the uppercase `A` yourself (`autoModify` reserves the right to change this in a future non-breaking release). An unknown descriptor does not throw: `parseKeyDef` falls back to `{key: 'Unknown', code: 'Unknown'}`. A malformed descriptor (unbalanced bracket, missing `}`/`]`) throws from `readNextDescriptor`.",
-      "avoid": "`keyboard('{enter}')`-style lowercase v13 names expecting special handling without checking the map, `keyboard('a')` expecting an uppercase `A` under a held Shift, or unbalanced `{`/`[` in the descriptor string.",
+      "guidance": "`keyboard(text)` parses the string with `readNextDescriptor`: `{key}` resolves a `keyboardMap` entry by its `key` case-insensitively, `[code]` resolves by its `code` case-insensitively (the physical key), and any other character is typed as itself. The brackets are escape characters and are doubled to type them literally: `{{a[[` produces `{`, `a`, `[`. Modifiers are held with a trailing `>` and released with a leading `/`: `{Shift>}A{/Shift}` is Shift down, `A`, Shift up; `{a>5}` triggers 5 keydowns, `{a>5/}` releases afterwards, `{/a}` releases a previously held key. Holding `Shift` sets `event.shiftKey` but does not change the produced character - pass the uppercase `A` yourself (the `autoModify` option is reserved for a future version that presses Shift for an `A` itself). An unknown descriptor does not throw: `{esc}` sends `key: 'esc', code: 'Unknown'`, so your handler for Escape never runs. A malformed descriptor (unbalanced bracket, missing `}`/`]`) throws from `readNextDescriptor`.",
+      "avoid": "`keyboard('{esc}')`-style v13 names that are not in the map (the key is `Escape`), `keyboard('a')` expecting an uppercase `A` under a held Shift, or unbalanced `{`/`[` in the descriptor string.",
       "prefer": "`keyboard('{Enter}')`, `keyboard('[KeyA]')`, `keyboard('{Shift>}A{/Shift}')`, `keyboard('{{a[[')` for literal brackets.",
       "checklist": [
         "Every special key uses a name that exists in `keyboardMap` (case-insensitive) or a `[code]` from the map.",
@@ -1052,7 +1052,7 @@
         "Literal `{` and `[` are doubled.",
         "Malformed-descriptor throws are only expected when the test asserts that error."
       ],
-      "example": "import userEvent from '@testing-library/user-event'\n\ntest('submits with Enter and selects all with a held Control', async () => {\n  const user = userEvent.setup()\n  render(<textarea />)\n  const box = screen.getByRole('textbox')\n\n  await user.keyboard('Hello{{World') // types: Hello{World\n  await user.keyboard('{Enter}') // key: Enter\n  await user.keyboard('[ShiftLeft>][KeyA][/ShiftLeft]') // physical keys\n  await user.keyboard('{Control>}a{/Control}') // Control+a\n  await user.keyboard('{Backspace>3/}') // 3 keydowns, then release\n})",
+      "example": "import {render, screen} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('submits with Enter and selects all with a held Control', async () => {\n  const user = userEvent.setup()\n  render(<textarea />)\n  await user.click(screen.getByRole('textbox')) // keys go to the focused element\n\n  await user.keyboard('Hello{{World') // types: Hello{World\n  await user.keyboard('{Enter}') // key: Enter\n  await user.keyboard('[ShiftLeft>][KeyA][/ShiftLeft]') // physical keys\n  await user.keyboard('{Control>}a{/Control}') // Control+a\n  await user.keyboard('{Backspace>3/}') // 3 keydowns, then release\n})",
       "exampleLang": "tsx",
       "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/keyboard/parseKeyDef.ts#L14-L50",
       "sources": [
@@ -1127,7 +1127,7 @@
         "`writeToClipboard` expectations match the instance type (true for setup(), false for direct APIs).",
         "A `paste()` with no argument only runs where a clipboard stub exists."
       ],
-      "example": "import userEvent from '@testing-library/user-event'\n\ntest('copies the selection to the clipboard stub', async () => {\n  const user = userEvent.setup() // writeToClipboard: true on the instance\n  render(<input defaultValue=\"foo bar baz\" />)\n  const input = screen.getByRole('textbox')\n\n  input.setSelectionRange(4, 7) // \"bar\"\n  const data = await user.cut()\n\n  expect(data?.getData('text')).toBe('bar')\n  await expect(window.navigator.clipboard.readText()).resolves.toBe('bar')\n\n  await user.paste('qux') // explicit data, no clipboard read needed\n  expect(input).toHaveValue('foo qux baz')\n})",
+      "example": "import {render, screen} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('copies the selection to the clipboard stub', async () => {\n  const user = userEvent.setup() // writeToClipboard: true on the instance\n  render(<input defaultValue=\"foo bar baz\" />)\n  const input = screen.getByRole<HTMLInputElement>('textbox')\n\n  await user.click(input) // cut() works on the focused element\n  input.setSelectionRange(4, 7) // \"bar\"\n  const data = await user.cut()\n\n  expect(data?.getData('text')).toBe('bar')\n  await expect(window.navigator.clipboard.readText()).resolves.toBe('bar')\n\n  await user.paste('qux') // explicit data, no clipboard read needed\n  expect(input).toHaveValue('foo qux baz')\n})",
       "exampleLang": "tsx",
       "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/clipboard/copy.ts#L5-L25",
       "sources": [

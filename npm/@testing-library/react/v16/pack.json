@@ -394,9 +394,9 @@
       "topic": "core",
       "title": "Find elements the way a user would: role, label and text before data-testid",
       "appliesTo": "Every query written against a rendered React tree",
-      "severity": "must",
+      "severity": "should",
       "when": "You are choosing which query family (ByRole, ByLabelText, ByText, ByTestId, ...) to use for an element.",
-      "guidance": "The library exists to query the DOM the way a user would: the intro page describes 'finding form elements by their label text (just like a user would), finding links and buttons from their text' and calls the data-testid query 'an escape hatch for elements where the text content and label do not make sense or is not practical'. The cheatsheet lists the eight families and what each finds: ByRole (aria role), ByLabelText (label or aria-label text), ByPlaceholderText, ByText (element text content), ByDisplayValue (form element value), ByAltText, ByTitle, ByTestId (data-testid attribute). Prefer ByRole and ByLabelText first because they also prove the markup is accessible; fall back to text queries, then to ByTestId. The API page adds that if you find yourself using container to query for rendered elements you should reconsider, because the queries are designed to be resilient to changes in the component.",
+      "guidance": "The library exists to query the DOM the way a user would: the intro page describes 'finding form elements by their label text (just like a user would), finding links and buttons from their text' and calls the data-testid query 'an escape hatch for elements where the text content and label do not make sense or is not practical'. The cheatsheet lists the eight families and what each finds: ByRole (aria role), ByLabelText (label or aria-label text), ByPlaceholderText, ByText (element text content), ByDisplayValue (form element value), ByAltText, ByTitle, ByTestId (data-testid attribute). Prefer ByRole and ByLabelText first because they only find elements that have a role or a label; fall back to text queries, then to ByTestId. The API page adds that if you find yourself using container to query for rendered elements you should reconsider, because the queries are designed to be resilient to changes in the component.",
       "avoid": "screen.getByTestId('submit-button') as the first choice, and container.querySelector('.btn-primary')",
       "prefer": "screen.getByRole('button', {name: 'Submit'}) and screen.getByLabelText(/email/i)",
       "checklist": [
@@ -470,9 +470,9 @@
       "topic": "core",
       "title": "Assert on what the user can see, not on component instances or internal state",
       "appliesTo": "All tests written with React Testing Library",
-      "severity": "must",
+      "severity": "should",
       "when": "You are tempted to read component state, call an instance method, or shallow-render a component.",
-      "guidance": "The FAQ states the library 'intentionally does NOT support shallow rendering', quotes the guiding principle that the more tests resemble the way software is used the more confidence they can give, and explains that Enzyme's damaging features are shallow rendering, APIs that select by component constructors, and APIs that read or drive component instances. Those features exist in React Testing Library only as a last resort, 'just not the default and natural way'. Tests should work with real DOM nodes rendered into jsdom and assert with queries plus user-visible text, roles and attributes; the API page warns against using container to query for rendered elements, and the FAQ shows mocking module boundaries (jest.mock) instead of mocks of component internals when an implementation detail has to be removed.",
+      "guidance": "The FAQ states the library 'intentionally does NOT support shallow rendering', quotes the guiding principle that the more tests resemble the way software is used the more confidence they can give, and explains that Enzyme's damaging features are shallow rendering, APIs that select by component constructors, and APIs that read or drive component instances. React Testing Library has no API for them; the FAQ says they should stay possible, 'just not the default and natural way'. Tests should work with real DOM nodes rendered into jsdom and assert with queries plus user-visible text, roles and attributes; the API page warns against using container to query for rendered elements, and the FAQ shows mocking module boundaries (jest.mock) instead of mocks of component internals when an implementation detail has to be removed.",
       "avoid": "expect(wrapper.instance().state.loading).toBe(true) or wrapper.find('FancyButton').props()",
       "prefer": "expect(screen.getByRole('status')).toHaveTextContent('Loading') and mocking the network boundary with your test server",
       "checklist": [
@@ -542,18 +542,18 @@
       "topic": "queries-and-async",
       "title": "Use queryBy* only to assert that something is absent",
       "appliesTo": "Every assertion built on get*/query*/find* queries",
-      "severity": "must",
+      "severity": "should",
       "when": "You need to read an element or to prove that it is not rendered.",
-      "guidance": "The cheatsheet defines the four base variants exactly: getBy returns the element and throws on no match and on multiple matches; findBy returns the element, throws on no match and on multiple matches, and must be awaited; queryBy returns null on no match, the element on one match and throws on multiple matches; the AllBy variants return arrays (throw/getAllBy, array/findAllBy, []/queryAllBy). Because queryBy silently returns null, using it to fetch an element you expect to exist turns a missing element into a confusing TypeError on the next line; use getBy* for presence and queryBy* only for the negative assertion. All of them throw when several elements match, so scope ambiguous queries with within(element) instead of relying on the first match.",
-      "avoid": "const button = screen.queryByRole('button')\nbutton.click()\n// or: expect(screen.getByText('No results')).not.toBeNull()",
+      "guidance": "The cheatsheet defines the four base variants exactly: getBy returns the element and throws on no match and on multiple matches; findBy returns the element, throws on no match and on multiple matches, and must be awaited; queryBy returns null on no match, the element on one match and throws on multiple matches; the AllBy variants return arrays (throw/getAllBy, array/findAllBy, []/queryAllBy). Because queryBy silently returns null, using it to fetch an element you expect to exist turns a missing element into a confusing TypeError on the next line; use getBy* for presence and queryBy* only for the negative assertion. The variants without All throw when several elements match, so scope ambiguous queries with within(element) instead of relying on the first match.",
+      "avoid": "const button = screen.queryByRole('button')\nbutton.click()\n// or: expect(screen.getByText('No results')).not.toBeInTheDocument()",
       "prefer": "expect(screen.queryByRole('alert')).not.toBeInTheDocument()\nexpect(screen.getByRole('button')).toBeEnabled()",
       "checklist": [
         "Expect the element to exist: use getBy* (sync) or findBy* (async).",
         "Expect the element to be missing: use queryBy* and assert null/not.toBeInTheDocument().",
         "Never query an element with queryBy* and then act on it.",
-        "Scope ambiguous matches with within(element) so multiple matches cannot throw."
+        "Scope ambiguous matches with within(element) so that only one element matches."
       ],
-      "example": "import {render, screen, within} from '@testing-library/react'\n\ntest('shows the error only after a failed submit', async () => {\n  render(<LoginForm />)\n\n  // absence: queryBy* returns null instead of throwing\n  expect(screen.queryByRole('alert')).not.toBeInTheDocument()\n\n  await userEvent.click(screen.getByRole('button', {name: 'Sign in'}))\n\n  // presence: getBy*/findBy* throw when the element is missing\n  const alert = await screen.findByRole('alert')\n  expect(within(alert).getByText('Invalid credentials')).toBeInTheDocument()\n})",
+      "example": "import {render, screen, within} from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('shows the error only after a failed submit', async () => {\n  render(<LoginForm />)\n\n  // absence: queryBy* returns null instead of throwing\n  expect(screen.queryByRole('alert')).not.toBeInTheDocument()\n\n  await userEvent.click(screen.getByRole('button', {name: 'Sign in'}))\n\n  // presence: getBy*/findBy* throw when the element is missing\n  const alert = await screen.findByRole('alert')\n  expect(within(alert).getByText('Invalid credentials')).toBeInTheDocument()\n})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
       "sources": [
@@ -648,7 +648,7 @@
         "Assert the resulting control state (input.value, option.selected, checkbox.checked) and the handler spy.",
         "Never assign el.value directly before dispatching an event."
       ],
-      "example": "test('change values via the fireEvent.change method', () => {\n  const handleChange = jest.fn()\n  const {container} = render(<input type=\"text\" onChange={handleChange} />)\n  const input = container.firstChild\n\n  fireEvent.change(input, {target: {value: 'a'}})\n\n  expect(handleChange).toHaveBeenCalledTimes(1)\n  expect(input.value).toBe('a')\n})\n\ntest('checkboxes use fireEvent.click', () => {\n  const handleChange = jest.fn()\n  const {container} = render(<input type=\"checkbox\" onChange={handleChange} />)\n  fireEvent.click(container.firstChild)\n  expect(container.firstChild.checked).toBe(true)\n})",
+      "example": "test('change values via the fireEvent.change method', () => {\n  const handleChange = jest.fn()\n  render(<input type=\"text\" onChange={handleChange} />)\n  const input = screen.getByRole<HTMLInputElement>('textbox')\n\n  fireEvent.change(input, {target: {value: 'a'}})\n\n  expect(handleChange).toHaveBeenCalledTimes(1)\n  expect(input.value).toBe('a')\n})\n\ntest('checkboxes use fireEvent.click', () => {\n  const handleChange = jest.fn()\n  render(<input type=\"checkbox\" onChange={handleChange} />)\n  const checkbox = screen.getByRole<HTMLInputElement>('checkbox')\n  fireEvent.click(checkbox)\n  expect(checkbox.checked).toBe(true)\n})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/faq"
     },
@@ -733,9 +733,9 @@
       "topic": "hooks-and-cleanup",
       "title": "Unmount deliberately to test effect cleanup and leftover subscriptions",
       "appliesTo": "Tests of components or hooks that register timers, listeners or subscriptions",
-      "severity": "must",
+      "severity": "should",
       "when": "You want to prove that an effect's cleanup runs, or that nothing keeps running after the component leaves the page.",
-      "guidance": "The API page describes unmount() as 'useful for testing what happens when your component is removed from the page (like testing that you don't leave event handlers hanging around causing memory leaks)', and the renderHook result exposes the same unmount to test hook cleanup. The upstream stopwatch test unmounts a running timer, asserts the container is empty, and then waits to be sure the interval was cleared instead of firing setState on an unmounted component; the cleanup test asserts that effect cleanup functions run. Note that cleanup() only unmounts and removes containers (src/pure.js), and the cleanup tests assert it neither flushes microtasks nor suppresses React's missing-act warning, so async leftovers must be awaited inside the test, not left to cleanup.",
+      "guidance": "The API page describes unmount() as 'useful for testing what happens when your component is removed from the page (like testing that you don't leave event handlers hanging around causing memory leaks)', and the renderHook result exposes the same unmount to test hook cleanup. The upstream stopwatch test unmounts a running timer, asserts the container is empty, and then waits to see if the interval was cleared (current React ignores setState on an unmounted component without a warning, so assert on the timer itself); the cleanup test asserts that effect cleanup functions run. Note that cleanup() only unmounts and removes containers (src/pure.js), and the cleanup tests assert it neither flushes microtasks nor suppresses React's missing-act warning, so async leftovers must be awaited inside the test, not left to cleanup.",
       "avoid": "A test that renders a component with a setInterval and then asserts the spy is uncalled after the suite ends.",
       "prefer": "const {unmount, container} = render(<StopWatch />); unmount(); expect(container).toBeEmptyDOMElement()",
       "checklist": [
@@ -744,7 +744,7 @@
         "Assert that the cleanup cleared timers, listeners or subscriptions.",
         "Do not rely on cleanup() to flush pending async work."
       ],
-      "example": "test('unmounts a component and clears its interval', async () => {\n  const {unmount, container} = render(<StopWatch />)\n\n  fireEvent.click(screen.getByText('Start'))\n  unmount()\n\n  expect(container).toBeEmptyDOMElement()\n  // wait to see whether the interval was cleared\n  await new Promise(resolve => setTimeout(resolve, 5))\n})\n\ntest('cleanup runs effect cleanup functions', () => {\n  const spy = jest.fn()\n  const Test = () => {\n    React.useEffect(() => spy)\n    return null\n  }\n  render(<Test />)\n  cleanup()\n  expect(spy).toHaveBeenCalledTimes(1)\n})",
+      "example": "test('unmounts a component and clears its interval', () => {\n  const clearIntervalSpy = jest.spyOn(globalThis, 'clearInterval')\n  const {unmount, container} = render(<StopWatch />)\n\n  fireEvent.click(screen.getByText('Start'))\n  unmount()\n\n  expect(container).toBeEmptyDOMElement()\n  expect(clearIntervalSpy).toHaveBeenCalled()\n})\n\ntest('cleanup runs effect cleanup functions', () => {\n  const spy = jest.fn()\n  const Test = () => {\n    React.useEffect(() => spy)\n    return null\n  }\n  render(<Test />)\n  cleanup()\n  expect(spy).toHaveBeenCalledTimes(1)\n})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/api",
       "sources": [
@@ -784,9 +784,9 @@
       "topic": "hooks-and-cleanup",
       "title": "Do not wrap render, fireEvent or renderHook in act() by hand",
       "appliesTo": "Tests that import act from @testing-library/react or react",
-      "severity": "must",
+      "severity": "should",
       "when": "A test wraps render(), fireEvent, renderHook, waitFor or a query in act(), or triggers a state update by hand.",
-      "guidance": "The cheatsheet says React Testing Library 'wraps render and fireEvent in a call to act already so most cases should not require using it manually'. In the pinned source renderRoot runs the mount inside act(), fireEvent dispatches through an act-wrapping eventWrapper (which guards against nested acts with its own inEventWrapper flag), and waitFor's asyncWrapper switches IS_REACT_ACT_ENVIRONMENT off for the duration of the wait and restores it afterwards. The exported act() adds the same global-flag bookkeeping around React's act and restores it even when the callback throws, so a manual act() around an RTL call just nests acts. Use act() only for state updates you trigger yourself, such as calling a setter returned by renderHook, and import it from '@testing-library/react'.",
+      "guidance": "The cheatsheet says React Testing Library 'wraps render and fireEvent in a call to act already so most cases should not require using it manually'. In the pinned source renderRoot runs the mount inside act(), fireEvent dispatches through an act-wrapping eventWrapper (which guards against nested acts with its own inEventWrapper flag), and waitFor's asyncWrapper switches IS_REACT_ACT_ENVIRONMENT off for the duration of the wait and restores it afterwards. The exported act() adds the same global-flag bookkeeping around React's act and restores it even when the callback throws, so a manual act() around render or fireEvent just nests acts. Around waitFor or findBy* it holds back the updates they wait for, and they time out. Use act() only for state updates you trigger yourself, such as calling a setter returned by renderHook, and import it from '@testing-library/react'.",
       "avoid": "act(() => {\n  render(<App />)\n})\nact(() => {\n  fireEvent.click(button)\n})",
       "prefer": "render(<App />)\nfireEvent.click(button)\n// manual act only for a state update you trigger yourself\nact(() => result.current.increment())",
       "checklist": [
@@ -794,7 +794,7 @@
         "Use findBy*/waitFor for async updates instead of act with a sleep.",
         "Reach for act() only when calling a state setter or dispatch you own.",
         "Import act from '@testing-library/react', never from react-dom/test-utils.",
-        "The 'not wrapped in act(...)' warning means an update happened outside the test; await the async work instead of wrapping more code in act()."
+        "The 'not wrapped in act(...)' warning usually means an async update ran after the test stopped waiting; await the async work instead of wrapping more code in act()."
       ],
       "example": "import {act, renderHook} from '@testing-library/react'\n\ntest('increments through the returned setter', () => {\n  const {result} = renderHook(() => useCounter())\n\n  // no act() needed: renderHook already ran inside act\n  expect(result.current.count).toBe(0)\n\n  // manual act only around the state update this test triggers\n  act(() => result.current.increment())\n  expect(result.current.count).toBe(1)\n})",
       "exampleLang": "tsx",

@@ -604,7 +604,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "Writing or migrating any React Query call site",
-      "guidance": "v5 dropped every positional overload. useQuery(key, fn, options), useInfiniteQuery(key, fn, options) and useMutation(fn, options) were removed; in development React Query throws \"Bad argument type. Starting with v5, only the Object form is allowed when calling query related functions\". useIsFetching/useIsMutating take a filters object as their first argument, and every QueryClient method - invalidateQueries, removeQueries, resetQueries, cancelQueries, refetchQueries, getQueriesData, setQueriesData, isFetching - takes one filters object instead of (key, filters, options). getQueryData and getQueryState take the query key only. The migration codemod remove-overloads rewrites most of these shapes, but review its output.",
+      "guidance": "v5 dropped every positional overload. useQuery(key, fn, options), useInfiniteQuery(key, fn, options) and useMutation(fn, options) were removed; in development the query hooks throw `Bad argument type. Starting with v5, only the \"Object\" form is allowed when calling query related functions`, and `useMutation(fn)` fails with `No mutationFn found` when you call mutate. useIsFetching/useIsMutating take a filters object as their first argument, and every QueryClient method - invalidateQueries, removeQueries, resetQueries, cancelQueries, refetchQueries, getQueriesData, setQueriesData, isFetching - takes a filters object as its first argument instead of the key. getQueryData and getQueryState take the query key only. The migration codemod remove-overloads rewrites most of these shapes, but review its output.",
       "avoid": "useQuery(['todos'], fetchTodos, { staleTime: 5000 }) and queryClient.invalidateQueries(['todos'])",
       "prefer": "useQuery({ queryKey: ['todos'], queryFn: fetchTodos, staleTime: 5000 }) and queryClient.invalidateQueries({ queryKey: ['todos'] })",
       "checklist": [
@@ -749,7 +749,7 @@
       "checklist": [
         "Delete onSuccess, onError and onSettled from every useQuery/useInfiniteQuery call",
         "Move write side effects into the useMutation callbacks",
-        "Move read reactions into an effect keyed on data/error, or into the selector",
+        "Move read reactions into an effect keyed on data/error",
         "Keep cache-global handlers in new QueryCache({ onSuccess }) / MutationCache({ onSuccess })"
       ],
       "example": "const mutation = useMutation({\n  mutationFn: addTodo,\n  onSuccess: async () => {\n    await queryClient.invalidateQueries({ queryKey: ['todos'] })\n    toast('Todo created')\n  },\n  onError: (error) => toast.error(error.message),\n})\n\n// Queries no longer accept callbacks:\nconst { data } = useQuery({ queryKey: ['todos'], queryFn: fetchTodos })",
@@ -882,7 +882,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "Applying a cache-level optimistic update in onMutate",
-      "guidance": "Three steps in this order: await queryClient.cancelQueries({ queryKey }) so a refetch that is already in flight cannot land after the optimistic write and overwrite it; const previous = queryClient.getQueryData(key) to snapshot the value for the rollback; queryClient.setQueryData(key, next) or setQueryData(key, old => next) to render the optimistic value. onMutate may be async and its return value is handed to onError and onSettled as the third argument, which is exactly how the snapshot travels to the rollback. The updater must always return a value - returning undefined is treated as \"no change\" and the optimistic write is dropped.",
+      "guidance": "Three steps in this order: await queryClient.cancelQueries({ queryKey }) so a refetch that is already in flight cannot land after the optimistic write and overwrite it; const previous = queryClient.getQueryData(key) to snapshot the value for the rollback; queryClient.setQueryData(key, next) or setQueryData(key, old => next) to render the optimistic value. onMutate may be async and its return value is handed to onError as the third argument and to onSettled as the fourth, which is exactly how the snapshot travels to the rollback. The updater must always return a value - returning undefined is treated as \"no change\" and the optimistic write is dropped.",
       "avoid": "Calling setQueryData in onMutate without cancelQueries, or returning nothing from the updater",
       "prefer": "await cancelQueries -> getQueryData snapshot -> setQueryData with a returning updater -> return the snapshot",
       "checklist": [
@@ -906,7 +906,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "A cache-level optimistic update can fail because the server rejected the write",
-      "guidance": "onError receives (error, variables, onMutateResult): restore the snapshot returned from onMutate with setQueryData. onSettled runs after both success and failure and is the correct place to invalidateQueries, so the cache converges on the server truth even when the rollback was imperfect or the component unmounted mid-flight. Keep the snapshot shape defensive - treat onMutateResult as optional because onError also runs when onMutate never completed. Optimistic updates do not apply to infinite queries, whose cache entry is a { pages, pageParams } object rather than a plain value.",
+      "guidance": "onError receives (error, variables, onMutateResult): restore the snapshot returned from onMutate with setQueryData. onSettled runs after both success and failure and is the correct place to invalidateQueries, so the cache converges on the server truth even when the rollback was imperfect or the component unmounted mid-flight. Keep the snapshot shape defensive - treat onMutateResult as optional because onError also runs when onMutate never completed. The cache entry of an infinite query is a { pages, pageParams } object rather than a plain value, so an optimistic update must return that shape.",
       "avoid": "Rolling back only in the happy path, or skipping the onSettled invalidation once a rollback exists",
       "prefer": "setQueryData(key, onMutateResult?.previous) in onError and invalidateQueries in onSettled",
       "checklist": [
@@ -951,7 +951,7 @@
       "topic": "pagination-and-infinite",
       "title": "Keep the previous page on screen with placeholderData: keepPreviousData",
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
-      "severity": "must",
+      "severity": "should",
       "when": "A paged or filtered list refetches while the user changes page, sort or filter",
       "guidance": "v5 removed the keepPreviousData boolean option and the isPreviousData flag. Import the keepPreviousData function from @tanstack/react-query and pass it as placeholderData; the previous query's data stays rendered while the new page loads, and isPlaceholderData tells you it is transitional. Two behavioural differences are documented: placeholderData puts the query in success state even if the previous query had errored, and dataUpdatedAt stays at 0 while placeholder data is shown. placeholderData is not supported by the suspense hooks, so advance page changes inside startTransition there.",
       "avoid": "useQuery({ queryKey, queryFn, keepPreviousData: true }) - the option is ignored in v5",
@@ -1000,7 +1000,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "Building an infinite scroll or load-more list with useInfiniteQuery",
-      "guidance": "v5 made two page parameters explicit. initialPageParam provides the cursor for the first fetch; without it the first request has no cursor and the types do not compile. getNextPageParam(lastPage, allPages, lastPageParam, allPageParams) computes the cursor for the following page and returns null or undefined when there is no next page, which is exactly what flips hasNextPage to false. Manual mode - omitting getNextPageParam and driving pages by hand - was removed. Use initialPageParam: null when the server has no cursor for the first page and getNextPageParam returns the first real cursor.",
+      "guidance": "v5 made two page parameters explicit. initialPageParam provides the cursor for the first fetch; without it the first request has no cursor and the types do not compile. getNextPageParam(lastPage, allPages, lastPageParam, allPageParams) computes the cursor for the following page and returns null or undefined when there is no next page, which is exactly what flips hasNextPage to false. Manual mode - passing a pageParam to fetchNextPage by hand - was removed, so getNextPageParam is required. Use initialPageParam: null when the server has no cursor for the first page and getNextPageParam returns the first real cursor.",
       "avoid": "useInfiniteQuery({ queryKey, queryFn }) without initialPageParam, or getNextPageParam returning 0 to mean \"no more\"",
       "prefer": "initialPageParam: 0 (or null) plus getNextPageParam: (lastPage) => lastPage.nextCursor ?? null",
       "checklist": [
@@ -1069,7 +1069,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "Using useSuspenseQuery, useSuspenseInfiniteQuery or useSuspenseQueries",
-      "guidance": "The suspense hooks never return a pending state: they suspend while fetching, so an enclosing <Suspense fallback> is mandatory, and data is guaranteed to be defined afterwards (no isPending narrowing). When the fetch fails and no cached data exists they throw the error to the nearest error boundary, so an error boundary is mandatory too. A failed background refetch keeps rendering the cached data instead of throwing. Because the component suspends, place the boundary as close to the data as possible so the rest of the page stays interactive, and prefetch the query on hover or navigation when the fallback would flash.",
+      "guidance": "The suspense hooks never return a pending state: they suspend while fetching, so without an enclosing <Suspense fallback> the whole root stays empty until the data arrives, and data is guaranteed to be defined afterwards (no isPending narrowing). When the fetch fails and no cached data exists they throw the error to the nearest error boundary, so without an error boundary React removes the whole tree. A failed background refetch keeps rendering the cached data instead of throwing. Because the component suspends, place the boundary as close to the data as possible so the rest of the page stays interactive, and prefetch the query on hover or navigation when the fallback would flash.",
       "avoid": "Calling useSuspenseQuery in a component tree without <Suspense> and an error boundary above it",
       "prefer": "<ErrorBoundary><Suspense fallback={...}><Posts /></Suspense></ErrorBoundary>",
       "checklist": [
@@ -1093,7 +1093,7 @@
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
       "severity": "must",
       "when": "Reusing a shared queryOptions object in both useQuery and useSuspenseQuery",
-      "guidance": "useSuspenseQuery and useSuspenseInfiniteQuery override enabled with true, placeholderData with undefined and throwOnError with the suspense default, so those options are ignored on the suspense hooks. A query that can be disabled belongs in useQuery. The query function may not be skipToken - useSuspenseQuery logs \"skipToken is not allowed for useSuspenseQuery\" and suspends. The suspense default for throwOnError is (error, query) => typeof query.state.data === \"undefined\": stale data renders instead of a fallback, and if you want every error to reach the error boundary you must throw the returned error yourself.",
+      "guidance": "useSuspenseQuery and useSuspenseInfiniteQuery override enabled with true, placeholderData with undefined and throwOnError with the suspense default, so those options are ignored on the suspense hooks. A query that can be disabled belongs in useQuery. The query function may not be skipToken - useSuspenseQuery logs \"skipToken is not allowed for useSuspenseQuery\" in development, and the fetch fails with `Missing queryFn`. The suspense default for throwOnError is (error, query) => typeof query.state.data === \"undefined\": stale data renders instead of a fallback, and if you want every error to reach the error boundary you must throw the returned error yourself.",
       "avoid": "useSuspenseQuery({ queryKey, queryFn: id ? () => fetchTodo(id) : skipToken })",
       "prefer": "useQuery for conditional queries; useSuspenseQuery only for queries that always run",
       "checklist": [
@@ -1138,18 +1138,18 @@
       "topic": "suspense-and-ssr",
       "title": "SSR: prefetch with the shared queryOptions, dehydrate the client, then hydrate with HydrationBoundary",
       "appliesTo": "React 18/19 with @tanstack/react-query 5",
-      "severity": "must",
+      "severity": "should",
       "when": "Rendering React Query data on the server with Next.js, Remix or a custom Node server",
-      "guidance": "The flow is prefetch, dehydrate, hydrate. On the server create a QueryClient, await prefetchQuery/fetchQuery with the same queryOptions the component uses, then pass dehydrate(queryClient) to the client and wrap the tree in <HydrationBoundary state={dehydratedState}>. dehydrate only includes successful queries, so failed prefetches are not shipped; swallow an expected prefetch error with .catch(noop) when the loader must not fail. Server and client must produce identical query hashes, which is why both sides should use the same queryOptions helpers and the same defaultOptions.",
+      "guidance": "The flow is prefetch, dehydrate, hydrate. On the server create a QueryClient, await queryClient.query(options) with the same queryOptions the component uses (prefetchQuery and fetchQuery still work but are deprecated), then pass dehydrate(queryClient) to the client and wrap the tree in <HydrationBoundary state={dehydratedState}>. dehydrate only includes successful queries, so failed prefetches are not shipped; `query` rejects when the fetch fails, so add .catch(noop) when the loader must not fail. Server and client must produce identical query hashes, which is why both sides should use the same queryOptions helpers and the same defaultOptions.",
       "avoid": "Prefetching a query with a hand-written key that differs from the one the component uses, or wrapping the tree without HydrationBoundary",
-      "prefer": "await queryClient.prefetchQuery(xOptions) then dehydrate(queryClient) then <HydrationBoundary state={state}>",
+      "prefer": "await queryClient.query(xOptions) then dehydrate(queryClient) then <HydrationBoundary state={state}>",
       "checklist": [
         "Prefetch every query the first render needs, using the shared queryOptions helper",
         "Serialize dehydrate(queryClient) and pass it to the client",
         "Wrap the tree in <HydrationBoundary state={dehydratedState}>",
         "Keep queryOptions and defaultOptions identical on both sides"
       ],
-      "example": "// loader / server entry\nexport async function loader() {\n  const queryClient = new QueryClient()\n  await queryClient.prefetchQuery(todosOptions)\n  return { dehydratedState: dehydrate(queryClient) }\n}\n\n// client entry\nconst { dehydratedState } = useLoaderData()\nreturn (\n  <QueryClientProvider client={queryClient}>\n    <HydrationBoundary state={dehydratedState}>\n      <App />\n    </HydrationBoundary>\n  </QueryClientProvider>\n)",
+      "example": "// loader / server entry\nexport async function loader() {\n  const queryClient = new QueryClient()\n  await queryClient.query(todosOptions)\n  return { dehydratedState: dehydrate(queryClient) }\n}\n\n// client entry\nconst { dehydratedState } = useLoaderData()\nreturn (\n  <QueryClientProvider client={queryClient}>\n    <HydrationBoundary state={dehydratedState}>\n      <App />\n    </HydrationBoundary>\n  </QueryClientProvider>\n)",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/query/latest/docs/framework/react/guides/ssr",
       "sources": [
@@ -1221,7 +1221,7 @@
         "Remember throwOnError defaults to false",
         "Pair the error boundary with QueryErrorResetBoundary for retries"
       ],
-      "example": "const { data } = useQuery({\n  queryKey: ['todos'],\n  queryFn: fetchTodos,\n  throwOnError: (error) => error.status >= 500,\n})\n\n// mutations use the same option shape\nuseMutation({ mutationFn: saveTodo, throwOnError: true })",
+      "example": "const { data } = useQuery({\n  queryKey: ['todos'],\n  queryFn: fetchTodos,\n  throwOnError: (error) => isServerError(error),\n})\n\n// mutations use the same option shape\nuseMutation({ mutationFn: saveTodo, throwOnError: true })",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/query/latest/docs/framework/react/guides/migrating-to-v5",
       "sources": [

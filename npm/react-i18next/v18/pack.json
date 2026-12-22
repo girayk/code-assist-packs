@@ -189,7 +189,7 @@
         "The lockfile resolves a single react-i18next copy, so no hook logs NO_I18NEXT_INSTANCE.",
         "Per-request or per-test instances reach the components as an i18n prop or through I18nextProvider."
       ],
-      "example": "// src/i18n.ts\nimport i18next from 'i18next';\nimport { initReactI18next } from 'react-i18next';\n\nexport const i18n = i18next.createInstance();\n\nexport const ready = i18n.use(initReactI18next).init({\n  lng: 'en',\n  fallbackLng: 'en',\n  ns: ['translation'],\n  defaultNS: 'translation',\n  resources: { en: { translation: { welcome: 'Welcome' } } },\n});\n\n// src/main.tsx\nimport { ready } from './i18n';\n\nready.then(() => {\n  createRoot(document.getElementById('root')!).render(<App />);\n});",
+      "example": "// src/i18n.ts\nimport i18next from 'i18next';\nimport { initReactI18next } from 'react-i18next';\n\nexport const i18n = i18next.createInstance();\n\nexport const ready = i18n.use(initReactI18next).init({\n  lng: 'en',\n  fallbackLng: 'en',\n  ns: ['translation'],\n  defaultNS: 'translation',\n  resources: { en: { translation: { welcome: 'Welcome' } } },\n});\n\n// src/main.tsx\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport { ready } from './i18n';\n\nready.then(() => {\n  createRoot(document.getElementById('root')!).render(<App />);\n});",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/initReactI18next.js#L3-L11",
       "sources": [
@@ -203,9 +203,9 @@
       "topic": "core",
       "title": "Await the init promise before the first render and before useSSR",
       "appliesTo": "Application bootstrap, server entry points, test setup",
-      "severity": "must",
+      "severity": "should",
       "when": "i18next.init() is asynchronous (a backend, or a resources object that is loaded on demand).",
-      "guidance": "init() returns a promise that settles when the initial resources are loaded, so render only after it settles: top-level await in the entry module, or a bootstrap that awaits before createRoot(...).render(...). react-i18next does not enforce this. A hook with no instance logs NO_I18NEXT_INSTANCE and keeps going (src/useTranslation.js L114-L120), and useSSR logs I18N_NOT_INITIALIZED and returns without hydrating while services.resourceStore is missing: 'i18n instance was found but not initialized (services.resourceStore is missing). Make sure you call i18next.init() before using useSSR, e.g. at module level, not only in getStaticProps/getServerSideProps.' (src/useSSR.js L23-L30). While the languages are still empty, hasLoadedNamespace logs NO_LANGUAGES (src/utils.js L69-L75). With the default useSuspense: true an un-awaited init surfaces as a thrown loading promise instead, not as an error.",
+      "guidance": "init() returns a promise that settles when the initial resources are loaded, so render only after it settles: top-level await in the entry module, or a bootstrap that awaits before createRoot(...).render(...). react-i18next does not enforce this. A hook with no instance logs NO_I18NEXT_INSTANCE and keeps going (src/useTranslation.js L114-L120), and useSSR logs I18N_NOT_INITIALIZED and returns without hydrating while services.resourceStore is missing: 'i18n instance was found but not initialized (services.resourceStore is missing). Make sure you call i18next.init() before using useSSR, e.g. at module level, not only in getStaticProps/getServerSideProps.' (src/useSSR.js L23-L30). While the languages are still empty, hasLoadedNamespace logs NO_LANGUAGES in debug mode (src/utils.js L69-L75). With the default useSuspense: true an un-awaited init surfaces as a thrown loading promise instead, not as an error, so a <Suspense> boundary shows its fallback until the texts are there.",
       "avoid": "Calling init() and rendering in the same tick, or initialising only inside a data-fetching callback.",
       "prefer": "await the init promise (or the exported ready promise) in the entry module, then render.",
       "checklist": [
@@ -213,7 +213,7 @@
         "Entry modules initialise at module level, not only inside getStaticProps or getServerSideProps.",
         "Tests await init, or hand the instance a synchronous resources object, before rendering."
       ],
-      "example": "// src/i18n.ts\nexport const ready = i18n.use(initReactI18next).init({ lng: 'en', resources });\n\n// src/main.tsx\nimport { ready } from './i18n';\n\nready.then(() => createRoot(document.getElementById('root')!).render(<App />));\n\n// server entry: module level, not inside a request handler\nimport i18next from 'i18next';\n\nawait i18next.init({ lng: 'de', resources });\n// only now render, and only now call useSSR(...)",
+      "example": "// src/i18n.ts\nexport const ready = i18n.use(initReactI18next).init({ lng: 'en', resources });\n\n// src/main.tsx\nimport { createRoot } from 'react-dom/client';\nimport App from './App';\nimport { ready } from './i18n';\n\nready.then(() => createRoot(document.getElementById('root')!).render(<App />));\n\n// server entry: module level, not inside a request handler\nimport i18next from 'i18next';\nimport { initReactI18next } from 'react-i18next';\n\nawait i18next.use(initReactI18next).init({ lng: 'de', resources });\n// only now render, and only now call useSSR(...)",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useSSR.js#L23-L30",
       "sources": [
@@ -227,9 +227,9 @@
       "topic": "core",
       "title": "Read the ready flag from useTranslation instead of rendering keys",
       "appliesTo": "Components that call useTranslation, in particular with useSuspense: false",
-      "severity": "must",
+      "severity": "should",
       "when": "The component can render before every namespace in the hook's list has loaded.",
-      "guidance": "useTranslation returns the tuple [t, i18n, ready] and also exposes the same three values as properties, so both const [t, i18n, ready] = useTranslation('ns') and const { t, ready } = useTranslation('ns') work (index.d.ts L286-L294). ready is true only when the instance is initialised (isInitialized or initializedStoreOnce) and hasLoadedNamespace is true for every namespace of the hook (src/useTranslation.js L150-L152). With useSuspense: false the hook never throws for a loading namespace: it starts the load in an effect and re-renders when it finishes (L218-L227), and the t it hands out while ready is false logs USE_T_BEFORE_READY once per instance: 'useTranslation: t was called before ready. When using useSuspense: false, make sure to check the ready flag before using t.' (L244-L254). The warning fires on any t() call before ready, defaultValue included, so render a skeleton or your own fallback text in that branch.",
+      "guidance": "useTranslation returns the tuple [t, i18n, ready] and also exposes the same three values as properties, so both const [t, i18n, ready] = useTranslation('ns') and const { t, ready } = useTranslation('ns') work (index.d.ts L286-L294). ready is true only when the instance is initialised (isInitialized or initializedStoreOnce) and hasLoadedNamespace is true for every namespace of the hook (src/useTranslation.js L150-L152). With useSuspense: false the hook never throws for a loading namespace: it starts the load in an effect and re-renders when it finishes (L218-L227), and the t it hands out while ready is false logs USE_T_BEFORE_READY once per instance (with debug: true only): 'useTranslation: t was called before ready. When using useSuspense: false, make sure to check the ready flag before using t.' (L244-L254). The warning fires on any t() call before ready, defaultValue included, so render a skeleton or your own fallback text in that branch.",
       "avoid": "Rendering t('welcome') while ready is false and showing the raw key until the bundle arrives.",
       "prefer": "if (!ready) return <Skeleton />; and otherwise t('welcome').",
       "checklist": [
@@ -237,7 +237,7 @@
         "The not-ready branch renders a skeleton or hard-coded text without calling t().",
         "A test asserts ready: false first, as test/useTranslation.ready.spec.jsx L116-L137 does."
       ],
-      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Greeting() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n\n  // no t() call before ready: the hook logs USE_T_BEFORE_READY on the first one\n  if (!ready) return <Skeleton />;\n  return <p>{t('welcome')}</p>;\n}\n\n// a title that must show something in both states keeps the fallback text out of t()\nexport function Title() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n  return <h1>{ready ? t('welcome') : 'Welcome'}</h1>;\n}",
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Greeting() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n\n  // no t() call before ready: with debug: true the hook logs USE_T_BEFORE_READY on the first one\n  if (!ready) return <Skeleton />;\n  return <p>{t('welcome')}</p>;\n}\n\n// a title that must show something in both states keeps the fallback text out of t()\nexport function Title() {\n  const { t, ready } = useTranslation('translation', { useSuspense: false });\n  return <h1>{ready ? t('welcome') : 'Welcome'}</h1>;\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L244-L254",
       "sources": [
@@ -249,11 +249,11 @@
     {
       "id": "REACT-I18NEXT-BP-004",
       "topic": "core",
-      "title": "Call useTranslation and render Trans at the top level, never conditionally",
+      "title": "Call useTranslation at the top level, never conditionally",
       "appliesTo": "Function components and custom hooks",
       "severity": "must",
       "when": "A component wants translated text only in some branches, or inside a loop, callback or class method.",
-      "guidance": "useTranslation is a hook: it calls useContext, useCallback, useMemo, useEffect, useRef, useState and useSyncExternalStore from react (src/useTranslation.js L1-L9) and throws the loading promise while suspended (L263-L272). The <Trans> component calls useRerenderOnEvents, which runs useSyncExternalStore too (src/Trans.js L24-L27, src/useTranslation.js L89-L105). Calling either inside an if, a loop, a ternary branch or an event handler changes the hook order and React raises its own error; react-i18next adds no warning of its own for it. Class components get the same data from withTranslation (it injects t, i18n and tReady from the hook, src/withTranslation.js L7-L15) or from the <Translation> render prop (src/Translation.js L3-L13).",
+      "guidance": "useTranslation is a hook: it calls useContext, useCallback, useMemo, useEffect, useRef, useState and useSyncExternalStore from react (src/useTranslation.js L1-L9) and throws the loading promise while suspended (L263-L272). The <Trans> component calls useRerenderOnEvents, which runs useSyncExternalStore too (src/Trans.js L24-L27, src/useTranslation.js L89-L105). Calling useTranslation, or Trans as a plain function, inside an if, a loop, a ternary branch or an event handler breaks the hook order, and React throws in most cases; react-i18next adds no warning of its own for it. A <Trans> element inside a condition is fine. Class components get the same data from withTranslation (it injects t, i18n and tReady from the hook, src/withTranslation.js L7-L15) or from the <Translation> render prop (src/Translation.js L3-L13).",
       "avoid": "if (needsText) { useTranslation('ns'); } and {items.map(() => useTranslation())}.",
       "prefer": "Call the hook once at the top of the component, then branch on the returned values.",
       "checklist": [
@@ -397,7 +397,7 @@
       "appliesTo": "<Trans>, <TransWithoutContext>, <IcuTrans>",
       "severity": "must",
       "when": "A translation contains elements that have to become React components (links, buttons, custom components).",
-      "guidance": "Trans output is text and React elements, never HTML. The components prop is either an array, indexed by the tag number of the translation (<0>, <1>), or a map from tag name to element ({ Link: <Link /> } makes <Link>...</Link> work); both shapes are in the type: components?: readonly React.ReactElement[] | { readonly [tagName: string]: React.ReactElement } (TransWithoutContext.d.ts L35). generateComponents accepts an array or an object only; anything else logs TRANS_INVALID_COMPONENTS ('<Trans /> \"components\" prop expects an object or array') and returns null, so the tags stay literal text (src/TransWithoutContext.js L448-L470). Because values are escaped before parsing and decoded afterwards, an interpolated value can never become a tag or close an attribute (CHANGELOG.md L21).",
+      "guidance": "Trans output is text and React elements, never HTML. The components prop is either an array, indexed by the tag number of the translation (<0>, <1>), or a map from tag name to element ({ Link: <Link /> } makes <Link>...</Link> work); both shapes are in the type: components?: readonly React.ReactElement[] | { readonly [tagName: string]: React.ReactElement } (TransWithoutContext.d.ts L35). generateComponents accepts an array or an object only; anything else logs TRANS_INVALID_COMPONENTS in debug mode ('<Trans /> \"components\" prop expects an object or array') and returns null, so the tags stay literal text (src/TransWithoutContext.js L448-L470). Because values are escaped before parsing and decoded afterwards, a value inserted with {{var}} can never become a tag or close an attribute (CHANGELOG.md L21); {{- var}} is inserted unescaped, so keep it for your own values.",
       "avoid": "dangerouslySetInnerHTML={{ __html: t('sentence') }} and string concatenation around t() to inject a link.",
       "prefer": "components={[<Link to='/msgs' />]} for numbered tags or components={{ Link: <Link to='/msgs' /> }} for named tags.",
       "checklist": [
@@ -491,7 +491,7 @@
       "topic": "suspense-ssr-and-typescript",
       "title": "Set the react options on every instance: v18 keeps them on the instance",
       "appliesTo": "initReactI18next, i18next init options, setDefaults()",
-      "severity": "must",
+      "severity": "should",
       "when": "The app creates more than one i18next instance, or relies on useSuspense/bindI18n/nsMode being global.",
       "guidance": "In 18.0.0 initReactI18next.init(instance) only calls setI18n(instance): the instance's react options (nsMode, defaultTransParent, bindI18n, bindI18nStore, transEmptyNodeValue, useSuspense, hashTransKey, transSupportBasicHtmlNodes, transKeepBasicHtmlNodesFor, transWrapTextNodes, transDefaultProps, keyPrefix, unescape) stay on i18n.options.react and are read per instance where they are used (src/initReactI18next.js L6-L10, index.d.ts L176-L254). Version 17 copied them into module-wide defaults, so a second instance silently inherited the first one's useSuspense: false; the 18.0.0 test asserts that getDefaults() is unchanged after initReactI18next.init() (test/initReactI18next.spec.js L11-L27). Pass the same react object to every init({...}), or call setDefaults() once for a process-wide default (it merges into the module defaults, src/defaults.js L17-L21).",
       "avoid": "Setting useSuspense or bindI18n only in one instance's init and expecting the others to follow.",
@@ -501,7 +501,7 @@
         "A second instance (tests, a second language store, a micro-frontend) is checked against the expected useSuspense value.",
         "No code assumes initReactI18next copies react options into module defaults."
       ],
-      "example": "import { setDefaults } from 'react-i18next';\n\nconst reactOptions = { useSuspense: false, bindI18n: 'languageChanged loaded' } as const;\n\n// per instance\nconst a = i18next.createInstance();\nawait a.use(initReactI18next).init({ lng: 'en', resources, react: reactOptions });\nconst b = i18next.createInstance();\nawait b.use(initReactI18next).init({ lng: 'de', resources, react: reactOptions });\n\n// or once for the whole process (module-level defaults, merged)\nsetDefaults({ useSuspense: false, bindI18n: 'languageChanged loaded' });",
+      "example": "import i18next from 'i18next';\nimport { initReactI18next, setDefaults } from 'react-i18next';\n\nconst reactOptions = { useSuspense: false, bindI18n: 'languageChanged loaded' } as const;\n\n// per instance\nconst a = i18next.createInstance();\nawait a.use(initReactI18next).init({ lng: 'en', resources, react: reactOptions });\nconst b = i18next.createInstance(); // reaches its components through <I18nextProvider i18n={b}>\nawait b.init({ lng: 'de', resources, react: reactOptions });\n\n// or once for the whole process (module-level defaults, merged)\nsetDefaults({ useSuspense: false, bindI18n: 'languageChanged loaded' });",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L23-L23",
       "sources": [
@@ -516,18 +516,18 @@
       "topic": "suspense-ssr-and-typescript",
       "title": "Server rendering: serialise getInitialProps on the server and hydrate with useSSR",
       "appliesTo": "Pages-Router SSR, useSSR, withSSR, getInitialProps, composeInitialProps",
-      "severity": "must",
+      "severity": "should",
       "when": "A server render loads translations and the client must start with the same namespaces and language.",
       "guidance": "getInitialProps() reads the namespaces the components reported through i18n.reportNamespaces and returns { initialI18nStore, initialLanguage } built from i18n.getResourceBundle(language, ns) for every language of the instance (src/context.js L37-L60); composeInitialProps(Component) merges a page's own getInitialProps with it (L26-L35). On the client, useSSR(initialI18nStore, initialLanguage, { i18n }) and withSSR() call i18n.hydrate(store, language) since 18.0.0 instead of writing resourceStore.data, options.ns, initializedStoreOnce, isInitialized and initializedLanguageOnce themselves (src/useSSR.js L32-L35, CHANGELOG.md L25). Only the first call per instance has an effect, a cloned instance (options.isClone) is skipped, and an instance without services.resourceStore logs I18N_NOT_INITIALIZED and returns (src/useSSR.js L19-L30). Test mocks used with useSSR or withSSR now need a hydrate method.",
-      "avoid": "Copying initialI18nStore into i18n.store.data by hand, or calling useSSR before i18next.init() ran on the server.",
+      "avoid": "Copying initialI18nStore into i18n.store.data by hand, or calling useSSR before i18next.init() ran.",
       "prefer": "getInitialProps in the page, useSSR (or withSSR) on the client, and the third argument { i18n } for a per-request instance.",
       "checklist": [
         "The server render collects initialI18nStore and initialLanguage through getInitialProps or composeInitialProps.",
         "The client calls useSSR(initialI18nStore, initialLanguage, { i18n }) before reading translations.",
-        "The server instance was initialised at module level before useSSR runs.",
+        "The instance was initialised at module level before useSSR runs.",
         "Mocks of the instance in SSR tests provide hydrate()."
       ],
-      "example": "// server: page.getInitialProps\nimport { composeInitialProps } from 'react-i18next';\n\nexport const getInitialProps = composeInitialProps(Page);\n// -> { initialI18nStore, initialLanguage, ...pageProps }\n\n// client: the returned props feed useSSR\nimport { useSSR } from 'react-i18next';\n\nexport function App({ initialI18nStore, initialLanguage }: { initialI18nStore: any; initialLanguage: string }) {\n  useSSR(initialI18nStore, initialLanguage);\n  return <Page />;\n}\n\n// per-request instance\nuseSSR(initialI18nStore, initialLanguage, { i18n: requestInstance });",
+      "example": "// server: page.getInitialProps\nimport { composeInitialProps } from 'react-i18next';\n\nexport const getInitialProps = composeInitialProps(Page);\n// -> { initialI18nStore, initialLanguage, ...pageProps }\n\n// client: the returned props feed useSSR\nimport { useSSR } from 'react-i18next';\n\nexport function App({ initialI18nStore, initialLanguage }: { initialI18nStore: any; initialLanguage: string }) {\n  // with an instance of your own (not a clone), add { i18n: requestInstance } as the third argument\n  useSSR(initialI18nStore, initialLanguage);\n  return <Page />;\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useSSR.js#L32-L35",
       "sources": [

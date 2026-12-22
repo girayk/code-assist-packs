@@ -330,7 +330,7 @@
       "appliesTo": "@aws-sdk/client-s3 GetObjectCommand and other byte-stream outputs",
       "severity": "must",
       "when": "You call GetObject or any operation whose output has a byte-stream field such as Body.",
-      "guidance": "GetObjectCommand resolves with the HTTP status and headers while `Body` is still an unread stream, so the connection stays checked out of the agent's socket pool until the stream is read or discarded. The SDK's Effective Practices doc calls this socket exhaustion and warns it can slow the application, leak memory and deadlock; the SDK will not read the stream for you because intent is application-specific. Do exactly one of: buffer it (`await res.Body.transformToByteArray()` or `transformToString()`), pipe it somewhere (a file, another PutObject), or destroy it (`res.Body.destroy()` on Node.js Readable, `.cancel()` on Web streams). Streams can only be read once, so the three options are mutually exclusive. UPGRADING.md reminds that v2 getObject buffered the payload while v3 returns a stream.",
+      "guidance": "GetObjectCommand resolves with the HTTP status and headers while `Body` is still an unread stream, so the connection stays checked out of the agent's socket pool until the stream is read or discarded. The SDK's Effective Practices doc calls this socket exhaustion and warns it can slow the application, leak memory and deadlock; the SDK will not read the stream for you because intent is application-specific. Do exactly one of: buffer it (`await res.Body.transformToByteArray()` or `transformToString()`), pipe it somewhere (a file, or another PutObject with ContentLength set), or destroy it (`res.Body.destroy()` on Node.js Readable, `.cancel()` on Web streams). Streams can only be read once, so the three options are mutually exclusive. UPGRADING.md reminds that v2 getObject buffered the payload while v3 returns a stream.",
       "avoid": "Awaiting send(new GetObjectCommand(...)) and then using only $metadata, leaving Body unread.",
       "prefer": "transformToByteArray()/transformToString(), a pipeline() into a writable, or an explicit destroy() on the early-return path.",
       "checklist": [
@@ -340,7 +340,7 @@
         "Destroy or cancel Body on error and early-return branches",
         "Never read the same Body twice"
       ],
-      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { createWriteStream } from \"node:fs\";\nimport { pipeline } from \"node:stream/promises\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst res = await client.send(new GetObjectCommand({ Bucket, Key }));\nconst body = res.Body;\nif (!body) throw new Error(\"GetObject returned no Body\");\n\nif (isSmall) {\n  const bytes = await body.transformToByteArray(); // buffer\n} else if (notNeeded) {\n  body.destroy?.(); // discard (Node.js Readable); .cancel() for Web streams\n} else {\n  await pipeline(body as unknown as NodeJS.ReadableStream, createWriteStream(\"/tmp/object.bin\"));\n}",
+      "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { createWriteStream } from \"node:fs\";\nimport type { Readable } from \"node:stream\";\nimport { pipeline } from \"node:stream/promises\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\nconst res = await client.send(new GetObjectCommand({ Bucket, Key }));\nconst body = res.Body;\nif (!body) throw new Error(\"GetObject returned no Body\");\n\nif (isSmall) {\n  const bytes = await body.transformToByteArray(); // buffer\n} else if (notNeeded) {\n  (body as Readable).destroy(); // discard (Node.js Readable); .cancel() for Web streams\n} else {\n  await pipeline(body as Readable, createWriteStream(\"/tmp/object.bin\"));\n}",
       "exampleLang": "ts",
       "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/EFFECTIVE_PRACTICES.md#L185-L248",
       "sources": [
@@ -882,10 +882,10 @@
       "topic": "presigned-urls-and-cors",
       "title": "Generate presigned URLs with getSignedUrl from @aws-sdk/s3-request-presigner and a short expiresIn",
       "appliesTo": "@aws-sdk/s3-request-presigner getSignedUrl with @aws-sdk/client-s3 S3Client and Commands",
-      "severity": "must",
+      "severity": "should",
       "when": "A browser, mobile app or third party must access one S3 object without AWS credentials.",
       "guidance": "Presigning lives in a separate package, @aws-sdk/s3-request-presigner: `await getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn })`. UPGRADING.md notes it replaces both v2 getSignedUrl() and getSignedUrlPromise(). `expiresIn` is in seconds and defaults to 900 (15 minutes) inside S3RequestPresigner; the User Guide caps SDK/CLI-generated URLs at 7 days (604800 seconds) while the S3 console allows 1 minute to 12 hours. Pass the S3Client you already reuse, sign the narrowest possible operation (GetObject for downloads, PutObject for uploads), and keep expiry short because the URL is a bearer token that works for anyone who obtains it.",
-      "avoid": "Hand-building SigV4 query strings, or using expiresIn above 604800, or the 900-second default for long-running transfers.",
+      "avoid": "Hand-building SigV4 query strings, or using expiresIn above 604800, which the signer rejects.",
       "prefer": "getSignedUrl(client, new GetObjectCommand({ Bucket, Key }), { expiresIn: 300 }) from @aws-sdk/s3-request-presigner.",
       "checklist": [
         "Install @aws-sdk/s3-request-presigner alongside @aws-sdk/client-s3",
@@ -930,9 +930,9 @@
       "topic": "presigned-urls-and-cors",
       "title": "Treat presigned URLs as bearer tokens and constrain them with bucket policy conditions",
       "appliesTo": "S3 bucket policies for presigned URL requests (s3:signatureAge, aws:SourceIp)",
-      "severity": "must",
+      "severity": "should",
       "when": "Presigned URLs are handed to browsers, partners or untrusted clients.",
-      "guidance": "The S3 User Guide states that a presigned URL's capabilities are exactly the permissions of the principal that created it, and calls the URL a bearer token that grants access to whoever possesses it. Two documented restraints are worth adding at the bucket: a bucket policy statement that denies requests whose signature is older than a threshold using the `s3:signatureAge` condition key (the guide's example denies once the signature is more than 10 minutes old), and a network restriction via IAM conditions (`aws:SourceIp` for public endpoints, `aws:SourceVpc`/`aws:SourceVpce` for VPC endpoints). Pair this with short expiresIn values, Generate only for the exact key needed, and never log full signed URLs.",
+      "guidance": "The S3 User Guide states that a presigned URL's capabilities are limited by the permissions of the principal that created it, and calls the URL a bearer token that grants access to whoever possesses it. Two documented restraints are worth adding at the bucket: a bucket policy statement that denies requests whose signature is older than a threshold using the `s3:signatureAge` condition key (the guide's example denies once the signature is more than 10 minutes old), and a network restriction via IAM conditions (`aws:SourceIp` for public endpoints, `aws:SourceVpc`/`aws:SourceVpce` for VPC endpoints). Pair this with short expiresIn values, sign only the exact key needed, and never log full signed URLs.",
       "avoid": "Long-lived presigned URLs for arbitrary keys with no bucket-level age or network condition.",
       "prefer": "Short expiresIn plus a bucket policy Deny on s3:signatureAge and, where possible, network conditions.",
       "checklist": [
@@ -1019,7 +1019,7 @@
       "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.md",
       "sources": [
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.md",
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.md"
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.md"
       ]
     },
     {
@@ -1054,7 +1054,7 @@
       "appliesTo": "IAM and bucket policies for principals that call @aws-sdk/client-s3, S3Client endpoint/TLS",
       "severity": "must",
       "when": "You define the permissions a service or user uses to call S3, or the endpoint the client talks to.",
-      "guidance": "The S3 security and data-protection guides recommend least-privilege IAM policies that name the exact actions on the bucket and prefix the code uses (`s3:GetObject`, `s3:PutObject` on `arn:aws:s3:::bucket/prefix/*` and `s3:ListBucket` on the bucket ARN with a `s3:prefix` condition), plus TLS for data in transit. In practice that means the client keeps the default HTTPS endpoint and does not pass a plain `http://` custom endpoint for production data, and the role used by the S3Client is not granted `s3:*` on `*`. Because presigned URLs inherit the signer's permissions, narrowing the role also narrows every URL it issues.",
+      "guidance": "The S3 security best practices page recommends granting only the permissions a task needs and allowing only HTTPS (TLS) connections. Name the exact actions on the bucket and prefix the code uses (`s3:GetObject`, `s3:PutObject` on `arn:aws:s3:::bucket/prefix/*` and `s3:ListBucket` on the bucket ARN with a `s3:prefix` condition). The client keeps the default HTTPS endpoint and does not pass a plain `http://` custom endpoint for production data, and the role used by the S3Client is not granted `s3:*` on `*`. Because presigned URLs inherit the signer's permissions, narrowing the role also narrows every URL it issues.",
       "avoid": "A policy with Action: \"s3:*\" and Resource: \"*\", or an http:// endpoint in production.",
       "prefer": "One policy per workload naming the required actions on specific bucket/prefix ARNs, and HTTPS endpoints only.",
       "checklist": [
@@ -1066,9 +1066,9 @@
       ],
       "example": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"ReadWriteReportsPrefix\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::my-bucket/reports/*\"\n    },\n    {\n      \"Sid\": \"ListOnlyThatPrefix\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"s3:ListBucket\",\n      \"Resource\": \"arn:aws:s3:::my-bucket\",\n      \"Condition\": { \"StringLike\": { \"s3:prefix\": [\"reports/\", \"reports/*\"] } }\n    }\n  ]\n}",
       "exampleLang": "json",
-      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security.md",
+      "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.md",
       "sources": [
-        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/data-protection.md",
+        "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.md",
         "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.md"
       ]
     },
@@ -1127,19 +1127,19 @@
       "topic": "errors-and-retries",
       "title": "Catch S3 failures as S3ServiceException and branch on name, class and $metadata",
       "appliesTo": "@aws-sdk/client-s3 S3ServiceException, modeled error classes, $metadata/$response",
-      "severity": "must",
+      "severity": "should",
       "when": "You wrap an S3 send() call in try/catch and need to distinguish failure causes.",
-      "guidance": "Non-2xx responses are thrown JavaScript Errors extending S3ServiceException, which carries `name`, `$fault`, `$metadata` (with httpStatusCode, requestId, attempts, extendedRequestId) and `$response` (the raw HTTP response). ERROR_HANDLING.md recommends typing the unknown error to the service base exception so `$metadata` is reachable, then switching on `error.name`, on `instanceof` against modeled classes (the SDK overrides Symbol.hasInstance, so it works across duplicated packages), on `$metadata.httpStatusCode`, or on additional `$response.headers`. Unmodeled service errors are instances of the base S3ServiceException, so a final catch on the base class prevents unexpected exception shapes from escaping. Always include `$metadata.requestId` in logs when contacting AWS support.",
+      "guidance": "Non-2xx responses are thrown JavaScript Errors extending S3ServiceException, which carries `name`, `$fault`, `$metadata` (with httpStatusCode, requestId, attempts, extendedRequestId) and `$response` (the raw HTTP response). ERROR_HANDLING.md recommends typing the unknown error to the service base exception so `$metadata` is reachable, then switching on `error.name`, on `instanceof` against modeled classes (the SDK overrides Symbol.hasInstance, so it works across duplicated packages), on `$metadata.httpStatusCode`, or on additional `$response.headers`. Unmodeled service errors are instances of the base S3ServiceException, so check the base class last. Network and credential errors are not S3ServiceException, and the retry middleware can put `$metadata` on them too, so rethrow what is not an S3ServiceException. Always include `$metadata.requestId` in logs when contacting AWS support.",
       "avoid": "catch (e) { console.log(e.message) } — losing name, status code and request id.",
-      "prefer": "A type guard on $metadata plus a switch over error.name / instanceof with requestId logging.",
+      "prefer": "An instanceof S3ServiceException guard plus a switch over error.name / instanceof with requestId logging.",
       "checklist": [
-        "Write an isSdkServiceError type guard based on $metadata",
+        "Guard with instanceof S3ServiceException, not with the presence of $metadata",
         "Switch on error.name or instanceof for modeled S3 errors",
         "Use $metadata.httpStatusCode for transport-level classification",
         "Log $metadata.requestId and $metadata.httpStatusCode",
         "Keep a default branch for unmodeled S3ServiceException"
       ],
-      "example": "import { S3Client, NoSuchKey, S3ServiceException, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nfunction isS3Error(e: unknown): e is S3ServiceException {\n  return !!(e as S3ServiceException)?.$metadata;\n}\n\ntry {\n  const out = await client.send(new GetObjectCommand({ Bucket, Key }));\n  return await out.Body?.transformToByteArray();\n} catch (e: unknown) {\n  if (isS3Error(e)) {\n    console.error(e.name, e.$metadata.httpStatusCode, e.$metadata.requestId);\n    if (e instanceof NoSuchKey || e.$metadata.httpStatusCode === 404) return undefined;\n    if (e.name === \"AccessDenied\") throw new Error(\"missing s3:GetObject permission\");\n  }\n  throw e;\n}",
+      "example": "import { S3Client, NoSuchKey, S3ServiceException, GetObjectCommand } from \"@aws-sdk/client-s3\";\n\nconst client = new S3Client({ region: process.env.AWS_REGION });\n\nfunction isS3Error(e: unknown): e is S3ServiceException {\n  return e instanceof S3ServiceException;\n}\n\ntry {\n  const out = await client.send(new GetObjectCommand({ Bucket, Key }));\n  return await out.Body?.transformToByteArray();\n} catch (e: unknown) {\n  if (isS3Error(e)) {\n    console.error(e.name, e.$metadata.httpStatusCode, e.$metadata.requestId);\n    if (e instanceof NoSuchKey) return undefined;\n    if (e.name === \"AccessDenied\") throw new Error(\"missing s3:GetObject permission\");\n  }\n  throw e;\n}",
       "exampleLang": "ts",
       "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/supplemental-docs/ERROR_HANDLING.md#L78-L139"
     },

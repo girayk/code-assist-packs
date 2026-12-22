@@ -246,7 +246,7 @@
       "topic": "core",
       "title": "Create the typed $api wrapper once at module scope and import it",
       "appliesTo": "React apps using openapi-react-query 0.5.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Wiring openapi-react-query into an app, a query module, or a server prefetch helper",
       "guidance": "createClient(fetchClient) only closes over the fetch client and returns five members (queryOptions, useQuery, useSuspenseQuery, useInfiniteQuery, useMutation) whose queryFn/mutationFn read that client. Build the fetch client and the wrapper once in a module (for example src/api.ts) and import the same $api from components, hooks and server prefetch helpers. Calling createClient() inside a render body allocates a new wrapper and new fetcher closures on every render, and code outside the component tree (prefetching, loaders, tests) cannot share it. Keep baseUrl, headers and middleware on the openapi-fetch client, not on the wrapper.",
       "avoid": "const $api = createClient(createFetchClient({ baseUrl })) inside a component render body",
@@ -270,7 +270,7 @@
       "topic": "core",
       "title": "Pass the HTTP method and schema path as literal arguments",
       "appliesTo": "Every $api.useQuery/useSuspenseQuery/useInfiniteQuery/useMutation/queryOptions call",
-      "severity": "must",
+      "severity": "should",
       "when": "Calling any member of the client returned by createClient()",
       "guidance": "Every member is generic over Method and Path and resolves both the request shape and the response types from the literal arguments: Method extends HttpMethod and Path extends PathsWithMethod<Paths, Method>. A value widened to string collapses PathsWithMethod to never, so data and error lose their schema types and the call stops compiling or needs casts. The same literals become the cache key ([method, path] or [method, path, init]), so a method or path assembled by concatenation also breaks invalidation and prefetching that assume the literal endpoint.",
       "avoid": "const [method, path] = endpoint.split(' '); $api.useQuery(method, path as any)",
@@ -280,7 +280,7 @@
         "Path is written literally, with template parameters supplied through init.params.path",
         "No string concatenation or endpoint lookup table widens the literals"
       ],
-      "example": "// Good: literals drive both the typing and the cache key.\nconst { data } = $api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } });\n\n// Bad: method/path are plain strings, so PathsWithMethod<paths, string> is never.\nfunction useEndpoint(method: string, path: string) {\n  return $api.useQuery(method as any, path as any);\n}",
+      "example": "// Good: literals drive both the typing and the cache key.\nconst { data } = $api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } });\n\n// Bad: method/path are plain strings, so PathsWithMethod<paths, string> is never.\nfunction useEndpoint(method: string, path: string) {\n  return $api.useQuery(method as any, path as any, {} as any);\n}",
       "exampleLang": "ts",
       "source": "https://openapi-ts.dev/openapi-react-query/query-options",
       "sources": [
@@ -438,7 +438,7 @@
       "appliesTo": "Components calling useSuspenseQuery",
       "severity": "must",
       "when": "Rendering a subtree that uses useSuspenseQuery",
-      "guidance": "The wrapper rethrows the openapi-fetch error inside queryFn, and useSuspenseQuery hands that rejection to React, so a failed request propagates to the nearest error boundary instead of returning an error field. Without a boundary the whole route falls to the framework default error screen. Wrap the suspense subtree in a boundary whose fallback renders the typed error (error.message in the upstream docs example) and keep a Suspense fallback for the loading state. useQuery consumers do not need this, because they read error from the result.",
+      "guidance": "The wrapper rethrows the openapi-fetch error inside queryFn, and useSuspenseQuery hands that rejection to React, so a failed first load propagates to the nearest error boundary once the retries are used up. A failed refetch keeps the old data and sets error. Without a boundary React unmounts the whole tree, or the framework shows its default error screen. Wrap the suspense subtree in a boundary whose fallback renders the typed error (error.message in the upstream docs example) and keep a Suspense fallback for the loading state. useQuery consumers do not need this, because they read error from the result.",
       "avoid": "<Suspense fallback={<Spinner />}><Pets /></Suspense> with no error boundary around it",
       "prefer": "<ErrorBoundary fallbackRender={({ error }) => ...}><Suspense fallback={...}><Pets /></Suspense></ErrorBoundary>",
       "checklist": [
@@ -446,7 +446,7 @@
         "The fallback renders the typed error (for example error.message)",
         "A Suspense fallback is provided, or a parent route boundary handles it"
       ],
-      "example": "<ErrorBoundary fallbackRender={({ error }) => `Error: ${error.message}`}>\n  <Suspense fallback={<Spinner />}>\n    <Pets />\n  </Suspense>\n</ErrorBoundary>",
+      "example": "<ErrorBoundary fallbackRender={({ error }) => `Error: ${(error as Error).message}`}>\n  <Suspense fallback={<Spinner />}>\n    <Pets />\n  </Suspense>\n</ErrorBoundary>",
       "exampleLang": "ts",
       "source": "https://openapi-ts.dev/openapi-react-query/use-suspense-query",
       "sources": [
@@ -554,7 +554,7 @@
       "topic": "mutations-and-invalidation",
       "title": "Invalidate the exact endpoints a mutation touched in onSuccess",
       "appliesTo": "useMutation onSuccess handlers",
-      "severity": "must",
+      "severity": "should",
       "when": "A successful mutation makes cached queries stale",
       "guidance": "Cache keys come from the call site: queryKey is [method, path] or [method, path, init] and mutationKey is [method, path]. The wrapper keeps the method literal in the key exactly as written and only uppercases it when dispatching the fetch, so an invalidation must use the same lowercase method and path literals as the queries that created the entry. Invalidate the affected prefixes from onSuccess: queryClient.invalidateQueries({ queryKey: [\"get\", \"/pets\"] }) matches every /pets query, including those that carry params, because TanStack matches key prefixes by default.",
       "avoid": "queryClient.invalidateQueries() with no key after every mutation, or invalidating with an upper-case method",
@@ -649,7 +649,7 @@
       "topic": "ssr-and-error-typing",
       "title": "Prefetch on the server with queryClient.prefetchQuery($api.queryOptions(...))",
       "appliesTo": "Server rendering, route loaders and hydration boundaries",
-      "severity": "must",
+      "severity": "should",
       "when": "Data must be present on the first server render and reused by the client",
       "guidance": "queryOptions() returns a plain { queryKey, queryFn, ...options } object, so it works outside React: on the server call queryClient.prefetchQuery (or fetchQuery) with the same options a client component uses, then pass TanStack's dehydrated cache to its HydrationBoundary. Both sides must derive the identical key - same method/path literals and the same init - which is why both should import the same $api and the same queryOptions helper. The fetcher runs through the openapi-fetch client, so the server needs an absolute baseUrl; the wrapper itself has no server-only code path.",
       "avoid": "A separate server-side key or fetcher that drifts from the client's queryOptions call",
@@ -659,7 +659,7 @@
         "The openapi-fetch client used on the server has an absolute baseUrl",
         "Hydration uses TanStack's own dehydrate/HydrationBoundary on the prefetched QueryClient"
       ],
-      "example": "// server\nconst queryClient = new QueryClient();\nawait queryClient.prefetchQuery(\n  $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } }),\n);\n// dehydrate(queryClient) is handed to <HydrationBoundary>; the client component\n// renders the same queryOptions so the key matches and no refetch is needed.",
+      "example": "// server\nconst queryClient = new QueryClient();\nawait queryClient.prefetchQuery(\n  $api.queryOptions(\"get\", \"/pets/{petId}\", { params: { path: { petId: id } } }),\n);\n// dehydrate(queryClient) is handed to <HydrationBoundary>; the client component\n// renders the same queryOptions so the key matches. Set staleTime above 0, or it refetches on mount.",
       "exampleLang": "ts",
       "source": "https://openapi-ts.dev/openapi-react-query/query-options",
       "sources": [
@@ -675,15 +675,15 @@
       "appliesTo": "useQuery and useSuspenseQuery result rendering",
       "severity": "must",
       "when": "Rendering a wrapped query in a component",
-      "guidance": "The wrapper resolves data only when openapi-fetch reports no error, so a component must branch on the TanStack state instead of assuming a payload. For a 204 response, or a success with Content-Length: 0, the fetcher resolves data ?? null - data is null, not undefined - and the upstream tests assert data null and error null for both cases. Render a loading branch (isPending/isLoading), an error branch, and treat null as no content. A 200 response with a declared non-zero Content-Length and an empty body surfaces as an Error rather than data.",
+      "guidance": "The wrapper resolves data only when openapi-fetch reports no error, so a component must branch on the TanStack state instead of assuming a payload. For a 204 response, or a success with Content-Length: 0, the fetcher resolves data ?? null - data is null, not undefined - and the upstream tests assert data null and error null for both cases. Render a loading branch (isPending/isLoading), an error branch, and treat null as no content. A 4xx or 5xx response with Content-Length: 0 also resolves to null data with error null, so null does not prove success. A 200 response with a declared non-zero Content-Length and an empty body surfaces as an Error rather than data.",
       "avoid": "return <div>{data.name}</div> with no loading or error branch, or data!.name",
       "prefer": "if (isPending) return loading; if (error) return message; if (!data) return empty; return data.name",
       "checklist": [
         "Loading, error and success branches are all rendered",
-        "Empty success responses (204, Content-Length: 0) are treated as null data",
+        "Null data is handled: a 204, a Content-Length: 0 success or an error response with an empty body",
         "No non-null assertions on data"
       ],
-      "example": "const { data, error, isPending } = $api.useQuery(\"get\", \"/pets/{petId}\", {\n  params: { path: { petId } },\n});\nif (isPending) return \"Loading...\";\nif (error) return `An error occurred: ${error.message}`;\nif (!data) return \"Not found\";   // 204 / zero Content-Length resolves null\nreturn data.name;",
+      "example": "const { data, error, isPending } = $api.useQuery(\"get\", \"/pets/{petId}\", {\n  params: { path: { petId } },\n});\nif (isPending) return \"Loading...\";\nif (error) return `An error occurred: ${error.message}`;\nif (!data) return \"Not found\";   // 204 or zero Content-Length resolves null, also for a 4xx/5xx\nreturn data.name;",
       "exampleLang": "ts",
       "source": "https://openapi-ts.dev/openapi-react-query/",
       "sources": [
@@ -760,6 +760,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L191-L193",
       "sources": [
+        "https://tanstack.com/query/latest/docs/framework/react/guides/ssr",
         "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L221-L277",
         "https://openapi-ts.dev/openapi-react-query/query-options"
       ]

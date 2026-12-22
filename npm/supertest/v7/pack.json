@@ -456,12 +456,12 @@
       "appliesTo": "Any supertest Test built by request(app).VERB(path) or an agent verb call",
       "severity": "must",
       "when": "A chain of .set()/.send()/.expect() calls is written as a bare statement",
-      "guidance": "request() and the agent verb helpers only build a Test object; nothing is sent until the Test is awaited, returned, or given to .end(fn). A chain that ends as a bare ExpressionStatement (request(app).get('/x').expect(200);) builds the Test, registers the assertions and then drops it, so the test passes without ever making a request. Three ways to start it: await the chain in an async test, return the chain from the test so the runner awaits the thenable, or terminate it with .end(fn) or .expect(status, fn) (lib/test.js L334-L335 calls this.end(fn) when the second or third argument is a function). .then()/.catch() and .end(fn) both start the request, so neither needs an await; the automated rule SUPERTEST-004 exempts a callback in the last argument position for exactly that reason.",
+      "guidance": "request() and the agent verb helpers only build a Test object; nothing is sent until the Test is awaited, returned, or given to .end(fn). A chain that ends as a bare ExpressionStatement (request(app).get('/x').expect(200);) builds the Test, registers the assertions and then drops it, so the test passes without ever making a request. Three ways to start it: await the chain in an async test, return the chain from the test so the runner awaits the thenable, or terminate it with .end(fn) or .expect(status, fn) (lib/test.js L334-L335 calls this.end(fn) when the second or third argument is a function). .then()/.catch() and .end(fn) both start the request, but the runner only waits for a returned promise or for done(). The automated rule SUPERTEST-004 exempts a callback in the last argument position because it starts the request.",
       "avoid": "request(app).get('/user').expect(200);",
       "prefer": "await request(app).get('/user').expect(200);",
       "checklist": [
         "Every request chain is awaited, returned, or terminated with .end(fn)/.expect(status, fn)",
-        "No chain method call (expect, send, set, end) is left as a bare statement",
+        "No chain that stops at expect(), send() or set() without a callback is left as a bare statement",
         "A Test stored in a variable is awaited or ended later in the same test"
       ],
       "example": "import request from 'supertest';\n\n// 1. awaited\nit('returns the user', async () => {\n  await request(app).get('/user').expect(200);\n});\n\n// 2. returned to the runner\nit('returns the user', () => request(app).get('/user').expect(200));\n\n// 3. callback termination\nit('returns the user', (done) => {\n  request(app).get('/user').expect(200, done);\n});",
@@ -479,7 +479,7 @@
       "appliesTo": ".end(function (err, res) { ... }) callbacks and .expect(status, done) terminations",
       "severity": "must",
       "when": "Assertions are checked through the .end() callback instead of awaiting the Test",
-      "guidance": "Inside .end(fn) a failing .expect() is delivered as the first callback argument; it is not thrown. assert() (lib/test.js L407-L443) collects the first Error from the registered assertion functions and passes it to fn.call(this, errorObj || null, res). A callback such as function (err, res) { } therefore swallows every assertion failure and the test passes. Either re-throw err, or pass it to the runner with done(err), or drop .end() and await the Test. The same callback argument also carries superagent's own error when the status was never pinned with .expect(status).",
+      "guidance": "Inside .end(fn) a failing .expect() is delivered as the first callback argument; it is not thrown. assert() (lib/test.js L407-L443) collects the first Error from the registered assertion functions and passes it to fn.call(this, errorObj || null, res). A callback such as function (err, res) { } therefore swallows every assertion failure and the test passes. Either re-throw err, or pass it to the runner with done(err), or drop .end() and await the Test. The same callback argument also carries connection and body-parse errors, but not a 404 or 500 when the status was never pinned with .expect(status): err is null then.",
       "avoid": ".end(function (err, res) { console.log(res.body); });",
       "prefer": ".end(function (err, res) { if (err) return done(err); done(); });",
       "checklist": [
@@ -571,7 +571,7 @@
       "appliesTo": ".expect(function (res) { ... }) custom assertions",
       "severity": "must",
       "when": "An .expect() callback checks a condition itself instead of using the built-in matchers",
-      "guidance": ".expect(fn) registers a function that is called with the response object; the result is inspected by _assertFunction (lib/test.js L565-L573): only a thrown error or a returned Error instance fails the assertion. Returning false, logging, or an assert library call that does not throw leaves the assertion passing. Throwing from the callback also works inside the promise form, because the wrapper turns the throw into the Error that rejects the Test. Prefer the built-in matchers (.expect(status), .expect(body), .expect('field', value)) where they fit, and throw explicitly where they do not.",
+      "guidance": ".expect(fn) registers a function that is called with the response object; the result is inspected by _assertFunction (lib/test.js L565-L573): only a thrown or returned Error instance fails the assertion. Returning false, throwing a string, an async function that rejects, or an assert library call that does not throw leaves the assertion passing. Throwing from the callback also works inside the promise form, because the wrapper turns the throw into the Error that rejects the Test. Prefer the built-in matchers (.expect(status), .expect(body), .expect('field', value)) where they fit, and throw explicitly where they do not.",
       "avoid": ".expect((res) => { return 'next' in res.body; })",
       "prefer": ".expect((res) => { if (!('next' in res.body)) throw new Error('missing next key'); })",
       "checklist": [
@@ -616,7 +616,7 @@
       "appliesTo": "Tests that store a Test in a variable and reuse it",
       "severity": "must",
       "when": "The same Test object is ended more than once or reused after it settled",
-      "guidance": "end() guards itself: it records this._ended, calls superagent's end() once, and only the first call releases the server hold (lib/test.js L372-L385, 'superagent rejects a second end(), so only the first one releases the server it is still using'). A Test is a single request builder, not a reusable client: after it settles, calling .end() again rejects, and adding more .expect() calls to a settled Test cannot run. Create a new Test by calling a verb on request(app) or on an agent; for tests that share a host, keep the request function itself (request = request('http://localhost:5555')) and call request.get(path) per case.",
+      "guidance": "end() records this._ended, and only the first call releases the server hold (lib/test.js L372-L385, 'superagent rejects a second end(), so only the first one releases the server it is still using'). A Test is a single request builder, not a reusable client: after it settles, calling .end() again only passes the error \".end() was called twice\" to the new callback, awaiting it again returns the first result, and .expect() calls added to it are never checked. Create a new Test by calling a verb on request(app) or on an agent; for tests that share a host, keep the request function itself (request = request('http://localhost:5555')) and call request.get(path) per case.",
       "avoid": "const test = request(app).get('/'); await test; test.expect(200);",
       "prefer": "await request(app).get('/').expect(200); await request(app).get('/').expect(404);",
       "checklist": [

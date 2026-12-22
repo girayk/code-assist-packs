@@ -320,10 +320,10 @@
       "topic": "core",
       "title": "Create one transporter per process and reuse it for every send",
       "appliesTo": "nodemailer 10.6.6",
-      "severity": "must",
+      "severity": "should",
       "when": "Wiring e-mail sending into an application, a request handler or a job worker",
       "guidance": "createTransport() builds the Mail wrapper and, when pool is set, an SMTP pool that owns its own connections and queue. The documentation is explicit: create ONE transporter and reuse it, because each call opens a separate pool and defeats pooling. Build it once at module scope (or lazily behind a singleton) from configuration read at startup, and close it in the shutdown handler. The defaults argument is the place for the fields every message repeats (from, replyTo, headers), since its properties are merged into every message and per-message values win.",
-      "avoid": "Calling nodemailer.createTransport() inside a request handler, loop or per message, which creates a new pool and TLS handshake each time",
+      "avoid": "Calling nodemailer.createTransport() inside a request handler, loop or per message, which with pool: true opens a new pool and TLS handshake each time",
       "prefer": "A module-level singleton transporter created once from the runtime configuration and closed on shutdown",
       "checklist": [
         "Construct the transporter once at module scope, not per send",
@@ -346,11 +346,11 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "must",
       "when": "Calling transporter.sendMail() from async code or a fire-and-forget helper",
-      "guidance": "sendMail(data) returns a Promise that resolves with the transport result and rejects with the send error; sendMail(data, callback) returns void and reports the same outcome through the callback. Both forms exist in 10.6.6, but a bare `transporter.sendMail(message)` statement does neither: the rejection surfaces as an unhandled rejection and the sent message info (messageId, accepted, rejected, response) is lost. Choose one form per call site and await, return or assign the promise.",
+      "guidance": "sendMail(data) returns a Promise that resolves with the transport result and rejects with the send error; sendMail(data, callback) returns void and reports the same outcome through the callback. Both forms exist in 10.6.6, but a bare `transporter.sendMail(message)` statement does neither: the rejection surfaces as an unhandled rejection and the sent message info (messageId, accepted, rejected, response) is lost. Choose one form per call site, and await or return the promise or give it a .catch().",
       "avoid": "transporter.sendMail(message) as a standalone statement, or .then() without a rejection handler in a fire-and-forget path",
       "prefer": "await transporter.sendMail(message), or pass the callback as the second argument so the error has an owner",
       "checklist": [
-        "Every sendMail call is awaited, returned or assigned",
+        "Every sendMail call without a callback is awaited, returned or has a .catch()",
         "When a callback is passed, it is the last argument and handles the error",
         "Send failures are logged or propagated, never dropped"
       ],
@@ -533,7 +533,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "must",
       "when": "Delivering through Amazon SES from nodemailer 10",
-      "guidance": "The SES transport is selected by an SES option carrying the AWS SDK v2-era replacement shape: { sesClient, SendEmailCommand } built from @aws-sdk/client-sesv2. createTransport() still throws an ECONFIG error for the removed Nodemailer 6 { ses, aws } shape, and the SES transport throws ECONFIG when sesClient is missing. The SDK is not bundled, so @aws-sdk/client-sesv2 is a dependency of the application. The transport has no built-in rate limiting, queuing or concurrency control - every sendMail() goes straight to AWS - and it buffers the whole message including attachments in memory, so throttle with a queue of your own and keep large attachments in mind. DKIM signing excludes Date and Message-ID automatically because SES rewrites them.",
+      "guidance": "The SES transport is selected by an SES option carrying { sesClient, SendEmailCommand } from the AWS SDK v3 package @aws-sdk/client-sesv2. createTransport() still throws an ECONFIG error for the removed Nodemailer 6 { ses, aws } shape, and the SES transport throws ECONFIG when sesClient is missing. The SDK is not bundled, so @aws-sdk/client-sesv2 is a dependency of the application. The transport has no built-in rate limiting, queuing or concurrency control - every sendMail() goes straight to AWS - and it buffers the whole message including attachments in memory, so throttle with a queue of your own and keep large attachments in mind. DKIM signing excludes Date and Message-ID automatically because SES rewrites them.",
       "avoid": "SES: { ses, aws } (removed), or calling sendMail() in an unbounded loop against your SES quota",
       "prefer": "SES: { sesClient, SendEmailCommand } plus a queue or rate limiter in front of sendMail()",
       "checklist": [
@@ -557,7 +557,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "must",
       "when": "Configuring host, port and secure for an SMTP connection",
-      "guidance": "secure: true means TLS from the first byte, which is what port 465 speaks; when secure is left unset and the port is 465, nodemailer turns it on automatically. For 587 and 25 leave secure false: the connection starts in cleartext and is upgraded with STARTTLS when the server advertises it, so secure: false does not mean the mail is sent unencrypted. The value is coerced with !!, so a string such as 'false' from an environment variable is truthy and opens a TLS-first connection to a STARTTLS port; pass a real boolean. The default port follows the flag: 465 when secure, 587 otherwise.",
+      "guidance": "secure: true means TLS from the first byte, which is what port 465 speaks; when secure is left unset and the port is 465, nodemailer turns it on automatically. For 587 and 25 leave secure false: the connection starts in cleartext and is upgraded with STARTTLS when the server advertises it, so secure: false alone does not mean the mail is sent unencrypted. A server that offers no STARTTLS does get the login and the mail in cleartext, unless requireTLS is true. The value is coerced with !!, so a string such as 'false' from an environment variable is truthy and opens a TLS-first connection to a STARTTLS port; pass a real boolean. The default port follows the flag: 465 when secure, 587 otherwise.",
       "avoid": "secure: true against port 587 or 25, or secure: process.env.SMTP_SECURE (a string, always truthy when set)",
       "prefer": "secure: true with port 465, or secure: false with port 587, with the boolean computed in code rather than read raw from the environment",
       "checklist": [
@@ -579,7 +579,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "must",
       "when": "Connecting to a server with a private CA, connecting by IP address, or diagnosing an ETLS error",
-      "guidance": "The tls option is a tls.ConnectionOptions object merged into the socket options. When host is an IP address, TLS certificate validation needs the server name: tls.servername (or the top-level servername) defaults to host only when host is not an IP. For an internal CA, pass tls.ca with the CA certificate rather than disabling validation; rejectUnauthorized: false accepts any certificate and the documentation restricts it to development. Remote content fetches validate certificates by default as well and fail with EFETCH on a self-signed, expired or mismatched certificate, and httpHeaders are dropped when a redirect leaves the original origin, so credentials are not sent to an unexpected host.",
+      "guidance": "The tls option is a tls.ConnectionOptions object merged into the socket options. When host is an IP address, the certificate is checked against that IP unless you set the server name: tls.servername (or the top-level servername) defaults to host only when host is not an IP. For an internal CA, pass tls.ca with the CA certificate rather than disabling validation; rejectUnauthorized: false accepts any certificate and the documentation restricts it to development. Remote content fetches validate certificates by default as well and fail with EFETCH on a self-signed, expired or mismatched certificate, and httpHeaders are dropped when a redirect leaves the original origin, so credentials are not sent to an unexpected host.",
       "avoid": "tls: { rejectUnauthorized: false } in production, or an attachment fetch with httpHeaders against a host whose certificate is not validated",
       "prefer": "tls: { ca: fs.readFileSync('internal-ca.pem') } for a private CA and tls: { servername: 'smtp.example.com' } when host is an IP",
       "checklist": [
@@ -592,7 +592,7 @@
       "source": "https://nodemailer.com/smtp",
       "sources": [
         "https://nodemailer.com/errors",
-        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L683-L684",
+        "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-connection/index.ts#L683-L685",
         "https://nodemailer.com/message/attachments"
       ]
     },
@@ -674,7 +674,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "must",
       "when": "Building the message from user-controlled JSON, a template payload or an API request body",
-      "guidance": "disableFileAccess: true rejects content that points at a filesystem path (EFILEACCESS) and disableUrlAccess: true rejects content that points at a URL (EURLACCESS). Set them on the transporter: those keys are forced onto every message and closing is one-way, since either the transport options or the message may switch a flag on but neither can switch off what the other closed. Nodemailer fetches whatever URL an attachment carries, localhost and internal addresses included, and follows up to five redirects to any host, so a user-influenced attachment URL is an SSRF vector; checking the host yourself is not enough. If genuine remote attachments are needed, fetch the content in application code and pass it as content instead.",
+      "guidance": "disableFileAccess: true rejects content that points at a filesystem path (EFILEACCESS) and disableUrlAccess: true rejects content that points at a URL (EURLACCESS). Set them on the transporter: those keys are forced onto every message, so a message cannot switch off what the transporter closed. An explicit false on the transporter also overrides true in the message. Nodemailer fetches whatever URL an attachment carries, localhost and internal addresses included, and follows up to five redirects to any host, so a user-influenced attachment URL is an SSRF vector; checking the host yourself is not enough. If genuine remote attachments are needed, fetch the content in application code and pass it as content instead.",
       "avoid": "Passing user JSON straight into sendMail() with neither disableFileAccess nor disableUrlAccess set on the transporter",
       "prefer": "disableFileAccess: true and disableUrlAccess: true on the transporter for untrusted message sources, with content supplied as Buffers otherwise",
       "checklist": [
@@ -741,7 +741,7 @@
       "topic": "messages-attachments-and-errors",
       "title": "Classify failures by err.code and err.permanent instead of matching message text",
       "appliesTo": "nodemailer 10.6.6",
-      "severity": "must",
+      "severity": "should",
       "when": "Implementing retry, alerting or dead-letter handling around a failed send",
       "guidance": "A send error carries code, command, response, responseCode and permanent. EENVELOPE, EMESSAGE and EAUTH are set whatever the reply class, so err.permanent is the field that says whether retrying the same message can succeed: true for a 5xx reply other than 503, false for a 4xx reply, a 503 or an unexpected 2xx/3xx. It is only present when the server replied, so a refused connection, a timeout or missing credentials must be classified by err.code (ECONNECTION, ETIMEDOUT, EDNS, ESOCKET, EAUTH, ENOAUTH, EOAUTH2, EENVELOPE, EMESSAGE, ETLS, EREQUIRETLS, ECONFIG, ESENDMAIL). Each rejected recipient error carries its own permanent value.",
       "avoid": "Retrying every rejection, or branching on substrings of err.message such as '550' or 'Invalid login'",
@@ -751,7 +751,7 @@
         "Errors without a server reply are classified by err.code",
         "Rejected recipients are read from err.rejected and info.rejectedErrors"
       ],
-      "example": "try {\n  await transporter.sendMail(message);\n} catch (err: any) {\n  if (err.permanent === true) return deadLetter(message, err);      // 5xx, do not retry\n  if (err.permanent === false) return scheduleRetry(message, err);  // 4xx/503, retry later\n  switch (err.code) {                                                // no server reply\n    case \"ECONNECTION\":\n    case \"ETIMEDOUT\":\n    case \"ESOCKET\":\n      return scheduleRetry(message, err);\n    case \"EAUTH\":\n    case \"ENOAUTH\":\n    case \"ECONFIG\":\n      return alert(\"mail configuration rejected\", err);\n    default:\n      throw err;\n  }\n}",
+      "example": "try {\n  await transporter.sendMail(message);\n} catch (err: any) {\n  if (err.code === \"EAUTH\" && err.permanent !== false) {              // 535 or no reply: fix the login, keep the message\n    return alert(\"mail configuration rejected\", err);\n  }\n  if (err.permanent === true) return deadLetter(message, err);      // 5xx, do not retry\n  if (err.permanent === false) return scheduleRetry(message, err);  // 4xx/503, retry later\n  switch (err.code) {                                                // no server reply\n    case \"ECONNECTION\":\n    case \"ETIMEDOUT\":\n    case \"ESOCKET\":\n      return scheduleRetry(message, err);\n    case \"ENOAUTH\":\n    case \"ECONFIG\":\n      return alert(\"mail configuration rejected\", err);\n    default:\n      throw err;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://nodemailer.com/errors",
       "sources": [

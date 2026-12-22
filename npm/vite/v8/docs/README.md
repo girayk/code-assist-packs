@@ -16,7 +16,7 @@ See the [release evidence and synthetic examples](evidence.md) and the
 | VITE-003 | call `resolveConfig`/`resolveEnvPrefix` argument 0 | no | A configuration argument is expected. |
 | VITE-004 | call `loadEnv` argument 1 | no | The env directory (or `false`) must be passed. |
 | VITE-005 | manifest `engines.node` | no | The consumer Node range must overlap `^20.19.0 || >=22.12.0`. |
-| VITE-006 | call `resolveEnvPrefix` field `envPrefix` | yes | An empty `envPrefix` throws "could lead unexpected exposure of sensitive information". Paired with the upstream test. |
+| VITE-006 | call `resolveEnvPrefix` field `envPrefix` | yes | An empty `envPrefix`, alone or inside an array, throws "could lead unexpected exposure of sensitive information". Paired with the upstream test. |
 | VITE-007 | call `loadEnv` argument 0 | no | `'local'` is rejected as a mode name; no upstream test asserts it. |
 
 VITE-001, VITE-002 and VITE-006 are blocking. VITE-001 and VITE-002

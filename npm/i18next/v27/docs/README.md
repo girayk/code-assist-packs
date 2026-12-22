@@ -48,8 +48,8 @@ runtime failure. `I18NEXT-005` never existed.
 | --- | --- | --- | --- |
 | I18NEXT-001 | call argumentContract | blocking | `i18next.use()` requires a module object; an undefined module or a module without `type` throws (`You are passing an undefined module!` / `You are passing a wrong module!`). |
 | I18NEXT-002 | call argumentContract | blocking | `addResource()` requires language, namespace and key as separate strings; the dotted `'en.translation.key'` form removed in v27 throws a `TypeError`. |
-| I18NEXT-003 | call argumentContract | blocking | `addResourceBundle()` requires language and namespace as separate strings; any non-string argument throws a `TypeError`. |
-| I18NEXT-004 | call argumentContract | blocking | `addResources()` requires language and namespace as separate strings; any non-string argument throws a `TypeError`. |
+| I18NEXT-003 | call argumentContract | blocking | `addResourceBundle()` requires language and namespace as separate strings; a namespace that is missing or not a string throws a `TypeError`, as in `addResourceBundle('en.translation', {...})`. |
+| I18NEXT-004 | call argumentContract | blocking | `addResources()` requires language and namespace as separate strings; a namespace that is missing or not a string throws a `TypeError`, as in `addResources('en.translation', {...})`. |
 | I18NEXT-006 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
 | I18NEXT-007 | call requireAwait | advisory | `i18next.init()` returns a promise that settles when the resources are loaded; a bare call discards it. The callback form `init(options, callback)` is exempt. |
 | I18NEXT-008 | call requireAwait | advisory | `i18next.changeLanguage()` returns a promise; a bare call discards it (the callback form is exempt). |

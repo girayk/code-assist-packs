@@ -194,7 +194,7 @@
       "title": "Attach an error listener, then await start() before any other call",
       "severity": "must",
       "when": "Bootstrapping a PgBoss instance, or sending/working before the instance is started.",
-      "guidance": "`new PgBoss(...)` resolves the configuration but does not verify the connection, so every operation (`send`, `insert`, `work`, `fetch`, `createQueue`, `schedule`) requires a completed `start()`; before it, or after `stop()` closed the pool, they reject with `Database not opened. Call start() before using pg-boss, or again after stop()`. `start()` resolves the same instance, creates or migrates the schema inside advisory locks, and begins supervision. pg-boss emits `error` during scheduling, maintenance and polling: with no listener, Node throws it and the process exits, so register `boss.on('error', handler)` after construction and before `start()`. When the database may not be up yet, pass `{ attempts: N }` to `start()`; the wait starts at 1 second and doubles to 30 seconds, and a configuration the guard refuses (`AssertionError`) is not retried.",
+      "guidance": "`new PgBoss(...)` resolves the configuration but does not verify the connection, so every operation (`send`, `insert`, `fetch`, `createQueue`, `schedule`) requires a completed `start()`; before it, or after `stop()` closed the pool, they reject with `Database not opened. Call start() before using pg-boss, or again after stop()`. A `work()` registered earlier does not reject, it emits `error` on every poll until `start()` succeeds. `start()` resolves the same instance, creates or migrates the schema inside advisory locks, and begins supervision. pg-boss emits `error` during scheduling, maintenance and polling: with no listener, Node throws it and the process exits, so register `boss.on('error', handler)` after construction and before `start()`. When the database may not be up yet, pass `{ attempts: N }` to `start()`; the wait starts at 1 second and doubles to 30 seconds, and a configuration the guard refuses (`AssertionError`) is not retried.",
       "avoid": "`const boss = new PgBoss(url); boss.send(...)` without `await boss.start()`, or an instance without an `error` listener.",
       "prefer": "One bootstrapped instance: `boss.on('error', …); await boss.start({ attempts: 10 })`, exposed through DI.",
       "checklist": [
@@ -218,12 +218,12 @@
       "title": "Configure the connection from the environment and size the pool deliberately",
       "severity": "must",
       "when": "Constructing PgBoss in application code, tests or a worker process.",
-      "guidance": "The constructor accepts either a connection string or an options object. With `connectionString` pg-boss parses and uses it instead of `host`, `port`, `ssl`, `database`, `user` and `password`; the standard PostgreSQL environment variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`) work the same way, so no credential belongs in source. `max` caps the connections shared by every operation of the instance (default 10) — remember that workers, maintenance, `LISTEN/NOTIFY`, schedules and your own queries share that pool, so a worker-heavy service needs a higher value than a producer. `application_name` defaults to `pgboss:` plus the first 8 characters of the instance id, which is what lets `getInstances()` and `pg_stat_activity` join on it. To reuse an existing pool pass a `db` adapter with `executeSql`; that bypasses the connection options. `schema` defaults to `pgboss`.",
+      "guidance": "The constructor accepts either a connection string or an options object. With `connectionString` pg-boss parses and uses it instead of `host`, `port`, `ssl`, `database`, `user` and `password`; the standard PostgreSQL environment variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, `PGPASSWORD`) work the same way, so no credential belongs in source. `max` caps the connections shared by every operation of the instance (default 10) — remember that workers, maintenance, schedules and your `send()` calls share that pool (a `LISTEN/NOTIFY` listener opens one more connection of its own), so a worker-heavy service needs a higher value than a producer. `application_name` defaults to `pgboss:` plus the first 8 characters of the instance id, which is what lets `getInstances()` and `pg_stat_activity` join on it. To reuse an existing pool pass a `db` adapter with `executeSql`; that bypasses the connection options. `schema` defaults to `pgboss`.",
       "avoid": "A hardcoded `postgres://user:pass@host/db` literal in the constructor, or one instance per request.",
       "prefer": "`new PgBoss({ connectionString: process.env.DATABASE_URL, max })` from validated configuration, one instance per process.",
       "checklist": [
         "Connection settings come from environment/configuration, never from source literals.",
-        "`max` is sized for workers + maintenance + application queries.",
+        "`max` is sized for workers + maintenance + the calls the application makes on the instance.",
         "`application_name` is left at its default (or deliberately named) so instances are identifiable.",
         "A shared pool is passed as a `db` adapter and its `executeSql` contract is covered by a test."
       ],
@@ -251,7 +251,7 @@
         "`close: false` is used only when the process still needs `send()`/`fetch()` afterwards.",
         "A failed `stop()` is treated as terminal for the instance."
       ],
-      "example": "process.once('SIGTERM', async () => {\n  server.close();\n  await boss.stop({ graceful: true, timeout: 25_000 });\n  process.exit(0);\n});",
+      "example": "process.once('SIGTERM', async () => {\n  await new Promise((resolve) => server.close(resolve)); // drain HTTP first\n  await boss.stop({ graceful: true, timeout: 25_000 });\n  process.exit(0);\n});",
       "exampleLang": "ts",
       "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/ops.md#L37-L87",
       "sources": [
@@ -664,9 +664,9 @@
       "id": "PGBOSS-BP-021",
       "topic": "schedules-and-operations",
       "title": "Create cron schedules with an explicit time zone and a missed-run policy",
-      "severity": "must",
+      "severity": "should",
       "when": "A queue must receive a job on a cron expression or an RRULE.",
-      "guidance": "`schedule(name, cron, data, options)` creates a schedule that sends a job to the queue, or updates it when it already exists; `cron` is a required non-empty string (a cron expression or an RRULE). Options take every `send()` option plus `tz` (UTC by default), `key` for a second schedule on the same queue, `missed` (`skip`, the default, or `once`) and `precision` (`minute` or `second`). An unrecognized time zone is rejected so a typo cannot be stored and fail later on the cron pass; `null`/empty values count as not given, and any other invalid `missed`/`precision` value is rejected. `unschedule(name)` removes the unkeyed schedule and `unschedule(name, key)` a keyed one; `getSchedules(name, key, options)` and `previewSchedule(cron, options)` inspect schedules. Scheduling runs on an instance with `schedule: true` (the default) — a deployment that disables it needs its own trigger.",
+      "guidance": "`schedule(name, cron, data, options)` creates a schedule that sends a job to the queue, or updates it when it already exists; `cron` is a required non-empty string (a cron expression or an RRULE). Options take every `send()` option plus `tz` (UTC by default), `key` for a second schedule on the same queue, `missed` (`skip`, the default, or `once`) and `precision` (`minute` or `second`). An unrecognized time zone is rejected so a typo cannot be stored and fail later on the cron pass; a `null` or empty `tz` and a `null` `missed` or `precision` count as not given, and any other invalid value, also an empty string, is rejected. `unschedule(name)` removes the unkeyed schedule and `unschedule(name, key)` a keyed one; `getSchedules(name, key, options)` and `previewSchedule(cron, options)` inspect schedules. Scheduling runs on an instance with `schedule: true` (the default) — a deployment that disables it needs its own trigger.",
       "avoid": "`schedule('queue', '')`, a cron expression relying on the server's local time zone, or keyed schedules removed without their key.",
       "prefer": "`await boss.schedule('reports', '0 3 * * *', null, { tz: 'America/Chicago', key: 'us' })` with an explicit `missed` policy.",
       "checklist": [

@@ -76,7 +76,6 @@ quoting an exact line in a review.
 
 | Candidate | Remaining work |
 | --- | --- |
-| Empty member of an `envPrefix` array | VITE-006 uses `anyOf: [array, nonEmptyString]`, so `envPrefix: ['', 'CUSTOM_']` is accepted. Expressing "no element is the empty string" needs a negative array-element test that `checks` does not provide. |
 | Option keys inside a config object | `build.target`, `build.minify`, `esbuild.*`, `ssr.noExternal` and the rest live several levels deep inside the `defineConfig({…})` literal; the engine's `checks` are keyed on call arguments, not on object-graph paths. |
 | Plugin ordering (`enforce`/`apply`) | Reading plugin object fields and their relative order is not a modelled contract. |
 | Effective configuration | Following config callbacks, async factories, plugin hooks and merges to assess the final client exposure is beyond the current static model. |

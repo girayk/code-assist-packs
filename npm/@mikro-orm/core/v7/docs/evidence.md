@@ -15,8 +15,8 @@
 | MIKRO-011 | Hold | `new MikroORM(options)` without dbName and clientUrl, in the options or in the same environment variables, throws the same "No database specified" error and is covered by the same upstream test. Advisory: the check cannot see those variables. |
 | MIKRO-012 | Hold | [`EntityManager.prepareOptions()`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3692-L3694) throws `ValidationError: Cannot combine 'fields' and 'exclude' option.` when both are set on a find options object. [`partial-loading-exclude.mysql.test.ts`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381) asserts the throw for `em.findAll(BookTag2, { fields: ['books.title'], exclude: ['name'] })`. The selector checks argument 2 of `em.find/findOne/findOneOrFail/findAndCount/count/countBy` with `exclusiveKeys`. Blocking: runtime throw with paired upstream test. |
 | MIKRO-013 | Hold | `em.findAll(entity, options)` takes its options as argument 1 ([EntityManager.ts](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L427-L435)) and runs the same `prepareOptions` validation, so the same upstream test proves the throw. Blocking: runtime throw with paired upstream test. |
-| MIKRO-014 | Hold | [`EntityManager.findByCursor()`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L1152-L1154) throws "Explicit `orderBy` option required" when the options carry no orderBy; [`simple-cursor.test.ts`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/cursor-based-pagination/simple-cursor.test.ts#L703-L711) asserts the rejection. The check requires `orderBy` to be present in argument 1. Blocking: runtime throw with paired upstream test. |
-| MIKRO-015 | Document | [`docs/docs/upgrading-v6-to-v7.md`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L110-L112): "`persistAndFlush` and `removeAndFlush` methods removed — Use `em.persist(entity).flush()` and `em.remove(entity).flush()` instead." `packages/core/src/EntityManager.ts` at this commit defines neither method. Blocking: official removal expressed as `prohibit`. |
+| MIKRO-014 | Hold | [`EntityManager.findByCursor()`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L1152-L1154) throws "Explicit `orderBy` option required" when the options carry no orderBy; [`simple-cursor.test.ts`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/cursor-based-pagination/simple-cursor.test.ts#L703-L711) asserts the rejection. The check requires `orderBy` to be present in argument 1. It follows `orm.em`, `orm.em.fork()` and the `MikroORM` class that each driver package exports. Blocking: runtime throw with paired upstream test. |
+| MIKRO-015 | Document | [`docs/docs/upgrading-v6-to-v7.md`](https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L110-L112): "`persistAndFlush` and `removeAndFlush` methods removed — Use `em.persist(entity).flush()` and `em.remove(entity).flush()` instead." `packages/core/src/EntityManager.ts` at this commit defines neither method. The check follows `orm.em`, `orm.em.fork()` and the `MikroORM` class that each driver package exports; a project class that extends an imported class and defines the method itself leaves it unknown. Blocking: official removal expressed as `prohibit`. |
 
 ## Additional release evidence for 7.2.13
 
@@ -129,16 +129,16 @@ RequestContext.create(em, loadHandler())
 
 ## Wave 3 rules (MIKRO-008 – MIKRO-015)
 
-Synthetic fixtures import `MikroORM` from `@mikro-orm/core` and resolve the EntityManager through the value returned by `MikroORM.init()`.
+Synthetic fixtures import `MikroORM` from `@mikro-orm/core` (MIKRO-012 to MIKRO-015 also from a driver package) and resolve the EntityManager through the value returned by `MikroORM.init()`.
 
 | Rule | Violation | Valid neighbor | Unresolved |
 | --- | --- | --- | --- |
 | MIKRO-008 / MIKRO-010 | `MikroORM.init({ entities: [] })`, `new MikroORM({ entities: [] })` | `MikroORM.init({ driver: 'sqlite', dbName: ':memory:' })` | `driver: PostgreSqlDriver` (an imported class is opaque, so the check reports a gap) |
 | MIKRO-009 / MIKRO-011 | `MikroORM.init({ driver: 'sqlite', entities: [] })` | `MikroORM.init({ driver: 'sqlite', dbName: ':memory:' })` | options passed as an opaque variable |
-| MIKRO-012 | `em.find(Book, {}, { fields: ['title'], exclude: ['name'] })` | `em.find(Book, {}, { fields: ['title'] })` | options argument is an opaque variable |
-| MIKRO-013 | `em.findAll(Book, { fields: ['title'], exclude: ['name'] })` | `em.findAll(Book, { exclude: ['name'] })` | opaque options |
-| MIKRO-014 | `em.findByCursor(Book, { first: 10 })` | `em.findByCursor(Book, { orderBy: { id: 'asc' }, first: 10 })` | opaque options |
-| MIKRO-015 | `await em.persistAndFlush(book)` / `await orm.em.removeAndFlush(book)` | `await em.persist(book).flush()` | annotation-typed receivers are inapplicable for `prohibit` |
+| MIKRO-012 | `em.find(Book, {}, { fields: ['title'], exclude: ['name'] })`, also on `orm.em.fork()` | `em.find(Book, {}, { fields: ['title'] })` | options argument is an opaque variable |
+| MIKRO-013 | `em.findAll(Book, { fields: ['title'], exclude: ['name'] })`, also on `orm.em.fork()` | `em.findAll(Book, { exclude: ['name'] })` | opaque options |
+| MIKRO-014 | `em.findByCursor(Book, { first: 10 })`, `orm.em.fork().findByCursor(Book, { first: 10 })` | `em.findByCursor(Book, { orderBy: { id: 'asc' }, first: 10 })` | opaque options |
+| MIKRO-015 | `await em.persistAndFlush(book)` / `await orm.em.removeAndFlush(book)` / `await orm.em.fork().persistAndFlush(book)` | `await em.persist(book).flush()` | annotation-typed receivers are inapplicable for `prohibit` |
 
 Checks on one options object run in order and stop after the first failure: when `driver` is missing (MIKRO-008/MIKRO-010), the database check (MIKRO-009/MIKRO-011) is reported as inapplicable rather than as a second finding.
 

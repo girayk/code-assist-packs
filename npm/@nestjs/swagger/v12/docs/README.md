@@ -17,7 +17,7 @@ archived docs URL.
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | NEST-OAS-001 | `argumentContract` prefix `x-` on `@ApiExtension` argument 0 | yes | `@ApiExtension(key, value)` throws unless the extension key starts with lowercase `x-`. |
-| NEST-OAS-002 | `argumentContract` prefix `x-` on `DocumentBuilder#addExtension` argument 0 | yes | `DocumentBuilder.addExtension(key, value, location)` throws unless the extension key starts with lowercase `x-`. |
+| NEST-OAS-002 | `argumentContract` prefix `x-` on `DocumentBuilder#addExtension` argument 0 | yes | `DocumentBuilder.addExtension(key, value, location)` throws unless the extension key starts with lowercase `x-`. A builder chain such as `new DocumentBuilder().setTitle('API').addExtension(...)` is followed. |
 | NEST-OAS-003 | manifest `engines` / `node` compatibility range | no | The consumer `engines.node` range must intersect `^20.19.0 \|\| >=22.12.0`, the range this release declares. |
 | NEST-OAS-004 | `argumentContract` `oneOf` on `DocumentBuilder#addExtension` argument 2 | no | The third argument is `ExtensionLocation = 'root' \| 'info'` (default `'root'`); any other value misplaces the extension or throws. |
 | NEST-OAS-005 | `argumentContract` `array` on `DocumentBuilder#addSecurityRequirements` argument 1 | no | Scope names must be an array of strings (`SecurityRequirementObject = Record<string, string[]>`); a bare string breaks the document. |

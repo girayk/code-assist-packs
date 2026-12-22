@@ -644,6 +644,40 @@
     "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-factory.ts#L289-L306",
     "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/constants.ts#L1-L6"
   ],
+  "metadataDecorators": {
+    "from": "@nestjs/common",
+    "names": [
+      "Controller",
+      "Injectable",
+      "Module",
+      "Global",
+      "Catch",
+      "SetMetadata",
+      "Inject",
+      "Optional",
+      "UseGuards",
+      "UsePipes",
+      "UseFilters",
+      "UseInterceptors",
+      "Version",
+      "Header",
+      "HttpCode",
+      "Redirect",
+      "Render",
+      "RequestMapping",
+      "Get",
+      "Post",
+      "Put",
+      "Delete",
+      "Patch",
+      "Options",
+      "Head",
+      "All",
+      "Search",
+      "QueryMethod",
+      "Sse"
+    ]
+  },
   "selectors": [
     {
       "feature": "module",
@@ -797,7 +831,7 @@
         "rule": {
           "id": "NEST-PIPE-001",
           "source": "https://docs.nestjs.com/pipes",
-          "requirement": "UsePipes accepts a function or an object with callable transform. Only nullish items or explicit noncallable members on a stable target can block. A missing member alone is advisory.",
+          "requirement": "UsePipes accepts a function or an object with callable transform. Nullish items, primitives, lists and explicit noncallable members can block. A missing member on an object is advisory.",
           "fix": "Pass a class, function or object with transform().",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/use-pipes.decorator.spec.ts#L30-L43"
         }
@@ -846,7 +880,7 @@
         "rule": {
           "id": "NEST-FILTER-001",
           "source": "https://docs.nestjs.com/exception-filters",
-          "requirement": "UseFilters accepts a function or an object with callable catch. Only nullish items or explicit noncallable members on a stable target can block. A missing member alone is advisory.",
+          "requirement": "UseFilters accepts a function or an object with callable catch. Nullish items, primitives, lists and explicit noncallable members can block. A missing member on an object is advisory.",
           "fix": "Pass a class, function or object with catch().",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/decorators/exception-filters.decorator.spec.ts#L33-L40"
         }
@@ -1379,6 +1413,7 @@
         "member": "canActivate",
         "acceptFunction": false,
         "skipNullish": true,
+        "replacementOption": "instrument",
         "rule": {
           "id": "NEST-GUARD-002",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L114-L123",
@@ -1402,6 +1437,7 @@
         "member": "transform",
         "acceptFunction": false,
         "skipNullish": true,
+        "replacementOption": "instrument",
         "rule": {
           "id": "NEST-PIPE-002",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78",
@@ -1436,6 +1472,7 @@
         "member": "intercept",
         "acceptFunction": false,
         "skipNullish": true,
+        "replacementOption": "instrument",
         "rule": {
           "id": "NEST-INT-002",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L100-L109",
@@ -1531,7 +1568,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "One module injects a token that another module owns, or you are tempted to register the same class in two modules.",
-      "guidance": "Nest builds one injector per module. A token is visible inside its own module and inside any module that imports a module exporting it; nothing else. Declare each injectable in the `providers` array of exactly one module, list the tokens importers need in `exports`, and have consumers name that module in `imports`. Re-exporting a whole module (`exports: [OtherModule]`) is the only transitive exposure. Controllers are never injectable through exports, and a missing export surfaces at bootstrap as `UnknownDependenciesException`. Keep the export surface minimal: every exported token is a public contract. Prefer constructor injection so the dependency is visible in the module graph and validated at startup instead of at first request.",
+      "guidance": "Nest resolves tokens per module. A token is visible inside its own module and inside any module that imports a module exporting it; the only exception is a module marked `@Global()`, whose exports are visible everywhere. Declare each injectable in the `providers` array of exactly one module, list the tokens importers need in `exports`, and have consumers name that module in `imports`. Re-exporting a whole module (`exports: [OtherModule]`) is the only transitive exposure. Controllers are never injectable through exports, and a missing export surfaces at bootstrap as `UnknownDependenciesException`. Keep the export surface minimal: every exported token is a public contract. Prefer constructor injection so the dependency is visible in the module graph and validated at startup instead of at first request.",
       "avoid": "Injecting a class owned by a module that does not export it, or listing a provider or controller class directly in `imports`.",
       "prefer": "Owner module: `providers: [CatsService], exports: [CatsService]`. Consumer module: `imports: [CatsModule]`.",
       "checklist": [
@@ -1848,9 +1885,9 @@
       "topic": "request-lifecycle",
       "title": "Return the response body instead of writing to the native response",
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
-      "severity": "must",
+      "severity": "should",
       "when": "A handler needs to set a header or a cookie but otherwise returns data, or you are considering injecting `@Res()`.",
-      "guidance": "A handler that returns a value lets Nest serialize it, apply interceptors on the way back, and hand errors to exception filters. Injecting `@Res()` switches the route to native response mode: Nest stops sending anything, `@HttpCode()` / `@Header()` and response interceptors no longer control the outcome, and a handler that forgets `res.send()` leaves the request hanging. When you only need headers or cookies, use `@Res({ passthrough: true })` and still return the body. For server-sent events use `@Sse()` and return an Observable of messages rather than writing to `res`.",
+      "guidance": "A handler that returns a value lets Nest serialize it, apply interceptors on the way back, and hand errors to exception filters. Injecting `@Res()` switches the route to native response mode: Nest stops sending anything, response interceptors can no longer change the body, and a handler that forgets `res.send()` leaves the request hanging. When you only need headers or cookies, use `@Res({ passthrough: true })` and still return the body. For server-sent events use `@Sse()` and return an Observable of messages rather than writing to `res`.",
       "avoid": "`@Res() res` followed by manual `res.json(...)` in every handler, especially with interceptors or filters in play.",
       "prefer": "Plain return values; `@Res({ passthrough: true })` for headers/cookies; `@Sse()` for event streams.",
       "checklist": [
@@ -1858,11 +1895,11 @@
         "Handlers that need headers return the body and use `passthrough: true`.",
         "SSE handlers return an Observable of messages."
       ],
-      "example": "@Get('profile')\nsetCookieAndReturn(\n  @Res({ passthrough: true }) res: Response,\n  @SignedCookies() session: Record<string, string>,\n) {\n  res.setHeader('Cache-Control', 'no-store');\n  return { session };\n}\n\n@Sse('events')\nevents(): Observable<MessageEvent> {\n  return this.events.stream();\n}",
+      "example": "@Get('profile')\nsetCookieAndReturn(\n  @Res({ passthrough: true }) res: Response,\n  @SignedCookies() session: Record<string, string>,\n) {\n  res.setHeader('Cache-Control', 'no-store');\n  return { session };\n}\n\n@Sse('events')\nstreamEvents(): Observable<MessageEvent> {\n  return this.events.stream();\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/controllers.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-response-controller.ts#L280-L292",
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-execution-context.ts#L986-L1000",
         "https://docs.nestjs.com/http/server-sent-events.md"
       ]
     },
@@ -2013,14 +2050,14 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "DTOs are class-based and validated with class-validator decorators.",
-      "guidance": "`new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })` strips unknown properties, rejects requests that carry them, and instantiates the DTO class so decorators and defaults apply. Set `expectedType` when the metatype would otherwise be `Object` (for example with a custom decorator or generic), and keep `transformOptions` aligned with `enableImplicitConversion` if you rely on coercion. v12 adds `errorFormat`: `'list'` (default) keeps `message` as `string[]`, `'grouped'` returns `Record<string, string[]>` keyed by property path — a change that breaks filters or interceptors assuming an array. `maxErrorMessagesLength` caps the total message size (default 1_000_000) so a hostile payload cannot produce an unbounded error body.",
+      "guidance": "`new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })` strips unknown properties, rejects requests that carry them, and instantiates the DTO class so decorators and defaults apply. Set `expectedType` when the metatype would otherwise be `Object` (for example with a custom decorator or generic), and set `enableImplicitConversion` inside `transformOptions` if you rely on coercion. v12 adds `errorFormat`: `'list'` (default) keeps `message` as `string[]`, `'grouped'` returns `Record<string, string[]>` keyed by property path — a change that breaks filters or interceptors assuming an array. `maxErrorMessagesLength` caps the total message size (default 1_000_000) so a hostile payload cannot produce an unbounded error body.",
       "avoid": "`new ValidationPipe()` with defaults in production (unknown properties survive) or switching to `errorFormat: 'grouped'` without checking clients and filters.",
       "prefer": "`whitelist` + `forbidNonWhitelisted` + `transform`, registered via `APP_PIPE` or `app.useGlobalPipes()` before init.",
       "checklist": [
         "Unknown properties are rejected, not silently kept.",
         "DTOs are classes with class-validator decorators, not interfaces.",
         "Filters and interceptors handle the chosen `errorFormat` shape.",
-        "The pipe is registered before the first request."
+        "The pipe is registered before `app.init()` or `app.listen()`."
       ],
       "example": "app.useGlobalPipes(new ValidationPipe({\n  whitelist: true,\n  forbidNonWhitelisted: true,\n  transform: true,\n  errorFormat: 'list',\n  maxErrorMessagesLength: 5_000,\n}));",
       "exampleLang": "ts",
@@ -2104,9 +2141,9 @@
       "topic": "exception-filters",
       "title": "Throw HttpException subclasses instead of inventing ad-hoc error handling in controllers",
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
-      "severity": "must",
+      "severity": "should",
       "when": "A service or handler detects an invalid state that should produce a specific HTTP status.",
-      "guidance": "Exceptions are part of the API contract. `HttpException` carries a status and a response body; everything else reaches the default filter as an unrecognized error and becomes a 500 with `Internal server error`, while the original error is logged. Use `NotFoundException`, `BadRequestException`, `ConflictException`, `UnauthorizedException` and friends, or `new HttpException(message, HttpStatus.X)`. Do not try/catch in a controller just to send a response — that skips interceptors on the way out and bypasses filters. In services, throw domain-meaningful `HttpException`s or your own error classes that a registered filter maps.",
+      "guidance": "Exceptions are part of the API contract. `HttpException` carries a status and a response body; everything else, except errors in the shape of the `http-errors` package, reaches the default filter as an unrecognized error and becomes a 500 with `Internal server error`, while the original error is logged. Use `NotFoundException`, `BadRequestException`, `ConflictException`, `UnauthorizedException` and friends, or `new HttpException(message, HttpStatus.X)`. Do not try/catch in a controller just to send a response — that skips interceptors on the way out and bypasses filters. In services, throw domain-meaningful `HttpException`s or your own error classes that a registered filter maps.",
       "avoid": "`res.status(404).json({ error: 'not found' })`, or returning `null` and letting serializers emit 200.",
       "prefer": "Throwing a typed `HttpException` from the layer that knows the failure, with a message that is safe for clients.",
       "checklist": [
@@ -2129,20 +2166,21 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "More than one exception filter is registered globally, on a controller and on a handler.",
-      "guidance": "Nest collects filters per context, keeps their order, and picks the first whose `@Catch()` list matches by `instanceof`; a filter with an empty catch list matches anything. That makes ordering a behavioural decision: the broad catch-all filter must be registered last, and type-specific filters first. Register global filters with `APP_FILTER` so they get DI; filters registered with `app.useGlobalFilters()` are appended after module-bound ones and cannot inject. `setCustomFilters` rejects anything that is not an array with `InvalidExceptionFilterException`, and a filter bound as a class is instantiated by the container, not by hand.",
-      "avoid": "A `@Catch()` (empty) filter registered before a `@Catch(HttpException)` filter, or an array of instances where the order is accidental.",
-      "prefer": "Type-specific filters first, a single catch-all last, all provided through `APP_FILTER`.",
+      "guidance": "Nest collects the global, controller and handler filters, reverses that list, and picks the first whose `@Catch()` list matches by `instanceof`; a filter with an empty catch list matches anything. That makes ordering a behavioural decision: inside one level the filter registered last is tried first, so the broad catch-all filter must be registered first, and type-specific filters after it. Register global filters with `APP_FILTER` so they get DI; filters registered with `app.useGlobalFilters()` are appended after module-bound ones, so they are tried before them, and cannot inject. `setCustomFilters` rejects anything that is not an array with `InvalidExceptionFilterException`, and a filter bound as a class is instantiated by the container, not by hand.",
+      "avoid": "A `@Catch()` (empty) filter registered after a `@Catch(HttpException)` filter, or an array of instances where the order is accidental.",
+      "prefer": "A single catch-all first, type-specific filters after it, all provided through `APP_FILTER`.",
       "checklist": [
-        "The catch-all filter is the last filter in the chain.",
+        "The catch-all filter is registered before all other filters of its level.",
         "Type-specific filters list concrete exception classes in `@Catch()`.",
         "Global filters are provided by token so they can inject dependencies."
       ],
-      "example": "@Catch(HttpException)\nexport class HttpExceptionFilter implements ExceptionFilter {\n  catch(exception: HttpException, host: ArgumentsHost) {\n    const res = host.switchToHttp().getResponse();\n    const status = exception.getStatus();\n    res.status(status).json({ status, message: exception.message });\n  }\n}\n\n@Module({\n  providers: [\n    { provide: APP_FILTER, useClass: HttpExceptionFilter },     // specific first\n    { provide: APP_FILTER, useClass: AllExceptionsFilter },     // catch-all last\n  ],\n})\nexport class AppModule {}",
+      "example": "@Catch(HttpException)\nexport class HttpExceptionFilter implements ExceptionFilter {\n  catch(exception: HttpException, host: ArgumentsHost) {\n    const res = host.switchToHttp().getResponse();\n    const status = exception.getStatus();\n    res.status(status).json({ status, message: exception.message });\n  }\n}\n\n@Module({\n  providers: [\n    { provide: APP_FILTER, useClass: AllExceptionsFilter },     // catch-all first\n    { provide: APP_FILTER, useClass: HttpExceptionFilter },     // specific after it, tried before it\n  ],\n})\nexport class AppModule {}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
         "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/utils/select-exception-filter-metadata.util.ts#L3-L13",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/exceptions-handler.ts#L30-L53"
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/exceptions/exceptions-handler.ts#L30-L53",
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/router/router-exception-filters.ts#L40-L50"
       ]
     },
     {
@@ -2269,7 +2307,7 @@
       "when": "A request-scoped provider opens something per request (transaction, connection, file handle, timer).",
       "guidance": "Lifecycle hooks are skipped for instances whose dependency tree is not static: Nest simply does not call `onModuleDestroy` or `onApplicationShutdown` on request-scoped providers, and the instances are discarded after the response. The hook walk also ignores non-static wrappers when it groups instances by hierarchy level, and transient instances are only included through their static instances. Durable providers are the same: they live until the context goes away, which for a durable context can be longer than one request. So release per-request resources where the request ends — in an interceptor's `finalize()`, or in a `res.on('close')` handler — and keep the cleanup idempotent, since a stream can complete or error.",
       "avoid": "`onModuleDestroy()` on a `Scope.REQUEST` provider to close a transaction or clear a timer.",
-      "prefer": "`finalize(() => release())` in a request-scoped interceptor, or `close`/`aborted` listeners on the response.",
+      "prefer": "`finalize(() => release())` in a request-scoped interceptor, or a `close` listener on the response.",
       "checklist": [
         "Request-scoped providers contain no lifecycle-hook cleanup.",
         "The interceptor that creates the resource also releases it in `finalize()`.",
@@ -2299,7 +2337,7 @@
         "Optional inputs use `{ token, optional: true }` and are handled when absent.",
         "Async factories return a promise that resolves to the provider value."
       ],
-      "example": "@Module({\n  providers: [\n    {\n      provide: HTTP_CLIENT,\n      useFactory: async (cfg: AppConfig, logger?: LoggerService) => {\n        return createClient(cfg.baseUrl, { logger });\n      },\n      inject: [AppConfig, { token: LoggerService, optional: true }],\n    },\n  ],\n  exports: [HTTP_CLIENT],\n})\nexport class HttpClientModule {}",
+      "example": "@Module({\n  providers: [\n    {\n      provide: HTTP_CLIENT,\n      useFactory: async (cfg: AppConfig, logger?: Logger) => {\n        return createClient(cfg.baseUrl, { logger });\n      },\n      inject: [AppConfig, { token: Logger, optional: true }],\n    },\n  ],\n  exports: [HTTP_CLIENT],\n})\nexport class HttpClientModule {}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/custom-providers.md",
       "sources": [
@@ -2338,8 +2376,8 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "The application owns connections, pools or timers that must be released when the process stops.",
-      "guidance": "`onModuleDestroy`, `beforeApplicationShutdown` and `onApplicationShutdown` only run when you call `app.close()` or when `app.enableShutdownHooks()` registered signal listeners. The sequence inside one cycle is `onModuleDestroy` for every module, then `beforeApplicationShutdown(signal)`, then the adapter closes connections, then `onApplicationShutdown(signal)`. Within each hook, instances are grouped by hierarchy level: initialization runs from the deepest dependency level up to the root, and shutdown runs in the reverse order, so a provider is torn down before anything that depends on it. Errors in `onApplicationShutdown` are logged, not thrown, and the other hooks still run. Request-scoped instances never take part in any of this.",
-      "avoid": "Only calling `app.close()` when the process is stopped with `SIGTERM`, or assuming `onModuleDestroy` runs in registration order.",
+      "guidance": "`onModuleDestroy`, `beforeApplicationShutdown` and `onApplicationShutdown` only run when you call `app.close()` or when `app.enableShutdownHooks()` registered signal listeners. The sequence inside one cycle is `onModuleDestroy` for every module, then `beforeApplicationShutdown(signal)`, then the adapter closes connections, then `onApplicationShutdown(signal)`. Within each hook, instances are grouped by hierarchy level: initialization runs from the deepest dependency level up to the root, and shutdown runs in the reverse order, so a provider is torn down after everything that depends on it. Errors in `onApplicationShutdown` are logged, not thrown, and the other hooks still run. Request-scoped instances never take part in any of this.",
+      "avoid": "Expecting the hooks to run on `SIGTERM` without `enableShutdownHooks()`, closing a pool in `onModuleDestroy` while requests still use it, or assuming `onModuleDestroy` runs in registration order.",
       "prefer": "`app.enableShutdownHooks()` at bootstrap plus `OnModuleDestroy` / `BeforeApplicationShutdown` / `OnApplicationShutdown` on the providers that own resources.",
       "checklist": [
         "`enableShutdownHooks()` is called for long-running servers.",
@@ -2347,7 +2385,7 @@
         "Teardown logic tolerates being skipped for request-scoped providers.",
         "An e2e test calls `app.close()` and asserts the resource was released."
       ],
-      "example": "const app = await NestFactory.create(AppModule);\napp.enableShutdownHooks();          // listens for SIGTERM/SIGINT/etc.\nawait app.listen(3000);\n\n@Injectable()\nexport class DbPool implements OnModuleDestroy, OnApplicationShutdown {\n  async onModuleDestroy() { await this.pool.end(); }\n  async onApplicationShutdown(signal?: string) { this.logger.log(`closed on ${signal}`); }\n}",
+      "example": "const app = await NestFactory.create(AppModule);\napp.enableShutdownHooks();          // listens for SIGTERM/SIGINT/etc.\nawait app.listen(3000);\n\n@Injectable()\nexport class DbPool implements OnApplicationShutdown {\n  async onApplicationShutdown(signal?: string) {\n    await this.pool.end(); // after the server has finished its requests\n    this.logger.log(`closed on ${signal}`);\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L298-L319",
       "sources": [
@@ -2478,7 +2516,7 @@
       "topic": "testing-and-v12",
       "title": "Set abortOnError: false where a bootstrap failure must surface as an error",
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
-      "severity": "must",
+      "severity": "should",
       "when": "The application is created inside tests, a CLI command, a serverless handler or another embedding process.",
       "guidance": "`abortOnError` defaults to `true`: when scanning or dependency resolution throws (a missing export, an invalid module entry, a circular import), Nest logs the error and exits the process instead of rejecting the promise. That is right for a server entrypoint and wrong for anything that has to report the failure. Pass `abortOnError: false` to `NestFactory.create` or `createApplicationContext` and the error is rethrown to your code, so a test can assert the exact exception type (`UnknownDependenciesException`, `InvalidClassModuleException`, `UndefinedModuleEntryException`) and a CLI can print a clean message. Expect the option through `NestApplicationContextOptions`; the same flag is accepted by `create` and by context-creation helpers that forward options.",
       "avoid": "Testing invalid module metadata with the default options — the test runner process exits instead of failing the assertion.",
@@ -2488,7 +2526,7 @@
         "Production entrypoints keep the default and log clearly before exiting.",
         "No test depends on the process exiting."
       ],
-      "example": "const create = (module: Type<unknown>) =>\n  NestFactory.createApplicationContext(module, { abortOnError: false, logger: false });\n\nawait expect(create(BrokenModule)).rejects.toBeInstanceOf(UnknownDependenciesException);",
+      "example": "import { UnknownDependenciesException } from '@nestjs/core/errors/exceptions/unknown-dependencies.exception.js';\n\nconst create = (module: Type<unknown>) =>\n  NestFactory.createApplicationContext(module, { abortOnError: false, logger: false });\n\nawait expect(create(BrokenModule)).rejects.toBeInstanceOf(UnknownDependenciesException);",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-factory.ts#L415-L417",
       "sources": [
@@ -2512,12 +2550,11 @@
         "Relative imports in ESM sources carry a `.js` extension.",
         "Build tooling does not assume CommonJS-only Nest packages."
       ],
-      "example": "// package.json of a Nest 12 app\n{ \"type\": \"module\" }\n\n// packages/core/package.json (v12): \"type\": \"module\", \"engines\": { \"node\": \">= 20\" }\n// commonjs consumers need Node >= 20.19 or >= 22.12 for require(esm)\n\n// relative imports in ESM sources\nimport { AppModule } from './app.module.js';",
-      "exampleLang": "json",
+      "example": "// package.json of a Nest 12 app: { \"type\": \"module\" }\n// packages/core/package.json (v12): \"type\": \"module\", \"engines\": { \"node\": \">= 20\" }\n// commonjs consumers need Node >= 20.19 or >= 22.12 for require(esm)\n\n// relative imports in ESM sources\nimport { AppModule } from './app.module.js';",
+      "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/package.json#L20-L36",
       "sources": [
-        "https://docs.nestjs.com/migration-guide.md",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application-context.ts#L342-L353"
+        "https://docs.nestjs.com/migration-guide.md"
       ]
     },
     {

@@ -192,7 +192,7 @@
       "appliesTo": "vite.config.ts of a Vite 8 project using @vitejs/plugin-react 6",
       "severity": "must",
       "when": "Writing a new Vite config, or migrating a 5.x config that still passes `babel` plugins or presets.",
-      "guidance": "In 6.x `react()` needs no options: Vite 8 performs both the JSX transform and the React Refresh transform through Oxc, and the plugin only contributes `oxc.jsx` (`runtime`, `importSource`, `refresh`), the refresh filters and `optimizeDeps.rolldownOptions.transform.jsx`. Babel is no longer a dependency of this package (removed in 6.0.0) and the `babel` key is not read. Anything that used to sit under `react({ babel: ... })` moves to a `@rolldown/plugin-babel` entry next to `react()`; only that plugin runs Babel, on its own filter. Keep the config minimal so the Oxc defaults (`/\\.(js|jsx|ts|tsx)$`-style `include`, `node_modules` excluded) stay in charge.",
+      "guidance": "In 6.x `react()` needs no options: Vite 8 performs both the JSX transform and the React Refresh transform through Oxc, and the plugin only configures `oxc.jsx` (`runtime`, `importSource`, `refresh`), the refresh filters and `optimizeDeps.rolldownOptions.transform.jsx`. Babel is no longer a dependency of this package (removed in 6.0.0) and the `babel` key is not read. Anything that used to sit under `react({ babel: ... })` moves to a `@rolldown/plugin-babel` entry next to `react()`; only that plugin runs Babel, on its own filter. Keep the config minimal so the Oxc defaults (`/\\.(js|jsx|ts|tsx)$`-style `include`, `node_modules` excluded) stay in charge.",
       "avoid": "react({ babel: { plugins: [...] } }) - the key is ignored in 6.x and no Babel plugin runs.",
       "prefer": "plugins: [react()], plus a separate babel({ plugins: [...] }) entry when you really need a Babel plugin.",
       "checklist": [
@@ -216,7 +216,7 @@
       "appliesTo": "package.json of the app or the lockfile that installs @vitejs/plugin-react 6",
       "severity": "must",
       "when": "Upgrading the toolchain or installing @vitejs/plugin-react 6 into an existing project.",
-      "guidance": "6.3.1 declares `peerDependencies.vite: ^8.0.0`, `engines.node: ^20.19.0 || >=22.12.0`, and a `compatiblePackages` block that marks `rolldown: ^1.0.0` as compatible and `rollup` as incompatible (\"Uses Rolldown-specific APIs or Vite-specific APIs\"). 6.0.0 dropped Vite 7 support outright. The plugin imports `reactRefreshWrapperPlugin` from `vite/internal`, `createFilter`/`Plugin` from `vite`, and `exactRegex`/`makeIdFiltersToMatchWithQuery` from `@rolldown/pluginutils` (a regular dependency), so a Rollup-only or older-Vite pipeline cannot load it. Check the Node version before anything else: Vite 8 itself requires the same floor, and a mismatched engine fails at install or at import time.",
+      "guidance": "6.3.1 declares `peerDependencies.vite: ^8.0.0`, `engines.node: ^20.19.0 || >=22.12.0`, and a `compatiblePackages` block that marks `rolldown: ^1.0.0` as compatible and `rollup` as incompatible (\"Uses Rolldown-specific APIs or Vite-specific APIs\"). 6.0.0 dropped Vite 7 support outright. The plugin imports `reactRefreshWrapperPlugin` from `vite/internal`, `createFilter`/`Plugin` from `vite`, and `exactRegex`/`makeIdFiltersToMatchWithQuery` from `@rolldown/pluginutils` (a regular dependency), so it does not load on an older Vite, and plain Rollup gets no JSX transform from it. Check the Node version before anything else: Vite 8 itself requires the same floor, and a mismatched engine fails at install or at import time.",
       "avoid": "@vitejs/plugin-react 6 on Vite 7, on Node 18, or inside a plain Rollup build.",
       "prefer": "vite ^8.0.0, Node ^20.19.0 || >=22.12.0, and Rolldown ^1.0.0 when the plugin is driven outside Vite.",
       "checklist": [
@@ -316,7 +316,7 @@
       "appliesTo": "SSR servers that render index.html outside viteServer.transformIndexHtml",
       "severity": "must",
       "when": "A server renders HTML itself and never calls viteServer.transformIndexHtml, so Vite's transformIndexHtml hook does not run.",
-      "guidance": "In dev the plugin injects the React Fast Refresh preamble through `transformIndexHtml` (and the `@vitejs/plugin-react/preamble` virtual module registered by `virtualPreamblePlugin`), enabled only while Fast Refresh is on and not in bundled dev mode. A custom HTML pipeline therefore has to do one of two things: import `'@vitejs/plugin-react/preamble'` at the top of the client entry, or call `viteServer.transformIndexHtml(req.url, html)` per request. Skipping both produces the runtime error \"@vitejs/plugin-react can't detect preamble. Something is wrong.\" in the browser. The `/@react-refresh` runtime is served by the plugin's `resolveId`/`load` hooks with an `exactRegex` id filter and registered as a safe module in dev for `server.fs.strict: 'extended'` (6.3.1).",
+      "guidance": "In dev the plugin injects the React Fast Refresh preamble through `transformIndexHtml` (and the `@vitejs/plugin-react/preamble` virtual module registered by `virtualPreamblePlugin`), enabled only while Fast Refresh is on; the virtual module is also empty in bundled dev mode, where a separate HTML hook adds the preamble. A custom HTML pipeline therefore has to do one of two things: import `'@vitejs/plugin-react/preamble'` at the top of the client entry, or call `viteServer.transformIndexHtml(req.url, html)` per request. Skipping both produces the runtime error \"@vitejs/plugin-react can't detect preamble. Something is wrong.\" in the browser. The `/@react-refresh` runtime is served by the plugin's `resolveId`/`load` hooks with an `exactRegex` id filter and registered as a safe module in dev for `server.fs.strict: 'extended'` (6.3.1).",
       "avoid": "Serving a hand-built index.html from Express/Node without transformIndexHtml and without importing the preamble.",
       "prefer": "import '@vitejs/plugin-react/preamble' as the first import of the client entry, or await viteServer.transformIndexHtml(url, html).",
       "checklist": [
@@ -325,7 +325,7 @@
         "The package export '@vitejs/plugin-react/preamble' resolves to ./types/preamble.d.ts for typing; the runtime module comes from the plugin.",
         "server.fs.strict: 'extended' needs Vite >= 8.4 for the /@react-refresh safe-module registration."
       ],
-      "example": "// entry.client.js\nimport '@vitejs/plugin-react/preamble'\nimport { hydrateRoot } from 'react-dom/client'\nimport App from './App.jsx'\n\nhydrateRoot(document.getElementById('root'), <App />)\n\n// or, on the server:\n// html = await viteServer.transformIndexHtml(req.url, html)",
+      "example": "// entry.client.jsx\nimport '@vitejs/plugin-react/preamble'\nimport { hydrateRoot } from 'react-dom/client'\nimport App from './App.jsx'\n\nhydrateRoot(document.getElementById('root'), <App />)\n\n// or, on the server:\n// html = await viteServer.transformIndexHtml(req.url, html)",
       "exampleLang": "js",
       "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L166-L196",
       "sources": [

@@ -144,12 +144,11 @@
       "severity": "must",
       "when": "A signed cookie fails signature validation",
       "guidance": "When a signed cookie cannot be validated, cookie-parser stores the boolean false under that key instead of the tampered value. A truthiness check such as `if (req.signedCookies.session)` is therefore the correct guard; a check written as `typeof value !== \"undefined\"` or `key in req.signedCookies` will treat a rejected cookie as present. The boolean is not JSON-parsed (JSONCookie ignores non-strings), so it stays false even for JSON cookies.",
-      "avoid": "\"session\" in req.signedCookies, or comparing the value with a string",
+      "avoid": "\"session\" in req.signedCookies, or a check for !== undefined",
       "prefer": "if (!req.signedCookies.session) return res.status(401).end()",
       "checklist": [
         "Test the signed value for truthiness, not for presence",
-        "Log signature failures without echoing the cookie value",
-        "Rotate the secret if failures spike"
+        "Log signature failures without echoing the cookie value"
       ],
       "example": "const session = req.signedCookies.session;\nif (!session) {\n  // missing or tampered\n  return res.status(401).end();\n}",
       "exampleLang": "ts",

@@ -60,7 +60,7 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "present"
+          "kind": "string"
         },
         "rule": {
           "id": "I18NEXT-003",
@@ -79,7 +79,7 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "present"
+          "kind": "string"
         },
         "rule": {
           "id": "I18NEXT-004",
@@ -350,7 +350,7 @@
         "Use cloneInstance() (optionally { forkResourceStore: true }) for per-request clones with their own language",
         "Call use() on every instance that needs the backend, logger, detector or post-processor"
       ],
-      "example": "import i18next from 'i18next';\nimport Backend from 'i18next-http-backend';\n\nawait i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'], defaultNS: 'common' });\n\n// isolated instance: registers its own plugins (v27 logger/post-processors are per instance)\nconst admin = i18next.createInstance();\nawait admin.use(Backend).init({ fallbackLng: ['en'], ns: ['admin'] });\n\n// per-request clone of the shared instance: shares store, plugins and config\nexport function forRequest(lng: string) {\n  const requestI18n = i18next.cloneInstance({ lng });\n  return (key: string) => requestI18n.t(key);\n}",
+      "example": "import i18next from 'i18next';\nimport Backend from 'i18next-http-backend';\n\nawait i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'], defaultNS: 'common' });\n\n// isolated instance: registers its own plugins (v27 logger/post-processors are per instance)\nconst admin = i18next.createInstance();\nawait admin.use(Backend).init({ fallbackLng: ['en'], ns: ['admin'] });\n\n// per-request clone of the shared instance: shares store, plugins and config\nexport async function forRequest(lng: string) {\n  const requestI18n = i18next.cloneInstance();\n  await requestI18n.changeLanguage(lng); // loads the language if needed\n  return (key: string) => requestI18n.t(key);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L810-L814",
       "sources": [
@@ -365,7 +365,7 @@
       "appliesTo": "i18next 27 core init lifecycle",
       "severity": "must",
       "when": "Starting an app, a request or a test that loads translations through a backend or detector",
-      "guidance": "init() returns a promise that resolves with the bound t function once the resources for the initial language and its namespaces are loaded. Until it settles, t() returns '' (and logs 't: called before init()'), and a lookup in a namespace that is still loading returns the key with only a debug warning ('namespace ... was not yet loaded'). Await the promise in an async bootstrap, or use the older callback form init(options, (err, t) => ...). The promise never rejects on a load error: a failed read arrives as the 'failedLoading' event and in the callback's err argument, so attach a failedLoading listener when a missing bundle must be handled. init() is also the place a language detector is consulted, so the language may only be known after it resolves.",
+      "guidance": "init() returns a promise that resolves with the bound t function once the resources for the initial language and its namespaces are loaded. Before init() is called, t() returns '' (and logs 't: called before init()' in debug mode); until the promise settles, a lookup in a namespace that is still loading returns the key with only a debug warning ('namespace ... was not yet loaded'). Await the promise in an async bootstrap, or use the older callback form init(options, (err, t) => ...). The promise never rejects on a load error: a failed read arrives as the 'failedLoading' event and in the callback's err argument, so attach a failedLoading listener when a missing bundle must be handled. init() is also the place a language detector is consulted, so the language may only be known after it resolves.",
       "avoid": "Bare `i18next.init({...})` followed immediately by `i18next.t('key')`, or reading translations in module top-level code before init",
       "prefer": "`await i18next.init(options)` in an async bootstrap, or gate rendering on the resolved promise",
       "checklist": [
@@ -386,7 +386,7 @@
       "topic": "core",
       "title": "Set fallbackLng explicitly - v27 defaults it to false",
       "appliesTo": "i18next 27 core configuration",
-      "severity": "must",
+      "severity": "should",
       "when": "Choosing which language supplies a text that is missing in the requested one",
       "guidance": "In v27 fallbackLng defaults to false: i18next loads only the requested language and its language part ('de' for 'de-CH'), saveMissing writes to the current language, and an unsupported language with supportedLngs leaves `language` unset. The implicit 'dev' fallback of v26 is gone. Set fallbackLng to the language your source texts are written in. Pass an array for several fallbacks in order, or an object that maps a language to its own list with 'default' as the shared fallback. A plain string is normalised to an array, so fallbackLng: 'en' and ['en'] behave the same. A fallbackLng function receives the code and returns a string, array or object; note that a function does not count as 'configured' for the v27 safe language-code check, so list accepted codes in supportedLngs.",
       "avoid": "Relying on the removed default 'dev' fallback, or leaving fallbackLng unset in an app whose source language is not the requested one",
@@ -409,7 +409,7 @@
       "topic": "core",
       "title": "Constrain languages with supportedLngs and validate codes that come from outside",
       "appliesTo": "i18next 27 core language selection",
-      "severity": "must",
+      "severity": "should",
       "when": "Accepting a language from a URL, cookie, header or language detector",
       "guidance": "supportedLngs is the allow-list: a code outside it is not loaded and changeLanguage() falls back instead. `load` decides which variants are looked up for a code: 'all' (default) tries en-US, then en, then the fallback; 'currentOnly' only the exact code; 'languageOnly' only the language part. Since v27 any language code from lng, changeLanguage(), a language detector, loadLanguages(), loadResources() or reloadResources() that is not configured (supportedLngs, preload, resources, or a fallbackLng that is not a function) must have the shape of isSafeLanguageCode(): letters, digits, '-', '_', '@' and '.', no '..', at most 128 characters, and never a prototype key. Markup such as a tag with angle brackets is refused, so it cannot reach <html lang> or a backend path; with a fixed list, changeLanguage() moves to the detector's next code, the fallback language or none. List an unusual code ('b+sr+Latn') in supportedLngs to use it. isSafeLanguageCode() is exported for plugins that read a language from a request.",
       "avoid": "Passing an unvalidated ?lng= value straight to changeLanguage(), or leaving supportedLngs false in a server that reads languages from requests",
@@ -434,9 +434,9 @@
       "topic": "core",
       "title": "Initialize once; switch language with changeLanguage() and leave initAsync alone",
       "appliesTo": "i18next 27 core lifecycle",
-      "severity": "must",
+      "severity": "should",
       "when": "Changing the language, or re-running init after startup",
-      "guidance": "init() builds the services (store, language utils, plural resolver, interpolator, backend connector, detector) and is meant to run once per instance; a second call logs 'init: i18next is already initialized. You should call init just once!'. To switch language call changeLanguage(lng) and await it - it loads the missing bundles and updates language, languages and resolvedLanguage. For a different configuration use createInstance() or cloneInstance(), and hydrate() for server-rendered store data. initAsync (default true) defers the initial load to a setTimeout, so t() works directly after init() only with a synchronous backend and initAsync: false; the v26-and-older initImmediate option is gone, so any initImmediate: false in existing code is now silently ignored.",
+      "guidance": "init() builds the services (store, language utils, plural resolver, interpolator, backend connector, detector) and is meant to run once per instance; a second call logs 'init: i18next is already initialized. You should call init just once!' in debug mode. To switch language call changeLanguage(lng) and await it - it loads the missing bundles and updates language, languages and resolvedLanguage. For a different configuration use createInstance() or cloneInstance(), and hydrate() for server-rendered store data. initAsync (default true) defers the initial load to a setTimeout, so t() works directly after init() only with inline `resources`, or with a synchronous backend and initAsync: false; the initImmediate option (renamed in v24) was removed in v26, so any initImmediate: false in existing code is now silently ignored.",
       "avoid": "Calling i18next.init() again to change the language, or keeping initImmediate: false in a config that is read by v27",
       "prefer": "await i18next.changeLanguage(lng) to switch languages; initAsync: false only with a backend that loads synchronously",
       "checklist": [
@@ -445,7 +445,7 @@
         "Use createInstance()/cloneInstance() for a second configuration instead of a second init()",
         "Set initAsync: false only with a backend whose read() returns synchronously (e.g. i18next-fs-backend)"
       ],
-      "example": "i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'] }); // initAsync defaults to true\nawait i18next.changeLanguage('de'); // do not call init() again\nconsole.log(i18next.language, i18next.languages, i18next.resolvedLanguage);\n\n// a synchronous backend lets t() work immediately\ni18next.use(FsBackend).init({ initAsync: false, lng: 'en' });\ni18next.t('key');",
+      "example": "i18next.use(Backend).init({ fallbackLng: ['en'], ns: ['common'] }); // initAsync defaults to true\nawait i18next.changeLanguage('de'); // do not call init() again\nconsole.log(i18next.language, i18next.languages, i18next.resolvedLanguage);\n\n// a synchronous backend lets t() work immediately\nconst sync = i18next.createInstance();\nsync.use(FsBackend).init({ initAsync: false, lng: 'en' });\nsync.t('key');",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L282-L301",
       "sources": [
@@ -627,7 +627,7 @@
       "appliesTo": "i18next 27 interpolation",
       "severity": "must",
       "when": "Passing request, user or third-party data as an interpolation value",
-      "guidance": "With the default skipOnVariables: true a value that contains {{...}} or $t(...) is inserted as text and never resolved again, so user input cannot pull in other keys. Setting it to false makes i18next resolve that syntax inside values - that is what t('k', { val: '$t(other)' }) and nesting inside inserted values need - so set it only for values your own code produces. A variable that is missing (undefined) keeps its raw {{name}} placeholder and is logged once per string and variable in debug mode, unless missingInterpolationHandler(text, value) returns something; a variable passed as undefined inside an object that has the key becomes an empty string instead. maxReplaces (default 1000) bounds the replacements a single text may run, so a self-referencing value cannot loop forever.",
+      "guidance": "With the default skipOnVariables: true a value that contains {{...}} or $t(...) is inserted as text and never resolved again, so user input cannot pull in other keys. Setting it to false makes i18next resolve that syntax inside values - that is what t('k', { val: '$t(other)' }) and nesting inside inserted values need - so set it only for values your own code produces. A variable that is missing (undefined) keeps its raw {{name}} placeholder and is logged once per string and variable in debug mode, unless missingInterpolationHandler(text, match) is set (its string is used, any other result becomes an empty string); a variable passed as undefined inside an object that has the key becomes an empty string instead. maxReplaces (default 1000) bounds the replacements a single text may run, so a self-referencing value cannot loop forever.",
       "avoid": "interpolation: { skipOnVariables: false } on a template that interpolates values from a request",
       "prefer": "Keep skipOnVariables: true; set it to false only for values your code builds, and use missingInterpolationHandler for gaps",
       "checklist": [
@@ -636,7 +636,7 @@
         "Provide every placeholder, or register missingInterpolationHandler, to avoid raw {{name}} in the UI",
         "Keep maxReplaces below its default only if you know how deep nesting goes"
       ],
-      "example": "i18next.t('key2', { val: '$t(key1)' }); // needs skipOnVariables: false - own values only\ni18next.init({ interpolation: { maxReplaces: 1000, skipOnVariables: true } });\n\ni18next.t('greeting', {\n  name: userInput,                     // stays text, {{...}} inside is not resolved\n  missingInterpolationHandler: (text, match) => '?',\n});",
+      "example": "i18next.init({ interpolation: { maxReplaces: 1000, skipOnVariables: true } });\n\n// own values only: resolves $t(key1) inside the value\ni18next.t('key2', { val: '$t(key1)', interpolation: { skipOnVariables: false } });\n\ni18next.t('greeting', {\n  name: userInput,                     // stays text, {{...}} inside is not resolved\n  missingInterpolationHandler: () => '?',\n});",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/Interpolator.js#L259-L287",
       "sources": [
@@ -652,7 +652,7 @@
       "appliesTo": "i18next 27 formatting",
       "severity": "must",
       "when": "Needing a format that the built-ins (number, currency, datetime, relativetime, list) do not cover",
-      "guidance": "The old interpolation.format callback is gone: since v26 the built-in Formatter is always installed and init() assigns options.interpolation.format = formatter.format, so a function passed there never runs. Register your own formats on the instance formatter, after init() (the formatter exists from then on): i18next.services.formatter.add('lowercase', (value, lng, options) => ...) for a plain format, or addCached('slug', (lng, options) => (value) => ...) to build an expensive Intl formatter once per language and options - since 27.2.13 the function you return receives the value, so do not read it from options. Formats chain left to right ({{name, lowercase, slug}}), a missing format name logs a warning, and a plain format can also be called directly as i18next.format(value, 'uppercase'). A replacement for everything (alwaysFormat: true) is a plugin object with type: 'formatter' and init/format/add/addCached, registered with use().",
+      "guidance": "The old interpolation.format callback is gone: since v26 the built-in Formatter is always installed and init() assigns options.interpolation.format = formatter.format, so a function passed there never runs. Register your own formats on the instance formatter, after init() (the formatter exists from then on): i18next.services.formatter.add('lowercase', (value, lng, options) => ...) for a plain format, or addCached('slug', (lng, options) => (value) => ...) to build an expensive Intl formatter once per language and options - the function you return receives the value; since 27.2.13 it is reused for other values, so do not read the value from options. Formats chain left to right ({{name, lowercase, slug}}), a missing format name logs a warning, and a plain format can also be called directly as i18next.format(value, 'lowercase'). A replacement for everything (alwaysFormat: true) is a plugin object with type: 'formatter' and init/format/add/addCached, registered with use().",
       "avoid": "Passing interpolation: { format: (value, format, lng) => ... } to init(), or calling services.formatter before init()",
       "prefer": "services.formatter.add()/addCached() after init, or use() a formatter plugin object",
       "checklist": [
@@ -661,7 +661,7 @@
         "Use addCached for Intl-backed formats and read the value from the returned function's argument",
         "Use a `type: 'formatter'` plugin with alwaysFormat: true only when every value needs formatting"
       ],
-      "example": "await i18next.init({ fallbackLng: ['en'], interpolation: { alwaysFormat: false } });\n\ni18next.services.formatter.add('lowercase', (value) => String(value).toLowerCase());\ni18next.services.formatter.addCached('slug', (lng, options) => {\n  const nf = new Intl.NumberFormat(lng, options);\n  return (value) => nf.format(value as number);\n});\n// translation.json: { \"file\": \"File: {{name, lowercase}}\" }\ni18next.t('file', { name: 'My Report' }); // -> \"File: my report\"",
+      "example": "await i18next.init({ fallbackLng: ['en'], interpolation: { alwaysFormat: false } });\n\ni18next.services.formatter?.add('lowercase', (value) => String(value).toLowerCase());\ni18next.services.formatter?.addCached('slug', (lng, options) => {\n  const nf = new Intl.NumberFormat(lng, options);\n  return (value) => nf.format(value as number);\n});\n// translation.json: { \"file\": \"File: {{name, lowercase}}\" }\ni18next.t('file', { name: 'My Report' }); // -> \"File: my report\"",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L194-L200",
       "sources": [
@@ -920,9 +920,9 @@
       "topic": "typescript-and-v27",
       "title": "Declare your resources in CustomTypeOptions to get typed keys",
       "appliesTo": "i18next 27 TypeScript",
-      "severity": "must",
+      "severity": "should",
       "when": "Using TypeScript with i18next 27 and wanting keys, options and return types checked",
-      "guidance": "Add a declaration file (for example src/@types/i18next.d.ts) that augments CustomTypeOptions in module 'i18next' with `resources` (the source language's namespaces) and `defaultNS`. Export the resource object `as const` so its keys are literal types; when a backend loads the JSON instead, import each namespace's JSON into the declaration file. i18next-cli types generates resources.d.ts plus the i18next.d.ts that registers it, and both are regenerated on each run. Mirror the runtime options you change in CustomTypeOptions - keySeparator, nsSeparator, pluralSeparator, contextSeparator, returnNull, returnEmptyString, returnObjects, interpolationPrefix/Suffix/FormatSeparator, unescapePrefix/Suffix - otherwise the key union and the return type disagree with what t() does at runtime. TypeScript 5 or later is supported (the package peer range is ^5 || ^6 || ^7); typed keys also work without strictNullChecks.",
+      "guidance": "Add a declaration file (for example src/@types/i18next.d.ts) that augments CustomTypeOptions in module 'i18next' with `resources` (the source language's namespaces) and `defaultNS`. Export the resource object `as const`. A JSON import types every text as string, so {{variables}} are checked only for texts written in TypeScript `as const` or generated by the CLI. When a backend loads the JSON instead, import each namespace's JSON into the declaration file. i18next-cli types generates resources.d.ts plus the i18next.d.ts that registers it; resources.d.ts is regenerated on each run, an existing i18next.d.ts is not rewritten. Mirror the runtime options you change in CustomTypeOptions - keySeparator, nsSeparator, pluralSeparator, contextSeparator, returnNull, returnEmptyString, returnObjects, interpolationPrefix/Suffix/FormatSeparator, unescapePrefix/Suffix - otherwise the key union and the return type disagree with what t() does at runtime. TypeScript 5 or later is supported (the package peer range is ^5 || ^6 || ^7); typed keys also work without strictNullChecks.",
       "avoid": "Casting t() results, or templating key strings together, instead of declaring resources so the keys are checked",
       "prefer": "declaration file with CustomTypeOptions.resources and defaultNS, mirrored by the generated resources.d.ts",
       "checklist": [
@@ -966,7 +966,7 @@
       "topic": "typescript-and-v27",
       "title": "Honour strictInterpolationChecks and type wrappers with ParseKeysWithoutVariables",
       "appliesTo": "i18next 27 TypeScript",
-      "severity": "must",
+      "severity": "should",
       "when": "Upgrading a typed codebase to i18next 27",
       "guidance": "strictInterpolationChecks defaults to true in v27: for a resource string with variables, t('greeting') is a type error while t('greeting', { name }) compiles, so the raw {{name}} cannot reach the UI. A helper that passes a key on to t() without options must type its key as ParseKeysWithoutVariables<'ns'> - the keys t() accepts without options; a plural key is left out when its forms need count. Variables filled in by interpolation.defaultVariables at runtime are declared with defaultVariables in CustomTypeOptions and become optional in the options. A plural key needs count when its forms use it, also inside a union of keys and through getFixedT. returnEmptyString is false in the types too, so a key whose value is '' is typed as the key. Set strictInterpolationChecks: false only as a stopgap, and remember parseInterpolation: 'icu' | 'mf2' changes which variables are required.",
       "avoid": "Silencing the v27 type errors with strictInterpolationChecks: false, or casting the key in a wrapper instead of typing it with ParseKeysWithoutVariables",
@@ -977,7 +977,7 @@
         "Declare runtime-filled variables with defaultVariables in CustomTypeOptions",
         "Pass count for plural keys and keep strictInterpolationChecks on"
       ],
-      "example": "// translation.json: { \"greeting\": \"Hello {{name}}\", \"plain\": \"Settings\" }\nt('greeting');                    // v27 type error: options required\nt('greeting', { name: user.name }); // ok\n\nimport type { ParseKeysWithoutVariables } from 'i18next';\nconst label = (key: ParseKeysWithoutVariables<'common'>) => t(key); // plain keys only\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions { defaultVariables: { appName: string }; }\n}",
+      "example": "// translation.json: { \"greeting\": \"Hello {{name}}\", \"plain\": \"Settings\" }\n// @ts-expect-error v27: options required\nt('greeting');\nt('greeting', { name: user.name }); // ok\n\nimport type { ParseKeysWithoutVariables } from 'i18next';\nconst label = (key: ParseKeysWithoutVariables<'common'>) => t(key); // plain keys only\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions { defaultVariables: { appName: string }; }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/typescript/options.d.ts#L165-L180",
       "sources": [
@@ -1041,7 +1041,7 @@
       "appliesTo": "i18next 27 upgrade",
       "severity": "must",
       "when": "Upgrading an app, a library or a plugin to i18next 27",
-      "guidance": "Removed or inert in v27: compatibilityJSON (gone from the types, no effect since v24), interpolation.prefixEscaped/suffixEscaped/nestingPrefixEscaped/nestingSuffixEscaped (pass the literal delimiters as prefix/suffix/nestingPrefix/nestingSuffix), initImmediate (renamed initAsync in v24, mapping removed in v26), showSupportNotice (removed with the console notice in v26) and the legacy interpolation.format function (replaced by the Formatter in v26). The dotted resource-store calls throw, the logger and post-processors are per instance, fallbackLng defaults to false, returnEmptyString defaults to false, an object hit without returnObjects returns the key, and the default escape no longer escapes '/'. The root index.js CommonJS shim is gone: the exports map serves dist/esm with index.d.mts for import and dist/cjs with index.d.ts for require. Node.js 22 or later is required, and the optional TypeScript peer range is ^5 || ^6 || ^7. React bindings are not part of core - useTranslation, Trans and useSSR live in react-i18next (17.1.13 or later, or 18, on i18next 27).",
+      "guidance": "Removed or inert in v27: compatibilityJSON (gone from the types, no effect since v24), interpolation.prefixEscaped/suffixEscaped/nestingPrefixEscaped/nestingSuffixEscaped (pass the literal delimiters as prefix/suffix/nestingPrefix/nestingSuffix), initImmediate (renamed initAsync in v24, mapping removed in v26), showSupportNotice (removed with the console notice in v26) and the legacy interpolation.format function (replaced by the Formatter in v26). The dotted form of addResource(), addResources() and addResourceBundle() throws, the logger and post-processors are per instance, fallbackLng defaults to false, returnEmptyString defaults to false, an object hit without returnObjects returns the key, and the default escape no longer escapes '/'. The root index.js CommonJS shim is gone: the exports map serves dist/esm with index.d.mts for import and dist/cjs with index.d.ts for require. Node.js 22 or later is required, and the optional TypeScript peer range is ^5 || ^6 || ^7. React bindings are not part of core - useTranslation, Trans and useSSR live in react-i18next (17.1.13 or later, or 18, on i18next 27).",
       "avoid": "Keeping initImmediate/compatibilityJSON/showSupportNotice/*Escaped options, or importing i18next's root index.js in a CommonJS build",
       "prefer": "Remove the inert options, import through the exports map, target Node 22 or later and TypeScript 5-7",
       "checklist": [

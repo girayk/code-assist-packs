@@ -481,7 +481,7 @@
         "Never read form.state.* directly in a component body",
         "Read a field's own value from its render prop, not from form state"
       ],
-      "example": "import { useSelector } from '@tanstack/react-form'\n\nfunction FormFooter({ form }: { form: any }) {\n  // reactive: re-renders when the selected slice changes\n  const canSubmit = useSelector(form.store, (s: any) => s.canSubmit)\n\n  return (\n    <form.Subscribe selector={(s: any) => [s.isSubmitting, s.errorMap] as const}>\n      {([isSubmitting, errorMap]) => (\n        <button type=\"submit\" aria-disabled={!canSubmit} disabled={isSubmitting}>\n          {isSubmitting ? 'Saving...' : 'Save'}\n        </button>\n      )}\n    </form.Subscribe>\n  )\n}",
+      "example": "import { useSelector } from '@tanstack/react-form'\n\nfunction FormFooter({ form }: { form: any }) {\n  // reactive: re-renders when the selected slice changes\n  const canSubmit = useSelector(form.store, (s: any) => s.canSubmit)\n\n  return (\n    <form.Subscribe selector={(s: any) => s.isSubmitting}>\n      {(isSubmitting: boolean) => (\n        <button type=\"submit\" aria-disabled={!canSubmit} disabled={isSubmitting}>\n          {isSubmitting ? 'Saving...' : 'Save'}\n        </button>\n      )}\n    </form.Subscribe>\n  )\n}",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/reactivity",
       "sources": [
@@ -590,7 +590,7 @@
       "appliesTo": "field components rendered from a form instance",
       "severity": "must",
       "when": "You render a field inside a component that already holds the form.",
-      "guidance": "`useForm` returns an extended API with a `Field` component that pre-binds `form`, so `<form.Field name=\"firstName\">` only needs the field name. The standalone `Field` export from `@tanstack/react-form` forwards its props to `useField` and therefore requires both `form` and `name`; forgetting `form` is the most common setup bug. Use `form.field` inside the same component tree as the form, and reach for the standalone `Field` only when a child component receives the form instance as a prop (`<Field form={form} name=\"...\" />`).",
+      "guidance": "`useForm` returns an extended API with a `Field` component that pre-binds `form`, so `<form.Field name=\"firstName\">` only needs the field name. The standalone `Field` export from `@tanstack/react-form` forwards its props to `useField` and therefore requires both `form` and `name`; without `form` it throws `Cannot read properties of undefined (reading 'store')`. Use `form.Field` inside the same component tree as the form, and reach for the standalone `Field` only when a child component receives the form instance as a prop (`<Field form={form} name=\"...\" />`).",
       "avoid": "import { Field } from '@tanstack/react-form' with <Field name=\"x\" /> and no form prop.",
       "prefer": "<form.Field name=\"firstName\" children={...} /> from the value returned by useForm.",
       "checklist": [
@@ -894,7 +894,7 @@
         "Restrict both to change, blur or submit",
         "Read onDynamic errors from state.errorMap.onDynamic"
       ],
-      "example": "const form = useForm({\n  defaultValues: { firstName: '', lastName: '' },\n  validationLogic: revalidateLogic({\n    mode: 'submit',\n    modeAfterSubmission: 'blur',\n  }),\n  validators: {\n    onDynamic: ({ value }) => {\n      if (!value.firstName) return { firstName: 'A first name is required' }\n      return undefined\n    },\n  },\n})\n\n// read the result\nconst error = form.state.errorMap.onDynamic?.firstName",
+      "example": "const form = useForm({\n  defaultValues: { firstName: '', lastName: '' },\n  validationLogic: revalidateLogic({\n    mode: 'submit',\n    modeAfterSubmission: 'blur',\n  }),\n  validators: {\n    onDynamic: ({ value }) => {\n      if (!value.firstName) return { firstName: 'A first name is required' }\n      return undefined\n    },\n  },\n})\n\n// read the result\nconst error = useSelector(form.store, (state) => state.errorMap.onDynamic?.firstName)",
       "exampleLang": "ts",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/dynamic-validation",
       "sources": [
@@ -951,7 +951,7 @@
       "appliesTo": "array item inputs and item-level errors",
       "severity": "must",
       "when": "You render the inputs for the elements of an array field.",
-      "guidance": "An array field in `mode=\"array\"` deliberately re-renders only when the array length changes, so it is not a place to read individual item values or errors. Render one `<form.Field name={`people[${i}].name`}>` per cell: that field subscribes to its own value and meta, so typing in row 3 re-renders only row 3, and `people[3].name` gets its own validation, `isTouched` and error messages. This is also what makes validation of `people[0].name` and server errors for that exact path work.",
+      "guidance": "An array field in `mode=\"array\"` deliberately re-renders when items are added, removed, replaced or moved, but not when a value inside an item changes, so it is not a place to read individual item values or errors. Render one `<form.Field name={`people[${i}].name`}>` per cell: that field subscribes to its own value and meta, so typing in row 3 re-renders only row 3, and `people[3].name` gets its own validation, `isTouched` and error messages. This is also what makes validation of `people[0].name` and server errors for that exact path work.",
       "avoid": "Reading field.state.value[i].name from the array-level field and rendering inputs from it.",
       "prefer": "<form.Field name={`people[${i}].name`}> per cell.",
       "checklist": [
@@ -1040,7 +1040,7 @@
       "appliesTo": "the <form> element that wraps your fields",
       "severity": "must",
       "when": "You wire up submission.",
-      "guidance": "Attach `onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); void form.handleSubmit() }}` to the `<form>`. `handleSubmit` runs the `onSubmitAsync`/`onSubmit` validators, marks fields and the form as submitted, and then calls your `onSubmit` option; it also updates `isSubmitting`, `isSubmitSuccessful` and `submissionAttempts`. Without `preventDefault()` the browser performs a native submit and reloads the page. Call it from a submit button that stays enabled - disabled buttons block validation feedback.",
+      "guidance": "Attach `onSubmit={(e) => { e.preventDefault(); e.stopPropagation(); void form.handleSubmit() }}` to the `<form>`. `handleSubmit` marks the fields as touched, runs the change, blur and submit validators (sync first, then async), and calls your `onSubmit` option when the form is valid; it also updates `isSubmitting`, `isSubmitSuccessful` and `submissionAttempts`. Without `preventDefault()` the browser performs a native submit and reloads the page. Call it from a submit button that stays enabled - disabled buttons block validation feedback.",
       "avoid": "Calling the submit API directly in a button onClick, or omitting preventDefault.",
       "prefer": "onSubmit={(e) => { e.preventDefault(); void form.handleSubmit() }} on the <form>.",
       "checklist": [

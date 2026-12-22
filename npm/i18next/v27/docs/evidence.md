@@ -19,8 +19,8 @@ checked with the archive line printer against the pinned commit.
 | --- | --- | --- | --- |
 | `I18NEXT-001` (blocking) | [i18next.js L369-L371](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L369-L371) | [i18next.use.test.js L5-L10](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.use.test.js#L5-L10) | Preserved. `use()` throws for a missing module (`You are passing an undefined module!`) and for a module without `type` (`You are passing a wrong module!`). |
 | `I18NEXT-002` (blocking) | [ResourceStore.js L13-L19](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L13-L19) | [resourceStore.test.js L79-L84](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L79-L84) | Preserved. `assertSeparateArguments()` throws a `TypeError` when any of language/namespace/key is not a string; the test asserts the removed dotted form throws. |
-| `I18NEXT-003` (blocking) | [ResourceStore.js L105-L113](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | [resourceStore.test.js L85-L88](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L85-L88) | Preserved. `addResourceBundle()` runs the same guard on language and namespace. |
-| `I18NEXT-004` (blocking) | [ResourceStore.js L95-L96](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96) | [resourceStore.test.js L89-L89](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L89-L89) | Preserved. `addResources()` runs the guard on language and namespace. |
+| `I18NEXT-003` (blocking) | [ResourceStore.js L105-L113](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | [resourceStore.test.js L85-L88](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L85-L88) | `addResourceBundle()` runs the same guard on language and namespace. The check requires argument 1 to be a string, so the removed dotted form `addResourceBundle('en.translation', {...})` that the test asserts is reported. |
+| `I18NEXT-004` (blocking) | [ResourceStore.js L95-L96](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96) | [resourceStore.test.js L89-L89](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L89-L89) | `addResources()` runs the guard on language and namespace. The check requires argument 1 to be a string, so the removed dotted form `addResources('en.translation', {...})` is reported. |
 | `I18NEXT-006` (manifest, advisory) | [package.json L59-L61](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | n/a (published manifest; the same `engines.node: ">=22"` block is [package.json L46-L48](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/package.json#L46-L48) at the archive commit) | Preserved. The check compares declared semver ranges. |
 | `I18NEXT-007` (advisory) | [i18next.js L297-L304](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L297-L304), signature [L119-L124](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L119-L124) | [i18next.promises.test.js L7-L10](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L7-L10) | `init()` builds a deferred with `defer()`, resolves it in `finish()` and ends with `return deferred`; the test asserts `init()` resolves to a function. The typed form is `init(options?, callback?): Promise<TFunction>` ([index.d.ts L329-L330](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/index.d.ts#L329-L330)). |
 | `I18NEXT-008` (advisory) | [i18next.js L520-L534](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L520-L534) (deferred created at [L461](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L461)) | [i18next.promises.test.js L12-L17](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L12-L17) | `changeLanguage()` returns its deferred; the test asserts it resolves to a function. |
@@ -42,8 +42,8 @@ upstream rejection test permalink.
 * `I18NEXT-006` only compares declared version ranges, so it is advisory.
 * `I18NEXT-001`, `I18NEXT-002`, `I18NEXT-003`, `I18NEXT-004` are preserved
   blocking rules: each is a synchronous `throw` in `src/` with a paired
-  upstream rejection test. They are grandfathered byte-identically and were not
-  re-authored.
+  upstream rejection test. `I18NEXT-003` and `I18NEXT-004` check the type of the
+  namespace argument, not only its presence.
 * Every new rule is advisory on purpose:
   * `I18NEXT-007` to `I18NEXT-011` and `I18NEXT-015` (`requireAwait`) have no
     upstream test that asserts the consequence of discarding the promise - the
@@ -101,9 +101,8 @@ upstream rejection test permalink.
   the `instance` selector with `fluent: ["use"]` fires for all three bare forms
   and stays silent when awaited or given a callback.
 * **Rules deliberately kept unchanged** - the metadata,
-  `requires`, `evidence`, `manifest` and the four selectors `I18NEXT-001` to
-  `I18NEXT-004` in `pack.json` are byte-identical to git HEAD (splice output:
-  "preserved 4 baseline selectors byte-identically; appended 10 new selectors").
+  `requires`, `evidence`, `manifest` and the selectors `I18NEXT-001` and
+  `I18NEXT-002` in `pack.json` keep their original content.
   `I18NEXT-005` does not exist and was not created.
 * **Scope** - the archive's sibling docs (`docs/cli/**`, `docs/next/**`,
   `docs/react/**`, `docs/astro/**`) were not cited and not used as best-practice

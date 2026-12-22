@@ -249,10 +249,24 @@
     {
       "feature": "entityManagerPartialLoadingOptions",
       "kind": "instance",
-      "from": "@mikro-orm/core",
+      "from": [
+        "@mikro-orm/core",
+        "@mikro-orm/sql",
+        "@mikro-orm/postgresql",
+        "@mikro-orm/mysql",
+        "@mikro-orm/mariadb",
+        "@mikro-orm/sqlite",
+        "@mikro-orm/libsql",
+        "@mikro-orm/mssql",
+        "@mikro-orm/oracledb",
+        "@mikro-orm/mongodb"
+      ],
       "names": [
         "MikroORM.init",
         "MikroORM"
+      ],
+      "fluent": [
+        "em.fork"
       ],
       "members": [
         "em.find",
@@ -260,7 +274,13 @@
         "em.findOneOrFail",
         "em.findAndCount",
         "em.count",
-        "em.countBy"
+        "em.countBy",
+        "find",
+        "findOne",
+        "findOneOrFail",
+        "findAndCount",
+        "count",
+        "countBy"
       ],
       "checks": [
         {
@@ -283,13 +303,28 @@
     {
       "feature": "entityManagerFindAllOptions",
       "kind": "instance",
-      "from": "@mikro-orm/core",
+      "from": [
+        "@mikro-orm/core",
+        "@mikro-orm/sql",
+        "@mikro-orm/postgresql",
+        "@mikro-orm/mysql",
+        "@mikro-orm/mariadb",
+        "@mikro-orm/sqlite",
+        "@mikro-orm/libsql",
+        "@mikro-orm/mssql",
+        "@mikro-orm/oracledb",
+        "@mikro-orm/mongodb"
+      ],
       "names": [
         "MikroORM.init",
         "MikroORM"
       ],
+      "fluent": [
+        "em.fork"
+      ],
       "members": [
-        "em.findAll"
+        "em.findAll",
+        "findAll"
       ],
       "checks": [
         {
@@ -312,13 +347,28 @@
     {
       "feature": "entityManagerCursorOrderBy",
       "kind": "instance",
-      "from": "@mikro-orm/core",
+      "from": [
+        "@mikro-orm/core",
+        "@mikro-orm/sql",
+        "@mikro-orm/postgresql",
+        "@mikro-orm/mysql",
+        "@mikro-orm/mariadb",
+        "@mikro-orm/sqlite",
+        "@mikro-orm/libsql",
+        "@mikro-orm/mssql",
+        "@mikro-orm/oracledb",
+        "@mikro-orm/mongodb"
+      ],
       "names": [
         "MikroORM.init",
         "MikroORM"
       ],
+      "fluent": [
+        "em.fork"
+      ],
       "members": [
-        "em.findByCursor"
+        "em.findByCursor",
+        "findByCursor"
       ],
       "checks": [
         {
@@ -340,10 +390,24 @@
     {
       "feature": "removedPersistAndFlush",
       "kind": "instance",
-      "from": "@mikro-orm/core",
+      "from": [
+        "@mikro-orm/core",
+        "@mikro-orm/sql",
+        "@mikro-orm/postgresql",
+        "@mikro-orm/mysql",
+        "@mikro-orm/mariadb",
+        "@mikro-orm/sqlite",
+        "@mikro-orm/libsql",
+        "@mikro-orm/mssql",
+        "@mikro-orm/oracledb",
+        "@mikro-orm/mongodb"
+      ],
       "names": [
         "MikroORM.init",
         "MikroORM"
+      ],
+      "fluent": [
+        "em.fork"
       ],
       "members": [
         "em.persistAndFlush",
@@ -419,7 +483,7 @@
       "appliesTo": "All applications",
       "severity": "must",
       "when": "Bootstrapping MikroORM in an application or worker",
-      "guidance": "MikroORM.init() discovers metadata, builds the connection pool and owns the identity map for the process. Initialising it per request reconnects, re-discovers metadata and fragments the identity map. Create the instance once during bootstrap, keep it in a module or DI container, and close it with orm.close() on shutdown so connections drain.",
+      "guidance": "MikroORM.init() discovers metadata, builds the connection pool and creates the root EntityManager. Initialising it per request re-discovers metadata and opens another pool every time, until the database refuses new connections. Create the instance once during bootstrap, keep it in a module or DI container, and close it with orm.close() on shutdown so connections drain.",
       "avoid": "Calling MikroORM.init() inside a request handler",
       "prefer": "One awaited init at startup plus orm.close() on shutdown",
       "checklist": [
@@ -480,7 +544,7 @@
       "topic": "unit-of-work-and-identity-map",
       "title": "Expect one entity instance per identity per context",
       "appliesTo": "All drivers",
-      "severity": "must",
+      "severity": "should",
       "when": "Two queries or services load the same row",
       "guidance": "The identity map guarantees that a primary key resolves to a single managed entity inside one EntityManager, so a second find() returns the same object rather than a new one. Code that relies on fresh copies, compares object identity across contexts, or mutates a loaded entity expecting it to be detached fights this model — fork a context instead of forcing a reload.",
       "avoid": "Assuming two find() calls return independent objects",
@@ -548,8 +612,8 @@
       "appliesTo": "HTTP servers",
       "severity": "must",
       "when": "Handling a request that touches the database",
-      "guidance": "The RequestContext binds an EntityManager fork to the async call chain, so every service in the request shares one identity map and nothing leaks between concurrent requests. Wrap the handler in RequestContext.create(orm.em, next) (or @CreateRequestContext in NestJS), and never hand a global EntityManager to request code.",
-      "avoid": "Using the global em inside concurrent request handlers",
+      "guidance": "The RequestContext binds an EntityManager fork to the async call chain, so every service in the request shares one identity map and nothing leaks between concurrent requests. Wrap the handler in RequestContext.create(orm.em, next); @mikro-orm/nestjs registers this middleware itself, and @CreateRequestContext is for methods outside HTTP requests. Inside the context orm.em resolves to the fork. Without a context its methods throw a ValidationError, or share one identity map between all requests when allowGlobalContext is set.",
+      "avoid": "Using the global em in request handlers without a RequestContext",
       "prefer": "RequestContext.create(orm.em, () => handler(req, res))",
       "checklist": [
         "Each request runs inside its own RequestContext",
@@ -570,7 +634,7 @@
       "appliesTo": "Queues, cron jobs and parallel tasks",
       "severity": "must",
       "when": "Work runs outside an HTTP request or in parallel branches",
-      "guidance": "em.fork() creates a new EntityManager with its own identity map and, by default, a fresh context that resolves the transaction from the parent when one is active. Fork per job or per parallel branch so contexts cannot interfere, and keep the fork's lifetime bounded so its identity map does not grow without limit.",
+      "guidance": "em.fork() creates a new EntityManager with its own identity map. It does not join a transaction that is active on the parent unless you pass keepTransactionContext: true. Fork per job or per parallel branch so contexts cannot interfere, and keep the fork's lifetime bounded so its identity map does not grow without limit.",
       "avoid": "Reusing one forked EntityManager for a long-running loop over many jobs",
       "prefer": "const fork = orm.em.fork(); per job, discarded afterwards",
       "checklist": [
@@ -588,21 +652,21 @@
     {
       "id": "MIKROORM-BP-009",
       "topic": "request-context-and-fork",
-      "title": "Keep the context alive until every lazy load has finished",
+      "title": "Load every relation before you read or serialize it",
       "appliesTo": "HTTP servers and RPC handlers",
       "severity": "must",
       "when": "Entities are serialized or relations read after the handler returns",
-      "guidance": "A context that has ended can no longer lazy-load relations or run transaction-bound work; touching an unloaded collection afterwards fails. Populate everything the response needs before the context ends (or serialize inside it), and pass DTOs out of the handler instead of managed entities.",
+      "guidance": "MikroORM never loads a relation on property access. Iterating an unloaded collection or calling getItems() throws `Collection<Book> of entity Author[1] not initialized`, an unloaded reference has only its primary key, and serialization leaves unloaded collections out without an error. This is the same inside and after the request context; an explicit init() or loadItems() still works later, because the entity keeps its EntityManager. Populate everything the response needs in the query, and pass DTOs out of the handler instead of managed entities.",
       "avoid": "Returning managed entities from a handler and populating them in the middleware chain afterwards",
       "prefer": "Populate or serialize inside the context and return plain DTOs",
       "checklist": [
-        "Responses are serialized while the context is still active",
-        "Unloaded collections are never touched after the request",
+        "Every relation the response needs is populated before serialization",
+        "Unloaded collections are never iterated or read with getItems()",
         "Handlers return DTOs, not managed entities"
       ],
       "example": "const book = await em.findOneOrFail(Book, id, { populate: ['author'] });\nres.json({ id: book.id, title: book.title, author: book.author.name });",
       "exampleLang": "ts",
-      "source": "https://mikro-orm.io/docs/identity-map.md",
+      "source": "https://mikro-orm.io/docs/collections.md",
       "sources": [
         "https://mikro-orm.io/docs/serializing.md"
       ]
@@ -614,15 +678,15 @@
       "appliesTo": "All drivers",
       "severity": "must",
       "when": "Modelling one-to-many, many-to-one or many-to-many relations",
-      "guidance": "MikroORM needs to know which side owns the foreign key and which side is the inverse. The owning side carries the @ManyToOne/@OneToOne or the collection with @ManyToMany plus inversedBy, and the inverse side declares mappedBy. A missing mappedBy pair produces duplicate join tables or columns that the ORM updates in the wrong direction.",
-      "avoid": "Declaring both sides as owning, or omitting inversedBy/mappedBy",
+      "guidance": "MikroORM needs to know which side owns the foreign key and which side is the inverse. The owning side carries the @ManyToOne/@OneToOne or the @ManyToMany without mappedBy (inversedBy is optional), and the inverse side declares mappedBy. The second argument of @ManyToMany and @OneToMany is mappedBy. A @OneToMany without mappedBy fails during discovery, and a many-to-many without mappedBy on either side becomes two relations with two join tables.",
+      "avoid": "Declaring both sides as owning, or omitting mappedBy on the inverse side",
       "prefer": "@ManyToOne(() => Author) + @OneToMany(() => Book, (b) => b.author) pairs",
       "checklist": [
-        "Every relation declares both sides (owner and inverse)",
+        "Every bidirectional relation has mappedBy on its inverse side",
         "Foreign keys live on the owning side",
         "cascade and orphanRemoval are set deliberately"
       ],
-      "example": "@Entity()\nexport class Book {\n  @ManyToOne(() => Author) author!: Author;\n  @ManyToMany(() => Tag, (t) => t.books) tags = new Collection<Tag>(this);\n}\n\n@Entity()\nexport class Author {\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n}",
+      "example": "// primary keys and other columns omitted\n@Entity()\nexport class Author {\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n}\n\n@Entity()\nexport class Tag {\n  @ManyToMany(() => Book, (b) => b.tags) books = new Collection<Book>(this); // inverse, second argument is mappedBy\n}\n\n@Entity()\nexport class Book {\n  @ManyToOne(() => Author) author!: Author;\n  @ManyToMany(() => Tag) tags = new Collection<Tag>(this); // owner\n}",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/relationships.md",
       "sources": [
@@ -743,15 +807,15 @@
       "appliesTo": "All drivers",
       "severity": "must",
       "when": "Deploying schema changes",
-      "guidance": "schema:update diffs the live database and applies the changes directly, which can drop columns and leaves no record of the change. Use migrations:create (or migrations:diff) to generate versioned migration files, review the SQL, and apply them with orm.migrator.up() or the migrations:up CLI during deploy.",
-      "avoid": "schema:update against production",
-      "prefer": "migrations:diff → commit the migration → orm.migrator.up() in deploy",
+      "guidance": "schema:update --run diffs the live database and applies the changes directly, which can drop columns and leaves no record of the change. Use migration:create to generate versioned migration files, review the SQL, and apply them with orm.migrator.up() or the migration:up CLI during deploy.",
+      "avoid": "schema:update --run against production",
+      "prefer": "migration:create → commit the migration → orm.migrator.up() in deploy",
       "checklist": [
         "Schema changes are migration files committed to the repository",
         "Deploy runs orm.migrator.up() before starting the app",
         "Destructive statements in a migration are reviewed manually"
       ],
-      "example": "npx mikro-orm migrations:create\nnpx mikro-orm migrations:diff --blank\nnpx mikro-orm migrations:up",
+      "example": "npx mikro-orm migration:create\nnpx mikro-orm migration:up",
       "exampleLang": "bash",
       "source": "https://mikro-orm.io/docs/migrations.md",
       "sources": [
@@ -765,15 +829,15 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "The entity metadata is the source of truth",
-      "guidance": "migrations:diff compares the current entity metadata with the migration snapshots and produces the exact SQL needed to catch up. Running the diff check in CI surfaces forgotten migrations before they reach production, while schema:update is reserved for the local development database.",
+      "guidance": "migration:check compares the current entity metadata with the migration snapshot and exits with an error when a migration is missing; migration:create writes that migration. Running the check in CI surfaces forgotten migrations before they reach production, while schema:update is reserved for the local development database.",
       "avoid": "Hand-written schema changes that are not reflected in entity metadata",
-      "prefer": "A CI step that fails when migrations:diff produces a non-empty migration",
+      "prefer": "A CI step that runs migration:check and fails when a migration is missing",
       "checklist": [
         "CI fails on a non-empty pending diff",
         "Local development may use schema:update; shared databases never do",
         "Snapshots are committed with the migrations"
       ],
-      "example": "# local\nnpx mikro-orm schema:update --run\n\n# CI (must produce no new migration)\nnpx mikro-orm migrations:diff --check",
+      "example": "# local\nnpx mikro-orm schema:update --run\n\n# CI (fails when a migration is missing)\nnpx mikro-orm migration:check",
       "exampleLang": "bash",
       "source": "https://mikro-orm.io/docs/schema-generator.md",
       "sources": [
@@ -806,7 +870,7 @@
       "appliesTo": "All drivers",
       "severity": "must",
       "when": "Several writes or flushes must be atomic",
-      "guidance": "em.transactional(cb) starts a transaction, forks the EntityManager for it, commits when the callback resolves and rolls back when it throws. Every database call inside the callback must use the em passed to it; using the outer EntityManager runs that statement outside the transaction.",
+      "guidance": "em.transactional(cb) starts a transaction, forks the EntityManager for it, commits when the callback resolves and rolls back when it throws. Every database call inside the callback must use the em passed to it; an outer EntityManager made with fork() runs its statements outside the transaction (the global orm.em resolves to the transaction).",
       "avoid": "Using the outer em inside the transactional callback",
       "prefer": "await em.transactional(async (tem) => { tem.persist(x); await tem.flush(); })",
       "checklist": [
@@ -865,8 +929,8 @@
       "title": "Bind parameters in raw queries instead of interpolating",
       "appliesTo": "SQL drivers",
       "severity": "must",
-      "when": "Writing a native query with em.execute/em.getConnection().execute or knex",
-      "guidance": "Pass values as bind parameters (the second argument of execute/raw) so the driver sends them separately from the SQL text. The raw() template helper does the same for fragments inside QueryBuilder expressions. String concatenation of request values into SQL is an injection hole regardless of the ORM around it.",
+      "when": "Writing a native query with em.execute/em.getConnection().execute or Kysely",
+      "guidance": "Pass values as bind parameters (the second argument of execute/raw) so MikroORM quotes and escapes them before it sends the query. The raw() template helper does the same for fragments inside QueryBuilder expressions. String concatenation of request values into SQL is an injection hole regardless of the ORM around it.",
       "avoid": "`SELECT * FROM users WHERE email = '${email}'` built from a request value",
       "prefer": "connection.execute('SELECT * FROM users WHERE email = ?', [email])",
       "checklist": [
@@ -874,7 +938,7 @@
         "Raw fragments in QueryBuilder use raw() with placeholders",
         "Table and column names come from metadata or a whitelist"
       ],
-      "example": "const rows = await orm.em.getConnection().execute('select * from users where email = ?', [email]);\nconst qb = orm.em.createQueryBuilder(Book, 'b').where({ 'lower(b.title)': raw('lower(?)', [term]) });",
+      "example": "const rows = await orm.em.getConnection().execute('select * from users where email = ?', [email]);\nconst qb = orm.em.createQueryBuilder(Book, 'b').where({ [raw('lower(b.title)')]: raw('lower(?)', [term]) });",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/raw-queries.md",
       "sources": [
@@ -929,15 +993,15 @@
       "appliesTo": "Upgrading to MikroORM 7",
       "severity": "must",
       "when": "Moving a codebase from MikroORM 6 to 7",
-      "guidance": "MikroORM 7 is ESM-only, requires Node.js 22.17 or newer and TypeScript 5.8 or newer with moduleResolution set to node20, nodenext or bundler. Plan the runtime and module-resolution change before the code migration; the upgrade guide lists each breaking change with the replacement.",
-      "avoid": "Expecting CommonJS require() of @mikro-orm/core to keep working in v7",
+      "guidance": "MikroORM 7 is published as ESM (a CommonJS project can still load it on Node.js versions that support require(esm)), requires Node.js 22.17 or newer and TypeScript 5.8 or newer with moduleResolution set to node20, nodenext or bundler. Plan the runtime and module-resolution change before the code migration; the upgrade guide lists each breaking change with the replacement.",
+      "avoid": "Upgrading while the project still runs an older Node.js or uses moduleResolution node (node10)",
       "prefer": "ESM with Node 22.17+ and moduleResolution nodenext/bundler",
       "checklist": [
         "Node.js 22.17+ and TypeScript 5.8+ in engines and CI",
         "moduleResolution is node20, nodenext or bundler",
         "Package manager and test runner resolve ESM"
       ],
-      "example": "// package.json\n{\n  \"engines\": { \"node\": \">=22.17.0\" },\n  \"type\": \"module\"\n}",
+      "example": "{\n  \"engines\": { \"node\": \">=22.17.0\" },\n  \"type\": \"module\"\n}",
       "exampleLang": "json",
       "source": "https://mikro-orm.io/docs/upgrading-v6-to-v7.md"
     },

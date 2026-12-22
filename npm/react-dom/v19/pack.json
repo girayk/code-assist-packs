@@ -691,7 +691,7 @@
       "appliesTo": "createRoot",
       "severity": "must",
       "when": "Mounting a client-rendered React tree into a DOM node",
-      "guidance": "createRoot(container) creates a React root bound to one DOM container. Create it once at application start (or once per widget instance) and reuse root.render(<App />) for updates; calling createRoot again on the same container replaces the previous root and drops its pending updates. Keep the root object so you can call root.unmount() when the container is destroyed.",
+      "guidance": "createRoot(container) creates a React root bound to one DOM container. Create it once at application start (or once per widget instance) and reuse root.render(<App />) for updates; calling createRoot again on the same container logs an error in development, its first render removes the content of the first root, and unmounting the first root then throws. Keep the root object so you can call root.unmount() when the container is destroyed.",
       "avoid": "createRoot(document.getElementById('root')) inside a component or a route handler",
       "prefer": "One module-level root, rendered once and updated through the same root",
       "checklist": [
@@ -700,7 +700,7 @@
         "Updates use root.render on the existing root",
         "root.unmount() runs when the container leaves the page"
       ],
-      "example": "import { createRoot } from 'react-dom/client';\n\nconst container = document.getElementById('root');\nconst root = createRoot(container);\nroot.render(<App />);\n\n// later, on teardown\nroot.unmount();",
+      "example": "import { createRoot } from 'react-dom/client';\n\nconst container = document.getElementById('root')!;\nconst root = createRoot(container);\nroot.render(<App />);\n\n// later, on teardown\nroot.unmount();",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/client/createRoot.md",
       "sources": [
@@ -723,7 +723,7 @@
         "hydrateRoot options are passed as the third argument",
         "No createRoot call runs on the same container"
       ],
-      "example": "// client entry\nimport { hydrateRoot } from 'react-dom/client';\nimport App from './App';\n\nconst props = window.__APP_PROPS__;\nhydrateRoot(\n\tdocument.getElementById('root'),\n\t<App {...props} />,\n\t{ onRecoverableError: (error) => reportHydrationError(error) }\n);",
+      "example": "// client entry\nimport { hydrateRoot } from 'react-dom/client';\nimport App from './App';\n\nconst props = window.__APP_PROPS__;\nhydrateRoot(\n\tdocument.getElementById('root')!,\n\t<App {...props} />,\n\t{ onRecoverableError: (error) => reportHydrationError(error) }\n);",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/client/hydrateRoot.md",
       "sources": [
@@ -829,7 +829,7 @@
         "Portalled trees do not contribute markup to the server HTML",
         "Hydration renders the same non-portalled markup as the server"
       ],
-      "example": "import { useEffect, useState } from 'react';\nimport { createPortal } from 'react-dom';\n\nfunction Toast({ children }) {\n\tconst [host, setHost] = useState(null);\n\tuseEffect(() => setHost(document.body), []);\n\tif (!host) return null;\n\treturn createPortal(children, host);\n}",
+      "example": "import { useEffect, useState, type ReactNode } from 'react';\nimport { createPortal } from 'react-dom';\n\nfunction Toast({ children }: { children: ReactNode }) {\n\tconst [host, setHost] = useState<HTMLElement | null>(null);\n\tuseEffect(() => setHost(document.body), []);\n\tif (!host) return null;\n\treturn createPortal(children, host);\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/createPortal.md",
       "sources": [
@@ -899,7 +899,7 @@
         "The component reads only its parent form status",
         "Action data/return values are handled by the parent form component"
       ],
-      "example": "import { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n\tconst { pending } = useFormStatus();\n\treturn <button disabled={pending}>{pending ? 'Saving…' : 'Save'}</button>;\n}\n\nexport default function Form({ action }) {\n\treturn (\n\t\t<form action={action}>\n\t\t\t<input name=\"title\" />\n\t\t\t<SubmitButton />\n\t\t</form>\n\t);\n}",
+      "example": "import { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n\tconst { pending } = useFormStatus();\n\treturn <button disabled={pending}>{pending ? 'Saving…' : 'Save'}</button>;\n}\n\nexport default function Form({ action }: { action: (data: FormData) => Promise<void> }) {\n\treturn (\n\t\t<form action={action}>\n\t\t\t<input name=\"title\" />\n\t\t\t<SubmitButton />\n\t\t</form>\n\t);\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/hooks/useFormStatus.md"
     },
@@ -1064,16 +1064,16 @@
       "topic": "resource-preloading",
       "title": "Give every resource hint a valid href and as value, and keep the calls static",
       "appliesTo": "React DOM resource hint validation",
-      "severity": "must",
+      "severity": "should",
       "when": "Calling preload, preinit, preloadModule, preinitModule, preconnect or prefetchDNS",
-      "guidance": "The resource APIs validate their arguments in development builds: the first argument must be a non-empty string href, preload requires an options object with a non-empty as, preinit limits as to style|script, preinitModule limits as to script, and the optional options arguments must be objects when supplied. Write the calls with literal strings and literal option objects so the diagnostics can be checked.",
+      "guidance": "The resource APIs validate their arguments in development builds: the first argument must be a non-empty string href, preload requires an options object with a non-empty as, preinit limits as to style|script, preinitModule limits as to script, and the options of preconnect, preloadModule and preinitModule must be objects when supplied. prefetchDNS takes only the href. Write the calls with literal strings and literal option objects so the diagnostics can be checked.",
       "avoid": "preload(href) without options, or preinit(href, { as: 'font' })",
       "prefer": "preload('/a.css', { as: 'style' }) with literal values",
       "checklist": [
         "href is a non-empty string literal",
         "preload always receives an options object with as",
         "preinit/preinitModule use the documented as values",
-        "No options argument is a primitive"
+        "No options argument is a primitive, and prefetchDNS gets no second argument"
       ],
       "example": "import { preload, preinit } from 'react-dom';\n\n// valid\npreload('/a.css', { as: 'style' });\npreinit('/b.js', { as: 'script' });\n\n// invalid (flagged by REACT-DOM-015/016/025/026)\n// preload('/a.css');\n// preinit('/b.js', { as: 'font' });",
       "exampleLang": "tsx",
@@ -1156,7 +1156,7 @@
       "appliesTo": "onShellError, onError and abort()",
       "severity": "must",
       "when": "Using the streaming server APIs in production",
-      "guidance": "onShellError fires when the shell itself fails: no bytes were written, so respond with a fallback HTML document and an appropriate status. onError fires for errors inside and outside the shell and is the place to log server crashes (React only logs with console.error by default). Calling abort(timeout) lets you bail out of a stalled render and emit the closest Suspense fallbacks instead. Set the HTTP status code before piping, adjusting it in onError for errors outside the shell.",
+      "guidance": "onShellError fires when the shell itself fails: no bytes were written, so respond with a fallback HTML document and an appropriate status. onError fires for errors inside and outside the shell and is the place to log server crashes (React only logs with console.error by default). Calling abort(reason) after a timeout lets you bail out of a stalled render and emit the closest Suspense fallbacks instead. Set the HTTP status code before piping, for example from a flag that onError sets; an error after the shell was sent can no longer change it.",
       "avoid": "Piping with no onShellError handler, leaving the request hanging with no response",
       "prefer": "onShellError fallback response, onError logging, abort() timeout guard",
       "checklist": [
@@ -1165,7 +1165,7 @@
         "abort() is called on a timeout so a stalled render still responds",
         "No bytes are written before the status code is final"
       ],
-      "example": "import { renderToPipeableStream } from 'react-dom/server';\n\nfunction handle(req, res) {\n\tlet didError = false;\n\tconst { pipe, abort } = renderToPipeableStream(<App />, {\n\t\tonShellReady() {\n\t\t\tres.statusCode = didError ? 500 : 200;\n\t\t\tres.setHeader('content-type', 'text/html');\n\t\t\tpipe(res);\n\t\t},\n\t\tonShellError(error) {\n\t\t\tconsole.error(error);\n\t\t\tres.statusCode = 500;\n\t\t\tres.end('<html><body><h1>Something went wrong</h1></body></html>');\n\t\t},\n\t\tonError(error) {\n\t\t\tdidError = true;\n\t\t\tconsole.error(error);\n\t\t}\n\t});\n\tsetTimeout(() => abort(), 10_000);\n}",
+      "example": "import type { IncomingMessage, ServerResponse } from 'node:http';\nimport { renderToPipeableStream } from 'react-dom/server';\n\nfunction handle(req: IncomingMessage, res: ServerResponse) {\n\tlet didError = false;\n\tconst { pipe, abort } = renderToPipeableStream(<App />, {\n\t\tonShellReady() {\n\t\t\tres.statusCode = didError ? 500 : 200;\n\t\t\tres.setHeader('content-type', 'text/html');\n\t\t\tpipe(res);\n\t\t},\n\t\tonShellError(error) {\n\t\t\tconsole.error(error);\n\t\t\tres.statusCode = 500;\n\t\t\tres.end('<html><body><h1>Something went wrong</h1></body></html>');\n\t\t},\n\t\tonError(error) {\n\t\t\tdidError = true;\n\t\t\tconsole.error(error);\n\t\t}\n\t});\n\tsetTimeout(() => abort(), 10_000);\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/server/renderToPipeableStream.md"
     },

@@ -164,7 +164,7 @@
       "title": "Import Tailwind with a single @import \"tailwindcss\" — never the v3 @tailwind directives",
       "appliesTo": "tailwindcss 4.3.x stylesheet entry",
       "when": "Writing the CSS entry file of a Tailwind v4 project",
-      "guidance": "v4 removed the @tailwind directives: the upgrade guide lists '@tailwind base; @tailwind components; @tailwind utilities;' being replaced by '@import \"tailwindcss\";'. Leaving the old directives in place produces a stylesheet with no utilities at all, because the at-rules are no longer recognised. Put the import at the top of the CSS entry file that your bundler plugin (Vite, PostCSS or the CLI) processes.",
+      "guidance": "v4 removed the @tailwind directives: the upgrade guide lists '@tailwind base; @tailwind components; @tailwind utilities;' being replaced by '@import \"tailwindcss\";'. Leaving the old directives in place builds without an error but loses the theme and Preflight, so classes that need a theme value, such as p-4 or bg-red-500, are not generated. Put the import at the top of the CSS entry file that your bundler plugin (Vite, PostCSS or the CLI) processes.",
       "avoid": "@tailwind base; @tailwind components; @tailwind utilities;",
       "prefer": "@import \"tailwindcss\";",
       "checklist": [
@@ -288,7 +288,7 @@
         "Add @config \"../../tailwind.config.js\" only if a plugin or JS config is genuinely required"
       ],
       "exampleLang": "css",
-      "example": "@import \"tailwindcss\";\n\n@theme {\n  --font-display: \"Satoshi\", \"sans-serif\";\n  --breakpoint-3xl: 120rem;\n  --color-avocado-100: oklch(0.99 0 0);\n  --color-avocado-500: oklch(0.84 0.18 117.33);\n  --ease-fluid: cubic-bezier(0.3, 0, 0, 1);\n}",
+      "example": "@import \"tailwindcss\";\n\n@theme {\n  --font-display: \"Satoshi\", sans-serif;\n  --breakpoint-3xl: 120rem;\n  --color-avocado-100: oklch(0.99 0 0);\n  --color-avocado-500: oklch(0.84 0.18 117.33);\n  --ease-fluid: cubic-bezier(0.3, 0, 0, 1);\n}",
       "source": "https://tailwindcss.com/docs/functions-and-directives",
       "sources": [
         "https://tailwindcss.com/docs/theme",
@@ -304,7 +304,7 @@
       "when": "Using @apply or @variant in a stylesheet bundled separately from your main CSS",
       "guidance": "In v4 a stylesheet bundled separately from the main CSS file — a CSS module, or a <style> block in Vue, Svelte or Astro — has no access to theme variables, custom utilities or custom variants defined elsewhere. The fix is @reference: import your main stylesheet for reference without duplicating any CSS in the output. If you only use the default theme, @reference \"tailwindcss\" is enough. The upgrade guide also suggests skipping @apply entirely and using the CSS variables directly, which is faster because Tailwind does not have to process the block.",
       "avoid": "@apply inside a Vue/Svelte <style> block with no @reference",
-      "prefer": "@reference \"../../app.css\"; at the top of the block, or color: var(--text-red-500) instead of @apply",
+      "prefer": "@reference \"../../app.css\"; at the top of the block, or color: var(--color-red-500) instead of @apply",
       "checklist": [
         "Add @reference \"<path to main css>\"; to every isolated style block that uses @apply or @variant",
         "Or replace @apply with the equivalent var(--token) declarations",
@@ -500,20 +500,20 @@
     {
       "id": "TAILWIND-BP-016",
       "topic": "custom-utilities-and-variants",
-      "severity": "must",
+      "severity": "should",
       "title": "Register custom utilities with @utility, not @layer utilities",
       "appliesTo": "Custom class names that must work with variants",
       "when": "Adding a project-specific utility class",
-      "guidance": "v4 uses native cascade layers and no longer hijacks the @layer at-rule, so a class declared inside @layer utilities is no longer picked up as a Tailwind utility. @utility is the replacement: @utility tab-4 { tab-size: 4; } then tab-4 works with hover, focus, lg and every other variant. Custom utilities are also sorted by the number of properties they define, so a small component utility can be overridden by an ordinary Tailwind utility without extra configuration.",
-      "avoid": "@layer utilities { .tab-4 { tab-size: 4 } }",
-      "prefer": "@utility tab-4 { tab-size: 4; }",
+      "guidance": "v4 uses native cascade layers and no longer hijacks the @layer at-rule, so a class declared inside @layer utilities is no longer picked up as a Tailwind utility. @utility is the replacement: @utility content-auto { content-visibility: auto; } then content-auto works with hover, focus, lg and every other variant. Custom utilities are also sorted by the number of properties they define, so a component utility with several properties can be overridden by an ordinary Tailwind utility without extra configuration.",
+      "avoid": "@layer utilities { .content-auto { content-visibility: auto } }",
+      "prefer": "@utility content-auto { content-visibility: auto; }",
       "checklist": [
         "Move every custom utility out of @layer utilities into @utility",
         "Use @utility for anything that should accept variants",
         "Verify hover:/lg: works on the new class"
       ],
       "exampleLang": "css",
-      "example": "/* before (v3)\n   @layer utilities { .tab-4 { tab-size: 4; } } */\n\n@utility tab-4 {\n  tab-size: 4;\n}\n\n/* now works: <div class=\"tab-4 hover:tab-8 lg:tab-4\"> */",
+      "example": "/* before (v3)\n   @layer utilities { .content-auto { content-visibility: auto; } } */\n\n@utility content-auto {\n  content-visibility: auto;\n}\n\n/* now works: <div class=\"content-auto hover:content-auto lg:content-auto\"> */",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
         "https://tailwindcss.com/docs/adding-custom-styles",
@@ -647,7 +647,7 @@
         "Use @source inline() when the class truly cannot appear in source"
       ],
       "exampleLang": "tsx",
-      "example": "// wrong: the scanner sees only \"bg-\" and \"-500\"\nconst cls = `bg-${color}-500`\n\n// right: complete class strings in the source\nconst tone = { danger: \"bg-red-500\", ok: \"bg-green-500\" } as const\n<span className={tone[level]} />\n\n// or safelist from CSS\n// @source inline(\"{bg-red-500,bg-green-500}\");",
+      "example": "// wrong: the scanner sees only \"bg-\" and \"-500\"\nconst cls = `bg-${color}-500`\n\n// right: complete class strings in the source\nconst tone = { danger: \"bg-red-500\", ok: \"bg-green-500\" } as const\nconst badge = <span className={tone[level]} />\n\n// or safelist from CSS\n// @source inline(\"{bg-red-500,bg-green-500}\");",
       "source": "https://tailwindcss.com/docs/detecting-classes-in-source-files",
       "sources": [
         "https://tailwindcss.com/docs/functions-and-directives"
@@ -837,11 +837,11 @@
     {
       "id": "TAILWIND-BP-031",
       "topic": "v4-migration",
-      "severity": "must",
+      "severity": "should",
       "title": "Rename the utilities that changed meaning in v4",
       "appliesTo": "Templates and component classes",
       "when": "Migrating a v3 codebase",
-      "guidance": "Several utilities were renamed so the scale is consistent: shadow-sm becomes shadow-xs and shadow becomes shadow-sm; drop-shadow and blur/backdrop-blur shift the same way; rounded-sm becomes rounded-xs and rounded becomes rounded-sm; outline-none becomes outline-hidden; and ring becomes ring-3. A blind search-and-replace is wrong here because the old names still exist — they now mean something smaller. Review each occurrence and pick the intended size.",
+      "guidance": "Several utilities were renamed so the scale is consistent: shadow-sm becomes shadow-xs and shadow becomes shadow-sm; drop-shadow and blur/backdrop-blur shift the same way; rounded-sm becomes rounded-xs and rounded becomes rounded-sm; outline-none becomes outline-hidden; and ring becomes ring-3. The old names still exist with another meaning: shadow-sm, blur-sm and rounded-sm are now one step larger, ring is 1px instead of 3px, and outline-none really removes the outline. A blind search-and-replace is wrong here because shadow-sm is both an old and a new name. Review each occurrence and pick the intended size.",
       "avoid": "Assuming `shadow-sm` still means the v3 shadow-sm after upgrading",
       "prefer": "shadow-xs (old shadow-sm), shadow-sm (old shadow), rounded-xs, outline-hidden, ring-3",
       "checklist": [
@@ -853,7 +853,7 @@
       "example": "<!-- v3 -> v4 -->\n<div class=\"shadow-sm\">      <!-- becomes shadow-xs -->\n<div class=\"shadow\">         <!-- becomes shadow-sm -->\n<div class=\"rounded-sm\">     <!-- becomes rounded-xs -->\n<div class=\"rounded\">        <!-- becomes rounded-sm -->\n<button class=\"outline-none\"> <!-- becomes outline-hidden -->\n<div class=\"ring\">           <!-- becomes ring-3 -->",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
-        "https://tailwindcss.com/docs/styling-with-utility-classes"
+        "https://tailwindcss.com/docs/box-shadow"
       ]
     },
     {
