@@ -25,7 +25,10 @@
     "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L452-L476",
     "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L478-L481",
     "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279",
-    "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/beta/beta.ts#L445-L450"
+    "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/beta/beta.ts#L445-L450",
+    "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/azure.test.ts#L442-L452",
+    "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/internal/uploads-branches.test.ts#L244-L247",
+    "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/internal/uploads-branches.test.ts#L17-L22"
   ],
   "manifest": {
     "declarations": [
@@ -55,23 +58,23 @@
         "OpenAI",
         "default"
       ],
-      "checks": [
-        {
-          "argument": 0,
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exclusiveTruthy",
           "fields": [
             "apiKey",
             "workloadIdentity"
-          ],
-          "expect": "exclusiveKeys",
-          "rule": {
-            "id": "OPENAI-002",
-            "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638",
-            "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/workload-identity.test.ts#L41-L50",
-            "requirement": "new OpenAI() cannot be given both `apiKey` and `workloadIdentity`; the constructor throws OpenAIError: The `apiKey` and `workloadIdentity` options are mutually exclusive.",
-            "fix": "Pass either `apiKey` or `workloadIdentity` (with its token provider) to new OpenAI(), never both."
-          }
+          ]
+        },
+        "rule": {
+          "id": "OPENAI-002",
+          "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638",
+          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/workload-identity.test.ts#L41-L50",
+          "requirement": "new OpenAI() cannot be given both `apiKey` and `workloadIdentity`; the constructor throws OpenAIError: The `apiKey` and `workloadIdentity` options are mutually exclusive.",
+          "fix": "Pass either `apiKey` or `workloadIdentity` (with its token provider) to new OpenAI(), never both."
         }
-      ]
+      }
     },
     {
       "feature": "openaiConstructorRemovedHttpAgent",
@@ -94,7 +97,7 @@
             "advisory": true,
             "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279",
             "requirement": "The `httpAgent` client option was removed in openai v5 and is no longer read from ClientOptions, so passing it is silently ignored; transport settings belong in `fetchOptions`.",
-            "fix": "Remove `httpAgent` and pass runtime transport options through new OpenAI({ fetchOptions: { ... } }), e.g. an undici dispatcher paired with undici's fetch."
+            "fix": "Remove `httpAgent` and pass runtime transport options through new OpenAI({ fetchOptions: { ... } }), e.g. an undici dispatcher after calling undici's install(), which also keeps file uploads working."
           }
         }
       ]
@@ -109,38 +112,51 @@
       "names": [
         "AzureOpenAI"
       ],
-      "checks": [
-        {
-          "argument": 0,
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exclusiveTruthy",
           "fields": [
             "apiKey",
             "azureADTokenProvider"
-          ],
-          "expect": "exclusiveKeys",
-          "rule": {
-            "id": "OPENAI-004",
-            "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L115-L118",
-            "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/azure.test.ts#L361-L374",
-            "requirement": "new AzureOpenAI() cannot be given both `apiKey` and `azureADTokenProvider`; the constructor throws OpenAIError: The `apiKey` and `azureADTokenProvider` arguments are mutually exclusive; only one can be passed at a time.",
-            "fix": "Pass either `apiKey` or the `azureADTokenProvider` callback to new AzureOpenAI(), never both."
-          }
+          ]
         },
-        {
-          "argument": 0,
+        "rule": {
+          "id": "OPENAI-004",
+          "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L115-L118",
+          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/azure.test.ts#L361-L374",
+          "requirement": "new AzureOpenAI() cannot be given both `apiKey` and `azureADTokenProvider`; the constructor throws OpenAIError: The `apiKey` and `azureADTokenProvider` arguments are mutually exclusive; only one can be passed at a time.",
+          "fix": "Pass either `apiKey` or the `azureADTokenProvider` callback to new AzureOpenAI(), never both."
+        }
+      }
+    },
+    {
+      "feature": "azureConstructorEndpoint",
+      "kind": "new",
+      "from": [
+        "openai",
+        "openai/azure"
+      ],
+      "names": [
+        "AzureOpenAI"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "exclusiveTruthy",
           "fields": [
             "baseURL",
             "endpoint"
-          ],
-          "expect": "exclusiveKeys",
-          "rule": {
-            "id": "OPENAI-005",
-            "advisory": true,
-            "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L139-L140",
-            "requirement": "new AzureOpenAI() cannot be given both `baseURL` and `endpoint`; the constructor throws OpenAIError: baseURL and endpoint are mutually exclusive.",
-            "fix": "Pass either `baseURL` (for example https://<resource>.openai.azure.com/openai) or `endpoint`, never both."
-          }
+          ]
+        },
+        "rule": {
+          "id": "OPENAI-005",
+          "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L139-L140",
+          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/azure.test.ts#L442-L452",
+          "requirement": "new AzureOpenAI() cannot be given both `baseURL` and `endpoint`; the constructor throws OpenAIError: baseURL and endpoint are mutually exclusive.",
+          "fix": "Pass either `baseURL` (for example https://<resource>.openai.azure.com/openai) or `endpoint`, never both."
         }
-      ]
+      }
     },
     {
       "feature": "requestTimeoutOption",
@@ -176,7 +192,6 @@
         "batches.list",
         "batches.retrieve",
         "batches.cancel",
-        "models.list",
         "models.retrieve",
         "models.delete",
         "vectorStores.create",
@@ -201,6 +216,10 @@
           "integer": true,
           "min": 0,
           "allowMissing": true,
+          "whenArg": {
+            "argument": 1,
+            "present": true
+          },
           "rule": {
             "id": "OPENAI-006",
             "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L2487-L2489",
@@ -226,9 +245,9 @@
       "allowDeferred": true,
       "requireAwait": {
         "id": "OPENAI-007",
+        "advisory": true,
         "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/webhooks/webhooks.ts#L198-L245",
-        "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/webhooks.md#L14-L15",
-        "requirement": "client.webhooks.unwrap() and client.webhooks.verifySignature() are async and verify the signature before returning; an un-awaited call lets later code trust the event before verification finishes and hides verification failures from try/catch.",
+        "requirement": "client.webhooks.unwrap() and client.webhooks.verifySignature() are async; without await, later code runs before the signature is checked, the event is still a Promise, and a bad signature becomes an unhandled rejection that try/catch does not see.",
         "fix": "await client.webhooks.unwrap(body, headers) or await client.webhooks.verifySignature(body, headers) inside try/catch before using the event, and pass the raw request body text."
       }
     },
@@ -253,12 +272,17 @@
             "file"
           ]
         },
+        "whenArg": {
+          "argument": 1,
+          "field": "body",
+          "absent": true
+        },
         "rule": {
           "id": "OPENAI-008",
           "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/internal/uploads.ts#L676-L681",
-          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/files.ts#L51-L58",
+          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/internal/uploads-branches.test.ts#L244-L247",
           "requirement": "Multipart form fields reject a literal null: client.files.create({ file: null }) throws TypeError: Received null for \"file\"; to pass null in FormData, you must use the string 'null'.",
-          "fix": "Pass an Uploadable as `file` (fs.ReadStream, File, fetch Response, toFile(...) or toStreamingFile(...)); use undefined to omit the field."
+          "fix": "Pass an Uploadable as `file` (fs.ReadStream, File, fetch Response, toFile(...) or toStreamingFile(...)) and check for a missing upload before the call; undefined sends the request without a file."
         }
       }
     },
@@ -277,7 +301,7 @@
         "rule": {
           "id": "OPENAI-009",
           "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/internal/uploads.ts#L63-L70",
-          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/uploads.md#L124-L125",
+          "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/internal/uploads-branches.test.ts#L17-L22",
           "requirement": "toStreamingFile() requires a non-empty file name string; an empty or non-string name throws TypeError: toStreamingFile requires a non-empty file name.",
           "fix": "Pass a non-empty file name as the second argument, for example toStreamingFile(stream, 'large.jsonl')."
         }
@@ -299,12 +323,8 @@
         "skills.list",
         "evals.list",
         "containers.list",
-        "containers.files.list",
         "vectorStores.list",
-        "vectorStores.files.list",
-        "chat.completions.messages.list",
-        "audio.voiceConsents.list",
-        "responses.inputItems.list"
+        "audio.voiceConsents.list"
       ],
       "allowDeferred": true,
       "checks": [
@@ -343,7 +363,11 @@
       ],
       "members": [
         "responses.retrieve",
-        "beta.responses.retrieve"
+        "beta.responses.retrieve",
+        "containers.files.list",
+        "vectorStores.files.list",
+        "chat.completions.messages.list",
+        "responses.inputItems.list"
       ],
       "allowDeferred": true,
       "checks": [
@@ -354,7 +378,11 @@
             "include_obfuscation",
             "starting_after",
             "stream",
-            "betas"
+            "betas",
+            "after",
+            "before",
+            "limit",
+            "order"
           ],
           "expect": "absent",
           "when": {
@@ -365,7 +393,7 @@
             "id": "OPENAI-011",
             "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/internal/query-request-options.ts#L49-L72",
             "test": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/tests/lib/legacy-request-options-headers.test.ts#L78-L94",
-            "requirement": "responses.retrieve() takes query fields and request options as separate arguments: combining `headers` with `include`, `starting_after` or `stream` in one object throws TypeError: Query parameters and request options must be passed as separate arguments.",
+            "requirement": "Methods that take an id first need the query fields and the request options as separate arguments: combining `headers` with `include`, `starting_after`, `stream`, `after` or `limit` in one object throws TypeError: Query parameters and request options must be passed as separate arguments.",
             "fix": "Pass the query object and the request options as separate arguments, for example client.responses.retrieve(id, { stream: false }, { headers })."
           }
         }
@@ -386,7 +414,7 @@
         "id": "OPENAI-012",
         "advisory": true,
         "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L452-L476",
-        "requirement": "The client.beta.chat namespace was removed; beta chat completion helpers now live on client.chat.completions (the shipped Beta resource exposes realtime, agents, responses, chatkit, assistants and threads only).",
+        "requirement": "The client.beta.chat namespace was removed, so client.beta.chat is undefined and client.beta.chat.completions.* throws TypeError: Cannot read properties of undefined (reading 'completions'); the methods now live on client.chat.completions.",
         "fix": "Call client.chat.completions.parse/create/stream/runTools instead of client.beta.chat.completions.*, and import parsed types from openai/resources/chat/completions."
       }
     },
@@ -403,9 +431,8 @@
       ],
       "prohibit": {
         "id": "OPENAI-013",
-        "advisory": true,
         "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L478-L481",
-        "requirement": "client.chat.completions.runFunctions() was removed; the chat completion function runner is available as runTools().",
+        "requirement": "client.chat.completions.runFunctions() was removed and throws TypeError: client.chat.completions.runFunctions is not a function; the function runner is runTools().",
         "fix": "Use client.chat.completions.runTools({ model, messages, tools: [zodFunction({ name, parameters, function })] }) and read the result with finalContent()."
       }
     }
@@ -461,7 +488,7 @@
       "title": "Branch on OpenAI.APIError subclasses and log the request id",
       "when": "Handling SDK failures from any API call",
       "severity": "should",
-      "guidance": "Failures are subclasses of OpenAI.APIError: 400 BadRequestError, 401 AuthenticationError, 403 PermissionDeniedError, 404 NotFoundError, 409 ConflictError, 422 UnprocessableEntityError, 429 RateLimitError and >=500 InternalServerError, plus APIConnectionError, APIConnectionTimeoutError and APIUserAbortError for non-HTTP outcomes. Check err instanceof OpenAI.APIError first, then narrow to the specific subclass you can act on, and rethrow anything you do not handle. Log err.requestID (or response._request_id on success) so support can trace the call; each error also exposes status and headers.",
+      "guidance": "Failures are subclasses of OpenAI.APIError: 400 BadRequestError, 401 AuthenticationError, 403 PermissionDeniedError, 404 NotFoundError, 409 ConflictError, 422 UnprocessableEntityError, 429 RateLimitError and >=500 InternalServerError, plus APIConnectionError, APIConnectionTimeoutError and APIUserAbortError for non-HTTP outcomes; on those three status, headers and requestID are undefined. Invalid options and arguments throw OpenAIError or TypeError instead, before any request. Check err instanceof OpenAI.APIError first, then narrow to the specific subclass you can act on, and rethrow anything you do not handle. Log err.requestID (or response._request_id on success) so support can trace the call; HTTP errors also expose status and headers.",
       "avoid": "Catching broadly with a string match on the message, or swallowing every error as a generic failure",
       "prefer": "instanceof checks against OpenAI.RateLimitError and friends, with requestID in the log line",
       "checklist": [
@@ -470,8 +497,8 @@
         "Distinguish APIConnectionTimeoutError from APIUserAbortError",
         "Include err.requestID in logs and user-facing support text"
       ],
-      "example": "try {\n  await client.responses.create({ model: 'gpt-6.2-sol', input: 'Hello' });\n} catch (err) {\n  if (err instanceof OpenAI.RateLimitError) {\n    console.warn('rate limited', err.requestID);\n  } else if (err instanceof OpenAI.APIError) {\n    console.error(err.status, err.requestID, err.message);\n    throw err;\n  } else {\n    throw err;\n  }\n}",
-      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L401-L431",
+      "example": "import OpenAI from 'openai';\n\nconst client = new OpenAI();\n\ntry {\n  const response = await client.responses.create({ model: 'gpt-6.2-sol', input: 'Hello' });\n  console.log(response.output_text);\n} catch (err) {\n  if (err instanceof OpenAI.RateLimitError) {\n    console.warn('rate limited after the SDK retries', err.requestID);\n  } else if (err instanceof OpenAI.APIError) {\n    console.error(err.status, err.requestID, err.message);\n  }\n  throw err;\n}\n",
+      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L401-L436",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/configuration.md#L44-L75"
       ]
@@ -481,18 +508,18 @@
       "topic": "core",
       "title": "Target Node.js 22 LTS and the built-in Web fetch API on openai 7",
       "when": "Choosing the runtime and tooling baseline for an openai 7 service",
-      "severity": "must",
-      "guidance": "openai 7.79.0 declares engines.node >=22.0.0 and depends on the runtime's built-in Web fetch API instead of node-fetch, shipping with zero required runtime dependencies. The migration guide lists Node.js 22 LTS, TypeScript 4.9 and Jest 28 as minimums. Because of the Web fetch baseline, withResponse(), asResponse() and APIError.headers expose Web types: response bodies are ReadableStream (wrap with Readable.fromWeb when you need a Node stream) and headers are a Web Headers instance rather than a plain record.",
+      "severity": "should",
+      "guidance": "openai 7.79.0 declares engines.node >=22.0.0 (npm only warns about a mismatch), supports Node.js 22 and 24 LTS, and depends on the runtime's built-in Web fetch API instead of node-fetch, shipping with zero required runtime dependencies. The migration guide lists Node.js 22 LTS, TypeScript 4.9 and Jest 28 as minimums. Because of the Web fetch baseline, withResponse(), asResponse() and APIError.headers expose Web types: response bodies are ReadableStream (wrap with Readable.fromWeb when you need a Node stream) and headers are a Web Headers instance rather than a plain record.",
       "avoid": "Running openai 7 on Node 18/20, or calling node-fetch-only properties on responses and headers",
       "prefer": "Node.js 22 LTS in engines, CI and container images, with Web Streams/Headers APIs",
       "checklist": [
         "Declare engines.node >=22.0.0 in the consumer package.json",
-        "Run CI and production images on Node.js 22 LTS",
+        "Run CI and production images on Node.js 22 or 24 LTS",
         "Replace res.body.pipe(...) with Readable.fromWeb(res.body).pipe(...)",
         "Read headers with headers.get('x-request-id') style access"
       ],
       "example": "import { Readable } from 'node:stream';\n\nconst res = await client.responses.create({ model: 'gpt-6.2-sol', input: 'hi' }).asResponse();\nReadable.fromWeb(res.body as any).pipe(process.stdout);",
-      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L7-L33",
+      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L5-L33",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L895-L905",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/package.json#L19-L21"
@@ -511,9 +538,10 @@
         "Keep every long-lived API key in server-only environment variables",
         "For client-side needs, add a backend proxy route instead of dangerouslyAllowBrowser",
         "If dangerouslyAllowBrowser is unavoidable, document the mitigation in code review",
-        "Never log or return the key from that route"
+        "Never log or return the key from that route",
+        "Check the caller's sign-in, limit the input size and rate-limit each user in that route"
       ],
-      "example": "// app/api/chat/route.ts (server only)\nimport OpenAI from 'openai';\nconst client = new OpenAI();\n\nexport async function POST(request: Request) {\n  const { input } = await request.json();\n  const response = await client.responses.create({ model: 'gpt-6.2-sol', input });\n  return Response.json({ text: response.output_text });\n}",
+      "example": "// app/api/chat/route.ts (server only)\nimport OpenAI from 'openai';\nimport { getSession } from '@/lib/session'; // your own sign-in check\n\nconst client = new OpenAI();\n\nexport async function POST(request: Request) {\n  if (!(await getSession(request))) return new Response('Unauthorized', { status: 401 });\n\n  const { input } = (await request.json()) as { input?: unknown };\n  if (typeof input !== 'string' || input.length > 4_000) {\n    return new Response('Invalid input', { status: 400 });\n  }\n\n  const response = await client.responses.create({ model: 'gpt-6.2-sol', input, max_output_tokens: 1_000 });\n  return Response.json({ text: response.output_text });\n}\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/configuration.md#L211-L215",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L647-L654"
@@ -525,7 +553,7 @@
       "title": "Separate project keys from admin keys and inject both from the environment",
       "when": "Deploying a service that also calls organization-level admin endpoints",
       "severity": "should",
-      "guidance": "Use a project-scoped OPENAI_API_KEY for model traffic and keep OPENAI_ADMIN_KEY (adminAPIKey) for organization and admin endpoints such as client.admin.organization.*. The client reads both from the environment when the matching option is absent, and the constructor accepts apiKey, adminAPIKey or a workload identity as the credential source. Scope each key to one service and one environment, rotate through your secret manager, and never reuse the admin key inside a request-serving process that only needs inference.",
+      "guidance": "Use a project-scoped OPENAI_API_KEY for model traffic and keep OPENAI_ADMIN_KEY (adminAPIKey) for organization and admin endpoints such as client.admin.organization.*. The client reads both from the environment when the matching option is absent and picks the key by endpoint, so do not set OPENAI_ADMIN_KEY in an inference deployment; the constructor accepts apiKey, adminAPIKey or a workload identity as the credential source. Scope each key to one service and one environment, rotate through your secret manager, and never reuse the admin key inside a request-serving process that only needs inference.",
       "avoid": "One organization-wide key shared by every service, or admin keys in request handlers that only call models",
       "prefer": "OPENAI_API_KEY for inference, OPENAI_ADMIN_KEY only in the admin/control-plane service",
       "checklist": [
@@ -534,7 +562,7 @@
         "Rotate keys through your secret manager and redeploy",
         "Verify credentials per environment in a health check that makes no model call"
       ],
-      "example": "import OpenAI from 'openai';\n\n// Inference client reads OPENAI_API_KEY.\nconst client = new OpenAI();\n\n// Admin client reads OPENAI_ADMIN_KEY (or pass adminAPIKey explicitly).\nconst admin = new OpenAI({ adminAPIKey: process.env['OPENAI_ADMIN_KEY'] });",
+      "example": "import OpenAI from 'openai';\n\n// Inference service: only OPENAI_API_KEY is set in this deployment.\nconst client = new OpenAI();\n\n// Admin service, a separate deployment: only OPENAI_ADMIN_KEY is set there.\nconst admin = new OpenAI({ apiKey: null, adminAPIKey: process.env['OPENAI_ADMIN_KEY'] });\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/authentication.md#L7-L28",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/configuration.md#L18-L21",
@@ -547,16 +575,16 @@
       "title": "Prefer workload identity or a token provider over static keys in cloud runtimes",
       "when": "Running openai on Kubernetes, Azure, GCP or another cloud with workload identity",
       "severity": "should",
-      "guidance": "Workload identity exchanges a short-lived cloud identity token (Kubernetes service account, Azure managed identity, GCP metadata) or an enrolled X.509 client certificate for an OpenAI access token. Pass workloadIdentity to new OpenAI(), or azureADTokenProvider to new AzureOpenAI(); both are mutually exclusive with apiKey and the constructor throws if you pass both. When a provider exposes a bearer-token function, apiKey may be that function. Credential resolution happens per request, so expired tokens refresh without rebuilding the client.",
+      "guidance": "Workload identity exchanges a short-lived cloud identity token (Kubernetes service account, Azure managed identity, GCP metadata) or an enrolled X.509 client certificate for an OpenAI access token. Pass workloadIdentity to new OpenAI() (credential for X.509), or azureADTokenProvider to new AzureOpenAI(); both are mutually exclusive with apiKey and the constructor throws if both are set. A key from OPENAI_API_KEY or AZURE_OPENAI_API_KEY counts too, so unset the variable or pass apiKey: null. When a provider exposes a bearer-token function, apiKey may be that function and is called before each request attempt. Tokens refresh without rebuilding the client.",
       "avoid": "Long-lived static API keys baked into container images or Kubernetes secrets",
       "prefer": "workloadIdentity (subject-token provider) on OpenAI, or azureADTokenProvider on AzureOpenAI",
       "checklist": [
         "Configure the identity provider and OpenAI service account once per environment",
-        "Pass either workloadIdentity or apiKey, never both",
-        "For Azure, pass either azureADTokenProvider or apiKey, never both",
+        "Pass workloadIdentity with apiKey: null, or unset OPENAI_API_KEY",
+        "For Azure, pass azureADTokenProvider with apiKey: null, or unset AZURE_OPENAI_API_KEY",
         "Fail fast at startup when the identity configuration is missing"
       ],
-      "example": "import OpenAI from 'openai';\n\n// Azure v1 style: a bearer-token function may be passed as apiKey.\nconst client = new OpenAI({\n  baseURL: 'https://example-resource.openai.azure.com/openai/v1/',\n  apiKey: getBearerTokenProvider(credential, 'https://ai.azure.com/.default'),\n});",
+      "example": "import OpenAI from 'openai';\nimport { k8sServiceAccountTokenProvider } from 'openai/auth';\n\nconst client = new OpenAI({\n  apiKey: null, // otherwise a set OPENAI_API_KEY makes the constructor throw\n  workloadIdentity: {\n    identityProviderId: 'idp-123',\n    serviceAccountId: 'sa-456',\n    provider: k8sServiceAccountTokenProvider(),\n  },\n});\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/authentication.md#L61-L100",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L637-L638",
@@ -570,19 +598,19 @@
       "title": "Choose logLevel deliberately and treat debug logs as sensitive",
       "when": "Enabling SDK logging in any shared or production environment",
       "severity": "should",
-      "guidance": "logLevel (or the OPENAI_LOG environment variable) accepts debug, info, warn, error and off; the default is warn and an unrecognized value only warns and falls back. Debug logging can include request and response bodies: some authentication headers are redacted, but sensitive application data in payloads may still be logged, so treat debug logs as sensitive and keep them out of production or third-party log stores. Route SDK messages through a custom logger so they land in your structured pipeline, and correlate them with response._request_id / err.requestID rather than payload dumps.",
-      "avoid": "Shipping OPENAI_LOG=debug to production, or echoing request bodies into shared logs",
+      "guidance": "logLevel (or the OPENAI_LOG environment variable) accepts debug, info, warn, error and off; the default is warn and an unrecognized value only warns and falls back. Debug logging prints URLs, headers and request metadata. Credential headers are redacted and JSON bodies are reduced to format and length, but custom headers and other diagnostics are printed, and the log format can change between releases, so treat debug logs as sensitive and keep them out of production or third-party log stores. Route SDK messages through a custom logger so they land in your structured pipeline, and correlate them with response._request_id / err.requestID rather than payload dumps.",
+      "avoid": "Shipping OPENAI_LOG=debug to production, or echoing request bodies into shared logs from your own logger",
       "prefer": "logLevel 'warn' in production, a custom logger that redacts payloads, request ids for correlation",
       "checklist": [
         "Keep the default 'warn' level in production and staging",
-        "Use a custom logger to redact or drop bodies before shipping logs",
+        "Use a custom logger to drop custom headers and other sensitive fields before shipping logs",
         "Use debug only in local reproduction with synthetic data",
         "Correlate logs by _request_id / err.requestID instead of payload contents"
       ],
-      "example": "import OpenAI from 'openai';\n\nconst client = new OpenAI({\n  logLevel: process.env.NODE_ENV === 'production' ? 'warn' : 'debug',\n});",
+      "example": "import OpenAI from 'openai';\n\n// 'warn' is also the default. Set 'debug' only for a local reproduction.\nconst client = new OpenAI({ logLevel: 'warn' });\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/configuration.md#L146-L167",
       "sources": [
-        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L510-L530"
+        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L667-L703"
       ]
     },
     {
@@ -591,7 +619,7 @@
       "title": "Use OpenAI for Azure's v1 API and AzureOpenAI only for dated API versions",
       "when": "Calling Azure OpenAI from Node.js",
       "severity": "should",
-      "guidance": "Azure exposes two client shapes. For the current v1 API, use the standard OpenAI client with baseURL https://<resource>.openai.azure.com/openai/v1/ and pass the Azure deployment name as model; a bearer-token function can be supplied as apiKey. For dated api-version endpoints, use AzureOpenAI, which requires apiVersion (or OPENAI_API_VERSION), exactly one of apiKey / azureADTokenProvider, and exactly one of baseURL / endpoint. When you pass endpoint the client appends /openai and adds api-version as a default query parameter; passing both credential forms or both URL forms throws at construction time.",
+      "guidance": "Azure exposes two client shapes. For the current v1 API, use the standard OpenAI client with baseURL https://<resource>.openai.azure.com/openai/v1/ and pass the Azure deployment name as model; a bearer-token function can be supplied as apiKey. For dated api-version endpoints, use AzureOpenAI, which requires apiVersion (or OPENAI_API_VERSION), exactly one of apiKey / azureADTokenProvider, and exactly one of baseURL / endpoint. When you pass endpoint the client appends /openai and adds api-version as a default query parameter; passing both credential forms or both URL forms throws at construction time. AZURE_OPENAI_API_KEY and OPENAI_BASE_URL from the environment count too; AZURE_OPENAI_ENDPOINT is read only when neither URL form is set.",
       "avoid": "Passing apiKey together with azureADTokenProvider, or baseURL together with endpoint",
       "prefer": "OpenAI client for Azure v1 endpoints; AzureOpenAI with one credential and one URL form for dated versions",
       "checklist": [
@@ -600,7 +628,7 @@
         "Pass exactly one of baseURL / endpoint",
         "Use the Azure deployment name as model, not the base model name"
       ],
-      "example": "import { AzureOpenAI } from 'openai';\nimport { getBearerTokenProvider, DefaultAzureCredential } from '@azure/identity';\n\nconst azureADTokenProvider = getBearerTokenProvider(\n  new DefaultAzureCredential(),\n  'https://cognitiveservices.azure.com/.default',\n);\nconst openai = new AzureOpenAI({ azureADTokenProvider, apiVersion: '2024-10-01-preview' });",
+      "example": "import { AzureOpenAI } from 'openai';\nimport { getBearerTokenProvider, DefaultAzureCredential } from '@azure/identity';\n\nconst azureADTokenProvider = getBearerTokenProvider(\n  new DefaultAzureCredential(),\n  'https://cognitiveservices.azure.com/.default',\n);\nconst openai = new AzureOpenAI({\n  azureADTokenProvider,\n  endpoint: process.env['AZURE_OPENAI_ENDPOINT'],\n  apiVersion: '2024-10-01-preview',\n});\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/azure.md#L3-L30",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/azure.md#L34-L56",
@@ -622,7 +650,7 @@
         "Read output_text on Responses and choices[0].message.content on Chat Completions",
         "Add a type-level test that fails if both shapes are passed at once"
       ],
-      "example": "// Responses shape\ntype ResponsesCall = { model: string; input: string; instructions?: string };\n// Chat Completions shape\ntype ChatCall = { model: string; messages: { role: 'user' | 'assistant'; content: string }[] };\n\nexport function toResponses(messages: ChatCall['messages']): ResponsesCall {\n  return { model: 'gpt-6.2-sol', input: messages.map((m) => m.content).join('\\n') };\n}",
+      "example": "type Message = { role: 'user' | 'assistant'; content: string };\n\n// Responses shape: input takes the role/content items as they are.\nexport const toResponses = (messages: Message[], instructions: string) => ({\n  model: 'gpt-6.2-sol',\n  instructions,\n  input: messages,\n});\n\n// Chat Completions shape: the system text is the first message.\nexport const toChat = (messages: Message[], instructions: string) => ({\n  model: 'gpt-6.2-sol',\n  messages: [{ role: 'system' as const, content: instructions }, ...messages],\n});\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/responses.md#L1-L21",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/responses/responses.ts#L15725-L15730",
@@ -635,7 +663,7 @@
       "title": "Choose previous_response_id or replayable history for multi-turn state",
       "when": "Building a multi-turn conversation on the Responses API",
       "severity": "should",
-      "guidance": "previous_response_id lets the API reuse a stored response as context instead of resending history. Two rules apply: previous instructions are not carried forward, so resend them when they still apply, and previous_response_id cannot be combined with conversation. When you keep history yourself, preserve the complete ordered output items: filtering response.output down to assistant messages drops reasoning and tool-call items that later turns require. toResponseInputItems(response.output) from openai/lib/responses/ResponseInputItems normalizes replayable items in order. Set store: false when you must not retain response data server-side and plan to replay the full history instead.",
+      "guidance": "previous_response_id lets the API reuse a stored response as context instead of resending history. Two rules apply: previous instructions are not carried forward, so resend them when they still apply, and previous_response_id cannot be combined with conversation. When you keep history yourself, preserve the complete ordered output items: filtering response.output down to assistant messages drops reasoning and tool-call items that later turns require. toResponseInputItems(response.output) from openai/lib/responses/ResponseInputItems normalizes replayable items in order. Set store: false when you must not retain response data server-side and plan to replay the full history instead; reasoning items can then be replayed only with their encrypted_content, so add include: ['reasoning.encrypted_content'] when it is missing.",
       "avoid": "Filtering prior output down to text messages before the next turn",
       "prefer": "previous_response_id for simple continuation, or full ordered history via toResponseInputItems()",
       "checklist": [
@@ -649,7 +677,8 @@
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/responses.md#L23-L71",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/responses/responses.ts#L15742-L15748",
-        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/responses/responses.ts#L15852-L15858"
+        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/responses/responses.ts#L15852-L15858",
+        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/responses/responses.ts#L15667-L15671"
       ]
     },
     {
@@ -663,34 +692,35 @@
       "prefer": "background: true plus a stored response id and a retrieve/cancel API surface",
       "checklist": [
         "Pass background: true and store the returned response id",
-        "Poll client.responses.retrieve(id) until status is terminal",
+        "Poll client.responses.retrieve(id) while status is queued or in_progress, and accept only completed",
         "Cancel with client.responses.cancel(id) only for background responses",
         "Raise timeout or disable retries deliberately when streaming a background response"
       ],
-      "example": "const started = await client.responses.create({\n  model: 'gpt-6.2-sol',\n  input: 'Analyze the supplied requirements and propose an implementation.',\n  background: true,\n});\nawait saveJob(started.id);\n\nconst latest = await client.responses.retrieve(started.id);\nif (latest.status === 'completed') console.log(latest.output_text);",
+      "example": "let response = await client.responses.create({\n  model: 'gpt-6.2-sol',\n  input: 'Analyze the supplied requirements and propose an implementation.',\n  background: true,\n});\nawait saveJob(response.id);\n\nwhile (response.status === 'queued' || response.status === 'in_progress') {\n  await new Promise((resolve) => setTimeout(resolve, 2_000));\n  response = await client.responses.retrieve(response.id);\n}\nif (response.status !== 'completed') throw new Error(`Response ${response.id}: ${response.status}`);\nconsole.log(response.output_text);\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/responses.md#L72-L100",
       "sources": [
-        "https://platform.openai.com/docs/llms-full.txt#background-mode"
+        "https://developers.openai.com/api/docs/guides/background"
       ]
     },
     {
       "id": "OPENAI-BP-013",
       "topic": "responses-vs-chat",
-      "title": "Plan around the Assistants retirement note without assuming beta.threads is gone",
+      "title": "Move off client.beta.threads and client.beta.assistants: the Assistants API is shut down",
       "when": "Maintaining code that still uses client.beta.threads or client.beta.assistants",
-      "severity": "should",
-      "guidance": "The hosted Assistants API is retired as a product surface and the platform docs say those bindings were removed in SDK 1.0, but openai 7.79.0 still ships the namespaces: the Beta resource exposes realtime, agents, responses, chatkit, assistants and threads. Do not build new conversation features on beta.threads; express the same flow with client.responses.create({ model, input }) plus previous_response_id or your own history. If existing beta.threads code must stay, pin the exact openai version, isolate it behind one adapter module, and treat every SDK upgrade as a breaking change for that module.",
-      "avoid": "Starting new conversation features on client.beta.threads, or assuming the namespace is stable across upgrades",
-      "prefer": "client.responses.create() for conversation state; beta.threads only as pinned legacy code",
+      "severity": "must",
+      "guidance": "The Assistants API shut down on August 26, 2026. openai 7.79.0 still ships client.beta.assistants and client.beta.threads as deprecated bindings, so the code compiles and sends requests, but the hosted endpoints are no longer available. Rebuild the flow with client.responses.create({ model, input }) plus previous_response_id, client.conversations or your own history. Take old messages from your own storage, because threads can no longer be read through the API.",
+      "avoid": "Keeping client.beta.threads or client.beta.assistants calls because the types still exist",
+      "prefer": "client.responses.create() with previous_response_id, client.conversations or your own history",
       "checklist": [
-        "Move new conversation features to responses.create + previous_response_id",
-        "Pin the openai version while beta.threads usage remains",
-        "Keep beta.threads calls behind a single adapter module",
-        "Re-check the namespace on every openai upgrade"
+        "Replace every client.beta.threads and client.beta.assistants call",
+        "Keep conversation state with previous_response_id, client.conversations or your own history",
+        "Import old messages from your own storage, not from the API",
+        "Do not pin an older openai version to keep the calls: the endpoints are gone, not the bindings"
       ],
-      "example": "// Legacy (pinned) call site\nconst run = await client.beta.threads.runs.create(threadId, { assistant_id });\n\n// Preferred replacement for new code\nconst response = await client.responses.create({\n  model: 'gpt-6.2-sol',\n  previous_response_id: lastResponseId,\n  input: 'Continue the conversation.',\n});",
-      "source": "https://platform.openai.com/docs/llms-full.txt#the-assistants-api-is-retired-these-bindings-were-removed-in-sdk-1.0",
+      "example": "// Before, no longer available: client.beta.threads.runs.create(threadId, { assistant_id })\nconst response = await client.responses.create({\n  model: 'gpt-6.2-sol',\n  instructions: 'You are a support assistant.',\n  previous_response_id: lastResponseId,\n  input: 'Continue the conversation.',\n});\n",
+      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/beta/threads/threads.ts#L91-L98",
       "sources": [
+        "https://developers.openai.com/api/docs/assistants/migration",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/beta/beta.ts#L445-L451",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/responses.md#L23-L45"
       ]
@@ -736,8 +766,8 @@
       "topic": "streaming-and-abort",
       "title": "Cancel through AbortSignal and treat APIUserAbortError as a normal outcome",
       "when": "Supporting client disconnects, timeouts or user cancellation on streaming calls",
-      "severity": "must",
-      "guidance": "Pass an AbortSignal as the per-request signal option; it also cancels while the response body is being read. On abort the iterator can end without a terminal event, so only swallow the error when error instanceof OpenAI.APIUserAbortError && controller.signal.aborted and rethrow everything else. Use stream.abort() on the helper, stream.controller.abort() on a raw stream, or simply break out of for await. Aborting only closes the connection - it does not confirm the server stopped generating, so for a background: true response call await client.responses.cancel(responseId).",
+      "severity": "should",
+      "guidance": "Pass an AbortSignal as the per-request signal option; it also cancels while the response body is being read. On abort a raw stream iterator can end normally without a terminal event, while the responses.stream() helper throws APIUserAbortError. Check for response.completed before you use the text, and only swallow the error when error instanceof OpenAI.APIUserAbortError && controller.signal.aborted and rethrow everything else. Use stream.abort() on the helper, stream.controller.abort() on a raw stream, or simply break out of for await. Aborting only closes the connection - it does not confirm the server stopped generating, so for a background: true response call await client.responses.cancel(responseId).",
       "avoid": "Swallowing every streaming error as a cancel, or assuming abort stopped server-side work",
       "prefer": "AbortSignal passed as signal, with an APIUserAbortError guard and explicit cancel for background jobs",
       "checklist": [
@@ -746,7 +776,7 @@
         "Rethrow anything that is not OpenAI.APIUserAbortError with signal.aborted",
         "Call client.responses.cancel(id) to stop a background response"
       ],
-      "example": "const controller = new AbortController();\nconst timer = setTimeout(() => controller.abort('timeout'), 30_000);\n\ntry {\n  const stream = client.responses.stream(\n    { model: 'gpt-6.2-sol', input: 'Describe cooperative cancellation.' },\n    { signal: controller.signal, maxRetries: 0 },\n  );\n  for await (const event of stream) {\n    if (event.type === 'response.output_text.delta') process.stdout.write(event.delta);\n  }\n} catch (error) {\n  if (!(error instanceof OpenAI.APIUserAbortError && controller.signal.aborted)) throw error;\n} finally {\n  clearTimeout(timer);\n}",
+      "example": "const controller = new AbortController();\nconst timer = setTimeout(() => controller.abort('timeout'), 30_000);\n\ntry {\n  const stream = client.responses.stream(\n    { model: 'gpt-6.2-sol', input: 'Describe cooperative cancellation.' },\n    { signal: controller.signal, maxRetries: 0 },\n  );\n  let completed = false;\n  for await (const event of stream) {\n    if (event.type === 'response.output_text.delta') process.stdout.write(event.delta);\n    if (event.type === 'response.completed') completed = true;\n  }\n  if (!completed) throw new Error('The stream ended without a successful response.');\n} catch (error) {\n  if (!(error instanceof OpenAI.APIUserAbortError && controller.signal.aborted)) throw error;\n  console.warn('stopped:', controller.signal.reason);\n} finally {\n  clearTimeout(timer);\n}\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/streaming.md#L96-L147",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L504-L508"
@@ -762,12 +792,13 @@
       "avoid": "Buffering the whole stream before responding, or omitting request.signal so upstream calls leak after disconnect",
       "prefer": "A server route that pipes stream.toReadableStream() and forwards request.signal",
       "checklist": [
+        "Check the caller's sign-in, validate the input and rate-limit each user before the call",
         "Call the API on the server and never expose the key to the browser",
         "Pass { signal: request.signal, maxRetries: 0 }",
         "Return the stream via stream.toReadableStream() with the right content type",
         "Use ResponseStream.fromReadableStream() only with newline-separated JSON"
       ],
-      "example": "export async function POST(request: Request) {\n  const { input } = await request.json();\n  const stream = await client.responses.create(\n    { model: 'gpt-6.2-sol', input, stream: true },\n    { signal: request.signal, maxRetries: 0 },\n  );\n\n  return new Response(stream.toReadableStream(), {\n    headers: { 'Content-Type': 'application/x-ndjson' },\n  });\n}",
+      "example": "import { getSession } from '@/lib/session'; // your own sign-in check\n\nexport async function POST(request: Request) {\n  if (!(await getSession(request))) return new Response('Unauthorized', { status: 401 });\n\n  const { input } = (await request.json()) as { input?: unknown };\n  if (typeof input !== 'string' || input.length > 4_000) {\n    return new Response('Invalid input', { status: 400 });\n  }\n\n  const stream = await client.responses.create(\n    { model: 'gpt-6.2-sol', input, max_output_tokens: 1_000, stream: true },\n    { signal: request.signal, maxRetries: 0 },\n  );\n\n  return new Response(stream.toReadableStream(), {\n    headers: { 'Content-Type': 'application/x-ndjson' },\n  });\n}\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/streaming.md#L240-L263"
     },
     {
@@ -775,15 +806,16 @@
       "topic": "structured-outputs-and-tools",
       "title": "Parse Responses output with client.responses.parse() and zodTextFormat()",
       "when": "Needing typed JSON from a model on the Responses API",
-      "severity": "must",
-      "guidance": "Call client.responses.parse({ model, input, text: { format: zodTextFormat(Schema, 'name') } }) and read response.output_parsed. zodTextFormat converts the Zod schema into the strict JSON Schema sent to the API and validates the reply, so text.format must be a helper-built format rather than a hand-written object. output_parsed contains the first successfully parsed text output, or null when there is no parsed output (an incomplete response, or a phase other than final_answer such as commentary). Import z from the matching Zod entry point: the helpers support zod/v3, zod/v4 and zod/v4-mini.",
+      "severity": "should",
+      "guidance": "Call client.responses.parse({ model, input, text: { format: zodTextFormat(Schema, 'name') } }) and read response.output_parsed. zodTextFormat converts the Zod schema into the strict JSON Schema sent to the API and validates the reply: a completed answer that does not match throws ZodError, or SyntaxError for broken JSON. A hand-written json_schema format is accepted too, but it is only parsed, not validated, and typed as unknown. output_parsed contains the first successfully parsed text output, or null when there is no parsed output (a refusal, an incomplete response, or a phase other than final_answer such as commentary). Import z from the matching Zod entry point: the helpers support zod/v3, zod/v4 and zod/v4-mini.",
       "avoid": "Passing a raw { type: 'json_schema' } format to responses.parse() and expecting typed output",
       "prefer": "text: { format: zodTextFormat(Schema, 'name') } and a null check on output_parsed",
       "checklist": [
         "Import zodTextFormat from openai/helpers/zod",
         "Pass text: { format: zodTextFormat(Schema, 'name') }",
         "Handle output_parsed === null before touching fields",
-        "Check status / incomplete_details when output_parsed is null"
+        "Check status / incomplete_details when output_parsed is null",
+        "Catch the validation error when a completed answer does not match the schema"
       ],
       "example": "import { zodTextFormat } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst MathResponse = z.object({ final_answer: z.string() });\nconst response = await client.responses.parse({\n  model: 'gpt-6.2-sol',\n  input: 'Solve 8x + 31 = 2.',\n  text: { format: zodTextFormat(MathResponse, 'math_response') },\n});\nif (response.output_parsed) console.log(response.output_parsed.final_answer);",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L7-L53",
@@ -797,17 +829,18 @@
       "topic": "structured-outputs-and-tools",
       "title": "Parse Chat Completions output with client.chat.completions.parse() and zodResponseFormat()",
       "when": "Adding structured output to an existing Chat Completions integration",
-      "severity": "must",
-      "guidance": "Existing Chat Completions code should use client.chat.completions.parse({ model, messages, response_format: zodResponseFormat(Schema, 'name') }); zodResponseFormat hard-codes strict: true in the generated JSON Schema and the parse() helper validates the response into typed objects. Only function and custom tools are supported by chat.completions.parse(), and every function tool must be marked strict: true - other tool types throw before the request is sent. For new code, prefer responses.parse() with zodTextFormat().",
+      "severity": "should",
+      "guidance": "Existing Chat Completions code should use client.chat.completions.parse({ model, messages, response_format: zodResponseFormat(Schema, 'name') }); zodResponseFormat hard-codes strict: true in the generated JSON Schema and the parse() helper validates the response into typed objects. Only function and custom tools are supported by chat.completions.parse(), and every function tool must be marked strict: true - other tool types throw before the request is sent. A cut-off or filtered answer throws LengthFinishReasonError or ContentFilterFinishReasonError, a mismatch throws ZodError, and message.parsed is null for a refusal. For new code, prefer responses.parse() with zodTextFormat().",
       "avoid": "response_format: zodResponseFormat(...) on a plain chat.completions.create() call and then hand-parsing the JSON",
       "prefer": "client.chat.completions.parse() with zodResponseFormat and strict: true function tools",
       "checklist": [
         "Import zodResponseFormat from openai/helpers/zod",
         "Use client.chat.completions.parse(), not create(), when you want validated output",
         "Give every function tool strict: true (or use zodFunction())",
-        "Avoid non-function/non-custom tool types in parse() calls"
+        "Avoid non-function/non-custom tool types in parse() calls",
+        "Handle message.parsed === null and message.refusal"
       ],
-      "example": "import { zodResponseFormat } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst Answer = z.object({ answer: z.string() });\nconst completion = await client.chat.completions.parse({\n  model: 'gpt-6.2-sol',\n  messages: [{ role: 'user', content: 'What is 2 + 2?' }],\n  response_format: zodResponseFormat(Answer, 'answer'),\n});\nconsole.log(completion.choices[0].message.parsed);",
+      "example": "import { zodResponseFormat } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst Answer = z.object({ answer: z.string() });\nconst completion = await client.chat.completions.parse({\n  model: 'gpt-6.2-sol',\n  messages: [{ role: 'user', content: 'What is 2 + 2?' }],\n  response_format: zodResponseFormat(Answer, 'answer'),\n});\nconst message = completion.choices[0]?.message;\nif (!message?.parsed) throw new Error(message?.refusal ?? 'No parsed answer');\nconsole.log(message.parsed.answer);\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L267-L291",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L83-L110",
@@ -820,7 +853,7 @@
       "title": "Design strict schemas: every property required, no bare .optional()",
       "when": "Writing Zod or JSON Schema definitions for Structured Outputs",
       "severity": "must",
-      "guidance": "Structured Outputs supports a subset of JSON Schema. The root must describe an object (no root-level unions), and object properties must be required, so a value that may be absent is a required nullable field such as z.string().nullable() instead of z.string().optional(). Passing an .optional() field to zodResponseFormat/zodTextFormat throws: Zod field at ... uses .optional() without .nullable() which is not supported by the API. Keep additionalProperties: false and list every property in required when you hand-write a schema, put model-visible descriptions in .describe(), and keep large integers as decimal strings because JSON numbers lose precision before validation.",
+      "guidance": "Structured Outputs supports a subset of JSON Schema. The root must describe an object (no root-level unions), and object properties must be required, so a value that may be absent is a required nullable field such as z.string().nullable() instead of z.string().optional(). Passing an .optional() field to zodResponseFormat/zodTextFormat throws an error that says: uses `.optional()` without `.nullable()` which is not supported by the API. Keep additionalProperties: false and list every property in required when you hand-write a schema, put model-visible descriptions in .describe(), and keep large integers as decimal strings because JSON numbers lose precision before validation.",
       "avoid": "z.string().optional() in a schema passed to a parse helper, or hand-written schemas without required/additionalProperties: false",
       "prefer": "Required nullable fields (.nullable()) plus .describe() and additionalProperties: false",
       "checklist": [
@@ -833,6 +866,7 @@
       "example": "import { z } from 'zod/v4';\n\nconst Order = z.object({\n  id: z.string(),\n  coupon: z.string().nullable(),\n  amount: z.string().regex(/^-?(?:0|[1-9][0-9]*)$/u).describe('Total in minor units as a decimal string'),\n});",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L230-L265",
       "sources": [
+        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/lib/transform.ts#L752-L761",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/_vendor/zod-to-json-schema/parsers/object.ts#L52-L61",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L385-L412"
       ]
@@ -852,8 +886,8 @@
         "Append function_call_output items keyed by call_id before the next request",
         "Skip execution when parsed_arguments is missing or invalid"
       ],
-      "example": "const response = await client.responses.parse({\n  model: 'gpt-6.2-sol',\n  input: 'What is the weather in Paris in Celsius?',\n  tools: [zodResponsesFunction({ name: 'get_weather', description: 'Look up weather.', parameters: GetWeather })],\n});\n\nfor (const item of response.output) {\n  if (item.type === 'function_call') {\n    pending.push({ call_id: item.call_id, args: item.parsed_arguments as { city: string; unit: 'c' | 'f' } });\n  }\n}",
-      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/tools.md#L7-L38",
+      "example": "import OpenAI from 'openai';\nimport { zodResponsesFunction } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst client = new OpenAI();\nconst GetWeather = z.object({ city: z.string(), unit: z.enum(['c', 'f']) });\nconst getWeather = async ({ city, unit }: z.infer<typeof GetWeather>) => ({ city, unit, temperature: 18 });\nconst request = {\n  model: 'gpt-6.2-sol',\n  tools: [zodResponsesFunction({ name: 'get_weather', description: 'Look up weather.', parameters: GetWeather })],\n};\n\nlet response = await client.responses.parse({ ...request, input: 'What is the weather in Paris in Celsius?' });\nwhile (true) {\n  if (response.status !== 'completed') throw new Error(`Response ${response.id}: ${response.status}`);\n  const calls = response.output.filter((item) => item.type === 'function_call');\n  if (calls.length === 0) break;\n\n  const input = await Promise.all(\n    calls.map(async (call) => ({\n      type: 'function_call_output' as const,\n      call_id: call.call_id,\n      output: JSON.stringify(await getWeather(GetWeather.parse(call.parsed_arguments))),\n    })),\n  );\n  response = await client.responses.parse({ ...request, previous_response_id: response.id, input });\n}\nconsole.log(response.output_text);\n",
+      "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/tools.md#L7-L95",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/tools.md#L97-L146",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L83-L138"
@@ -874,7 +908,7 @@
         "Remember { type: 'text' } leaves output_parsed null",
         "Use synchronous Standard Schema validators or pass an explicit schema"
       ],
-      "example": "import { zodTextFormat } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst Summary = z.object({ title: z.string(), bullets: z.array(z.string()) });\nconst format = zodTextFormat(Summary, 'summary');\n\nawait client.responses.parse({ model: 'gpt-6.2-sol', input: 'Summarize this thread.', text: { format } });\nawait client.responses.parse({ model: 'gpt-6.2-sol', input: 'Now shorten it.', text: { format } });",
+      "example": "import { zodTextFormat } from 'openai/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst Summary = z.object({ title: z.string(), bullets: z.array(z.string()) });\nconst format = zodTextFormat(Summary, 'summary');\n\nconst first = await client.responses.parse({ model: 'gpt-6.2-sol', input: 'Summarize this thread: ...', text: { format } });\nconst second = await client.responses.parse({\n  model: 'gpt-6.2-sol',\n  previous_response_id: first.id,\n  input: 'Now shorten it.',\n  text: { format },\n});\nconsole.log(second.output_parsed?.title);\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L55-L82",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/structured-outputs.md#L139-L175",
@@ -896,7 +930,7 @@
         "Use only non-negative integers for maxRetries",
         "Make your own handlers idempotent before raising retries"
       ],
-      "example": "const client = new OpenAI({ maxRetries: 2 });\n\nawait client.responses.create(\n  { model: 'gpt-6.2-sol', input: 'hi', stream: true },\n  { maxRetries: 0 },\n);",
+      "example": "const client = new OpenAI({ maxRetries: 2 });\n\nconst stream = await client.responses.create(\n  { model: 'gpt-6.2-sol', input: 'hi', stream: true },\n  { maxRetries: 0 },\n);\nfor await (const event of stream) {\n  if (event.type === 'response.output_text.delta') process.stdout.write(event.delta);\n}\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L438-L456",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/configuration.md#L76-L91",
@@ -909,14 +943,14 @@
       "title": "Set timeouts per operation and expect APIConnectionTimeoutError",
       "when": "Configuring timeouts for interactive versus batch-like calls",
       "severity": "should",
-      "guidance": "Requests time out after 10 minutes by default. Set timeout on the client for a shared default and pass a per-request timeout in milliseconds for calls with different budgets. A per-request timeout must be a non-negative integer: a fraction throws OpenAIError('timeout must be an integer') and a negative value throws 'timeout must be a positive integer' before any network work happens. On timeout an APIConnectionTimeoutError is thrown, and timed-out requests are retried unless retries are disabled.",
+      "guidance": "Requests time out after 10 minutes by default. Set timeout on the client for a shared default and pass a per-request timeout in milliseconds for calls with different budgets. A per-request timeout must be a non-negative integer: a fraction throws OpenAIError('timeout must be an integer') and a negative value throws 'timeout must be a positive integer' before any network work happens. An explicit undefined throws as well, and 0 times out at once instead of switching the timeout off. The client-level timeout is not checked. On timeout an APIConnectionTimeoutError is thrown, and timed-out requests are retried unless retries are disabled.",
       "avoid": "Fractional or negative timeout values, or one global timeout for both interactive and background work",
       "prefer": "An explicit integer per-request timeout plus maxRetries: 0 for long streaming calls",
       "checklist": [
         "Choose a client default timeout that matches your p99 latency",
         "Override per request for slow or background operations",
-        "Pass integers only (for example 30_000), never 1.5 or -1",
-        "Catch APIConnectionTimeoutError separately from APIError status codes"
+        "Pass integers only (for example 30_000), never 1.5 or -1, and leave the key out instead of passing undefined",
+        "Check APIConnectionTimeoutError before the general APIError branch: it is a subclass without a status"
       ],
       "example": "const client = new OpenAI({ timeout: 20 * 1000 });\n\nawait client.responses.create(\n  { model: 'gpt-6.2-sol', input: 'How can I list all files in a directory?' },\n  { timeout: 5 * 1000 },\n);",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L483-L502",
@@ -949,19 +983,20 @@
       "title": "Let the SDK handle 429s and Retry-After hints instead of re-implementing backoff",
       "when": "Adding resilience around OpenAI rate limits and service-tier traffic",
       "severity": "should",
-      "guidance": "The SDK already retries 429 responses and honours retry-after-ms / retry-after hints with jittered backoff, and reports the plan through onRetry. Build queueing on top of that rather than a second backoff layer: catch OpenAI.RateLimitError only after the SDK's retries are exhausted, respect the delay it computed, and reduce concurrency when you see sustained 429s. Flex or background processing moves traffic off the default tier and reduces contention, but it does not remove the need to handle 429 and 5xx responses.",
+      "guidance": "The SDK already retries 429 responses and waits for retry-after-ms / retry-after hints of up to 60 seconds (jittered backoff otherwise), and reports the plan through onRetry. Build queueing on top of that rather than a second backoff layer: catch OpenAI.RateLimitError only after the SDK's retries are exhausted, respect the delay it computed, and reduce concurrency when you see sustained 429s. Work that can wait fits the Batch API or background mode with background_options.completion_window '2h' or '8h', which have their own rate limit; 429 and 5xx responses still need handling. Flex processing is being retired and is not available on newer models.",
       "avoid": "Wrapping every call in your own exponential backoff loop while the SDK retries underneath",
       "prefer": "maxRetries tuned per endpoint, RateLimitError handled once, and concurrency limits on your side",
       "checklist": [
         "Handle OpenAI.RateLimitError once, after SDK retries are exhausted",
         "Read serverDelayMs/plannedDelayMs from onRetry to shape your own queueing",
         "Cap concurrency instead of increasing retries",
-        "Use flex/background tiers for non-interactive workloads"
+        "Use the Batch API or a background completion window for non-interactive workloads"
       ],
-      "example": "try {\n  await queue.run(() => client.responses.create({ model: 'gpt-6.2-sol', input }));\n} catch (err) {\n  if (err instanceof OpenAI.RateLimitError) {\n    await queue.drain();\n  } else {\n    throw err;\n  }\n}",
+      "example": "export async function ask(input: string) {\n  try {\n    return await queue.run(() => client.responses.create({ model: 'gpt-6.2-sol', input }));\n  } catch (err) {\n    // The SDK retries are used up: slow the queue down and let the caller see the failure.\n    if (err instanceof OpenAI.RateLimitError) queue.pause();\n    throw err;\n  }\n}\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L438-L456",
       "sources": [
-        "https://platform.openai.com/docs/llms-full.txt#flex-processing",
+        "https://developers.openai.com/api/docs/guides/background",
+        "https://developers.openai.com/api/docs/guides/flex-processing",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L459-L481"
       ]
     },
@@ -971,14 +1006,14 @@
       "title": "Match the upload helper and purpose to the workflow",
       "when": "Uploading files with client.files.create()",
       "severity": "must",
-      "guidance": "Every upload takes file plus purpose, and purpose must match the intended workflow: fine-tune, batch, assistants, vision, user_data or evals. Node.js fs.ReadStream, web File, fetch Response and the toFile()/toStreamingFile() helpers are all accepted Uploadable values, but a path string is not - the SDK never reads a path for you. Use toFile() when the bytes are already in memory, and toStreamingFile(stream, name) when you want to avoid buffering; the name is required and must be non-empty. Literal null is rejected for a multipart field (Received null for \"file\"; to pass null in FormData, you must use the string 'null').",
+      "guidance": "Every upload takes file plus purpose, and purpose must match the intended workflow: fine-tune, batch, assistants, vision, user_data or evals. Node.js fs.ReadStream, web File, fetch Response and the toFile()/toStreamingFile() helpers are all accepted Uploadable values, but a path string or a raw Buffer is not: the SDK sends it as plain form fields without an error. Use toFile() when the bytes are already in memory, and toStreamingFile(stream, name) when you want to avoid buffering; the name is required and must be non-empty. Literal null is rejected for a multipart field (Received null for \"file\"; to pass null in FormData, you must use the string 'null').",
       "avoid": "Passing a file path string, a literal null, or an empty name to toStreamingFile()",
       "prefer": "fs.createReadStream()/File/toFile()/toStreamingFile() with an explicit, valid purpose",
       "checklist": [
         "Pass an Uploadable (stream, File, Response, toFile, toStreamingFile)",
         "Use the purpose that matches the downstream workflow",
         "Use toStreamingFile(stream, 'name.jsonl') for large payloads",
-        "Omit a field with undefined rather than null"
+        "Check that the file exists before the call: null throws, undefined sends the request without a file"
       ],
       "example": "import { createReadStream } from 'node:fs';\n\nconst file = await client.files.create({\n  file: createReadStream('training.jsonl'),\n  purpose: 'fine-tune',\n});\nconsole.log(file.id);",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/uploads.md#L7-L30",
@@ -993,7 +1028,7 @@
       "title": "Wait for file processing explicitly before using an uploaded file",
       "when": "Using uploaded files for vector stores, batches or fine-tuning",
       "severity": "should",
-      "guidance": "Some uploads need server-side processing before they can be used. Poll client.files.waitForProcessing(fileId, { pollInterval, maxWait }) instead of sleeping for a fixed interval: the default poll interval is five seconds, the default maximum wait is 30 minutes, and the helper returns for terminal processed, error or deleted states. Always check the returned status - the helper does not throw for error or deleted - and persist the file id so a restart can resume polling instead of re-uploading.",
+      "guidance": "Some uploads need server-side processing before they can be used. Poll client.files.waitForProcessing(fileId, { pollInterval, maxWait }) instead of sleeping for a fixed interval: the default poll interval is five seconds, the default maximum wait is 30 minutes, and the helper returns for terminal processed, error or deleted states. Always check the returned status - the helper does not throw for error or deleted, only APIConnectionTimeoutError when maxWait is over - and persist the file id so a restart can resume polling instead of re-uploading.",
       "avoid": "A fixed setTimeout before using a file, or assuming status is 'processed' after the helper returns",
       "prefer": "files.waitForProcessing() with an explicit pollInterval/maxWait budget and a status check",
       "checklist": [
@@ -1011,7 +1046,7 @@
       "title": "Build Batch API jobs with completion_window '24h', a supported endpoint and stable custom_id",
       "when": "Submitting asynchronous batch jobs with client.batches.create()",
       "severity": "must",
-      "guidance": "A batch create call takes input_file_id, endpoint and completion_window. completion_window currently accepts only '24h', and endpoint must be one of the supported paths: /v1/responses, /v1/chat/completions, /v1/embeddings, /v1/completions, /v1/moderations, /v1/images/generations, /v1/images/edits or /v1/videos. Each line of the JSONL input file carries its own custom_id, method, url and body; keep custom_id stable and unique per line so you can join results back to your rows. Upload the JSONL with purpose 'batch' first, then poll the batch status until it reaches a terminal state.",
+      "guidance": "A batch create call takes input_file_id, endpoint and completion_window. completion_window currently accepts only '24h', and endpoint must be one of the supported paths: /v1/responses, /v1/chat/completions, /v1/embeddings, /v1/completions, /v1/moderations, /v1/images/generations, /v1/images/edits or /v1/videos. Each line of the JSONL input file carries its own custom_id, method, url and body; keep custom_id stable and unique per line so you can join results back to your rows. Upload the JSONL with purpose 'batch' first, then poll the batch status until it reaches a terminal state: completed, failed, expired or cancelled. A completed or expired batch can still contain failed lines, so read error_file_id as well as output_file_id.",
       "avoid": "Using a completion_window other than '24h', an unsupported endpoint, or generated custom_id values you cannot map back",
       "prefer": "purpose 'batch' upload, endpoint '/v1/responses', completion_window '24h', stable custom_id per row",
       "checklist": [
@@ -1019,14 +1054,14 @@
         "Set completion_window: '24h' (the only supported value)",
         "Choose a supported endpoint such as '/v1/responses'",
         "Give every JSONL line a unique, stable custom_id",
-        "Poll batches.retrieve() until a terminal status"
+        "Poll batches.retrieve() until a terminal status, then read output_file_id and error_file_id"
       ],
       "example": "const batch = await client.batches.create({\n  input_file_id: file.id,\n  endpoint: '/v1/responses',\n  completion_window: '24h',\n  metadata: { job: 'nightly-summaries' },\n});\nconsole.log(batch.id, batch.status);",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/batches.ts#L326-L352",
       "sources": [
+        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/batches.ts#L122-L153",
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/docs/uploads.md#L7-L30",
-        "https://platform.openai.com/docs/llms-full.txt#batch-api",
-        "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/README.md#L533-L556"
+        "https://developers.openai.com/api/docs/guides/batch"
       ]
     },
     {
@@ -1035,7 +1070,7 @@
       "title": "Verify webhooks with unwrap(), the raw body and an awaited call",
       "when": "Receiving OpenAI webhook deliveries in an HTTP handler",
       "severity": "must",
-      "guidance": "Read the request body as text and pass it unchanged to await client.webhooks.unwrap(body, request.headers): parsing and reserializing JSON can change the bytes that were signed. unwrap() verifies the signature and returns the typed event; verifySignature() verifies only and leaves parsing to you. Both are async - an un-awaited call lets later code trust the event before verification finishes and prevents the surrounding try/catch from catching verification failures. Configure the secret once with webhookSecret or the OPENAI_WEBHOOK_SECRET environment variable, and return 400 on InvalidWebhookSignatureError.",
+      "guidance": "Read the request body as text and pass it unchanged to await client.webhooks.unwrap(body, request.headers): parsing and reserializing JSON can change the bytes that were signed. unwrap() verifies the signature and returns the typed event; verifySignature() verifies only and leaves parsing to you. Both are async - an un-awaited call lets later code trust the event before verification finishes and prevents the surrounding try/catch from catching verification failures. Configure the secret once with webhookSecret or the OPENAI_WEBHOOK_SECRET environment variable, and return 400 on InvalidWebhookSignatureError. A missing webhook header or a missing secret throws a plain Error instead.",
       "avoid": "Passing req.body after a JSON parser, or calling unwrap()/verifySignature() without await",
       "prefer": "await client.webhooks.unwrap(await request.text(), request.headers) inside try/catch, 400 on invalid signature",
       "checklist": [
@@ -1075,12 +1110,12 @@
       "title": "Treat params and request options as separate arguments on every resource call",
       "when": "Calling list/retrieve/delete helpers or porting v4-era option objects",
       "severity": "must",
-      "guidance": "Resource methods take the request payload (or query object) first and the request options second: client.files.list({ limit: 20 }, { headers: { ... } }). When a method has no required params you must still pass an empty object, null or undefined before options, for example client.files.list({}, { headers }). The SDK accepts an options-only object for a documented set of list/retrieve helpers, but it throws TypeError: Query parameters and request options must be passed as separate arguments whenever one object mixes a declared query field (after, limit, order, purpose, stream, starting_after, include) with a request-option key such as headers.",
+      "guidance": "Resource methods take the request payload (or query object) first and the request options second: client.files.list({ limit: 20 }, { headers: { ... } }). The list and retrieve helpers of the migration guide also accept an options-only object, client.files.list({ headers }), as well as client.files.list({}, { headers }). client.models.list() has no query object: it takes the options first and ignores a second argument. The SDK throws TypeError: Query parameters and request options must be passed as separate arguments whenever one object mixes a declared query field (after, limit, order, purpose, stream, starting_after, include) with a request-option key such as headers, timeout, maxRetries or signal. In a request body such keys are sent to the API as data.",
       "avoid": "client.files.list({ limit: 2, headers }) - mixing query fields and request options in one object",
       "prefer": "client.files.list({ limit: 2 }, { headers })",
       "checklist": [
         "Pass the payload/query object first and request options second",
-        "Pass {} (or null/undefined) when you only need options",
+        "When you only need options, pass { headers } alone or {} first; for models.list() pass the options first",
         "Never put headers, timeout, maxRetries or signal inside the query object",
         "Re-check list/retrieve helpers after any SDK upgrade"
       ],
@@ -1097,8 +1132,8 @@
       "title": "Replace removed v4/v5 surface: beta.chat, runFunctions, httpAgent, openai/src",
       "when": "Upgrading an older integration to openai 7",
       "severity": "must",
-      "guidance": "Several namespaces were removed, and silently ignored options are the most common upgrade bug. client.beta.chat.* moved to client.chat.completions.*; client.chat.completions.runFunctions() became runTools(); the httpAgent client option was removed in favour of fetchOptions, and because ClientOptions no longer reads it, passing httpAgent is silently ignored rather than failing; imports from openai/src/* must become openai/*; and openai/uploads lost helpers such as fileFromPath, isUploadable and createForm (Uploadable and toFile remain). Root-level resource classes (const { Completions } = require('openai')) also have to be imported from openai/resources/*.",
-      "avoid": "Leaving httpAgent or beta.chat imports in code that builds successfully but no longer behaves as before",
+      "guidance": "Several namespaces were removed. client.beta.chat.* moved to client.chat.completions.* and client.chat.completions.runFunctions() became runTools(); the old calls throw a TypeError. The httpAgent client option was removed in favour of fetchOptions, and because ClientOptions no longer reads it, passing httpAgent is silently ignored rather than failing; imports from openai/src/* must become openai/*; and openai/uploads lost helpers such as fileFromPath, isUploadable and createForm (Uploadable and toFile remain). Resource classes are not named ES module exports of openai: use OpenAI.Completions or import from openai/resources/*.",
+      "avoid": "Leaving httpAgent in code that still runs but no longer uses the proxy, or beta.chat and runFunctions calls behind a cast",
       "prefer": "chat.completions.runTools(), fetchOptions for transport, openai/* imports, native streams instead of fileFromPath",
       "checklist": [
         "Search for beta.chat and runFunctions and migrate to chat.completions.*/runTools",
@@ -1106,7 +1141,7 @@
         "Replace fileFromPath with fs.createReadStream()",
         "Rewrite openai/src/* imports as openai/*"
       ],
-      "example": "import OpenAI from 'openai';\nimport { fetch, ProxyAgent } from 'undici';\n\nconst client = new OpenAI({\n  fetch,\n  fetchOptions: { dispatcher: new ProxyAgent('http://localhost:8888') },\n});",
+      "example": "import OpenAI from 'openai';\nimport { install, ProxyAgent } from 'undici'; // undici 7.11 or later\n\n// Makes undici's fetch and FormData global, so that the dispatcher and file uploads work together.\ninstall();\nconst client = new OpenAI({\n  fetchOptions: { dispatcher: new ProxyAgent('http://localhost:8888') },\n});\n",
       "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L247-L279",
       "sources": [
         "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L452-L481",
@@ -1117,10 +1152,10 @@
     {
       "id": "OPENAI-BP-034",
       "topic": "v7-migration",
-      "title": "Fix Zod optionality and helper naming when moving to openai 7",
+      "title": "Fix Zod optionality and runner event names when moving to openai 7",
       "when": "Upgrading structured-output code written against an older SDK",
       "severity": "must",
-      "guidance": "The Zod helpers now throw instead of warning when a schema uses .optional() without .nullable(), because optional fields are not supported by the API: replace optional_property: z.string().optional() with z.string().optional().nullable(). Two related renames bite during upgrades: zodFunction()/zodResponsesFunction() are the current helper names, and the ChatCompletionRunner events changed to functionToolCall, functionToolCallResult, finalFunctionToolCall and finalFunctionToolCallResult, with matching runner.finalFunctionToolCall()/finalFunctionToolCallResult() methods.",
+      "guidance": "The Zod helpers now throw instead of warning when a schema uses .optional() without .nullable(), because optional fields are not supported by the API: replace z.string().optional() with z.string().nullable() or z.string().optional().nullable(). The ChatCompletionRunner events also changed to functionToolCall, functionToolCallResult, finalFunctionToolCall and finalFunctionToolCallResult, with matching runner.finalFunctionToolCall()/finalFunctionToolCallResult() methods.",
       "avoid": "Relying on the old console warning for .optional(), or listening for the removed functionCall runner events",
       "prefer": "Required nullable fields plus the functionToolCall* event and method names",
       "checklist": [
@@ -1147,7 +1182,7 @@
       "prefer": "for await over PagePromise, or hasNextPage()/getNextPage(); withResponse() for headers and ids",
       "checklist": [
         "Use for await for full iteration and break on hasNextPage() === false when paging manually",
-        "Read headers via response.headers.get('x-request-id') or data._request_id",
+        "Read the request id from request_id of withResponse(); _request_id exists on single objects, not on list pages",
         "Use asResponse() when you need the unread body, withResponse() when you need parsed data",
         "Drop node-fetch types from your own wrappers"
       ],

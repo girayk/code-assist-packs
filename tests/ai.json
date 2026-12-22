@@ -1,0 +1,192 @@
+[
+  {
+    "rule": "AI-SDK-002",
+    "blocks": true,
+    "name": "image route",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_generateImage } from \"ai\";",
+        "export async function POST(req: Request) { const { prompt } = await req.json(); const { image } = await experimental_generateImage({ model: \"openai/gpt-image-1\", prompt }); return Response.json({ image: image.base64 }); }"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-002",
+    "blocks": true,
+    "name": "aliased import in a class",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_generateImage as generateImage } from \"ai\";",
+        "export class Images { async make(prompt: string) { return generateImage({ model: \"openai/gpt-image-1\", prompt }); } }"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-002",
+    "blocks": false,
+    "name": "generateImage imported under the old name",
+    "files": {
+      "src/a.ts": [
+        "import { generateImage as experimental_generateImage } from \"ai\";",
+        "export const draw = (prompt: string) => experimental_generateImage({ model: \"openai/gpt-image-1\", prompt });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-002",
+    "blocks": false,
+    "name": "feature check",
+    "files": {
+      "src/a.ts": [
+        "import * as ai from \"ai\";",
+        "export const draw = (prompt: string) => \"experimental_generateImage\" in ai ? (ai as any).experimental_generateImage({ prompt }) : ai.generateImage({ model: \"openai/gpt-image-1\", prompt });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-002",
+    "blocks": false,
+    "name": "own function with the old name",
+    "files": {
+      "src/a.ts": [
+        "function experimental_generateImage(o: { prompt: string }) { return o.prompt; }",
+        "export const draw = (prompt: string) => experimental_generateImage({ prompt });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-003",
+    "blocks": true,
+    "name": "provider module",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_customProvider, gateway } from \"ai\";",
+        "export const provider = experimental_customProvider({ languageModels: { fast: gateway(\"openai/gpt-5-mini\") } });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-003",
+    "blocks": true,
+    "name": "aliased import",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_customProvider as customProvider, gateway } from \"ai\";",
+        "export const provider = customProvider({ languageModels: { fast: gateway(\"openai/gpt-5-mini\") } });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-003",
+    "blocks": false,
+    "name": "customProvider",
+    "files": {
+      "src/a.ts": [
+        "import { customProvider, gateway } from \"ai\";",
+        "export const provider = customProvider({ languageModels: { fast: gateway(\"openai/gpt-5-mini\") } });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-003",
+    "blocks": false,
+    "name": "customProvider imported under the old name",
+    "files": {
+      "src/a.ts": [
+        "import { customProvider as experimental_customProvider, gateway } from \"ai\";",
+        "export const provider = experimental_customProvider({ fallbackProvider: gateway });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-004",
+    "blocks": true,
+    "name": "createDataStream in a route",
+    "files": {
+      "src/a.ts": [
+        "import { createDataStream } from \"ai\";",
+        "export function GET() { return new Response(createDataStream({ execute: async (w: any) => { w.writeData(\"hi\"); } })); }"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-004",
+    "blocks": true,
+    "name": "formatDataStreamPart",
+    "files": {
+      "src/a.ts": [
+        "import { formatDataStreamPart } from \"ai\";",
+        "export const line = (t: string) => formatDataStreamPart(\"text\", t);"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-004",
+    "blocks": false,
+    "name": "createUIMessageStream",
+    "files": {
+      "src/a.ts": [
+        "import { createUIMessageStream, createUIMessageStreamResponse } from \"ai\";",
+        "export function GET() { return createUIMessageStreamResponse({ stream: createUIMessageStream({ execute: ({ writer }) => { writer.write({ type: \"data-note\", data: \"hi\" }); } }) }); }"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-004",
+    "blocks": false,
+    "name": "own formatDataStreamPart",
+    "files": {
+      "src/a.ts": [
+        "const formatDataStreamPart = (type: string, value: unknown) => `${type}:${JSON.stringify(value)}\\n`;",
+        "export const line = (t: string) => formatDataStreamPart(\"text\", t);"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-005",
+    "blocks": true,
+    "name": "call of the removed name",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_toToolResultContent } from \"ai\";",
+        "export const f = (r: string) => experimental_toToolResultContent(r);"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-005",
+    "blocks": true,
+    "name": "inside a tool",
+    "files": {
+      "src/a.ts": [
+        "import { experimental_toToolResultContent as toContent, tool } from \"ai\";",
+        "import { z } from \"zod\";",
+        "export const shot = tool({ inputSchema: z.object({}), execute: async () => \"x\", toModelOutput: ({ output }) => (toContent as any)(output) });"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-005",
+    "blocks": false,
+    "name": "old tool option, ignored at runtime",
+    "files": {
+      "src/a.ts": [
+        "import { tool } from \"ai\";",
+        "import { z } from \"zod\";",
+        "export const t = tool({ inputSchema: z.object({}), execute: async () => \"x\", experimental_toToolResultContent: (r: string) => [{ type: \"text\", text: r }] } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "AI-SDK-005",
+    "blocks": false,
+    "name": "toModelOutput",
+    "files": {
+      "src/a.ts": [
+        "import { tool } from \"ai\";",
+        "import { z } from \"zod\";",
+        "export const t = tool({ inputSchema: z.object({}), execute: async () => \"x\", toModelOutput: ({ output }) => ({ type: \"text\", value: String(output) }) });"
+      ]
+    }
+  }
+]

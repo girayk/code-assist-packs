@@ -1,0 +1,480 @@
+[
+  {
+    "rule": "OPENAI-002",
+    "blocks": true,
+    "name": "key and workload identity in a factory",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "import { k8sServiceAccountTokenProvider } from 'openai/auth';",
+        "export function run() {",
+        "  return new OpenAI({",
+        "    apiKey: 'sk-invented',",
+        "    workloadIdentity: { identityProviderId: 'idp_1', serviceAccountId: 'sa_1', provider: k8sServiceAccountTokenProvider() },",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-002",
+    "blocks": true,
+    "name": "named import with inline provider",
+    "files": {
+      "src/a.ts": [
+        "import { OpenAI } from 'openai';",
+        "export class Assistant {",
+        "  client = new OpenAI({",
+        "    apiKey: 'sk-invented',",
+        "    workloadIdentity: { identityProviderId: 'idp_1', serviceAccountId: 'sa_1', provider: { tokenType: 'jwt', getToken: async () => 'token' } },",
+        "  });",
+        "}",
+        "export const run = () => new Assistant();"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-002",
+    "blocks": false,
+    "name": "apiKey null with workload identity",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "import { k8sServiceAccountTokenProvider } from 'openai/auth';",
+        "export const run = () =>",
+        "  new OpenAI({",
+        "    apiKey: null,",
+        "    workloadIdentity: { identityProviderId: 'idp_1', serviceAccountId: 'sa_1', provider: k8sServiceAccountTokenProvider() },",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-002",
+    "blocks": false,
+    "name": "empty apiKey with workload identity",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "import { k8sServiceAccountTokenProvider } from 'openai/auth';",
+        "export const run = () =>",
+        "  new OpenAI({",
+        "    apiKey: '',",
+        "    workloadIdentity: { identityProviderId: 'idp_1', serviceAccountId: 'sa_1', provider: k8sServiceAccountTokenProvider() },",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-002",
+    "blocks": false,
+    "name": "key with workloadIdentity undefined",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "export const run = () => new OpenAI({ apiKey: 'sk-invented', workloadIdentity: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-004",
+    "blocks": true,
+    "name": "key and token provider",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai';",
+        "export function run() {",
+        "  return new AzureOpenAI({",
+        "    endpoint: 'https://example.openai.azure.com',",
+        "    apiVersion: '2024-10-21',",
+        "    apiKey: 'invented',",
+        "    azureADTokenProvider: async () => 'token',",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-004",
+    "blocks": false,
+    "name": "empty key with token provider",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai';",
+        "export const run = () =>",
+        "  new AzureOpenAI({",
+        "    endpoint: 'https://example.openai.azure.com',",
+        "    apiVersion: '2024-10-21',",
+        "    apiKey: '',",
+        "    azureADTokenProvider: async () => 'token',",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-004",
+    "blocks": false,
+    "name": "token provider only",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai/azure';",
+        "export const run = () =>",
+        "  new AzureOpenAI({",
+        "    endpoint: 'https://example.openai.azure.com',",
+        "    apiVersion: '2024-10-21',",
+        "    azureADTokenProvider: async () => 'token',",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-005",
+    "blocks": true,
+    "name": "baseURL and endpoint",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai';",
+        "export function run() {",
+        "  return new AzureOpenAI({",
+        "    apiKey: 'invented',",
+        "    apiVersion: '2024-10-21',",
+        "    baseURL: 'https://example.openai.azure.com/openai',",
+        "    endpoint: 'https://example.openai.azure.com',",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-005",
+    "blocks": false,
+    "name": "empty baseURL with endpoint",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai';",
+        "export const run = () =>",
+        "  new AzureOpenAI({ apiKey: 'invented', apiVersion: '2024-10-21', baseURL: '', endpoint: 'https://example.openai.azure.com' });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-005",
+    "blocks": false,
+    "name": "baseURL with empty endpoint",
+    "files": {
+      "src/a.ts": [
+        "import { AzureOpenAI } from 'openai';",
+        "export const run = () =>",
+        "  new AzureOpenAI({ apiKey: 'invented', apiVersion: '2024-10-21', baseURL: 'https://example.openai.azure.com/openai', endpoint: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-006",
+    "blocks": true,
+    "name": "fraction",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  const response = await client.responses.create({ model: 'gpt-6-luna', input: 'Hello' }, { timeout: 1.5 });",
+        "  return response.output_text;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-006",
+    "blocks": true,
+    "name": "text value",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  // @ts-expect-error timeout must be a number",
+        "  return await client.chat.completions.create(",
+        "    { model: 'gpt-6-luna', messages: [{ role: 'user', content: 'Hello' }] },",
+        "    { timeout: '30' },",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-006",
+    "blocks": false,
+    "name": "whole milliseconds",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.responses.create({ model: 'gpt-6-luna', input: 'Hello' }, { timeout: 5000 });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-006",
+    "blocks": false,
+    "name": "options null",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.responses.create({ model: 'gpt-6-luna', input: 'Hello' }, null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-006",
+    "blocks": false,
+    "name": "models.list ignores a second argument",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  // @ts-expect-error models.list takes the options first",
+        "  return await client.models.list({}, { timeout: 1.5 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-008",
+    "blocks": true,
+    "name": "file null",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  return await client.files.create({ file: null as any, purpose: 'batch' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-008",
+    "blocks": false,
+    "name": "file undefined",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.files.create({ file: undefined as any, purpose: 'batch' });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-008",
+    "blocks": false,
+    "name": "file from toFile",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI, { toFile } from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = async () => client.files.create({ file: await toFile(Buffer.from('{}'), 'a.jsonl'), purpose: 'batch' });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-009",
+    "blocks": true,
+    "name": "empty name",
+    "files": {
+      "src/a.ts": [
+        "import { createReadStream } from 'node:fs';",
+        "import OpenAI, { toStreamingFile } from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run(path = import.meta.filename) {",
+        "  return await client.files.create({ file: toStreamingFile(createReadStream(path), ''), purpose: 'user_data' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-009",
+    "blocks": true,
+    "name": "missing name",
+    "files": {
+      "src/a.ts": [
+        "import { createReadStream } from 'node:fs';",
+        "import { toStreamingFile } from 'openai';",
+        "export function run(path = import.meta.filename) {",
+        "  // @ts-expect-error the name is required",
+        "  return toStreamingFile(createReadStream(path));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-009",
+    "blocks": false,
+    "name": "space as name",
+    "files": {
+      "src/a.ts": [
+        "import { createReadStream } from 'node:fs';",
+        "import { toStreamingFile } from 'openai';",
+        "export const run = (path = import.meta.filename) => toStreamingFile(createReadStream(path), ' ');"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-009",
+    "blocks": false,
+    "name": "name given",
+    "files": {
+      "src/a.ts": [
+        "import { createReadStream } from 'node:fs';",
+        "import OpenAI, { toStreamingFile } from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = (path = import.meta.filename) =>",
+        "  client.files.create({ file: toStreamingFile(createReadStream(path), 'notes.txt'), purpose: 'user_data' });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-010",
+    "blocks": true,
+    "name": "limit and headers in one object",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  // @ts-expect-error query and options are mixed",
+        "  const page = await client.files.list({ limit: 20, headers: { 'x-trace': 'a' } });",
+        "  return page.data;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-010",
+    "blocks": false,
+    "name": "separate arguments",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.files.list({ limit: 20 }, { headers: { 'x-trace': 'a' } });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-010",
+    "blocks": false,
+    "name": "only headers",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.batches.list({ headers: { 'x-trace': 'a' } });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-010",
+    "blocks": false,
+    "name": "headers undefined",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.files.list({ limit: 20, headers: undefined } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-011",
+    "blocks": true,
+    "name": "stream and headers in one object",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run(id = 'resp_1') {",
+        "  // @ts-expect-error query and options are mixed",
+        "  return await client.responses.retrieve(id, { stream: false, headers: { 'x-trace': 'a' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-011",
+    "blocks": true,
+    "name": "limit and headers on a list with an id",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run(id = 'vs_1') {",
+        "  // @ts-expect-error query and options are mixed",
+        "  return await client.vectorStores.files.list(id, { limit: 20, headers: { 'x-trace': 'a' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-011",
+    "blocks": false,
+    "name": "separate arguments",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = (id = 'resp_1') => client.responses.retrieve(id, { stream: false }, { headers: { 'x-trace': 'a' } });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-011",
+    "blocks": false,
+    "name": "only headers",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = (id = 'vs_1') => client.vectorStores.files.list(id, { headers: { 'x-trace': 'a' } });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-013",
+    "blocks": true,
+    "name": "runFunctions",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  // @ts-expect-error the method was removed",
+        "  return await client.chat.completions.runFunctions({ model: 'gpt-6-luna', messages: [], functions: [] }).finalContent();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-013",
+    "blocks": false,
+    "name": "runTools",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "import { zodFunction } from 'openai/helpers/zod';",
+        "import { z } from 'zod';",
+        "const client = new OpenAI();",
+        "export const run = () =>",
+        "  client.chat.completions",
+        "    .runTools({",
+        "      model: 'gpt-6-luna',",
+        "      messages: [{ role: 'user', content: 'What is the weather in Paris?' }],",
+        "      tools: [zodFunction({ name: 'get_weather', parameters: z.object({ city: z.string() }), function: async ({ city }) => city })],",
+        "    })",
+        "    .finalContent();"
+      ]
+    }
+  }
+]

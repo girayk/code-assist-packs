@@ -1,0 +1,241 @@
+[
+  {
+    "rule": "ANTHROPIC-001",
+    "blocks": true,
+    "name": "API key and auth token together",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export function createClient() {",
+        "  return new Anthropic({ apiKey: 'test-key', authToken: 'test-token' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-001",
+    "blocks": true,
+    "name": "profile with an inline key, class field",
+    "files": {
+      "src/a.ts": [
+        "import { Anthropic } from '@anthropic-ai/sdk';",
+        "",
+        "export class Assistant {",
+        "  private readonly client = new Anthropic({ profile: 'staging', apiKey: 'test-key' });",
+        "  model = () => this.client.baseURL;",
+        "}",
+        "export const run = () => new Assistant().model();"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-001",
+    "blocks": false,
+    "name": "null and undefined do not count",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export const createClient = () =>",
+        "  new Anthropic({ apiKey: 'test-key', authToken: null, profile: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-001",
+    "blocks": false,
+    "name": "withOptions replaces the credential",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "const client = new Anthropic({ apiKey: 'test-key' });",
+        "export const createClient = () => client.withOptions({ authToken: 'test-token' });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-001",
+    "blocks": false,
+    "name": "both from the environment, one is set",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export const createClient = () =>",
+        "  new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, authToken: process.env.UNSET_TOKEN });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-002",
+    "blocks": true,
+    "name": "negative retries",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export function createClient() {",
+        "  return new Anthropic({ apiKey: 'test-key', maxRetries: -1 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-002",
+    "blocks": true,
+    "name": "retries as text",
+    "files": {
+      "src/a.ts": [
+        "import { Anthropic } from '@anthropic-ai/sdk';",
+        "",
+        "const options: any = { maxRetries: '3' };",
+        "export const createClient = () => new Anthropic(options);"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-002",
+    "blocks": false,
+    "name": "zero retries",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export const createClient = () => new Anthropic({ apiKey: 'test-key', maxRetries: 0 });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-002",
+    "blocks": false,
+    "name": "null keeps the default",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "const options: any = { apiKey: 'test-key', maxRetries: null };",
+        "export const createClient = () => new Anthropic(options);"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-002",
+    "blocks": false,
+    "name": "key passed as text instead of options",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "export const createClient = () => new Anthropic('test-key' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-007",
+    "blocks": true,
+    "name": "text completion in a function",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "const client = new Anthropic();",
+        "",
+        "export async function ask(prompt: string) {",
+        "  const reply = await (client as any).completions.create({",
+        "    model: 'claude-2.1',",
+        "    max_tokens_to_sample: 300,",
+        "    prompt,",
+        "  });",
+        "  return reply.completion;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-007",
+    "blocks": false,
+    "name": "messages API",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "const client = new Anthropic();",
+        "",
+        "export const ask = (prompt: string) =>",
+        "  client.messages.create({",
+        "    model: 'claude-sonnet-5-5',",
+        "    max_tokens: 300,",
+        "    messages: [{ role: 'user', content: prompt }],",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-007",
+    "blocks": false,
+    "name": "optional call",
+    "files": {
+      "src/a.ts": [
+        "import Anthropic from '@anthropic-ai/sdk';",
+        "",
+        "const client: any = new Anthropic();",
+        "",
+        "export const ask = async (prompt: string) =>",
+        "  client.completions?.create({ model: 'claude-2.1', prompt });"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-008",
+    "blocks": true,
+    "name": "toolset with unrestricted paths",
+    "files": {
+      "src/a.ts": [
+        "import { betaAgentToolset20260401 } from '@anthropic-ai/sdk/tools/agent-toolset/node';",
+        "",
+        "export function createTools(workdir = '/tmp/work') {",
+        "  return betaAgentToolset20260401({ workdir, unrestrictedPaths: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-008",
+    "blocks": true,
+    "name": "read tool, option set to false",
+    "files": {
+      "src/a.ts": [
+        "import { betaReadTool } from '@anthropic-ai/sdk/tools/agent-toolset/node';",
+        "",
+        "export const createTools = () => [betaReadTool({ workdir: '/tmp/work', unrestrictedPaths: false })];"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-008",
+    "blocks": false,
+    "name": "undefined option",
+    "files": {
+      "src/a.ts": [
+        "import { betaReadTool } from '@anthropic-ai/sdk/tools/agent-toolset/node';",
+        "",
+        "export const createTools = () => [betaReadTool({ workdir: '/tmp/work', unrestrictedPaths: undefined })];"
+      ]
+    }
+  },
+  {
+    "rule": "ANTHROPIC-008",
+    "blocks": false,
+    "name": "allowed roots",
+    "files": {
+      "src/a.ts": [
+        "import { betaAgentToolset20260401 } from '@anthropic-ai/sdk/tools/agent-toolset/node';",
+        "",
+        "export const createTools = () =>",
+        "  betaAgentToolset20260401({ workdir: '/tmp/work', allowedRoots: ['/tmp/shared'] });"
+      ]
+    }
+  }
+]

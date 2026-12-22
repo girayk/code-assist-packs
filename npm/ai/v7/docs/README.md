@@ -16,7 +16,8 @@ contracts the SDK actually enforces. It has two layers: 9 deterministic rules (1
 compatibility rule + 8 AST selectors) that the engine can check on source code, and 45 best practices
 across 8 topics that cover architecture, lifecycle, data modelling and security boundaries. Every
 claim and every citation was verified against the pinned tree
-(`packages/ai`, `packages/provider`, `packages/provider-utils`) or an archived `ai-sdk.dev` docs page.
+(`packages/ai`, `packages/provider`, `packages/provider-utils`) or the docs pages under `content/docs` at
+the same commit.
 
 ## Deterministic rules (9 total: 4 blocking, 5 advisory)
 
@@ -26,17 +27,17 @@ claim and every citation was verified against the pinned tree
 | AI-SDK-002 | `prohibit` call `experimental_generateImage` | **blocking** | `experimental_generateImage` was removed in AI SDK 7; the symbol does not exist anywhere in `packages/ai/src` — use `generateImage`. |
 | AI-SDK-003 | `prohibit` call `experimental_customProvider` | **blocking** | `experimental_customProvider` was removed in AI SDK 7; use `customProvider`. |
 | AI-SDK-004 | `prohibit` call `createDataStream` / `formatDataStreamPart` | **blocking** | The proprietary data-stream protocol was removed in AI SDK 5; neither symbol exists in `packages/ai/src` — build UI message streams with `createUIMessageStream` + `createUIMessageStreamResponse`. |
-| AI-SDK-005 | `prohibit` call `experimental_toToolResultContent` | **blocking** | Renamed to `toModelOutput` in AI SDK 5 and absent as an export in 7.1.15; set `toModelOutput` on the tool definition instead. |
+| AI-SDK-005 | `prohibit` call `experimental_toToolResultContent` | **blocking** | 7.1.15 has no such export. The name was a tool option in AI SDK 4, renamed to `toModelOutput` in AI SDK 5 and ignored in 7.1.15; set `toModelOutput` on the tool definition instead. |
 | AI-SDK-006 | `requireAwait` (10 core calls) | advisory | `generateText`, `generateObject`, `generateImage`, `generateSpeech`, `transcribe`, `embed`, `embedMany`, `rerank`, `convertToModelMessages`, `validateUIMessages` are async and return Promises; an un-awaited call yields a Promise and hides provider errors from `try/catch`. |
 | AI-SDK-007 | `requireAwait` on `ToolLoopAgent.generate` / `.stream` | advisory | Both methods return `PromiseLike<...>` (`agent.ts` L209-L218), so `agent.stream()` must be awaited before reading `result.stream`. |
-| AI-SDK-008 | `checks` on `tool()` argument 0 | advisory | `tool()` must not receive the removed v4 `parameters` key — `tool()` is an identity function, so a stale key silently ships a tool with no input schema; use `inputSchema`. |
+| AI-SDK-008 | `checks` on `tool()` argument 0 | advisory | `tool()` ignores options that this release does not know. A tool that still has the v4 `parameters` key ships an empty object schema and its input is not validated. |
 | AI-SDK-009 | `checks` on `generateText` / `streamText` / `generateObject` / `streamObject` argument 0 | advisory | `prompt` and `messages` are mutually exclusive; `standardizePrompt()` keeps `prompt` and silently discards `messages`, so passing both loses the history without an error. |
 
 All five advisory rules are advisory on purpose: AI-SDK-001 only compares declared version ranges;
-for the other four the SDK documents the behaviour, and three of them produce no throw at all (they
-fail silently), so there is no upstream rejection test to pair with a blocking rule. The four blocking
-rules need no paired test because they are `prohibit` of symbols that are verifiably absent from the
-shipped surface.
+for the other four the code still runs with 7.1.15: a call without `await` can be intended, and the other
+two fail silently. The four blocking rules are reproduced with the published package: a named import stops
+the module with `SyntaxError: The requested module 'ai' does not provide an export named '...'`, and a call
+through the namespace throws a `TypeError`.
 
 ## Best practices (45 entries, 8 topics)
 

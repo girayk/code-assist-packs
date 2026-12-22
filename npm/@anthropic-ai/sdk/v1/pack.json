@@ -77,9 +77,10 @@
             "id": "ANTHROPIC-002",
             "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1167-L1167",
             "test": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/tests/index.test.ts#L1231-L1244",
-            "requirement": "The constructor validates maxRetries with validatePositiveInteger: a non-integer throws AnthropicError 'maxRetries must be an integer' and a negative number throws AnthropicError 'maxRetries must be a positive integer'. The default, when the option is missing, is 2.",
+            "requirement": "The constructor validates maxRetries with validatePositiveInteger: a value that is not an integer, also a text, throws AnthropicError 'maxRetries must be an integer' and a negative number throws AnthropicError 'maxRetries must be a positive integer'. The default, when the option is missing or null, is 2.",
             "fix": "Pass a non-negative integer for maxRetries (0 disables retries), or omit the option to keep the default of 2."
-          }
+          },
+          "objectOnly": true
         }
       ]
     },
@@ -158,7 +159,7 @@
         "id": "ANTHROPIC-006",
         "advisory": true,
         "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L385-L397",
-        "requirement": "client.messages.create() returns an APIPromise and has no callback form: all four overloads take (params, options?). A bare client.messages.create({...}) statement drops the response and turns a failure into an unhandled rejection.",
+        "requirement": "client.messages.create() returns an APIPromise and has no callback form: all three overloads take (params, options?). A bare client.messages.create({...}) statement drops the response and turns a failure into an unhandled rejection.",
         "fix": "await client.messages.create({...}) inside try/catch, return the call from the async function, or chain .then()/.withResponse()."
       }
     },
@@ -204,7 +205,7 @@
             "id": "ANTHROPIC-008",
             "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/tools/agent-toolset/node.ts#L124-L132",
             "test": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/tests/tools/agent-toolset.test.ts#L118-L122",
-            "requirement": "The agent-toolset factories and tool builders call rejectUnrestrictedPaths() on their AgentToolContext and throw AnthropicError when `unrestrictedPaths` is present at all (even false): the file tools are always confined to the workdir plus `allowedRoots`.",
+            "requirement": "The agent-toolset factories and tool builders call rejectUnrestrictedPaths() on their AgentToolContext and throw AnthropicError when `unrestrictedPaths` has any value but undefined (even false or null): the file tools are always confined to the workdir plus `allowedRoots`.",
             "fix": "Remove `unrestrictedPaths` from the context; add any directory the file tools must reach to `allowedRoots`."
           }
         }
@@ -242,15 +243,16 @@
       "appliesTo": "Client construction where more than one auth mechanism is configured",
       "severity": "must",
       "when": "Setting apiKey, authToken, credentials, config or profile on the client",
-      "guidance": "CREDENTIAL_OPTIONS is ['apiKey', 'authToken', 'credentials', 'config', 'profile']. The constructor filters those names for non-null values and throws TypeError: Pass at most one of `apiKey`, `authToken`, `credentials`, `config`, `profile`. Received ... as soon as two are passed; the upstream test rejects every pair, both at construction and through withOptions(). A value of undefined or null is not counted, so { apiKey, authToken: undefined } is fine. Use withOptions() when a clone needs a different credential: passing a credential option there replaces the parent's credential, and passing none keeps it.",
+      "guidance": "CREDENTIAL_OPTIONS is ['apiKey', 'authToken', 'credentials', 'config', 'profile']. The constructor filters those names for non-null values and throws TypeError: Pass at most one of `apiKey`, `authToken`, `credentials`, `config`, `profile`. Received ... as soon as two are passed; the upstream test rejects every pair, both at construction and through withOptions(). A value of undefined or null is not counted, so { apiKey, authToken: undefined } is fine. Use withOptions() when a clone needs a different credential: passing a credential option there replaces the parent's credential, and passing none keeps it. An undefined value counts as none, so an unset environment variable silently leaves the clone on the parent's key.",
       "avoid": "new Anthropic({ apiKey, authToken }) or combining config/profile with an inline apiKey",
       "prefer": "Exactly one of apiKey, authToken, credentials, config or profile per client",
       "checklist": [
         "Pass one credential option, or none to use ANTHROPIC_API_KEY",
         "Use client.withOptions({ apiKey }) for a client that needs a different credential",
-        "Never pass apiKey together with authToken, credentials, config or profile"
+        "Never pass apiKey together with authToken, credentials, config or profile",
+        "Check that a second key is set before you pass it to withOptions(): undefined keeps the first key"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\n// One credential source per client.\nconst client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });\n\n// A clone for a second credential reuses the rest of the options.\nconst other = client.withOptions({ apiKey: process.env.OTHER_ANTHROPIC_KEY });",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\n// One credential source per client.\nconst client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });\n\n// An undefined apiKey would silently keep the first client's key.\nconst otherKey = process.env.OTHER_ANTHROPIC_KEY;\nif (!otherKey) throw new Error('OTHER_ANTHROPIC_KEY is not set');\n\n// A clone for a second credential reuses the rest of the options.\nconst other = client.withOptions({ apiKey: otherKey });",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1106-L1112",
       "sources": [
@@ -265,7 +267,7 @@
       "appliesTo": "The new Anthropic() options object",
       "severity": "should",
       "when": "Deciding how long a request may take and how often it may be retried",
-      "guidance": "The constructor defaults timeout to BaseAnthropic.DEFAULT_TIMEOUT (600000 ms, ten minutes), streamIdleTimeout to 300000 ms (five minutes) and maxRetries to 2. maxRetries goes through validatePositiveInteger at construction, so a non-integer or negative value fails immediately with AnthropicError; timeout is validated to a non-negative integer when each request is built. All three also exist on the per-request options object (FinalRequestOptions) and override the client value for that call. Choose them deliberately: a 10-minute default with two retries can hold a worker for half an hour.",
+      "guidance": "The constructor defaults timeout to BaseAnthropic.DEFAULT_TIMEOUT (600000 ms, ten minutes), streamIdleTimeout to 300000 ms (five minutes) and maxRetries to 2. maxRetries goes through validatePositiveInteger at construction, so a non-integer or negative value fails immediately with AnthropicError; timeout is validated to a non-negative integer when each request is built. All three also exist on the per-request options object (RequestOptions) and override the client value for that call. Leave timeout out of that object rather than setting it to undefined, which throws. Setting a client timeout also turns off the check that asks you to stream long outputs. Choose them deliberately: a 10-minute default with two retries can hold a worker for half an hour.",
       "avoid": "Relying on the 10-minute default in a request-scoped service with a shorter deadline",
       "prefer": "new Anthropic({ timeout: 120000, maxRetries: 2 }) and a per-call override where needed",
       "checklist": [
@@ -278,7 +280,7 @@
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1150-L1152",
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1167-L1167",
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/internal/request-options.ts#L74-L89"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/internal/request-options.ts#L64-L89"
       ]
     },
     {
@@ -288,7 +290,7 @@
       "appliesTo": "Code that may be loaded in a browser or edge runtime",
       "severity": "must",
       "when": "Shipping a bundle that could run in a browser-like environment",
-      "guidance": "When dangerouslyAllowBrowser is not true and the runtime looks like a browser, the constructor throws AnthropicError 'It looks like you're running in a browser-like environment.' before any request is made. The README lists browsers as disabled by default because enabling them risks exposing the secret API key, and notes that React Native is not supported. Keep the client in server code and proxy model calls through your own endpoint. Set dangerouslyAllowBrowser only for a client that intentionally ships with a narrowly scoped, non-secret credential, and never alongside a long-lived ANTHROPIC_API_KEY.",
+      "guidance": "When dangerouslyAllowBrowser is not true and the runtime looks like a browser, the constructor throws AnthropicError 'It looks like you're running in a browser-like environment.' before any request is made. The README lists browsers as disabled by default because enabling them risks exposing the secret API key, and notes that React Native is not supported. Keep the client in server code and proxy model calls through your own endpoint, which must check the caller and limit the input: an open endpoint lets anyone spend your credits. Set dangerouslyAllowBrowser only for a client that intentionally ships with a narrowly scoped, non-secret credential, and never alongside a long-lived ANTHROPIC_API_KEY.",
       "avoid": "new Anthropic({ dangerouslyAllowBrowser: true }) inside browser application code",
       "prefer": "Server-side client plus your own authenticated HTTP endpoint that the browser calls",
       "checklist": [
@@ -296,7 +298,7 @@
         "Proxy model calls through an API route with its own authorization",
         "If a browser client is unavoidable, use a short-lived, narrowly scoped credential"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\n// Server only: the constructor throws in a browser unless\n// dangerouslyAllowBrowser: true is set.\nconst client = new Anthropic();\n\nexport async function handle(req: Request): Promise<string> {\n  const { prompt } = await req.json();\n  const message = await client.messages.create({\n    model: 'claude-sonnet-5-5',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: prompt }],\n  });\n  return message.content.map((b) => (b.type === 'text' ? b.text : '')).join('');\n}",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\n// Server only: the constructor throws in a browser unless\n// dangerouslyAllowBrowser: true is set.\nconst client = new Anthropic();\n\n// getUserId is your own session check; it returns null for an unknown caller.\nexport async function handle(\n  req: Request,\n  getUserId: (req: Request) => Promise<string | null>,\n): Promise<Response> {\n  if (!(await getUserId(req))) return new Response('Unauthorized', { status: 401 });\n  const body: any = await req.json().catch(() => null);\n  const prompt = body?.prompt;\n  if (typeof prompt !== 'string' || !prompt || prompt.length > 4000) {\n    return new Response('Invalid prompt', { status: 400 });\n  }\n  const message = await client.messages.create({\n    model: 'claude-sonnet-5-5',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: prompt }],\n  });\n  const text = message.content.map((b) => (b.type === 'text' ? b.text : '')).join('');\n  return Response.json({ text });\n}",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1136-L1140",
       "sources": [
@@ -310,17 +312,20 @@
       "appliesTo": "package.json engines, CI matrix and tsconfig for a project on @anthropic-ai/sdk 1.23.0",
       "severity": "should",
       "when": "Choosing the Node, Deno, Bun or edge runtime and the TypeScript version",
-      "guidance": "The README supports TypeScript >= 5.0 and these runtimes: Node.js 20 LTS or later, Deno v1.28.0+, Bun 1.0+, Cloudflare Workers, Vercel Edge Runtime, Jest 28 or greater with the \"node\" environment (jsdom is not supported) and Nitro v2.6+; React Native is not supported. The published 1.23.0 package declares no engines field, so nothing stops an install on an older Node — record the floor in your own package.json and CI instead of relying on the SDK to enforce it.",
-      "avoid": "Assuming Node 18 or a jsdom test environment is supported because the install succeeded",
-      "prefer": "engines.node >= 20 in the consumer package.json, Node 20 LTS in CI, TypeScript 5.x",
+      "guidance": "The README supports TypeScript >= 5.0 and these runtimes: Node.js 20 LTS or later, but only versions that are not end-of-life (Node 20 itself ended on 2026-04-30), Deno v1.28.0+, Bun 1.0+, Cloudflare Workers, Vercel Edge Runtime, Jest 28 or greater with the \"node\" environment (jsdom is not supported) and Nitro v2.6+; React Native is not supported. The published 1.23.0 package declares no engines field, so nothing stops an install on an older Node — record the floor in your own package.json and CI instead of relying on the SDK to enforce it.",
+      "avoid": "Assuming Node 18, Node 20 or a jsdom test environment is supported because the install succeeded",
+      "prefer": "engines.node >= 22 in the consumer package.json, a Node LTS that still gets updates in CI, TypeScript >= 5.0",
       "checklist": [
-        "Declare engines.node >=20 in the consumer package.json",
+        "Declare engines.node >=22 in the consumer package.json",
         "Run tests with Jest's node environment rather than jsdom",
         "Pin TypeScript >= 5.0"
       ],
-      "example": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\",\n  \"engines\": { \"node\": \">=20\" },\n  \"dependencies\": { \"@anthropic-ai/sdk\": \"1.23.0\" },\n  \"devDependencies\": { \"typescript\": \"^5.0.0\" }\n}",
+      "example": "{\n  \"name\": \"app\",\n  \"version\": \"1.0.0\",\n  \"engines\": { \"node\": \">=22\" },\n  \"dependencies\": { \"@anthropic-ai/sdk\": \"1.23.0\" },\n  \"devDependencies\": { \"typescript\": \"^5.0.0\" }\n}",
       "exampleLang": "json",
-      "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/README.md#L35-L52"
+      "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/README.md#L35-L52",
+      "sources": [
+        "https://github.com/nodejs/Release/blob/main/schedule.json"
+      ]
     },
     {
       "id": "ANTHROPIC-BP-006",
@@ -329,7 +334,7 @@
       "appliesTo": "Any API method whose failures will be investigated later",
       "severity": "should",
       "when": "Logging a call that may fail, or building support tooling",
-      "guidance": "Every API method returns an APIPromise. APIPromise.withResponse() resolves to { data, response, request_id, workspace_id }, reading request_id from the response's request-id header; errors carry the same value as err.requestID. Log both so a failing request can be correlated. When one call needs different options, use client.withOptions(partialOptions) rather than rebuilding the options object: the doc comment states the clone re-uses the current client's options, keeps defaultHeaders, and replaces the credential only when a credential option is passed.",
+      "guidance": "A method that sends one request returns an APIPromise. (batches.results() returns a plain promise without withResponse().) APIPromise.withResponse() resolves to { data, response, request_id, workspace_id }, reading request_id from the response's request-id header; errors carry the same value as err.requestID. Log both so a failing request can be correlated. When one call needs different options, use client.withOptions(partialOptions) rather than rebuilding the options object: the doc comment states the clone re-uses the current client's options, keeps defaultHeaders, and replaces the credential only when a credential option is passed.",
       "avoid": "Casting the APIPromise to reach the raw response, or logging failures without err.requestID",
       "prefer": "const { data, request_id } = await client.messages.create(params).withResponse()",
       "checklist": [
@@ -350,9 +355,9 @@
       "topic": "messages-and-streaming",
       "title": "Always send model, max_tokens and messages to messages.create()",
       "appliesTo": "client.messages.create() calls",
-      "severity": "should",
+      "severity": "must",
       "when": "Writing a Messages request, one-shot or streaming",
-      "guidance": "MessageCreateParamsBase declares three required body params: max_tokens (number; 0 is valid and populates the prompt cache without generating output), messages (Array<MessageParam> — { role, content } turns, at most 100,000 in one request, and the field's doc says a system prompt belongs in the top-level `system` parameter instead) and model. Everything else is optional: system, tools, tool_choice, thinking, output_config, cache_control, metadata, stop_sequences, service_tier, speed. Leave stream unset and the call resolves to a Message; set stream: true and the same call resolves to a Stream of raw events.",
+      "guidance": "MessageCreateParamsBase declares three required body params: max_tokens (number; 0 is valid and populates the prompt cache without generating output), messages (Array<MessageParam> — { role, content } turns, at most 100,000 in one request; a system prompt goes into the top-level `system` parameter) and model. The SDK does not check them at runtime: without TypeScript the request is sent and the API answers with a 400. Everything else is optional: system, tools, tool_choice, thinking, output_config, cache_control, metadata, stop_sequences, service_tier, speed. Leave stream unset and the call resolves to a Message; set stream: true and the same call resolves to a Stream of raw events.",
       "avoid": "client.messages.create({ model, messages }) with max_tokens left to the server",
       "prefer": "client.messages.create({ model, max_tokens, messages })",
       "checklist": [
@@ -375,7 +380,7 @@
       "appliesTo": "Streaming a Messages response",
       "severity": "should",
       "when": "Streaming an answer and you need the final Message, its text, or typed events",
-      "guidance": "client.messages.stream({...}) returns a MessageStream: it sets stream: true for you, emits events, is async-iterable, and accumulates the stream events into a Message. client.messages.create({ stream: true }) returns a raw async iterable of chunks and uses less memory, but it does not accumulate a message object. Pick stream() for finalMessage()/finalText() or events such as 'text', 'inputJson' and 'contentBlock'; pick create({ stream: true }) when you only forward chunks. The helper marks its own request with the stainless-helper-method header, so servers can tell the two apart.",
+      "guidance": "client.messages.stream({...}) returns a MessageStream: it sets stream: true for you, emits events, is async-iterable, and accumulates the stream events into a Message. client.messages.create({ stream: true }) returns a raw async iterable of chunks and uses less memory, but it does not accumulate a message object. Pick stream() for finalMessage()/finalText() or events such as 'text', 'inputJson' and 'contentBlock'; pick create({ stream: true }) when you only forward chunks. The helper marks its own request with the x-stainless-helper-method header, so servers can tell the two apart.",
       "avoid": "Hand-accumulating text_delta events from create({ stream: true }) when finalText() would do",
       "prefer": "const stream = client.messages.stream({...}); const message = await stream.finalMessage()",
       "checklist": [
@@ -398,12 +403,12 @@
       "appliesTo": "MessageStream values returned by messages.stream()",
       "severity": "must",
       "when": "Starting a stream: before the first event can arrive",
-      "guidance": "MessageStream is not a Promise: createMessage() starts the request in the background and reports failures through events or promise-returning methods. When an error or abort fires and neither an 'error'/'abort' listener is registered nor a promise-returning method was called (#catchingPromiseCreated), _emit() deliberately calls Promise.reject() to surface the unhandled rejection. So either await finalMessage(), finalText() or done(), iterate with for await, or register .on('error', ...) first. Cancel by breaking out of the for await loop, or from outside with stream.abort() / stream.controller.abort().",
+      "guidance": "MessageStream is not a Promise: createMessage() starts the request in the background and reports failures through events or promise-returning methods. When an error or abort fires and neither an 'error'/'abort' listener is registered nor a promise-returning method was called (#catchingPromiseCreated), _emit() deliberately calls Promise.reject() to surface the unhandled rejection. So either await finalMessage(), finalText() or done(), iterate with for await, or register .on('error', ...) first. An 'error' listener does not cover a cancel: add .on('abort', ...) when nothing else consumes the stream. The promise methods reject even when a listener is registered, so catch them too. Cancel by breaking out of the for await loop, or from outside with stream.abort() / stream.controller.abort().",
       "avoid": "const stream = client.messages.stream({...}); with no listener, no await and no iteration",
       "prefer": "const stream = client.messages.stream({...}).on('error', onError); await stream.finalMessage()",
       "checklist": [
         "Consume the stream with finalMessage(), finalText(), done() or for await",
-        "Or register .on('error', ...) before anything else",
+        "Or register .on('error', ...) and, if you cancel the stream, .on('abort', ...) before anything else",
         "Cancel with stream.abort() or by breaking the for await loop"
       ],
       "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst stream = client\n  .messages.stream({\n    model: 'claude-sonnet-5-5',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: 'Summarise prompt caching.' }],\n  })\n  .on('text', (delta) => process.stdout.write(delta))\n  .on('error', (err) => console.error('stream failed', err));\n\nconst message = await stream.finalMessage();\nconsole.log('\\nstop_reason:', message.stop_reason);",
@@ -419,9 +424,9 @@
       "topic": "messages-and-streaming",
       "title": "Await client.messages.create(): there is no callback form",
       "appliesTo": "client.messages.create() calls",
-      "severity": "should",
+      "severity": "must",
       "when": "Calling create() from an async function or a request handler",
-      "guidance": "All four create() overloads take (params, options?) and return APIPromise<Message>, APIPromise<Stream<RawMessageStreamEvent>> or their union — none accepts a trailing callback, so requireAwaitUnlessCallback has nothing to exempt. A bare client.messages.create({...}) expression statement discards the promise: the response is never read and a rejection becomes an unhandled rejection. Await the call inside try/catch, return it from an async function, or chain .then()/.withResponse(). The same is true of messages.countTokens() and messages.parse().",
+      "guidance": "All three create() overloads take (params, options?) and return APIPromise<Message>, APIPromise<Stream<RawMessageStreamEvent>> or a promise of either — none accepts a trailing callback. A bare client.messages.create({...}) expression statement discards the promise: the response is never read and a rejection becomes an unhandled rejection, which ends a Node.js process by default. Await the call inside try/catch, return it from an async function, or chain .then()/.withResponse(). The same is true of messages.countTokens() and messages.parse().",
       "avoid": "client.messages.create({...}) as a statement inside an async handler",
       "prefer": "const message = await client.messages.create({...}) inside try/catch",
       "checklist": [
@@ -441,9 +446,9 @@
       "topic": "messages-and-streaming",
       "title": "Stream instead of pushing max_tokens past the non-streaming estimate",
       "appliesTo": "messages.create() calls with a large max_tokens",
-      "severity": "should",
+      "severity": "must",
       "when": "max_tokens is large (tens of thousands) and stream is not set",
-      "guidance": "When stream is not true and neither the request nor the client has a timeout, create() calls calculateNonstreamingTimeout(max_tokens, maxNonstreamingTokens). That estimates (60 minutes x max_tokens / 128000) and throws AnthropicError 'Streaming is required for operations that may take longer than 10 minutes' once the estimate passes the 10-minute default — max_tokens above roughly 21000 tokens — or when max_tokens exceeds a model cap in MODEL_NONSTREAMING_TOKENS. A client-level timeout or a per-request options.timeout bypasses the check, as the upstream tests assert, so the fix is messages.stream() or an explicit timeout.",
+      "guidance": "When stream is not true and neither the request nor the client has a timeout, create() calls calculateNonstreamingTimeout(max_tokens, maxNonstreamingTokens). That estimates (60 minutes x max_tokens / 128000) and throws AnthropicError 'Streaming is required for operations that may take longer than 10 minutes' once the estimate passes the 10-minute default — max_tokens above 21,333 — or when max_tokens exceeds a model cap in MODEL_NONSTREAMING_TOKENS. The error is thrown before a promise exists, so .catch() on the call does not see it; await inside try/catch does. messages.parse() has the same check. A client-level timeout or a per-request options.timeout bypasses the check, as the upstream tests assert, so the fix is messages.stream() or an explicit timeout.",
       "avoid": "client.messages.create({ max_tokens: 128000, ... }) on a default client and expecting a Message",
       "prefer": "client.messages.stream({ max_tokens: 64000, ... }) for long outputs",
       "checklist": [
@@ -456,7 +461,7 @@
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2212-L2222",
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L416-L420",
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/tests/api-resources/messages/messages.test.ts#L219-L231"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/tests/api-resources/messages/messages.test.ts#L218-L236"
       ]
     },
     {
@@ -464,21 +469,22 @@
       "topic": "messages-and-streaming",
       "title": "Put system instructions in the top-level system field",
       "appliesTo": "MessageCreateParams",
-      "severity": "should",
+      "severity": "must",
       "when": "Sending a system prompt or role instruction with a Messages request",
-      "guidance": "MessageCreateParamsBase has a top-level system?: string | Array<TextBlockParam>. The messages array is for conversation turns: each entry is an object with a role and content, and the field's own documentation says a system prompt belongs in the top-level `system` parameter. Consecutive turns with the same role are combined by the API, so strict alternation is not required, but a single leading user message is the simplest valid shape. If the final message uses the assistant role the response continues from it (prefill), which models that do not support prefill reject with a 400.",
+      "guidance": "MessageCreateParamsBase has a top-level system?: string | Array<TextBlockParam>; instructions that apply from the start belong there. The messages array is for conversation turns: each entry is an object with a role and content. A message with role 'system' only adds an instruction later in a conversation, on models that support it. With content it gets a 400 as the first entry, and everywhere else unless it directly follows a user turn (or an assistant turn that ends in a server tool result). Consecutive turns with the same role are combined by the API, so strict alternation is not required, but a single leading user message is the simplest valid shape. If the final message uses the assistant role the response continues from it (prefill); Claude 4.6 and later models reject that with a 400.",
       "avoid": "messages: [{ role: 'system', content: 'You are ...' }, ...] inside a Messages request",
       "prefer": "system: 'You are ...' plus messages: [{ role: 'user', content }]",
       "checklist": [
         "Pass the system prompt as `system`, not as a message row",
-        "Keep messages to user and assistant turns with role and content",
+        "Start messages with a user turn; use a role: 'system' message only to add an instruction later, right after a user turn",
         "Mark a long, reused system prompt with cache_control"
       ],
       "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  system: 'You are a concise release-notes editor.',\n  messages: [\n    { role: 'user', content: 'Summarise the last release.' },\n  ],\n});",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7992-L7998",
       "sources": [
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7830-L7890"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7830-L7900",
+        "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
       ]
     },
     {
@@ -486,22 +492,23 @@
       "topic": "tools-and-structured-output",
       "title": "Declare tools with name and input_schema, and opt into strict mode",
       "appliesTo": "The tools array of a Messages request",
-      "severity": "must",
+      "severity": "should",
       "when": "Giving Claude a custom tool to call",
-      "guidance": "A custom tool is { name, description?, input_schema, strict?, type? }: input_schema is a JSON Schema object ({ type: 'object', properties, required }), name is what the model calls in a tool_use block, and description should say when the tool applies. strict: true 'guarantees schema validation on tool names and inputs', so the model returns 2 rather than \"2\" and does not omit required fields; the strict-tool-use page documents the supported schema subset. eager_input_streaming opts one tool into incremental input streaming. Server tools (web_search, web_fetch, code_execution, tool search, memory) go in the same array with a versioned `type` instead of input_schema.",
+      "guidance": "A custom tool is { name, description?, input_schema, strict?, type? }: input_schema is a JSON Schema object ({ type: 'object', properties, required }), name is what the model calls in a tool_use block, and description should say when the tool applies. strict: true makes the API hold tool names and inputs to the schema, so the model returns 2 rather than \"2\" and does not omit required fields. It needs additionalProperties: false on every object and supports a subset of JSON Schema. Rely on it only when stop_reason is 'tool_use': a call cut off by max_tokens can be incomplete, and models after Claude 5.5 can stop with 'schema_enforcement_failed' (discard that response). eager_input_streaming opts one tool into incremental input streaming. Server tools (web_search, web_fetch, code_execution, tool search) go in the same array with a versioned `type` instead of input_schema.",
       "avoid": "Describing tools in prose and coercing the arguments by hand after parsing",
-      "prefer": "{ name, description, input_schema: { type: 'object', properties, required }, strict: true }",
+      "prefer": "{ name, description, input_schema: { type: 'object', properties, required, additionalProperties: false }, strict: true }",
       "checklist": [
         "Give every custom tool a name and a JSON Schema input_schema",
-        "Set strict: true when the handler needs the declared types",
+        "Set strict: true and additionalProperties: false when the handler needs the declared types",
         "Write descriptions that state when the tool should and should not be used"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst tools: Anthropic.Tool[] = [\n  {\n    name: 'get_weather',\n    description: 'Get the current weather for a city.',\n    input_schema: {\n      type: 'object',\n      properties: { city: { type: 'string' } },\n      required: ['city'],\n    },\n    strict: true,\n  },\n];\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Weather in SF?' }],\n  tools,\n});",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst tools: Anthropic.Tool[] = [\n  {\n    name: 'get_weather',\n    description: 'Get the current weather for a city.',\n    input_schema: {\n      type: 'object',\n      properties: { city: { type: 'string' } },\n      required: ['city'],\n      additionalProperties: false,\n    },\n    strict: true,\n  },\n];\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Weather in SF?' }],\n  tools,\n});",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L6119-L6177",
       "sources": [
         "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
-        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
       ]
     },
     {
@@ -509,17 +516,17 @@
       "topic": "tools-and-structured-output",
       "title": "Answer every tool_use block with a tool_result in a user turn",
       "appliesTo": "The second and later turns of a tool-use conversation",
-      "severity": "should",
+      "severity": "must",
       "when": "message.stop_reason is 'tool_use'",
-      "guidance": "When stop_reason is 'tool_use' the assistant message contains one or more tool_use blocks, each with an id, name and input. Send that assistant message back unchanged, then a user message whose content is an array of tool_result blocks carrying the matching tool_use_id; the examples/tools.ts flow does exactly that. Set is_error: true on a tool_result to report a failed call instead of raising. Parallel tool calls arrive in the same assistant message, and each tool_use needs its own result — a missing or mismatched tool_use_id is rejected by the API.",
+      "guidance": "When stop_reason is 'tool_use' the assistant message contains one or more tool_use blocks, each with an id, name and input. Send that assistant message back unchanged, then directly after it one user message whose content starts with the tool_result blocks, one for each tool_use, carrying the matching tool_use_id; any text comes after them. examples/tools.ts shows the flow for a single call. Set is_error: true on a tool_result to report a failed call instead of raising. Parallel tool calls arrive in the same assistant message, and each tool_use needs its own result — a missing or mismatched tool_use_id is rejected by the API.",
       "avoid": "Replying with a plain { role: 'user', content: 'it is 73f' } string and dropping tool_use_id",
       "prefer": "{ role: 'user', content: [{ type: 'tool_result', tool_use_id: tool.id, content: '...' }] }",
       "checklist": [
         "Check message.stop_reason === 'tool_use' before scanning for tool_use blocks",
         "Return the assistant message unchanged, then a user turn of tool_result blocks",
-        "Match every tool_use_id and set is_error: true for failures"
+        "Answer all tool_use blocks in one user message, match every tool_use_id and set is_error: true for failures"
       ],
-      "example": "import Anthropic, { type ToolUseBlock } from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst tools: Anthropic.Tool[] = [\n  {\n    name: 'get_weather',\n    description: 'Get the current weather for a city.',\n    input_schema: { type: 'object', properties: { city: { type: 'string' } }, required: ['city'] },\n  },\n];\nconst userMessage: Anthropic.MessageParam = { role: 'user', content: 'Weather in SF?' };\nconst first = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [userMessage],\n  tools,\n});\nconst tool = first.content.find((b): b is ToolUseBlock => b.type === 'tool_use')!;\n\nawait client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [\n    userMessage,\n    { role: first.role, content: first.content },\n    { role: 'user', content: [{ type: 'tool_result', tool_use_id: tool.id, content: '73f' }] },\n  ],\n  tools,\n});",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst tools: Anthropic.Tool[] = [\n  {\n    name: 'get_weather',\n    description: 'Get the current weather for a city.',\n    input_schema: { type: 'object', properties: { city: { type: 'string' } }, required: ['city'] },\n  },\n];\nconst request = { model: 'claude-sonnet-5-5', max_tokens: 1024, tools };\nconst messages: Anthropic.MessageParam[] = [{ role: 'user', content: 'Weather in SF and LA?' }];\n\nasync function runTool(name: string, input: unknown): Promise<string> {\n  if (name !== 'get_weather') throw new Error(`Unknown tool: ${name}`);\n  return '73f'; // check input, then call your weather service here\n}\n\nconst first = await client.messages.create({ ...request, messages });\nif (first.stop_reason === 'tool_use') {\n  const results: Anthropic.ToolResultBlockParam[] = [];\n  for (const block of first.content) {\n    if (block.type !== 'tool_use') continue;\n    const result = { type: 'tool_result' as const, tool_use_id: block.id };\n    try {\n      results.push({ ...result, content: await runTool(block.name, block.input) });\n    } catch (err) {\n      results.push({ ...result, content: String(err), is_error: true });\n    }\n  }\n  messages.push({ role: 'assistant', content: first.content }, { role: 'user', content: results });\n  const answer = await client.messages.create({ ...request, messages });\n  console.log(answer.content);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/examples/tools.ts#L18-L58",
       "sources": [
@@ -534,21 +541,22 @@
       "appliesTo": "Multi-turn tool use where the model calls tools repeatedly",
       "severity": "should",
       "when": "You would otherwise write a while loop alternating model calls and tool execution",
-      "guidance": "client.beta.messages.toolRunner(body) returns a BetaToolRunner that runs the loop for you: it calls the model, executes the registered tools, feeds the tool_result blocks back and stops when the model answers without another tool call. Tools may be BetaToolUnion values or BetaRunnableTool objects — betaZodTool and betaTool turn a schema plus a handler into one. max_iterations bounds the run, and runner.done() resolves with the final message (it rejects if the run fails). At 1.23.0 the method lives on the beta Messages resource; helpers.md still spells it client.messages.toolRunner.",
+      "guidance": "client.beta.messages.toolRunner(body) returns a BetaToolRunner that runs the loop for you: it calls the model, executes the registered tools, feeds the tool_result blocks back and stops when the model answers without another tool call. Tools may be BetaToolUnion values or BetaRunnableTool objects — betaZodTool and betaTool turn a schema plus a handler into one. max_iterations bounds the run (there is no limit by default). Start the loop with await runner.runUntilDone(), with await runner, or by iterating the runner; all three reject or throw if the run fails. runner.done() only waits for a loop that something else started: on its own it never sends a request and never settles. When max_iterations is reached the last message can still have stop_reason 'tool_use'. At 1.23.0 the method lives on the beta Messages resource; one heading in helpers.md still spells it client.messages.toolRunner, which does not exist.",
       "avoid": "A while (true) loop that calls the model and runs tools with no iteration cap",
-      "prefer": "const runner = client.beta.messages.toolRunner({ model, max_tokens, messages, tools }); await runner.done()",
+      "prefer": "const runner = client.beta.messages.toolRunner({ model, max_tokens, messages, tools }); await runner.runUntilDone()",
       "checklist": [
         "Wrap each tool as a BetaRunnableTool so the runner can execute it",
         "Set max_iterations to cap the loop",
-        "Await runner.done() (or iterate the runner) and handle the rejection path"
+        "Await runner.runUntilDone() (or iterate the runner), handle the rejection and check the final stop_reason; never await runner.done() alone"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\nimport { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';\nimport { z } from 'zod/v4';\n\nconst client = new Anthropic();\n\nconst getWeather = betaZodTool({\n  name: 'get_weather',\n  description: 'Get the current weather for a city.',\n  inputSchema: z.object({ city: z.string() }),\n  run: async ({ city }) => JSON.stringify({ city, fahrenheit: 73 }),\n});\n\nconst runner = client.beta.messages.toolRunner({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  tools: [getWeather],\n  messages: [{ role: 'user', content: 'Weather in SF?' }],\n  max_iterations: 5,\n});\n\nconst finalMessage = await runner.done();\nconsole.log(finalMessage.stop_reason);",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\nimport { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod';\nimport { z } from 'zod/v4';\n\nconst client = new Anthropic();\n\nconst getWeather = betaZodTool({\n  name: 'get_weather',\n  description: 'Get the current weather for a city.',\n  inputSchema: z.object({ city: z.string() }),\n  run: async ({ city }) => JSON.stringify({ city, fahrenheit: 73 }),\n});\n\nconst runner = client.beta.messages.toolRunner({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  tools: [getWeather],\n  messages: [{ role: 'user', content: 'Weather in SF?' }],\n  max_iterations: 5,\n});\n\nconst finalMessage = await runner.runUntilDone();\nconsole.log(finalMessage.stop_reason);",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/beta/messages/messages.ts#L322-L338",
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/helpers.md#L439-L460",
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/helpers.md#L540-L560",
-        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner"
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/lib/tools/BetaToolRunner.ts#L747-L793"
       ]
     },
     {
@@ -558,13 +566,13 @@
       "appliesTo": "Requests that must return a typed JSON object",
       "severity": "should",
       "when": "You need validated JSON instead of free text",
-      "guidance": "client.messages.parse(params) calls create() and then parses the reply with the format carried in output_config.format, resolving to a ParsedMessage whose parsed_output holds the typed value (null when no parseable format was supplied, and the same field appears on text blocks). zodOutputFormat(schema) from '@anthropic-ai/sdk/helpers/zod', jsonSchemaOutputFormat for raw JSON Schema, and betaStandardSchemaOutputFormat for Standard Schema libraries build the format object. The beta namespace (client.beta.messages.parse plus helpers/beta/standard-schema) covers Valibot, ArkType and friends at this version.",
+      "guidance": "client.messages.parse(params) calls create() and then parses the reply with the format carried in output_config.format, resolving to a ParsedMessage whose parsed_output holds the typed value (null when no format was supplied or the reply has no text block; the same field appears on text blocks). When the text does not fit, for example after a refusal or a max_tokens stop, parse() throws AnthropicError 'Failed to parse structured output: ...' and you do not get the message. zodOutputFormat(schema) from '@anthropic-ai/sdk/helpers/zod', jsonSchemaOutputFormat for raw JSON Schema (it runs JSON.parse only and does not check the value), and betaStandardSchemaOutputFormat for Standard Schema libraries build the format object. The beta namespace (client.beta.messages.parse plus helpers/beta/standard-schema) covers Valibot, ArkType and friends at this version.",
       "avoid": "JSON.parse(message.content[0].text) followed by hand-written validation",
       "prefer": "await client.messages.parse({ ..., output_config: { format: zodOutputFormat(schema) } })",
       "checklist": [
         "Declare the shape inside output_config.format with zodOutputFormat or jsonSchemaOutputFormat",
         "Read parsed_output from the returned message",
-        "Handle parsed_output === null when the request carried no parseable format"
+        "Catch the AnthropicError that parse() throws for truncated or refused output, and handle parsed_output === null"
       ],
       "example": "import Anthropic from '@anthropic-ai/sdk';\nimport { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';\nimport { z } from 'zod/v4';\n\nconst client = new Anthropic();\n\nconst Numbers = z.object({ primes: z.array(z.number()) });\n\nconst message = await client.messages.parse({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'What are the first 3 prime numbers?' }],\n  output_config: { format: zodOutputFormat(Numbers) },\n});\n\nconsole.log(message.parsed_output?.primes);",
       "exampleLang": "ts",
@@ -572,7 +580,8 @@
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L448-L470",
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/lib/parser.ts#L26-L37",
-        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/lib/parser.ts#L105-L123"
       ]
     },
     {
@@ -582,20 +591,22 @@
       "appliesTo": "The tool_choice field of a Messages request",
       "severity": "should",
       "when": "You need to force, forbid, or serialise tool calls",
-      "guidance": "tool_choice is one of { type: 'auto' }, { type: 'any' }, { type: 'tool', name } or { type: 'none' }. ToolChoiceAny and ToolChoiceAuto accept disable_parallel_tool_use: true, which makes the model emit exactly one tool_use so a loop can run tools in a fixed order; 'any' forces some tool call, 'tool' forces one named tool and 'none' forbids them (usually to end a loop). Tools are declared per request, so a tool_choice that names a tool must reference a tool in that same request's tools array. Server tools such as web_search and web_fetch are declared with a versioned `type` and are steered the same way.",
+      "guidance": "tool_choice is one of { type: 'auto' }, { type: 'any' }, { type: 'tool', name } or { type: 'none' }. disable_parallel_tool_use: true limits a response to at most one tool_use with 'auto' and exactly one with 'any' or 'tool', so a loop can run tools in a fixed order; 'any' forces some tool call, 'tool' forces one named tool and 'none' forbids them (usually to end a loop). Claude Fable 5.1 and 5.2, Mythos 5.1 and 5.2, Opus 5.5 and 5.6 and Sonnet 5.5 and 5.6 reject 'any' and 'tool' with a 400: use 'auto' there, ask for the tool in the prompt and check for a tool_use block, or use structured outputs. Tools are declared per request, so a tool_choice that names a tool must reference a tool in that same request's tools array. Server tools such as web_search and web_fetch are declared with a versioned `type` and are steered the same way.",
       "avoid": "tool_choice: { type: 'tool', name: 'x' } when 'x' is not in that request's tools",
       "prefer": "tool_choice: { type: 'auto', disable_parallel_tool_use: true } when tools must run one at a time",
       "checklist": [
         "Pick auto, any, tool or none deliberately instead of leaving it implicit",
         "Set disable_parallel_tool_use when tools must run sequentially",
-        "Include the named tool in tools whenever tool_choice names one"
+        "Include the named tool in tools whenever tool_choice names one",
+        "Do not send 'any' or 'tool' to a model without forced tool use"
       ],
       "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Book the cheapest flight.' }],\n  tools: [\n    {\n      name: 'lookup_flights',\n      description: 'List flights for a route.',\n      input_schema: { type: 'object', properties: { route: { type: 'string' } }, required: ['route'] },\n    },\n  ],\n  tool_choice: { type: 'auto', disable_parallel_tool_use: true },\n});",
       "exampleLang": "ts",
-      "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L6234-L6260",
+      "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L6234-L6291",
       "sources": [
         "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
-        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use"
       ]
     },
     {
@@ -603,7 +614,7 @@
       "topic": "caching-and-batches",
       "title": "Place cache_control breakpoints on the stable prefix, not the changing tail",
       "appliesTo": "Long, reused system prompts, tool lists or document blocks",
-      "severity": "must",
+      "severity": "should",
       "when": "The same prefix is sent on many requests or many turns",
       "guidance": "Prompt caching is opt-in with cache_control: { type: 'ephemeral' }, either on the individual content blocks you want to mark (explicit breakpoints) or once at the top level of the request (automatic caching, which moves the breakpoint to the last cacheable block as the conversation grows). The cached prefix covers tools, system and messages in that order, up to and including the marked block. Up to 4 explicit breakpoints are allowed, and a 5th combined with automatic caching returns 400; the default entry lifetime is 5 minutes, with a 1-hour duration available at extra cost. Each model also has a minimum cacheable prompt length — below it the prompt is processed without caching and no error is returned.",
       "avoid": "cache_control on a block that changes every request, such as a timestamp or the newest user message",
@@ -613,7 +624,7 @@
         "Keep at most 4 explicit breakpoints",
         "Reorder tools, system or messages only when losing the cache is acceptable"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  system: [\n    {\n      type: 'text',\n      text: longStableManual,\n      cache_control: { type: 'ephemeral' },\n    },\n  ],\n  messages: [{ role: 'user', content: 'Which section covers retries?' }],\n});\n\nconsole.log(message.usage.cache_read_input_tokens);",
+      "example": "import { readFile } from 'node:fs/promises';\nimport Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst longStableManual = await readFile('manual.md', 'utf8');\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  system: [\n    {\n      type: 'text',\n      text: longStableManual,\n      cache_control: { type: 'ephemeral' },\n    },\n  ],\n  messages: [{ role: 'user', content: 'Which section covers retries?' }],\n});\n\nconsole.log(message.usage.cache_read_input_tokens);",
       "exampleLang": "ts",
       "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "sources": [
@@ -628,7 +639,7 @@
       "appliesTo": "Responses to cached Messages requests",
       "severity": "should",
       "when": "After enabling cache_control, or when a cached request is unexpectedly slow or costly",
-      "guidance": "Message.usage reports input_tokens, cache_creation_input_tokens (tokens written to the cache) and cache_read_input_tokens (tokens served from it), plus a cache_creation breakdown by TTL. The Usage doc comment states total input tokens are input_tokens + cache_creation_input_tokens + cache_read_input_tokens. If both cache fields are 0 the prompt was not cached, which the prompt-caching page attributes to a too-short prompt; the SDK's CacheMissReason union enumerates the common causes, from a changed model or system prompt to changed tools, changed messages and a previous entry that was not found.",
+      "guidance": "Message.usage reports input_tokens, cache_creation_input_tokens (tokens written to the cache) and cache_read_input_tokens (tokens served from it), plus a cache_creation breakdown by TTL. The doc comment on Message.usage states total input tokens are input_tokens + cache_creation_input_tokens + cache_read_input_tokens. If both cache fields are 0 the prompt was not cached, which the prompt-caching page attributes to a too-short prompt; for a cache that stopped matching, send diagnostics: { previous_message_id } with the id of the earlier response: the reply then has diagnostics.cache_miss_reason, which says whether the model, system prompt, tools or messages changed.",
       "avoid": "Assuming the prefix was cached because cache_control was sent",
       "prefer": "Log usage.cache_read_input_tokens and assert it is > 0 on the second identical request",
       "checklist": [
@@ -636,12 +647,14 @@
         "Repeat one identical request and confirm the second shows cache_read > 0",
         "Check the model's minimum cacheable length when both stay 0"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst { usage } = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 512,\n  system: [{ type: 'text', text: manual, cache_control: { type: 'ephemeral' } }],\n  messages: [{ role: 'user', content: 'Which section covers retries?' }],\n});\n\nconsole.log({\n  uncached: usage.input_tokens,\n  written: usage.cache_creation_input_tokens,\n  read: usage.cache_read_input_tokens,\n});",
+      "example": "import { readFile } from 'node:fs/promises';\nimport Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst manual = await readFile('manual.md', 'utf8');\n\nconst { usage } = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 512,\n  system: [{ type: 'text', text: manual, cache_control: { type: 'ephemeral' } }],\n  messages: [{ role: 'user', content: 'Which section covers retries?' }],\n});\n\nconsole.log({\n  uncached: usage.input_tokens,\n  written: usage.cache_creation_input_tokens,\n  read: usage.cache_read_input_tokens,\n});",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L6675-L6700",
       "sources": [
         "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L3044-L3050"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L3044-L3050",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L5289-L5292",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7921-L7926"
       ]
     },
     {
@@ -649,17 +662,17 @@
       "topic": "caching-and-batches",
       "title": "Submit bulk work with messages.batches and match results by custom_id",
       "appliesTo": "Non-interactive jobs that can wait an hour or more",
-      "severity": "should",
+      "severity": "must",
       "when": "Running thousands of independent Messages requests",
-      "guidance": "client.messages.batches.create({ requests: [{ custom_id, params }] }) posts a batch, where params is a MessageCreateParamsNonStreaming and custom_id is a developer-provided id unique within the batch. The returned MessageBatch carries an id and a processing_status of 'in_progress', 'canceling' or 'ended'. Poll batches.retrieve(id) until it ends, then iterate batches.results(id) — an async iterable of per-request entries — and join on custom_id, because results may be returned out of request order. batches.list() paginates and batches.cancel(id) stops a batch. The resource hangs off the Messages resource.",
+      "guidance": "client.messages.batches.create({ requests: [{ custom_id, params }] }) posts a batch, where params is a MessageCreateParamsNonStreaming and custom_id is a developer-provided id unique within the batch (1 to 64 letters, digits, hyphens or underscores). Each entry's result.type is succeeded, errored, canceled or expired. The returned MessageBatch carries an id and a processing_status of 'in_progress', 'canceling' or 'ended'. Poll batches.retrieve(id) until it ends: before that batches.results(id) throws AnthropicError 'No batch `results_url`'. results() returns a promise of an async iterable, so await it, then join on custom_id, because results may be returned out of request order. batches.list() paginates and batches.cancel(id) stops a batch. The resource hangs off the Messages resource.",
       "avoid": "Joining batch results back to inputs by array index",
-      "prefer": "{ requests: [{ custom_id, params: { model, max_tokens, messages } }] } then for await (const r of batches.results(id))",
+      "prefer": "{ requests: [{ custom_id, params: { model, max_tokens, messages } }] } then for await (const r of await batches.results(id))",
       "checklist": [
         "Give every request a unique custom_id and keep the mapping",
         "Poll processing_status until it is 'ended' before reading results",
-        "Iterate batches.results(id) and join on custom_id, never on position"
+        "Iterate await batches.results(id), check result.type and join on custom_id, never on position"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst batch = await client.messages.batches.create({\n  requests: prompts.map((prompt, i) => ({\n    custom_id: `job-${i}`,\n    params: {\n      model: 'claude-sonnet-5-5',\n      max_tokens: 1024,\n      messages: [{ role: 'user' as const, content: prompt }],\n    },\n  })),\n});\n\nfor await (const result of await client.messages.batches.results(batch.id)) {\n  console.log(result.custom_id, result.result.type);\n}",
+      "example": "import { setTimeout as sleep } from 'node:timers/promises';\nimport Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst prompts = new Map([\n  ['job-a', 'Summarise text A.'],\n  ['job-b', 'Summarise text B.'],\n]);\n\nlet batch = await client.messages.batches.create({\n  requests: [...prompts].map(([custom_id, prompt]) => ({\n    custom_id,\n    params: {\n      model: 'claude-sonnet-5-5',\n      max_tokens: 1024,\n      messages: [{ role: 'user' as const, content: prompt }],\n    },\n  })),\n});\n\n// Often takes minutes, at most 24 hours: use a scheduled job in a real service.\nwhile (batch.processing_status !== 'ended') {\n  await sleep(60_000);\n  batch = await client.messages.batches.retrieve(batch.id);\n}\n\nfor await (const { custom_id, result } of await client.messages.batches.results(batch.id)) {\n  if (result.type === 'succeeded') console.log(custom_id, result.message.content);\n  else console.error(custom_id, result.type);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/batches.ts#L31-L60",
       "sources": [
@@ -683,7 +696,7 @@
         "Give every request max_tokens of at least 1",
         "Expect a 24-hour expiry and download results within 29 days"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst CHUNK = 10_000; // stay well under 100,000 requests / 256 MB per batch\n\nfor (let i = 0; i < prompts.length; i += CHUNK) {\n  const batch = await client.messages.batches.create({\n    requests: prompts.slice(i, i + CHUNK).map((prompt, j) => ({\n      custom_id: `job-${i + j}`,\n      params: {\n        model: 'claude-sonnet-5-5',\n        max_tokens: 1024, // >= 1 inside a batch\n        messages: [{ role: 'user' as const, content: prompt }],\n      },\n    })),\n  });\n  console.log(batch.id, batch.processing_status);\n}",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst prompts = ['Summarise text A.', 'Summarise text B.']; // your own jobs\nconst CHUNK = 10_000; // stay well under 100,000 requests / 256 MB per batch\n\nfor (let i = 0; i < prompts.length; i += CHUNK) {\n  const batch = await client.messages.batches.create({\n    requests: prompts.slice(i, i + CHUNK).map((prompt, j) => ({\n      custom_id: `job-${i + j}`,\n      params: {\n        model: 'claude-sonnet-5-5',\n        max_tokens: 1024, // >= 1 inside a batch\n        messages: [{ role: 'user' as const, content: prompt }],\n      },\n    })),\n  });\n  console.log(batch.id, batch.processing_status);\n}",
       "exampleLang": "ts",
       "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
       "sources": [
@@ -697,15 +710,15 @@
       "appliesTo": "Latency-sensitive conversations with a long, stable prefix",
       "severity": "should",
       "when": "Time-to-first-token matters and the system prompt or tool list is large",
-      "guidance": "max_tokens: 0 is a documented value: the request populates the prompt cache without generating a response, so the first real user turn reads a warm entry instead of paying the cache-miss latency. The pre-warm request is billed as a cache write when the prefix was not already cached — confirm with usage.cache_creation_input_tokens — and produces zero output tokens. It is not available inside Message Batches, where every request needs max_tokens of at least 1, so pre-warm with a normal messages.create call on the same account and model that will serve the real request.",
-      "avoid": "Sending a throwaway 'hello' request to warm the cache: it caches a different prefix",
-      "prefer": "client.messages.create({ ..., max_tokens: 0, cache_control: { type: 'ephemeral' } })",
+      "guidance": "max_tokens: 0 is a documented value: the request populates the prompt cache without generating a response, so the first real user turn reads a warm entry instead of paying the cache-miss latency. Put cache_control on the last block that the real request shares, usually the end of the system prompt or tool list: with the top-level cache_control the breakpoint lands on the placeholder message and the real request misses the cache. Keep model, tools, thinking and effort the same too. The pre-warm request is billed as a cache write when the prefix was not already cached — confirm with usage.cache_creation_input_tokens — and produces zero output tokens. It is rejected together with stream: true, thinking type 'enabled', output_config.format or a tool_choice of 'any' or 'tool', and inside Message Batches, where every request needs max_tokens of at least 1, so pre-warm with a normal messages.create call in the same workspace that will serve the real request.",
+      "avoid": "Sending a throwaway 'hello' request to warm the cache, or pre-warming with only the top-level cache_control: both cache a different prefix",
+      "prefer": "client.messages.create({ ..., max_tokens: 0, system: [{ type: 'text', text, cache_control: { type: 'ephemeral' } }] })",
       "checklist": [
-        "Use the exact system prompt, tools and early turns the real request will send",
+        "Use the exact system prompt, tools, thinking and effort the real request will send, and put cache_control on the last shared block",
         "Set max_tokens: 0 and read usage.cache_creation_input_tokens to confirm the write",
         "Do not try to pre-warm from inside a Message Batch"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst warm = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 0, // no output; only writes the cache\n  cache_control: { type: 'ephemeral' },\n  system: [{ type: 'text', text: longStableManual }],\n  messages: [{ role: 'user', content: 'warmup' }],\n});\n\nconsole.log(warm.usage.cache_creation_input_tokens, warm.usage.output_tokens);",
+      "example": "import { readFile } from 'node:fs/promises';\nimport Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst longStableManual = await readFile('manual.md', 'utf8');\n\nconst warm = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 0, // no output; only writes the cache\n  system: [\n    // The breakpoint must be here, not on the placeholder message.\n    { type: 'text', text: longStableManual, cache_control: { type: 'ephemeral' } },\n  ],\n  messages: [{ role: 'user', content: 'warmup' }],\n});\n\nconsole.log(warm.usage.cache_creation_input_tokens, warm.usage.output_tokens);",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L7813-L7827",
       "sources": [
@@ -718,9 +731,9 @@
       "topic": "retries-timeouts-and-errors",
       "title": "Know what the built-in retry policy retries before adding your own",
       "appliesTo": "Any request that can fail transiently",
-      "severity": "must",
+      "severity": "should",
       "when": "Deciding whether to add a retry loop around an Anthropic call",
-      "guidance": "The client retries a request up to maxRetries times (default 2; forced to 0 when the request body is a stream). shouldRetry() retries 408, 409, 429 and any 5xx, obeys an x-should-retry: true/false header from the server, and performs one reactive refresh-and-retry on a 401 when the request used a cached bearer token. retryRequest() waits for retry-after-ms or retry-after when the value is usable, otherwise backs off from 0.5 s, doubling per attempt with a ceiling of 8 s, and applies up to 25% jitter; the sleep honours the request's AbortSignal.",
+      "guidance": "The client retries a request up to maxRetries times (default 2; forced to 0 when the request body is a stream). Connection errors and timeouts are retried like the status codes below; an error after a stream has started is not. shouldRetry() retries 408, 409, 429 and any 5xx, obeys an x-should-retry: true/false header from the server, and performs one reactive refresh-and-retry on a 401 when the request used a cached bearer token. retryRequest() waits for retry-after-ms or retry-after when the value is usable, otherwise backs off from 0.5 s, doubling per attempt with a ceiling of 8 s, and applies up to 25% jitter; the sleep honours the request's AbortSignal.",
       "avoid": "Wrapping every call in your own retry loop that ignores the SDK backoff and the retry-after header",
       "prefer": "Raise maxRetries on the client or the request and let the SDK schedule the retries",
       "checklist": [
@@ -732,7 +745,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2114-L2152",
       "sources": [
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2154-L2193",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2154-L2208",
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1734-L1737"
       ]
     },
@@ -743,20 +756,21 @@
       "appliesTo": "The timeout and streamIdleTimeout options",
       "severity": "should",
       "when": "A call may run long, or the calling service has its own deadline",
-      "guidance": "timeout is milliseconds: ClientOptions.timeout defaults to 600000 (ten minutes) and a per-request options.timeout overrides it. The request builder validates timeout with validatePositiveInteger when the option is present, so a negative or fractional value throws AnthropicError before the request goes out. streamIdleTimeout (client option, 300000 ms by default) bounds how long a stream may go silent and accepts null for no limit; a per-request streamIdleTimeout overrides the client's. Exceeding the timeout raises APIConnectionTimeoutError rather than hanging.",
+      "guidance": "timeout is milliseconds: ClientOptions.timeout defaults to 600000 (ten minutes) and a per-request options.timeout overrides it. The request builder validates timeout with validatePositiveInteger when the option is present, so a negative or fractional value throws AnthropicError before the request goes out. streamIdleTimeout (client option, 300000 ms by default) bounds how long a stream may go silent and accepts null for no limit; a per-request streamIdleTimeout overrides the client's. timeout covers the whole answer of a normal call but only the start of a stream; streamIdleTimeout has no effect outside a stream. Exceeding either raises APIConnectionTimeoutError. A timed-out request is retried first, so a call can take timeout x (maxRetries + 1).",
       "avoid": "Passing seconds or a string as timeout, or letting a hung request hold a worker forever",
       "prefer": "new Anthropic({ timeout: 120000 }) plus a per-call options.timeout where one call needs more",
       "checklist": [
         "Express timeout and streamIdleTimeout in milliseconds",
         "Set an explicit timeout for any call that may exceed ten minutes",
-        "Catch APIConnectionTimeoutError separately from the API error classes"
+        "Check for APIConnectionTimeoutError before Anthropic.APIError, which is its parent class"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic({ timeout: 120_000 });\n\ntry {\n  const message = await client.messages.create(\n    { model: 'claude-sonnet-5-5', max_tokens: 4096, messages: [{ role: 'user', content: 'long task' }] },\n    { timeout: 300_000, streamIdleTimeout: null },\n  );\n  console.log(message.id);\n} catch (err) {\n  if (err instanceof Anthropic.APIConnectionTimeoutError) console.error('timed out');\n}",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic({ timeout: 120_000 });\n\ntry {\n  const message = await client.messages.create(\n    { model: 'claude-sonnet-5-5', max_tokens: 4096, messages: [{ role: 'user', content: 'long task' }] },\n    { timeout: 300_000, maxRetries: 0 }, // a retry would start the 5 minutes again\n  );\n  console.log(message.id);\n} catch (err) {\n  if (!(err instanceof Anthropic.APIConnectionTimeoutError)) throw err;\n  console.error('timed out');\n}",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/internal/request-options.ts#L74-L89",
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L2243-L2243",
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1150-L1152"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1150-L1152",
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/internal/utils/values.ts#L46-L54"
       ]
     },
     {
@@ -764,13 +778,13 @@
       "topic": "retries-timeouts-and-errors",
       "title": "Branch on the SDK's error classes, never on message text",
       "appliesTo": "The catch block around an Anthropic API call",
-      "severity": "must",
+      "severity": "should",
       "when": "Handling a failure from the API",
-      "guidance": "Errors form a tree rooted at AnthropicError. APIError carries status, headers, error (the JSON body), requestID, workspaceID, apiMessage, type and errorCode, and its doc comment says the human-readable message wording can change, so do not match on it. Subclasses include APIUserAbortError, APIConnectionError, APIConnectionTimeoutError, BadRequestError (400), AuthenticationError (401), PermissionDeniedError (403), NotFoundError (404), RequestTimeoutError (408), ConflictError (409), UnprocessableEntityError (422), RateLimitError (429) and InternalServerError (with OverloadedError under it); per-code classes such as AvailableToolsLimitExceededError extend BadRequestError.",
+      "guidance": "Errors form a tree rooted at AnthropicError. APIError carries status, headers, error (the JSON body), requestID, workspaceID, apiMessage, type and errorCode, and its doc comment says the human-readable message wording can change, so do not match on it. Subclasses include APIUserAbortError, APIConnectionError and APIConnectionTimeoutError (all without a response, so status is undefined), BadRequestError (400), AuthenticationError (401), PermissionDeniedError (403), NotFoundError (404), RequestTimeoutError (408), ConflictError (409), UnprocessableEntityError (422), RateLimitError (429) and InternalServerError (with OverloadedError under it); per-code classes such as AvailableToolsLimitExceededError extend BadRequestError.",
       "avoid": "if (err.message.includes('rate limit'))",
       "prefer": "if (err instanceof Anthropic.RateLimitError) { ... } with err.requestID logged",
       "checklist": [
-        "Catch Anthropic.APIError first, then the specific subclasses you handle",
+        "Test for the specific subclasses first and for Anthropic.APIError last: it is the parent of all of them",
         "Read err.status, err.errorCode and err.requestID rather than err.message",
         "Rethrow unknown errors after logging the request id"
       ],
@@ -779,7 +793,7 @@
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/core/error.ts#L23-L58",
       "sources": [
         "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/core/error.ts#L296-L300",
-        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/core/error.ts#L311-L312"
+        "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/core/error.ts#L311-L342"
       ]
     },
     {
@@ -789,15 +803,15 @@
       "appliesTo": "Requests and streams that a user or a deadline may cancel",
       "severity": "should",
       "when": "A user cancels, a request deadline expires, or a stream is no longer needed",
-      "guidance": "Every API method takes options as its second argument; passing { signal } from an AbortController aborts the in-flight fetch and rejects with APIUserAbortError. The client checks signal.aborted before sending and again if the signal fired while fetch was running. For streams, break out of the for await loop or call stream.abort() (equivalent to stream.controller.abort()); MessageStream maps abort-shaped errors to APIUserAbortError and emits 'abort'. examples/cancellation.ts demonstrates both the break and the external abort. Treat APIUserAbortError as a normal cancellation, not a failure.",
+      "guidance": "Every API method takes request options as its last argument (the second one of create() and stream()); passing { signal } from an AbortController aborts the in-flight fetch and rejects with APIUserAbortError. The client checks signal.aborted before sending and again if the signal fired while fetch was running. For streams, break out of the for await loop or call stream.abort() (equivalent to stream.controller.abort()); MessageStream maps abort-shaped errors to APIUserAbortError and emits 'abort', and a for await loop over it throws that error. The raw stream of create({ stream: true }) just ends, so check signal.aborted after the loop. examples/cancellation.ts demonstrates both the break and the external abort. Treat APIUserAbortError as a normal cancellation, not a failure.",
       "avoid": "Letting a request that is no longer needed run to completion because nothing aborts it",
       "prefer": "const controller = new AbortController(); client.messages.create(params, { signal: controller.signal })",
       "checklist": [
         "Create one AbortController per user action or deadline",
-        "Pass { signal } as the second argument to the API method",
+        "Pass { signal } in the request options, the last argument of the API method",
         "Treat APIUserAbortError as a cancellation, not an error to alert on"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst controller = new AbortController();\n\nconst stream = client.messages.stream(\n  {\n    model: 'claude-sonnet-5-5',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: 'Explain AbortSignal in one sentence.' }],\n  },\n  { signal: controller.signal },\n);\n\nfor await (const event of stream) {\n  if (event.type === 'content_block_delta') controller.abort();\n}\n\n// Or cancel from outside the loop with stream.abort().",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\nconst controller = new AbortController();\nprocess.once('SIGINT', () => controller.abort()); // or a cancel button, a deadline, ...\n\nconst stream = client.messages.stream(\n  {\n    model: 'claude-sonnet-5-5',\n    max_tokens: 1024,\n    messages: [{ role: 'user', content: 'Explain AbortSignal in one sentence.' }],\n  },\n  { signal: controller.signal },\n);\n\ntry {\n  for await (const event of stream) {\n    if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {\n      process.stdout.write(event.delta.text);\n    }\n  }\n} catch (err) {\n  if (!(err instanceof Anthropic.APIUserAbortError)) throw err;\n  console.log('\\ncancelled');\n}\n\n// To stop from inside the loop, use break.",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1760-L1784",
       "sources": [
@@ -812,15 +826,16 @@
       "appliesTo": "Messages returned by create(), parse() or a stream's finalMessage()",
       "severity": "should",
       "when": "Reading the content of a response",
-      "guidance": "Message.stop_reason is a StopReason: 'end_turn', 'max_tokens', 'stop_sequence', 'tool_use', 'pause_turn', 'refusal' or 'model_context_window_exceeded'. A max_tokens stop means the answer was truncated mid-thought, tool_use means there are tool_use blocks to answer, refusal means the model declined and the message carries stop_details as RefusalStopDetails, and reaching the context window is reported as its own stop reason rather than as an error. Branch on stop_reason before parsing content, and use client.messages.countTokens() to count a prompt (tools, images and documents included) before sending one that may not fit.",
+      "guidance": "Message.stop_reason is a StopReason: 'end_turn', 'max_tokens', 'stop_sequence', 'tool_use', 'pause_turn', 'refusal' or 'model_context_window_exceeded'. Newer models can return a value that this release does not list, such as 'schema_enforcement_failed' (strict tools and structured outputs after Claude 5.5; discard that response), so do not treat an unknown value as success. A max_tokens stop means the answer was truncated mid-thought, tool_use means there are tool_use blocks to answer, pause_turn means a server tool loop paused: send the content back unchanged to continue, refusal means the model declined and the message carries stop_details as RefusalStopDetails, and reaching the context window is reported as its own stop reason rather than as an error. Branch on stop_reason before parsing content, and use client.messages.countTokens() to count a prompt (tools, images and documents included) before sending one that may not fit.",
       "avoid": "Reading message.content[0].text without checking message.stop_reason",
       "prefer": "if (message.stop_reason === 'max_tokens') ... else if (message.stop_reason === 'tool_use') ...",
       "checklist": [
         "Switch on message.stop_reason after every call",
         "Handle max_tokens by raising the limit or continuing the conversation",
-        "Handle refusal and model_context_window_exceeded separately from thrown errors"
+        "Handle refusal and model_context_window_exceeded separately from thrown errors",
+        "Treat an unknown stop_reason as a failure, not as a complete answer"
       ],
-      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Explain context windows.' }],\n});\n\nswitch (message.stop_reason) {\n  case 'end_turn':\n    console.log(message.content);\n    break;\n  case 'max_tokens':\n    console.warn('truncated: raise max_tokens or continue the turn');\n    break;\n  case 'tool_use':\n    console.log('needs tool results');\n    break;\n  case 'refusal':\n    console.warn('declined', message.stop_details);\n    break;\n  default:\n    console.log(message.stop_reason);\n}",
+      "example": "import Anthropic from '@anthropic-ai/sdk';\n\nconst client = new Anthropic();\n\nconst message = await client.messages.create({\n  model: 'claude-sonnet-5-5',\n  max_tokens: 1024,\n  messages: [{ role: 'user', content: 'Explain context windows.' }],\n});\n\nswitch (message.stop_reason) {\n  case 'end_turn':\n    console.log(message.content);\n    break;\n  case 'max_tokens':\n    console.warn('truncated: raise max_tokens or continue the turn');\n    break;\n  case 'tool_use':\n    console.log('needs tool results');\n    break;\n  case 'refusal':\n    console.warn('declined', message.stop_details);\n    break;\n  default: // pause_turn, model_context_window_exceeded or a value newer than this SDK\n    throw new Error(`unhandled stop_reason: ${message.stop_reason}`);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/resources/messages/messages.ts#L5759-L5766",
       "sources": [
