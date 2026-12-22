@@ -1,0 +1,488 @@
+[
+  {
+    "rule": "ASTRO-002",
+    "blocks": true,
+    "name": "no config",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "export const collections = { blog: defineCollection() };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-002",
+    "blocks": true,
+    "name": "collection name instead of a config",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "export const collections = { blog: defineCollection('blog') };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-002",
+    "blocks": false,
+    "name": "loader",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "import { glob } from 'astro/loaders';",
+        "export const collections = { blog: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/data/blog' }) }) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-002",
+    "blocks": false,
+    "name": "empty config",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "export const collections = { blog: defineCollection({}) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-002",
+    "blocks": false,
+    "name": "array is only logged",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "export const collections = { blog: defineCollection([]) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-003",
+    "blocks": true,
+    "name": "no name",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getCollection } from 'astro:content';",
+        "export const allPosts = () => getCollection();"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-003",
+    "blocks": true,
+    "name": "null name",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getCollection } from 'astro:content';",
+        "export const allPosts = async () => (await getCollection(null)).length;"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-003",
+    "blocks": false,
+    "name": "name and filter",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getCollection } from 'astro:content';",
+        "export const allPosts = () => getCollection('blog', ({ data }) => data.draft !== true);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-003",
+    "blocks": false,
+    "name": "query object",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getCollection } from 'astro:content';",
+        "export const allPosts = () => getCollection({ name: 'blog' });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-003",
+    "blocks": false,
+    "name": "empty name only warns",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getCollection } from 'astro:content';",
+        "export const allPosts = () => getCollection('');"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-004",
+    "blocks": true,
+    "name": "no argument",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntry } from 'astro:content';",
+        "export const firstPost = () => getEntry();"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-004",
+    "blocks": true,
+    "name": "null reference",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntry } from 'astro:content';",
+        "export async function author() {",
+        "  const entry = await getEntry(null);",
+        "  return entry.data;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-004",
+    "blocks": false,
+    "name": "name and id",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntry } from 'astro:content';",
+        "export const firstPost = () => getEntry('blog', 'post-1');"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-004",
+    "blocks": false,
+    "name": "reference object",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntry } from 'astro:content';",
+        "export const firstPost = () => getEntry({ collection: 'blog', id: 'post-1' });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-005",
+    "blocks": true,
+    "name": "single reference",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntries } from 'astro:content';",
+        "export const related = () => getEntries({ collection: 'blog', id: 'post-1' });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-005",
+    "blocks": true,
+    "name": "collection name",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntries } from 'astro:content';",
+        "export const related = () => getEntries('blog');"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-005",
+    "blocks": false,
+    "name": "reference list",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntries } from 'astro:content';",
+        "export const related = () => getEntries([{ collection: 'blog', id: 'post-1' }]);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-005",
+    "blocks": false,
+    "name": "empty list",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntries } from 'astro:content';",
+        "export const related = () => getEntries([]);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-005",
+    "blocks": false,
+    "name": "references of an entry",
+    "files": {
+      "src/lib/posts.ts": [
+        "import { getEntries, type CollectionEntry } from 'astro:content';",
+        "export const related = (post: CollectionEntry<'blog'>) => getEntries(post.data.relatedPosts);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-008",
+    "blocks": true,
+    "name": "no Vite config",
+    "files": {
+      "vitest.config.ts": [
+        "import { getViteConfig } from 'astro/config';",
+        "export default getViteConfig();"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-008",
+    "blocks": true,
+    "name": "null Vite config",
+    "files": {
+      "vitest.config.ts": [
+        "import { getViteConfig } from 'astro/config';",
+        "export default getViteConfig(null, { site: 'https://example.com' });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-008",
+    "blocks": false,
+    "name": "empty Vite config",
+    "files": {
+      "vitest.config.ts": [
+        "import { getViteConfig } from 'astro/config';",
+        "export default getViteConfig({});"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-008",
+    "blocks": false,
+    "name": "test options",
+    "files": {
+      "vitest.config.ts": [
+        "import { getViteConfig } from 'astro/config';",
+        "export default getViteConfig({ test: { globals: true } });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-010",
+    "blocks": true,
+    "name": "live collection in the content config",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "import { storeLoader } from './loader';",
+        "export const collections = { products: defineCollection({ type: 'live', loader: storeLoader() }) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-010",
+    "blocks": false,
+    "name": "build-time loader",
+    "files": {
+      "src/content.config.ts": [
+        "import { defineCollection } from 'astro:content';",
+        "import { file } from 'astro/loaders';",
+        "export const collections = { products: defineCollection({ loader: file('src/data/products.json') }) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-010",
+    "blocks": false,
+    "name": "live collection",
+    "files": {
+      "src/live.config.ts": [
+        "import { defineLiveCollection } from 'astro:content';",
+        "import { storeLoader } from './loader';",
+        "export const collections = { products: defineLiveCollection({ loader: storeLoader() }) };"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-011",
+    "blocks": true,
+    "name": "path instead of options",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "export const heroImage = () => getImage('/images/hero.png');"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-011",
+    "blocks": true,
+    "name": "options in an array",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage([{ src: hero }]);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-011",
+    "blocks": false,
+    "name": "options object",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero, format: 'avif', width: 80 });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-012",
+    "blocks": true,
+    "name": "no src",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "export const heroImage = () => getImage({ format: 'avif', width: 800 });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-012",
+    "blocks": true,
+    "name": "null src",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "export const heroImage = () => getImage({ src: null, width: 800 });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-012",
+    "blocks": false,
+    "name": "imported image",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-012",
+    "blocks": false,
+    "name": "dynamic import",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "export const heroImage = () => getImage({ src: import('../assets/hero.png') });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-012",
+    "blocks": false,
+    "name": "public path with size",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "export const birdImage = () => getImage({ src: '/images/bird.jpg', width: 50, height: 50 });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-013",
+    "blocks": true,
+    "name": "no image config",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro/assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero, width: 80 });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-013",
+    "blocks": true,
+    "name": "null image config",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro/assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero }, null);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-013",
+    "blocks": false,
+    "name": "image config of the project",
+    "files": {
+      "src/lib/image.ts": [
+        "import { imageConfig } from 'astro:assets';",
+        "import { getImage } from 'astro/assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero }, imageConfig);"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-013",
+    "blocks": false,
+    "name": "wrapper",
+    "files": {
+      "src/lib/image.ts": [
+        "import { getImage } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const heroImage = () => getImage({ src: hero });"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-014",
+    "blocks": true,
+    "name": "no alt in Astro JSX",
+    "files": {
+      "src/components/Hero.tsx": [
+        "/** @jsxImportSource astro */",
+        "import { Image } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const Hero = () => <Image src={hero} />;"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-014",
+    "blocks": true,
+    "name": "null alt in a React component",
+    "files": {
+      "src/components/Card.tsx": [
+        "import { Image } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export default function Card() {",
+        "  return <Image src={hero} alt={null} />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-014",
+    "blocks": false,
+    "name": "alt text in Astro JSX",
+    "files": {
+      "src/components/Hero.tsx": [
+        "/** @jsxImportSource astro */",
+        "import { Image } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const Hero = () => <Image src={hero} alt=\"A rocket on the launch pad\" />;"
+      ]
+    }
+  },
+  {
+    "rule": "ASTRO-014",
+    "blocks": false,
+    "name": "decorative image in Astro JSX",
+    "files": {
+      "src/components/Hero.tsx": [
+        "/** @jsxImportSource astro */",
+        "import { Image } from 'astro:assets';",
+        "import hero from '../assets/hero.png';",
+        "export const Hero = () => <Image src={hero} alt=\"\" />;"
+      ]
+    }
+  }
+]

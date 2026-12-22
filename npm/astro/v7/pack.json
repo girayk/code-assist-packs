@@ -22,11 +22,18 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject"
+            },
+            {
+              "kind": "array"
+            }
+          ]
         },
         "rule": {
           "id": "ASTRO-002",
-          "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L882-L892",
           "requirement": "defineCollection(config) reads config.type before validating the collection config, so it must be called with a collection config object.",
           "fix": "Pass the collection config object: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/data/blog' }), schema })."
@@ -47,9 +54,8 @@
         },
         "rule": {
           "id": "ASTRO-003",
-          "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L149-L163",
-          "requirement": "getCollection(collectionOrQuery, filter?) requires a collection name string or a CollectionQuery object ({ name, ... }) as its first argument.",
+          "requirement": "getCollection(collectionOrQuery, filter?) destructures its first argument when it is not a string, so a missing or null argument throws a TypeError. Pass a collection name or a query object ({ name, ... }).",
           "fix": "Pass the collection name as a string literal that matches a defined collection, for example getCollection('blog', ({ data }) => data.draft !== true)."
         }
       }
@@ -68,9 +74,8 @@
         },
         "rule": {
           "id": "ASTRO-004",
-          "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L230-L258",
-          "requirement": "getEntry(collectionOrLookupObject, ...) requires either a collection name string or a { collection, id } reference object as its first argument.",
+          "requirement": "getEntry(collectionOrLookupObject, ...) reads the collection from its first argument, so a missing or null argument throws a TypeError. Pass a collection name with an entry id, or a { collection, id } reference object.",
           "fix": "Pass a collection name and entry id (getEntry('blog', 'post-1')) or a reference object (getEntry(ref))."
         }
       }
@@ -89,7 +94,6 @@
         },
         "rule": {
           "id": "ASTRO-005",
-          "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L331-L338",
           "requirement": "getEntries(entries) resolves each lookup with entries.map(...), so its first argument must be an array of { collection, id } lookups; anything else fails on the map call.",
           "fix": "Pass an array of lookups, for example getEntries(post.data.relatedPosts) or getEntries([{ collection: 'blog', id: 'post-1' }])."
@@ -111,8 +115,8 @@
         "rule": {
           "id": "ASTRO-006",
           "advisory": true,
-          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L834-L860",
-          "requirement": "reference(collection) builds a Zod transform that reads lookupMap[collection]; a missing or non-string name can never match a registered collection and every referenced value fails validation as an invalid reference.",
+          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L834-L868",
+          "requirement": "reference(collection) stores the collection name in every parsed reference ({ id, collection }). Without a valid name a string id still parses, but getEntry() on it finds nothing and a { collection, id } value fails validation.",
           "fix": "Pass the target collection name, for example author: reference('authors') or relatedPosts: z.array(reference('blog'))."
         }
       }
@@ -133,7 +137,7 @@
           "id": "ASTRO-007",
           "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/config/index.ts#L11-L17",
-          "requirement": "defineConfig(config: AstroUserConfig) only returns its argument, so the astro.config default export is whatever is passed in: passing a string, an array or nothing at all produces a config that Astro cannot read.",
+          "requirement": "defineConfig(config) only returns its argument, and Astro reads options only from an object: with a string, an array or no argument the build runs with default options and your settings are ignored.",
           "fix": "Pass the config object: export default defineConfig({ output: 'static', integrations: [] })."
         }
       }
@@ -148,13 +152,12 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "nonNullish"
         },
         "rule": {
           "id": "ASTRO-008",
-          "advisory": true,
-          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/config/index.ts#L22-L30",
-          "requirement": "getViteConfig(inlineConfig: UserConfig) closes over inlineConfig, dereferences inlineConfig.root when it creates the settings and merges it into the resolved Vite config, so it needs a Vite config object (use {} when no Vite options are needed).",
+          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/config/index.ts#L22-L67",
+          "requirement": "getViteConfig(userViteConfig, inlineAstroConfig) reads userViteConfig.root when Vite calls the returned getter, so a missing or null argument makes every Vite or Vitest start fail with a TypeError (use {} when no Vite options are needed).",
           "fix": "Call getViteConfig({}) or pass your Vite UserConfig, then export the returned async config getter."
         }
       }
@@ -175,7 +178,7 @@
           "id": "ASTRO-009",
           "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/core/middleware/defineMiddleware.ts#L3-L5",
-          "requirement": "defineMiddleware(fn) is a type-only wrapper that returns its argument unchanged, so the value assigned to onRequest must be a middleware function; a non-function is stored as the handler and fails when Astro invokes it.",
+          "requirement": "defineMiddleware(fn) is a type-only wrapper that returns its argument unchanged. A missing or empty value is skipped, so no middleware runs; any other non-function handler makes every request fail with a TypeError.",
           "fix": "Pass the handler: export const onRequest = defineMiddleware((context, next) => next())."
         }
       }
@@ -198,9 +201,9 @@
             "live"
           ],
           "allowMissing": true,
+          "objectOnly": true,
           "rule": {
             "id": "ASTRO-010",
-            "advisory": true,
             "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/content/runtime.ts#L882-L892",
             "requirement": "defineCollection({ type: 'live' }) throws LiveContentConfigError; live collections must be defined with defineLiveCollection() in src/live.config.ts.",
             "fix": "Move live collection definitions to src/live.config.ts using defineLiveCollection() instead of defineCollection({ type: 'live' })."
@@ -222,10 +225,10 @@
         },
         "rule": {
           "id": "ASTRO-011",
-          "advisory": true,
           "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/assets/internal.ts#L65-L75",
-          "requirement": "getImage(options) throws ExpectedImageOptions ('Expected getImage() parameter to be an object') when the first argument is missing or not an object, because image options must be passed as one object rather than positionally.",
-          "fix": "Call getImage({ src: heroImage, format: 'avif', width: 800 })."
+          "requirement": "getImage(options) throws ExpectedImageOptions ('Expected getImage() parameter to be an object') when the first argument is missing or not an object, and ExpectedImage when it is an array: image options must be passed as one object rather than positionally.",
+          "fix": "Call getImage({ src: heroImage, format: 'avif', width: 800 }).",
+          "test": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/test/core-image.test.ts#L905-L912"
         }
       }
     },
@@ -245,10 +248,10 @@
           "expect": "present",
           "rule": {
             "id": "ASTRO-012",
-            "advisory": true,
             "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/assets/internal.ts#L76-L85",
-            "requirement": "The image service validateOptions step throws ExpectedImage when options.src is missing or is neither an imported image object nor a string path: src is the one required key of the getImage() options object.",
-            "fix": "Pass src as an imported local image (import hero from '../assets/hero.png') or as a public/remote path string, for example getImage({ src: hero, format: 'avif' })."
+            "requirement": "getImage() throws ExpectedImage when options.src is missing and a TypeError when it is null: src is the one required key of the options object.",
+            "fix": "Pass src as an imported local image (import hero from '../assets/hero.png'), for example getImage({ src: hero, format: 'avif' }), or as a public/remote path string together with width and height.",
+            "test": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/test/core-image.test.ts#L914-L921"
           }
         }
       ]
@@ -263,14 +266,18 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "plainObject"
+          "kind": "nonNullish"
+        },
+        "whenArg": {
+          "argument": 0,
+          "field": "layout",
+          "absent": true
         },
         "rule": {
           "id": "ASTRO-013",
-          "advisory": true,
-          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/assets/internal.ts#L199-L202",
-          "requirement": "getImage(options, imageConfig) from the astro/assets entrypoint forwards imageConfig to service.validateOptions, service.getURL and service.getHTMLAttributes; the base service destructures domains/remotePatterns from it, so the image config object is required (the astro:assets wrapper supplies it).",
-          "fix": "Pass the resolved image config as the second argument, or import getImage from astro:assets where the config is injected for you."
+          "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/src/assets/internal.ts#L155",
+          "requirement": "getImage(options, imageConfig, logger) from the astro/assets entrypoint reads imageConfig.layout when options has no layout, so a missing image config throws a TypeError. The astro:assets wrapper supplies the config and the logger.",
+          "fix": "Import getImage from astro:assets, which passes the image config for you, or pass imageConfig from astro:assets as the second argument."
         }
       }
     },
@@ -289,10 +296,9 @@
           "expect": "present",
           "rule": {
             "id": "ASTRO-014",
-            "advisory": true,
             "source": "https://github.com/withastro/astro/blob/e5cd3347b605d598d50995825f7eb149937fc3e8/packages/astro/components/Image.astro#L14-L16",
-            "requirement": "The <Image /> component throws ImageMissingAlt ('The alt property is required.') when alt is undefined or null, including for decorative images, which must pass alt=\"\" explicitly.",
-            "fix": "Always pass alt: <Image src={hero} alt=\"A rocket on the launch pad\" />, or alt=\"\" when the image is purely decorative."
+            "requirement": "The <Image /> component throws ImageMissingAlt ('Image missing \"alt\" property.') when alt is undefined or null, including for decorative images, which must pass alt=\"\" explicitly. Inside a UI framework component such as React it cannot render at all (InvalidComponentArgs).",
+            "fix": "Pass alt: <Image src={hero} alt=\"A rocket on the launch pad\" />, or alt=\"\" for a decorative image. In a UI framework component use <img src={hero.src} width={hero.width} height={hero.height} alt=\"...\" />."
           }
         }
       ]
@@ -323,7 +329,7 @@
       "topic": "core",
       "title": "Configure the project from astro.config.mjs with defineConfig()",
       "appliesTo": "Every Astro project",
-      "severity": "must",
+      "severity": "should",
       "when": "Creating a project or adding integrations, adapters, image or markdown options",
       "guidance": "Astro reads astro.config.mjs (.ts, .js, .mjs and .cjs are also supported) from the project root. Export the config object wrapped in defineConfig() imported from astro/config so you get IntelliSense and type safety; the helper only returns the object it is given, so integrations, adapter, output, image, markdown and vite settings all live in that one object literal. Keep the default project layout: src/pages for file-based routes, src/components and src/layouts for UI, public/ for unprocessed static files, src/content.config.ts for collections, dist/ for build output.",
       "avoid": "A bare export default {...} without defineConfig(), or settings left in files nothing imports",
@@ -359,7 +365,7 @@
         "pages share head/shell markup through a layout component",
         "no interactivity assumed without client:* or <script>"
       ],
-      "example": "---\nimport Layout from '../layouts/Layout.astro';\ninterface Props { title: string; }\nconst { title } = Astro.props;\nconst posts = await getPosts(); // server-only\n---\n<Layout title={title}>\n  <h1>{title}</h1>\n  <ul>\n    {posts.map((post) => <li><a href={`/blog/${post.id}`}>{post.title}</a></li>)}\n  </ul>\n</Layout>\n",
+      "example": "---\nimport Layout from '../layouts/Layout.astro';\nimport { getPosts } from '../lib/posts'; // server-only\ninterface Props { title: string; }\nconst { title } = Astro.props;\nconst posts = await getPosts();\n---\n<Layout title={title}>\n  <h1>{title}</h1>\n  <ul>\n    {posts.map((post) => <li><a href={`/blog/${post.id}`}>{post.title}</a></li>)}\n  </ul>\n</Layout>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/basics/astro-components/",
       "sources": [
@@ -373,7 +379,7 @@
       "appliesTo": "Client-side scripts inside .astro files",
       "severity": "should",
       "when": "Adding event handling or browser behaviour to a page",
-      "guidance": "A plain <script> in an Astro component is processed: Astro bundles local and npm imports, emits type=\"module\" automatically, inlines the bundle when it is small enough, and includes the script once per page even if the component renders several times. Add the is:inline directive only when the exact bytes must reach the HTML (third-party snippet, public/ file or external URL): inline scripts are not bundled or type-checked and are duplicated per component instance. Because a processed script runs once per page, collect elements with querySelectorAll instead of assuming a single instance.",
+      "guidance": "A plain <script> in an Astro component is processed: Astro bundles local and npm imports, emits type=\"module\" automatically, inlines the bundle when it is small enough, and includes the script once per page even if the component renders several times. Add the is:inline directive only when the exact bytes must reach the HTML (third-party snippet, public/ file or external URL): inline scripts are not bundled or type-checked and are duplicated per component instance. Any other attribute except src and type=\"module\" (async, data-*) also turns processing off and leaves imports unbundled. Because a processed script runs once per page, collect elements with querySelectorAll instead of assuming a single instance.",
       "avoid": "<script is:inline> repeating the same handler once per rendered component instance",
       "prefer": "A processed <script> that imports its modules and queries with querySelectorAll",
       "checklist": [
@@ -382,7 +388,7 @@
         "DOM queries use querySelectorAll for repeated components",
         "listeners are registered once per page"
       ],
-      "example": "---\nimport AlertButton from '../components/AlertButton.astro';\n---\n<AlertButton>One</AlertButton>\n<AlertButton>Two</AlertButton>\n\n<script>\n  document.querySelectorAll('.alert').forEach((button) => {\n    button.addEventListener('click', () => alert('Hello!'));\n  });\n</script>\n",
+      "example": "<!-- src/components/AlertButton.astro -->\n<button class=\"alert\"><slot /></button>\n\n<script>\n  document.querySelectorAll('.alert').forEach((button) => {\n    button.addEventListener('click', () => alert('Hello!'));\n  });\n</script>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/client-side-scripts/"
     },
@@ -393,7 +399,7 @@
       "appliesTo": "TypeScript Astro projects",
       "severity": "should",
       "when": "Setting up tsconfig.json, env.d.ts or shared types",
-      "guidance": "Astro ships three tsconfig templates - base, strict and strictest. Extend astro/tsconfigs/strict (or strictest), set include to [\".astro/types.d.ts\", \"**/*\"] and exclude to [\"dist\"] so generated types are picked up and build output is not checked. astro dev does no type checking: run the astro check CLI command, which covers .astro files as well as .ts files. Extend global types in src/env.d.ts with declare namespace App { interface Locals { ... } } so middleware, endpoints and Astro.locals share one shape.",
+      "guidance": "Astro ships three tsconfig templates - base, strict and strictest. Extend astro/tsconfigs/strict (or strictest), set include to [\".astro/types.d.ts\", \"**/*\"] and exclude to [\"dist\"] so generated types are picked up and build output is not checked. astro dev does no type checking: run the astro check CLI command (it needs @astrojs/check and typescript installed), which covers .astro files as well as .ts files. Extend global types in src/env.d.ts with declare namespace App { interface Locals { ... } } so middleware, endpoints and Astro.locals share one shape.",
       "avoid": "Staying on the base template, or relying on tsc alone (it ignores .astro files)",
       "prefer": "extends astro/tsconfigs/strict plus astro check in CI, and a declared App.Locals interface",
       "checklist": [
@@ -415,7 +421,7 @@
       "topic": "islands-and-hydration",
       "title": "Ship zero JavaScript by default and add islands deliberately",
       "appliesTo": "Pages that embed UI framework components",
-      "severity": "must",
+      "severity": "should",
       "when": "Rendering React, Preact, Svelte, Vue or Solid components in an .astro file",
       "guidance": "Astro renders every UI framework component to HTML and CSS and strips its client-side JavaScript unless you mark it with a client:* directive. Treat each interactive region as its own island: keep static markup in .astro components and attach a directive only to the component that needs state, effects or event handlers. Islands hydrate independently, so a light header island becomes interactive before a heavy carousel further down the page finishes loading.",
       "avoid": "Putting client:load on components that only render props or static markup",
@@ -425,7 +431,7 @@
         "non-interactive UI stays in .astro components",
         "islands kept small so each loads independently"
       ],
-      "example": "---\nimport Cart from '../components/Cart.jsx';            // interactive\nimport PriceTag from '../components/PriceTag.astro';  // static\n---\n<PriceTag amount={cart.total} />\n<Cart client:idle />\n",
+      "example": "---\nimport Cart from '../components/Cart.jsx';            // interactive\nimport PriceTag from '../components/PriceTag.astro';  // static\nimport { getCart } from '../lib/cart';\nconst cart = await getCart();\n---\n<PriceTag amount={cart.total} />\n<Cart client:idle />\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/concepts/islands/",
       "sources": [
@@ -448,7 +454,7 @@
         "breakpoint-specific UI uses client:media with a real media query",
         "client:only names its framework and needs no server render"
       ],
-      "example": "---\nimport Search from '../components/Search.jsx';\nimport Comments from '../components/Comments.jsx';\nimport MobileMenu from '../components/MobileMenu.svelte';\nimport Chart from '../components/Chart.vue';\n---\n<Search client:load />\n<Comments client:visible />\n<MobileMenu client:media=\"(max-width: 40em)\" />\n<Chart client:only=\"vue\" data={chartData} />\n",
+      "example": "---\nimport Search from '../components/Search.jsx';\nimport Comments from '../components/Comments.jsx';\nimport MobileMenu from '../components/MobileMenu.svelte';\nimport Chart from '../components/Chart.vue';\nconst chartData = [3, 5, 8];\n---\n<Search client:load />\n<Comments client:visible />\n<MobileMenu client:media=\"(max-width: 40em)\" />\n<Chart client:only=\"vue\" data={chartData} />\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/framework-components/",
       "sources": [
@@ -463,7 +469,7 @@
       "appliesTo": "Props of components that carry a client:* directive",
       "severity": "must",
       "when": "Passing data from an .astro page into an interactive framework component",
-      "guidance": "Props given to a hydrated island are serialized into the page so the browser can reconstruct them. Astro supports plain objects, number, string, Array, Map, Set, RegExp, Date, BigInt, URL, Uint8Array, Uint16Array, Uint32Array and Infinity. Functions and class instances with behaviour only exist during server rendering: a callback prop passed to an island is undefined on the client. Fetch on the server, pass plain data down, and pass callbacks only to .astro components. Children follow framework conventions: a children prop for React, Preact and Solid, <slot /> for Svelte and Vue.",
+      "guidance": "Props given to a hydrated island are serialized into the page so the browser can reconstruct them. Astro supports plain objects, number, string, Array, Map, Set, RegExp, Date, BigInt, URL, Uint8Array, Uint16Array, Uint32Array and Infinity. Functions and class instances with behaviour only exist during server rendering: a callback prop arrives as null on the client, a class instance loses its methods, and a circular object stops the render with an error. Fetch on the server, pass plain data down, and pass callbacks only to .astro components. Children follow framework conventions: a children prop for React, Preact and Solid, <slot /> for Svelte and Vue.",
       "avoid": "<Island onSave={() => save()} user={classInstance} />",
       "prefer": "Serialize on the server: pass plain objects and strings, handle events inside the island",
       "checklist": [
@@ -472,7 +478,7 @@
         "dates sent as Date instances or ISO strings deliberately",
         "children passed as the framework expects (children prop vs <slot />)"
       ],
-      "example": "---\nimport Editor from '../components/Editor.jsx';\nconst doc = await loadDocument(Astro.params.id);\nconst plain = { id: doc.id, title: doc.title, updatedAt: doc.updatedAt.toISOString() };\n---\n<Editor client:load document={plain} />\n",
+      "example": "---\nimport Editor from '../components/Editor.jsx';\nimport { loadDocument } from '../lib/documents';\nconst doc = await loadDocument(Astro.params.id);\nconst plain = { id: doc.id, title: doc.title, updatedAt: doc.updatedAt.toISOString() };\n---\n<Editor client:load document={plain} />\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/framework-components/"
     },
@@ -483,7 +489,7 @@
       "appliesTo": "Multiple islands that must agree on a value",
       "severity": "should",
       "when": "Two interactive components on one page need the same cart, user or filter state",
-      "guidance": "Islands run in isolation: React context, component-level Svelte stores and Vue provide only reach the island that owns them, and two islands of different frameworks never share a tree. Astro recommends Nano Stores for cross-island state: each island imports the same store module and subscribes with its framework integration (for example useStore from @nanostores/react). Keep the store module free of browser globals at import time so it is safe to evaluate on the server, and pass initial server data in as serializable island props.",
+      "guidance": "Islands run in isolation: React context, component-level Svelte stores and Vue provide only reach the island that owns them, and two islands of different frameworks never share a tree. Astro recommends Nano Stores for cross-island state: each island imports the same store module and subscribes with its framework integration (for example useStore from @nanostores/react). Keep the store module free of browser globals at import time so it is safe to evaluate on the server, never set() visitor data in it during server rendering (all requests share the module), and pass initial server data in as serializable island props.",
       "avoid": "Expecting React context or a module-level variable inside one island to be visible in another",
       "prefer": "A Nano Stores store module imported by every island that needs it",
       "checklist": [
@@ -506,16 +512,16 @@
       "appliesTo": "On-demand rendered projects with an adapter installed",
       "severity": "should",
       "when": "A page is mostly cacheable but one widget needs request-time data such as an avatar or cart count",
-      "guidance": "Add server:defer to an .astro component to turn it into a server island: the rest of the page renders immediately and the component's HTML is fetched separately in a GET request. Give it placeholder content through the named fallback slot (<GenericAvatar slot=\"fallback\" />) so layout does not shift. Server islands need an adapter for the delayed rendering, they can use request-time features such as cookies, and like client islands they cannot receive function props or circular objects because props are encrypted and serialized into the URL.",
+      "guidance": "Add server:defer to an .astro component to turn it into a server island: the rest of the page renders immediately and the component's HTML is fetched separately in a GET request (a POST when the props make the URL longer than 2048 bytes). Give it placeholder content through the named fallback slot (<GenericAvatar slot=\"fallback\" />) so layout does not shift. Server islands need an adapter for the delayed rendering, they can use request-time features such as cookies, and like client islands they cannot receive function props or circular objects because props are encrypted and serialized into the URL. That URL is part of the page HTML, so read the current user inside the island: with a user prop, a cached page shows the first visitor's data to everyone.",
       "avoid": "Making the whole page render on demand because one small widget reads cookies",
       "prefer": "server:defer on the widget plus slot=\"fallback\" placeholder content",
       "checklist": [
         "adapter installed so the deferred route can render",
         "fallback slot renders static placeholder content",
-        "props passed to the server island are serializable",
+        "props passed to the server island are serializable and hold no per-visitor data",
         "request-time work confined to the deferred component"
       ],
-      "example": "---\nimport Avatar from '../components/Avatar.astro';\nimport GenericAvatar from '../components/GenericAvatar.astro';\n---\n<h1>Welcome back</h1>\n<Avatar server:defer user={Astro.locals.user}>\n  <GenericAvatar slot=\"fallback\" />\n</Avatar>\n",
+      "example": "---\n// src/components/Avatar.astro\nconst user = Astro.locals.user; // read in the island, so it is never part of the cached page\n---\n{user ? <span>{user.name}</span> : <a href=\"/login\">Sign in</a>}\n\n---\n// src/pages/index.astro\nimport Avatar from '../components/Avatar.astro';\nimport GenericAvatar from '../components/GenericAvatar.astro';\n---\n<h1>Welcome back</h1>\n<Avatar server:defer>\n  <GenericAvatar slot=\"fallback\" />\n</Avatar>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/server-islands/",
       "sources": [
@@ -529,7 +535,7 @@
       "appliesTo": "Projects storing content as Markdown/MDX, JSON, YAML or TOML",
       "severity": "must",
       "when": "Adding a content or data collection",
-      "guidance": "Create one src/content.config.ts (.js and .mjs also work). Import defineCollection from astro:content, loaders from astro/loaders and z from astro/zod; call defineCollection({ loader, schema }) per collection and export a single collections object. Use glob({ pattern, base }) for one file per entry (Markdown, MDX, Markdoc, JSON, YAML, TOML) and file('src/data/x.json') for one file holding many entries, which must carry their own id key. Reach for a custom loader when the content lives in a CMS, database or API.",
+      "guidance": "Create one src/content.config.ts (.js and .mjs also work). Import defineCollection from astro:content, loaders from astro/loaders and z from astro/zod; call defineCollection({ loader, schema }) per collection and export a single collections object. Use glob({ pattern, base }) for one file per entry (Markdown, MDX, Markdoc, JSON, YAML, TOML) and file('src/data/x.json') for one file holding many entries, where each array item needs an id (or slug) field, or the file is an object whose keys are the ids. Reach for a custom loader when the content lives in a CMS, database or API.",
       "avoid": "import.meta.glob or ad-hoc fs reads for content that should have a schema and getCollection() access",
       "prefer": "defineCollection with glob()/file(), exported as export const collections = { blog }",
       "checklist": [
@@ -562,7 +568,7 @@
         "cross-collection fields use reference()",
         "optional/draft fields are marked .optional() or given defaults"
       ],
-      "example": "// src/content.config.ts\nimport { defineCollection, reference } from 'astro:content';\nimport { glob } from 'astro/loaders';\nimport { z } from 'astro/zod';\n\nconst blog = defineCollection({\n  loader: glob({ base: './src/data/blog', pattern: '**/*.md' }),\n  schema: z.object({\n    title: z.string(),\n    draft: z.boolean().default(false),\n    author: reference('authors'),\n    relatedPosts: z.array(reference('blog')).default([]),\n  }),\n});\n\nexport const collections = { blog };\n",
+      "example": "// src/content.config.ts\nimport { defineCollection, reference } from 'astro:content';\nimport { file, glob } from 'astro/loaders';\nimport { z } from 'astro/zod';\n\nconst authors = defineCollection({\n  loader: file('./src/data/authors.json'),\n  schema: z.object({ name: z.string() }),\n});\nconst blog = defineCollection({\n  loader: glob({ base: './src/data/blog', pattern: '**/*.md' }),\n  schema: z.object({\n    title: z.string(),\n    draft: z.boolean().default(false),\n    author: reference('authors'),\n    relatedPosts: z.array(reference('blog')).default([]),\n  }),\n});\n\nexport const collections = { authors, blog };\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/content-collections/",
       "sources": [
@@ -622,7 +628,7 @@
       "appliesTo": "Dynamic routes backed by collections",
       "severity": "must",
       "when": "Creating /blog/[slug] style pages from collection entries",
-      "guidance": "In the default static output every dynamic route must export getStaticPaths() returning { params, props? } objects; build it from await getCollection('blog') and pass the entry through props so the page does not query twice. Route params are not decoded, so call decodeURI() yourself when ids may contain encoded characters. When the route renders on demand instead (export const prerender = false, or output: 'server'), do not export getStaticPaths(): read Astro.params and look the entry up with getEntry(), handling undefined.",
+      "guidance": "In the default static output every dynamic route must export getStaticPaths() returning { params, props? } objects; build it from await getCollection('blog') and pass the entry through props so the page does not query twice. Values returned from getStaticPaths() are not decoded, so call decodeURI() yourself when ids may contain encoded characters. When the route renders on demand instead (export const prerender = false, or output: 'server'), do not export getStaticPaths(): read Astro.params and look the entry up with getEntry(), handling undefined.",
       "avoid": "getStaticPaths() on a route that renders on demand, or duplicate collection queries in the page body",
       "prefer": "getStaticPaths() returning { params: { slug: post.id }, props: { post } } for static builds",
       "checklist": [
@@ -646,8 +652,8 @@
       "appliesTo": "All pages and endpoints under src/pages",
       "severity": "must",
       "when": "Adding a page, nested section or catch-all route",
-      "guidance": "Files in src/pages become routes: src/pages/about.astro serves /about, src/pages/blog/index.astro serves /blog/, src/pages/blog/[slug].astro captures one segment in Astro.params.slug, and src/pages/docs/[...path].astro captures the rest of the path (undefined at the bare prefix). Segments can be mixed, for example src/pages/[lang]/[version]/info.astro. Keep page files thin - data fetching in the frontmatter, reusable UI in src/components and src/layouts - and avoid Astro's reserved names at the root of src/ such as middleware, pages and layouts.",
-      "avoid": "A hand-written router in one page, or a catch-all route that shadows static pages",
+      "guidance": "Files in src/pages become routes: src/pages/about.astro serves /about, src/pages/blog/index.astro serves /blog/, src/pages/blog/[slug].astro captures one segment in Astro.params.slug, and src/pages/docs/[...path].astro captures the rest of the path (undefined at the bare prefix). Segments can be mixed, for example src/pages/[lang]/[version]/info.astro. Keep page files thin - data fetching in the frontmatter, reusable UI in src/components and src/layouts - and keep page names clear of Astro's reserved route prefixes _astro/, _actions/ and _server-islands/.",
+      "avoid": "A hand-written router in one page, or a catch-all route where one file per page would do",
       "prefer": "One file per route, with bracketed parameters that match the filename",
       "checklist": [
         "index.astro used for directory routes",
@@ -670,7 +676,7 @@
       "appliesTo": "Dynamic routes in static output mode",
       "severity": "must",
       "when": "A route filename contains [param] or [...rest] and the route is prerendered",
-      "guidance": "In the default static output all routes are rendered at build time, so each dynamic route must export getStaticPaths() returning an array of { params } (optionally with props). Every bracketed segment in the filename must appear in params, and a rest parameter may be undefined to match the bare prefix. Values returned from getStaticPaths() are not decoded, so wrap encoded ids in decodeURI(). A missing export, or an entry without the declared param, fails the build with a getStaticPaths error.",
+      "guidance": "In the default static output all routes are rendered at build time, so each dynamic route must export getStaticPaths() returning an array of { params } (optionally with props). Every bracketed segment in the filename must appear in params, and a rest parameter may be undefined to match the bare prefix. Values returned from getStaticPaths() are not decoded, so wrap encoded ids in decodeURI(). getStaticPaths() runs in its own scope and sees imports, but no other frontmatter variables. A missing export, or an entry without the declared param, fails the build with a getStaticPaths error.",
       "avoid": "Returning entries without the keys the filename declares, or forgetting the export on a prerendered dynamic page",
       "prefer": "export async function getStaticPaths() { return list.map((item) => ({ params: { id: item.id }, props: { item } })); }",
       "checklist": [
@@ -679,7 +685,7 @@
         "props used instead of re-fetching inside the page",
         "decodeURI() applied to encoded ids"
       ],
-      "example": "---\nconst authors = ['ada', 'grace'];\nexport function getStaticPaths() {\n  return authors.map((author) => ({ params: { author }, props: { author } }));\n}\nconst { author } = Astro.props;\n---\n<h1>Posts by {author}</h1>\n",
+      "example": "---\nexport function getStaticPaths() {\n  const authors = ['ada', 'grace']; // frontmatter variables are out of scope here\n  return authors.map((author) => ({ params: { author }, props: { author } }));\n}\nconst { author } = Astro.props;\n---\n<h1>Posts by {author}</h1>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/routing/",
       "sources": [
@@ -693,7 +699,7 @@
       "appliesTo": "API routes in src/pages such as src/pages/api/*.ts",
       "severity": "must",
       "when": "Serving JSON, files or any non-HTML response",
-      "guidance": "An endpoint file exports functions named after HTTP methods - GET, POST, PUT, DELETE, or ALL for any method - that receive the APIContext and return a Response. Type them with APIRoute from astro using satisfies APIRoute. In the default static output endpoints are generated at build time, so a request-time endpoint needs export const prerender = false (or output: 'server'); on-demand endpoints can read request, params, cookies and clientAddress, while prerendered ones only have request.url and need getStaticPaths() when the filename has parameters.",
+      "guidance": "An endpoint file exports functions named after HTTP methods - GET, POST, PUT, DELETE, or ALL for any method - that receive the APIContext and return a Response. Type them with APIRoute from astro using satisfies APIRoute. In the default static output endpoints are generated at build time, so a request-time endpoint needs export const prerender = false (or output: 'server'); on-demand endpoints can read request, params, cookies and clientAddress, while a prerendered one can use only the URL of the request and gets params from getStaticPaths() when the filename has parameters.",
       "avoid": "Returning a plain object or string from an endpoint, or omitting prerender = false in static mode",
       "prefer": "export const GET = (async ({ params }) => new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })) satisfies APIRoute;",
       "checklist": [
@@ -701,9 +707,9 @@
         "handler typed with satisfies APIRoute",
         "prerender = false exported for request-time endpoints",
         "getStaticPaths() exported for prerendered dynamic endpoints",
-        "Content-Type set explicitly for non-JSON/text bodies"
+        "Content-Type set explicitly for everything but plain text, JSON strings included"
       ],
-      "example": "// src/pages/api/product/[id].ts\nimport type { APIRoute } from 'astro';\nexport const prerender = false;\n\nexport const GET = (async ({ params }) => {\n  const product = await getProduct(params.id);\n  if (!product) {\n    return new Response(null, { status: 404, statusText: 'Not found' });\n  }\n  return new Response(JSON.stringify(product), {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n  });\n}) satisfies APIRoute;\n",
+      "example": "// src/pages/api/product/[id].ts\nimport type { APIRoute } from 'astro';\nimport { getProduct } from '../../../lib/products';\nexport const prerender = false;\n\nexport const GET = (async ({ params }) => {\n  const product = await getProduct(params.id);\n  if (!product) {\n    return new Response(null, { status: 404, statusText: 'Not found' });\n  }\n  return new Response(JSON.stringify(product), {\n    status: 200,\n    headers: { 'Content-Type': 'application/json' },\n  });\n}) satisfies APIRoute;\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/endpoints/",
       "sources": [
@@ -717,7 +723,7 @@
       "appliesTo": "Pages, endpoints and middleware that change the response",
       "severity": "should",
       "when": "A request must go to another URL, serve a different route, or set a status code",
-      "guidance": "Astro.redirect('/login') returns a Response, and a page must return it for the redirect to happen; on-demand routes accept a status code (302 by default) while statically generated routes fall back to a meta-refresh. Astro.rewrite('/es/articles/intro') - or context.rewrite() in endpoints and middleware - serves another route at the same URL and re-runs middleware for the new route. Read request data from Astro.url, Astro.params and Astro.request, and set status or headers on Astro.response. Astro.clientAddress, Astro.cookies and Astro.session only exist on on-demand routes.",
+      "guidance": "Astro.redirect('/login') returns a Response, and a page must return it for the redirect to happen; on-demand routes accept a status code (302 by default) while statically generated routes fall back to a meta-refresh. Astro.rewrite('/es/articles/intro') - or context.rewrite() in endpoints and middleware - serves another route at the same URL and re-runs middleware for the new route. Read request data from Astro.url, Astro.params and Astro.request, and set status or headers on Astro.response. Use Astro.clientAddress, Astro.cookies and Astro.session only on on-demand routes: in a prerendered page clientAddress throws, cookies are empty and session is undefined.",
       "avoid": "Building a Location header by hand, or reading Astro.clientAddress in a prerendered page",
       "prefer": "return Astro.redirect('/login', 302) for redirects and return Astro.rewrite('/other') for internal rewrites",
       "checklist": [
@@ -726,7 +732,7 @@
         "rewrites used when the URL must not change",
         "clientAddress/cookies/session confined to on-demand routes"
       ],
-      "example": "---\nconst user = Astro.locals.user;\nif (!user) {\n  return Astro.redirect('/login', 302);\n}\nif (Astro.url.pathname === '/es-cu/articles/intro') {\n  return Astro.rewrite('/es/articles/intro');\n}\nAstro.response.headers.set('Cache-Control', 'public, max-age=60');\n---\n<p>Signed in as {user.name}</p>\n",
+      "example": "---\nconst user = Astro.locals.user;\nif (!user) {\n  return Astro.redirect('/login', 302);\n}\nif (Astro.url.pathname === '/es-cu/articles/intro') {\n  return Astro.rewrite('/es/articles/intro');\n}\nAstro.response.headers.set('Cache-Control', 'private, no-store'); // personalized page\n---\n<p>Signed in as {user.name}</p>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/routing/",
       "sources": [
@@ -739,15 +745,15 @@
       "topic": "actions-and-middleware",
       "title": "Define typed server actions with defineAction() in src/actions/index.ts",
       "appliesTo": "Server actions called from forms or client islands",
-      "severity": "must",
+      "severity": "should",
       "when": "A UI needs to run server-side logic and return typed data",
-      "guidance": "Create src/actions/index.ts, import defineAction from astro:actions and z from astro/zod, and export a server object whose keys are the actions (group them with nested objects such as user.getUser). Each action takes { input, handler, accept }: input is an optional Zod schema used to validate and type the payload, handler(input, context) runs on the server and returns a plain object, and accept selects JSON (the default) or form data. Actions are exposed as endpoints under /_actions/<name>, so treat authorization like any API route.",
+      "guidance": "Create src/actions/index.ts, import defineAction from astro:actions and z from astro/zod, and export a server object whose keys are the actions (group them with nested objects such as user.getUser). Each action takes { input, handler, accept }: input is an optional Zod schema used to validate and type the payload, handler(input, context) runs on the server and returns serializable data (objects, arrays, strings, Date, Map, Set, URL), and accept selects JSON (the default) or form data. Actions are exposed as endpoints under /_actions/<name>, so treat authorization like any API route. They need an adapter: without one the build fails.",
       "avoid": "Hand-rolled fetch() calls to custom API endpoints for form mutations",
       "prefer": "export const server = { likePost: defineAction({ input: z.object({...}), handler }) } in src/actions/index.ts",
       "checklist": [
         "actions live in src/actions/index.ts and export server",
         "every action that reads data declares an input schema",
-        "handlers return serializable plain objects",
+        "handlers return serializable data",
         "action names are treated as stable URL paths"
       ],
       "example": "// src/actions/index.ts\nimport { defineAction } from 'astro:actions';\nimport { z } from 'astro/zod';\n\nexport const server = {\n  getGreeting: defineAction({\n    input: z.object({ name: z.string() }),\n    handler: async ({ name }) => `Hello, ${name}!`,\n  }),\n  likePost: defineAction({\n    input: z.object({ postId: z.string() }),\n    handler: async ({ postId }) => ({ postId, liked: true }),\n  }),\n};\n",
@@ -773,7 +779,7 @@
         "isInputError() used to map field errors",
         "the form carries action={actions.name} for no-JS submissions"
       ],
-      "example": "---\nimport { actions, isInputError } from 'astro:actions';\nconst result = Astro.getActionResult(actions.newsletter);\nconst fieldErrors = isInputError(result?.error) ? result.error.fields : {};\n---\n<form method=\"POST\" action={actions.newsletter}>\n  <input name=\"email\" type=\"email\" required />\n  {fieldErrors.email && <p>{fieldErrors.email.join(', ')}</p>}\n  <button type=\"submit\">Subscribe</button>\n</form>\n",
+      "example": "// src/actions/index.ts\nimport { defineAction } from 'astro:actions';\nimport { z } from 'astro/zod';\nexport const server = {\n  newsletter: defineAction({\n    accept: 'form',\n    input: z.object({ email: z.email() }),\n    handler: async ({ email }) => ({ email }),\n  }),\n};\n\n---\n// src/pages/newsletter.astro\nimport { actions, isInputError } from 'astro:actions';\nexport const prerender = false; // the page handles the POST\nconst result = Astro.getActionResult(actions.newsletter);\nconst fieldErrors = isInputError(result?.error) ? result.error.fields : {};\n---\n<form method=\"POST\" action={actions.newsletter}>\n  <input name=\"email\" type=\"email\" required />\n  {fieldErrors.email && <p>{fieldErrors.email.join(', ')}</p>}\n  <button type=\"submit\">Subscribe</button>\n</form>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/actions/",
       "sources": [
@@ -787,7 +793,7 @@
       "appliesTo": "Actions that read or mutate per-user data",
       "severity": "must",
       "when": "An action reads cookies/session or touches user-owned data",
-      "guidance": "Because every action is reachable at /_actions/<name>, each handler must perform the same authorization checks you would write for an API endpoint. Handlers receive (input, context) where context is a subset of APIContext with locals, cookies, session, request and url: check context.locals.user or the session and throw new ActionError({ code: 'UNAUTHORIZED', message: '...' }) when the caller is not allowed. Validate input with a schema so malformed payloads fail before any side effect, and for a coarse gate across all actions also check getActionContext(context) in middleware.",
+      "guidance": "Because every action is reachable at /_actions/<name>, each handler must perform the same authorization checks you would write for an API endpoint. Handlers receive (input, context) where context is a subset of APIContext with locals, cookies, session, request and url: check context.locals.user or the session and throw new ActionError({ code: 'UNAUTHORIZED', message: '...' }) when the caller is not allowed. The message of any other error thrown in a handler is sent to the client as it is, so catch internal errors. Validate input with a schema so malformed payloads fail before any side effect, and for a coarse gate across all actions also check getActionContext(context) in middleware.",
       "avoid": "Trusting client input, or assuming a form post cannot be replayed by a direct POST to /_actions",
       "prefer": "Throw an ActionError with code UNAUTHORIZED from the handler after checking context.locals or the session",
       "checklist": [
@@ -796,7 +802,7 @@
         "input validated by the schema before side effects",
         "authorization covered by a test that posts directly to the action"
       ],
-      "example": "// src/actions/index.ts\nimport { defineAction, ActionError } from 'astro:actions';\nimport { z } from 'astro/zod';\n\nexport const server = {\n  getUserSettings: defineAction({\n    input: z.object({ userId: z.string() }),\n    handler: async ({ userId }, context) => {\n      if (!context.locals.user || context.locals.user.id !== userId) {\n        throw new ActionError({ code: 'UNAUTHORIZED', message: 'User must be logged in.' });\n      }\n      return { userId, theme: await loadTheme(userId) };\n    },\n  }),\n};\n",
+      "example": "// src/actions/index.ts\nimport { defineAction, ActionError } from 'astro:actions';\nimport { z } from 'astro/zod';\nimport { loadTheme } from '../lib/themes';\n\nexport const server = {\n  getUserSettings: defineAction({\n    input: z.object({ userId: z.string() }),\n    handler: async ({ userId }, context) => {\n      if (!context.locals.user || context.locals.user.id !== userId) {\n        throw new ActionError({ code: 'UNAUTHORIZED', message: 'User must be logged in.' });\n      }\n      return { userId, theme: await loadTheme(userId) };\n    },\n  }),\n};\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/actions/",
       "sources": [
@@ -810,7 +816,7 @@
       "appliesTo": "Astro pages, server endpoints and shared server logic",
       "severity": "should",
       "when": "Server code needs the same effect as an action",
-      "guidance": "Astro.callAction(actions.findProduct, { query }) runs an action from a component script and returns the same { data, error } result the client receives; inside a server endpoint use context.callAction(...). This keeps one implementation of the logic, one input schema and one authorization check instead of duplicating it in a page and an API route. The action still validates its input and may return a field error object, so handle error explicitly.",
+      "guidance": "Astro.callAction(actions.findProduct, { query }) runs an action from a component script and returns the same { data, error } result the client receives (pass a FormData object to an action with accept: 'form'); inside a server endpoint use context.callAction(...). This keeps one implementation of the logic, one input schema and one authorization check instead of duplicating it in a page and an API route. The action still validates its input and may return a field error object, so handle error explicitly.",
       "avoid": "Copying the handler body into the page, or calling your own /_actions URL over HTTP from the server",
       "prefer": "const { data, error } = await Astro.callAction(actions.findProduct, { query })",
       "checklist": [
@@ -819,7 +825,7 @@
         "the input object matches the action schema",
         "endpoints use context.callAction"
       ],
-      "example": "---\nimport { actions } from 'astro:actions';\nconst query = Astro.url.searchParams.get('search');\nif (query) {\n  const { data, error } = await Astro.callAction(actions.findProduct, { query });\n  if (error) Astro.response.status = 502;\n}\n---\n",
+      "example": "---\nimport { actions } from 'astro:actions';\nconst query = Astro.url.searchParams.get('search') ?? '';\nconst { data, error } = await Astro.callAction(actions.findProduct, { query });\nif (error) Astro.response.status = error.status;\n---\n{error ? <p>Search failed: {error.code}</p> : <p>{data.name}</p>}\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/actions/"
     },
@@ -830,7 +836,7 @@
       "appliesTo": "Projects that intercept requests (auth, locals, headers)",
       "severity": "must",
       "when": "Adding middleware to a project",
-      "guidance": "Middleware lives in src/middleware.ts (or src/middleware/index.ts) and must export a non-default onRequest function. Wrap it in defineMiddleware((context, next) => ...) from astro:middleware so context and next are typed and unsupported return values are caught. A handler either returns a Response itself or calls and returns next(); returning nothing, or something that is not a Response, fails the request. Use context.rewrite() to render another route and context.locals to pass data downstream.",
+      "guidance": "Middleware lives in src/middleware.ts (or src/middleware/index.ts) and must export a non-default onRequest function. Wrap it in defineMiddleware((context, next) => ...) from astro:middleware so context, next and the return value are type-checked. A handler either returns a Response itself or calls and returns next(); returning nothing without calling next(), or something that is not a Response, fails the request. For prerendered pages middleware runs once at build time, so it cannot protect them: render protected pages on demand. Use context.rewrite() to render another route and context.locals to pass data downstream.",
       "avoid": "export default function ..., or a middleware that neither returns next() nor a Response",
       "prefer": "export const onRequest = defineMiddleware(async (context, next) => { ...; return next(); });",
       "checklist": [
@@ -862,7 +868,7 @@
         "request data stored on context.locals, not module scope",
         "App.Locals declares the locals shape"
       ],
-      "example": "// src/middleware.ts\nimport { defineMiddleware, sequence } from 'astro:middleware';\n\nconst timing = defineMiddleware(async (context, next) => {\n  const start = Date.now();\n  const response = await next();\n  response.headers.set('Server-Timing', `total;dur=${Date.now() - start}`);\n  return response;\n});\n\nconst auth = defineMiddleware((context, next) => {\n  if (!context.cookies.has('user-session')) return context.redirect('/login');\n  return next();\n});\n\nexport const onRequest = sequence(timing, auth);\n",
+      "example": "// src/middleware.ts\nimport { defineMiddleware, sequence } from 'astro:middleware';\n\nconst timing = defineMiddleware(async (context, next) => {\n  const start = Date.now();\n  const response = await next();\n  response.headers.set('Server-Timing', `total;dur=${Date.now() - start}`);\n  return response;\n});\n\nconst auth = defineMiddleware(async (context, next) => {\n  const user = (await context.session?.get('user')) ?? null; // verified on the server\n  context.locals.user = user;\n  if (!user && context.url.pathname.startsWith('/account')) return context.redirect('/login');\n  return next();\n});\n\nexport const onRequest = sequence(timing, auth);\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/middleware/",
       "sources": [
@@ -900,14 +906,14 @@
       "appliesTo": "On-demand rendering and server islands",
       "severity": "must",
       "when": "Deploying to Node.js, Netlify, Vercel, Cloudflare or another host",
-      "guidance": "An adapter turns the on-demand build into a script for one runtime. Add the official adapter for your host (Node.js, Netlify, Vercel and Cloudflare are maintained by Astro), either with astro add or by installing the package and setting adapter: node({ mode: 'standalone' }) or the provider's equivalent in astro.config.mjs. Some adapters unlock host features such as an image CDN or sessions, and server islands (server:defer) require an adapter even on an otherwise static site. Preview locally with astro preview before deploying.",
+      "guidance": "An adapter turns the on-demand build into a script for one runtime. Add the official adapter for your host (Node.js, Netlify, Vercel and Cloudflare are maintained by Astro), either with astro add or by installing the package and setting adapter: node({ mode: 'standalone' }) or the provider's equivalent in astro.config.mjs. Some adapters unlock host features such as an image CDN or sessions, and server islands (server:defer) require an adapter even on an otherwise static site. Preview locally with astro preview before deploying when the adapter supports it (the Vercel adapter does not).",
       "avoid": "Shipping on-demand routes with no adapter configured, or configuring an adapter for a runtime you do not deploy to",
       "prefer": "One adapter matching the production runtime, configured once in astro.config.mjs",
       "checklist": [
         "adapter package installed and added to the config",
         "adapter options matched to the deployment mode",
         "sessions/image features checked against supportedAstroFeatures",
-        "astro preview exercised before deploying"
+        "astro preview exercised before deploying where the adapter supports it"
       ],
       "example": "// astro.config.mjs\nimport { defineConfig } from 'astro/config';\nimport vercel from '@astrojs/vercel';\nimport node from '@astrojs/node';\n\nexport default defineConfig({\n  output: 'server',\n  adapter: process.env.VERCEL ? vercel() : node({ mode: 'standalone' }),\n});\n",
       "exampleLang": "ts",
@@ -924,7 +930,7 @@
       "appliesTo": "On-demand routes, middleware and actions",
       "severity": "should",
       "when": "Storing a login, cart or other state that belongs to one visitor",
-      "guidance": "Astro.cookies (and context.cookies) read, set and delete cookies through the request API, so the headers are attached to the right response. For larger or more sensitive data use sessions: configure a driver with session: { driver: sessionDrivers.lruCache({ max: 800 }) } or opt out with session: false, then read and write Astro.session.get('cart') / context.session in middleware, endpoints and actions. The default session cookie is named astro-session with sameSite 'lax', httpOnly and secure. Sessions require on-demand rendering, and per-request data must never live in module-level variables because server modules are shared between concurrent requests.",
+      "guidance": "Astro.cookies (and context.cookies) read, set and delete cookies through the request API, so the headers are attached to the right response. For larger or more sensitive data use sessions: configure a driver with session: { driver: sessionDrivers.lruCache({ max: 800 }) } (in memory, so lost on restart and not shared between instances) or opt out with session: false, then read and write Astro.session.get('cart') / context.session in middleware, endpoints and actions. The default session cookie is named astro-session with sameSite 'lax', httpOnly and secure. Sessions require on-demand rendering, and per-request data must never live in module-level variables because server modules are shared between concurrent requests.",
       "avoid": "A module-level let user assigned in middleware, or hand-built Set-Cookie headers",
       "prefer": "context.cookies for small flags and Astro.session for server-side state, both scoped to the request",
       "checklist": [
@@ -957,7 +963,7 @@
         "entrypointResolution set to auto for new adapters",
         "supportedAstroFeatures lists every constrained feature"
       ],
-      "example": "// packages/adapter/src/index.ts\nexport default function createIntegration() {\n  return {\n    name: '@example/my-adapter',\n    hooks: {\n      'astro:config:done': ({ setAdapter }) => {\n        setAdapter({\n          name: '@example/my-adapter',\n          entrypointResolution: 'auto',\n          serverEntrypoint: '@example/my-adapter/server.js',\n          supportedAstroFeatures: {\n            staticOutput: 'stable',\n            sharpImageService: 'stable',\n          },\n        });\n      },\n    },\n  };\n}\n",
+      "example": "// packages/adapter/src/index.ts\nimport type { AstroIntegration } from 'astro';\n\nexport default function createIntegration(): AstroIntegration {\n  return {\n    name: '@example/my-adapter',\n    hooks: {\n      'astro:config:done': ({ setAdapter }) => {\n        setAdapter({\n          name: '@example/my-adapter',\n          entrypointResolution: 'auto',\n          serverEntrypoint: '@example/my-adapter/server.js',\n          supportedAstroFeatures: {\n            staticOutput: 'stable',\n            serverOutput: 'stable',\n            sharpImageService: 'stable',\n          },\n        });\n      },\n    },\n  };\n}\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/reference/adapter-reference/",
       "sources": [
@@ -971,7 +977,7 @@
       "appliesTo": "Images stored in src/ or rendered from public/ and remote hosts",
       "severity": "must",
       "when": "Rendering an image in an .astro or .mdx file",
-      "guidance": "Import Image (or Picture) from astro:assets and import the local file with a relative path or alias, then pass that import as src: local imports carry width, height and format automatically and the output <img> gets loading=\"lazy\", decoding=\"async\" and inferred dimensions to avoid layout shift. alt is mandatory - the component throws ImageMissingAlt when it is missing - so pass descriptive text, or alt=\"\" for decorative images. Images in public/ and remote URLs cannot be analysed at build time, so width and height are required for them.",
+      "guidance": "Import Image (or Picture) from astro:assets and import the local file with a relative path or alias, then pass that import as src: local imports carry width, height and format automatically and the output <img> gets loading=\"lazy\", decoding=\"async\" and inferred dimensions to avoid layout shift. alt is mandatory - the component throws ImageMissingAlt when it is missing - so pass descriptive text, or alt=\"\" for decorative images. Images in public/ and remote URLs cannot be analysed at build time, so width and height are required for them (or inferSize for an allowed remote host).",
       "avoid": "<img> tags for images in src/, or <Image /> without alt",
       "prefer": "<Image src={hero} alt=\"A rocket on the launch pad\" />",
       "checklist": [
@@ -995,7 +1001,7 @@
       "appliesTo": "Responsive image output",
       "severity": "should",
       "when": "Images must resize with their container or the device width",
-      "guidance": "Set image.layout in astro.config.mjs ('constrained', 'full-width', 'fixed' or 'none') or set layout on an individual <Image />/<Picture /> to have Astro generate srcset, sizes and the --fit/--pos styles automatically; the component default is image.layout | 'none'. With a layout set, width and height are usually generated for you and should not be set by hand. densities is the alternative for fixed-size images and is ignored once a layout is configured, so use one mechanism per image. fit and position map to object-fit/object-position and default to cover and center.",
+      "guidance": "Set image.layout in astro.config.mjs ('constrained', 'full-width', 'fixed' or 'none') or set layout on an individual <Image />/<Picture /> to have Astro generate srcset, sizes and data-astro-image attributes; the CSS that uses them is only added with image.responsiveStyles: true (default false); the component default is image.layout | 'none'. With a layout set, width and height are usually generated for you and should not be set by hand, except a width that caps the display size. densities is the alternative for fixed-size images and is ignored once a layout is configured, so use one mechanism per image. fit and position map to object-fit/object-position and default to cover and center.",
       "avoid": "Hand-written srcset attributes, or combining densities with a layout",
       "prefer": "image: { layout: 'constrained' } globally, with per-image layout overrides where needed",
       "checklist": [
@@ -1039,9 +1045,9 @@
       "topic": "images-and-performance",
       "title": "Allow remote images explicitly and use getImage() for generated images",
       "appliesTo": "Remote images and images produced outside HTML, such as OG images",
-      "severity": "must",
+      "severity": "should",
       "when": "Loading an image from another host, or generating an image in an endpoint",
-      "guidance": "Remote hosts must be allowed in the config: add exact hosts to image.domains or patterns to image.remotePatterns (both default to []). Astro cannot know a remote image's dimensions, so pass width and height or add inferSize to the component (inferSize: true for getImage()). Outside a template - an OG-image endpoint or a custom image component - call getImage({ src, width, height, format }) from astro:assets, which returns { src, attributes, rawOptions, options }. The default image service is Sharp (image.service defaults to astro/assets/services/sharp).",
+      "guidance": "Remote images are optimized only for hosts allowed in the config (others keep their original URL, and inferSize throws RemoteImageNotAllowed): add exact hosts to image.domains or patterns to image.remotePatterns (both default to []). Astro cannot know a remote image's dimensions, so pass width and height or add inferSize to the component (inferSize: true for getImage()). Outside a template - an OG-image endpoint or a custom image component - call getImage({ src, width, height, format }) from astro:assets, which returns { src, srcSet, attributes, rawOptions, options }. The default image service is Sharp (image.service defaults to astro/assets/services/sharp).",
       "avoid": "Referencing a remote URL that is not in domains/remotePatterns, or fetching bytes in an endpoint just to build an <img>",
       "prefer": "image.domains / image.remotePatterns plus getImage() in endpoints",
       "checklist": [
@@ -1050,7 +1056,7 @@
         "getImage() used in endpoints and OG routes",
         "sharp installed, or an alternative image service configured"
       ],
-      "example": "// astro.config.mjs\nimport { defineConfig } from 'astro/config';\nexport default defineConfig({\n  image: {\n    domains: ['images.ctfassets.net'],\n    remotePatterns: [{ protocol: 'https', hostname: '**.example.com' }],\n  },\n});\n\n// src/pages/og/[slug].ts\nimport type { APIRoute } from 'astro';\nimport { getImage } from 'astro:assets';\nimport bg from '../../../assets/og-bg.png';\nexport const GET = (async () => {\n  const { src } = await getImage({ src: bg, width: 1200, height: 630, format: 'png' });\n  return new Response(JSON.stringify({ src }), { headers: { 'Content-Type': 'application/json' } });\n}) satisfies APIRoute;\n",
+      "example": "// astro.config.mjs\nimport { defineConfig } from 'astro/config';\nexport default defineConfig({\n  image: {\n    domains: ['images.ctfassets.net'],\n    remotePatterns: [{ protocol: 'https', hostname: '**.example.com' }],\n  },\n});\n\n// src/pages/og.json.ts\nimport type { APIRoute } from 'astro';\nimport { getImage } from 'astro:assets';\nimport bg from '../assets/og-bg.png';\nexport const GET = (async () => {\n  const { src } = await getImage({ src: bg, width: 1200, height: 630, format: 'png' });\n  return new Response(JSON.stringify({ src }), { headers: { 'Content-Type': 'application/json' } });\n}) satisfies APIRoute;\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/images/",
       "sources": [
@@ -1065,14 +1071,14 @@
       "appliesTo": "Images rendered inside React/Vue/Svelte components, and runtimes without Sharp",
       "severity": "should",
       "when": "An image is rendered inside a UI framework component, or the runtime cannot install Sharp",
-      "guidance": "<Image /> and <Picture /> are Astro components and cannot be used inside UI framework components: a client island must contain only valid code for its own framework. Import the image in the .astro file and pass src/width/height down as serializable props, or render <img src={imported.src}> inside the island. image.service defaults to astro/assets/services/sharp; when Sharp cannot run on your host, switch to passthroughImageService() to keep the generated attributes without transformations, and declare the feature in your adapter's supportedAstroFeatures.",
+      "guidance": "<Image /> and <Picture /> are Astro components and cannot be used inside UI framework components: a client island must contain only valid code for its own framework. Import the image in the .astro file and pass src/width/height down as serializable props, or render <img src={imported.src}> inside the island. image.service defaults to astro/assets/services/sharp; when Sharp cannot run on your host, switch to passthroughImageService() to keep the generated attributes without transformations.",
       "avoid": "import { Image } from 'astro:assets' inside a .tsx or .vue component, or assuming Sharp exists on every serverless runtime",
       "prefer": "Pass image metadata down from .astro and render <img src={img.src} width={img.width} height={img.height} alt=... /> inside the island",
       "checklist": [
         "no astro:assets components inside framework components",
         "imported image passed down as props or as src/width/height",
         "image service chosen for the target runtime",
-        "adapter supportedAstroFeatures reflects Sharp support"
+        "passthroughImageService() set when the host cannot run Sharp"
       ],
       "example": "---\nimport { Image } from 'astro:assets';\nimport hero from '../assets/hero.png';\nimport ReactCard from '../components/Card.jsx';\n---\n<Image src={hero} alt=\"Hero\" layout=\"constrained\" />\n<ReactCard client:visible image={{ src: hero.src, width: hero.width, height: hero.height }} />\n",
       "exampleLang": "astro",
@@ -1089,7 +1095,7 @@
       "appliesTo": "Projects upgrading to Astro 7",
       "severity": "must",
       "when": "Bumping astro to 7.x locally, in CI or on the hosting runtime",
-      "guidance": "Astro 7 requires Node.js v22.23.4 or higher, and odd-numbered releases such as v23 are not supported. Update local development, CI images and hosting runtimes first, and declare the same floor in engines.node so installs fail fast on the wrong runtime. Then run npx @astrojs/upgrade to raise Astro together with its official integrations, and regenerate the lockfile once so adapters resolve the same Astro version.",
+      "guidance": "Astro 7 requires Node.js v22.23.4 or higher, and odd-numbered releases such as v23 are not supported. Update local development, CI images and hosting runtimes first, and declare the same floor in engines.node (npm only warns unless engine-strict=true is set in .npmrc). Then run npx @astrojs/upgrade to raise Astro together with its official integrations, and regenerate the lockfile once so adapters resolve the same Astro version.",
       "avoid": "Installing astro@7 on Node 20 and debugging the resulting build errors",
       "prefer": "Node 22.23.4+ locally and in CI, declared in engines.node, before running the upgrade",
       "checklist": [
@@ -1112,7 +1118,7 @@
       "appliesTo": "astro.config.mjs of projects upgraded from v6",
       "severity": "must",
       "when": "The config still contains an experimental block",
-      "guidance": "Astro 7 promotes several experimental flags to stable defaults and removes them: logger becomes the top-level logger option with logHandlers.json(), queuedRendering is always on, rustCompiler is the only compiler, advancedRouting is enabled by default, and cache/routeRules become the top-level cache: { provider: memoryCache() } and routeRules options. Delete the experimental keys and move the ones that still need configuration to their stable top-level equivalents; leaving them behind only produces warnings or silently ignores the setting.",
+      "guidance": "Astro 7 promotes several experimental flags to stable defaults and removes them: logger becomes the top-level logger option with logHandlers.json(), queuedRendering is always on, rustCompiler is the only compiler, advancedRouting is enabled by default, and cache/routeRules become the top-level cache: { provider: memoryCache() } and routeRules options. Delete the experimental keys and move the ones that still need configuration to their stable top-level equivalents; leaving a removed key behind fails config validation with \"Invalid or outdated experimental feature\".",
       "avoid": "experimental: { rustCompiler: true, advancedRouting: true, queuedRendering: { enabled: true } }",
       "prefer": "Top-level logger, cache and routeRules options, with the experimental block removed",
       "checklist": [
@@ -1136,13 +1142,13 @@
       "appliesTo": ".astro templates in a v7 project",
       "severity": "must",
       "when": "Running the first Astro 7 build on an existing project",
-      "guidance": "Astro 7 replaces the Go compiler with a Rust-based compiler that is stricter: every non-void element and component needs a matching closing tag, and invalid HTML is no longer auto-corrected. Nesting such as a <div> inside a <p> is passed through as written, so the browser closes the paragraph early and your layout changes. Void elements (<br>, <img>, <input>, <hr>) still take no closing tag. Fix the markup rather than the output: build errors about unexpected tokens or unclosed tags point at the tag that needs closing.",
+      "guidance": "Astro 7 replaces the Go compiler with a Rust-based compiler that is stricter: every non-void element and component needs a matching closing tag, and invalid HTML is no longer auto-corrected. Nesting such as a <div> inside a <p> is passed through as written, so the browser closes the paragraph early and your layout changes. Void elements (<br>, <img>, <input>, <hr>) still take no closing tag. Fix the markup rather than the output: build errors about unexpected tokens or a missing closing tag point at the place where the closing tag was expected, not at the open tag.",
       "avoid": "<p>Hello world<p>Hello world</p>, or a block element nested inside <p>",
       "prefer": "Explicit closing tags and valid nesting, for example <div><div>...</div></div>",
       "checklist": [
         "every non-void element closed explicitly",
         "no block elements nested inside <p>",
-        "self-closing syntax only for components and void elements",
+        "void elements left without a closing tag",
         "rendered HTML diffed after upgrading"
       ],
       "example": "---\nimport Layout from '../layouts/Layout.astro';\n---\n<Layout>\n  <p>Content here</p>\n  <div>\n    <div>Correctly nested</div>\n  </div>\n</Layout>\n",
@@ -1156,7 +1162,7 @@
       "appliesTo": "Templates with inline elements side by side",
       "severity": "should",
       "when": "Spaces between inline elements disappeared after upgrading",
-      "guidance": "In Astro 7 the default of compressHTML changed from true to 'jsx': whitespace is stripped with JSX rules, so <span>hello</span><em>world</em> now renders as helloworld. Add an explicit space with {\" \"} where inline elements must be separated, or set compressHTML: true to restore the previous HTML-aware whitespace handling (compressHTML: false preserves everything). Inspect pages with inline links, badges and emphasis before shipping.",
+      "guidance": "In Astro 7 the default of compressHTML changed from true to 'jsx': whitespace is stripped with JSX rules, so a line break between two inline elements no longer leaves a space: <span>hello</span> and <em>world</em> on separate lines render as helloworld. Add an explicit space with {\" \"} where inline elements must be separated, or set compressHTML: true to restore the previous HTML-aware whitespace handling (compressHTML: false preserves everything). Inspect pages with inline links, badges and emphasis before shipping.",
       "avoid": "Assuming HTML-style whitespace between adjacent inline elements still survives compression",
       "prefer": "<span>hello</span>{\" \"}<em>world</em>, or compressHTML: true in the config",
       "checklist": [
@@ -1164,7 +1170,7 @@
         "explicit {\" \"} added wherever a space is required",
         "compressHTML set to true or false deliberately when the default is not wanted"
       ],
-      "example": "---\n// whitespace between inline elements needs an explicit separator under compressHTML: 'jsx'\n---\n<p>\n  Interested in <a href=\"/docs/\">the docs</a>{\" \"}and <a href=\"/blog/\">the blog</a>?\n</p>\n",
+      "example": "---\n// under compressHTML: 'jsx' the line break after the first link leaves no space\n---\n<p>\n  Read <a href=\"/docs/\">the docs</a>{\" \"}\n  <a href=\"/blog/\">or the blog</a>.\n</p>\n",
       "exampleLang": "astro",
       "source": "https://docs.astro.build/en/guides/upgrade-to/v7/",
       "sources": [
@@ -1178,7 +1184,7 @@
       "appliesTo": "Projects using remark/rehype plugins or MDX",
       "severity": "should",
       "when": "Markdown or MDX output changed after upgrading, or remark/rehype plugins are required",
-      "guidance": "Astro 7 renders .md and .mdx with Sätteri by default and no longer installs @astrojs/markdown-remark. If you rely on remark/rehype plugins, either port them to Sätteri MDAST/HAST plugins through markdown: { processor: satteri({ hastPlugins: [...] }) }, or install @astrojs/markdown-remark and select the unified pipeline with markdown: { processor: unified({ rehypePlugins: [...] }) }. The deprecated markdown.remarkPlugins, markdown.rehypePlugins and markdown.remarkRehype options still work but now also require @astrojs/markdown-remark.",
+      "guidance": "Astro 7 renders .md and .mdx with Sätteri by default and no longer installs @astrojs/markdown-remark. If you rely on remark/rehype plugins, either port them to Sätteri MDAST/HAST plugins through markdown: { processor: satteri({ hastPlugins: [...] }) } (satteri comes from @astrojs/markdown-satteri), or install @astrojs/markdown-remark and select the unified pipeline with markdown: { processor: unified({ rehypePlugins: [...] }) }. The deprecated markdown.remarkPlugins, markdown.rehypePlugins and markdown.remarkRehype options still work but now also require @astrojs/markdown-remark.",
       "avoid": "rehypePlugins in the config with neither a processor nor @astrojs/markdown-remark installed",
       "prefer": "markdown: { processor: unified({ rehypePlugins: [rehypeSlug] }) } after installing @astrojs/markdown-remark",
       "checklist": [
@@ -1187,7 +1193,7 @@
         "processor configured explicitly when plugins are required",
         "Markdown and MDX output spot-checked after the switch"
       ],
-      "example": "// astro.config.mjs\nimport { defineConfig } from 'astro/config';\nimport { unified } from '@astrojs/markdown-remark';\n\nexport default defineConfig({\n  markdown: {\n    processor: unified({\n      rehypePlugins: [rehypeSlug],\n    }),\n  },\n});\n",
+      "example": "// astro.config.mjs\nimport { defineConfig } from 'astro/config';\nimport { unified } from '@astrojs/markdown-remark';\nimport rehypeSlug from 'rehype-slug';\n\nexport default defineConfig({\n  markdown: {\n    processor: unified({\n      rehypePlugins: [rehypeSlug],\n    }),\n  },\n});\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/upgrade-to/v7/",
       "sources": [
@@ -1200,9 +1206,9 @@
       "topic": "v7-upgrades",
       "title": "Reserve src/fetch.ts for advanced routing, or rename your file",
       "appliesTo": "Projects that already have a src/fetch.ts",
-      "severity": "should",
+      "severity": "must",
       "when": "The project already has src/fetch.ts used for something else",
-      "guidance": "Astro 7 enables advanced routing by default and gives src/fetch.ts (or src/fetch.js) a special meaning, like src/middleware.ts: the file is imported automatically to configure routing behaviour. If you already use that path for your own code, either rename it (for example src/fetcher.ts) and update the imports, or set fetchFile in the config: fetchFile: 'router' points Astro at src/router.ts, and fetchFile: null disables advanced routing entirely.",
+      "guidance": "Astro 7 enables advanced routing by default and gives src/fetch.ts (or src/fetch.js) a special meaning, like src/middleware.ts: the file is imported automatically to configure routing behaviour. With an adapter, an unrelated file there breaks the site: no default export fails the build, and a default export that is not a fetch handler makes every request fail. If you already use that path for your own code, either rename it (for example src/fetcher.ts) and update the imports, or set fetchFile in the config: fetchFile: 'router' points Astro at src/router.ts, and fetchFile: null disables advanced routing entirely.",
       "avoid": "Leaving an unrelated src/fetch.ts in place after the upgrade",
       "prefer": "Rename the file, or point fetchFile at the intended module or null",
       "checklist": [
@@ -1225,7 +1231,7 @@
       "appliesTo": "Projects using view transitions or the Container API",
       "severity": "must",
       "when": "Upgrading code that imports astro:transitions helpers or getContainerRenderer",
-      "guidance": "Astro 7 removes the deprecated astro:transitions internals: TRANSITION_BEFORE_PREPARATION, TRANSITION_AFTER_PREPARATION, TRANSITION_BEFORE_SWAP, TRANSITION_AFTER_SWAP, TRANSITION_PAGE_LOAD, isTransitionBeforePreparationEvent(), isTransitionBeforeSwapEvent() and createAnimationScope(). Compare event.type with the lifecycle event names such as 'astro:after-swap' instead. getContainerRenderer() is no longer imported from an integration's package root: use the dedicated <integration>/container-renderer entrypoint for @astrojs/react, preact, solid-js, svelte, vue and mdx. @astrojs/db is removed; use Node's built-in node:sqlite, Drizzle or another database library.",
+      "guidance": "Astro 7 removes the deprecated astro:transitions internals: TRANSITION_BEFORE_PREPARATION, TRANSITION_AFTER_PREPARATION, TRANSITION_BEFORE_SWAP, TRANSITION_AFTER_SWAP, TRANSITION_PAGE_LOAD, isTransitionBeforePreparationEvent(), isTransitionBeforeSwapEvent() and createAnimationScope(). Compare event.type with the lifecycle event names such as 'astro:after-swap' instead. Importing getContainerRenderer() from an integration's package root is deprecated: use the dedicated <integration>/container-renderer entrypoint for @astrojs/react, preact, solid-js, svelte, vue and mdx. @astrojs/db is removed; use Node's built-in node:sqlite, Drizzle or another database library.",
       "avoid": "import { createAnimationScope } from 'astro:transitions' and getContainerRenderer from '@astrojs/react'",
       "prefer": "event.type === 'astro:before-preparation', and imports from '@astrojs/react/container-renderer'",
       "checklist": [
@@ -1234,7 +1240,7 @@
         "container renderers imported from /container-renderer",
         "@astrojs/db removed from dependencies"
       ],
-      "example": "// before\n// import { TRANSITION_AFTER_SWAP, createAnimationScope } from 'astro:transitions';\n// import { getContainerRenderer } from '@astrojs/react';\n\n// after\nimport { getContainerRenderer } from '@astrojs/react/container-renderer';\n\ndocument.addEventListener('astro:after-swap', () => {\n  console.log('astro:after-swap');\n});\nexport const renderer = getContainerRenderer();\n",
+      "example": "// before\n// import { TRANSITION_AFTER_SWAP } from 'astro:transitions/client';\n// import { getContainerRenderer } from '@astrojs/react';\n\n// after, in a client <script>\ndocument.addEventListener('astro:after-swap', () => {\n  console.log('astro:after-swap');\n});\n\n// after, in server code\nimport { getContainerRenderer } from '@astrojs/react/container-renderer';\nexport const renderer = getContainerRenderer();\n",
       "exampleLang": "ts",
       "source": "https://docs.astro.build/en/guides/upgrade-to/v7/",
       "sources": [

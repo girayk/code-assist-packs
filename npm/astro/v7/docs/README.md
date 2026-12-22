@@ -3,7 +3,7 @@
 Deterministic checks, production-grade best practices, and an engine-independent
 SDK/API contract inventory for the `astro` framework, pinned to **astro 7.5.2**
 (upstream `withastro/astro` commit
-`9cd6a6657b328cec4ad98020e2bcd73c34a869ce`).
+`e5cd3347b605d598d50995825f7eb149937fc3e8`).
 
 Every deterministic rule cites a pinned `blob/<SHA>/...#Lx-Ly` source verified
 against the upstream repository at that commit; every best practice cites
@@ -12,29 +12,28 @@ ledger, the smoke-fixture table and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory (80 rows).
 
-## Deterministic rules (14: 0 blocking, 14 advisory)
+## Deterministic rules (14: 10 blocking, 4 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | ASTRO-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=22.23.4` (Astro 7 floor; documented as "Node.js v22.23.4 or higher"). |
-| ASTRO-002 | call `defineCollection` from `astro:content` argument 0 | no | Needs a collection config object: the helper reads `config.type`, so a missing or non-object argument throws. |
-| ASTRO-003 | call `getCollection` from `astro:content` argument 0 | no | Collection name must be a non-empty string; an unknown name only warns and resolves `undefined`. |
-| ASTRO-004 | call `getEntry` from `astro:content` argument 1 | no | Positional entry identifier must be a non-empty string; the `{ collection, id }` object form is unaffected. |
-| ASTRO-005 | call `getEntries` from `astro:content` argument 0 | no | Must be an array of lookups; the implementation calls `entries.map(...)`. |
-| ASTRO-006 | call `reference` from `astro:content` argument 0 | no | Target collection name must be a non-empty string; the Zod transform reads `lookupMap[collection]`. |
-| ASTRO-007 | call `defineConfig` from `astro/config` argument 0 | no | Must be a config object: `defineConfig(config)` only returns its argument. |
-| ASTRO-008 | call `getViteConfig` from `astro/config` argument 0 | no | Must be a Vite config object: `inlineConfig.root` is dereferenced and the object is merged. |
-| ASTRO-009 | call `defineMiddleware` from `astro:middleware` argument 0 | no | Must be a handler function: the helper returns its argument unchanged and Astro invokes it. |
-| ASTRO-010 | call `sequence` from `astro:middleware` argument 0 | no | Handlers must be functions (missing argument is allowed: `sequence()` is a pass-through). |
-| ASTRO-011 | call `getImage` from `astro:assets` argument 0 | no | Options must be one object; otherwise `ExpectedImageOptions` is thrown. |
-| ASTRO-012 | call `getImage` from `astro:assets` option `src` | no | `src` must be present in the options object; the image service throws `ExpectedImage` without it. |
-| ASTRO-013 | call `getImage` from `astro/assets` argument 1 | no | The image config object is required: it is forwarded to `validateOptions`, `getURL` and `getHTMLAttributes`. |
-| ASTRO-014 | jsx `<Image />` from `astro:assets` prop `alt` | no | `alt` is required; the component throws `ImageMissingAlt`, including for decorative images (`alt=""`). |
+| ASTRO-002 | call `defineCollection` from `astro:content` argument 0 | yes | Needs a collection config object: the helper reads `config.type`, so a missing, null or primitive argument throws. |
+| ASTRO-003 | call `getCollection` from `astro:content` argument 0 | yes | A missing or null argument throws a TypeError; an unknown or empty name only warns and returns `[]`. |
+| ASTRO-004 | call `getEntry` from `astro:content` argument 0 | yes | Needs a collection name or a `{ collection, id }` object; a missing or null argument throws a TypeError. |
+| ASTRO-005 | call `getEntries` from `astro:content` argument 0 | yes | Must be an array of lookups; the implementation calls `entries.map(...)`. |
+| ASTRO-006 | call `reference` from `astro:content` argument 0 | no | Target collection name must be a non-empty string; with another value entries still parse, but `getEntry()` on the reference finds nothing. |
+| ASTRO-007 | call `defineConfig` from `astro/config` argument 0 | no | Should be a config object: other values are ignored and the build runs with default options. |
+| ASTRO-008 | call `getViteConfig` from `astro/config` argument 0 | yes | Must not be missing or null: `userViteConfig.root` is read when Vite loads the config. |
+| ASTRO-009 | call `defineMiddleware` from `astro:middleware` argument 0 | no | Should be a handler function: an empty value means that no middleware runs, another non-function fails when Astro invokes it. |
+| ASTRO-010 | call `defineCollection` from `astro:content` option `type` | yes | `type: 'live'` throws `LiveContentConfigError`; use `defineLiveCollection()` in `src/live.config.ts`. |
+| ASTRO-011 | call `getImage` from `astro:assets` argument 0 | yes | Options must be one object; otherwise `ExpectedImageOptions` is thrown (`ExpectedImage` for an array). |
+| ASTRO-012 | call `getImage` from `astro:assets` option `src` | yes | `src` must be present in the options object; `getImage()` throws `ExpectedImage` without it. |
+| ASTRO-013 | call `getImage` from `astro/assets` argument 1 | yes | The image config is required when the options set no `layout`: `imageConfig.layout` is read. |
+| ASTRO-014 | jsx `<Image />` from `astro:assets` prop `alt` | yes | `alt` is required; the component throws `ImageMissingAlt`, including for decorative images (`alt=""`). |
 
-All rules are advisory. ASTRO-001 only compares declared version ranges; for the
-others, at the pinned commit no removed-symbol
-`prohibit` is provable and no paired upstream rejection test exists for these
-throws. `.astro` templates are not indexed by the engine, so ASTRO-014 only
+Every blocking rule was run with the release and fails every time. ASTRO-001 only
+compares declared version ranges; the code that ASTRO-006, ASTRO-007 and
+ASTRO-009 report can still run, so they are advisory. `.astro` templates are not indexed by the engine, so ASTRO-014 only
 inspects `<Image />` rendered from JSX/TSX files (see the engine-gap table).
 
 ## Best practices (40 across 8 topics)
@@ -68,11 +67,9 @@ patterns, a `checklist` and a short `example`.
   only where Astro's own configuration is what selects them.
 - Every selector is bound to an `astro` module specifier: `astro/config`,
   `astro:content`, `astro:middleware`, `astro:assets` and `astro/assets`.
-- Astro 5-7 APIs that do not exist in the pinned tree (`astro:actions`,
-  `astro/loaders`, `astro:config/*`, live collections, `render()` from
-  `astro:content`) are documented as contracts in
+- `astro:actions`, `astro/loaders`, `astro:config/*`, live collections and
+  `render()` from `astro:content` are documented as contracts in
   [sdk-contracts.md](sdk-contracts.md) and in the best practices, but carry no
-  deterministic rule because there is no source line at the pinned commit to
-  prove them.
+  deterministic rule.
 - Engine-independent contract inventory: [sdk-contracts.md](sdk-contracts.md).
   Rule ledger, fixtures and engine gaps: [evidence.md](evidence.md).
