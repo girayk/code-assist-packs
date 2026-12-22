@@ -4,31 +4,31 @@ The [pack](../pack.json) pins **react-router 8.5.5** at its npm provenance commi
 
 ## Deterministic checks (14 rules)
 
-**Blocking (4)**
+**Blocking (5)**
 
 | Rule | Contract |
 | --- | --- |
-| REACT-ROUTER-002 | `json()` was removed from `react-router`; calling it throws. Use `data()`, a plain return value or `Response.json()`. |
-| REACT-ROUTER-003 | `defer()` was removed from `react-router`; return raw promises and render them with `<Await>`. |
-| REACT-ROUTER-004 | `react-router-dom` was removed in v8; import DOM APIs from `react-router/dom` and everything else from `react-router`. |
-| REACT-ROUTER-005 | `createBrowserRouter` / `createHashRouter` / `createMemoryRouter` require a non-empty routes array as the first argument (upstream `createRouter` invariant). |
+| REACT-ROUTER-002 | `json()` was removed from `react-router`; a named import does not link and a namespace call throws. Use `data()`, a plain return value or `Response.json()`. |
+| REACT-ROUTER-003 | `defer()` was removed from `react-router`; return raw promises and render them with `<Await>` inside `<Suspense>`. |
+| REACT-ROUTER-004 | `react-router-dom` was removed in v8; import `RouterProvider` and `HydratedRouter` from `react-router/dom` and everything else from `react-router`. Not checked when `package.json` declares `react-router-dom`, because version 7 still installs and works next to version 8. |
+| REACT-ROUTER-005 | `createBrowserRouter` / `createHashRouter` / `createMemoryRouter` throw without a non-empty routes array (upstream `createRouter` invariant). |
+| REACT-ROUTER-007 | `createStaticRouter(routes, context)` reads `context._match` and throws without a `StaticHandlerContext`. |
 
-**Advisory (10)**
+**Advisory (9)**
 
 | Rule | Contract |
 | --- | --- |
 | REACT-ROUTER-001 | Consumer `engines.node` must overlap the published `>=22.22.0` range. |
-| REACT-ROUTER-006 | `createStaticHandler` requires a non-empty routes array. |
-| REACT-ROUTER-007 | `createStaticRouter(routes, context)` needs a non-nullish `StaticHandlerContext`. |
-| REACT-ROUTER-008 | `redirect` / `redirectDocument` / `replace` need a non-empty destination string. |
-| REACT-ROUTER-009 | `data(value, init)` accepts only a numeric status or a `ResponseInit` object as `init`. |
-| REACT-ROUTER-010 | `<RouterProvider>` requires the `router` prop. |
+| REACT-ROUTER-006 | `createStaticHandler` throws without a non-empty routes array. Advisory until the engine sees a list that another call fills. |
+| REACT-ROUTER-008 | `redirect` / `redirectDocument` / `replace` need a destination string; other values throw. An empty string redirects to the current URL, without end from a loader. |
+| REACT-ROUTER-009 | `data(value, init)` uses only a numeric status or a `ResponseInit` object as `init`; `null` means no init, other values are ignored. |
+| REACT-ROUTER-010 | `<RouterProvider>` and `<StaticRouterProvider>` require the `router` prop, from `react-router` and `react-router/dom`. |
 | REACT-ROUTER-011 | `<RouterProvider>` only consumes `router`, `flushSync`, `onError` and `useTransitions`. |
 | REACT-ROUTER-012 | `createBrowserRouter`/`createHashRouter` options allow only the documented `DOMRouterOpts` keys. |
 | REACT-ROUTER-013 | `createMemoryRouter` options allow only the documented `MemoryRouterOpts` keys. |
 | REACT-ROUTER-014 | `useRouteLoaderData(routeId)` expects a non-empty route id. |
 
-Each blocking rule is backed by an explicit upstream removal or a runtime throw with a paired upstream rejection test. Everything else is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
+Each blocking rule was reproduced with react-router 8.5.5: the module does not load or the call throws. Everything else is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
 
 ## Best practices (33 entries, 7 topics)
 
@@ -37,5 +37,5 @@ Each blocking rule is backed by an explicit upstream removal or a runtime throw 
 ## Scope notes
 
 - Only the 8.5.5 documentation set is cited; the archived 6.30.6 and 7.18.8 snapshots are ignored except where the v8 upgrade guide explicitly references v7 behaviour.
-- React Router has no official "framework adapter" surface beyond `react-router/dom` in this major line; there is no separate DOM package to guard.
+- `react-router/dom` replaces the separate DOM package. The server adapters (`@react-router/node`, `serve`, `express`, `architect`, `cloudflare`) and `@react-router/dev` have no rules in this pack.
 - Engine gaps (contracts that cannot be expressed as zero-false-positive selectors) are listed at the end of [sdk-contracts.md](sdk-contracts.md).

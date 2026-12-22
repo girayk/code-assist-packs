@@ -1,0 +1,292 @@
+[
+  {
+    "rule": "REACT-ROUTER-002",
+    "blocks": true,
+    "name": "loader returns json()",
+    "files": {
+      "src/app.tsx": [
+        "import { json } from 'react-router';",
+        "",
+        "export async function loader() {",
+        "  return json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-002",
+    "blocks": true,
+    "name": "action returns json() through a namespace import",
+    "files": {
+      "src/app.tsx": [
+        "import * as Router from 'react-router';",
+        "",
+        "export async function action() {",
+        "  return Router.json({ ok: true }, { status: 201 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-002",
+    "blocks": false,
+    "name": "loader returns data()",
+    "files": {
+      "src/app.tsx": [
+        "import { data } from 'react-router';",
+        "",
+        "export async function loader() {",
+        "  return data({ ok: true }, { status: 201 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-002",
+    "blocks": false,
+    "name": "json() from a file of the project",
+    "files": {
+      "src/app.tsx": [
+        "import { json } from './json';",
+        "",
+        "export async function loader() {",
+        "  return json({ ok: true });",
+        "}"
+      ],
+      "src/json.ts": [
+        "export const json = (value: unknown) => Response.json(value);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-002",
+    "blocks": false,
+    "name": "Response.json()",
+    "files": {
+      "src/app.tsx": [
+        "export async function loader() {",
+        "  return Response.json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-003",
+    "blocks": true,
+    "name": "loader returns defer()",
+    "files": {
+      "src/app.tsx": [
+        "import { defer } from 'react-router';",
+        "",
+        "export async function loader() {",
+        "  return defer({ rating: fetch('/rating').then((r) => r.text()) });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-003",
+    "blocks": true,
+    "name": "defer() through a namespace import",
+    "files": {
+      "src/app.tsx": [
+        "import * as Router from 'react-router';",
+        "",
+        "export const loader = () => Router.defer({ rating: Promise.resolve(5) });"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-003",
+    "blocks": false,
+    "name": "loader returns the promise",
+    "files": {
+      "src/app.tsx": [
+        "export async function loader() {",
+        "  return { rating: fetch('/rating').then((r) => r.text()) };",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-003",
+    "blocks": false,
+    "name": "defer() from a file of the project",
+    "files": {
+      "src/app.tsx": [
+        "import { defer } from './defer';",
+        "",
+        "export const loader = () => defer(() => fetch('/rating'));"
+      ],
+      "src/defer.ts": [
+        "export const defer = (run: () => Promise<Response>) => ({ run });"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-004",
+    "blocks": true,
+    "name": "Link from react-router-dom",
+    "files": {
+      "src/app.tsx": [
+        "import { Link } from 'react-router-dom';",
+        "",
+        "export const Home = () => <Link to=\"/\">Home</Link>;"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-004",
+    "blocks": true,
+    "name": "lazy import of react-router-dom",
+    "files": {
+      "src/app.tsx": [
+        "export const loadRouter = () => import('react-router-dom');"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-004",
+    "blocks": false,
+    "name": "react-router-dom 7 is declared",
+    "files": {
+      "src/app.tsx": [
+        "import { Link } from 'react-router-dom';",
+        "",
+        "export const Home = () => <Link to=\"/\">Home</Link>;"
+      ],
+      "package.json": [
+        "{\"name\":\"case\",\"type\":\"module\",\"dependencies\":{\"react-router\":\"8.5.5\",\"react-router-dom\":\"7.18.8\",\"react\":\"19.2.7\",\"react-dom\":\"19.2.7\"}}"
+      ],
+      "package-lock.json": [
+        "{\"lockfileVersion\":3,\"packages\":{\"\":{\"dependencies\":{\"react-router\":\"8.5.5\",\"react-router-dom\":\"7.18.8\",\"react\":\"19.2.7\",\"react-dom\":\"19.2.7\"}},\"node_modules/react-router\":{\"version\":\"8.5.5\"},\"node_modules/react-router-dom\":{\"version\":\"7.18.8\"},\"node_modules/react\":{\"version\":\"19.2.7\"},\"node_modules/react-dom\":{\"version\":\"19.2.7\"}}}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-004",
+    "blocks": false,
+    "name": "RouterProvider from react-router/dom",
+    "files": {
+      "src/app.tsx": [
+        "import { createMemoryRouter } from 'react-router';",
+        "import { RouterProvider } from 'react-router/dom';",
+        "",
+        "const router = createMemoryRouter([{ path: '/', element: <p>Home</p> }]);",
+        "export const App = () => <RouterProvider router={router} />;"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-005",
+    "blocks": true,
+    "name": "routes list that stays empty",
+    "files": {
+      "src/router.ts": [
+        "import { createBrowserRouter, type RouteObject } from \"react-router\";",
+        "const routes: RouteObject[] = [];",
+        "export const router = createBrowserRouter(routes);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-005",
+    "blocks": true,
+    "name": "empty literal",
+    "files": {
+      "src/router.ts": [
+        "import { createBrowserRouter, type RouteObject } from \"react-router\";",
+        "export const router = createBrowserRouter([]);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-005",
+    "blocks": false,
+    "name": "one route",
+    "files": {
+      "src/router.ts": [
+        "import { createBrowserRouter, type RouteObject } from \"react-router\";",
+        "export const router = createBrowserRouter([{ path: \"/\" }]);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-005",
+    "blocks": false,
+    "name": "routes added in a loop",
+    "files": {
+      "src/router.ts": [
+        "import { createBrowserRouter, type RouteObject } from \"react-router\";",
+        "import { pages } from \"./pages\";",
+        "const routes: RouteObject[] = [];",
+        "for (const p of pages) routes.push({ path: p });",
+        "export const router = createBrowserRouter(routes);"
+      ],
+      "src/pages.ts": [
+        "export const pages = [\"/\", \"/about\"];"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-007",
+    "blocks": true,
+    "name": "static router without a context",
+    "files": {
+      "src/app.tsx": [
+        "import { createStaticHandler, createStaticRouter } from 'react-router';",
+        "",
+        "const handler = createStaticHandler([{ path: '/', element: <p>Home</p> }]);",
+        "",
+        "export async function render(request: Request) {",
+        "  await handler.query(request);",
+        "  return createStaticRouter(handler.dataRoutes);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-007",
+    "blocks": true,
+    "name": "static router with null",
+    "files": {
+      "src/app.tsx": [
+        "import { createStaticRouter } from 'react-router';",
+        "",
+        "export const router = createStaticRouter([{ path: '/', element: <p>Home</p> }], null);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-007",
+    "blocks": false,
+    "name": "static router with the query result",
+    "files": {
+      "src/app.tsx": [
+        "import { createStaticHandler, createStaticRouter } from 'react-router';",
+        "",
+        "const handler = createStaticHandler([{ path: '/', element: <p>Home</p> }]);",
+        "",
+        "export async function render(request: Request) {",
+        "  const context = await handler.query(request);",
+        "  if (context instanceof Response) return context;",
+        "  return createStaticRouter(handler.dataRoutes, context);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-007",
+    "blocks": false,
+    "name": "context comes from the caller",
+    "files": {
+      "src/app.tsx": [
+        "import { createStaticRouter, type RouteObject, type StaticHandlerContext } from 'react-router';",
+        "",
+        "export function build(routes: RouteObject[], context: StaticHandlerContext) {",
+        "  return createStaticRouter(routes, context);",
+        "}"
+      ]
+    }
+  }
+]
