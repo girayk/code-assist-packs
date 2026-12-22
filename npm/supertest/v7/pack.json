@@ -239,7 +239,6 @@
       ],
       "prohibit": {
         "id": "SUPERTEST-005",
-        "advisory": true,
         "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L43-L56",
         "requirement": "request() returns an object that only carries the HTTP verb helpers and the del alias; the Test methods (expect, send, set, end, ...) live on the Test returned by a verb call, so request(app).expect(200) is a TypeError.",
         "fix": "Call a verb first: request(app).get('/path').expect(200). Use request.agent(app) for an agent, not request(app).agent(app)."
@@ -322,7 +321,6 @@
         },
         "rule": {
           "id": "SUPERTEST-007",
-          "advisory": true,
           "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49",
           "requirement": "The HTTP verb helper takes the request path as its first argument; without it the call throws a TypeError before a request is sent.",
           "fix": "Pass the request path, for example request(app).get('/users')."

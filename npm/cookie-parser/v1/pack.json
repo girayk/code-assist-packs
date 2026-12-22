@@ -173,7 +173,7 @@
         "Keep the previous secret until its cookies expire",
         "Drop the retired secret in a later deploy"
       ],
-      "example": "const secrets = [process.env.COOKIE_SECRET, process.env.COOKIE_SECRET_OLD].filter(Boolean);\napp.use(cookieParser(secrets));",
+      "example": "const secrets = [process.env.COOKIE_SECRET, process.env.COOKIE_SECRET_OLD].filter((s): s is string => Boolean(s));\napp.use(cookieParser(secrets));",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/README.md#L30-L33",
       "sources": [
@@ -189,7 +189,7 @@
       "appliesTo": "Express middleware order",
       "severity": "should",
       "when": "Ordering cookie-parser in the Express middleware stack",
-      "guidance": "cookie-parser is a pure reader: it parses the Cookie header into req.cookies (and req.signedCookies) and calls next() synchronously. Everything downstream that reads those properties - route handlers, CSRF protection, session middleware configured with its own cookie handling - must be mounted after it, otherwise it sees undefined. Mount it once, before the route table, and keep it ahead of anything that rejects requests based on a signed cookie.",
+      "guidance": "cookie-parser is a pure reader: it parses the Cookie header into req.cookies (and req.signedCookies) and calls next() synchronously. Everything downstream that reads those properties - route handlers, CSRF protection, session middleware that uses req.signedCookies - must be mounted after it, otherwise it sees undefined. Mount it once, before the route table, and keep it ahead of anything that rejects requests based on a signed cookie.",
       "avoid": "app.use(routes) above app.use(cookieParser(secret))",
       "prefer": "app.use(cookieParser(secret)) right after the body parsers, before routes and CSRF",
       "checklist": [
@@ -229,15 +229,15 @@
     {
       "id": "COOKIE-PARSER-BP-006",
       "topic": "core",
-      "title": "Remember req.cookies and req.signedCookies have no prototype",
+      "title": "Remember req.cookies and req.signedCookies can have no prototype",
       "appliesTo": "cookie-parser 1.4.7 request properties",
       "severity": "info",
       "when": "Calling object helpers on req.cookies or req.signedCookies",
-      "guidance": "Both properties are created with Object.create(null): the middleware assigns prototype-less objects first and only replaces them with cookie.parse output when a Cookie header is present. With no cookie header the request keeps the prototype-less objects, so req.cookies.hasOwnProperty, req.cookies.toString and friends are undefined. Use Object.hasOwn(req.cookies, 'name'), Object.keys(req.cookies) or the `in` operator instead of inherited helpers, and spread the object when a normal object is needed.",
+      "guidance": "Both properties are created with Object.create(null): the middleware assigns prototype-less objects first and only replaces them with cookie.parse output when a Cookie header is present. With no cookie header the request keeps the prototype-less objects, so req.cookies.hasOwnProperty, req.cookies.toString and friends are undefined. With a cookie header req.cookies is a normal object, req.signedCookies never is. Use Object.hasOwn(req.cookies, 'name') or Object.keys(req.cookies) instead of inherited helpers; `in` also finds inherited names such as toString. Spread the object when a normal object is needed.",
       "avoid": "req.cookies.hasOwnProperty('session') on a request without cookies",
       "prefer": "Object.hasOwn(req.cookies, 'session') / Object.keys(req.cookies)",
       "checklist": [
-        "Use Object.hasOwn or `in` instead of .hasOwnProperty",
+        "Use Object.hasOwn instead of .hasOwnProperty or `in`",
         "Do not assume req.cookies is an Object.prototype instance",
         "Spread into a new object before handing it to libraries that expect one"
       ],
@@ -278,12 +278,12 @@
       "appliesTo": "cookie-parser 1.4.7 responsibilities",
       "severity": "info",
       "when": "Designing a signed-cookie flow",
-      "guidance": "The middleware never writes headers and never signs anything: it parses the incoming Cookie header, unsigns values that carry the `s:` prefix, validates the signature with cookie-signature and moves them to req.signedCookies. Issuing the signed cookie is the response side's job (for example res.cookie('name', value, { signed: true }) in Express, which uses the same secret). Both sides must share the identical secret value, and any secret rotation must be applied to the signing side first so new cookies verify on the reading side.",
+      "guidance": "The middleware never writes headers and never signs anything: it parses the incoming Cookie header, unsigns values that carry the `s:` prefix, validates the signature with cookie-signature and moves them to req.signedCookies. Issuing the signed cookie is the response side's job (for example res.cookie('name', value, { signed: true }) in Express, which uses the same secret). Both sides must share the identical secret value, and a new secret must reach the reading side first, otherwise it rejects the cookies that are signed with it.",
       "avoid": "Expecting cookie-parser to sign an outgoing value, or signing with a different secret",
       "prefer": "Express res.cookie(..., { signed: true }) with the same secret cookieParser() receives",
       "checklist": [
         "Sign with the same secret the parser is configured with",
-        "Rotate on the signing side before removing an old secret",
+        "Add the new secret on the reading side before signing with it, and remove the old one last",
         "Check the cookie value starts with s: when debugging"
       ],
       "example": "res.cookie(\"session\", sessionId, { signed: true, httpOnly: true, sameSite: \"lax\" });",

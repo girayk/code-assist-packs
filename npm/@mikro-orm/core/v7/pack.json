@@ -568,12 +568,12 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "A collection or reference is read outside the query that loaded the parent",
-      "guidance": "Collections start as unloaded wrappers. Touching one inside the same context triggers an extra query, and touching it after the context is gone throws. Declare what the operation needs with populate (or LoadStrategy.JOINED/SELECT_IN) so the query plan is explicit instead of being discovered at runtime by lazy access.",
-      "avoid": "Iterating a collection in a serializer or view outside the request context",
+      "guidance": "Collections start as unloaded wrappers. Iterating one, or calling getItems() on it, throws `Collection<Book> of entity Author[1] not initialized`, also inside the same context; load(), loadItems() and init() run an extra query. Declare what the operation needs with populate (or LoadStrategy.JOINED/SELECT_IN) so the query plan is explicit instead of being discovered at runtime by lazy access.",
+      "avoid": "Iterating a collection in a serializer or view that the query did not populate",
       "prefer": "populate: ['books.tags'] on the query that loads the parent",
       "checklist": [
         "Every relation used by the operation is listed in populate",
-        "Serializers receive populated data or call toObject() with the same options",
+        "Serializers receive populated data and call serialize(entity, { populate }) with the same hints",
         "Background jobs populate before leaving the context"
       ],
       "example": "const authors = await em.find(Author, {}, { populate: ['books.tags'], strategy: LoadStrategy.JOINED });",
@@ -700,15 +700,15 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "Defining entity classes with relation collections",
-      "guidance": "Collection properties must be instantiated per entity (new Collection(this)) in the constructor; assigning them at class level shares one collection instance between all entities. Keep constructors parameterised for the required fields and let MikroORM hydrate optional ones, so created and loaded entities behave the same way.",
-      "avoid": "Sharing a Collection instance through a class field initializer",
+      "guidance": "Collection properties must be instantiated per entity with new Collection(this), in a class field initializer or in the constructor; both run once per instance. MikroORM does not call the constructor for entities it loads from the database. Keep constructors parameterised for the required fields and let MikroORM hydrate optional ones, so created and loaded entities behave the same way.",
+      "avoid": "Creating one Collection outside the class and assigning it to several entities",
       "prefer": "books = new Collection<Book>(this) inside the class body with `this` binding, or in the constructor",
       "checklist": [
         "Every collection property is created with `this` bound",
         "Required fields are constructor parameters",
         "No database access happens inside an entity constructor"
       ],
-      "example": "@Entity()\nexport class Author {\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n  constructor(public name: string) {}\n}",
+      "example": "@Entity()\nexport class Author {\n  @PrimaryKey() id!: number;\n  @Property() name: string;\n  @OneToMany(() => Book, (b) => b.author) books = new Collection<Book>(this);\n\n  constructor(name: string) {\n    this.name = name;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/entity-constructors.md",
       "sources": [
@@ -730,7 +730,7 @@
         "Entity types and mappings live in the same module",
         "No runtime dependency on reflect-metadata when it is not configured"
       ],
-      "example": "export const Author = defineEntity({\n  name: 'Author',\n  properties: {\n    id: p.number().primary(),\n    name: p.string(),\n    books: () => p.oneToMany(Book).mappedBy('author'),\n  },\n});",
+      "example": "export const Author = defineEntity({\n  name: 'Author',\n  properties: {\n    id: p.integer().primary(),\n    name: p.string(),\n    books: () => p.oneToMany(Book).mappedBy('author'),\n  },\n});",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/define-entity.md",
       "sources": [
@@ -763,15 +763,15 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "Only a subset of a relation is needed",
-      "guidance": "Populating a whole collection to filter or sort it in memory multiplies transfer and object count. Population options accept where, orderBy and limit per relation (with per-parent limiting when a limit must apply to each parent), so the filtering happens in SQL where indexes work.",
+      "guidance": "Populating a whole collection to filter or sort it in memory multiplies transfer and object count. The find options populateWhere and populateOrderBy take conditions and ordering per relation, and populateHints takes a limit per parent, so the filtering happens in SQL where indexes work. The entries of populate itself are only relation paths.",
       "avoid": "Populating a relation and filtering it with .filter() in application code",
-      "prefer": "populate: [{ path: 'books', where: { published: true }, orderBy: { title: 'asc' } }]",
+      "prefer": "populate: ['books'], populateWhere: { books: { published: true } }, populateOrderBy: { books: { title: 'asc' } }",
       "checklist": [
-        "Relation filters use the populate where option",
-        "Per-parent limits use the documented per-parent limiting form",
+        "Relation filters use the populateWhere option",
+        "Per-parent limits use populateHints: { books: { limit } }",
         "No in-memory filtering of a populated collection on hot paths"
       ],
-      "example": "const authors = await em.find(Author, {}, {\n  populate: [{ path: 'books', where: { published: true }, orderBy: { title: 'asc' } }],\n});",
+      "example": "const authors = await em.find(Author, {}, {\n  populate: ['books'],\n  populateWhere: { books: { published: true } },\n  populateOrderBy: { books: { title: 'asc' } },\n});",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/populating-relations.md",
       "sources": [
@@ -785,7 +785,7 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "A query needs conditional SQL or reusable named filters",
-      "guidance": "Query conditions cover $and/$or, comparisons, null checks and relation traversals, and named filters register reusable predicates (soft-delete, tenant, publication state) that are applied automatically. Pushing those rules into application code after the fetch leaks un-filtered rows to the database layer's consumers.",
+      "guidance": "Query conditions cover $and/$or, comparisons, null checks and relation traversals, and named filters register reusable predicates (soft-delete, tenant, publication state) that are applied automatically when enabled by default (`default: true` in @Filter(); filters added with em.addFilter() are on by default), and otherwise per query through the filters option. Pushing those rules into application code after the fetch leaks un-filtered rows to the database layer's consumers.",
       "avoid": "Fetching rows and dropping the invalid ones in JavaScript",
       "prefer": "FilterQuery conditions or a registered @Filter() applied in the query",
       "checklist": [
@@ -841,7 +841,7 @@
       "exampleLang": "bash",
       "source": "https://mikro-orm.io/docs/schema-generator.md",
       "sources": [
-        "https://mikro-orm.io/docs/schema-database.md"
+        "https://mikro-orm.io/docs/migrations.md"
       ]
     },
     {
@@ -900,7 +900,7 @@
         "OptimisticLockError is mapped to a retry or 409 response",
         "Retries reload the entity before re-applying changes"
       ],
-      "example": "@Entity()\nexport class Document {\n  @Property({ version: true }) version!: number;\n}\n\ntry {\n  await em.flush();\n} catch (e) {\n  if (e instanceof OptimisticLockError) throw new ConflictError('reload and retry');\n  throw e;\n}",
+      "example": "@Entity()\nexport class Document {\n  @PrimaryKey() id!: number;\n  @Property({ version: true }) version!: number;\n}\n\ntry {\n  await em.flush();\n} catch (e) {\n  if (e instanceof OptimisticLockError) throw new ConflictError('reload and retry');\n  throw e;\n}",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/transactions.md"
     },
@@ -911,9 +911,9 @@
       "appliesTo": "SQL drivers",
       "severity": "should",
       "when": "A read-modify-write must not interleave with another transaction",
-      "guidance": "em.lock() inside a transaction issues SELECT ... FOR UPDATE (or the driver equivalent) and blocks concurrent writers until commit. It is the right tool when optimistic retries are too expensive, but the lock is held for the whole transaction, so keep the transaction minimal and never await unrelated I/O while holding it.",
+      "guidance": "em.lock() inside a transaction issues SELECT ... FOR UPDATE (or the driver equivalent) and blocks concurrent writers until commit. It does not refresh an entity that is already loaded, so take the lock when you read the row. It is the right tool when optimistic retries are too expensive, but the lock is held for the whole transaction, so keep the transaction minimal and never await unrelated I/O while holding it.",
       "avoid": "Locking a row and then awaiting an HTTP call inside the same transaction",
-      "prefer": "em.lock(entity, LockMode.PESSIMISTIC_WRITE) immediately before the update",
+      "prefer": "findOneOrFail(Account, id, { lockMode: LockMode.PESSIMISTIC_WRITE }) as the read of the read-modify-write",
       "checklist": [
         "Pessimistic locks are used only inside em.transactional()",
         "Lock duration is bounded by a short transaction",
@@ -949,18 +949,18 @@
       "id": "MIKROORM-BP-023",
       "topic": "raw-sql-and-query-builder",
       "title": "Build complex reads with QueryBuilder and alias every join",
-      "appliesTo": "All drivers",
+      "appliesTo": "SQL drivers",
       "severity": "should",
       "when": "A query needs joins, aggregates or partial selects the EntityManager API cannot express",
-      "guidance": "QueryBuilder composes SQL from metadata with typed aliases, so joins, groupBy and having stay consistent with entity property names. In v7 the builder is no longer awaitable, stricter alias validation applies in where/orderBy, and dynamic expressions need the raw() escape hatch with an explicit alias. Call getResult()/getResultList() to execute.",
+      "guidance": "QueryBuilder composes SQL from metadata with typed aliases, so joins, groupBy and having stay consistent with entity property names. In v7 the builder is no longer awaitable, stricter alias validation applies in where/orderBy, and dynamic expressions need the raw() escape hatch with an explicit alias. Call getResult()/getResultList() for entities and execute() for plain rows; computed columns are only in the plain rows.",
       "avoid": "Hand-written SQL where QueryBuilder can express the same joins and aggregates",
-      "prefer": "em.createQueryBuilder(Book, 'b').select(['b.title', 'count(t.id) as tags']).leftJoin('b.tags', 't').groupBy('b.id').getResultList()",
+      "prefer": "em.createQueryBuilder(Book, 'b').leftJoin('b.tags', 't').select(['b.title', raw('count(t.id)').as('tagCount')]).groupBy('b.id').execute()",
       "checklist": [
         "Joins use entity property paths and explicit aliases",
-        "Results are fetched with getResult()/getResultList(), not by awaiting the builder",
+        "Results are fetched with getResult()/getResultList() or execute(), not by awaiting the builder",
         "Dynamic expressions use raw(...).as('alias') with a typed alias"
       ],
-      "example": "const rows = await em\n  .createQueryBuilder(Book, 'b')\n  .select(['b.title as title', 'count(t.id) as tagCount'])\n  .leftJoin('b.tags', 't')\n  .groupBy('b.id')\n  .orderBy({ title: 'asc' })\n  .getResultList();",
+      "example": "const rows = await em\n  .createQueryBuilder(Book, 'b')\n  .leftJoin('b.tags', 't')\n  .select(['b.title', raw('count(t.id)').as('tagCount')])\n  .groupBy('b.id')\n  .orderBy({ 'b.title': 'asc' })\n  .execute();",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/query-builder.md"
     },
@@ -971,7 +971,7 @@
       "appliesTo": "SQL drivers",
       "severity": "should",
       "when": "The project needs typed SQL beyond what QueryBuilder expresses",
-      "guidance": "MikroORM 7 uses Kysely as its query runner and exposes it through the connection, so you can build typed SQL against the same connection and transaction without dropping to string concatenation. Inside a transaction, use the transactional connection so the Kysely query participates in it.",
+      "guidance": "MikroORM 7 uses Kysely as its query runner and exposes it through the connection, so you can build typed SQL against the same connection and transaction without dropping to string concatenation. The table types are inferred for defineEntity entities; for decorator entities add `[EntityName]` to the class or pass them as `getKysely<Database>()`. Inside a transaction, use the transactional connection so the Kysely query participates in it.",
       "avoid": "Opening a second connection for typed SQL while a transaction is active",
       "prefer": "orm.em.getKysely() (or the transactional em's) for typed queries",
       "checklist": [
@@ -1029,17 +1029,17 @@
       "topic": "v7-upgrades",
       "title": "Move decorators to @mikro-orm/decorators and configure the metadata provider",
       "appliesTo": "Upgrading to MikroORM 7",
-      "severity": "should",
+      "severity": "must",
       "when": "Entities use decorators or rely on reflected metadata",
-      "guidance": "Decorators were moved into the @mikro-orm/decorators package (legacy decorators live under @mikro-orm/decorators/legacy), and ReflectMetadataProvider is no longer the default metadata provider. Import decorators from their new package and register the provider explicitly, or move to defineEntity/EntitySchema and avoid reflection entirely.",
+      "guidance": "Decorators were moved into the @mikro-orm/decorators package (legacy decorators live under @mikro-orm/decorators/legacy, ES decorators under @mikro-orm/decorators/es; the package has no root export), and ReflectMetadataProvider is no longer the default metadata provider. Import decorators from their new package and register the provider explicitly, or move to defineEntity/EntitySchema and avoid reflection entirely.",
       "avoid": "Importing @Entity from @mikro-orm/core in v7 without the decorators package",
-      "prefer": "@mikro-orm/decorators imports plus an explicit metadataProvider",
+      "prefer": "@mikro-orm/decorators/legacy or /es imports plus an explicit metadataProvider",
       "checklist": [
-        "Decorator imports come from @mikro-orm/decorators",
+        "Decorator imports come from @mikro-orm/decorators/legacy or @mikro-orm/decorators/es",
         "metadataProvider is configured explicitly",
         "Tests that build metadata stand up the same provider"
       ],
-      "example": "import { Entity, ManyToOne, Property } from '@mikro-orm/decorators';\n// or, for legacy decorator semantics:\n// import { Entity, Property } from '@mikro-orm/decorators/legacy';",
+      "example": "import { Entity, ManyToOne, Property } from '@mikro-orm/decorators/es';\n// or, for legacy (experimentalDecorators) semantics:\n// import { Entity, Property } from '@mikro-orm/decorators/legacy';",
       "exampleLang": "ts",
       "source": "https://mikro-orm.io/docs/decorators.md",
       "sources": [

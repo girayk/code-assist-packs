@@ -22,18 +22,30 @@ npm/
 - `docs/` stays in this repository for PR review and auditability; it is excluded from `index.json` and never downloaded at runtime. Do **not** copy full upstream documentation or source code verbatim into `docs/`.
 - Do **not** inline `verifiedReleases` inside `pack.json`; put each additional pinned release in `releases/<version>.json`.
 
+## What a pack contains
+
+- **Blocking rules** stop an edit. They are only for code that certainly fails with the pinned release: it throws, does not resolve or start, or never completes.
+- **Advisory rules** (`"advisory": true`) only warn. They cover code that runs but is risky, deprecated or has no effect.
+- **Best practices** (`bestPractices`) are texts that a coding agent reads before it edits. `must` means that ignoring the advice breaks the program, loses data or opens a security hole. Everything else is `should`, `avoid` or `info`.
+
+The engine repository documents [every pack key](https://github.com/girayk/code-assist/blob/main/docs/pack-reference.md) and the [best practices schema](https://github.com/girayk/code-assist/blob/main/docs/best-practices-schema.md). [CHANGELOG.md](CHANGELOG.md) lists what changed in each release.
+
 ## Validation and release index
 
 Requires Node 22+:
 
 ```sh
 node scripts/index.mjs --check
-node scripts/index.mjs --out index.json --release v2026.12.18 --commit "$(git rev-parse HEAD)"
+node scripts/index.mjs --out index.json --release vYYYY.MM.DD --commit "$(git rev-parse HEAD)"
 ```
 
-Every tagged release (`v*`) publishes `index.json` containing SHA-256 digests for every `pack.json` and `releases/*.json` file. Clients download only the packs matching a workspace's dependencies and verify digests against the pinned release.
+Every tagged release (`v*`) publishes `index.json` containing SHA-256 digests for every `pack.json` and `releases/*.json` file. The release workflow signs the index (`index.json.sig`, Ed25519). Clients download only the packs matching a workspace's dependencies and verify the signature and digests.
+
+A pack that uses a new schema key needs an engine that knows it. Older engines reject the whole pack, so the engine is always released first.
 
 ## Using with `code-assist`
+
+Normally you do nothing: `code-assist` finds the newest signed release when a project is initialized, and the project keeps that release in `.code-assist/packs-lock.json`.
 
 For local development inside a `code-assist` checkout:
 
@@ -41,14 +53,14 @@ For local development inside a `code-assist` checkout:
 git clone https://github.com/girayk/code-assist-packs.git packs
 ```
 
-Or configure a pinned release in `.code-assist/config.json`:
+Or pin a [release](https://github.com/girayk/code-assist-packs/releases) in `.code-assist/config.json`:
 
 ```json
 {
   "enabled": true,
   "registry": {
-    "url": "https://raw.githubusercontent.com/girayk/code-assist-packs/v2026.12.18",
-    "release": "v2026.12.18",
+    "url": "https://raw.githubusercontent.com/girayk/code-assist-packs/<release>",
+    "release": "<release>",
     "indexSha256": "<sha256-of-index.json>",
     "autoSync": true
   }

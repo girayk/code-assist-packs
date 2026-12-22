@@ -266,7 +266,7 @@
         "createDocument() is the only call inside that function",
         "enableVersioning()/setGlobalPrefix() run before the app is used"
       ],
-      "example": "import { NestFactory } from '@nestjs/core';\nimport { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';\nimport { AppModule } from './app.module';\n\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  app.setGlobalPrefix('api');\n  app.enableVersioning();\n\n  const config = new DocumentBuilder()\n    .setTitle('Cats example')\n    .setVersion('1.0')\n    .build();\n\n  const documentFactory = () => SwaggerModule.createDocument(app, config);\n  SwaggerModule.setup('api', app, documentFactory);\n\n  await app.listen(process.env.PORT ?? 3000);\n}\nawait bootstrap();",
+      "example": "import { NestFactory } from '@nestjs/core';\nimport { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';\nimport { AppModule } from './app.module.js';\n\nasync function bootstrap() {\n  const app = await NestFactory.create(AppModule);\n  app.setGlobalPrefix('api');\n  app.enableVersioning();\n\n  const config = new DocumentBuilder()\n    .setTitle('Cats example')\n    .setVersion('1.0')\n    .build();\n\n  const documentFactory = () => SwaggerModule.createDocument(app, config);\n  SwaggerModule.setup('api', app, documentFactory);\n\n  await app.listen(process.env.PORT ?? 3000);\n}\nawait bootstrap();",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/openapi/introduction.md",
       "sources": [
@@ -465,7 +465,7 @@
       "appliesTo": "PluginOptions.introspectComments, classValidatorShim, dtoKeyOfComment, autoFillEnumName, skipAutoHttpCode",
       "severity": "should",
       "when": "You rely on the CLI plugin for descriptions, examples and validation keywords.",
-      "guidance": "The plugin derives @ApiProperty() from TypeScript types, so it documents but never validates: runtime validation still needs class-validator decorators. `classValidatorShim` (default true) merges validation metadata, and only for property declarations or signatures. `introspectComments` (default false) turns a doc comment into the key named by `dtoKeyOfComment` (default 'description') and an @example tag into the example, but only when the key is still missing, so an explicit @ApiProperty({ description }) always wins. Controller comments go to `controllerKeyOfComment` (default 'summary'). `autoFillEnumName` adds enumName for enum properties, `skipAutoHttpCode` stops the generated @HttpCode(), `skipDefaultValues` drops defaults from initializers, and `esmCompatible` adjusts emitted import paths when it is not detected.",
+      "guidance": "The plugin derives @ApiProperty() from TypeScript types, so it documents but never validates: runtime validation still needs class-validator decorators. `classValidatorShim` (default true) merges validation metadata, and only for property declarations or signatures. `introspectComments` (default false) turns a doc comment into the key named by `dtoKeyOfComment` (default 'description') and an @example tag into the example, but only when the key is still missing, so an explicit @ApiProperty({ description }) always wins. Controller comments go to `controllerKeyOfComment` (default 'summary'). `autoFillEnumName` adds enumName for enum properties, `skipAutoHttpCode` leaves the status code out of the generated response, which then appears as `default`, `skipDefaultValues` drops defaults from initializers, and `esmCompatible` adjusts emitted import paths when it is not detected.",
       "avoid": "Removing class-validator decorators because the plugin now generates @ApiProperty().",
       "prefer": "Enable introspectComments for descriptions, keep validators, and override a single property with @ApiProperty() when the inference is wrong.",
       "checklist": [
@@ -559,15 +559,15 @@
       "appliesTo": "DocumentBuilder.addBearerAuth(options, name), addOAuth2(options, name), addApiKey(options, name), addCookieAuth(cookieName, options, securityName)",
       "severity": "should",
       "when": "The bearer, oauth2 or apiKey scheme needs a different format, description or location.",
-      "guidance": "addBearerAuth(options = { type: 'http' }, name = 'bearer') calls addSecurity(name, { scheme: 'bearer', bearerFormat: 'JWT', ...options }), so your options are spread last and override the defaults. addOAuth2(options, name) pre-seeds `type: 'oauth2'` and `flows: {}`; addApiKey(options, name) pre-seeds `type: 'apiKey'`, `in: 'header'` and `name` (the same string as the component key); addBasicAuth options pre-seed `type: 'http'` and `scheme: 'basic'`; addCookieAuth options pre-seed `type: 'apiKey'`, `in: 'cookie'` and `name: cookieName`. Because the spread wins, `{ ...options }` can override `type` or `scheme` into an inconsistent combination, so pass only the fields you mean to change or use addSecurity(name, options) for anything unusual.",
+      "guidance": "addBearerAuth(options = { type: 'http' }, name = 'bearer') calls addSecurity(name, { scheme: 'bearer', bearerFormat: 'JWT', ...options }), so your options are spread last and override the defaults. The `type: 'http'` is only in the default argument, so repeat it when you pass options. addOAuth2(options, name) pre-seeds `type: 'oauth2'` and `flows: {}`; addApiKey(options, name) pre-seeds `type: 'apiKey'`, `in: 'header'` and `name` (the same string as the component key); addBasicAuth options pre-seed `type: 'http'` and `scheme: 'basic'`; addCookieAuth options pre-seed `type: 'apiKey'`, `in: 'cookie'` and `name: cookieName`. Because the spread wins, `{ ...options }` can override `type` or `scheme` into an inconsistent combination, so pass only the fields you mean to change or use addSecurity(name, options) for anything unusual.",
       "avoid": "addBearerAuth({ scheme: 'basic' }) to document basic auth instead of addBasicAuth().",
-      "prefer": "addBearerAuth({ bearerFormat: 'opaque', description: 'API token' }) to tweak the bearer scheme.",
+      "prefer": "addBearerAuth({ type: 'http', bearerFormat: 'opaque', description: 'API token' }) to tweak the bearer scheme.",
       "checklist": [
         "Scheme-specific fields are passed through the helper's options argument",
         "type/scheme fields are not overridden into a hybrid definition",
         "addSecurity() is used for schemes with no dedicated helper"
       ],
-      "example": "const config = new DocumentBuilder()\n  .addBearerAuth({ bearerFormat: 'JWT', description: 'Access token' })\n  .addApiKey({}, 'x-api-key')\n  .addCookieAuth('session-id')\n  .build();",
+      "example": "const config = new DocumentBuilder()\n  .addBearerAuth({ type: 'http', bearerFormat: 'JWT', description: 'Access token' })\n  .addApiKey({ type: 'apiKey' }, 'x-api-key')\n  .addCookieAuth('session-id')\n  .build();",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/document-builder.ts#L237-L249",
       "sources": [
@@ -605,7 +605,7 @@
       "appliesTo": "DocumentBuilder.addSecurityRequirements() versus @ApiSecurity/@ApiBearerAuth on classes and handlers",
       "severity": "should",
       "when": "Only some endpoints require credentials, or one endpoint needs a different scheme than the rest.",
-      "guidance": "addSecurityRequirements() appends to the document-level `security` array, which covers every operation that does not declare its own. @ApiSecurity (and the @ApiBearerAuth/@ApiBasicAuth/@ApiCookieAuth/@ApiOAuth2 shortcuts that call it) are class and method decorators: exploreGlobalMetadata reads the class-level record and merges it into each operation of that controller, while a method-level record replaces it. Under OpenAPI semantics an operation-level security array replaces the document-level one rather than adding to it, which is what the transformer comment states when two route patterns collapse onto one path and it has to merge requirements. So an endpoint that declares one scheme loses a document-wide requirement unless you repeat it.",
+      "guidance": "addSecurityRequirements() appends to the document-level `security` array, which covers every operation that does not declare its own. @ApiSecurity (and the @ApiBearerAuth/@ApiBasicAuth/@ApiCookieAuth/@ApiOAuth2 shortcuts that call it) are class and method decorators: exploreGlobalMetadata reads the class-level record and merges it into each operation of that controller. A method-level record is added to it, and the entries are alternatives, so either scheme is enough. Under OpenAPI semantics an operation-level security array replaces the document-level one rather than adding to it, which is what the transformer comment states when two route patterns collapse onto one path and it has to merge requirements. So an endpoint that declares one scheme loses a document-wide requirement unless you repeat it.",
       "avoid": "addSecurityRequirements('bearer') plus one @ApiSecurity('api_key') endpoint, expecting both to apply there.",
       "prefer": "@ApiSecurity on each controller that needs it, or document-level security with explicit per-operation overrides that repeat everything.",
       "checklist": [
@@ -613,7 +613,7 @@
         "Class-level decorators cover a whole controller",
         "Every decorated name exists in components.securitySchemes"
       ],
-      "example": "const config = new DocumentBuilder()\n  .addBearerAuth()\n  .addSecurityRequirements('bearer')\n  .build();\n\n// This endpoint replaces the document requirement with api_key only.\n@ApiSecurity('api_key')\n@Get('webhooks')\nlist() {}",
+      "example": "const config = new DocumentBuilder()\n  .addBearerAuth()\n  .addApiKey()\n  .addSecurityRequirements('bearer')\n  .build();\n\n@Controller('hooks')\nexport class HooksController {\n  // This endpoint replaces the document requirement with api_key only.\n  @ApiSecurity('api_key')\n  @Get('webhooks')\n  list() {}\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-explorer.ts#L345-L361",
       "sources": [
@@ -629,7 +629,7 @@
       "appliesTo": "SwaggerDocumentOptions.operationIdFactory and linkNameFactory",
       "severity": "should",
       "when": "Client generators key on operationId, or two controllers expose methods with the same name.",
-      "guidance": "The default factory builds `Controller_method_version` when a version is present, `Controller_method` otherwise, and falls back to `methodKey` when the class name is empty. Methods reachable through several route aliases get `method[<index>]` as their methodKey, and RequestMethod.ALL handlers get one operationId per verb with the verb appended. Passing `operationIdFactory: (controllerKey, methodKey) => methodKey` produces `createUser` instead of `UsersController_createUser`. Keep the factory deterministic so repeated builds produce identical ids, and remember linkNameFactory uses the same inputs with the default `${controllerKey}_${methodKey}_from_${fieldKey}` for response links.",
+      "guidance": "The default factory builds `Controller_method_version` when a version is present, `Controller_method` otherwise, and falls back to `methodKey` when the class name is empty. Methods reachable through several route aliases get `method[<index>]` as their methodKey, and RequestMethod.ALL handlers get one operationId per verb with the verb appended. Passing `operationIdFactory: (controllerKey, methodKey) => methodKey` produces `createUser` instead of `UsersController_createUser`, but two controllers with the same method name then get the same id. Keep the factory deterministic so repeated builds produce identical ids, and remember linkNameFactory uses the same inputs with the default `${controllerKey}_${methodKey}_from_${fieldKey}` for response links.",
       "avoid": "An operationIdFactory that depends on an index, a timestamp or a random value.",
       "prefer": "operationIdFactory: (controllerKey, methodKey) => `${controllerKey.replace(/Controller$/, '')}_${methodKey}`",
       "checklist": [
@@ -637,7 +637,7 @@
         "The factory is deterministic for the same inputs",
         "linkNameFactory is adjusted if links are used"
       ],
-      "example": "const options: SwaggerDocumentOptions = {\n  operationIdFactory: (controllerKey: string, methodKey: string) => methodKey,\n};\nconst documentFactory = () => SwaggerModule.createDocument(app, config, options);",
+      "example": "const options: SwaggerDocumentOptions = {\n  operationIdFactory: (controllerKey: string, methodKey: string) =>\n    `${controllerKey.replace(/Controller$/, '')}_${methodKey}`,\n};\nconst documentFactory = () => SwaggerModule.createDocument(app, config, options);",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-explorer.ts#L82-L102",
       "sources": [
@@ -744,9 +744,9 @@
       "appliesTo": "SwaggerDocumentOptions.ignoreGlobalPrefix and SwaggerCustomOptions.useGlobalPrefix",
       "severity": "should",
       "when": "The app calls app.setGlobalPrefix() and the generated paths or the docs URL do not match the deployed routes.",
-      "guidance": "createDocument() prepends the app's global prefix to every scanned path unless `ignoreGlobalPrefix: true`: SwaggerScanner derives `globalPrefix` from getGlobalPrefix(app) and the explorer passes it to routePathFactory.create. setup() is independent: `useGlobalPrefix: true` prefixes the docs path and the definition URLs with the same prefix (`${globalPrefix}${validatePath(path)}`), while jsonDocumentUrl and yamlDocumentUrl default to `${finalPath}-json` and `${finalPath}-yaml`. Enabling one side and not the other is a common reason for a UI whose definition request 404s. setBasePath() is deprecated precisely because the prefix is now automatic.",
+      "guidance": "createDocument() prepends the app's global prefix to every scanned path unless `ignoreGlobalPrefix: true`: SwaggerScanner derives `globalPrefix` from getGlobalPrefix(app) and the explorer passes it to routePathFactory.create. setup() is independent: `useGlobalPrefix: true` prefixes the docs path and the definition URLs with the same prefix (`${globalPrefix}${validatePath(path)}`), while jsonDocumentUrl and yamlDocumentUrl default to `${finalPath}-json` and `${finalPath}-yaml`. The UI gets its document from its own path, so it works with either setting; with `ignoreGlobalPrefix: true` its requests go to paths without the prefix and 404 unless a server URL adds it. setBasePath() is deprecated precisely because the prefix is now automatic.",
       "avoid": "setGlobalPrefix('api') with SwaggerModule.setup('api', ...) and no useGlobalPrefix, then expecting the UI under /api/api.",
-      "prefer": "Keep document paths prefixed (default) and set useGlobalPrefix: true, or ignoreGlobalPrefix: true plus an unprefixed docs path; pick one.",
+      "prefer": "Keep document paths prefixed (default) and set useGlobalPrefix: true when the docs belong under the prefix; with ignoreGlobalPrefix: true add the prefix with addServer().",
       "checklist": [
         "Document paths and the docs URL agree about the prefix",
         "ignoreGlobalPrefix is only set when paths must not carry it",

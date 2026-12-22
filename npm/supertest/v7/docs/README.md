@@ -38,13 +38,12 @@ inventory.
 
 ## Deterministic rules
 
-9 rules: **2 blocking** (`SUPERTEST-001` and `SUPERTEST-002`) and **7 advisory**
-(the `SUPERTEST-003` manifest rule and `SUPERTEST-004` to `SUPERTEST-009`). The two
-preserved selector rules are blocking because each one guards the argument
-`request()`/`agent()` cannot work without. The manifest rule is advisory
-because it only compares declared `engines.node` ranges. The six new rules are advisory because the
-pinned `test/` tree contains no upstream `throws`/`rejects` test for any of the
-call shapes they describe, so a match is advice, not a proven runtime failure.
+9 rules: **4 blocking** (`SUPERTEST-001`, `SUPERTEST-002`, `SUPERTEST-005` and
+`SUPERTEST-007`) and **5 advisory**. The blocking rules cover calls that throw a
+`TypeError` with the published package every time. The manifest rule is advisory
+because it only compares declared `engines.node` ranges. The other advisory
+rules describe code that runs but does not test what it seems to test, or a
+method name that only the cookie assertions know.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
@@ -52,9 +51,9 @@ call shapes they describe, so a match is advice, not a proven runtime failure.
 | SUPERTEST-002 | call argumentContract | blocking | `agent()` requires the application, server or URL the agent should keep state for. |
 | SUPERTEST-003 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=14.18.0`. |
 | SUPERTEST-004 | instance requireAwait | advisory | A `request(app)` chain is only sent when the Test is awaited, returned or ended; a bare chain statement (`request(app).get('/x').expect(200);`) discards it. A callback in the last argument position (`.end(fn)`, `.expect(200, done)`) keeps the chain clean. |
-| SUPERTEST-005 | instance prohibit | advisory | The object returned by `request()` only carries the HTTP verb helpers and `del`; calling a Test method on it (`request(app).expect(200)`) is a `TypeError`. |
+| SUPERTEST-005 | instance prohibit | blocking | The object returned by `request()` only carries the HTTP verb helpers and `del`; calling a Test method on it (`request(app).expect(200)`) is a `TypeError`. |
 | SUPERTEST-006 | instance requireAwait | advisory | An agent verb call (`agent.get('/x')`) builds and returns a Test without sending it; a bare statement never issues the request. |
-| SUPERTEST-007 | instance argumentContract | advisory | The HTTP verb helper needs the request path as its first argument; without it the call throws a `TypeError` before a request is sent. |
+| SUPERTEST-007 | instance argumentContract | blocking | The HTTP verb helper needs the request path as its first argument; without it the call throws a `TypeError` before a request is sent. |
 | SUPERTEST-008 | call argumentContract | advisory | `cookies.not(method, expects)` dispatches to `Assertion[method]`; the first argument must be one of `set`, `reset`, `new`, `renew`, `contain` or the call throws a `TypeError`. |
 | SUPERTEST-009 | instance argumentContract | advisory | `expect()` picks its assertion from the first argument; an empty `expect()` falls through to the body assertion with an `undefined` expectation. |
 
@@ -117,8 +116,7 @@ citations.
   declaration and two selectors, the six appended selectors, and the 10 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only two rules are
-  blocking, manual verification notes, engine gaps / deliberate omissions and
+- `docs/evidence.md` - per-rule evidence ledger, which rules block, manual verification notes, engine gaps / deliberate omissions and
   best-practice coverage.
 - `docs/sdk-contracts.md` - 40 numbered contracts (throws, API shapes, argument
   constraints, behavioural surprises and one manifest constraint) with pinned

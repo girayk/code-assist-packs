@@ -377,7 +377,7 @@
         "A failed verify() is logged with err.code and the connection details",
         "Keep verify() out of the per-message path, since it opens a connection"
       ],
-      "example": "const transporter = nodemailer.createTransport({ host, port: 587, secure: false, auth: { user, pass } });\n\ntry {\n  await transporter.verify();\n  console.log(\"SMTP server is ready to take our messages\");\n} catch (err) {\n  console.error(\"SMTP configuration rejected\", err.code, err.message);\n}",
+      "example": "const transporter = nodemailer.createTransport({ host, port: 587, secure: false, auth: { user, pass } });\n\ntry {\n  await transporter.verify();\n  console.log(\"SMTP server is ready to take our messages\");\n} catch (err: any) {\n  console.error(\"SMTP configuration rejected\", err.code, err.message);\n}",
       "exampleLang": "ts",
       "source": "https://nodemailer.com/smtp",
       "sources": [
@@ -395,13 +395,13 @@
       "when": "A send has a deadline, the caller may disconnect, or a job is being shut down",
       "guidance": "Pass signal: AbortSignal.timeout(30_000) (or an AbortController signal) in the message options. On SMTP and pooled SMTP an abort closes the connection delivering the message or removes it from the queue, and the send fails with an AbortError named error whose code is EABORT and whose cause is the signal reason. Other transports honor the signal only until the message is handed to them. An abort does not prove that the server did not accept the message, so never resend after EABORT without a dedupe key. A value that is not an AbortSignal fails the send with ECONFIG, not a synchronous throw.",
       "avoid": "Resending after EABORT as if the message was never sent, or passing a plain value such as a number or a Date as signal",
-      "prefer": "AbortSignal.timeout() on the message, plus a message id or dedupe key so a retry after EABORT cannot deliver twice",
+      "prefer": "AbortSignal.timeout() on the message, plus a stable messageId or dedupe key of your own, checked before a retry after EABORT",
       "checklist": [
         "The signal is an AbortSignal (AbortSignal.timeout or an AbortController)",
         "EABORT is reported as an unknown delivery state, not as a clean failure",
         "Retries after EABORT are deduplicated"
       ],
-      "example": "const info = await transporter.sendMail({\n  from: \"app@example.com\",\n  to: \"user@example.com\",\n  subject: \"Report\",\n  text: \"attached below\",\n  signal: AbortSignal.timeout(30_000),\n  headers: { \"X-Idempotency-Key\": jobId },\n});",
+      "example": "const info = await transporter.sendMail({\n  from: \"app@example.com\",\n  to: \"user@example.com\",\n  subject: \"Report\",\n  text: \"attached below\",\n  signal: AbortSignal.timeout(30_000),\n  messageId: `<${jobId}@example.com>`, // the same id on every retry\n});",
       "exampleLang": "ts",
       "source": "https://nodemailer.com/guides/cancelling-a-send",
       "sources": [
@@ -439,7 +439,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "should",
       "when": "Sending a batch of messages over SMTP and the provider limits concurrent connections or messages per connection",
-      "guidance": "Setting pool: true on the configuration object makes createTransport() return the pooled SMTP transport, which keeps up to maxConnections persistent connections (default 5) and reuses each for maxMessages messages (default 100) before reconnecting. Pooling options sit next to pool at the top level of the options object; the plain SMTP transport does not read them. A message the server rejects is retried on the same connection after RSET, and messages are queued when every connection is busy. Many providers publish connection and rate limits, so match maxConnections, maxMessages and rateLimit/rateDelta to them rather than to the defaults.",
+      "guidance": "Setting pool: true on the configuration object makes createTransport() return the pooled SMTP transport, which keeps up to maxConnections persistent connections (default 5) and reuses each for maxMessages messages (default 100) before reconnecting. Pooling options sit next to pool at the top level of the options object; the plain SMTP transport does not read them. A message the server rejects fails and is not retried; the connection is reset with RSET and used for the next message. Messages are queued when every connection is busy. Many providers publish connection and rate limits, so match maxConnections, maxMessages and rateLimit/rateDelta to them rather than to the defaults.",
       "avoid": "pool: true with the default 5 connections against a provider that allows fewer, or pooling options written without pool: true",
       "prefer": "pool: true plus maxConnections, maxMessages, rateLimit and rateDelta chosen from the provider limits",
       "checklist": [
@@ -485,7 +485,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "info",
       "when": "Choosing which bundled transport a process should use, or building tests and previews of generated mail",
-      "guidance": "createTransport() dispatches on the option names in a fixed order: pool, then sendmail, streamTransport, jsonTransport, SES, and plain SMTP last. streamTransport: true returns the raw RFC 822 message as a Readable in info.message, or a Buffer with buffer: true, and is the only transport that renders the raw message option. jsonTransport: true returns a JSON serialization of the message (or the object itself with skipEncoding: true), but DKIM signatures and stream-stage plugins are not reflected in that output. Neither is a delivery transport, so use them for previews, fixtures and tests, and a real SMTP or SES transport for delivery.",
+      "guidance": "createTransport() dispatches on the option names in a fixed order: pool, then sendmail, streamTransport, jsonTransport, SES, and plain SMTP last. streamTransport: true returns the raw RFC 822 message as a Readable in info.message, or a Buffer with buffer: true, and it renders the raw message option, which jsonTransport only copies into its output. jsonTransport: true returns a JSON serialization of the message (or the object itself with skipEncoding: true), but DKIM signatures and stream-stage plugins are not reflected in that output. Neither is a delivery transport, so use them for previews, fixtures and tests, and a real SMTP or SES transport for delivery.",
       "avoid": "jsonTransport or streamTransport in a production send path, or combining pool with one of them so the flag is silently ignored",
       "prefer": "streamTransport or jsonTransport in tests and previews, SMTP, pooled SMTP or SES for delivery",
       "checklist": [
@@ -493,7 +493,7 @@
         "Stream or JSON transports are used in tests and previews, never for delivery",
         "buffer: true or skipEncoding: true is set when the caller needs a Buffer or an object rather than a stream or string"
       ],
-      "example": "// preview / test\ntransporter = nodemailer.createTransport({ streamTransport: true, buffer: true });\nconst info = await transporter.sendMail({ from, to, subject, text });\nconsole.log(info.message.toString());\n\n// delivery\nnodemailer.createTransport({ host: \"smtp.example.com\", port: 587, secure: false });",
+      "example": "// preview / test\nconst transporter = nodemailer.createTransport({ streamTransport: true, buffer: true });\nconst info = await transporter.sendMail({ from, to, subject, text });\nconsole.log(info.message.toString());\n\n// delivery\nnodemailer.createTransport({ host: \"smtp.example.com\", port: 587, secure: false });",
       "exampleLang": "ts",
       "source": "https://nodemailer.com/transports/stream",
       "sources": [
@@ -603,7 +603,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "should",
       "when": "The deployment must not deliver mail over a cleartext SMTP session",
-      "guidance": "requireTLS: true makes the STARTTLS upgrade mandatory: a server that does not support it fails the send instead of continuing in cleartext. requireTLS takes precedence over ignoreTLS and opportunisticTLS - the connection copies the options with both cleared, so a contradictory configuration cannot quietly fall back to plaintext - and the copy leaves the caller's object untouched. ignoreTLS: true skips STARTTLS even when the server advertises it, leaving the connection unencrypted, while opportunisticTLS: true continues unencrypted when the upgrade fails and skips authentication on that connection unless forceAuth is set. For the whole delivery chain rather than just the first hop, set requireTLSExtensionEnabled on the message, which asks the server for RFC 8689 REQUIRETLS.",
+      "guidance": "requireTLS: true makes the STARTTLS upgrade mandatory: a server that does not support it fails the send instead of continuing in cleartext. requireTLS takes precedence over ignoreTLS and opportunisticTLS - the connection copies the options with both cleared, so a contradictory configuration cannot quietly fall back to plaintext - and the copy leaves the caller's object untouched. ignoreTLS: true skips STARTTLS even when the server advertises it, leaving the connection unencrypted, while opportunisticTLS: true continues unencrypted when the upgrade fails and skips authentication on that connection unless forceAuth is set. For the whole delivery chain rather than just the first hop, set requireTLSExtensionEnabled on the message, which asks the server for RFC 8689 REQUIRETLS and fails with EREQUIRETLS when the server does not offer it.",
       "avoid": "ignoreTLS: true on a submission port, or opportunisticTLS: true combined with credentials the application expects to send in the clear",
       "prefer": "secure: true on 465, or secure: false with requireTLS: true on 587, and requireTLSExtensionEnabled for end-to-end policy",
       "checklist": [
@@ -611,7 +611,7 @@
         "ignoreTLS is only used against a trusted in-network relay",
         "opportunisticTLS is not combined with credentials that must not leak"
       ],
-      "example": "const transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: 587,\n  secure: false,\n  requireTLS: true, // fail instead of falling back to cleartext\n  auth: { user, pass },\n});\n\nawait transporter.sendMail({ from, to, subject, text, requireTLSExtensionEnabled: true });",
+      "example": "const transporter = nodemailer.createTransport({\n  host: \"smtp.example.com\",\n  port: 587,\n  secure: false,\n  requireTLS: true, // fail instead of falling back to cleartext\n  auth: { user, pass },\n});\n\n// fails with EREQUIRETLS unless the server supports RFC 8689\nawait transporter.sendMail({ from, to, subject, text, requireTLSExtensionEnabled: true });",
       "exampleLang": "ts",
       "source": "https://nodemailer.com/smtp",
       "sources": [
@@ -626,7 +626,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "should",
       "when": "Messages must be authenticated against the sending domain's DNS or a DMARC policy depends on it",
-      "guidance": "A dkim object on createTransport() signs every message the transporter sends without extra dependencies; a dkim object on one message overrides the transport-level settings. domainName, keySelector and privateKey describe one key, while keys: [{ domainName, keySelector, privateKey }, ...] signs with several at once for rotation or subdomains, and the single-key fields are ignored when keys is set. hashAlgo defaults to sha256 (sha1 is the alternative); an algorithm crypto does not know fails the DKIM stream with an ECONFIG 'Unsupported DKIM hash algorithm' error rather than silently signing nothing. cacheDir plus cacheTreshold (the option really is spelled that way) moves buffering of very large messages to disk beyond 10 MB by default.",
+      "guidance": "A dkim object on createTransport() signs every message the transporter sends without extra dependencies; a dkim object on one message overrides the transport-level settings. domainName, keySelector and privateKey describe one key, while keys: [{ domainName, keySelector, privateKey }, ...] signs with several at once for rotation or subdomains, and the single-key fields are ignored when keys is set. hashAlgo defaults to sha256 (sha1 is the alternative); an algorithm crypto does not know fails the send with an ESTREAM 'Unsupported DKIM hash algorithm' error. A privateKey that cannot be read does not fail: the message goes out unsigned. cacheDir plus cacheTreshold (the option really is spelled that way) moves buffering of very large messages to disk beyond 10 MB by default.",
       "avoid": "Signing per message at every call site, or deleting an old key before its selector has stopped being used",
       "prefer": "One transporter-level dkim object, and dkim.keys during a key rotation so both selectors sign until DNS is switched",
       "checklist": [
@@ -716,12 +716,12 @@
     {
       "id": "NODEMAILER-BP-018",
       "topic": "messages-attachments-and-errors",
-      "title": "Attach content by Buffer or stream, embed images with cid, and pin the session to its data",
+      "title": "Attach content by Buffer or stream and embed images with cid",
       "appliesTo": "nodemailer 10.6.6",
       "severity": "info",
       "when": "Adding attachments or inline images to a message, or sending an HTML body that references images",
-      "guidance": "An attachment takes content (string, Buffer or stream), path, href, or an already encoded stream, plus filename and contentType. Give an image a cid and reference cid:<value> from the HTML to embed it; an attachment with a cid and an image content type is set to Content-Disposition: inline automatically. attachDataUrls: true converts data: URI images in the html into those embedded attachments for you. Attachments fetched over https validate the certificate and fail with EFETCH when it is invalid, and httpHeaders are dropped when a redirect crosses to another origin, so a bearer token cannot follow a redirect. For a large or generated payload pass a Buffer or stream instead of writing a temporary file.",
-      "avoid": "Writing user content to a temporary path just to attach it, or reusing one attachment array across concurrent sends",
+      "guidance": "An attachment takes content (string, Buffer or stream), path, href, or `raw` with a complete MIME part, plus filename and contentType. Give an image a cid and reference cid:<value> from the HTML to embed it; an attachment with a cid and an image content type is set to Content-Disposition: inline automatically. attachDataUrls: true converts data: URI images in the html into those embedded attachments for you. Attachments fetched over https validate the certificate and fail with EFETCH when it is invalid, and httpHeaders are dropped when a redirect crosses to another origin, so a bearer token cannot follow a redirect. For a large or generated payload pass a Buffer or stream instead of writing a temporary file.",
+      "avoid": "Writing user content to a temporary path just to attach it, or using the same stream as content for more than one message",
       "prefer": "content with a Buffer or stream for generated data, cid plus inline images for HTML, href only for trusted URLs",
       "checklist": [
         "Each attachment names its filename and contentType",

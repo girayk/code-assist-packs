@@ -1638,7 +1638,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "Two modules import each other, or two providers inject each other.",
-      "guidance": "A circular ESM import resolves a module class to `undefined` at decoration time, which Nest reports as a circular dependency (or an undefined module entry). `forwardRef()` defers reading the reference until scanning, and must be applied on both sides for module imports and for constructor injections. Circular relationships between custom providers (factories) are not supported at all, because a factory function cannot be called twice — extract the shared input instead. Prefer removing the cycle: move the shared token into a third module that both sides import. `forwardRef` is an escape hatch, and each hop makes the graph harder to reason about and to test.",
+      "guidance": "A circular import leaves the class unset at decoration time: in CommonJS output Nest reports an undefined module or dependency, in ESM the file fails with `ReferenceError: Cannot access 'X' before initialization`. In ESM the emitted constructor type also reads the class, so wrap it (`type WrapperType<T> = T`). `forwardRef()` defers reading the reference until scanning, and must be applied on both sides for module imports and for constructor injections. Circular relationships between custom providers (factories) are not supported at all, because a factory function cannot be called twice — extract the shared input instead. Prefer removing the cycle: move the shared token into a third module that both sides import. `forwardRef` is an escape hatch, and each hop makes the graph harder to reason about and to test.",
       "avoid": "Wrapping only one side in `forwardRef()`, or trying to break a factory-to-factory cycle with `forwardRef()`.",
       "prefer": "A shared third module owning the common provider, or restructuring so the dependency points one way.",
       "checklist": [
@@ -1646,12 +1646,13 @@
         "Constructor-level cycles use `@Inject(forwardRef(() => Other))` on both sides.",
         "No factory provider participates in a dependency cycle."
       ],
-      "example": "@Module({ imports: [forwardRef(() => CatsModule)], providers: [CommonService] })\nexport class CommonModule {}\n\n@Injectable()\nexport class CatsService {\n  constructor(\n    @Inject(forwardRef(() => CommonService))\n    private readonly common: CommonService,\n  ) {}\n}",
+      "example": "export type WrapperType<T> = T;\n\n@Module({ imports: [forwardRef(() => CatsModule)], providers: [CommonService] })\nexport class CommonModule {}\n\n@Injectable()\nexport class CatsService {\n  constructor(\n    @Inject(forwardRef(() => CommonService))\n    private readonly common: WrapperType<CommonService>,\n  ) {}\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/circular-dependency.md",
       "sources": [
         "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L498-L509",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L227-L234"
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/injector.ts#L227-L234",
+        "https://docs.nestjs.com/recipes/swc.md"
       ]
     },
     {
@@ -1684,7 +1685,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A controller has both literal and parametric paths such as `/users/me` and `/users/:id`.",
-      "guidance": "Nest registers routes in declaration order by default. On order-sensitive adapters (Express and the Node adapter), an earlier parametric route matches first and silently shadows a later literal one. v12 adds two opt-in options on `NestFactory.create`: `routeConflictPolicy` with per-kind levels `'off' | 'warn' | 'error'` for `duplicate` and `shadow` conflicts, and `routeResolutionStrategy` (`'declaration'` default or `'specificity'`), which registers literal segments before parametric and wildcard ones. Both default to the previous behavior, so enabling them is safe for existing apps. When a policy is set, Nest collects routes first and throws one aggregated `RouteConflictException` for every `'error'` conflict.",
+      "guidance": "Nest registers routes in declaration order by default. On order-sensitive adapters (Express and the Node adapter), an earlier parametric route matches first and silently shadows a later literal one. v12 adds two opt-in options on `NestFactory.create`: `routeConflictPolicy` with per-kind levels `'off' | 'warn' | 'error'` for `duplicate` and `shadow` conflicts, and `routeResolutionStrategy` (`'declaration'` default or `'specificity'`), which registers literal segments before parametric and wildcard ones. Both default to the previous behavior. In declaration order `shadow` reports every overlap, also when the literal route comes first; with `'specificity'` it leaves out the overlaps that the ordering resolves. When a policy is set, Nest collects routes first and throws one aggregated `RouteConflictException` for every `'error'` conflict.",
       "avoid": "Relying on declaration order to disambiguate overlapping patterns, or enabling `error` policy without fixing the overlaps it reports.",
       "prefer": "Declaring literal paths first, plus `routeConflictPolicy: { duplicate: 'error', shadow: 'warn' }` in CI.",
       "checklist": [
@@ -1707,7 +1708,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "You are about to decorate a provider with `Scope.REQUEST` or `Scope.TRANSIENT`, or a provider starts depending on one.",
-      "guidance": "Default-scoped providers are instantiated once and shared; Nest builds the whole dependency tree at bootstrap and static access (`app.get()`, `ModuleRef.get()`) works. Request scope bubbles up: any provider that injects a request-scoped dependency becomes request-scoped itself, and so does every controller above it. Request- and transient-scoped classes get neither lifecycle hooks nor a singleton instance, and `get()` on them throws `InvalidClassScopeException` — use `resolve()` with a context id instead. Transient scope creates one instance per consumer, which multiplies memory and hides shared state bugs. Before scoping a provider, ask whether the per-request value (request object, tenant, trace) can be passed as an argument or read from a request-scoped holder instead.",
+      "guidance": "Default-scoped providers are instantiated once and shared; Nest builds the whole dependency tree at bootstrap and static access (`app.get()`, `ModuleRef.get()`) works. Request scope bubbles up: any provider that injects a request-scoped dependency becomes request-scoped itself, and so does every controller above it. Request-scoped classes get no lifecycle hooks; a transient instance injected into a singleton does. Neither has a shared instance, and `get()` on them throws `InvalidClassScopeException` — use `resolve()` with a context id instead. Transient scope creates one instance per consumer, which multiplies memory and hides shared state bugs. Before scoping a provider, ask whether the per-request value (request object, tenant, trace) can be passed as an argument or read from a request-scoped holder instead.",
       "avoid": "Marking a repository or service `Scope.REQUEST` so that one method can read the request object.",
       "prefer": "Default scope plus explicit arguments, or a narrow request-scoped provider injected only where needed.",
       "checklist": [
@@ -1730,7 +1731,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "You add a provider to a module and are deciding whether it belongs in `exports`.",
-      "guidance": "`exports` is the module's public API to other modules. Export only the providers other modules inject, or the modules they must re-export. Everything else stays private, so it can be renamed, split or replaced without touching consumers. `exports` accepts provider tokens that are registered locally, or module classes that this module imports; anything else fails bootstrap with `UnknownExportException`, including a class that is only listed in `controllers`. When a barrel module re-exports several feature modules, keep it shallow: two modules that both re-export each other's dependencies create duplicate instances and confusing visibility.",
+      "guidance": "`exports` is the module's public API to other modules. Export only the providers other modules inject, or the modules they must re-export. Everything else stays private, so it can be renamed, split or replaced without touching consumers. `exports` accepts provider tokens that are registered locally, or module classes that this module imports; anything else fails bootstrap with `UnknownExportException`, including a class that is only listed in `controllers`. When a barrel module re-exports several feature modules, keep it shallow: long chains hide which module a provider comes from. They do not create extra instances.",
       "avoid": "`exports: [CatsService, CatsHelper, CatsMapper, ...]` as a habit, or exporting a controller class.",
       "prefer": "Exporting the facade service and any token consumers genuinely inject; keep helpers private.",
       "checklist": [
@@ -1764,7 +1765,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L265-L280"
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/container.ts#L408-L423"
       ]
     },
     {
@@ -1774,8 +1775,8 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A module needs configuration or per-import options, such as `forRoot(options)` and `forFeature([Entity])`.",
-      "guidance": "A dynamic module must return an object carrying `module` — the class whose metadata Nest should scan — together with whatever `providers`, `exports`, `controllers`, `imports` and `global` flag the factory computed. Nest merges those lists with the class's own decorator metadata, so providers declared in both places are registered twice. `global: true` on the returned object makes that specific registration global; use it only for root configuration modules. Since scanning awaits promises, an async factory (for example one reading environment configuration) is supported. Keep `forRoot` idempotent per options object — returning a new class per call defeats module de-duplication and multiplies instances.",
-      "avoid": "Returning `{ providers, exports }` without `module`, or generating a fresh class per `forRoot()` call.",
+      "guidance": "A dynamic module must return an object carrying `module` — the class whose metadata Nest should scan — together with whatever `providers`, `exports`, `controllers`, `imports` and `global` flag the factory computed. Nest merges those lists with the class's own decorator metadata, so for a token declared in both places the returned provider replaces the decorator's one. `global: true` on the returned object makes that specific registration global; use it only for root configuration modules. Since scanning awaits promises, an async factory (for example one reading environment configuration) is supported. By default each returned object is a separate module instance, also with equal options, and so is a new class per call. Reuse one returned object, or set `moduleIdGeneratorAlgorithm: 'deep-hash'`, to share the instance.",
+      "avoid": "Returning `{ providers, exports }` without `module`, or calling `forRoot()` in several modules and expecting one shared instance.",
       "prefer": "Returning `{ module: ConfigModule, providers, exports }`, with `global: true` only where intended.",
       "checklist": [
         "The returned object always names the `module` class.",
@@ -1796,13 +1797,13 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "The same implementation should be injectable under two tokens, such as a concrete class and an abstract interface token.",
-      "guidance": "`useExisting` points a token at another already-registered provider, so both tokens resolve to one instance. `useClass` with the same class under a second token creates a second instance with its own state and its own lifecycle hooks; `useValue` freezes whatever instance you passed at module definition time. Register the implementation once, expose the alias, and respect the alias scope: an alias is always default-scoped regardless of the scope of the provider it stands for, and the injector resolves through to the real wrapper when it instantiates. Export both tokens if consumers inject both.",
-      "avoid": "Registering `{ provide: CacheService, useClass: CacheService }` next to `RedisCacheService` and expecting one instance.",
+      "guidance": "`useExisting` points a token at another already-registered provider, so both tokens resolve to one instance. `useClass` with the same class under a second token creates a second instance with its own state and its own lifecycle hooks; `useValue` freezes whatever instance you passed at module definition time. Register the implementation once and expose the alias. An alias follows its target: for a request-scoped target, `get()` on the alias throws and every consumer of the alias becomes request-scoped. Export both tokens if consumers inject both.",
+      "avoid": "Registering `{ provide: CACHE, useClass: RedisCacheService }` next to `RedisCacheService` and expecting one instance.",
       "prefer": "`{ provide: CACHE, useExisting: RedisCacheService }` plus a single `providers: [RedisCacheService]` entry.",
       "checklist": [
         "The implementation class is registered once.",
-        "Aliases use `useExisting` and point at a token registered in the same module.",
-        "Consumers do not assume an alias is request-scoped."
+        "Aliases use `useExisting` and point at a token registered in the same module or exported by an imported one.",
+        "Consumers of an alias for a request-scoped provider are treated as request-scoped."
       ],
       "example": "@Module({\n  providers: [\n    RedisCacheService,\n    { provide: CACHE_PORT, useExisting: RedisCacheService },\n  ],\n  exports: [CACHE_PORT],\n})\nexport class CacheModule {}",
       "exampleLang": "ts",
@@ -1819,11 +1820,11 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A provider must find another provider at runtime instead of at construction time, or the target is request-scoped.",
-      "guidance": "`ModuleRef.get(token)` returns a static instance and throws `UnknownElementException` when the token is not visible in that module's context; `ModuleRef.resolve(token, contextId)` loads a per-context instance and is the only correct call for request- and transient-scoped providers. `get(token)` on a scoped provider throws `InvalidClassScopeException`. Pass `{ strict: false }` only when the lookup is intentionally global, because the default resolves within the module that owns the `ModuleRef`. Prefer constructor injection and reach for `ModuleRef` only for genuine late binding; overusing it turns compile-time-visible dependencies into runtime failures.",
+      "guidance": "`ModuleRef.get(token)` returns a static instance and throws `UnknownElementException` when the token is not registered in the module that owns the `ModuleRef`, even if that module imports it; `ModuleRef.resolve(token, contextId)` loads a per-context instance and is the only correct call for request- and transient-scoped providers. `get(token)` on a scoped provider throws `InvalidClassScopeException`. Pass `{ strict: false }` to reach a provider of another module; it searches the whole application, not only the imports. Prefer constructor injection and reach for `ModuleRef` only for genuine late binding; overusing it turns compile-time-visible dependencies into runtime failures.",
       "avoid": "`moduleRef.get(token)` in a service that expects a request-scoped provider, or `{ strict: false }` used to paper over missing imports.",
       "prefer": "Constructor injection; `ModuleRef.get()` for optional late binding and `ModuleRef.resolve(token, contextId)` for scoped targets.",
       "checklist": [
-        "Lookup tokens are imported or exported in the module that owns the `ModuleRef`.",
+        "Lookup tokens are registered in the module that owns the `ModuleRef`, or the call passes `{ strict: false }`.",
         "Scoped providers are resolved with `resolve()` and a context id.",
         "Failed lookups are handled instead of assuming a value."
       ],
@@ -1842,19 +1843,19 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "Bootstrap time or cold-start memory is dominated by feature modules that only some requests need.",
-      "guidance": "`LazyModuleLoader.load()` takes a callback returning a module class or dynamic module, scans it at call time and returns a `ModuleRef` for it. Modules loaded this way are not part of the bootstrap graph, so their providers, routes and lifecycle hooks are registered when the load runs; the route they contribute only exists afterwards. Cache the resulting `ModuleRef` instead of loading on every request, and keep the loaded module self-contained: it cannot see providers that its own `imports` do not expose. Avoid using laziness to hide a broken module graph, and remember that `app.close()` still tears down loaded modules because they are registered in the container.",
-      "avoid": "Calling `lazyModuleLoader.load()` in the hot path of a request without caching the result.",
+      "guidance": "`LazyModuleLoader.load()` takes a callback returning a module class or dynamic module, scans it at call time and returns a `ModuleRef` for it. Only providers can be loaded this way: controllers, gateways, resolvers and middleware of a lazy module are not registered, and its lifecycle hooks never run, neither at load time nor on `app.close()`. Nest caches a loaded module class, so later `load()` calls return the same `ModuleRef`; a new dynamic module object is built again each time, so cache that `ModuleRef` yourself. Keep the loaded module self-contained: it sees its own `imports` and the global modules. Avoid using laziness to hide a broken module graph.",
+      "avoid": "Putting controllers or lifecycle hooks in a lazy module, or calling `lazyModuleLoader.load()` per request with a new dynamic module object.",
       "prefer": "Loading once on first use (or during a warm-up step) and reusing the returned `ModuleRef`.",
       "checklist": [
         "The loader callback returns a module class or dynamic module definition.",
-        "The loaded `ModuleRef` is cached, not recomputed per request.",
+        "The loaded `ModuleRef` of a dynamic module is cached, not rebuilt per request.",
         "The lazy module declares its own imports instead of relying on ambient providers."
       ],
       "example": "@Injectable()\nexport class SearchService {\n  private loaded?: ModuleRef;\n\n  constructor(private readonly lazyModuleLoader: LazyModuleLoader) {}\n\n  async search(query: string) {\n    this.loaded ??= await this.lazyModuleLoader.load(() => import('./search/search.module.js').then(m => m.SearchModule));\n    const engine = this.loaded.get(SearchEngine);\n    return engine.run(query);\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/lazy-loading-modules.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/lazy-module-loader/lazy-module-loader.ts"
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/injector/lazy-module-loader/lazy-module-loader.ts#L31-L67"
       ]
     },
     {
@@ -1935,8 +1936,8 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "An interceptor reads the handler result, adds headers, times the call or converts errors.",
-      "guidance": "`intercept(context, next)` must return an Observable (or a value Nest can turn into one). The runtime subscribes one level at a time: it subscribes an Observable you return directly and flattens a promise of one, so returning `undefined` leaves the client without a response and swallowing an error hides it from filters. Use `next.handle().pipe(map(...))` to shape the value, `tap(...)` to observe it, `catchError(...)` to convert errors and `finalize(...)` to release resources — the outbound half runs last-in, first-out, so route-level interceptors finish before global ones. Avoid `await` on the source unless you convert back with `lastValueFrom`, because `await next.handle()` gives you an Observable that is never subscribed.",
-      "avoid": "`async intercept(ctx, next) { const value = await next.handle(); return value; }` — the Observable is never subscribed and nothing is sent.",
+      "guidance": "`intercept(context, next)` must return an Observable or a promise of one. The runtime subscribes one level at a time: it subscribes an Observable you return directly and flattens a promise of one, so returning `undefined` or a plain object fails with a 500, and swallowing an error hides it from filters. Use `next.handle().pipe(map(...))` to shape the value, `tap(...)` to observe it, `catchError(...)` to convert errors and `finalize(...)` to release resources — the outbound half runs last-in, first-out, so route-level interceptors finish before global ones. `await next.handle()` gives you the Observable, not the value; to await the value use `lastValueFrom` and wrap the result again with `of()`.",
+      "avoid": "`async intercept(ctx, next) { return lastValueFrom(next.handle()); }` — the plain value is not an Observable, so the request fails with a 500.",
       "prefer": "`return next.handle().pipe(tap(...), map(...))`, with `catchError` to rethrow as the exception you want filters to see.",
       "checklist": [
         "Every interceptor returns `next.handle().pipe(...)` (or an Observable it builds).",
@@ -1966,7 +1967,7 @@
         "Routes that must stay unversioned use `VERSION_NEUTRAL`.",
         "`defaultVersion` is a single value or a de-duplicated list."
       ],
-      "example": "const app = await NestFactory.create(AppModule);\napp.enableVersioning({\n  type: VersioningType.URI,\n  prefix: 'v',\n  defaultVersion: ['1', '2'],\n});\n\n@Controller({ path: 'cats', version: '2' })\nexport class CatsV2Controller {}\n\n@Get('health')\n@Version(VERSION_NEUTRAL)\nhealth() { return { ok: true }; }",
+      "example": "const app = await NestFactory.create(AppModule);\napp.enableVersioning({\n  type: VersioningType.URI,\n  prefix: 'v',\n  defaultVersion: ['1', '2'],\n});\n\n@Controller({ path: 'cats', version: '2' })\nexport class CatsV2Controller {\n  @Get('health')\n  @Version(VERSION_NEUTRAL)\n  health() { return { ok: true }; }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/http/versioning.md",
       "sources": [
@@ -1977,17 +1978,17 @@
     {
       "id": "NEST-BP-019",
       "topic": "request-lifecycle",
-      "title": "Stream responses through an Observable, not through manual res writes",
+      "title": "Stream by returning a generator, a stream or an @Sse() Observable, not through manual res writes",
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A handler returns a stream, a large file or server-sent events.",
-      "guidance": "Nest's response controller already handles Observable results, generators and streamed bodies: it waits for the first emission before sending headers, and it tracks the handler result so errors raised before that point can still be turned into an HTTP error by a filter. A generator body is only read after the interceptors return, inside the async context it was created in, which is how request-scoped state set by an interceptor stays visible while streaming. For server-sent events, `@Sse()` requires an Observable; awaiting a promise inside the method is fine as long as the value you return is that Observable. Writing to the raw response yourself bypasses all of this and turns every later failure into a socket error.",
-      "avoid": "`res.write(chunk)` loops or `res.flushHeaders()` inside a handler that could return an Observable or a `StreamableFile`.",
-      "prefer": "Returning an Observable (RxJS) or using `@Sse()`; pausing work with `res.on('close')` only when the adapter requires it.",
+      "guidance": "Nest sends what an async generator, a `ReadableStream` or a web `Response` produces as it comes: it waits for the first chunk before sending headers, so errors raised before that point can still be turned into an HTTP error by a filter. An Observable from a normal route is not streamed, the client gets only its last value. A generator body is only read after the interceptors return, inside the async context it was created in, which is how request-scoped state set by an interceptor stays visible while streaming. For server-sent events, `@Sse()` requires an Observable; awaiting a promise inside the method is fine as long as the value you return is that Observable. Its headers are sent at once, so a later error arrives as an `error` event, not as an HTTP error. Writing to the raw response yourself bypasses all of this and turns every later failure into a socket error.",
+      "avoid": "`res.write(chunk)` loops or `res.flushHeaders()` inside a handler that could return a generator or a `StreamableFile`.",
+      "prefer": "Returning an async generator, a `ReadableStream` or a `StreamableFile`, or an Observable from `@Sse()`; pausing work with `res.on('close')` only when the adapter requires it.",
       "checklist": [
-        "Streaming handlers return an Observable or a supported stream, not raw writes.",
+        "Streaming handlers return a generator or a supported stream, not raw writes or a plain Observable.",
         "`@Sse()` handlers resolve to an Observable even when they await setup work.",
-        "Errors emitted before the first chunk are expected to reach an exception filter."
+        "Errors emitted before the first chunk are expected to reach an exception filter, except in `@Sse()` once its headers are sent."
       ],
       "example": "@Sse('events')\nevents(@Query() query: EventsQuery): Observable<MessageEvent> {\n  return this.bus.subscribe(query.topic).pipe(\n    map(payload => ({ type: 'message', data: payload })),\n  );\n}",
       "exampleLang": "ts",
@@ -2027,9 +2028,9 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A guard or interceptor reads decorator metadata such as roles, public/private flags or cache settings.",
-      "guidance": "Pass `[context.getHandler(), context.getClass()]` to `Reflector.getAllAndOverride`, so a method-level decorator wins over a class-level one and the first defined value is returned. `getAllAndMerge` concatenates arrays and spreads objects in the same order, which is what you want for lists of requirements rather than single values. Prefer `Reflector.createDecorator<T>()` over `SetMetadata` for new decorators: it returns a typed decorator plus a key, so `reflector.get(roles, target)` is type-checked and the metadata key cannot collide with a stringly-typed one. The key is stored on both the class and the method because the same decorator can be applied at either level.",
+      "guidance": "Pass `[context.getHandler(), context.getClass()]` to `Reflector.getAllAndOverride`, so a method-level decorator wins over a class-level one and the first defined value is returned. `getAllAndMerge` concatenates arrays and spreads objects in the same order, which is what you want for lists of requirements rather than single values. Prefer `Reflector.createDecorator<T>()` over `SetMetadata` for new decorators: it returns a typed decorator plus a key, so `reflector.get(roles, target)` is type-checked and the metadata key cannot collide with a stringly-typed one. The same decorator can be applied to the class or to the method, so a lookup has to read both.",
       "avoid": "`reflector.get('roles', context.getHandler())` (string keys, no class fallback) inside guards.",
-      "prefer": "`reflector.getAllAndOverride(ROLES_KEY, [context.getHandler(), context.getClass()])`.",
+      "prefer": "`reflector.getAllAndOverride(Roles, [context.getHandler(), context.getClass()])` with `Roles` from `Reflector.createDecorator()`.",
       "checklist": [
         "Metadata lookups pass handler first, class second.",
         "New decorators are built with `Reflector.createDecorator()`.",
@@ -2097,7 +2098,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "A handler reads an id, an enum or a boolean from the path or query and expects a typed value.",
-      "guidance": "`ParseIntPipe`, `ParseBoolPipe`, `ParseUUIDPipe` and `ParseEnumPipe` return the typed value or throw a 400 by default. `ParseEnumPipe` requires the enum object as its first argument — the constructor throws immediately when it is missing — and accepts `errorHttpStatusCode` plus `exceptionFactory` in its options. Parameter-level pipes run after the route and controller pipes and are evaluated last-parameter-first, so a failing later parameter short-circuits earlier ones. Register them per parameter (`@Param('id', ParseIntPipe)`) rather than globally, because a global pipe applies to every argument including bodies that are already validated by a DTO.",
+      "guidance": "`ParseIntPipe`, `ParseBoolPipe`, `ParseUUIDPipe` and `ParseEnumPipe` return the typed value or throw a 400 by default. `ParseEnumPipe` requires the enum object as its first argument — the constructor throws immediately when it is missing — and accepts `errorHttpStatusCode` plus `exceptionFactory` in its options. Parameter-level pipes run after the route and controller pipes and start with the last parameter, so with several invalid parameters the response reports the last one. Register them per parameter (`@Param('id', ParseIntPipe)`) rather than globally, because a global pipe applies to every argument including bodies that are already validated by a DTO.",
       "avoid": "A global pipe that parses strings for every parameter, or `Number(id)` inside the handler with no validation.",
       "prefer": "`@Param('id', ParseIntPipe) id: number` and `@Param('status', new ParseEnumPipe(Status))`.",
       "checklist": [
@@ -2105,7 +2106,7 @@
         "`ParseEnumPipe` receives the enum object as an argument.",
         "Parse pipes are bound per parameter, not globally."
       ],
-      "example": "@Get(':id')\nfindOne(\n  @Param('id', ParseIntPipe) id: number,\n  @Param('status', new ParseEnumPipe(Status, { errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY }))\n  status: Status,\n) {\n  return this.cats.findOne(id, status);\n}",
+      "example": "@Get(':id/:status')\nfindOne(\n  @Param('id', ParseIntPipe) id: number,\n  @Param('status', new ParseEnumPipe(Status, { errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY }))\n  status: Status,\n) {\n  return this.cats.findOne(id, status);\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/pipes.md",
       "sources": [
@@ -2120,7 +2121,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "You write a custom `PipeTransform` or register a global pipe.",
-      "guidance": "A pipe runs for every argument of every route it covers, so decide from `metadata.type` and `metadata.metatype` whether it should act at all — return the value untouched otherwise. Pipes may be async (the runtime awaits `transform`), but the value is resolved before the handler runs, which means an expensive schema compilation inside `transform` runs on every request: compile or cache at construction time instead. A pipe must return the value (transformed or untouched) rather than mutate the request, and it should throw an `HttpException` for invalid input so the exception filters can map it. When several pipes chain, each receives the previous pipe's output, and the runtime only consults `metadata.schema` when a parameter carries schema metadata.",
+      "guidance": "A pipe runs for every argument of every route it covers, so decide from `metadata.type` and `metadata.metatype` whether it should act at all — return the value untouched otherwise. Pipes may be async (the runtime awaits `transform`), but the value is resolved before the handler runs, which means an expensive schema compilation inside `transform` runs on every request: compile or cache at construction time instead. A pipe must return the value (transformed or untouched) rather than mutate the request, and it should throw an `HttpException` for invalid input so the exception filters can map it. When several pipes chain, each receives the previous pipe's output, and `metadata.schema` is set only when the parameter carries schema metadata.",
       "avoid": "Global pipes that rewrite every value, or compiling a JSON schema inside `transform()` on each request.",
       "prefer": "Per-parameter pipes, early `return value` for arguments the pipe does not own, and construction-time preparation.",
       "checklist": [
@@ -2128,7 +2129,7 @@
         "Expensive setup happens in the constructor, not in `transform()`.",
         "Invalid input raises an `HttpException` subclass."
       ],
-      "example": "@Injectable()\nexport class UppercaseSlugPipe implements PipeTransform<string, string> {\n  transform(value: string, metadata: ArgumentMetadata): string {\n    if (metadata.type !== 'param' || metadata.data !== 'slug') {\n      return value;\n    }\n    if (typeof value !== 'string' || !/^[a-z0-9-]+$/.test(value)) {\n      throw new BadRequestException('slug must be lowercase kebab-case');\n    }\n    return value;\n  }\n}",
+      "example": "@Injectable()\nexport class SlugPipe implements PipeTransform<string, string> {\n  transform(value: string, metadata: ArgumentMetadata): string {\n    if (metadata.type !== 'param' || metadata.data !== 'slug') {\n      return value;\n    }\n    if (typeof value !== 'string' || !/^[a-z0-9-]+$/.test(value)) {\n      throw new BadRequestException('slug must be lowercase kebab-case');\n    }\n    return value;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/pipes.md",
       "sources": [
@@ -2198,7 +2199,7 @@
         "Replying checks that headers are not already sent.",
         "A shared filter is covered by a test in every context it is registered for."
       ],
-      "example": "@Catch(DomainError)\nexport class DomainErrorFilter implements ExceptionFilter {\n  catch(error: DomainError, host: ArgumentsHost) {\n    if (host.getType() !== 'http') {\n      throw error;\n    }\n    const res = host.switchToHttp().getResponse();\n    const status = error.code === 'NOT_FOUND' ? 404 : 400;\n    res.status(status).json({ error: error.code });\n  }\n}",
+      "example": "@Catch(DomainError)\nexport class DomainErrorFilter implements ExceptionFilter {\n  catch(error: DomainError, host: ArgumentsHost) {\n    if (host.getType() !== 'http') {\n      throw error;\n    }\n    const res = host.switchToHttp().getResponse();\n    if (res.headersSent) return void res.destroy();\n    const status = error.code === 'NOT_FOUND' ? 404 : 400;\n    res.status(status).json({ error: error.code });\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/execution-context.md",
       "sources": [
@@ -2221,7 +2222,7 @@
         "Custom filters include `errorCode` in the body they write.",
         "Codes are constants shared between producers and tests."
       ],
-      "example": "throw new BadRequestException('Password is too weak', {\n  errorCode: 'WEAK_PASSWORD',\n});\n\n// response body (default filter)\n// { \"statusCode\": 400, \"message\": \"Password is too weak\", \"errorCode\": \"WEAK_PASSWORD\" }",
+      "example": "throw new BadRequestException('Password is too weak', {\n  errorCode: 'WEAK_PASSWORD',\n});\n\n// response body (default filter)\n// { \"message\": \"Password is too weak\", \"error\": \"Bad Request\", \"statusCode\": 400, \"errorCode\": \"WEAK_PASSWORD\" }",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/exception-filters.md",
       "sources": [
@@ -2257,17 +2258,17 @@
       "topic": "providers-and-scopes",
       "title": "Mark request-scoped providers durable when they may be shared across requests",
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
-      "severity": "should",
-      "when": "A request-scoped provider exists only to carry per-request context and could be reused between requests.",
-      "guidance": "A `Scope.REQUEST` provider is instantiated once per request unless it is declared `durable: true`. A durable provider keeps one instance per context id, so the tree below it can be reused across requests instead of rebuilt. Nest computes durability for the whole tree: a provider is durable only when every non-static dependency is durable too, so one non-durable request-scoped dependency makes the parents non-durable again. Declare the flag on the provider class or in a custom provider (`{ provide, useClass, scope: Scope.REQUEST, durable: true }`). Durable providers still get no lifecycle hooks, and anything mutable inside them is shared — keep only immutable per-request identity (tenant, trace, auth principal) in them, and remember a transient dependency is never shared through a durable subtree.",
-      "avoid": "`durable: true` on a provider that holds per-request mutable state, or expecting it to work while a dependency stays non-durable.",
-      "prefer": "Durable, read-only request-scoped context providers shared by many requests; non-durable providers for mutable per-request work.",
+      "severity": "must",
+      "when": "A request-scoped provider exists only to carry context that many requests share, such as the tenant.",
+      "guidance": "A `Scope.REQUEST` provider is instantiated once per request. `durable: true` lets requests share it, but only after you register a `ContextIdStrategy` with `ContextIdFactory.apply()`. The strategy maps requests to a shared context id, for example one per tenant, and a durable provider keeps one instance per shared id; without a strategy the flag changes nothing. A provider that is request-scoped only through its dependencies is durable when all of them are durable. One that declares `Scope.REQUEST` follows its own flag and keeps the first instance of a non-durable dependency. Declare the flag on the provider class or in a custom provider (`{ provide, useClass, scope: Scope.REQUEST, durable: true }`). Return the shared values as `payload` from the strategy: in a durable tree `REQUEST` is that payload, not the request. Durable providers get no lifecycle hooks, and every request with the same id sees what they hold. Keep only data of the shared key in them, never the user, the auth principal or the trace id.",
+      "avoid": "`durable: true` without a registered strategy, or on a provider that holds the user or other per-request state.",
+      "prefer": "Durable, read-only providers for data of the shared key, such as the tenant; non-durable providers for everything that belongs to one request.",
       "checklist": [
-        "Only immutable per-request data lives in durable providers.",
+        "Durable providers hold only data of the shared key, no user or trace data.",
         "Every non-static dependency of a durable provider is itself durable.",
         "Per-request mutable state stays in non-durable providers or in interceptor locals."
       ],
-      "example": "@Injectable({ scope: Scope.REQUEST, durable: true })\nexport class RequestIdentity {\n  constructor(@Inject(REQUEST) private readonly req: Request) {}\n\n  get tenantId(): string {\n    return this.req.headers['x-tenant'] as string;\n  }\n}",
+      "example": "// main.ts: ContextIdFactory.apply(strategy) must run first, and its attach()\n// returns { resolve, payload: { tenantId } }\n@Injectable({ scope: Scope.REQUEST, durable: true })\nexport class TenantIdentity {\n  constructor(@Inject(REQUEST) private readonly payload: { tenantId: string }) {}\n\n  get tenantId(): string {\n    return this.payload.tenantId;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/injection-scopes.md",
       "sources": [
@@ -2290,7 +2291,7 @@
         "Repositories and domain services receive context values as arguments.",
         "The context type is an interface that tests can substitute."
       ],
-      "example": "@Injectable({ scope: Scope.REQUEST })\nexport class RequestContext {\n  constructor(@Inject(REQUEST) private readonly req: Request) {}\n  get tenantId(): string { return this.req.headers['x-tenant'] as string; }\n}\n\n@Injectable()   // stays singleton\nexport class OrdersService {\n  async list(context: { tenantId: string }) {\n    return this.repo.listByTenant(context.tenantId);\n  }\n}",
+      "example": "@Injectable({ scope: Scope.REQUEST })\nexport class RequestContext {\n  constructor(@Inject(REQUEST) private readonly req: Request) {}\n  get tenantId(): string { return this.req.headers['x-tenant'] as string; }\n}\n\n@Injectable()   // stays singleton\nexport class OrdersService {\n  constructor(private readonly repo: OrdersRepository) {}\n\n  async list(context: { tenantId: string }) {\n    return this.repo.listByTenant(context.tenantId);\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/fundamentals/injection-scopes.md",
       "sources": [
@@ -2353,7 +2354,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "You register a token with `useValue`, `useClass`, `useFactory` or `useExisting` and want it injectable by other modules.",
-      "guidance": "A custom provider must have a `provide` token plus at least one binding: `useClass`, `useValue` (an own property, even `undefined`), `useFactory` or `useExisting` — anything else throws `InvalidProviderException` at bootstrap. The binding is checked in the order class, value, factory, alias, so a provider that sets two of them silently picks the first. `useValue` is bound when the module is defined and is shared by reference; anything that must be produced from runtime configuration belongs in `useFactory`. Scope is inherited from the class for `useClass` and from the alias target for `useExisting`; the alias itself always behaves as default-scoped. Export the token, not the class, when consumers should depend on the interface.",
+      "guidance": "A custom provider must have a `provide` token plus at least one binding: `useClass`, `useValue` (an own property, even `undefined`), `useFactory` or `useExisting` — anything else throws `InvalidProviderException` at bootstrap. The binding is checked in the order class, value, factory, alias, so a provider that sets two of them silently picks the first. `useValue` is bound when the module is defined and is shared by reference; anything that must be produced from runtime configuration belongs in `useFactory`. Scope is inherited from the class for `useClass` and from the alias target for `useExisting`. Export the token, not the class, when consumers should depend on the interface.",
       "avoid": "`{ provide: TOKEN }` with no binding, or a `useValue` object that is mutated later and expected to stay in sync with configuration.",
       "prefer": "`useClass` for classes, `useFactory` for configured values, `useValue` for constants, `useExisting` for aliases.",
       "checklist": [
@@ -2401,7 +2402,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "Both a signal handler and a test or request path can trigger teardown.",
-      "guidance": "`shutdown()` memoizes the in-flight teardown: a second caller that arrives while a cycle is running awaits the same promise instead of starting a concurrent teardown, and the promise is cleared once the cycle settles so the context can be closed again later. A shutdown that arrives during `init()` first waits for initialization to settle; a failed initialization does not stop the teardown, so partially acquired resources are still released. This means you can call `app.close()` from a signal handler and from an `afterAll` hook without racing. It also means repeated `close()` calls after a successful teardown are cheap no-ops rather than errors.",
+      "guidance": "`shutdown()` memoizes the in-flight teardown: a second caller that arrives while a cycle is running awaits the same promise instead of starting a concurrent teardown, and the promise is cleared once the cycle settles so the context can be closed again later. A shutdown that arrives during `init()` first waits for initialization to settle; a failed initialization does not stop the teardown, so partially acquired resources are still released. This means you can call `app.close()` from a signal handler and from an `afterAll` hook without racing. A `close()` after the teardown has finished runs the shutdown hooks again, so a hook that releases a resource must accept a second call.",
       "avoid": "Custom `isClosing` flags around `app.close()`, or calling `process.exit()` inside a signal handler before teardown finishes.",
       "prefer": "`await app.close()` in every path and let Nest's memoized shutdown sequence serialize them.",
       "checklist": [
@@ -2423,15 +2424,15 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "The service runs behind a load balancer, uses keep-alive connections, or takes a long time to restart.",
-      "guidance": "During shutdown the HTTP adapter waits for in-flight requests. `return503OnClosing` (default `false`) makes new requests receive 503 while that drain happens, so a load balancer stops routing to an instance that is going away instead of opening new work on it. `forceCloseConnections` destroys idle keep-alive sockets, which is what makes a restart actually finish when clients hold connections open. Both are application options read when the adapter creates the server, so they must be passed to `NestFactory.create`, not set later. In-flight requests still need their own timeouts; these options shorten the drain, they do not bound it.",
+      "guidance": "During shutdown Nest runs the shutdown hooks, closes the listening socket and waits for in-flight requests. `return503OnClosing` (default `false`) makes requests that arrive while the `onModuleDestroy` and `beforeApplicationShutdown` hooks run receive 503, so a load balancer stops routing to an instance that is going away; after that new connections are refused. Idle kept-alive connections then hold the shutdown until the keep-alive timeout. `forceCloseConnections` destroys every open socket, also those with a request in flight: `close()` finishes at once, and clients of running requests get a connection reset. Both are application options read when the adapter creates the server, so they must be passed to `NestFactory.create`, not set later. Without `forceCloseConnections`, in-flight requests still need their own timeouts; `return503OnClosing` does not bound the drain.",
       "avoid": "Relying on keep-alive connections to time out on their own during deploys, or setting these flags after the app was created.",
-      "prefer": "`return503OnClosing: true` behind a load balancer and `forceCloseConnections: true` when clients hold idle sockets open.",
+      "prefer": "`return503OnClosing: true` behind a load balancer; `forceCloseConnections: true` only where cutting running requests is acceptable, such as in development.",
       "checklist": [
         "Both options are passed to `NestFactory.create`.",
         "In-flight requests have their own timeout budget.",
         "A deploy test confirms the process exits promptly after `close()`."
       ],
-      "example": "const app = await NestFactory.create(AppModule, {\n  return503OnClosing: true,      // new requests get 503 while draining\n  forceCloseConnections: true,   // idle keep-alive sockets are destroyed\n});",
+      "example": "const app = await NestFactory.create(AppModule, {\n  return503OnClosing: true,      // 503 for new requests while the shutdown hooks run\n  // forceCloseConnections: true would also cut the requests still running\n});",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/common/interfaces/nest-application-options.interface.ts#L33-L43",
       "sources": [
@@ -2470,7 +2471,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "Throughput or p99 latency regressed after adding validation, serialization or logging layers.",
-      "guidance": "Three things dominate framework overhead on a hot route: request-scoped provider instantiation (every instance in that tree is built per request), work repeated inside `transform()` of a pipe, and whole-body serialization. Compile schemas and validators once in a constructor, register validation per parameter rather than globally, and reuse singleton providers for anything that does not need request state. Serialization runs for every response that has a schema or class-transformer metadata — disable it for handlers that already return plain JSON. Startup cost is separate: lazy-load modules that few requests touch, and avoid module-level providers that connect eagerly to remote systems during instantiation.",
+      "guidance": "Three things dominate framework overhead on a hot route: request-scoped provider instantiation (every instance in that tree is built per request), work repeated inside `transform()` of a pipe, and whole-body serialization. Compile schemas and validators once in a constructor, register validation per parameter rather than globally, and reuse singleton providers for anything that does not need request state. `ClassSerializerInterceptor` walks every object response of the handlers it covers, also plain ones, so do not bind it to handlers that already return plain JSON. Startup cost is separate: lazy-load modules that few requests touch, and avoid module-level providers that connect eagerly to remote systems during instantiation.",
       "avoid": "Building a schema, regex or class-transformer instance inside a request handler or `transform()`, or marking entire feature slices request-scoped.",
       "prefer": "Singletons with construction-time preparation, per-parameter pipes, and lazy loading for rarely used features.",
       "checklist": [
@@ -2564,7 +2565,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "The response shape already exists as a Zod, Valibot or ArkType schema and you do not want class-transformer decorators.",
-      "guidance": "`StandardSchemaSerializerInterceptor` reads the schema from `@SerializeOptions({ schema })` on the handler or the class, with a default schema optionally passed to the interceptor, and validates/transforms the outgoing value through the schema's `~standard.validate()`. A handler-level schema wins over the class-level one. The interceptor is applied with `@UseInterceptors(...)` like any other, and it skips streaming bodies when it detects them, so it will not buffer a stream to validate it. Keep `ClassSerializerInterceptor` for class-transformer models; choose one per handler rather than stacking both, since each walks the whole response.",
+      "guidance": "`StandardSchemaSerializerInterceptor` reads the schema from `@SerializeOptions({ schema })` on the handler or the class, with a default schema optionally passed to the interceptor, and validates/transforms the outgoing value through the schema's `~standard.validate()`. A handler-level schema wins over the class-level one. The interceptor is applied with `@UseInterceptors(...)` like any other, and it serializes a streaming body one object at a time, so it does not buffer the stream. A handler without a schema is sent unchanged. Keep `ClassSerializerInterceptor` for class-transformer models; choose one per handler rather than stacking both, since each walks the whole response.",
       "avoid": "Registering both serializers globally and letting two passes transform the same response, or expecting validation without `@SerializeOptions({ schema })`.",
       "prefer": "`@UseInterceptors(StandardSchemaSerializerInterceptor)` plus `@SerializeOptions({ schema })`, one serializer path per handler.",
       "checklist": [
@@ -2587,15 +2588,15 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "should",
       "when": "Tests capture noisy startup logs, or a CLI must replace Nest's logger before the first record is printed.",
-      "guidance": "With `bufferLogs: true` the framework holds log records until `app.useLogger(customLogger)` or `app.flushLogs()` is called, which is how a custom logger replaces the default one before anything is printed. `autoFlushLogs` defaults to `true`: buffered logs are flushed and the buffer detached when initialization completes or fails, and the same flush runs in a `finally` block around `init()`, so an application that is never started with `listen()` (serverless handlers, e2e tests) does not hold logs forever. Pass `{ logger: false }` to silence output entirely in tests, and set `forceConsole: true` where a test runner buffers `console` calls but not stdout writes.",
-      "avoid": "Passing an array of allowed log levels and wondering why the custom logger never appears — the buffered records were printed before `useLogger()`.",
+      "guidance": "With `bufferLogs: true` the framework holds log records until `app.useLogger(customLogger)` or `app.flushLogs()` is called, which is how a custom logger replaces the default one before anything is printed. `autoFlushLogs` defaults to `true`: buffered logs are flushed and the buffer detached when initialization completes or fails, and the same flush runs in a `finally` block around `init()`, so an application that is never started with `listen()` (serverless handlers, e2e tests) does not hold logs forever. `NestFactory.createApplicationContext()` does not flush after a successful start: call `useLogger()` or `flushLogs()` there. Pass `{ logger: false }` to silence output entirely in tests, and set `forceConsole: true` where a test runner buffers `console` calls but not stdout writes.",
+      "avoid": "Calling `app.useLogger()` without `bufferLogs: true` — the default logger has already printed the first startup records.",
       "prefer": "`bufferLogs: true` then `app.useLogger(logger)` before `listen()`; `logger: false` or `forceConsole: true` in tests where needed.",
       "checklist": [
         "`useLogger()` is called after `bufferLogs: true` and before `listen()`.",
         "Tests that assert on logs either set `logger: false` or install a stub logger.",
-        "No custom code calls `flushLogs()` when `autoFlushLogs` already handles it."
+        "No custom code calls `flushLogs()` when `autoFlushLogs` already handles it, which it does not in a standalone context."
       ],
-      "example": "const app = await NestFactory.create(AppModule, { bufferLogs: true });\napp.useLogger(new JsonLogger());          // replaces the default before anything prints\nawait app.listen(3000);\n\n// tests: keep output quiet and nothing buffered\nconst app = await NestFactory.create(AppModule, { logger: false });",
+      "example": "const app = await NestFactory.create(AppModule, { bufferLogs: true });\napp.useLogger(new JsonLogger());          // replaces the default before anything prints\nawait app.listen(3000);\n\n// tests: keep output quiet and nothing buffered\nconst testApp = await NestFactory.create(AppModule, { logger: false });",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/application/logger.md",
       "sources": [
