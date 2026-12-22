@@ -516,6 +516,7 @@
           "range": ">=20.0.0",
           "rule": {
             "id": "IOREDIS-004",
+            "advisory": true,
             "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/package.json#L88-L90",
             "requirement": "The declared Node.js range must overlap the range supported by this release of ioredis.",
             "fix": "Set engines.node to a range that allows Node.js 20.0.0 or newer, or select an ioredis release compatible with the runtime."

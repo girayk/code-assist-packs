@@ -115,7 +115,8 @@
       "aliasDependencies": true,
       "implicitKeys": [
         "REQUEST",
-        "INQUIRER"
+        "INQUIRER",
+        "Reflector"
       ]
     },
     "prohibited": [
@@ -495,7 +496,7 @@
           "id": "NEST-GLOBAL-003",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L767-L797",
           "requirement": "A static global guard cannot depend on a request-scoped provider.",
-          "fix": "Let a direct class alias inherit its scope or give the factory request scope.",
+          "fix": "Mark the guard class with @Injectable({ scope: Scope.REQUEST }), or set scope: Scope.REQUEST on its useClass or factory provider. A useExisting alias must point at a class marked that way.",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L768-L815"
         },
         "inherit": [
@@ -564,6 +565,18 @@
         "from": "@nestjs/core",
         "name": "APP_INTERCEPTOR"
       },
+      "responders": {
+        "methods": [
+          "use",
+          "useGlobalGuards"
+        ],
+        "tokens": [
+          {
+            "from": "@nestjs/core",
+            "name": "APP_GUARD"
+          }
+        ]
+      },
       "secretRule": {
         "id": "NEST-HTTP-004",
         "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/cookies/cookie-signer.ts#L25-L36",
@@ -612,7 +625,7 @@
         "id": "NEST-ROUTE-002",
         "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L244-L351",
         "requirement": "An earlier parameter route shadows a literal sibling under declaration order and an explicit shadow error policy.",
-        "fix": "Separate the matching domains or register the literal path first.",
+        "fix": "Separate the matching domains, or keep the literal path after the parameter path and set routeResolutionStrategy: 'specificity'. Registering the literal path first does not help: the policy reports overlapping paths in either order.",
         "test": "https://github.com/nestjs/nest/blob/v12.7.2/integration/route-conflict/e2e/conflict-policy.spec.ts#L64-L204"
       }
     }
@@ -1493,6 +1506,7 @@
           "range": ">=20",
           "rule": {
             "id": "NEST-NODE-001",
+            "advisory": true,
             "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json",
             "requirement": "The declared Node.js range has no overlap with this release of @nestjs/core.",
             "fix": "Allow a compatible Node.js release or select a compatible version of NestJS."
@@ -1572,7 +1586,7 @@
         "Each security hook is enabled at most once, with all its options in one call.",
         "Any route excluded from the prefix is listed in the `exclude` option."
       ],
-      "example": "const app = await NestFactory.create(AppModule);\napp.setGlobalPrefix('api', { exclude: ['health'] });\napp.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });\napp.useSecurityHeaders({ removeHeaders: ['X-Powered-By'] });\napp.enableCsrfProtection();\nawait app.listen(3000);",
+      "example": "const app = await NestFactory.create(AppModule);\napp.setGlobalPrefix('api', { exclude: ['health'] });\napp.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });\napp.useSecurityHeaders(); // also removes X-Powered-By by default\napp.enableCsrfProtection();\nawait app.listen(3000);",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/nest-application.ts#L700-L714",
       "sources": [
@@ -1610,7 +1624,7 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "A guard, pipe, interceptor or filter must apply to every route and needs injected dependencies.",
-      "guidance": "Registering an instance with `app.useGlobalGuards()` and friends bypasses the container: the enhancer gets no constructor injection, no scope and no lifecycle hooks. Binding the enhancer through a provider token in a module (`APP_GUARD`, `APP_PIPE`, `APP_INTERCEPTOR`, `APP_FILTER`) makes the container create it, so it can inject services and be shared. The token accepts `useClass`, `useExisting` and `useFactory`; the value must expose the real method (`canActivate`, `transform`, `intercept`, `catch`), otherwise bootstrap throws. A static global enhancer also cannot depend on a request-scoped provider: give the enhancer itself request scope instead of mixing the two. Enhancers appear after module middleware, so they never run for requests rejected in middleware.",
+      "guidance": "Registering an instance with `app.useGlobalGuards()` and friends bypasses the container: the enhancer gets no constructor injection, no scope and no lifecycle hooks. Binding the enhancer through a provider token in a module (`APP_GUARD`, `APP_PIPE`, `APP_INTERCEPTOR`, `APP_FILTER`) makes the container create it, so it can inject services and be shared. The token accepts `useClass`, `useExisting` and `useFactory`; the value must expose the real method (`canActivate`, `transform`, `intercept`), otherwise bootstrap throws; a filter without `catch` is skipped with a warning. A static global enhancer also cannot depend on a request-scoped provider: give the enhancer itself request scope instead of mixing the two. Guards, pipes and interceptors run after module middleware, so they never run for requests rejected in middleware; a global filter still handles an exception thrown there.",
       "avoid": "`app.useGlobalGuards(new RolesGuard(rolesService))` in a module that also needs DI, or a static `APP_GUARD` that injects a request-scoped service.",
       "prefer": "`{ provide: APP_GUARD, useClass: RolesGuard }` in the root module's `providers`.",
       "checklist": [
@@ -1622,7 +1636,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/scanner.ts#L767-L797",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/assert-enhancer.ts#L21-L31",
+        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/core/helpers/assert-enhancer.ts#L21-L57",
         "https://docs.nestjs.com/faq/request-lifecycle.md"
       ]
     },
@@ -1859,14 +1873,14 @@
       "appliesTo": "NestJS 12 (@nestjs/core 12.7.x)",
       "severity": "must",
       "when": "You are deciding whether a concern belongs in middleware, a guard, an interceptor, a pipe or the handler.",
-      "guidance": "The runtime order is fixed: parser and `app.use()` middleware, then module middleware, then guards, then interceptors on the way in, then pipes, then the handler, then interceptors on the way out (route to controller to global), and finally exception filters. Within a stage, enhancers are collected global first, then controller, then method, and each keeps its binding order. Pipes are the exception: route and parameter pipes run last-parameter-first. Middleware runs outside Nest's enhancer chain, so a request rejected there never reaches a guard, interceptor or exception filter. Anything that must see the resolved parameters belongs in a pipe; anything that must abort before the handler belongs in a guard; anything that shapes the value or measures the call belongs in an interceptor.",
-      "avoid": "Authentication in middleware (no access to pipes or filters), or response shaping inside the handler when an interceptor owns it.",
+      "guidance": "The runtime order is fixed: parser and `app.use()` middleware, then module middleware, then guards, then interceptors on the way in, then pipes, then the handler, then interceptors on the way out (route to controller to global), and finally exception filters. Within a stage, enhancers are collected global first, then controller, then method, and each keeps its binding order. Pipes are the exception: route and parameter pipes run last-parameter-first. Middleware runs outside Nest's enhancer chain, so a request rejected there never reaches a guard or interceptor; an exception thrown there reaches only global exception filters. Anything that must see the resolved parameters belongs in a pipe; anything that must abort before the handler belongs in a guard; anything that shapes the value or measures the call belongs in an interceptor.",
+      "avoid": "Authentication in middleware (no access to pipes, or to controller and route filters), or response shaping inside the handler when an interceptor owns it.",
       "prefer": "Guards for authorization, pipes for validation, interceptors for cross-cutting value shaping and timing, filters for error mapping.",
       "checklist": [
         "Auth decisions live in guards, not middleware.",
         "Validation of resolved arguments lives in pipes.",
         "Value shaping and timing live in interceptors.",
-        "Nothing expects middleware to be wrapped by filters or interceptors."
+        "Nothing expects middleware to be wrapped by interceptors or by controller or route filters."
       ],
       "example": "// Order for a request: middleware -> guards -> interceptors(in) -> pipes -> handler\n//                                        -> interceptors(out) -> filters on throw\n@UseGuards(AuthGuard)          // before any pipe runs\n@UseInterceptors(TimingInterceptor)\n@Get(':id')\nfindOne(@Param('id', ParseIntPipe) id: number) {   // pipe runs after the guard\n  return this.cats.findOne(id);\n}",
       "exampleLang": "ts",

@@ -32,9 +32,10 @@ that archived page text (JavaScript/TypeScript pages only: `docs/guide/...`,
 
 ### Advisory vs blocking
 
-The BullMQ pack has **0 advisory rules**: all 15 deterministic rules are
-blocking (`severity` is not relaxed for any of them). The reasons this pack can
-stay fully blocking while the Stripe pack cannot:
+The BullMQ pack has **1 advisory rule**: the `engines.node` manifest rule
+(BULLMQ-001), which only compares declared version ranges. The other 14
+deterministic rules are blocking (`severity` is not relaxed for any of them).
+The reasons they can all block while the Stripe pack's cannot:
 
 - Every validation rule targets a *synchronous throw on a literal or object
   literal* that the engine resolves reliably: the constructor's arg 0 literal

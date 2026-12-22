@@ -8,7 +8,7 @@
 | Upstream repo | `aws/aws-sdk-js-v3` (repository directory `clients/client-s3`) |
 | Pinned commit | `4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae` (annotated tag `v3.1194.0`) |
 | Published engines | `node >=20.0.0` |
-| Rules | 8 deterministic rules (4 blocking, 4 advisory) |
+| Rules | 8 deterministic rules (3 blocking, 5 advisory) |
 | Best practices | 41 entries across 7 topics |
 | Requires | `{}` (nothing) |
 
@@ -28,11 +28,11 @@ archived official AWS documentation.
 
 ## Deterministic rules
 
-4 blocking rules (allowed to fail a build) and 4 advisory rules (surfaced as suggestions).
+3 blocking rules (allowed to fail a build) and 5 advisory rules (surfaced as suggestions).
 
 | Rule | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| `AWS-S3-001` | manifest `engines.node` | yes | `@aws-sdk/client-s3` 3.1194.0 declares `engines.node >=20.0.0` (clients/client-s3/package.json#L80-L82); the consumer `package.json` `engines.node` range must overlap it. |
+| `AWS-S3-001` | manifest `engines.node` | no (advisory) | `@aws-sdk/client-s3` 3.1194.0 declares `engines.node >=20.0.0` (clients/client-s3/package.json#L80-L82); the consumer `package.json` `engines.node` range must overlap it. |
 | `AWS-S3-002` | selector `instance` + `prohibit` | yes | `client.upload()`, `client.getSignedUrl()` and `client.getSignedUrlPromise()` do not exist on the v3 `S3Client` / `S3` classes; use `Upload` from `@aws-sdk/lib-storage` and `getSignedUrl` from `@aws-sdk/s3-request-presigner`. |
 | `AWS-S3-003` | selector `instance` + `prohibit` | yes | The v2 waiter method `client.waitFor()` does not exist on the v3 client; use the exported `waitUntilBucketExists` / `waitUntilBucketNotExists` / `waitUntilObjectExists` / `waitUntilObjectNotExists` functions. |
 | `AWS-S3-004` | selector `new` + `checks` (field `Bucket`) | yes | For 30 S3 commands that model `Bucket` as a required top-level member, `Bucket` must be a non-empty string; otherwise `S3RestXmlProtocol.serializeRequest` throws `No value provided for input HTTP label: Bucket.` (paired upstream integration test). |

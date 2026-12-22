@@ -4,8 +4,8 @@ Thank you for contributing packs for [code-assist](https://github.com/girayk/cod
 
 ## Evidence standard
 
-- **Blocking rules** require either an explicit official requirement for the pinned release (such as a release changelog documenting a removed API, an official contract, or `engines.node`) or an actual framework rejection corroborated by an upstream test.
-- **Advisory rules** (`"advisory": true`) cover warnings, deprecations, and documented guidance that does not throw on its own.
+- **Blocking rules** are only for code that certainly fails with the pinned release: it throws, does not resolve or start, or never completes. Reproduce the failure with the real package, and check that the closest working variants do not trigger the rule. Cite the upstream line that rejects the code, with the upstream test when there is one, or the changelog entry for an API that is gone from the published package.
+- **Advisory rules** (`"advisory": true`) cover everything that still runs: warnings, deprecations, documented guidance, removed options that are silently ignored, and declared version ranges such as `engines.node`. An official requirement alone is not enough to block.
 - **Never** invent rules from lint conventions, local habits, or unverified assumptions.
 - Every `source` and optional `test` URL must be a pinned `https://` GitHub permalink referencing the exact release tag or commit SHA and line numbers.
 
@@ -16,7 +16,7 @@ Place packs under `npm/<package>/v<major>/`:
 - `pack.json` — primary pinned `version` and rule definitions (`format: 1`, `type`: `"framework"`, `"library"`, `"integration"`, or `"orm"`).
 - `releases/<exact-version>.json` — optional additional verified release pins (never inline `verifiedReleases` inside `pack.json`).
 - `docs/README.md` — concise summary and links written in your own words. **Do not** copy full upstream documentation or source code verbatim.
-- `docs/evidence.md` — Markdown table listing each rule, status (`Document`, `Manifest`, `Paired`, `Supported`, or `Hold`), and supporting evidence.
+- `docs/evidence.md` — Markdown table listing each rule, status (`Document`, `Manifest`, `Paired`, `Supported`, or `Hold`), and supporting evidence. `Manifest` and `Hold` rules are advisory.
 
 ## Local checks
 

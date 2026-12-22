@@ -19,11 +19,11 @@ smoke-fixture table and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory (50 rows).
 
-## Deterministic rules (11: 4 blocking, 7 advisory)
+## Deterministic rules (11: 3 blocking, 8 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| CLERK-NEXT-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=20.9.0` (the package's declared `engines.node`). |
+| CLERK-NEXT-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=20.9.0` (the package's declared `engines.node`). |
 | CLERK-NEXT-002 | call `auth` from `@clerk/nextjs` | yes | The package root has no `auth` export — only `export declare const auth: never`. Import from `@clerk/nextjs/server`. |
 | CLERK-NEXT-003 | call `authMiddleware` / `withClerkMiddleware` | yes | `authMiddleware()` was removed in 6.0.0; `withClerkMiddleware()` is gone since v5. Use `clerkMiddleware()`. |
 | CLERK-NEXT-004 | jsx `<SignedIn>` / `<SignedOut>` / `<Protect>` | yes | Removed in Clerk Core 3 (7.0.0); the remaining stubs throw when rendered. Use `<Show when={…}>`. |
@@ -35,8 +35,8 @@ inventory (50 rows).
 | CLERK-NEXT-010 | call `verifyWebhook` (un-awaited) | no | `verifyWebhook()` rejects on a bad Svix signature; the promise must be awaited. |
 | CLERK-NEXT-011 | import `*` from `@clerk/clerk-react` | no | The browser-only SDK is the wrong package in a Next.js app. |
 
-CLERK-NEXT-001 is a manifest rule and CLERK-NEXT-002/003/004 are explicit
-removals backed by paired upstream tests (`removedControlComponents.test.ts`
+CLERK-NEXT-001 is a manifest rule that only compares declared ranges, so it is
+advisory. CLERK-NEXT-002/003/004 are explicit removals backed by paired upstream tests (`removedControlComponents.test.ts`
 and the root export snapshot), which is why they are blocking. Every other rule
 is advisory because the engine can prove the misuse but not a hard runtime
 rejection at the call site.

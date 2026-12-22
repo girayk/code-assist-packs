@@ -13,20 +13,20 @@ official Socket.IO documentation copied verbatim from the v4 docs set. See
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (10: 7 blocking, 3 advisory)
+## Deterministic rules (10: 4 blocking, 6 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | SOCKETIO-001 | instance `emit` / `emitWithAck` arg 0 | yes | Reserved event names (`connect`, `connect_error`, `disconnect`, `disconnecting`, `newListener`, `removeListener`) throw `"<ev>" is a reserved event name` on `Server`/`Namespace`/`BroadcastOperator` receivers, including `io.to(...)`, `io.of(...)`, `io.timeout(...)` and `io.local` chains. |
 | SOCKETIO-002 | instance `emit` / `emitWithAck` arg 0 inside `on`/`once`/`use` callbacks | yes | Same reserved set on the `socket` object handed to `io.on("connection", (socket) => ...)` and to `io.use((socket, next) => ...)`; `socket.to(...)`, `socket.broadcast` and `socket.timeout(...)` chains included. |
-| SOCKETIO-003 | instance `serverSideEmit` / `serverSideEmitWithAck` arg 0 | yes | The cluster-event set is different: `connect`, `connection`, `new_namespace` throw; `disconnect` is *allowed* on this path. |
+| SOCKETIO-003 | instance `serverSideEmit` / `serverSideEmitWithAck` arg 0 | advisory | The cluster-event set is different: `connect`, `connection`, `new_namespace` throw; `disconnect` is *allowed* on this path. |
 | SOCKETIO-004 | `new Server(app)` arg 0 | advisory | A definite function (Express app / request handler) is forwarded to `attach()` and throws `You are trying to attach socket.io to an express request handler function...`. |
 | SOCKETIO-005 | instance `attach(app)` / `listen(app)` arg 0 | advisory | Same guard for the explicit attach/listen calls with a definite function argument. |
 | SOCKETIO-006 | removed `Server`/`Namespace` methods (`prohibit`) | yes | `origins()`, `set()` and `clients()` no longer exist in 4.x (`TypeError: x is not a function`); the receiver set is exact so `io.of("/").adapter.rooms.set(...)` (a `Map`) is never flagged. |
 | SOCKETIO-007 | removed `Socket` methods in connection callbacks (`prohibit`) | yes | `socket.binary()`, `socket.set(key, value)` and `socket.get(key)` are v2 APIs; `socket.connected`, `socket.disconnected`, `socket.conn`, `socket.request`, `socket.rooms` and `socket.data` still exist and are not flagged. |
-| SOCKETIO-008 | instance `attach()` / `listen()` arg 0 | yes | Calling attach/listen with no argument reaches engine.io `attach(undefined)` and throws `TypeError: Cannot read properties of undefined (reading 'listeners')`. |
+| SOCKETIO-008 | instance `attach()` / `listen()` arg 0 | advisory | Calling attach/listen with no argument reaches engine.io `attach(undefined)` and throws `TypeError: Cannot read properties of undefined (reading 'listeners')`. |
 | SOCKETIO-009 | instance `use` / `of.use` arg 0 | advisory | `Namespace#use(fn)` performs no validation in 4.8.4 (it only pushes into `_fns`), so a definite non-function middleware fails later at connection time instead of a documented guard. |
-| SOCKETIO-010 | manifest `engines.node` | yes | Consumer Node engine range must overlap `>=10.2.0` (`packages/socket.io/package.json` `engines.node`). |
+| SOCKETIO-010 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=10.2.0` (`packages/socket.io/package.json` `engines.node`). |
 
 The full engine-independent set of 50 SDK/API contracts is catalogued in
 [sdk-contracts.md](sdk-contracts.md).

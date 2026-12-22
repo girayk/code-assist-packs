@@ -228,6 +228,7 @@
           "range": ">=22.0.0",
           "rule": {
             "id": "KYSELY-001",
+            "advisory": true,
             "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/package.json#L27-L29",
             "requirement": "The declared Node.js range must overlap the range supported by this release of kysely.",
             "fix": "Set engines.node to a range that allows Node.js 22.0.0 or newer, or select a kysely release compatible with the runtime."

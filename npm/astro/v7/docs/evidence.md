@@ -18,7 +18,8 @@ directory of that monorepo.
   for contracts whose implementation exists in the tree, with one source line
   range each; everything else is catalogued in
   [sdk-contracts.md](sdk-contracts.md) instead of being shipped as a check.
-- All 14 rules are advisory except ASTRO-001: no `prohibit` of a removed symbol
+- All 14 rules are advisory. ASTRO-001 only compares declared version ranges;
+  for the others no `prohibit` of a removed symbol
   is provable at this SHA (see the skipped list), and no paired upstream
   rejection test exists in the tree for the throws the rules describe.
 

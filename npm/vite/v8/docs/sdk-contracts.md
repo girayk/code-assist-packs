@@ -61,7 +61,7 @@ runtime guard.
 | 34 | `?url` / `?raw` / `?inline` / `?worker` suffixes | importing a file with no suffix and expecting a URL | behavior: without a suffix, files under `assetsInlineLimit` are inlined and larger ones become hashed assets | https://vite.dev/guide/assets |
 | 35 | `public/` files are copied verbatim | importing `public/robots.txt` for its URL | docs: files in `public/` are served at the root path and copied unprocessed; reference them by absolute path | https://vite.dev/guide/assets · https://vite.dev/guide/static-deploy |
 | 36 | `optimizeDeps` pre-bundles CJS and deep imports | excluding a CJS dependency | behavior: the dependency optimizer (Rolldown-powered in Vite 8) converts CJS to ESM; `include` forces a deep path, `exclude` keeps a package out | https://vite.dev/config/dep-optimization-options · https://vite.dev/guide/dep-pre-bundling |
-| 37 | `build.chunkSizeWarningLimit` | raising the limit to silence the warning | docs: the warning marks a chunk large enough to delay first render; the performance guide's answer is code splitting | https://vite.dev/guide/performance · https://vite.dev/config/build-options |
+| 37 | `build.chunkSizeWarningLimit` | raising the limit to silence the warning | docs: the warning marks a chunk large enough to delay first render; split the chunk instead | https://vite.dev/guide/build · https://vite.dev/config/build-options |
 | 38 | `base` is a top-level option baked into asset URLs | deploying under a sub-path with the default `/` | behavior: `base` is written into asset URLs and `import.meta.env.BASE_URL`; `vite preview` honours it | https://vite.dev/config/shared-options · https://vite.dev/guide/static-deploy |
 
 ## Patch drift

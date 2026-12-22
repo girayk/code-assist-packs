@@ -464,6 +464,7 @@
           "range": ">=22.12.0",
           "rule": {
             "id": "HONO-001",
+            "advisory": true,
             "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/package.json#L373-L375",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by Hono.",
             "fix": "Use Node.js 22.12.0 or newer, or select a Hono release compatible with your runtime."

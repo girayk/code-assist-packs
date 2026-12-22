@@ -88,7 +88,7 @@
           "id": "COOKIE-PARSER-005",
           "advisory": true,
           "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/index.js#L163-L181",
-          "requirement": "signedCookies(cookies, secret) silently returns an empty object when the secret is omitted: signedCookie(val, undefined) never matches, so no key is moved into the returned object and none is deleted from the input.",
+          "requirement": "signedCookies(cookies, secret) cannot verify any cookie when the secret is omitted: signedCookie(val, undefined) returns false for every signed value (prefix s:), so each signed cookie comes back as false and is deleted from the input.",
           "fix": "Pass the secret as the second argument, for example signedCookies(req.cookies, process.env.COOKIE_SECRET)."
         }
       }
@@ -104,6 +104,7 @@
           "range": ">=0.8.0",
           "rule": {
             "id": "COOKIE-PARSER-003",
+            "advisory": true,
             "source": "https://github.com/expressjs/cookie-parser/blob/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78/package.json#L36-L38",
             "requirement": "The consumer Node.js engine declaration must overlap the range cookie-parser 1.4.7 supports (engines.node \">= 0.8.0\").",
             "fix": "Declare a Node.js version in engines.node that intersects \">= 0.8.0\"."
@@ -255,12 +256,12 @@
       "appliesTo": "cookie-parser 1.4.7 options argument",
       "severity": "info",
       "when": "Passing options to cookieParser(secret, options)",
-      "guidance": "options is forwarded verbatim to cookie.parse as its second argument, so it configures decoding of the raw values, not signing: the documented key is `decode`, a function that turns the raw cookie value into the value exposed on req.cookies. Signing is configured only through the first argument. Because the same object is handed to cookie.parse on every request, keep it static and cheap; a decoder must not throw on malformed input.",
+      "guidance": "options is forwarded verbatim to cookie.parse as its second argument, so it configures decoding of the raw values, not signing: the documented key is `decode`, a function that turns the raw cookie value into the value exposed on req.cookies. Signing is configured only through the first argument. Because the same object is handed to cookie.parse on every request, keep it static and cheap. When a decoder throws on malformed input, cookie.parse keeps the raw value.",
       "avoid": "cookieParser(secret, { secret, signed: true }) — those are not cookie-parser options",
       "prefer": "cookieParser(secret, { decode: (value) => decodeURIComponent(value) })",
       "checklist": [
         "Use only cookie.parse options in the second argument",
-        "Keep the decoder pure and non-throwing",
+        "Keep the decoder pure; when it throws, the raw cookie value is used",
         "Configure signing through the first argument"
       ],
       "example": "app.use(cookieParser(process.env.COOKIE_SECRET, { decode: decodeURIComponent }));",

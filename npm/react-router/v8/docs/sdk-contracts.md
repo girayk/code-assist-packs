@@ -17,7 +17,7 @@ behaviour change; **API** = documented contract that is not enforced at runtime.
 
 | # | Contract | Real code pattern | Severity + why | Pinned source / test |
 | --- | --- | --- | --- | --- |
-| 1 | Node.js engine floor | running 8.5.5 on Node 20 | manifest: `engines.node` is `>=22.22.0` (REACT-ROUTER-001, blocking) | https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138 |
+| 1 | Node.js engine floor | running 8.5.5 on Node 20 | manifest: `engines.node` is `>=22.22.0` (REACT-ROUTER-001, advisory) | https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138 |
 | 2 | `json()` removed | `json({ ok: true })` | removed: no longer exported, call throws (REACT-ROUTER-002, blocking) | https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2364-L2365 |
 | 3 | `defer()` removed | `defer({ a: promise })` | removed: no longer exported, call throws (REACT-ROUTER-003, blocking) | https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/CHANGELOG.md#L2136-L2137 |
 | 4 | `react-router-dom` package removed | `import { Link } from "react-router-dom"` | removed: the package is not published in v8; import fails to resolve (REACT-ROUTER-004, blocking) | https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/docs/upgrading/v7.md#L336-L336 |

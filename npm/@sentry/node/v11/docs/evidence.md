@@ -18,7 +18,7 @@ Pinned upstream: `getsentry/sentry-javascript` @ `5de8a7284fa68d83585022218b1a2d
 | SENTRY-NODE-008 | https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/core/src/exports.ts#L190-L221 | none — **advisory** (forgetting `await` is not itself a throw) | `flush(timeout?)` and `close(timeout?)` are `async` and return `Promise<boolean>`; both resolve `false` when no client is bound. |
 | SENTRY-NODE-009 | https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/server-utils/src/integrations/express/error-handler.ts#L75-L79 | none — **advisory** (still exported and functional) | `setupExpressErrorHandler`, `setupFastifyErrorHandler`, `setupKoaErrorHandler`, `setupHapiErrorHandler`, `expressErrorHandler` carry `@deprecated` JSDoc and are documented for removal in the next major. |
 
-Ledger: 9 rules — 6 blocking (1 manifest + 5 absent-symbol `prohibit`), 3 advisory, 0 blocking
+Ledger: 9 rules — 5 blocking (absent-symbol `prohibit`), 4 advisory (1 manifest + 3), 0 blocking
 rules that rely on a runtime throw without a paired upstream test.
 
 ## 2. Manual verification notes (what was read/grepped in the pinned tree)

@@ -16,7 +16,7 @@ inventory.
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| STRIPE-001 | manifest `engines.node` | yes | Consumer Node engine range must overlap `>=20` (Node 18 dropped in 23.0.0). |
+| STRIPE-001 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=20` (Node 18 dropped in 23.0.0). |
 | STRIPE-002 | `new Stripe(key)` arg 0 | yes | API key required when `config.authenticator` is absent (`whenArg.absent`). |
 | STRIPE-003 | `new Stripe(key, config)` arg 1 | yes | Config must be an object or an apiVersion string; numbers/booleans/arrays throw. |
 | STRIPE-004 | removed static call | yes | `Stripe.constructEventWithoutVerification()` was removed in 23.0.0; calling it throws a TypeError. |

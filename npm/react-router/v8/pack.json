@@ -24,6 +24,7 @@
           "range": ">=22.22.0",
           "rule": {
             "id": "REACT-ROUTER-001",
+            "advisory": true,
             "source": "https://github.com/remix-run/react-router/blob/d4bd6c3d8dfc34c4bb8fe4f0329edbf02e38585d/packages/react-router/package.json#L136-L138",
             "requirement": "The consumer Node.js engine declaration must overlap the >=22.22.0 range published by react-router 8.5.5.",
             "fix": "Raise the consumer engines.node floor to >=22.22.0 or deploy on a Node.js 22.22+ runtime."

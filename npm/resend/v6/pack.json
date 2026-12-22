@@ -29,6 +29,7 @@
           "range": ">=20",
           "rule": {
             "id": "RESEND-001",
+            "advisory": true,
             "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/package.json#L11-L13",
             "requirement": "resend 6.50.0 declares engines.node \">=20\"; the request layer relies on the global fetch, Headers and FormData APIs that are only guaranteed from Node.js 20 onward. The consumer Node.js engine declaration must overlap >=20.",
             "fix": "Run the sending service on Node.js 20 or newer (the repo itself develops on >=22.12.0), or pin an older resend release that still supports your runtime."

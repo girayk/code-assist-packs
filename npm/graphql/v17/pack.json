@@ -42,6 +42,7 @@
           "range": "^22.0.0 || ^24.0.0 || >=26.0.0",
           "rule": {
             "id": "GRAPHQL-001",
+            "advisory": true,
             "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/package.json#L28-L30",
             "requirement": "graphql 17.1.0 declares engines.node ^22.0.0 || ^24.0.0 || >=26.0.0; the consumer package.json engines.node range must overlap a Node.js line the package supports.",
             "fix": "Raise the consumer package.json engines.node range to one that intersects ^22.0.0 || ^24.0.0 || >=26.0.0, and run graphql 17 on Node.js 22, 24 or 26+."

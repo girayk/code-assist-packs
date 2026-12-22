@@ -37,6 +37,7 @@
           "range": ">=22.0.0",
           "rule": {
             "id": "OPENAI-001",
+            "advisory": true,
             "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/package.json#L19-L21",
             "requirement": "openai 7.x declares engines.node >=22.0.0; the consumer package.json engines.node range must overlap a Node.js version the SDK supports.",
             "fix": "Raise the consumer package.json engines.node range to >=22.0.0, or run a Node.js 22 LTS runtime for this project."

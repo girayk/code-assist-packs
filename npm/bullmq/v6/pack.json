@@ -369,6 +369,7 @@
           "range": ">=14.18.0",
           "rule": {
             "id": "BULLMQ-001",
+            "advisory": true,
             "source": "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/package.json#L22-L24",
             "requirement": "The declared Node.js engine range must overlap the range supported by this bullmq release (>=14.18.0).",
             "fix": "Declare engines.node with Node.js 14.18 or newer, or select a bullmq release compatible with your runtime."

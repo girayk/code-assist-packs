@@ -355,6 +355,7 @@
           "range": ">=22.17",
           "rule": {
             "id": "SVELTEKIT-001",
+            "advisory": true,
             "source": "https://github.com/sveltejs/kit/blob/b7148c5cafb8540304dee66bd9c8032f4990afa5/packages/kit/package.json#L197-L199",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @sveltejs/kit 3.",
             "fix": "Use Node.js 22.17 or newer, or pin a SvelteKit 2 release that supports your runtime."

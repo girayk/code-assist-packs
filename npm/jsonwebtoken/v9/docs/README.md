@@ -17,7 +17,7 @@ smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (15: 8 blocking, 7 advisory)
+## Deterministic rules (17: 9 blocking, 8 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ inventory.
 | JWT-002 | call `sign()` argument 1 | yes | `sign()` fails with `secretOrPrivateKey must have a value` for a falsy key unless `algorithm: 'none'`. |
 | JWT-003 | call `verify()` argument 0 | no | `verify()` reports `jwt must be provided` / `jwt must be a string` for non-string tokens. |
 | JWT-004 | call `verify()` argument 1 | yes | `verify()` reports `secret or public key must be provided` for a signed token without a key. |
-| JWT-005 | manifest `engines.node` | yes (manifest) | The release declares `engines.node >= 12`. |
+| JWT-005 | manifest `engines.node` | no | The release declares `engines.node >= 12`. |
 | JWT-006 | call `sign()` option keys | yes | `sign()` rejects unknown option keys (`expiresInSeconds` and friends). |
 | JWT-007 | call `sign()` removed option keys | no | `expiresInMinutes`, `notBeforeInMinutes`, `notBeforeInSeconds` and `headers` are rejected. |
 | JWT-008 | call `sign()` option `algorithm` | yes | `algorithm` must be one of the supported JWS algorithms. |

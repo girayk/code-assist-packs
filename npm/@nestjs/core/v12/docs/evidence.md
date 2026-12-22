@@ -52,7 +52,7 @@ Status legend:
 | `NEST-HTTP-002` | HTTP application options | Test | Security hooks must precede initialization. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L692-L714 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application.spec.ts#L655-L707 |
 | `NEST-HTTP-003` | HTTP application options | Test | Each security hook is enabled at most once. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L692-L714 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application.spec.ts#L797-L837 |
 | `NEST-ROUTE-001` | Routing / controllers | Test | Duplicate routes abort initialization under the error policy. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/route-conflict-detector.ts#L287-L316 | https://github.com/nestjs/nest/blob/v12.7.2/integration/route-conflict/e2e/conflict-policy.spec.ts#L205-L264 |
-| `NEST-RESP-001` | Responses | Document (advisory) | Native response mode requires sending a response. | https://docs.nestjs.com/controllers | — |
+| `NEST-RESP-001` | Responses | Document | Native response mode requires sending a response. | https://docs.nestjs.com/controllers | — |
 | `NEST-RESP-002` | Responses | Test | A server-sent events handler must produce an Observable after awaiting its result. | https://docs.nestjs.com/http/server-sent-events | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/router/router-response-controller.spec.ts#L849-L869 |
 | `NEST-ROUTE-002` | Routing / controllers | Test | An earlier parameter route shadows a literal sibling under declaration order and an explicit shadow error policy. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application.ts#L244-L351 | https://github.com/nestjs/nest/blob/v12.7.2/integration/route-conflict/e2e/conflict-policy.spec.ts#L64-L204 |
 | `NEST-PIPE-003` | Pipes | Test | ParseEnumPipe throws during construction if its enum argument is missing or falsy. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/parse-enum.pipe.ts#L43-L51 | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/pipes/parse-enum.pipe.spec.ts#L58-L66 |
@@ -73,7 +73,7 @@ Status legend:
 | `NEST-PIPE-002` | Pipes | Test | Each non-null global value must expose callable transform. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137 |
 | `NEST-INT-002` | Interceptors | Test | Each non-null global value must expose callable intercept. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L100-L109 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137 |
 | `NEST-LOG-001` | Logging | Document (advisory) | Logger.overrideLogger rejects instances of subclasses of Logger. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts | — |
-| `NEST-NODE-001` | Manifest | Manifest | The declared Node.js range has no overlap with this release of @nestjs/core. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json | — |
+| `NEST-NODE-001` | Manifest | Manifest (advisory) | The declared Node.js range has no overlap with this release of @nestjs/core. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json | — |
 
 ## Deferred (needs engine support) / zero-FP omissions
 

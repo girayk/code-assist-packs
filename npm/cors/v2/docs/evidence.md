@@ -2,11 +2,11 @@
 
 The npm release 2.8.6 is pinned to commit `f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb`, which is the prefix of every GitHub permalink below. `package.json` at that commit declares version 2.8.6 and `engines.node` `">= 0.10"`.
 
-cors ships a single runtime file, [`lib/index.js`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L159-L190), and it contains **no throw statement**. Every misconfiguration is silent, so the blocking bar leaves only the manifest range.
+cors ships a single runtime file, [`lib/index.js`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L159-L190), and it contains **no throw statement**. Every misconfiguration is silent, so no rule is blocking.
 
 | Rule | Blocking | Detail |
 | --- | --- | --- |
-| CORS-001 | yes | [`package.json`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/package.json#L34-L36) declares `engines.node: ">= 0.10"`. Manifest-declared runtime requirement; the check compares the consumer range with semver `intersects`. |
+| CORS-001 | no | [`package.json`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/package.json#L34-L36) declares `engines.node: ">= 0.10"`. Manifest-declared runtime requirement; the check compares the consumer range with semver `intersects`. |
 | CORS-002 | no (advisory) | [`lib/index.js`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L41-L46) writes `Access-Control-Allow-Origin: *` whenever `options.origin` is falsy or `'*'`, and [`lib/index.js`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L84-L92) writes `Access-Control-Allow-Credentials: true` for `credentials: true`. `middlewareWrapper` fills an omitted `origin` from [`defaults`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L8-L13), so `cors({ credentials: true })` hits the same branch. Nothing in the library rejects the combination - the rejection happens in the browser - so the rule is advisory. |
 | CORS-003 | no (advisory) | [`middlewareWrapper`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L208-L208) builds `corsOptions` with `assign({}, defaults, options)` and the rest of the file reads only the documented keys, so a mistyped key is dropped without a word. Because no code path throws, the rule is advisory. The undocumented `headers` alias is read at [`lib/index.js`](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L94-L95) and is therefore allowed by the rule. |
 

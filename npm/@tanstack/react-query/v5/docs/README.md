@@ -9,7 +9,7 @@ migration guide and covered by the best-practice entries instead.
 
 ## Deterministic checks (19 rules)
 
-**Blocking (7)**
+**Blocking (6)**
 
 | Rule | Contract |
 | --- | --- |
@@ -17,11 +17,10 @@ migration guide and covered by the best-practice entries instead.
 | TQ-QUERY-002 | `<QueryClientProvider>` requires the `client` prop; the first hook without a provided client throws. |
 | TQ-QUERY-007 | `useQueries` / `useSuspenseQueries` require an array in the `queries` option. |
 | TQ-QUERY-009 | `hashQueryKey` was renamed to `hashKey` in v5; calling the old export throws. |
-| TQ-QUERY-010 | `useIsFetching` / `useIsMutating` accept a filters object when the first argument is supplied. |
 | TQ-QUERY-011 | `useQueries` / `useSuspenseQueries` accept an options object as their first argument. |
 | TQ-QUERY-012 | The `enabled` option must be a boolean or a callback returning a boolean; any other value throws `Expected enabled to be a boolean or a callback that returns a boolean`. |
 
-**Advisory (12)**
+**Advisory (13)**
 
 | Rule | Contract |
 | --- | --- |
@@ -30,6 +29,7 @@ migration guide and covered by the best-practice entries instead.
 | TQ-QUERY-005 | `queryOptions` / `infiniteQueryOptions` expect an options object. |
 | TQ-QUERY-006 | The top-level `queryKey` must be an array. |
 | TQ-QUERY-008 | Infinite query options need a `getNextPageParam` callback. |
+| TQ-QUERY-010 | `useIsFetching` / `useIsMutating` accept a filters object when the first argument is supplied. |
 | TQ-QUERY-013 | `new QueryClient()` reads only `queryCache`, `mutationCache` and `defaultOptions`. |
 | TQ-QUERY-014 | `onSuccess`, `onError` and `onSettled` were removed from queries and are ignored there. |
 | TQ-QUERY-015 | `useErrorBoundary` was renamed to `throwOnError`. |

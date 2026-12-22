@@ -23,16 +23,16 @@ Rolldown toolchain it now requires, the React Compiler routes (native
 `@vitejs/plugin-react/preamble` virtual module for SSR, the plugin hooks and
 order it registers, and the 6.0.0 removal of Babel.
 
-It ships 7 deterministic rules (1 blocking manifest rule, 6 new advisory
+It ships 7 deterministic rules, all advisory (1 manifest rule, 6 new
 selectors) plus 10 best-practice entries in a single `core` topic; see
 `evidence.md` for the rule ledger and `sdk-contracts.md` for the full contract
 inventory.
 
 ## Deterministic rules
 
-7 rules: **1 blocking** (`VITE-REACT-001`, the preserved manifest
-`engines.node` declaration) and **6 advisory** (`VITE-REACT-002` to
-`VITE-REACT-007`). The pack had **zero** selectors before this enrichment, so
+7 rules, all **advisory**: `VITE-REACT-001` (the preserved manifest
+`engines.node` declaration, which only compares declared ranges) and
+`VITE-REACT-002` to `VITE-REACT-007`. The pack had **zero** selectors before this enrichment, so
 all six selectors are new and all six are advisory: none of them describes a
 runtime throw with a paired upstream rejection test, so none of them meets the
 blocking bar. They flag options that are silently inert in 6.3.1 or a missing
@@ -40,13 +40,13 @@ optional peer, which is advice, not a proven runtime failure.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| VITE-REACT-001 | manifest `engines.node` | blocking | Consumer Node.js engine range must overlap the published `^20.19.0 \|\| >=22.12.0`. Preserved. |
+| VITE-REACT-001 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `^20.19.0 \|\| >=22.12.0`. Preserved. |
 | VITE-REACT-002 | call `checks` `expect: absent` | advisory | `babel` was removed from the `react()` options in 6.0.0; the key is never read. |
 | VITE-REACT-003 | call `checks` `expect: absent` | advisory | `fastRefresh` and `jsxPure` were removed in 4.0.0 and are still absent from `Options`; neither key is read. |
 | VITE-REACT-004 | call `checks` `expect: absent` | advisory | `disableOxcRecommendation` was removed in 5.0.0-beta.0 with the `@vitejs/plugin-react-oxc` recommendation. |
 | VITE-REACT-005 | call `checks` `expect: absent` | advisory | `compiler.logDiagnostics` is deprecated since 6.1.2; it is stripped and mapped onto `compiler.reportDiagnostics`. |
 | VITE-REACT-006 | call `checks` `expect: oneOf [false]`, `when.missingDependencies` | advisory | `compiler` needs the optional peer `oxc-transform-react`; without it the config hook fails the build. |
-| VITE-REACT-007 | call `checks` `expect: absent` with a field guard | advisory | `jsxRuntime: 'classic'` never forwards `importSource`, so pairing it with `jsxImportSource` has no effect. |
+| VITE-REACT-007 | call `checks` `expect: absent` with a field guard | advisory | `jsxRuntime: 'classic'` never forwards `importSource`, so pairing it with `jsxImportSource` does not change the JSX output. |
 
 Rule sources (all pinned to
 `03aa88262b1f54e180b08880221e61fd2c8b2a82`, package root `packages/plugin-react`):
@@ -103,7 +103,7 @@ avoid/prefer pairs, checklists, examples and citations.
 - `pack.json` - catalog entry: the preserved 6.3.1 evidence and manifest
   declaration, six appended selectors, and the 10 best practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only one rule is blocking,
+- `docs/evidence.md` - per-rule evidence ledger, why no rule is blocking,
   manual verification notes, engine gaps / deliberate omissions, best-practice
   coverage.
 - `docs/sdk-contracts.md` - 27 numbered contracts (throws, API shapes, type

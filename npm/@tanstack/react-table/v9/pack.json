@@ -292,6 +292,7 @@
           "range": ">=20",
           "rule": {
             "id": "TQ-TABLE-007",
+            "advisory": true,
             "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/react-table/package.json#L35-L37",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by TanStack Table.",
             "fix": "Allow Node.js 20 or newer, or select a compatible TanStack Table release if the runtime cannot change."
@@ -456,17 +457,17 @@
       "appliesTo": "Column definitions with accessor functions or custom renderers",
       "severity": "must",
       "when": "A column uses accessorFn, or a header that is not a plain string",
-      "guidance": "Columns are identified in three ways: an accessor key or array index becomes the id (dots become underscores); an accessor function uses the column's `id`; and if no `id` exists a primitive string `header` is used. When the resolved id is still missing, column construction throws in development with `coreColumnsFeature require an id when using an accessorFn` or `... when using a non-string header`. Row selection, grouping, pinning and column visibility all key off column ids, so a stable explicit id is also what keeps those states valid across renders.",
+      "guidance": "Columns are identified in three ways: an accessor key or array index becomes the id (dots become underscores); an accessor function uses the column's `id`; and if no `id` exists a primitive string `header` is used. When the resolved id is still missing, column construction throws in development with `coreColumnsFeature require an id when using an accessorFn` or `... when using a non-string header`. Grouping, column pinning and column visibility all key off column ids (row selection uses row ids), so a stable explicit id is also what keeps those states valid across renders.",
       "avoid": "{ accessorFn: (row) => `${row.firstName} ${row.lastName}`, header: () => <b>Name</b> } with no id",
       "prefer": "{ accessorFn: (row) => `${row.firstName} ${row.lastName}`, id: 'fullName', header: () => <b>Name</b> }",
       "checklist": [
         "Add an explicit id to every accessorFn column",
         "Add an explicit id to every column whose header is a component",
         "Use accessorKey (dot path) when the value is a plain nested field",
-        "Keep ids stable across renders so selection/pinning/visibility state survives",
+        "Keep ids stable across renders so grouping/pinning/visibility state survives",
         "Do not rely on a string header as an implicit id"
       ],
-      "example": "// Both columns throw during column construction when id cannot be resolved\nconst columns = [\n  {\n    // accessorFn + component header: no id can be derived -> throws\n    accessorFn: (row: Person) => `${row.firstName} ${row.lastName}`,\n    header: () => <span>Name</span>,\n    id: 'fullName',\n  },\n  {\n    // dot-path accessorKey keeps the field name as the column id\n    accessorKey: 'address.city',\n    header: 'City',\n  },\n  {\n    // non-data column still needs a stable id\n    id: 'select',\n    header: 'Select',\n    cell: ({ row }) => <input type=\"checkbox\" checked={row.getIsSelected()} />,\n  },\n]",
+      "example": "const columns = [\n  {\n    // accessorFn + component header: without this id, column construction throws\n    accessorFn: (row: Person) => `${row.firstName} ${row.lastName}`,\n    header: () => <span>Name</span>,\n    id: 'fullName',\n  },\n  {\n    // dot-path accessorKey: the column id is 'address_city'\n    accessorKey: 'address.city',\n    header: 'City',\n  },\n  {\n    // non-data column still needs a stable id\n    id: 'select',\n    header: 'Select',\n    cell: ({ row }) => <input type=\"checkbox\" checked={row.getIsSelected()} />,\n  },\n]",
       "exampleLang": "tsx",
       "source": "https://github.com/TanStack/table/blob/95c4768496c07b45b1e65d8e33c3291ac66eae9b/packages/table-core/src/core/columns/constructColumn.ts#L92-L101",
       "sources": [

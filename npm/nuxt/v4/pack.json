@@ -318,6 +318,7 @@
           "range": "^22.22.3 || ^24.15.0 || >=26.0.0",
           "rule": {
             "id": "NUXT-001",
+            "advisory": true,
             "source": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/package.json#L205-L207",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by nuxt 4.",
             "fix": "Declare a Node.js version allowed by nuxt 4 (^22.22.3, ^24.15.0 or >=26.0.0), or stay on nuxt 3 for older runtimes."

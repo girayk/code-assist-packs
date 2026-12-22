@@ -177,6 +177,7 @@
           "range": ">=22.12.0",
           "rule": {
             "id": "PGBOSS-006",
+            "advisory": true,
             "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by pg-boss.",
             "fix": "Allow Node.js 22.12.0 or later in engines.node, or select a compatible pg-boss release."
@@ -308,7 +309,7 @@
       "title": "Create every queue with createQueue() before sending to it or working it",
       "severity": "must",
       "when": "A queue is new, an environment is provisioned from scratch, or a send/work call targets a queue name that was never created.",
-      "guidance": "In pg-boss 12 a queue must exist before jobs can be sent to it: `send()`, `insert()` and `upsert()` on a missing queue reject with `Queue <name> does not exist` (error code `QUEUE_NOT_FOUND`), and a dead-letter target that does not exist rejects with `Dead letter queue <name> does not exist`. `createQueue(name, options)` creates the queue and stores its policy and defaults, so it belongs in the bootstrap path (after `start()`) or in a migration step, and it is safe to run on every boot. `work()` tolerates a queue that is created later, but the first `send()` will not: create the queue before any producer can run. When a queue is created with a dead-letter queue, create the dead-letter queue first — a queue cannot be its own dead letter.",
+      "guidance": "In pg-boss 12 a queue must exist before jobs can be sent to it: `send()`, `insert()` and `upsert()` on a missing queue reject with `Queue <name> does not exist` (error code `PGBOSS_QUEUE_NOT_FOUND`). `createQueue()` rejects with the same error when its `deadLetter` queue does not exist, and a job sent with a missing `deadLetter` rejects with `Dead letter queue <name> does not exist`. `createQueue(name, options)` creates the queue and stores its policy and defaults, so it belongs in the bootstrap path (after `start()`) or in a migration step, and it is safe to run on every boot. `work()` tolerates a queue that is created later, but the first `send()` will not: create the queue before any producer can run. When a queue is created with a dead-letter queue, create the dead-letter queue first — a queue cannot be its own dead letter.",
       "avoid": "Assuming `send()` auto-creates a queue, or pointing `deadLetter` at a queue that does not exist yet.",
       "prefer": "`await boss.createQueue('orders'); await boss.createQueue('orders-dlq');` before any `send()`/`work()`.",
       "checklist": [
@@ -412,7 +413,7 @@
         "No application SQL writes to the `pgboss` schema.",
         "Health/monitoring reads `getQueueStats`/`getWarnings` rather than querying job tables."
       ],
-      "example": "await boss.pauseQueue('emails');           // stop fetching, keep jobs\nawait boss.resumeQueue('emails');\n\nawait boss.updateQueue('orders', { deadLetter: null });\nawait boss.deleteQueue('orders');\n\nconst [{ queuedCount, activeCount }] = await boss.getQueueStats('orders');",
+      "example": "await boss.pauseQueue('emails');           // stop fetching, keep jobs\nawait boss.resumeQueue('emails');\n\nconst [{ queuedCount, activeCount }] = await boss.getQueueStats('orders');\n\n// clear the reference on the queue that uses the dead-letter queue, then delete it\nawait boss.updateQueue('orders', { deadLetter: null });\nawait boss.deleteQueue('orders-dlq');",
       "exampleLang": "ts",
       "source": "https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/docs/api/queues.md#L206-L251",
       "sources": [

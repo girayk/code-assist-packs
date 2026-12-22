@@ -190,6 +190,7 @@
           "range": ">=20.9.0",
           "rule": {
             "id": "CLERK-NEXT-001",
+            "advisory": true,
             "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/package.json#L114-L116",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @clerk/nextjs 7.15.3, whose package manifest declares engines.node >=20.9.0.",
             "fix": "Set engines.node to >=20.9.0 (or a newer Node.js LTS line) before installing @clerk/nextjs 7, or pin an older release that supports your runtime."

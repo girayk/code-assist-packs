@@ -61,7 +61,7 @@
           "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/src/runtime/runner/hooks.ts#L74-L203",
           "test": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/test/e2e/test/__snapshots__/fails.test.ts.snap#L31-L37",
           "requirement": "Lifecycle hooks require a callback function as their first argument.",
-          "fix": "Pass the hook body as a function; put timeouts or options in the second argument."
+          "fix": "Pass the hook body as a function; put the timeout, a number of milliseconds, in the second argument."
         }
       }
     },
@@ -232,6 +232,7 @@
           "range": "^22.12.0 || ^24.0.0 || >=26.0.0",
           "rule": {
             "id": "VITEST-007",
+            "advisory": true,
             "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/packages/vitest/package.json#L114-L116",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by Vitest.",
             "fix": "Allow Node.js 22.12.x or later in the 22.x line, 24.x, or 26 and newer. Select a compatible Vitest release if the runtime cannot change."
@@ -1299,11 +1300,11 @@
       "when": "Upgrading a Vitest 4 project",
       "guidance": "Start with the environment: Vitest 5 needs Vite >= 6.4.0 and Node.js >= 22.12.0, and vite became a required peer dependency, so Yarn projects must install it explicitly. Then handle the package moves: @vitest/browser-webdriverio moved to the community organization, @vitest/runner and @vitest/ws-client are deprecated, and vitest no longer depends on @vitest/expect — the assertion code is bundled into vitest, so the standalone package no longer shares state with Vitest's expect and assertions must go through the vitest entry point. Check those dependencies before running the migration guide's behavior changes.",
       "avoid": "Upgrading vitest on Node 20, or mixing the standalone @vitest/expect with vitest's own expect",
-      "prefer": "Node 22.12+, vite >= 6.4.0 as a direct dependency, and @vitest/browser-webdriverio replaced by the community package",
+      "prefer": "Node 22.12+, vite >= 6.4.0 as a direct dependency, and @vitest/browser-webdriverio upgraded to its community-maintained 5.x release",
       "checklist": [
         "Raise Node.js and Vite to the supported versions",
         "Add vite to package.json when using Yarn",
-        "Replace @vitest/browser-webdriverio",
+        "Upgrade @vitest/browser-webdriverio to 5.x (same package name)",
         "Import expect, expect.extend and chai from vitest"
       ],
       "source": "https://github.com/vitest-dev/vitest/blob/a718e12109d7b98bac10c9f376dfeb6fe1ec309f/docs/guide/migration/index.md",

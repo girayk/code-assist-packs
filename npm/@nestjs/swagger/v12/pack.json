@@ -22,6 +22,7 @@
           "range": "^20.19.0 || >=22.12.0",
           "rule": {
             "id": "NEST-OAS-003",
+            "advisory": true,
             "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/package.json#L38-L40",
             "requirement": "The consumer Node.js engine declaration must overlap the range declared by @nestjs/swagger 12 (^20.19.0 || >=22.12.0).",
             "fix": "Declare a Node.js range that overlaps ^20.19.0 || >=22.12.0."
@@ -165,11 +166,15 @@
           ],
           "expect": "function",
           "allowMissing": true,
+          "when": {
+            "field": "patchDocumentOnRequest",
+            "truthy": true
+          },
           "rule": {
             "id": "NEST-OAS-006",
             "advisory": true,
             "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/swagger-module.ts#L378-L398",
-            "requirement": "SwaggerCustomOptions.patchDocumentOnRequest is called as a function while serving swagger-ui-init.js (and again for the JSON/YAML definition routes), so a non-function value throws on the first documentation request.",
+            "requirement": "SwaggerCustomOptions.patchDocumentOnRequest is called as a function while serving swagger-ui-init.js (and again for the JSON/YAML definition routes), so a truthy non-function value throws on the first documentation request.",
             "fix": "Pass a function such as (req, res, document) => document (or an async function), or remove the option."
           }
         }
@@ -298,7 +303,7 @@
       "appliesTo": "PartialType, PickType, OmitType, IntersectionType and their plugin metadata",
       "severity": "must",
       "when": "A DTO derives from another DTO and the project also relies on the CLI plugin or on $ref-based schemas.",
-      "guidance": "The swagger helpers in lib/type-helpers wrap the @nestjs/mapped-types ones: after inheriting validation and transformation metadata they copy the parent's @ApiProperty metadata, clone the plugin metadata factory with clonePluginMetadataFactory() and register the derived class name with setMappedTypeClassName() (for example `PickCreateCatDtoAge`). Only keys the parent actually documents are spelled into that name. Importing PartialType or PickType from @nestjs/mapped-types gives you a class the swagger metadata loader and schema explorer do not know, so the derived DTO shows up empty or duplicates the parent. Use `PickType(CreateCatDto, ['age'] as const)` so the key tuple stays typed.",
+      "guidance": "The swagger helpers in lib/type-helpers wrap the @nestjs/mapped-types ones: after inheriting validation and transformation metadata they copy the parent's @ApiProperty metadata, clone the plugin metadata factory with clonePluginMetadataFactory() and register the derived class name with setMappedTypeClassName() (for example `PickCreateCatDtoAge`). Only keys the parent actually documents are spelled into that name. Importing PartialType or PickType from @nestjs/mapped-types gives you a class the swagger metadata loader and schema explorer do not know, so the derived DTO shows up empty. Use `PickType(CreateCatDto, ['age'] as const)` so the key tuple stays typed.",
       "avoid": "import { PartialType } from '@nestjs/mapped-types' in a DTO consumed by Swagger.",
       "prefer": "import { PartialType, PickType, OmitType, IntersectionType } from '@nestjs/swagger'.",
       "checklist": [
@@ -330,7 +335,7 @@
         "Custom schema names are declared with @ApiSchema({ name })",
         "Every hand-written $ref is built with getSchemaPath()"
       ],
-      "example": "import { ApiSchema, getSchemaPath } from '@nestjs/swagger';\n\n@ApiSchema({ name: 'AdminCreateUserRequest' })\nexport class CreateUserDto {\n  @ApiProperty()\n  email: string;\n}\n\n// elsewhere\n@ApiOkResponse({ schema: { $ref: getSchemaPath(CreateUserDto) } })",
+      "example": "import { ApiExtraModels, ApiOkResponse, ApiProperty, ApiSchema, getSchemaPath } from '@nestjs/swagger';\n\n@ApiSchema({ name: 'AdminCreateUserRequest' })\nexport class CreateUserDto {\n  @ApiProperty()\n  email: string;\n}\n\n// elsewhere: register the model, because a hand-written $ref does not\n@ApiExtraModels(CreateUserDto)\n@ApiOkResponse({ schema: { $ref: getSchemaPath(CreateUserDto) } })",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/swagger/blob/dba43d67cfebd36b782d32bccf0101a87224165c/lib/services/schema-object-factory.ts#L506-L514",
       "sources": [

@@ -9,7 +9,7 @@ or reference rather than as an automatic finding.
 
 | N | Contract | pattern | severity + why | pinned links |
 | --- | --- | --- | --- | --- |
-| 1 | `engines.node` is `>=22.18`; Node.js 20 is no longer supported | manifest `engines`/`node` compatibility range (APOLLO-001) | must — the package cannot run on Node 20; blocking rule | [package.json#L83-L85](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85) |
+| 1 | `engines.node` is `>=22.18`; Node.js 20 is no longer supported | manifest `engines`/`node` compatibility range (APOLLO-001) | must — the release does not support Node 20; advisory rule | [package.json#L83-L85](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85) |
 | 2 | Published as ESM only (`"type": "module"`, `exports` point at `dist/esm`) | packaging/manifest check, not a call-site rule | should — CommonJS tooling needs an ESM strategy | [package.json#L5-L8](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L5-L8) |
 | 3 | Peer dependency `graphql ^17.1.0` (v16 unsupported) | dependency range check | must — mixing v16 and v17 copies produces confusing schema errors | [package.json#L108-L110](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L108-L110) |
 | 4 | Only `.`, `./errors`, `./standalone` and `./plugin/*` are published subpaths | `prohibit` + `kind: "import"` on absent subpaths (APOLLO-002) | must — an unpublished subpath fails at load time; blocking rule | [package.json#L9-L65](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L9-L65) |
@@ -64,7 +64,7 @@ or reference rather than as an automatic finding.
 
 ## Notes
 
-- Rows 1, 4, 5, 7, 8 and 15 are the only ones shipped as blocking rules; the reasoning for every other row
+- Rows 4, 5, 7, 8 and 15 are the only ones shipped as blocking rules; the reasoning for every other row
   is in [`evidence.md`](evidence.md).
 - Contracts 25–28, 37, 40, 42 and 51 depend on call ordering, data flow, runtime identity or SDL
   content, which the selector engine does not evaluate. They are documented as best practices

@@ -1160,6 +1160,7 @@
           "expect": "absent",
           "rule": {
             "id": "ZOD-056",
+            "advisory": true,
             "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L54-L92",
             "requirement": "Zod 4 dropped the errorMap, invalid_type_error and required_error params; the unified error param replaces all three.",
             "fix": "Pass error: \"message\" or error: (issue) => issue.input === undefined ? \"This field is required\" : \"Not a string\"."
@@ -2003,21 +2004,21 @@
     {
       "id": "ZOD-BP-039",
       "topic": "type-inference",
-      "title": "Do not rely on type predicates or ctx.path inside refinements",
+      "title": "Do not rely on ctx.path or on narrowing in superRefine",
       "appliesTo": "Zod v4",
       "severity": "must",
       "when": "Porting Zod 3 refinements that narrowed types or read ctx.path",
-      "guidance": "In v4 a type predicate passed to .refine (`(val): val is string => ...`) no longer narrows the inferred type - `unknown` stays `unknown`. Narrow with a schema instead: a literal/enum for constants, a transform or pipe when the type genuinely changes. ctx.path is gone because v4 does not eagerly evaluate the path array; pass `path: [...]` as a refine option to place the issue. .superRefine() is deprecated in favour of .check()/.refine(); each schema now stores an array of checks instead of wrapping in ZodEffects, so .refine() can be interleaved with .min() and friends.",
-      "avoid": "z.unknown().refine((val): val is string => typeof val === \"string\") expecting a string type",
-      "prefer": "A schema that expresses the type, plus path: [\"field\"] on object-level refinements",
+      "guidance": "A type predicate passed to .refine (`(val): val is string => ...`) narrows the inferred output type, so `z.unknown().refine((val): val is string => ...)` gives `string`. .superRefine() does not narrow; there, narrow with a schema instead: a literal/enum for constants, a transform or pipe when the type genuinely changes. ctx.path is gone because v4 does not eagerly evaluate the path array; pass `path: [...]` as a refine option to place the issue. Use .superRefine() to add several issues from one check; .check() is the lower-level API. Each schema now stores an array of checks instead of wrapping in ZodEffects, so .refine() can be interleaved with .min() and friends.",
+      "avoid": "Reading ctx.path inside a refinement, or expecting .superRefine() to narrow the inferred type",
+      "prefer": "A .refine() type predicate or a schema that expresses the type, plus path: [\"field\"] on object-level refinements",
       "checklist": [
-        "Replace predicate-based narrowing with a literal/enum/transform schema",
+        "Narrow with a .refine() type predicate or a literal/enum/transform schema, not with .superRefine()",
         "Remove ctx.path reads; use the path option",
-        "Replace .superRefine() with .check()/.refine()"
+        "Use .superRefine() when one check adds several issues"
       ],
-      "source": "https://zod.dev/v4/changelog",
+      "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L107-L115",
       "sources": [
-        "https://zod.dev/v4"
+        "https://zod.dev/v4/changelog"
       ]
     },
     {

@@ -9,7 +9,7 @@ offline line reader against `repo/` of that commit.
 
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
-| PLAYWRIGHT-001 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright/package.json#L10-L12 | — (manifest rule; no test required) | `"engines": { "node": ">=20" }` in the published package manifest; archive `manifest.json` → `engines.node` is exactly `>=20`. Release notes additionally state Playwright no longer tests Node.js 20: https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/release-notes-js.md#L247-L247 |
+| PLAYWRIGHT-001 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright/package.json#L10-L12 | — (manifest rule) | `"engines": { "node": ">=20" }` in the published package manifest; archive `manifest.json` → `engines.node` is exactly `>=20`. Release notes additionally state Playwright no longer tests Node.js 20: https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/release-notes-js.md#L247-L247 |
 | PLAYWRIGHT-002 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/release-notes-js.md#L1252-L1254 | — (removed-symbol prohibit; absence proof below) | `page.accessibility` was removed after 3 years of deprecation (v1.48). Absent from the public type surface (`packages/playwright-core/types/types.d.ts` has no `accessibility` member on `Page`) and from the Page client class (`packages/playwright-core/src/client/page.ts` has no occurrence of `accessibility`), so `page.accessibility.snapshot()` throws `TypeError: Cannot read properties of undefined (reading 'snapshot')`. Replacement recommendation: https://playwright.dev/docs/accessibility-testing |
 | PLAYWRIGHT-003 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/server/frames.ts#L839-L840 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/tests/page/page-wait-for-selector-2.spec.ts#L175-L180 | `if ((options as any).visibility) throw new Error('options.visibility is not supported, did you mean options.state?')`. The same guard exists client-side at `packages/playwright-core/src/client/frame.ts#L235-L236`. Upstream test `WA-059 should throw for visibility option` asserts the exact message. |
 | PLAYWRIGHT-004 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/server/frames.ts#L843-L845 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/tests/page/page-wait-for-selector-2.spec.ts#L168-L173 | `const { state = 'visible' } = options; if (!['attached','detached','visible','hidden'].includes(state)) throw new Error('state: expected one of (attached\|detached\|visible\|hidden)')`. Upstream tests `WA-058`, `WA-060`, `WA-061` assert the message for `'foo'`, `true` and `false`. The rule lists exactly the four accepted values and allows a missing option. |
@@ -19,7 +19,7 @@ offline line reader against `repo/` of that commit.
 | PLAYWRIGHT-008 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L17748-L17748 | — (advisory) | `launch(options?: LaunchOptions): Promise<Browser>` on `BrowserType`; `connect`, `connectOverCDP` and `launchPersistentContext` are declared the same way in the same interface. |
 | PLAYWRIGHT-009 | https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L11323-L11323 | — (advisory) | `Browser.newContext(options?: BrowserContextOptions): Promise<BrowserContext>`; `Browser.newPage`, `Browser.close`, `BrowserContext.newPage` and `BrowserContext.close` are promise-returning members of the same public types. |
 
-Rule ledger produced by the gate runner: 9 rules, 6 blocking, 3 advisory,
+Rule ledger produced by the gate runner: 9 rules, 5 blocking, 4 advisory,
 `prohibit=1`, `manifest=1`.
 
 ### Engine shape notes
@@ -156,4 +156,4 @@ fastForward/runFor/pauseAt/resume` (`types.d.ts#L21051-L21163`),
 `storageState({ path, indexedDB })` (`docs/src/auth.md#L115`),
 `browser.newPage({ storageState: undefined })` (`docs/src/auth.md#L176`).
 
-Total rule count: **9** (6 blocking, 3 advisory). Total best practices: **41**.
+Total rule count: **9** (5 blocking, 4 advisory). Total best practices: **41**.

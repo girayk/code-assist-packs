@@ -636,7 +636,7 @@
         "mutate() consumers render error/isError, not only isPending",
         "onError/onSettled callbacks use the typed error from the schema"
       ],
-      "example": "const { mutateAsync, isError, error } = $api.useMutation(\"post\", \"/pets\");\ntry {\n  await mutateAsync({ body: { name: \"Rex\" } });\n} catch (err) {\n  // err is the typed error response body\n}",
+      "example": "const { mutateAsync, isError, error } = $api.useMutation(\"post\", \"/pets\");\n\n// call it from an event handler, not during render\nasync function handleCreate() {\n  try {\n    await mutateAsync({ body: { name: \"Rex\" } });\n  } catch (err) {\n    // err is the same error response body, but TypeScript types a caught value as unknown\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L267-L269",
       "sources": [

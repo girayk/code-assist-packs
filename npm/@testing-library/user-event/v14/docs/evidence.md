@@ -22,7 +22,7 @@ each was checked against the archive line printer.
 | `TLUE-004` (advisory) | [pointer/index.ts L36-L43](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/pointer/index.ts#L36-L43) | none | Preserved. `pointer()` requires the pointer input as argument 0. |
 | `TLUE-005` (advisory) | [upload.ts L14-L30](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L14-L30) | none | Preserved. `upload()` requires the file or file array as argument 1. |
 | `TLUE-006` (advisory) | [selectOptions.ts L6-L20](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20) | none | Preserved. `selectOptions()`/`deselectOptions()` require the option value or element as argument 1. |
-| `TLUE-007` (manifest, blocking) | [package.json L13-L16](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/package.json#L13-L16) | n/a (published manifest) | Preserved. `engines.node` is `>=12`; the check compares declared semver ranges. |
+| `TLUE-007` (manifest, advisory) | [package.json L13-L16](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/package.json#L13-L16) | n/a (published manifest) | Preserved. `engines.node` is `>=12`; the check compares declared semver ranges. |
 | `TLUE-008` (advisory) | [directApi.ts L11-L98](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98) | none asserts the missing await | Preserved. Direct element APIs return the wrapped instance promise (`wrapAsync` in `setup.ts`). |
 | `TLUE-009` (advisory) | [directApi.ts L43-L104](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L43-L104) | none | Preserved. Direct text, pointer, tab and clipboard APIs return promises; `keyboard()` and `pointer()` are declared `async`. |
 | `TLUE-010` (advisory) | [api.ts L7-L24](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/api.ts#L7-L24) | none | Preserved. All 16 members of the `setup()` instance return a promise through `wrapAndBindImpl`. |
@@ -49,13 +49,13 @@ each was checked against the archive line printer.
 | `TLUE-031` (advisory) | [tab.ts L3-L18](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/convenience/tab.ts#L3-L18) | [tests/setup/index.ts L51-L53](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/tests/setup/index.ts#L51-L53) records `tab` with `optionsArg: 0` | `tab(this, {shift})` destructures one key. Grep of `focusTrap` over `src/`: **0 hits**; the v13 [convenience page for v13](https://testing-library.com/docs/user-event/v13) documented `tab({shift, focusTrap})`. Any option written into that object is ignored; the destination comes from `getTabDestination()` ([getTabDestination.ts L8-L60](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utils/focus/getTabDestination.ts#L8-L60)). |
 | `TLUE-032` (advisory) | [upload.ts L10-L18](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/upload.ts#L10-L18) | [tests/setup/index.ts L41-L50](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/tests/setup/index.ts#L41-L50) and [L62-L66](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/tests/setup/index.ts#L62-L66) declare `selectOptions`/`deselectOptions`/`upload` **without** an `optionsArg` | `upload(element, fileOrFiles)` declares two parameters and `selectOptions`/`deselectOptions` declare `(select, values)` ([selectOptions.ts L6-L20](https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/utility/selectOptions.ts#L6-L20)). A v13 third argument (`{applyAccept: false}`, `{changeInit}`, `{pointerEventsCheck}`) is ignored; `uploadInit.changeInit` survives as a declared-but-unused interface. |
 
-### Why only one blocking rule
+### Why no rule is blocking
 
 The blocking bar allows a rule without `"advisory": true` only when it is (a)
-the manifest `engines.node` rule, (b) an official removed-symbol `prohibit`, or
-(c) a runtime throw with a paired upstream rejection test permalink.
+an official removed-symbol `prohibit`, or (b) a runtime throw with a paired
+upstream rejection test permalink.
 
-* `TLUE-007` qualifies under (a) and is preserved byte-identically.
+* `TLUE-007` only compares declared version ranges, so it is advisory.
 * Every other rule is advisory on purpose:
   * `TLUE-001` to `TLUE-006` and `TLUE-011` to `TLUE-026` are preserved rules
     and were not re-authored. The upstream tree has no test asserting a
@@ -69,8 +69,8 @@ the manifest `engines.node` rule, (b) an official removed-symbol `prohibit`, or
     be advice. No upstream test asserts that any of these inputs is rejected.
   * `TLUE-028` is the one rule that can describe a real `TypeError`
     (`setup(null)`), but the pinned tree has **no** upstream test passing `null`
-    to `setup()`, so bar (c) is not met.
-* A `prohibit` rule (bar (b)) was considered for the v13-only export
+    to `setup()`, so bar (b) is not met.
+* A `prohibit` rule (bar (a)) was considered for the v13-only export
   `specialChars` (grep over `src/`: 0 hits) and rejected: the pinned 14.6.15
   tree carries no removal note for it (the archived `CHANGELOG.md` is a pointer
   to the GitHub releases page), so it is not an *officially* removed symbol in
@@ -184,7 +184,7 @@ deterministic rules:
    `clear` and `tab` accepts an options object as its last argument
    (`directApi.ts` L15-L98), so a field there is *honoured*, not ignored. A
    rule would have to model per-function arity; the honest statement is contract
-   row 36 ("`clear`/`tab` ignore options") plus `TLUE-BP-003`.
+   row 36 (`clear` takes no options, `tab` uses only `shift`) plus `TLUE-BP-003`.
 7. **`writeToClipboard` asymmetry** (direct `false` / setup `true`) is a value
    of an option the consumer may legitimately set either way; it is contract row
    6 and `TLUE-BP-003`/`TLUE-BP-014`, not a rule.

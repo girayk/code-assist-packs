@@ -242,6 +242,7 @@
         },
         "rule": {
           "id": "TQ-QUERY-010",
+          "advisory": true,
           "source": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/docs/framework/react/guides/migrating-to-v5.md#L23-L26",
           "test": "https://github.com/TanStack/query/blob/96e2e6e9227721f64ec1bfbb234c5cabbf47fe28/packages/react-query/src/__tests__/useIsFetching.test.tsx#L168-L210",
           "requirement": "Counting hooks accept a filters object when the first argument is supplied.",

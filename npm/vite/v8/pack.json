@@ -25,13 +25,14 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "notFunction",
+          "allowMissing": true
         },
         "rule": {
           "id": "VITE-001",
           "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320",
           "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L673-L692",
-          "requirement": "The base argument to Vite mergeConfig() must be a configuration object.",
+          "requirement": "Vite mergeConfig() rejects a callback as its base argument.",
           "fix": "Pass a configuration object. If you have a callback, call it with the config environment first."
         }
       }
@@ -46,13 +47,14 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "plainObject"
+          "kind": "notFunction",
+          "allowMissing": true
         },
         "rule": {
           "id": "VITE-002",
           "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/api-javascript.md#L301-L320",
           "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L673-L692",
-          "requirement": "The overrides argument to Vite mergeConfig() must be a configuration object.",
+          "requirement": "Vite mergeConfig() rejects a callback as its overrides argument.",
           "fix": "Pass an options object or resolve the configuration callback before merging."
         }
       }
@@ -167,6 +169,7 @@
           "range": "^20.19.0 || >=22.12.0",
           "rule": {
             "id": "VITE-005",
+            "advisory": true,
             "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/package.json#L194-L196",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by Vite.",
             "fix": "Allow Node.js 20.19.x or later in the 20.x line, or Node.js 22.12.0 or newer. Select a compatible Vite release if the runtime cannot change."
@@ -598,16 +601,16 @@
       "title": "Use new URL(..., import.meta.url) for assets whose path is computed at runtime",
       "appliesTo": "Dynamic asset URLs",
       "when": "The file name is not known statically",
-      "guidance": "The `new URL('./file.png', import.meta.url)` pattern is recognised and rewritten by Vite so the asset is emitted and the URL resolved at build time; combined with import.meta.glob it covers a whole directory. `new URL(`./${name}.png`, import.meta.url)` with a fully dynamic segment cannot be analysed and will fail at runtime — enumerate the candidates with import.meta.glob instead.",
-      "avoid": "new URL(`./flags/${code}.svg`, import.meta.url)",
-      "prefer": "const flags = import.meta.glob('./flags/*.svg', { eager: true, query: '?url', import: 'default' })",
+      "guidance": "The `new URL('./file.png', import.meta.url)` pattern is recognised and rewritten by Vite so the asset is emitted and the URL resolved at build time. A template literal with a static directory, `new URL(`./dir/${name}.png`, import.meta.url)`, works too: Vite emits every matching file in that directory (not in subdirectories) and looks the name up. A path held in a variable, `new URL(imagePath, import.meta.url)`, cannot be analysed and is left as is, which can fail at runtime — enumerate the candidates with import.meta.glob instead.",
+      "avoid": "new URL(imagePath, import.meta.url)",
+      "prefer": "new URL(`./flags/${code}.svg`, import.meta.url), or import.meta.glob('./flags/*.svg', { eager: true, query: '?url', import: 'default' })",
       "checklist": [
-        "Use the static new URL('./x', import.meta.url) form only",
-        "Enumerate dynamic candidates with import.meta.glob",
+        "Keep the directory and the extension static in new URL(`./dir/${name}.svg`, import.meta.url)",
+        "Use import.meta.glob when the whole path is in a variable",
         "Check the built output contains the emitted asset"
       ],
       "exampleLang": "ts",
-      "example": "const workerUrl = new URL(\"./worker.js\", import.meta.url)\n\n// dynamic name: enumerate instead of interpolating\nconst flags = import.meta.glob(\"./flags/*.svg\", {\n  eager: true, query: \"?url\", import: \"default\",\n}) as Record<string, string>\nconst svg = flags[`./flags/${code}.svg`]",
+      "example": "const workerUrl = new URL(\"./worker.js\", import.meta.url)\n\n// dynamic file name in a static directory: Vite emits every match and looks the name up\nconst flagUrl = new URL(`./flags/${code}.svg`, import.meta.url).href\n\n// or enumerate the candidates\nconst flags = import.meta.glob(\"./flags/*.svg\", {\n  eager: true, query: \"?url\", import: \"default\",\n}) as Record<string, string>\nconst svg = flags[`./flags/${code}.svg`]",
       "source": "https://vite.dev/guide/assets",
       "sources": [
         "https://vite.dev/guide/features.md"
@@ -850,7 +853,7 @@
       "title": "Treat chunk size warnings as a prompt to split, not to raise the limit",
       "appliesTo": "build.chunkSizeWarningLimit",
       "when": "The build warns that a chunk exceeds 500 kB",
-      "guidance": "The warning means one chunk is large enough to delay first render. The performance guide's answer is to split it — route-level dynamic imports, dynamic import of heavy dependencies, and Rolldown's codeSplitting — rather than to raise chunkSizeWarningLimit and hide it. When you do raise the limit, document why (for example a genuinely single-page dashboard with one heavy vendor chunk).",
+      "guidance": "The warning means one chunk is large enough to delay first render. Split it — route-level dynamic imports, dynamic import of heavy dependencies, and Rolldown's codeSplitting — rather than raise chunkSizeWarningLimit and hide it. When you do raise the limit, document why (for example a genuinely single-page dashboard with one heavy vendor chunk).",
       "avoid": "build.chunkSizeWarningLimit: 5000 as a permanent fix",
       "prefer": "Route-level dynamic imports plus codeSplitting rules, keeping the default limit",
       "checklist": [
@@ -860,7 +863,7 @@
       ],
       "exampleLang": "ts",
       "example": "// route-level split instead of raising the warning limit\nconst Admin = () => import(\"./pages/Admin.vue\")\n\nexport default defineConfig({\n  build: {\n    chunkSizeWarningLimit: 500, // keep the default; fix the chunk instead\n  },\n})",
-      "source": "https://vite.dev/guide/performance",
+      "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/docs/guide/build.md#L71-L73",
       "sources": [
         "https://vite.dev/config/build-options",
         "https://vite.dev/guide/build"
@@ -1012,8 +1015,8 @@
       "title": "Audit CommonJS interop after upgrading — the default import rule is now consistent",
       "appliesTo": "CJS dependencies",
       "when": "A CJS import returns the wrong value after the Vite 8 upgrade",
-      "guidance": "Vite 8 handles the `default` import from a CommonJS module consistently: if the importee matches the documented conditions the `default` import is the module.exports value, otherwise it is module.exports.default. Code that previously relied on the old inconsistent behaviour — typically `import pkg from 'cjs-pkg'` then reading pkg.default — can now receive a different object. Check the migration guide's CommonJS interop section and import the shape you actually need.",
-      "avoid": "`import pkg from 'cjs-pkg'; pkg.default.something` copied from a Vite 7 app",
+      "guidance": "Vite 8 handles the `default` import from a CommonJS module consistently: the `default` import is the module.exports value when the importer is .mjs/.mts, when the closest package.json of the importer has \"type\": \"module\", or when the CJS module does not set __esModule to true; otherwise it is module.exports.default. Code that previously relied on the old inconsistent behaviour — typically `import pkg from 'cjs-pkg'` from a package that sets __esModule, then reading pkg.something — can now receive a different object. Check the migration guide's CommonJS interop section and import the shape you actually need.",
+      "avoid": "`import pkg from 'cjs-pkg'; pkg.something` copied from a Vite 7 app without checking the new default shape",
       "prefer": "`import pkg from 'cjs-pkg'` and use the documented default shape",
       "checklist": [
         "Re-test every CJS dependency import after the upgrade",
@@ -1021,7 +1024,7 @@
         "Prefer ESM builds of dependencies where available"
       ],
       "exampleLang": "ts",
-      "example": "// Vite 8: the default import of a CJS module is module.exports\n// (or module.exports.default under the documented conditions)\nimport pkg from \"some-cjs-package\"\n\n// verify at runtime in a scratch file if the shape is unclear\nconsole.log(Object.keys(pkg))",
+      "example": "// Vite 8: the default import of a CJS module is module.exports when one of the\n// documented conditions matches, otherwise module.exports.default\nimport pkg from \"some-cjs-package\"\n\n// verify at runtime in a scratch file if the shape is unclear\nconsole.log(Object.keys(pkg))",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/guide/features.md",

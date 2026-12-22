@@ -40,6 +40,7 @@
           "range": ">=20",
           "rule": {
             "id": "STRIPE-001",
+            "advisory": true,
             "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/package.json#L24-L26",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by stripe (>=20).",
             "fix": "Use Node.js 20 or newer, or select a stripe release compatible with your runtime."

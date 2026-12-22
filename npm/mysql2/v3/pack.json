@@ -250,6 +250,7 @@
           "range": ">=8.0.0",
           "rule": {
             "id": "MYSQL2-001",
+            "advisory": true,
             "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58",
             "requirement": "The declared Node.js range must overlap the range supported by this release of mysql2.",
             "fix": "Set engines.node to a range that allows Node.js 8.0.0 or newer, or select a mysql2 release compatible with the runtime."

@@ -314,6 +314,7 @@
           "range": ">=10.0.0",
           "rule": {
             "id": "SEQUELIZE-001",
+            "advisory": true,
             "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/package.json#L41-L43",
             "requirement": "The declared Node.js range must overlap the range supported by this release of sequelize (>=10.0.0).",
             "fix": "Set engines.node to a range that allows Node.js 10.0.0 or newer, or select a sequelize release compatible with the runtime."

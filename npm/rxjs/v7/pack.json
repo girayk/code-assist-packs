@@ -120,7 +120,7 @@
           "id": "RXJS-006",
           "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/firstValueFrom.ts#L56-L75",
           "requirement": "firstValueFrom() requires an observable source.",
-          "fix": "Pass the observable to await, or use the source directly when it already emits one value."
+          "fix": "Pass the observable, for example await firstValueFrom(source$). An Observable cannot be awaited directly."
         }
       }
     },
@@ -138,7 +138,7 @@
           "id": "RXJS-007",
           "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/lastValueFrom.ts#L54-L76",
           "requirement": "lastValueFrom() requires an observable source.",
-          "fix": "Pass the observable to await, or use the source directly when it already emits one value."
+          "fix": "Pass the observable, for example await lastValueFrom(source$). An Observable cannot be awaited directly."
         }
       }
     },
@@ -252,7 +252,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "must",
       "when": "Wrapping an external resource (listener, timer, socket, request) in an Observable",
-      "guidance": "An Observable execution runs until it completes, errors or is unsubscribed. The function passed to new Observable(subscriber) may return a teardown (or subscribe to another observable) that runs on unsubscribe, completion or error; that is the only place to release resources. Observable.create() is deprecated in favour of new Observable(), and Subscriber.create() is deprecated as well. A subscription kept in a variable must be unsubscribed when the owner goes away, while operators that complete (take, takeUntil, firstValueFrom) unsubscribe for you.",
+      "guidance": "An Observable execution runs until it completes, errors or is unsubscribed. The function passed to new Observable(subscriber) may return a teardown (or subscribe to another observable) that runs on unsubscribe, completion or error; release the resources there. Observable.create() is deprecated in favour of new Observable(), and Subscriber.create() is deprecated as well. A subscription kept in a variable must be unsubscribed when the owner goes away, while operators that complete (take, takeUntil, firstValueFrom) unsubscribe for you.",
       "avoid": "Starting timers or listeners inside the subscribe callback without a teardown, or writing Observable.create().",
       "prefer": "new Observable((subscriber) => { const id = setInterval(poll, 1000); return () => clearInterval(id); })",
       "checklist": [
@@ -561,7 +561,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "A button submit can be clicked repeatedly, or items must be processed in sequence",
-      "guidance": "exhaustMap subscribes to the first inner Observable and discards every new outer emission until that first one completes, then waits for the next one: the standard way to ignore double submits without disabling the button in UI state. concatMap queues every outer emission and runs the inner Observables one at a time, preserving order: the right choice for sequential writes, uploads and paginated fetches whose order matters. Neither operator drops or interleaves work.",
+      "guidance": "exhaustMap subscribes to the first inner Observable and discards every new outer emission until that first one completes, then waits for the next one: the standard way to ignore double submits without disabling the button in UI state. concatMap queues every outer emission and runs the inner Observables one at a time, preserving order: the right choice for sequential writes, uploads and paginated fetches whose order matters. Neither operator interleaves work, and only exhaustMap drops it.",
       "avoid": "Manual boolean 'busy' flags around subscribe(), or mergeMap for writes whose ordering matters.",
       "prefer": "submit$.pipe(exhaustMap((form) => http.post('/api/orders', form)))",
       "checklist": [

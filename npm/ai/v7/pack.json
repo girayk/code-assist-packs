@@ -26,6 +26,7 @@
           "range": ">=22",
           "rule": {
             "id": "AI-SDK-001",
+            "advisory": true,
             "source": "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93",
             "requirement": "ai 7.1.15 declares engines.node \">=22\" in packages/ai/package.json (lines 91-93) and ships ESM only. A consumer package.json engines.node range that does not overlap Node.js 22+ misstates the runtime the SDK needs.",
             "fix": "Set the consumer package.json engines.node range to \">=22\" (or any range that includes 22 and newer) and run Node.js 22 LTS or newer in CI and production."

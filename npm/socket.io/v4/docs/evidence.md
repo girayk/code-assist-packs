@@ -50,7 +50,7 @@ throw message to quote, and the failure surfaces later when the stored value is
 invoked. The rule only flags a definite non-function literal (`{kind:"function"}`
 with `allowMissing: true`) and is advisory, so unknown values stay silent.
 
-### Why SOCKETIO-008 is blocking
+### What SOCKETIO-008 reports (advisory)
 
 `io.attach()` with no argument has no valid interpretation: `attach(undefined)`
 reaches engine.io's `attach()` helper (`packages/engine.io/lib/engine.io.ts#L59-L65`)

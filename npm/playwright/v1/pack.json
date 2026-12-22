@@ -29,6 +29,7 @@
           "range": ">=20",
           "rule": {
             "id": "PLAYWRIGHT-001",
+            "advisory": true,
             "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright/package.json#L10-L12",
             "requirement": "playwright 1.66.1 declares engines.node \">=20\"; the consumer package.json engines.node range must overlap a Node.js version that the package supports. Playwright 1.66 no longer tests Node.js 20 (docs/src/release-notes-js.md), so run Node.js 22, 24 or 26",
             "fix": "Set the consumer package.json engines.node to \">=20\" or higher (Node.js 22/24 LTS is what Playwright 1.66 tests), and run that Node.js version in CI"

@@ -52,7 +52,7 @@
           "advisory": true,
           "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L866-L869",
           "requirement": "__unstable__loadDesignSystem() requires the CSS source to parse as its first argument.",
-          "fix": "Pass the CSS text, for example __unstable__loadDesignSystem('@import \"tailwindcss\";')."
+          "fix": "Pass the CSS text, for example __unstable__loadDesignSystem('@theme { --color-brand: #f00; }'). CSS that uses @import also needs a loadStylesheet function in the second argument."
         }
       }
     },
@@ -122,8 +122,8 @@
             "id": "TAILWIND-005",
             "advisory": true,
             "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L78-L84",
-            "requirement": "loadModule must be a function; when a @plugin or @config rule needs it and it is not callable, the compiler throws 'No `loadModule` function provided to `compile`'.",
-            "fix": "Pass a function: compile(css, { loadModule: (id, base, hint) => import(...) })."
+            "requirement": "loadModule must be a function; when a @plugin or @config rule needs it and the value is not callable, the compiler throws a TypeError. The error 'No `loadModule` function provided to `compile`' appears only when the option is omitted.",
+            "fix": "Pass a function that resolves to the loaded module: compile(css, { loadModule: async (id, base, hint) => ({ path, base, module }) })."
           }
         }
       ]
@@ -149,7 +149,7 @@
             "id": "TAILWIND-006",
             "advisory": true,
             "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L78-L84",
-            "requirement": "loadStylesheet must be a function; when an @import needs it and it is not callable, the compiler throws 'No `loadStylesheet` function provided to `compile`'.",
+            "requirement": "loadStylesheet must be a function; when an @import needs it and the value is not callable, the compiler throws a TypeError. The error 'No `loadStylesheet` function provided to `compile`' appears only when the option is omitted.",
             "fix": "Pass a function: compile(css, { loadStylesheet: async (id, base) => ({ path, base, content }) })."
           }
         }
@@ -863,7 +863,7 @@
       "title": "Replace the removed *-opacity-* utilities with slash opacity modifiers",
       "appliesTo": "Removed v3 utilities",
       "when": "A template still uses bg-opacity-50 and friends",
-      "guidance": "The deprecated *-opacity-* utilities were removed in v4: bg-opacity-*, text-opacity-*, border-opacity-*, divide-opacity-*, ring-opacity-* and placeholder-opacity-* no longer exist. The replacement is the opacity modifier on the color: bg-black/50, text-black/50, border-black/50, divide-black/50, ring-black/50, placeholder-black/50. The same migration also removes flex-shrink-*/flex-grow-* (use shrink-*/grow-*), overflow-ellipsis (use text-ellipsis) and decoration-slice/clone (use box-decoration-slice/clone).",
+      "guidance": "The deprecated *-opacity-* utilities were removed in v4: bg-opacity-*, text-opacity-*, border-opacity-*, divide-opacity-*, ring-opacity-* and placeholder-opacity-* no longer exist. The replacement is the opacity modifier on the color: bg-black/50, text-black/50, border-black/50, divide-black/50, ring-black/50, placeholder-black/50. The upgrade guide also lists flex-shrink-*/flex-grow-*, overflow-ellipsis and decoration-slice/clone as removed, but v4 supports them again; prefer the new names shrink-*/grow-*, text-ellipsis and box-decoration-slice/clone.",
       "avoid": "bg-black bg-opacity-50",
       "prefer": "bg-black/50",
       "checklist": [
@@ -875,7 +875,7 @@
       "example": "<!-- v3 -->\n<div class=\"bg-black bg-opacity-50 flex-shrink-0 overflow-ellipsis\">\n\n<!-- v4 -->\n<div class=\"bg-black/50 shrink-0 text-ellipsis\">",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
-        "https://tailwindcss.com/docs/styling-with-utility-classes"
+        "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/CHANGELOG.md#L1043-L1043"
       ]
     },
     {

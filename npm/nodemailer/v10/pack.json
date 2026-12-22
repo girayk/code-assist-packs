@@ -51,6 +51,12 @@
             "field": "SES.aws",
             "truthy": true
           },
+          "unlessTrue": [
+            "pool",
+            "sendmail",
+            "streamTransport",
+            "jsonTransport"
+          ],
           "rule": {
             "id": "NODEMAILER-003",
             "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L140-L149",
@@ -81,11 +87,17 @@
             "field": "SES",
             "truthy": true
           },
+          "unlessTrue": [
+            "pool",
+            "sendmail",
+            "streamTransport",
+            "jsonTransport"
+          ],
           "rule": {
             "id": "NODEMAILER-004",
             "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/ses-transport/index.ts#L103-L117",
             "requirement": "createTransport({ SES }) throws an ECONFIG error \"Missing SES configuration, expecting { sesClient, SendEmailCommand } from @aws-sdk/client-sesv2\" when the SES object has no sesClient.",
-            "fix": "Put the instantiated SESv2 client on SES.sesClient (and SendEmailCommand this.SendEmailCommand) when selecting the SES transport.",
+            "fix": "Put the instantiated SESv2 client on SES.sesClient and the SendEmailCommand class on SES.SendEmailCommand when selecting the SES transport.",
             "test": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/test/ses-transport/ses-transport-test.ts#L261-L272"
           }
         }
@@ -152,8 +164,8 @@
           "rule": {
             "id": "NODEMAILER-007",
             "advisory": true,
-            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/smtp-pool/index.ts#L16-L18",
-            "requirement": "The pool option only selects the pooled transport when it is the boolean true; createTransport() tests its truthiness, so pool: { maxConnections: 5 } or pool: 'yes' enables a pool that ignores the nested settings.",
+            "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/nodemailer.ts#L132-L133",
+            "requirement": "createTransport() tests only whether the pool option is truthy, so pool: { maxConnections: 5 } or pool: 'yes' also enables the pooled transport, but one that ignores the nested settings.",
             "fix": "Write pool: true as a boolean and put maxConnections, maxMessages, rateLimit and the other pooling options next to it at the top level."
           }
         }
@@ -293,6 +305,7 @@
           "range": ">=20.0.0",
           "rule": {
             "id": "NODEMAILER-001",
+            "advisory": true,
             "source": "https://github.com/nodemailer/nodemailer/blob/3b58ca545ef6fbeb01d049aaa6f6ccac52c56179/package.json#L176-L178",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by Nodemailer.",
             "fix": "Allow Node.js 20.0.0 or later in engines.node, or select a Nodemailer release that supports the runtime."
@@ -449,7 +462,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "should",
       "when": "Sending thousands of messages through a pooled transporter, or draining the queue during shutdown",
-      "guidance": "The pooled transporter emits idle whenever it regains capacity, and isIdle() tells whether it can take another message now; dispatching without awaiting inside the idle handler lets the pool fill every connection. isIdle() is already true while a message is still being transmitted, so use transporter.transporter.pendingCount() when the question is whether closing would cut a delivery short. close() closes idle connections immediately, finishes the ones sending and rejects queued messages with 'Connection pool was closed'. Idle connections also close after socketTimeout, so calling close() manually is a shutdown concern.",
+      "guidance": "The pooled transporter emits idle whenever it regains capacity, and isIdle() tells whether it can take another message now; dispatching without awaiting inside the idle handler lets the pool fill every connection. isIdle() is already true while a message is still being transmitted, so use transporter.transporter.pendingCount() when the question is whether closing would cut a delivery short. close() closes idle connections immediately, finishes the ones sending and rejects queued messages with 'Connection pool was closed'. Idle connections also close after idleTimeout (4 minutes by default), so calling close() manually is a shutdown concern.",
       "avoid": "Loading the whole recipient list into memory and firing every send at once, or exiting the process without transporter.close()",
       "prefer": "A pull loop driven by the idle event plus close() in the SIGTERM handler once pendingCount() is 0",
       "checklist": [
@@ -637,7 +650,7 @@
       "appliesTo": "nodemailer 10.6.6",
       "severity": "should",
       "when": "Authenticating with OAuth2 (Google, Outlook or a provider that accepts a user and access token)",
-      "guidance": "Set auth.type to 'OAuth2'. With a pre-generated token, user and accessToken are enough. For 3-legged OAuth2 add clientId, clientSecret and refreshToken so nodemailer refreshes expired tokens itself; for 2-legged service accounts use serviceClient and privateKey (with domain-wide delegation); or hand over a provision callback with transporter.set('oauth2_provision_cb', cb) or auth.provisionCallback so a token service is consulted for every connection. A per-message auth block only copies type, user, pass, accessToken, refreshToken and expires - every other key in it, such as accessUrl, clientId, clientSecret or tls, is ignored - and per-message credentials are a documented option only for a non-pooled transport.",
+      "guidance": "Set auth.type to 'OAuth2'. With a pre-generated token, user and accessToken are enough. For 3-legged OAuth2 add clientId, clientSecret and refreshToken so nodemailer refreshes expired tokens itself; for 2-legged service accounts use serviceClient and privateKey (with domain-wide delegation); or hand over a provision callback with transporter.set('oauth2_provision_cb', cb) or auth.provisionCallback so a token service supplies the access token. The callback runs when there is no cached token, when the cached one has expired or when the server rejects it; a token passed without `expires` is reused until it is rejected. A per-message auth block only copies type, user, pass, accessToken, refreshToken and expires - every other key in it, such as accessUrl, clientId, clientSecret or tls, is ignored - and per-message credentials are a documented option only for a non-pooled transport.",
       "avoid": "Passing clientSecret, accessUrl or serviceClient inside the auth object of a single sendMail() message, where those keys are dropped",
       "prefer": "The full OAuth2 configuration on the transporter's auth object (or a provision callback) and only token fields per message",
       "checklist": [

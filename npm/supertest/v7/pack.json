@@ -281,7 +281,7 @@
         "advisory": true,
         "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L71-L88",
         "requirement": "A TestAgent verb call builds and returns a Test without sending it; a bare agent(app).get('/x') statement never issues the request.",
-        "fix": "Await the request, return it from the test, or chain .expect(...)/.end(callback) on the Test it returns."
+        "fix": "Await the request, return it from the test, or end the chain with .end(callback) or a callback in .expect(..., callback). .expect(...) alone does not send it."
       }
     },
     {
@@ -324,7 +324,7 @@
           "id": "SUPERTEST-007",
           "advisory": true,
           "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49",
-          "requirement": "The HTTP verb helper takes the request path as its first argument; without it the path is concatenated as the string 'undefined' into the URL.",
+          "requirement": "The HTTP verb helper takes the request path as its first argument; without it the call throws a TypeError before a request is sent.",
           "fix": "Pass the request path, for example request(app).get('/users')."
         }
       }
@@ -439,6 +439,7 @@
           "range": ">=14.18.0",
           "rule": {
             "id": "SUPERTEST-003",
+            "advisory": true,
             "source": "https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by supertest.",
             "fix": "Allow Node.js 14.18.0 or later in engines.node, or select a supertest release that supports the runtime."

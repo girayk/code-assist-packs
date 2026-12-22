@@ -35,11 +35,11 @@ inventory.
 
 ## Deterministic rules
 
-15 rules: **5 blocking** (`I18NEXT-001` to `I18NEXT-004` plus the
-`I18NEXT-006` manifest rule) and **10 advisory** (`I18NEXT-007` to
-`I18NEXT-016`). The four preserved selector rules and the manifest rule are
-blocking because each one is a runtime throw or a manifest declaration with a
-paired upstream test or published range behind it; the ten new rules are
+15 rules: **4 blocking** (`I18NEXT-001` to `I18NEXT-004`) and **11 advisory**
+(the `I18NEXT-006` manifest rule and `I18NEXT-007` to `I18NEXT-016`). The four
+preserved selector rules are blocking because each one is a runtime throw with a
+paired upstream test behind it; the manifest rule is advisory because it only
+compares declared version ranges; the ten new rules are
 advisory because none of them throws - they catch a discarded promise or an
 option that is silently inert in v27, so a match is advice, not a proven
 runtime failure. `I18NEXT-005` never existed.
@@ -50,7 +50,7 @@ runtime failure. `I18NEXT-005` never existed.
 | I18NEXT-002 | call argumentContract | blocking | `addResource()` requires language, namespace and key as separate strings; the dotted `'en.translation.key'` form removed in v27 throws a `TypeError`. |
 | I18NEXT-003 | call argumentContract | blocking | `addResourceBundle()` requires language and namespace as separate strings; any non-string argument throws a `TypeError`. |
 | I18NEXT-004 | call argumentContract | blocking | `addResources()` requires language and namespace as separate strings; any non-string argument throws a `TypeError`. |
-| I18NEXT-006 | manifest `engines.node` | blocking | Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
+| I18NEXT-006 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
 | I18NEXT-007 | call requireAwait | advisory | `i18next.init()` returns a promise that settles when the resources are loaded; a bare call discards it. The callback form `init(options, callback)` is exempt. |
 | I18NEXT-008 | call requireAwait | advisory | `i18next.changeLanguage()` returns a promise; a bare call discards it (the callback form is exempt). |
 | I18NEXT-009 | call requireAwait | advisory | `i18next.loadNamespaces()` returns a promise; a bare call discards it (the callback form is exempt). |
@@ -134,7 +134,7 @@ keeps a one-line `ID: title` index per topic entry.
   declaration and four selectors, the ten appended selectors, and the 30 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only five rules are
+- `docs/evidence.md` - per-rule evidence ledger, why only four rules are
   blocking, manual verification notes, engine gaps / deliberate omissions and
   best-practice coverage.
 - `docs/sdk-contracts.md` - 45 numbered contracts (throws, API shapes, type

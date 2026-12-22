@@ -15,8 +15,8 @@ See the [release evidence and synthetic examples](evidence.md) and the
 | TAILWIND-002 | call `__unstable__loadDesignSystem` argument 0 | no | Same contract for the design-system entry point. |
 | TAILWIND-003 | call the package default export | yes | Tailwind CSS 4 is not a PostCSS plugin: calling it throws and points at `@tailwindcss/postcss`. Paired with the upstream integration test. |
 | TAILWIND-004 | call `compile` argument 1 keys | no | `CompileOptions` is a closed set: `base`, `from`, `polyfills`, `loadModule`, `loadStylesheet`. Other keys are ignored. |
-| TAILWIND-005 | call `compile` option `loadModule` | no | Must be a function; `throwOnLoadModule` raises "No `loadModule` function provided to `compile`". |
-| TAILWIND-006 | call `compile` option `loadStylesheet` | no | Must be a function; `throwOnLoadStylesheet` raises "No `loadStylesheet` function provided to `compile`". |
+| TAILWIND-005 | call `compile` option `loadModule` | no | Must be a function; another value throws a `TypeError` when a `@plugin`/`@config` rule needs it. When the option is omitted, `throwOnLoadModule` raises "No `loadModule` function provided to `compile`". |
+| TAILWIND-006 | call `compile` option `loadStylesheet` | no | Must be a function; another value throws a `TypeError` when an `@import` needs it. When the option is omitted, `throwOnLoadStylesheet` raises "No `loadStylesheet` function provided to `compile`". |
 
 TAILWIND-003 is the only blocking rule: the default export throws unconditionally
 and an upstream integration test asserts that message for ESM, CJS and string

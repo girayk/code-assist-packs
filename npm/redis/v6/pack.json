@@ -309,6 +309,7 @@
           "range": ">=20.0.0",
           "rule": {
             "id": "REDIS-001",
+            "advisory": true,
             "source": "https://github.com/redis/node-redis/blob/7b8245cd972926b1fb589ec4da2724a0185a00ff/packages/redis/package.json#L22-L24",
             "requirement": "The declared Node.js range must overlap the range supported by this release of redis (node-redis).",
             "fix": "Set engines.node to a range that allows Node.js 20.0.0 or newer, or select a redis release compatible with the runtime."

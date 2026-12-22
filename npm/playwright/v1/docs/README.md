@@ -16,11 +16,11 @@ must not be imported by a project that only depends on `playwright`.
 This pack adds 9 deterministic rules and 41 best practices for teams writing
 automation or Playwright Test suites against `playwright` 1.66.1.
 
-## Deterministic rules (9 total: 6 blocking, 3 advisory)
+## Deterministic rules (9 total: 5 blocking, 4 advisory)
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| PLAYWRIGHT-001 | manifest `engines.node` | yes (manifest) | Published `engines.node` is `>=20`; the consumer `package.json` range must overlap a Node.js version the package supports. Note: 1.66 no longer *tests* Node.js 20 (use 22/24/26). |
+| PLAYWRIGHT-001 | manifest `engines.node` | no (advisory) | Published `engines.node` is `>=20`; the consumer `package.json` range must overlap a Node.js version the package supports. Note: 1.66 no longer *tests* Node.js 20 (use 22/24/26). |
 | PLAYWRIGHT-002 | `instance` prohibit (`page.accessibility.*`) | yes (removed symbol) | `page.accessibility` was removed in 1.48 and is absent from the public types and the Page client, so `page.accessibility.snapshot()` throws a `TypeError` at runtime. |
 | PLAYWRIGHT-003 | `instance` checks (`waitForSelector` options) | yes (paired rejection test) | A truthy `options.visibility` throws `options.visibility is not supported, did you mean options.state?`. |
 | PLAYWRIGHT-004 | `instance` checks (`waitForSelector` options) | yes (paired rejection test) | `options.state` must be `attached`/`detached`/`visible`/`hidden`, otherwise `state: expected one of (attached|detached|visible|hidden)` is thrown. |
@@ -30,8 +30,8 @@ automation or Playwright Test suites against `playwright` 1.66.1.
 | PLAYWRIGHT-008 | `call` requireAwait (launch/connect family) | no (advisory) | `chromium.launch()`, `.launchPersistentContext()`, `.connect()`, `.connectOverCDP()` return promises; dropping the `await` yields an unhandled promise. |
 | PLAYWRIGHT-009 | `instance` requireAwait (browser/context lifecycle) | no (advisory) | `browser.close()`, `browser.newContext()`, `browser.newPage()`, `context.newPage()`, `context.close()` are asynchronous and must be awaited. |
 
-Blocking rules are either the manifest `engines.node` rule, a verified removed
-symbol (`PLAYWRIGHT-002`), or a runtime throw with an upstream rejection test
+Blocking rules are either a verified removed symbol (`PLAYWRIGHT-002`) or a
+runtime throw with an upstream rejection test
 (`PLAYWRIGHT-003` … `PLAYWRIGHT-006`). Everything else is `advisory: true`.
 Reasoning, grep transcripts and the deliberate zero-false-positive omissions are
 in [`evidence.md`](./evidence.md).

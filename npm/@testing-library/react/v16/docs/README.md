@@ -30,21 +30,21 @@ inventory.
 
 ## Deterministic rules
 
-15 rules: **4 blocking** (`TLR-004` manifest, `TLR-005`, `TLR-006`, `TLR-007`)
-and **11 advisory** (`TLR-001` to `TLR-003`, `TLR-008`, and the seven new rules
-`TLR-009` to `TLR-015`). The four blocking rules are preserved byte-identically
-from the original pack: each is a manifest declaration or a runtime throw with a
-paired upstream rejection test. The seven new rules are advisory on purpose:
+15 rules: **3 blocking** (`TLR-005`, `TLR-006`, `TLR-007`) and **12 advisory**
+(`TLR-001` to `TLR-003`, the `TLR-004` manifest rule, `TLR-008`, and the seven
+new rules `TLR-009` to `TLR-015`). The three blocking rules are preserved
+byte-identically from the original pack: each is a runtime throw with a paired
+upstream rejection test. The seven new rules are advisory on purpose:
 five of them (`TLR-009` to `TLR-013`) flag a discarded promise, which is legal
 JavaScript that only fails later, and two (`TLR-014`, `TLR-015`) flag option
 keys that the pinned source silently ignores rather than rejects.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| TLR-001 | call argumentContract (`present`) | advisory | `render()` requires the element or component to mount as its first argument (no upstream test asserts the missing-element error). |
+| TLR-001 | call argumentContract (`present`) | advisory | `render()` mounts its first argument; without it there is nothing to query except what a `wrapper` option renders (no upstream test covers a missing element). |
 | TLR-002 | call argumentContract (`present`) | advisory | `renderHook()` requires the hook callback as its first argument. |
 | TLR-003 | call argumentContract (`present`) | advisory | `configure()` requires a configuration object or a callback that returns one. |
-| TLR-004 | manifest `engines.node` | blocking | Consumer Node.js engine range must overlap the published `engines.node` range `>=18`. |
+| TLR-004 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=18`. |
 | TLR-005 | call `checks` (`expect: absent`) | blocking | `render()` throws when the options object supplies `onUncaughtError` (`onUncaughtError is not supported. The \`render\` call will already throw on uncaught errors.`). |
 | TLR-006 | call `checks` (`expect: absent`) | blocking | `renderHook()` forwards its options to `render()`, so the same `onUncaughtError` throw applies. |
 | TLR-007 | call `checks` (`expect: falsy`, `when.dependencyRanges react-dom >=19.0.0`) | blocking | `render()` throws for a truthy `legacyRoot` on React 19, where `ReactDOM.render` no longer exists. |
@@ -129,7 +129,7 @@ and a 24,937-byte main guide).
   declaration and seven selectors, the seven appended selectors, and the 18 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only four rules are
+- `docs/evidence.md` - per-rule evidence ledger, why only three rules are
   blocking, manual verification notes, engine gaps / deliberate omissions and
   best-practice coverage.
 - `docs/sdk-contracts.md` - 46 numbered contracts (throws, API shapes, type

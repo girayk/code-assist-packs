@@ -20,22 +20,22 @@ directory: the declaration surface is `index.d.ts` (417 lines),
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
 | `REACT-I18NEXT-001` (advisory) | [I18nextProvider.js L4-L6](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/I18nextProvider.js#L4-L6) | [I18nextProvider.spec.jsx L43-L52](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/I18nextProvider.spec.jsx#L43-L52) | Preserved. The provider destructures `{ i18n, defaultNS, children }` and forwards them into `I18nContext`; without `i18n` the context value is `{ i18n: undefined }`. Consumers warn `NO_I18NEXT_INSTANCE` instead of throwing, which is why the rule is advisory. |
-| `REACT-I18NEXT-002` (manifest, blocking) | [package.json L169-L171](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L169-L171) | n/a (published manifest) | Preserved. `engines.node` is `>=22`; the check compares declared semver ranges. |
+| `REACT-I18NEXT-002` (manifest, advisory) | [package.json L169-L171](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L169-L171) | n/a (published manifest) | Preserved. `engines.node` is `>=22`; the check compares declared semver ranges. |
 | `REACT-I18NEXT-003` (blocking) | [CHANGELOG.md L26-L26](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L26-L26), [package.json L30-L84](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L30-L84), [package.json L9-L18](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L9-L18) | n/a (no upstream test asserts the removal the rule encodes) | `react-i18next/icu.macro` and its placeholder exports `date`, `time`, `number`, `select`, `plural`, `selectOrdinal` were removed in 18.0.0. Grep evidence: `find . -name '*macro*'` over the tree returns 0 files, the `exports` map lists only `.`, `./package.json`, `./TransWithoutContext`, `./IcuTransWithoutContext`, `./initReactI18next`, `./augment-react`, and the `files` whitelist contains no macro. Node therefore fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`. |
 | `REACT-I18NEXT-004` (advisory) | [TransWithoutContext.js L524-L534](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534) | [trans.render.spec.jsx L2024-L2036](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2024-L2036) | `shouldUnescape` on `<Trans>` / `<TransWithoutContext>` is ignored and warns: `(shouldUnescape !== undefined \|\| transDefaultProps?.shouldUnescape !== undefined) && inDevelopment()` logs `DEPRECATED_OPTION` once per instance, and `shouldUnescape` never reaches the render path. The upstream test renders both `shouldUnescape={false}` and bare `shouldUnescape`, asserts identical output and exactly one warning per instance. |
 | `REACT-I18NEXT-005` (advisory) | [TransWithoutContext.js L524-L534](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534), [index.d.ts L236-L242](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L236-L242) | [trans.render.spec.jsx L2038-L2049](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2038-L2049) | `react.transDefaultProps.shouldUnescape` is read from `{ ...getDefaults(), ...i18n.options?.react }` on every `Trans` render, warns `DEPRECATED_OPTION` and changes nothing in the output; the type marks it `@deprecated ignored`. The upstream test initialises an instance with `react: { transDefaultProps: { shouldUnescape: true } }` and asserts one warning. |
 | `REACT-I18NEXT-006` (advisory) | [withTranslation.js L5-L9](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/withTranslation.js#L5-L9), [withTranslation.js L16-L20](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/withTranslation.js#L16-L20) | [withTranslation.keyPrefix.spec.jsx L25-L35](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/withTranslation.keyPrefix.spec.jsx#L25-L35) | The HOC calls `useTranslation(ns, { ...rest, keyPrefix: options.keyPrefix })` and reads `options.withRef`; every other key of the second argument is never read, while the props of the wrapped component become the hook options. [index.d.ts L366-L374](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L366-L374) declares the second argument as `{ withRef?: boolean; keyPrefix?: KPrefix }` only. |
 | `REACT-I18NEXT-007` (advisory) | [useTranslation.js L180-L185](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L180-L185) | [useTranslation.spec.jsx L251-L266](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/useTranslation.spec.jsx#L251-L266) | `getFixedT(lng, i18nOptions.nsMode === 'fallback' ? namespaces : namespaces[0], keyPrefix, { scopeNs: namespaces })`: the option is compared with the literal `'fallback'` only, so any other value behaves like `'default'`. [index.d.ts L281-L281](https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/index.d.ts#L281-L281) types it `'fallback' \| 'default'`; the upstream test drives `nsMode: 'fallback'` through a growing namespace list. |
 
-### Why only two blocking rules
+### Why only one blocking rule
 
 The blocking bar allows a rule without `"advisory": true` only when it is (a)
-the manifest `engines.node` rule, (b) an official removed-symbol `prohibit`, or
-(c) a runtime throw with a paired upstream rejection test permalink.
+an official removed-symbol `prohibit`, or (b) a runtime throw with a paired
+upstream rejection test permalink.
 
-* `REACT-I18NEXT-002` qualifies under (a) and is preserved byte-identically.
+* `REACT-I18NEXT-002` only compares declared version ranges, so it is advisory.
   No second manifest rule was added: `manifest` is byte-identical to git HEAD.
-* `REACT-I18NEXT-003` qualifies under (b): the macro entry point is officially
+* `REACT-I18NEXT-003` qualifies under (a): the macro entry point is officially
   removed in the 18.0.0 breaking-changes list, absent from the tree, absent
   from the published `files` whitelist and absent from the `exports` map, so
   the import cannot resolve at all. It follows the same pattern as the removed
@@ -151,7 +151,7 @@ deterministic rules:
    instead.
 3. **`useTranslation(42)` (non-string, non-array namespace)** - a real
    `TypeError` in `reportNamespaces.addUsedNamespaces()` (contract row 11), but
-   the pinned tree has no guard and no upstream rejection test, so bar (c)
+   the pinned tree has no guard and no upstream rejection test, so bar (b)
    fails. A `nonEmptyString | array` argument contract would also have to carve
    out the valid `useTranslation()` and `useTranslation(undefined, options)`
    forms through `allowMissing`, and would still flag the legitimate

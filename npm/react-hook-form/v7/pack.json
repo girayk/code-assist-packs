@@ -334,6 +334,7 @@
           "range": ">=18.0.0",
           "rule": {
             "id": "RHF-004",
+            "advisory": true,
             "source": "https://github.com/react-hook-form/react-hook-form/blob/8caeef907b70da5d7ab3444c77db41b3be2f9454/package.json#L145-L147",
             "requirement": "The declared Node.js range must overlap the range supported by this release of react-hook-form.",
             "fix": "Set engines.node to a range that allows Node.js 18.0.0 or newer, or select a react-hook-form release compatible with the runtime."

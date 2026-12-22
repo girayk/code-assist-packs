@@ -26,7 +26,7 @@ full 40-character commit so every line range is reproducible offline.
 
 ## What this pack verifies
 
-The pack carries 43 selectors (18 rules), 34 scope/files/contracts rules and one manifest rule (`NEST-NODE-001`) — 53 rule IDs in total. They are
+The pack carries 43 selectors (18 rules), 34 scope/files/contracts rules and one advisory manifest rule (`NEST-NODE-001`) — 53 rule IDs in total. They are
 deliberately narrow: each rule blocks only on a shape that NestJS rejects at bootstrap or
 at the relevant call site, and the paired upstream test for every blocking rule is listed in
 [`evidence.md`](./evidence.md).

@@ -12,11 +12,11 @@ commit; every best practice cites the pinned Zustand documentation. See
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (6: 2 blocking, 4 advisory)
+## Deterministic rules (6: 1 blocking, 5 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| ZUSTAND-001 | manifest `engines.node` | yes | Consumer Node.js range must overlap `>=12.20.0`. |
+| ZUSTAND-001 | manifest `engines.node` | no | Consumer Node.js range must overlap `>=12.20.0`. |
 | ZUSTAND-002 | call through the default import of `zustand` | yes | v5 dropped the default export; `import create from 'zustand'` resolves to `undefined`. |
 | ZUSTAND-003 | call `create`/`createStore` argument 1 | no | The second equality-function argument is ignored in v5. |
 | ZUSTAND-004 | call `create`/`createStore` argument 0 | no | A literal non-function initializer throws `createState is not a function` (both functions are curried, so omitting the argument is valid). |

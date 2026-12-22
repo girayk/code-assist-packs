@@ -18,11 +18,11 @@ across 8 topics that cover architecture, lifecycle, data modelling and security 
 claim and every citation was verified against the pinned tree
 (`packages/ai`, `packages/provider`, `packages/provider-utils`) or an archived `ai-sdk.dev` docs page.
 
-## Deterministic rules (9 total: 5 blocking, 4 advisory)
+## Deterministic rules (9 total: 4 blocking, 5 advisory)
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| AI-SDK-001 | manifest `engines.node` | **blocking** | `ai` 7.1.15 declares `engines.node: ">=22"` (`packages/ai/package.json` L91-L93); the consumer `engines.node` range must overlap Node.js 22+. |
+| AI-SDK-001 | manifest `engines.node` | advisory | `ai` 7.1.15 declares `engines.node: ">=22"` (`packages/ai/package.json` L91-L93); the consumer `engines.node` range must overlap Node.js 22+. |
 | AI-SDK-002 | `prohibit` call `experimental_generateImage` | **blocking** | `experimental_generateImage` was removed in AI SDK 7; the symbol does not exist anywhere in `packages/ai/src` — use `generateImage`. |
 | AI-SDK-003 | `prohibit` call `experimental_customProvider` | **blocking** | `experimental_customProvider` was removed in AI SDK 7; use `customProvider`. |
 | AI-SDK-004 | `prohibit` call `createDataStream` / `formatDataStreamPart` | **blocking** | The proprietary data-stream protocol was removed in AI SDK 5; neither symbol exists in `packages/ai/src` — build UI message streams with `createUIMessageStream` + `createUIMessageStreamResponse`. |
@@ -32,10 +32,11 @@ claim and every citation was verified against the pinned tree
 | AI-SDK-008 | `checks` on `tool()` argument 0 | advisory | `tool()` must not receive the removed v4 `parameters` key — `tool()` is an identity function, so a stale key silently ships a tool with no input schema; use `inputSchema`. |
 | AI-SDK-009 | `checks` on `generateText` / `streamText` / `generateObject` / `streamObject` argument 0 | advisory | `prompt` and `messages` are mutually exclusive; `standardizePrompt()` keeps `prompt` and silently discards `messages`, so passing both loses the history without an error. |
 
-All four advisory rules are advisory on purpose: the SDK documents the behaviour, and three of them
-produce no throw at all (they fail silently), so there is no upstream rejection test to pair with a
-blocking rule. The five blocking rules need no paired test because four are `prohibit` of symbols that
-are verifiably absent from the shipped surface and one is the manifest `engines.node` rule.
+All five advisory rules are advisory on purpose: AI-SDK-001 only compares declared version ranges;
+for the other four the SDK documents the behaviour, and three of them produce no throw at all (they
+fail silently), so there is no upstream rejection test to pair with a blocking rule. The four blocking
+rules need no paired test because they are `prohibit` of symbols that are verifiably absent from the
+shipped surface.
 
 ## Best practices (45 entries, 8 topics)
 

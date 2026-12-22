@@ -272,6 +272,7 @@
           "range": "^20.19.0 || ^22.12.0 || >=24.0.0",
           "rule": {
             "id": "NEST-THROTTLE-003",
+            "advisory": true,
             "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L23-L25",
             "requirement": "The consumer Node.js engine declaration must overlap the range declared by @nestjs/throttler 6: ^20.19.0 || ^22.12.0 || >=24.0.0.",
             "fix": "Declare a Node.js range in the consumer package.json engines.node that overlaps ^20.19.0 || ^22.12.0 || >=24.0.0."

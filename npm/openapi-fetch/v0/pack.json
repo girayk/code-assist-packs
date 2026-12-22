@@ -407,7 +407,7 @@
       "appliesTo": "Operations whose schema declares path, query or header parameters",
       "severity": "must",
       "when": "Passing parameters to a client method.",
-      "guidance": "All declared parameters go into one params object keyed by their location: params: { path, query, header }. The generated types decide what is mandatory - a required path parameter makes the whole params argument required, so the compiler rejects a call that omits it, while query and header parameters stay optional. Values you put in params.header are merged into the request headers with higher priority than the client and per-request headers, so per-endpoint headers (If-Match, idempotency keys) belong there. Cookie parameters are NOT serialized by the client: nothing reads params.cookie at runtime, so send cookies explicitly with headers: { Cookie: '...' } and credentials on the request instead.",
+      "guidance": "All declared parameters go into one params object keyed by their location: params: { path, query, header }. The generated types decide what is mandatory - a required path, query or header parameter makes params and its location required, so the compiler rejects a call that omits it, while a location with only optional parameters stays optional. Values you put in params.header are merged into the request headers with higher priority than the client and per-request headers, so per-endpoint headers (If-Match, idempotency keys) belong there. Cookie parameters are NOT serialized by the client: nothing reads params.cookie at runtime, so on a server send them with headers: { Cookie: '...' }. A browser drops that header; there use credentials: 'include' instead.",
       "avoid": "Passing a flat { id: 1 } object as the second argument, hand-writing a declared header into headers, or expecting params.cookie to reach the server.",
       "prefer": "api.GET('/users/{id}', { params: { path: { id }, query: { expand: true }, header: { 'If-None-Match': etag } } })",
       "checklist": [
@@ -416,7 +416,7 @@
         "Use params.header for parameters the spec declares and headers for extra headers.",
         "Send cookies through headers (or the browser credentials mode), not params.cookie."
       ],
-      "example": "const { data, error } = await api.GET('/users/{id}', {\n  params: {\n    path: { id: 42 },\n    query: { expand: true },\n    header: { 'If-None-Match': etag },\n  },\n});\n\n// cookies are not derived from params.cookie - send the header yourself\nawait api.GET('/me', {\n  headers: { Cookie: `session=${sessionId}` },\n  credentials: 'include',\n});",
+      "example": "const { data, error } = await api.GET('/users/{id}', {\n  params: {\n    path: { id: 42 },\n    query: { expand: true },\n    header: { 'If-None-Match': etag },\n  },\n});\n\n// cookies are not derived from params.cookie: on a server send the header yourself,\n// in a browser credentials: 'include' sends the browser's own cookies\nawait api.GET('/me', {\n  headers: { Cookie: `session=${sessionId}` },\n  credentials: 'include',\n});",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.d.ts#L93-L99",
       "sources": [

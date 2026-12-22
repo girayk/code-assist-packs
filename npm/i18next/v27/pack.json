@@ -324,6 +324,7 @@
           "range": ">=22",
           "rule": {
             "id": "I18NEXT-006",
+            "advisory": true,
             "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by i18next.",
             "fix": "Allow Node.js 22 or later in engines.node, or select an i18next release that supports the runtime."
@@ -883,7 +884,7 @@
         "Use missingKeyHandler (not a custom wrapper around t()) when a missing key must be reported",
         "Use parseMissingKeyHandler when a missing key must render something readable"
       ],
-      "example": "i18next.init({\n  saveMissing: false, // the CLI extracts new keys instead\n  parseMissingKeyHandler: (key) => key.split('.').pop() ?? key,\n});\n\n// development only: report missing keys to your own handler\nif (import.meta.env.DEV) {\n  i18next.init({\n    saveMissing: true,\n    saveMissingTo: 'current',\n    missingKeyHandler: (lngs, ns, key, fallbackValue) => {\n      console.warn('missing', { lngs, ns, key, fallbackValue });\n    },\n  });\n}",
+      "example": "i18next.init({\n  // the CLI extracts new keys; report missing ones to your own handler in development only\n  saveMissing: import.meta.env.DEV,\n  saveMissingTo: 'current',\n  missingKeyHandler: (lngs, ns, key, fallbackValue) => {\n    console.warn('missing', { lngs, ns, key, fallbackValue });\n  },\n  // defaultValue is set when t() was called with one\n  parseMissingKeyHandler: (key, defaultValue) => defaultValue ?? key.split('.').pop() ?? key,\n});",
       "exampleLang": "ts",
       "source": "https://www.i18next.com/overview/configuration-options.md",
       "sources": [

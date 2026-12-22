@@ -11,7 +11,7 @@ URLs were fetched live (HTTP 200) and the page text was checked against the clai
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
 | STRIPE-001 | `package.json#L24-L26` (`engines.node: ">=20"`); `CHANGELOG.md#L317-L319` | — (manifest requirement) | Node 18 support dropped in 23.0.0; minimum Node 20. |
-| STRIPE-002 (advisory) | `src/stripe.core.ts#L1355-L1372` (`_setAuthenticator`) | `test/stripe.spec.ts#L146-L150` (`Stripe(null)` throws) | Missing key throws `Neither apiKey nor config.authenticator provided`; `Stripe(null,{authenticator})` is valid (`test/stripe.spec.ts#L162-L169`). |
+| STRIPE-002 | `src/stripe.core.ts#L1355-L1372` (`_setAuthenticator`) | `test/stripe.spec.ts#L146-L150` (`Stripe(null)` throws) | Missing key throws `Neither apiKey nor config.authenticator provided`; `Stripe(null,{authenticator})` is valid (`test/stripe.spec.ts#L162-L169`). |
 | STRIPE-003 | `src/stripe.core.ts#L1590-L1627` (`_getPropsFromConfig`) | `test/stripe.spec.ts#L34-L52` | Config must be object or apiVersion string; `123` and `['2019-12-12']` throw `Config must either be an object or a string`. |
 | STRIPE-004 | `CHANGELOG.md#L305-L307` (removal entry) | — (explicit official removal; runtime `typeof Stripe.constructEventWithoutVerification === 'undefined'` confirmed in the published package) | `Stripe.constructEventWithoutVerification()` removed in 23.0.0; use `stripe.webhooks.constructEventWithoutVerification(payload)`. |
 | STRIPE-005 | `src/Webhooks.ts#L387-L395` (`parseEventDetails` falsy payload); `src/utils.ts#L553-L566` (`parsePayload`) | `test/Webhook.spec.ts#L190-L203` (null/undefined/'' reject); `#L167-L178` (invalid JSON rejects) | Raw payload must be a non-empty string/Uint8Array; pre-parsed objects fail `JSON.parse`. Buffer payloads valid (`#L136-L149`). |
@@ -21,14 +21,13 @@ URLs were fetched live (HTTP 200) and the page text was checked against the clai
 Constructor signature reference: `src/stripe.core.ts#L1171-L1177`.
 `constructEvent`/`constructEventAsync` bodies: `src/Webhooks.ts#L155-L188`, `#L190-L215`.
 
-### Why STRIPE-002 is advisory
+### How STRIPE-002 avoids the authenticator form
 
 `Stripe(null, { authenticator })` is a valid, upstream-tested construction
-(`test/stripe.spec.ts#L162-L169`). A blocking arg-0 `nonEmptyString` check would
-flag it. The engine's `whenArg` guard only accepts string/number/boolean literals
-(`src/pack.ts` `whenArg` schema), so it cannot express "apply only when
-`config.authenticator` is absent". The rule is therefore advisory to preserve zero
-false positives.
+(`test/stripe.spec.ts#L162-L169`). The rule therefore applies only when
+`authenticator` is absent from the second argument
+(`whenArg: { argument: 1, field: "authenticator", absent: true }`). It is
+inapplicable when the option is present and `unknown` when the options cannot be read.
 
 ## Best-practice source verification (live HTTP 200 + text checked)
 
@@ -75,8 +74,8 @@ rules, to keep zero false positives.
 | # | Contract | Why the engine cannot express it cleanly | Evidence |
 | --- | --- | --- | --- |
 | 1 | Instance resource calls: `const stripe = new Stripe(key); stripe.webhooks.constructEvent(...)`, `stripe.paymentIntents.create(...)` | `callOrigin` does not propagate origin through `new`/call expressions, and `receiver()` resolves only direct instance members; nested property receivers (`webhooks`, `checkout.sessions`) resolve to an annotation/undefined origin. Static/namespace dotted origins DO resolve. | `src/sites.ts` `receiver` (L94-L192), `callOrigin` (L78-L91); `src/language.ts` `origin` (L622-L686); smoke probes `gap-instance-*`, `typed-instance-gap`. |
-| 2 | `Stripe(key, {authenticator})` throws `Can't specify both apiKey and authenticator` | `whenArg` literals cannot be `null`, so the conflict cannot be guarded against the valid `Stripe(null,{authenticator})` form without a false positive. | `src/stripe.core.ts#L1363-L1365`; `test/stripe.spec.ts#L154-L169`; `src/pack.ts` `whenArg` schema (L273-L284); smoke `gap-auth-conflict`. |
-| 3 | Missing-key blocking | Same cross-argument absence guard limitation as #2; STRIPE-002 kept advisory. | `test/stripe.spec.ts#L162-L169`. |
+| 2 | `Stripe(key, {authenticator})` throws `Can't specify both apiKey and authenticator` | Resolved: `whenArg.present` with `absent` covers it as STRIPE-008. | `src/stripe.core.ts#L1363-L1365`; `test/stripe.spec.ts#L154-L169`; `src/pack.ts` `whenArg` schema (L273-L284); smoke `gap-auth-conflict`. |
+| 3 | Missing-key blocking | Resolved: `whenArg.absent` limits STRIPE-002 to calls without `authenticator`, so the rule blocks. | `test/stripe.spec.ts#L162-L169`. |
 | 4 | Aliased/destructured receivers: `const wh = stripe.webhooks; wh.constructEvent(...)`, `const {webhooks} = stripe` | Receiver/origin resolution does not follow property-access aliases or destructuring of an instance. | smoke `gap-aliased-webhooks`, `gap-destructured-webhooks`. |
 | 5 | Fluent pagination: `stripe.customers.list().autoPagingToArray({})` requires a `limit` (max 10000) | `callOrigin` does not traverse call results, so the fluent chain origin is unresolved. | `src/autoPagination.ts#L490-L498`; smoke `gap-fluent-pagination`. |
 | 6 | CJS `const Stripe = require('stripe')` value origins | `require()` is tracked only as an import site, not a value origin; checks apply to ESM import forms. | `src/sites.ts#L262-L272`; smoke `gap-require-cjs`. |

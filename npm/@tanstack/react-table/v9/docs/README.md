@@ -4,16 +4,15 @@ The [pack](../pack.json) pins **@tanstack/react-table 9.3.1** at its npm provena
 
 ## Deterministic checks (13 rules)
 
-**Blocking (4)**
+**Blocking (3)**
 
 | Rule | Contract |
 | --- | --- |
 | TQ-TABLE-005 | `useReactTable` was renamed to `useTable` in v9; calling the old hook from the main entry is blocked. |
 | TQ-TABLE-006 | The nine v8 `get*RowModel` factories left the main entry; row models are registered on `tableFeatures`. |
-| TQ-TABLE-007 | Consumer `engines.node` must overlap the published `>=20` range (manifest declaration). |
 | TQ-TABLE-012 | `useLegacyTable` / `legacyCreateColumnHelper` exist only in `@tanstack/react-table/legacy`, never in the main entry. |
 
-**Advisory (9)**
+**Advisory (10)**
 
 | Rule | Contract |
 | --- | --- |
@@ -21,13 +20,14 @@ The [pack](../pack.json) pins **@tanstack/react-table 9.3.1** at its npm provena
 | TQ-TABLE-002 | V9 tables must declare their features explicitly (`features` option). |
 | TQ-TABLE-003 | `tableOptions` expects a table options object. |
 | TQ-TABLE-004 | `createTableHook` requires one options object. |
+| TQ-TABLE-007 | Consumer `engines.node` must overlap the published `>=20` range (manifest declaration). |
 | TQ-TABLE-008 | `tableFeatures(...)` takes one features object and returns it unchanged. |
 | TQ-TABLE-009 | `useTable` options must not use the removed v8 row-model getter options or `onStateChange`. |
 | TQ-TABLE-010 | `useLegacyTable` from `@tanstack/react-table/legacy` requires a v8-style options object. |
 | TQ-TABLE-011 | `getRowId`, `getSubRows`, `getRowCanExpand` and `getIsRowExpanded` must be functions when provided. |
 | TQ-TABLE-013 | `useTable`'s optional second argument (state selector) must be a function. |
 
-Each blocking rule is backed by the published `engines` field, or by an explicit upstream removal/relocation documented in the v9 migration guide. Everything else is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
+Each blocking rule is backed by an explicit upstream removal/relocation documented in the v9 migration guide. Everything else is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
 
 ## Best practices (30 entries, 6 topics)
 

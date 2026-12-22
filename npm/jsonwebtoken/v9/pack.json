@@ -463,6 +463,7 @@
           "range": ">=12",
           "rule": {
             "id": "JWT-005",
+            "advisory": true,
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/package.json#L60-L63",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by jsonwebtoken.",
             "fix": "Use Node.js 12 or newer, or select a jsonwebtoken release compatible with your runtime."

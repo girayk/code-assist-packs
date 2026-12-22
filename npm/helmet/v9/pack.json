@@ -521,6 +521,7 @@
           "range": ">=22.0.0",
           "rule": {
             "id": "HELMET-001",
+            "advisory": true,
             "source": "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/package.json#L31-L33",
             "requirement": "The consumer Node.js engine declaration must overlap the range helmet 9.0.0 supports (engines.node \">=22.0.0\").",
             "fix": "Declare Node.js 22 or newer in engines.node, or stay on helmet 8.x until the runtime is upgraded."

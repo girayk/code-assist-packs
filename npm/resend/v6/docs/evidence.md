@@ -21,9 +21,9 @@ against that commit.
 | `RESEND-009` (advisory) | [contact-properties.ts L110-L133](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contact-properties/contact-properties.ts#L110-L133) | [contact-properties.spec.ts L262-L285](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contact-properties/contact-properties.spec.ts#L262-L285) | `contactProperties.update({ id, ... })` with an empty `id` returns `missing_required_field` `Missing \`id\` field.` - asserted by an inline snapshot in the upstream test. |
 | `RESEND-010` (advisory) | [contacts.ts L61-L92](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.ts#L61-L92) | [contacts.spec.ts L186-L247](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.spec.ts#L186-L247) | `isLegacyCreateContactOptions()` treats `audienceId` as the legacy route and returns `invalid_parameter` when `'segments' in payload \|\| 'topics' in payload`; the upstream tests assert the exact message for both keys. |
 
-### Why only one blocking rule
+### Why no rule is blocking
 
-`RESEND-001` is the manifest rule and is allowed to block without a test.
+`RESEND-001` is the manifest rule. It only compares declared version ranges, so it is advisory.
 Every selector rule is `"advisory": true` on purpose:
 
 * `RESEND-002` / `RESEND-003` (`requireAwait`) have no upstream test that proves

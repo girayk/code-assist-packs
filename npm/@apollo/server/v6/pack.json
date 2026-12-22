@@ -48,6 +48,7 @@
           "range": ">=22.18",
           "rule": {
             "id": "APOLLO-001",
+            "advisory": true,
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85",
             "requirement": "@apollo/server 6.0.1 declares engines.node >=22.18; the consumer package.json engines.node range must allow a Node.js version this release supports.",
             "fix": "Raise the project's package.json engines.node range to >=22.18 and run Node.js 22.18+ (or 24+); Apollo Server 6 dropped Node.js 20."

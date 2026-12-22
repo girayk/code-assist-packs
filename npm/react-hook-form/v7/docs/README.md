@@ -19,14 +19,14 @@ ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (12: 1 blocking, 11 advisory)
+## Deterministic rules (12: 0 blocking, 12 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | RHF-001 | JSX `<Controller>` `render` prop | no | `Controller` needs a `render` prop that returns the controlled element. |
 | RHF-002 | call `useController` argument 0 | no | `useController()` requires a props object. |
 | RHF-003 | call `useFieldArray` argument 0 | no | `useFieldArray()` requires a props object. |
-| RHF-004 | manifest `engines.node` | yes | Consumer Node.js range must overlap `>=18.0.0`. |
+| RHF-004 | manifest `engines.node` | no | Consumer Node.js range must overlap `>=18.0.0`. |
 | RHF-005 | call `useForm` option `mode` | no | Must be `onSubmit`, `onBlur`, `onChange`, `onTouched` or `all`. |
 | RHF-006 | call `useForm` option `reValidateMode` | no | Must be `onChange`, `onBlur` or `onSubmit`. |
 | RHF-007 | call `useForm` option `criteriaMode` | no | Must be `firstError` or `all`. |

@@ -19,21 +19,21 @@ exists for this package.
 | --- | --- | --- | --- |
 | `SUPERTEST-001` (blocking) | [index.js L26-L31](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L26-L31) | n/a (preserved) | Preserved. `request()` needs the app, server or URL: `app` is passed through to every verb helper. |
 | `SUPERTEST-002` (blocking) | [lib/agent.js L26-L30](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L26-L30) | n/a (preserved) | Preserved. The agent stores the target on `this.app` and forwards it to each request. |
-| `SUPERTEST-003` (manifest, blocking) | [package.json L28-L30](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30) | n/a (published manifest) | Preserved. `engines.node: ">=14.18.0"`; the check compares declared semver ranges. |
+| `SUPERTEST-003` (manifest, advisory) | [package.json L28-L30](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/package.json#L28-L30) | n/a (published manifest) | Preserved. `engines.node: ">=14.18.0"`; the check compares declared semver ranges. |
 | `SUPERTEST-004` (advisory) | [lib/test.js L372-L397](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L372-L397), termination overloads [lib/test.js L328-L335](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L328-L335) | none | `Test extends Request` (a thenable) and `end()` is the only other trigger; a chain written as a bare statement never sends. `typeof b === 'function'` / `typeof c === 'function'` make `.expect(200, done)` call `this.end(done)`, which is why the rule carries `requireAwaitUnlessCallback`. |
 | `SUPERTEST-005` (advisory) | [index.js L43-L56](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L43-L56) | none | `request()` fills a plain object with one helper per HTTP method from the `methods` package plus `obj.del = obj.delete`; it has no `expect`, `send`, `set`, `end`, `then`, `agent` or `cookies`, so calling one of those is a `TypeError`. |
 | `SUPERTEST-006` (advisory) | [lib/agent.js L71-L88](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/agent.js#L71-L88) | none | The agent verb helper builds `new Test(this.app, METHOD, url)`, wires cookie listeners and returns the Test; nothing is sent until the Test settles. |
-| `SUPERTEST-007` (advisory) | [index.js L44-L49](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49), URL build [lib/test.js L161-L163](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L161-L163) and [lib/test.js L297-L309](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L297-L309) | none | The verb helper's first parameter is the path; `'http://127.0.0.1' + path` (or `app + path`) turns a missing path into the literal text `undefined`. |
+| `SUPERTEST-007` (advisory) | [index.js L44-L49](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/index.js#L44-L49), URL build [lib/test.js L161-L163](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L161-L163) and [lib/test.js L297-L309](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L297-L309) | none | The verb helper's first parameter is the path; without it the call throws a `TypeError` before a request is sent. |
 | `SUPERTEST-008` (advisory) | [lib/cookies/assertion.js L489-L495](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/cookies/assertion.js#L489-L495), method list [README.md L442-L454](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/README.md#L442-L454) | none (see note) | `Assertion.not(method, ...rest)` does `Assertion[method].apply(Assertion, args)`. The negation-capable assertions are `set`, `reset`, `new`, `renew` and `contain`; any other name throws `TypeError: Assertion[method] is not a function` at chain-build time. Every upstream `.not()` call uses one of those five names. |
 | `SUPERTEST-009` (advisory) | [lib/test.js L359-L362](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L359-L362), overload list [lib/test.js L311-L363](https://github.com/ladjs/supertest/blob/aff97e7c8eed2ff88d650f6b451f04a321790f88/lib/test.js#L311-L363) | none | `expect()` is fully driven by its arguments; with no argument every branch is skipped and `_assertBody(undefined, res)` is registered, so the assertion passes only when `res.text` is itself `undefined`. |
 
-### Why only three blocking rules
+### Why only two blocking rules
 
-The blocking bar allows a rule without `"advisory": true` only when it is (a) the
-manifest `engines.node` rule, (b) an official removed symbol `prohibit`, or (c) a
-runtime throw with a paired upstream rejection test permalink.
+The blocking bar allows a rule without `"advisory": true` only when it is (a) an
+official removed symbol `prohibit`, or (b) a runtime throw with a paired upstream
+rejection test permalink.
 
-* `SUPERTEST-003` qualifies under (a).
+* `SUPERTEST-003` only compares declared version ranges, so it is advisory.
 * `SUPERTEST-001` and `SUPERTEST-002` are preserved blocking rules,
   grandfathered byte-identically and not re-authored.
 * Every new rule is advisory on purpose:
@@ -41,7 +41,7 @@ runtime throw with a paired upstream rejection test permalink.
     (`grep -rn "rejects\|rejectedWith" test/` - zero hits) and exactly one
     `should.throw` (the environment-dependent http2 test below). None of the
     shapes behind `SUPERTEST-004` to `SUPERTEST-009` has an upstream rejection
-    test, so none of them meets bar (c).
+    test, so none of them meets bar (b).
   * `SUPERTEST-004`, `SUPERTEST-005`, `SUPERTEST-006`, `SUPERTEST-007` and
     `SUPERTEST-009` describe code that either silently does nothing (a discarded
     Test) or fails with a generic `TypeError` deep in `superagent`/`node:http`;
@@ -49,11 +49,11 @@ runtime throw with a paired upstream rejection test permalink.
   * `SUPERTEST-008` is a real synchronous `TypeError`, but the upstream cookie
     suite only exercises the five valid method names
     (`grep -n "\.not(" test/cookies.js` - 16 hits, all `set`, `reset`, `new`,
-    `renew` or `contain`), so bar (c) is not met. The `.throw()` assertions in
+    `renew` or `contain`), so bar (b) is not met. The `.throw()` assertions in
     `test/cookies.js` assert the failure text of the cookie assertion functions
     (for example `expected: alpha cookie to be set`), not the call shape.
 * supertest has no `CHANGELOG.md` in the archived tree, so there is no upstream
-  list of removed symbols: no `prohibit` rule is offered as bar (b) and `del` is
+  list of removed symbols: no `prohibit` rule is offered as bar (a) and `del` is
   still a live alias of `delete`.
 
 ## 2. Manual verification notes
@@ -115,7 +115,8 @@ runtime throw with a paired upstream rejection test permalink.
 * **Engine probe results, byte-identity** - the pack was spliced once with
   `splice.py`: `selectors 2->8, bestPractices 0->10, preserved selector blocks
   verbatim=2`. `gates.mjs` then reported `supertest: version/requires/evidence/manifest + 2 preserved selectors identical to HEAD; total selectors 8`,
-  `rules=9 blocking=3 BPs=10` and `new rules: 6`.
+  `rules=9 blocking=3 BPs=10` (before
+  `SUPERTEST-003` became advisory) and `new rules: 6`.
 * **Scope** - `deepwiki.md`, `best-practices.md` and `verification.md` in the
   archive root were read for orientation only and are not cited; every citation
   in this pack is a primary file in the pinned tree.
@@ -130,7 +131,7 @@ deterministic rules:
    `test/supertest.js` L1524-L1527 uses `proxyquire` to mock `http2` as `null`
    and asserts `should.throw('supertest: this version of Node.js does not
    support http2')` - so this is the one candidate that would meet blocking bar
-   (c). It is still not encoded: the throw depends on an optional runtime module
+   (b). It is still not encoded: the throw depends on an optional runtime module
    being unavailable, which the AST engine cannot know, and on every Node.js
    release the package supports (`>=14.18.0`) `require('http2')` succeeds, so
    the call is correct code. Encoding it would flag every legitimate

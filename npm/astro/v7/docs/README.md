@@ -12,11 +12,11 @@ ledger, the smoke-fixture table and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory (80 rows).
 
-## Deterministic rules (14: 1 blocking, 13 advisory)
+## Deterministic rules (14: 0 blocking, 14 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| ASTRO-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=22.23.4` (Astro 7 floor; documented as "Node.js v22.23.4 or higher"). |
+| ASTRO-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=22.23.4` (Astro 7 floor; documented as "Node.js v22.23.4 or higher"). |
 | ASTRO-002 | call `defineCollection` from `astro:content` argument 0 | no | Needs a collection config object: the helper reads `config.type`, so a missing or non-object argument throws. |
 | ASTRO-003 | call `getCollection` from `astro:content` argument 0 | no | Collection name must be a non-empty string; an unknown name only warns and resolves `undefined`. |
 | ASTRO-004 | call `getEntry` from `astro:content` argument 1 | no | Positional entry identifier must be a non-empty string; the `{ collection, id }` object form is unaffected. |
@@ -31,7 +31,8 @@ inventory (80 rows).
 | ASTRO-013 | call `getImage` from `astro/assets` argument 1 | no | The image config object is required: it is forwarded to `validateOptions`, `getURL` and `getHTMLAttributes`. |
 | ASTRO-014 | jsx `<Image />` from `astro:assets` prop `alt` | no | `alt` is required; the component throws `ImageMissingAlt`, including for decorative images (`alt=""`). |
 
-All rules except ASTRO-001 are advisory: at the pinned commit no removed-symbol
+All rules are advisory. ASTRO-001 only compares declared version ranges; for the
+others, at the pinned commit no removed-symbol
 `prohibit` is provable and no paired upstream rejection test exists for these
 throws. `.astro` templates are not indexed by the engine, so ASTRO-014 only
 inspects `<Image />` rendered from JSX/TSX files (see the engine-gap table).

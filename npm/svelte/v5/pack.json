@@ -180,6 +180,7 @@
           "range": ">=18",
           "rule": {
             "id": "SVELTE-001",
+            "advisory": true,
             "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/package.json#L8-L10",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by svelte 5.",
             "fix": "Use Node.js 18 or newer, or pin an older svelte release that supports your runtime."

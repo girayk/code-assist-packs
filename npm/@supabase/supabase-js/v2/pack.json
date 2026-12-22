@@ -116,6 +116,7 @@
           "range": ">=22.0.0",
           "rule": {
             "id": "SUPABASE-001",
+            "advisory": true,
             "source": "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/supabase-js/package.json#L174-L176",
             "requirement": "The declared Node.js engine range must overlap the range supported by this @supabase/supabase-js release (>=22.0.0).",
             "fix": "Declare engines.node with Node.js 22 or newer, or select an @supabase/supabase-js release compatible with your runtime."

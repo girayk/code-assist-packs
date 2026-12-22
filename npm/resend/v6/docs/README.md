@@ -6,11 +6,11 @@ This pack teaches an assistant to write correct code against the Resend Node SDK
 
 ## Deterministic rules
 
-10 rules: 1 blocking (the `engines.node` manifest rule) and 9 advisory. Advisory rules are real, verified SDK contracts, but they are not provable as hard blockers under this pack's zero-false-positive policy, so they never fail a build.
+10 rules, all advisory: the `engines.node` manifest rule and 9 selector rules. They are real, verified contracts, but they are not provable as hard blockers under this pack's zero-false-positive policy, so they never fail a build.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| RESEND-001 | manifest engines.node | blocking | Consumer Node.js engine must overlap the published `engines.node` range `>=20` of the package manifest. |
+| RESEND-001 | manifest engines.node | advisory | Consumer Node.js engine must overlap the published `engines.node` range `>=20` of the package manifest. |
 | RESEND-002 | instance requireAwait | advisory | `resend.emails.send/create` are async and resolve to `{ data, error }` - an un-awaited call returns a truthy Promise, so `error` is never observed. |
 | RESEND-003 | instance requireAwait | advisory | `resend.batch.send/create` are async and resolve to `{ data, error }` (per-email ids plus `errors` in permissive mode) - await them. |
 | RESEND-004 | new argumentContract | advisory | `new Resend(key?)` accepts a string key, a sync/async key function, or nothing (then `RESEND_API_KEY` is read); an options object such as `{ apiKey }` is not supported. |

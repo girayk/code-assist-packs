@@ -31,6 +31,7 @@
           "range": ">=20.19.0",
           "rule": {
             "id": "MONGOOSE-001",
+            "advisory": true,
             "source": "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/package.json#L121-L123",
             "requirement": "The declared Node.js range must overlap the supported range for mongoose 9.13.6, which requires Node.js 20.19.0 or newer.",
             "fix": "Set engines.node to a range that allows Node.js 20.19.0 or newer, or select a compatible mongoose release."

@@ -15,16 +15,16 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (14: 7 blocking, 7 advisory)
+## Deterministic rules (14: 5 blocking, 9 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| SVELTEKIT-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=22.17`. |
+| SVELTEKIT-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=22.17`. |
 | SVELTEKIT-002 | call `error(status, ...)` | yes | Status must be between 400 and 599 (`invalid_error_status`). |
 | SVELTEKIT-003 | call `redirect(status, ...)` | yes | Status must be between 300 and 308 (`invalid_redirect_status`). |
 | SVELTEKIT-004 | import `$app/stores` | yes | Module removed in v3; every export throws `app_stores_removed`. |
 | SVELTEKIT-005 | import `$service-worker` | yes | Module removed in v3; the build fails with `module_removed_service_worker`. |
-| SVELTEKIT-006 | import `$lib` | yes | Alias removed in v3; the build fails with `module_removed_lib`. |
+| SVELTEKIT-006 | import `$lib` | no | Alias removed in v3; the build fails with `module_removed_lib`. |
 | SVELTEKIT-007 | import `@sveltejs/kit/node/polyfills` | yes | Subpath no longer exported in v3. |
 | SVELTEKIT-008 | import `$app/environment` | no | Deprecated in favour of `$app/env`; warns in development. |
 | SVELTEKIT-009 | import `$env/static/*`, `$env/dynamic/*` | no | Deprecated in favour of `$app/env/private` and `$app/env/public`. |

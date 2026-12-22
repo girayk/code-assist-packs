@@ -5,7 +5,7 @@ repo `apollographql/apollo-server`, `packages/server`). Everything in this pack 
 pinned checkout and the archived official documentation; every citation is a pinned
 `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
 
-- Rules: **30** unique ids, prefix `APOLLO-` — **6 blocking**, **24 advisory**.
+- Rules: **30** unique ids, prefix `APOLLO-` — **5 blocking**, **25 advisory**.
 - Best practices: **40** entries, prefix `APOLLO-BP-`, across the 7 required topics.
 - Engine-independent contract inventory: **52** numbered rows in [`sdk-contracts.md`](sdk-contracts.md).
 - Per-rule status and justification: [`evidence.md`](evidence.md).
@@ -14,7 +14,7 @@ pinned checkout and the archived official documentation; every citation is a pin
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| APOLLO-001 | manifest `engines.node` | yes | Consumer `package.json` `engines.node` must overlap `>=22.18`, the range this release declares. |
+| APOLLO-001 | manifest `engines.node` | no | Consumer `package.json` `engines.node` must overlap `>=22.18`, the range this release declares. |
 | APOLLO-002 | `prohibit` (import) | yes | `@apollo/server/express`, `/express4`, `/express5` are not published subpaths — use `@as-integrations/express4\|5`. |
 | APOLLO-003 | `prohibit` (import) | no | The v2/v3 `apollo-server*` packages are not among `@apollo/server`'s exports or dependencies; import from `@apollo/server` + `@as-integrations/*`. |
 | APOLLO-004 | `checks` absent | yes | `new ApolloServer({ hideSchemaDetailsFromClientErrors })` throws; use `validationOptions: { hideSuggestions: true }`. |
@@ -66,10 +66,10 @@ pinned checkout and the archived official documentation; every citation is a pin
 
 ## Zero-false-positive notes
 
-- Blocking is limited to the three categories the authoring spec allows: the manifest `engines.node`
-  rule (APOLLO-001), `prohibit` rules for entry points and symbols that are verified absent from the
-  pinned package (APOLLO-002, APOLLO-005, APOLLO-006, APOLLO-007), and the single constructor option
-  that actually throws and has a paired upstream test (APOLLO-004).
+- Blocking is limited to two categories: `prohibit` rules for entry points and symbols that are
+  verified absent from the pinned package (APOLLO-002, APOLLO-005, APOLLO-006, APOLLO-007), and the
+  single constructor option that actually throws and has a paired upstream test (APOLLO-004). The
+  manifest `engines.node` rule (APOLLO-001) only compares declared ranges, so it is advisory.
 - APOLLO-003 is advisory: `apollo-server`, `apollo-server-express` and the other v2/v3 packages are
   separately published packages, so they are not "absent from the repo" in the blocking sense — the
   rule only records that `@apollo/server` 6 is a single package whose exports/dependencies do not

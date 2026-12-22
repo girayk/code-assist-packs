@@ -44,6 +44,7 @@
           "range": ">=20.0.0",
           "rule": {
             "id": "AWS-S3-001",
+            "advisory": true,
             "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/package.json#L80-L82",
             "requirement": "@aws-sdk/client-s3 3.1194.0 declares engines.node \">=20.0.0\" (clients/client-s3/package.json lines 80-82). The consuming project must install and run this client on a Node.js runtime the package supports, so its package.json engines.node range must overlap \">=20.0.0\".",
             "fix": "Set the consumer package.json engines.node to a range that overlaps \">=20.0.0\" (for example \">=20\" or \">=22\") and run CI, containers and serverless runtimes on Node.js 20 or newer."
@@ -504,22 +505,22 @@
     {
       "id": "AWS-S3-BP-011",
       "topic": "client-and-credentials",
-      "title": "Give EKS IRSA and web-identity workloads a roleAssumerWithWebIdentity",
+      "title": "Let the default credential chain assume the web-identity role on EKS",
       "appliesTo": "@aws-sdk/client-s3 S3Client in EKS pods using IAM Roles for Service Accounts",
-      "severity": "must",
+      "severity": "should",
       "when": "Credentials come from a web identity token file (EKS IRSA, AWS_WEB_IDENTITY_TOKEN_FILE, AWS_ROLE_ARN).",
-      "guidance": "The default credential provider reads AWS_WEB_IDENTITY_TOKEN_FILE and AWS_ROLE_ARN, but the @aws-sdk/credential-provider-node README is explicit: to exchange that token you must supply `roleAssumerWithWebIdentity`, for example with `getDefaultRoleAssumerWithWebIdentity({ region })` from @aws-sdk/client-sts, and you must pass the STS region when it is not us-east-1. Without it the web-identity step cannot assume the role. The simpler alternative is `fromNodeProviderChain()` from @aws-sdk/credential-providers, which wraps the same chain and the STS helpers, then pass the result as `credentials`.",
-      "avoid": "Relying on the ambient chain inside EKS pods without any role assumer, then failing the AssumeRoleWithWebIdentity step.",
-      "prefer": "fromNodeProviderChain() from @aws-sdk/credential-providers, or defaultProvider({ roleAssumerWithWebIdentity }) from @aws-sdk/credential-provider-node.",
+      "guidance": "The default credential provider reads AWS_WEB_IDENTITY_TOKEN_FILE and AWS_ROLE_ARN and exchanges the token itself: when no `roleAssumerWithWebIdentity` is given, it loads the default STS role assumer and calls AssumeRoleWithWebIdentity in the region of the calling client. A plain `new S3Client({ region })` therefore works with IRSA, although the @aws-sdk/credential-provider-node README still says that a role assumer is mandatory. Pass `roleAssumerWithWebIdentity`, for example `getDefaultRoleAssumerWithWebIdentity({ region })` from @aws-sdk/client-sts, only to customize the STS call. When you call the provider outside a client, set the STS region, because it falls back to us-east-1. `fromNodeProviderChain()` from @aws-sdk/credential-providers wraps the same chain; pass the result as `credentials`.",
+      "avoid": "Calling the credential provider outside a client without an STS region, so that the web-identity call goes to us-east-1.",
+      "prefer": "new S3Client({ region }) with the default credential chain, or fromNodeProviderChain({ clientConfig: { region } }) from @aws-sdk/credential-providers.",
       "checklist": [
         "Confirm AWS_ROLE_ARN and AWS_WEB_IDENTITY_TOKEN_FILE are set in the pod",
-        "Supply roleAssumerWithWebIdentity with the STS region",
+        "Set the region on the client, or the STS region when you call the provider yourself",
         "Or use fromNodeProviderChain() as the credentials provider",
         "Verify the assumed role has the required s3 actions"
       ],
       "example": "import { S3Client, GetObjectCommand } from \"@aws-sdk/client-s3\";\nimport { fromNodeProviderChain } from \"@aws-sdk/credential-providers\";\n\nconst credentials = fromNodeProviderChain({\n  clientConfig: { region: \"eu-west-1\" }, // STS region for the web identity call\n});\n\nconst client = new S3Client({ region: \"eu-west-1\", credentials });\nconst out = await client.send(new GetObjectCommand({ Bucket: \"my-bucket\", Key: \"k.txt\" }));\nconsole.log(out.$metadata.httpStatusCode);",
       "exampleLang": "ts",
-      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/credential-provider-node/README.md#L30-L46"
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages-internal/credential-provider-web-identity/src/fromWebToken.ts#L157-L180"
     },
     {
       "id": "AWS-S3-BP-012",
@@ -907,12 +908,12 @@
       "appliesTo": "@aws-sdk/s3-request-presigner getSignedUrl options unhoistableHeaders, signableHeaders, hoistableHeaders",
       "severity": "should",
       "when": "The presigned PutObject must force a Content-Type, a checksum, an SSE header or any other header on the uploader's request.",
-      "guidance": "By default getSignedUrl can move headers out of the signature into query parameters, so a client could upload with a different Content-Type or algorithm than you signed for. The presigner README documents the three controls: headers starting with `x-amz-*` (for example an SSE or checksum header) must be listed in `unhoistableHeaders` so they stay in the signature and are required on the request; non-`x-amz-*` headers such as `content-type` are enforced by listing them in `signableHeaders`; and `hoistableHeaders` overrides the default that refuses to hoist `x-amz-*` names. Use these together with the same header values in the Command input (for example ServerSideEncryption + SSEKMSKeyId, or ChecksumSHA256).",
+      "guidance": "By default getSignedUrl moves `x-amz-*` headers out of the signed headers into query parameters and leaves `content-type` unsigned, so a client could upload with a different Content-Type than you signed for. Only the `x-amz-server-side-encryption*` headers stay signed by default. Three options control this: other `x-amz-*` headers (for example a checksum header) must be listed in `unhoistableHeaders` so they stay in the signature and are required on the request; non-`x-amz-*` headers such as `content-type` are enforced by listing them in `signableHeaders`; and `hoistableHeaders` moves the server-side-encryption headers into the query as well. Use these together with the same header values in the Command input (for example ServerSideEncryption + SSEKMSKeyId, or ChecksumSHA256).",
       "avoid": "Signing a PutObject with ContentType in the input but no signableHeaders, then trusting the uploader to send the same type.",
       "prefer": "unhoistableHeaders: new Set([\"x-amz-server-side-encryption\"]) and signableHeaders: new Set([\"content-type\"]) alongside the same values on the command.",
       "checklist": [
         "List every header the upload must be forced to send",
-        "Put x-amz-* headers in unhoistableHeaders",
+        "Put x-amz-* headers other than x-amz-server-side-encryption* in unhoistableHeaders",
         "Put content-type and other standard headers in signableHeaders",
         "Mirror the same values in the Command input",
         "Test that an upload with a different header is rejected"
@@ -921,7 +922,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L56-L98",
       "sources": [
-        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/README.md#L102-L123"
+        "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/packages/s3-request-presigner/src/presigner.ts#L73-L96"
       ]
     },
     {

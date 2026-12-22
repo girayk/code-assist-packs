@@ -12,7 +12,7 @@
 
 | File | What it gives you |
 | --- | --- |
-| `pack.json` | 1 manifest declaration + 27 selectors = **28 rules** (13 blocking, 15 advisory) and **34 best practices** across 7 topics |
+| `pack.json` | 1 manifest declaration + 27 selectors = **28 rules** (12 blocking, 16 advisory) and **34 best practices** across 7 topics |
 | `docs/evidence.md` | one row per rule id: status (Block / Document), why it is safe, source + test permalinks |
 | `docs/sdk-contracts.md` | 60-row engine-independent inventory of the v17 API contracts (including the ones deliberately left advisory or unencoded) |
 
@@ -23,7 +23,7 @@ rules that ship without `advisory: true`.
 
 | ID | kind | blocking | contract |
 | --- | --- | --- | --- |
-| GRAPHQL-001 | manifest (`engines.node`) | yes | Consumer `engines.node` must intersect `^22.0.0 \|\| ^24.0.0 \|\| >=26.0.0` |
+| GRAPHQL-001 | manifest (`engines.node`) | no | Consumer `engines.node` must intersect `^22.0.0 \|\| ^24.0.0 \|\| >=26.0.0` |
 | GRAPHQL-002 | import | yes | `graphql/subscription` (and `/index`) no longer resolves |
 | GRAPHQL-003 | import | yes | `graphql/utilities/findBreakingChanges` moved to `utilities/findSchemaChanges` |
 | GRAPHQL-004 | import | yes | `graphql/utilities/assertValidName` file removed |
@@ -72,14 +72,14 @@ links (graphql.org learn pages, pinned repo docs and pinned `src/` permalinks).
 
 ## How the rules are classified
 
-* **Blocking** (13) — only the three cases the authoring policy allows:
-  1. the `manifest.declarations` `engines.node` rule (GRAPHQL-001);
-  2. `prohibit` rules for symbols and subpaths verified absent in the pinned tree
+* **Blocking** (12) — only two cases:
+  1. `prohibit` rules for symbols and subpaths verified absent in the pinned tree
      (GRAPHQL-002 … GRAPHQL-012) — the source is genuinely unresolvable in v17, so a hit can
      only be on dead v16 code;
-  3. a runtime `throw` with a matching upstream rejection test (GRAPHQL-013, whose `test`
+  2. a runtime `throw` with a matching upstream rejection test (GRAPHQL-013, whose `test`
      permalink asserts the exact same message for the exact same argument shape).
-* **Advisory** (15) — everything whose violation is a documented-type or deprecation contract
+* **Advisory** (16) — the `manifest.declarations` `engines.node` rule (GRAPHQL-001), which only
+  compares declared ranges, and everything whose violation is a documented-type or deprecation contract
   rather than a proven throw: option-object shapes, deprecations slated for v18, and missing
   object keys that only fail inside a later library call. They are still deterministic; the
   engine reports `unknown` (never a violation) when an argument cannot be resolved statically.

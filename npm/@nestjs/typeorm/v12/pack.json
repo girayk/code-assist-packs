@@ -214,6 +214,7 @@
           "range": ">=20.19.0",
           "rule": {
             "id": "NEST-TYPEORM-004",
+            "advisory": true,
             "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/package.json#L30-L32",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @nestjs/typeorm 12.",
             "fix": "Allow Node.js 20.19.0 or later in engines.node, or select a compatible @nestjs/typeorm release."

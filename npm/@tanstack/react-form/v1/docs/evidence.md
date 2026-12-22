@@ -70,4 +70,4 @@ The [pack selectors](../pack.json) use the named public imports. Each row gives 
 
 ## Post-audit adjustment
 
-- Demoted `TQ-FORM-008` (`makePathArray`) to `advisory: true` because `packages/form-core/tests/utils.spec.ts#L309` tests `makePathArray("")` as valid, while the `nonEmptyString` test rejects empty strings.
+- `TQ-FORM-008` (`makePathArray`) accepts any string, because `packages/form-core/tests/utils.spec.ts#L309` tests `makePathArray("")` as valid. Every other non-array value throws, so the rule blocks.

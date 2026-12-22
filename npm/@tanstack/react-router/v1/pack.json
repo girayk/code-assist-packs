@@ -685,9 +685,9 @@
       "appliesTo": "src/routes/** file trees",
       "severity": "must",
       "when": "Creating or renaming route files",
-      "guidance": "The generator only understands a fixed token set: __root.tsx is the root route in the routes directory, '.' nests, '$' declares a path param, a '_' prefix makes a pathless layout, a '_' suffix opts out of nesting, a '-' prefix excludes the file from the route tree, (folder) is a route group without a URL segment, [x] escapes special characters and index matches the parent path exactly. Renaming a file changes the generated route id and therefore every Link and Route.fullPath that referenced it.",
+      "guidance": "The generator gives meaning only to documented tokens: __root.tsx is the root route in the routes directory, '.' nests, '$' declares a path param, `{-$param}` an optional one, a '_' prefix makes a pathless layout, a '_' suffix opts out of nesting, a '-' prefix excludes the file from the route tree, (folder) is a route group without a URL segment, [x] escapes special characters, index matches the parent path exactly, and a .lazy.tsx suffix holds the lazy-loaded part of a route. The index and route tokens can be renamed with `indexToken` and `routeToken`. Renaming a file changes the generated route id and therefore every Link and Route.fullPath that referenced it.",
       "avoid": "Filenames with ad-hoc prefixes such as layout- or .old, or relying on a route id that is not produced by a token",
-      "prefer": "Only the documented tokens: __root, __, $param, _layout, (group), index and route.tsx",
+      "prefer": "Only the documented tokens: __root, $param, {-$param}, _layout, (group), index, route.tsx and .lazy.tsx",
       "checklist": [
         "Keep __root.tsx in the root of the routes directory",
         "Use '.' for flat nesting and directories for wide groups",
@@ -755,7 +755,7 @@
       "appliesTo": "Co-located route code (components, hooks, api helpers)",
       "severity": "should",
       "when": "Colocating non-route files next to route files",
-      "guidance": "Anything inside the routes directory that is not a route becomes one unless it follows an exclusion rule. Prefix helper files and folders with '-' so they are skipped by the generator, or keep them outside the routes directory. If the default layout does not fit, Virtual File Routes let you keep file-based code splitting while declaring the route tree explicitly in code.",
+      "guidance": "The generator reads every file in the routes directory that no exclusion rule covers: it skips a file that exports no Route with a warning, and it scaffolds an empty file as a new route. Prefix helper files and folders with '-' so they are skipped by the generator, or keep them outside the routes directory. If the default layout does not fit, Virtual File Routes let you keep file-based code splitting while declaring the route tree explicitly in code.",
       "avoid": "Components, fixtures or api modules placed in the routes directory without the '-' prefix",
       "prefer": "src/routes/-components/sidebar.tsx or src/components/sidebar.tsx",
       "checklist": [

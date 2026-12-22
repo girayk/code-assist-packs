@@ -32,12 +32,11 @@ inventory.
 
 ## Deterministic rules
 
-32 rules: **1 blocking** (the preserved `TLUE-007` manifest rule) and **31
-advisory** (`TLUE-001` to `TLUE-006`, `TLUE-008` to `TLUE-026`, and the six
-added rules `TLUE-027` to `TLUE-032`). Only the manifest rule may block: the
-blocking bar in use for this enrichment allows a non-advisory rule only for a
-manifest range, an official removed-symbol `prohibit`, or a runtime throw with a
-paired upstream rejection test. user-event 14 validates almost nothing by
+32 rules, all **advisory** (`TLUE-001` to `TLUE-026`, including the `TLUE-007`
+manifest rule, and the six added rules `TLUE-027` to `TLUE-032`). No rule
+blocks: the blocking bar allows a non-advisory rule only for an official
+removed-symbol `prohibit` or a runtime throw with a paired upstream rejection
+test, and a declared version range is neither. user-event 14 validates almost nothing by
 argument shape - its throws depend on element tag/type/state, prior interaction
 state or string parsing - and the v13 options it ignores are inert rather than
 throwing, so every new rule is advisory.
@@ -50,7 +49,7 @@ throwing, so every new rule is advisory.
 | TLUE-004 | call argumentContract | advisory | `userEvent.pointer()` requires pointer input as argument 0. |
 | TLUE-005 | call argumentContract | advisory | `userEvent.upload()` requires a file or file array as argument 1. |
 | TLUE-006 | call argumentContract | advisory | `userEvent.selectOptions()`/`deselectOptions()` require the option value or element as argument 1. |
-| TLUE-007 | manifest `engines.node` | **blocking** | Consumer Node.js engine range must overlap the published `engines.node` range `>=12`. |
+| TLUE-007 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=12`. |
 | TLUE-008 | call requireAwait | advisory | Direct element APIs (`click`, `dblClick`, `tripleClick`, `hover`, `unhover`, `clear`, `upload`, `selectOptions`, `deselectOptions`) return a Promise. |
 | TLUE-009 | call requireAwait | advisory | Direct text, pointer, tab and clipboard APIs (`type`, `keyboard`, `pointer`, `tab`, `copy`, `cut`, `paste`) return a Promise. |
 | TLUE-010 | instance requireAwait | advisory | All 16 APIs of a `setup()` instance return a Promise. |
@@ -144,7 +143,7 @@ entry.
   declaration and 25 selectors, the six appended selectors, and the 15 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only one rule is blocking,
+- `docs/evidence.md` - per-rule evidence ledger, why no rule is blocking,
   manual verification notes, engine gaps / deliberate omissions and
   best-practice coverage.
 - `docs/sdk-contracts.md` - 45 numbered contracts (throws, API shapes, type

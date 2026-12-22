@@ -894,6 +894,7 @@
           "range": ">=18",
           "rule": {
             "id": "EXPRESS-002",
+            "advisory": true,
             "source": "https://github.com/expressjs/express/blob/cf6722bf89a86905281d9160b6482e08166b5ef0/package.json#L82-L84",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by Express.",
             "fix": "Use Node.js 18 or newer, or select an Express release compatible with your runtime."

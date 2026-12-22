@@ -14,11 +14,11 @@ source blob. See [evidence.md](evidence.md) for the rule ledger, the synthetic
 smoke cases and Engine Gaps, and [sdk-contracts.md](sdk-contracts.md) for the
 full contract inventory.
 
-## Deterministic rules (15: 15 blocking, 0 advisory)
+## Deterministic rules (15: 14 blocking, 1 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| BULLMQ-001 | manifest `engines.node` | yes | Consumer Node engine range must overlap `>=14.18.0` (`package.json#L22-L24`). |
+| BULLMQ-001 | manifest `engines.node` | no | Consumer Node engine range must overlap `>=14.18.0` (`package.json#L22-L24`). |
 | BULLMQ-002 | `new Queue(name)` arg 0 | yes | Queue name must be non-empty; an empty/missing name throws `Queue name must be provided` (`queue-base.ts#L90-L92`). |
 | BULLMQ-003 | `new Worker(name, ...)` arg 0 | yes | Worker name must be non-empty (same `QueueBase` throw) — and must match the producer's queue name. |
 | BULLMQ-004 | `new QueueEvents(name)` arg 0 | yes | QueueEvents name must be non-empty (same `QueueBase` throw). |

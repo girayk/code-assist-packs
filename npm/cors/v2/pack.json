@@ -93,6 +93,7 @@
           "range": ">=0.10",
           "rule": {
             "id": "CORS-001",
+            "advisory": true,
             "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/package.json#L34-L36",
             "requirement": "The consumer Node.js engine declaration must overlap the range cors 2.8.6 supports (engines.node \">= 0.10\").",
             "fix": "Declare a Node.js version in engines.node that intersects \">= 0.10\", or drop the engines declaration if the runtime is not constrained."

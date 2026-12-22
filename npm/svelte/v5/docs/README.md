@@ -11,11 +11,11 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (8: 3 blocking, 5 advisory)
+## Deterministic rules (8: 2 blocking, 6 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| SVELTE-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=18`. |
+| SVELTE-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=18`. |
 | SVELTE-002 | call `walk` from `svelte/compiler` | yes | `walk` was removed from `svelte/compiler` in v5; the stub always throws. |
 | SVELTE-003 | call `createEventDispatcher` from `svelte` | no | Deprecated in v5; components should accept callback props. |
 | SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; only meaningful in legacy mode. |

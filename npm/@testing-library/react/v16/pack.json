@@ -27,7 +27,7 @@
           "id": "TLR-001",
           "advisory": true,
           "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251",
-          "requirement": "render() requires the React element or component to mount as its first argument.",
+          "requirement": "render() mounts its first argument; without it, or with null, there is no UI to query except what a wrapper option renders.",
           "fix": "Pass the UI to render, for example render(<App />)."
         }
       }
@@ -354,6 +354,7 @@
           "range": ">=18",
           "rule": {
             "id": "TLR-004",
+            "advisory": true,
             "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @testing-library/react.",
             "fix": "Allow Node.js 18 or later, or select a @testing-library/react release that supports the current runtime."
@@ -379,7 +380,7 @@
         "Read elements with screen.getBy*, screen.queryBy* or await screen.findBy*.",
         "With a custom baseElement, use the queries returned by render() or within(baseElement)."
       ],
-      "example": "import {render, screen} from '@testing-library/react'\n\ntest('disables submit while saving', () => {\n  render(<Form />)\n  expect(screen.getByRole('button', {name: 'Save'})).toBeDisabled()\n})\n\n// custom baseElement: screen is bound to document.body, so use the returned queries\nconst table = document.createElement('table')\ndocument.body.appendChild(table)\nconst view = render(<TableBody />, {container: table, baseElement: table})\nexpect(view.getByRole('row')).toHaveLength(3)",
+      "example": "import {render, screen} from '@testing-library/react'\n\ntest('disables submit while saving', () => {\n  render(<Form />)\n  expect(screen.getByRole('button', {name: 'Save'})).toBeDisabled()\n})\n\n// custom baseElement: screen is bound to document.body, so use the returned queries\nconst table = document.createElement('table')\ndocument.body.appendChild(table)\nconst view = render(<TableBody />, {container: table, baseElement: table})\nexpect(view.getAllByRole('row')).toHaveLength(3)",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
       "sources": [

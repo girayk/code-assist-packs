@@ -44,6 +44,7 @@
           "range": ">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0",
           "rule": {
             "id": "SENTRY-NODE-001",
+            "advisory": true,
             "source": "https://github.com/getsentry/sentry-javascript/blob/5de8a7284fa68d83585022218b1a2d69db575441/packages/node/package.json#L9-L11",
             "requirement": "@sentry/node 11.28.0 declares engines.node \">=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0\". Node.js 18 is no longer supported, Node 22 needs 22.12+ and Node 23 needs 23.2+. The consumer package.json engines.node range must overlap a supported version.",
             "fix": "Set package.json engines.node to a supported range such as \">=22.12.0\", and run the same supported Node.js version in Dockerfiles, CI images, .nvmrc and serverless runtime settings."

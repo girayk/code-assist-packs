@@ -1,6 +1,6 @@
 # cookie-parser
 
-The [pack](../pack.json) pins [the npm release](https://registry.npmjs.org/cookie-parser/1.4.7) at [the upstream commit](https://github.com/expressjs/cookie-parser/commit/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78). It enforces a Node.js range that overlaps `engines.node: ">= 0.8.0"`, checks the required arguments of the exported `JSONCookies()`, `signedCookies()` and `signedCookie()` helpers, and adds nine inline best practices for signed cookies, secret rotation and middleware order.
+The [pack](../pack.json) pins [the npm release](https://registry.npmjs.org/cookie-parser/1.4.7) at [the upstream commit](https://github.com/expressjs/cookie-parser/commit/5d61e1e2f3f18efe8f94e5fad2886b48864d6c78). It checks for a Node.js range that overlaps `engines.node: ">= 0.8.0"`, checks the required arguments of the exported `JSONCookies()`, `signedCookies()` and `signedCookie()` helpers, and adds nine inline best practices for signed cookies, secret rotation and middleware order.
 
 The middleware factory itself accepts an optional secret and an optional options object, so no required argument is declared for `cookieParser()`.
 
@@ -12,11 +12,11 @@ The [release evidence and synthetic examples](evidence.md) record the upstream l
 | --- | --- | --- | --- |
 | COOKIE-PARSER-001 | `argumentContract` (present) | no | `JSONCookies()` enumerates the keys of its first argument, which throws for a missing object. |
 | COOKIE-PARSER-002 | `argumentContract` (present) | no | `signedCookies()` enumerates the keys of its first argument, which throws for a missing object. |
-| COOKIE-PARSER-003 | manifest `engines.node` | yes | Consumer Node range must overlap `>=0.8.0`. |
+| COOKIE-PARSER-003 | manifest `engines.node` | no | Consumer Node range must overlap `>=0.8.0`. |
 | COOKIE-PARSER-004 | `argumentContract` (present) | no | `signedCookie(str, secret)` reports every signed cookie as invalid when the secret argument is missing. |
-| COOKIE-PARSER-005 | `argumentContract` (present) | no | `signedCookies(cookies, secret)` returns an empty object when the secret argument is missing. |
+| COOKIE-PARSER-005 | `argumentContract` (present) | no | `signedCookies(cookies, secret)` returns `false` for every signed cookie and deletes it from the input when the secret argument is missing. |
 
-Only `COOKIE-PARSER-003` is blocking: the runtime never rejects a call that the upstream tests do not also reject. `COOKIE-PARSER-001`, `COOKIE-PARSER-002`, `COOKIE-PARSER-004` and `COOKIE-PARSER-005` stay `advisory: true` because the upstream suite only ever calls those helpers with their full argument list.
+No rule is blocking. `COOKIE-PARSER-003` only compares declared version ranges. `COOKIE-PARSER-001`, `COOKIE-PARSER-002`, `COOKIE-PARSER-004` and `COOKIE-PARSER-005` stay `advisory: true` because the upstream suite only ever calls those helpers with their full argument list.
 
 ## Best practices
 

@@ -195,6 +195,7 @@
           "range": ">=10.16.0",
           "rule": {
             "id": "MULTER-001",
+            "advisory": true,
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/package.json#L43-L45",
             "requirement": "The consumer Node.js engine declaration must overlap the range multer 2.5.0 supports (engines.node \">= 10.16.0\").",
             "fix": "Declare Node.js 10.16.0 or newer in engines.node, or select a multer release that supports the runtime."

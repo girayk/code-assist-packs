@@ -196,7 +196,7 @@
           "kind": "anyOf",
           "tests": [
             {
-              "kind": "nonEmptyString"
+              "kind": "string"
             },
             {
               "kind": "array"
@@ -208,8 +208,7 @@
           "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/utils.ts#L155-L162",
           "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/tests/utils.spec.ts#L297-L301",
           "requirement": "makePathArray() takes a string field path or an array of path segments; any other argument throws \"Path must be a string.\"",
-          "fix": "Pass a string path such as \"people[0].name\", or an array of segments. Never pass null, a number or a plain object.",
-          "advisory": true
+          "fix": "Pass a string path such as \"people[0].name\", or an array of segments. Never pass null, a number or a plain object."
         }
       }
     },
@@ -826,12 +825,12 @@
       "appliesTo": "async validators that hit an API or database",
       "severity": "must",
       "when": "A validator key ending in Async performs network or database work on change or blur.",
-      "guidance": "Put async work in the `*Async` validator keys (`onChangeAsync`, `onBlurAsync`, `onSubmitAsync`, `onDynamicAsync`) and debounce it. `asyncDebounceMs` on the form options or on the field sets the default delay, and a per-validator override such as `onChangeAsyncDebounceMs: 1500` applies to that single event while other async validators keep the field default. Without a debounce, every keystroke fires a request. Keep the sync validator for cheap checks so the async one can be skipped when sync validation already failed, unless you set `asyncAlways: true`.",
+      "guidance": "Put async work in the `*Async` validator keys (`onChangeAsync`, `onBlurAsync`, `onSubmitAsync`, `onDynamicAsync`) and debounce it. `asyncDebounceMs` on a field sets the default delay for that field's validators; on the form options it applies only to the form's own async validators, because fields do not inherit it. In both places a per-validator override such as `onChangeAsyncDebounceMs: 1500` applies to that single event while other async validators keep the default. Without a debounce, every keystroke fires a request. Keep the sync validator for cheap checks so the async one can be skipped when sync validation already failed, unless you set `asyncAlways: true`.",
       "avoid": "onChangeAsync with no asyncDebounceMs - one request per keystroke.",
       "prefer": "asyncDebounceMs: 500 on the field plus optional onChangeAsyncDebounceMs overrides.",
       "checklist": [
         "Move network validation into *Async keys",
-        "Set asyncDebounceMs on the form or field",
+        "Set asyncDebounceMs on each field with async validators, and on the form only for form-level ones",
         "Override per event with onChangeAsyncDebounceMs / onBlurAsyncDebounceMs",
         "Leave asyncAlways off unless the request must run despite sync errors"
       ],

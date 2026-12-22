@@ -36,21 +36,21 @@ inventory (32 numbered rows).
 
 ## Deterministic rules
 
-7 rules: **2 blocking** (`REACT-I18NEXT-002` manifest and `REACT-I18NEXT-003`
-removed-subpath prohibit) and **5 advisory** (`REACT-I18NEXT-001`,
+7 rules: **1 blocking** (the `REACT-I18NEXT-003` removed-subpath prohibit) and
+**6 advisory** (`REACT-I18NEXT-001`, the `REACT-I18NEXT-002` manifest rule,
 `REACT-I18NEXT-004` to `REACT-I18NEXT-007`). `REACT-I18NEXT-001` (the preserved
 selector) and the manifest rule are byte-identical to git HEAD.
 `REACT-I18NEXT-003` is blocking because `react-i18next/icu.macro` is an official
 removal: 18.0.0 deleted the macro and its placeholder exports, the published
 `files` whitelist and `exports` map contain no entry for it, and no macro file
-exists in the tree, so the specifier cannot resolve. The five advisory rules
+exists in the tree, so the specifier cannot resolve. The five advisory selector rules
 catch options and props that are ignored or silently misinterpreted rather than
 throws, so a match is advice, not a proven runtime failure.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
 | REACT-I18NEXT-001 | jsx `checks` (`i18n` present) | advisory | Preserved. `I18nextProvider` is meant to receive the `i18n` instance it provides through context; without it the context value is `{ i18n: undefined }` and consumers warn `NO_I18NEXT_INSTANCE` instead of throwing. |
-| REACT-I18NEXT-002 | manifest `engines.node` | blocking | Preserved. Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
+| REACT-I18NEXT-002 | manifest `engines.node` | advisory | Preserved. Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
 | REACT-I18NEXT-003 | import `prohibit` | blocking | `react-i18next/icu.macro` was removed in 18.0.0 together with the placeholder exports `date`, `time`, `number`, `select`, `plural` and `selectOrdinal`; there is no `exports` entry and no file at that path, so the import cannot resolve (`ERR_PACKAGE_PATH_NOT_EXPORTED`). |
 | REACT-I18NEXT-004 | jsx `checks` `expect: absent` | advisory | `<Trans>` and `<TransWithoutContext>` ignore `shouldUnescape` since 18.0.0 (entities are always decoded) and log `DEPRECATED_OPTION` once per instance in development. |
 | REACT-I18NEXT-005 | call `checks` `expect: absent` (nested field) | advisory | `react.transDefaultProps.shouldUnescape` in `i18next.init()` options is the global form of the same removed switch: read on every `Trans` render, warned, no effect. |
@@ -129,7 +129,7 @@ The main guide keeps a one-line `ID: title` index per topic entry.
   selectors (`REACT-I18NEXT-003` to `REACT-I18NEXT-007`), and the 18 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why only two rules are
+- `docs/evidence.md` - per-rule evidence ledger, why only one rule is
   blocking, manual verification notes, engine gaps / deliberate omissions,
   best-practice coverage and the archived-documentation dedup finding.
 - `docs/sdk-contracts.md` - 32 numbered contracts (throws, API shapes, type

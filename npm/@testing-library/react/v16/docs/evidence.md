@@ -19,7 +19,7 @@ offline line printer.
 | `TLR-001` (advisory) | [pure.js L238-L251](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | none | Preserved. `render()` reads its first argument as the UI to mount and forwards it into the React root; no upstream test asserts an error for a missing element. |
 | `TLR-002` (advisory) | [pure.js L330-L331](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331) | none | Preserved. `renderHook()` calls its first argument as a callback inside its test component; nothing validates it. |
 | `TLR-003` (advisory) | [config.js L17-L24](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24) | none | Preserved. `configure()` calls its argument when it is a function and then destructures the result; no rejection test. |
-| `TLR-004` (manifest, blocking) | [package.json L8-L10](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10) | n/a (published manifest) | Preserved. `engines.node` is `>=18`; the check compares declared semver ranges. |
+| `TLR-004` (manifest, advisory) | [package.json L8-L10](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10) | n/a (published manifest) | Preserved. `engines.node` is `>=18`; the check compares declared semver ranges. |
 | `TLR-005` (blocking) | [pure.js L253-L257](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257) | [error-handlers.js L33-L50](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50) | Preserved. `if (onUncaughtError !== undefined) throw new Error('onUncaughtError is not supported. The \`render\` call will already throw on uncaught errors.')`; the test asserts the exact message and that the callback was called 0 times. |
 | `TLR-006` (blocking) | [pure.js L253-L257](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257), forwarding at [pure.js L330-L358](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L358) | [error-handlers.js L117-L134](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L117-L134) | Preserved. `renderHook()` destructures `initialProps` and forwards the rest to `render()`, so the same throw fires; the test asserts the same message. |
 | `TLR-007` (blocking, `react-dom >=19`) | [pure.js L258-L266](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L266) | [render.js L233-L239](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239) | Preserved. The guard is `legacyRoot && typeof ReactDOM.render !== 'function'`; the React-19 test asserts the message with `toThrowErrorMatchingInlineSnapshot`. |
@@ -32,13 +32,13 @@ offline line printer.
 | `TLR-014` (advisory) | [pure.js L238-L251](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | none | New. The options parameter destructures exactly ten keys; `expect: "allowedKeys"` flags any other statically present key on a literal object and leaves spreads and variables as `unknown`. |
 | `TLR-015` (advisory) | [pure.js L330-L341](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341) | none | New. `renderHook()` destructures `initialProps` and forwards the rest to `render()`, so the allowlist is the same ten keys plus `initialProps`. |
 
-### Why only four blocking rules
+### Why only three blocking rules
 
 The blocking bar allows a rule without `"advisory": true` only when it is (a)
-the manifest `engines.node` rule, (b) an official removed symbol `prohibit`, or
-(c) a runtime throw with a paired upstream rejection test permalink.
+an official removed symbol `prohibit`, or (b) a runtime throw with a paired
+upstream rejection test permalink.
 
-* `TLR-004` qualifies under (a).
+* `TLR-004` only compares declared version ranges, so it is advisory.
 * `TLR-005`, `TLR-006` and `TLR-007` are preserved blocking rules: each is a
   synchronous `throw` in `src/pure.js` with a paired upstream test asserting the
   exact message and argument condition. They are grandfathered byte-identically

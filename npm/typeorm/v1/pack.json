@@ -382,6 +382,7 @@
           "range": "^20.19.0 || ^22.13.0 || >=24.11.0",
           "rule": {
             "id": "TYPEORM-001",
+            "advisory": true,
             "source": "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/package.json#L199-L201",
             "requirement": "The declared Node.js range must overlap the range supported by this release of typeorm.",
             "fix": "Set engines.node to a range inside ^20.19.0 || ^22.13.0 || >=24.11.0, or select a typeorm release compatible with the runtime."

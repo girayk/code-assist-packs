@@ -17,11 +17,11 @@ permalink or an official Supabase docs page archived with the pack. See
 Engine Gaps, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (6: 5 blocking, 1 advisory)
+## Deterministic rules (6: 4 blocking, 2 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| SUPABASE-001 | manifest `engines.node` | yes | Consumer Node engine range must overlap `>=22.0.0` (`package.json#L174-L176`; the SDK also warns at import time on Node ≤ 20). |
+| SUPABASE-001 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=22.0.0` (`package.json#L174-L176`; the SDK also warns at import time on Node ≤ 20). |
 | SUPABASE-002 | `createClient()` arg 0 | yes | URL must be an `http://`/`https://` literal: empty throws `supabaseUrl is required.`, a non-http(s) scheme throws `Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.` |
 | SUPABASE-003 | `createClient()` arg 1 | yes | Key must be a non-empty string; a falsy key throws `supabaseKey is required.` |
 | SUPABASE-004 | `new SupabaseClient()` arg 0 | yes | Same URL validation as SUPABASE-002, reached through the constructor. |

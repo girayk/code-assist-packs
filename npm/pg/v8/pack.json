@@ -511,6 +511,7 @@
           "range": ">=16.0.0",
           "rule": {
             "id": "PG-003",
+            "advisory": true,
             "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/package.json#L72-L74",
             "requirement": "The declared Node.js range must overlap the range supported by this release of pg.",
             "fix": "Set engines.node to a range that allows Node.js 16.0.0 or newer, or select a pg release compatible with the runtime."

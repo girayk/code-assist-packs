@@ -158,7 +158,7 @@
             "id": "VITE-REACT-007",
             "advisory": true,
             "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146",
-            "requirement": "With `jsxRuntime: 'classic'` the config hook returns `{ oxc: { jsx: { runtime: 'classic', refresh } } }` and never forwards `importSource`; `jsxImportSource` is only read in the automatic branch, so the pair has no effect.",
+            "requirement": "With `jsxRuntime: 'classic'` the config hook returns `{ oxc: { jsx: { runtime: 'classic', refresh } } }` and never forwards `importSource`, so `jsxImportSource` does not change the JSX output; it still changes which `jsx-runtime` modules the plugin adds to `optimizeDeps.include`.",
             "fix": "Remove `jsxImportSource` when `jsxRuntime: 'classic'` is set (classic emits `React.createElement`), or remove `jsxRuntime: 'classic'` to keep the automatic runtime that imports from `jsxImportSource`."
           }
         }
@@ -175,6 +175,7 @@
           "range": "^20.19.0 || >=22.12.0",
           "rule": {
             "id": "VITE-REACT-001",
+            "advisory": true,
             "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @vitejs/plugin-react.",
             "fix": "Allow Node.js 20.19.x or later in the 20.x line, or Node.js 22.12.0 or newer, or select a @vitejs/plugin-react release that supports the current runtime."
@@ -241,12 +242,12 @@
       "appliesTo": "react({ include, exclude, refreshInclude, refreshExclude }) in vite.config",
       "severity": "should",
       "when": "Adding .mdx or other non-standard extensions, or excluding JSX/TSX files that never run in the browser.",
-      "guidance": "`include` defaults to `/\\.[tj]sx?$/` and `exclude` to `/\\/node_modules\\//`. `refreshInclude`/`refreshExclude` fall back to those two values, and every filter is passed through `makeIdFiltersToMatchWithQuery`, so a filter must match module ids with their query string (`/src/App.tsx?worker`); a `$`-anchored RegExp only works because the helper appends the query-tolerant form. When `compiler` is enabled, its transform filter is `{ include: makeIdFiltersToMatchWithQuery(include), exclude: makeIdFiltersToMatchWithQuery(exclude) }` as well, so widening `include` for `.mdx` also sends those files to the React Compiler. Keep `node_modules` in `exclude` unless a dependency ships untranspiled JSX on purpose.",
-      "avoid": "exclude: [] - drops the node_modules guard and makes every prebundled dependency a React transform candidate.",
+      "guidance": "`include` defaults to `/\\.[tj]sx?$/` and `exclude` to `/\\/node_modules\\//`. `refreshInclude`/`refreshExclude` fall back to those two values, and these filters are passed through `makeIdFiltersToMatchWithQuery`, so a filter must match module ids with their query string (`/src/App.tsx?worker`); a `$`-anchored RegExp only works because the helper appends the query-tolerant form. When `compiler` is enabled, its transform filter is `{ include: makeIdFiltersToMatchWithQuery(include), exclude: makeIdFiltersToMatchWithQuery(exclude) }` as well, so widening `include` for `.mdx` also sends those files to the React Compiler; `refreshInclude`/`refreshExclude` then go to `createFilter` as written, without the query-tolerant form and without that fallback. Keep `node_modules` in `exclude`: these options control only Fast Refresh and the compiler, and Vite itself compiles JSX in a dependency.",
+      "avoid": "exclude: [] - drops the node_modules guard and makes dependencies candidates for Fast Refresh and the React Compiler.",
       "prefer": "react({ exclude: [/\\/pdf\\//, /\\.solid\\.tsx$/, /\\/node_modules\\//] }) - keep the node_modules entry when narrowing.",
       "checklist": [
         "Add the new extension to include (for example /\\.(mdx|js|jsx|ts|tsx)$/) instead of replacing exclude.",
-        "Keep /\\/node_modules\\// in exclude unless a dependency needs transforming.",
+        "Keep /\\/node_modules\\// in exclude; Vite compiles JSX in dependencies without it.",
         "Use refreshInclude/refreshExclude only to drop Fast Refresh for files that never run in the browser.",
         "Remember that include also filters the React Compiler transform when compiler is enabled."
       ],
@@ -255,7 +256,7 @@
       "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L85-L96",
       "sources": [
         "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L21-L52",
-        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L378-L384"
+        "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L343-L384"
       ]
     },
     {
@@ -363,7 +364,7 @@
       "appliesTo": "The plugins array of vite.config when MDX or other syntax plugins are present",
       "severity": "should",
       "when": "Another plugin generates JSX (MDX) or relies on the final JSX transform, or when a plugin mutates NODE_ENV / server.hmr.",
-      "guidance": "The plugin registers six Vite plugins with fixed names and enforce levels: `vite:react-babel` (`enforce: 'pre'`), `vite:react:refresh-wrapper` (`apply: 'serve'`), `vite:react:config-post` (`enforce: 'post'`), `vite:react-refresh-fbm` (`enforce: 'pre'`), `vite:react-refresh` (`enforce: 'pre'`) and `@vitejs/plugin-react/preamble`; with `compiler` enabled a seventh, `vite:react-compiler` (`enforce: 'pre'`), is unshifted to the front. Because `react()` is one item in your array, put syntax producers before it: the README's MDX recipe uses `{ enforce: 'pre', ...mdx() }` followed by `react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ })`. The plugin reads `NODE_ENV` and `server.hmr` in its `config` hook; if those change afterwards it warns \"NODE_ENV (...) or server.hmr was changed by plugins after the react plugin read the config. This may cause unexpected behavior.\".",
+      "guidance": "The plugin registers six Vite plugins with fixed names and enforce levels: `vite:react-babel` (`enforce: 'pre'`), `vite:react:refresh-wrapper` (`apply: 'serve'`), `vite:react:config-post` (`enforce: 'post'`), `vite:react-refresh-fbm` (`enforce: 'pre'`), `vite:react-refresh` (`enforce: 'pre'`) and `vite:react-virtual-preamble`; with `compiler` enabled a seventh, `vite:react-compiler` (`enforce: 'pre'`), is unshifted to the front. Because `react()` is one item in your array, put syntax producers before it: the README's MDX recipe uses `{ enforce: 'pre', ...mdx() }` followed by `react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ })`. The plugin reads `NODE_ENV` and `server.hmr` in its `config` hook; if those change afterwards it warns \"NODE_ENV (...) or server.hmr was changed by plugins after the react plugin read the config. This may cause unexpected behavior.\".",
       "avoid": "react() before an MDX/Svelte-style plugin that emits JSX, or a later plugin flipping NODE_ENV or server.hmr.",
       "prefer": "plugins: [{ enforce: 'pre', ...mdx() }, react({ include: /\\.(mdx|js|jsx|ts|tsx)$/ })]",
       "checklist": [

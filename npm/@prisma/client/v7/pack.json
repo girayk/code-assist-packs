@@ -433,6 +433,7 @@
           "range": "^20.19 || ^22.12 || >=24.0",
           "rule": {
             "id": "PRISMA-006",
+            "advisory": true,
             "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/package.json#L118-L120",
             "requirement": "The declared Node.js range must overlap the range supported by this release of @prisma/client.",
             "fix": "Set engines.node to a range that allows Node.js 20.19.x, 22.12.x or 24 and newer, or select a Prisma release compatible with the runtime."

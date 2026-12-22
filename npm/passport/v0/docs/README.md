@@ -12,11 +12,11 @@ ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (6: 1 blocking, 5 advisory)
+## Deterministic rules (6: 0 blocking, 6 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| PASSPORT-001 | manifest `engines.node` | yes | Consumer Node.js range must overlap `>= 0.4.0`. |
+| PASSPORT-001 | manifest `engines.node` | no | Consumer Node.js range must overlap `>= 0.4.0`. |
 | PASSPORT-002 | call `passport.authenticate` / `passport.authorize` argument 0 | no | `authenticate()`/`authorize()` need a strategy name/instance first argument. |
 | PASSPORT-003 | call `passport.use` argument 0 | no | `passport.use()` with no argument throws `TypeError` reading `name` of undefined. |
 | PASSPORT-004 | call `passport.authenticate` options `session`/`keepSessionInfo`/`failWithError`/`authInfo` | no | These options are truthiness-checked, so non-boolean literals silently flip behaviour. |

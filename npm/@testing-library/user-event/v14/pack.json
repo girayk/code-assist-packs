@@ -193,7 +193,7 @@
         "advisory": true,
         "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L98",
         "requirement": "Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.",
-        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+        "fix": "Await or return the call, or chain .then/.catch that handles a rejection. void or an assignment that is never awaited leaves the rejection unhandled."
       }
     },
     {
@@ -228,7 +228,7 @@
         "advisory": true,
         "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L43-L104",
         "requirement": "Direct user-event APIs return a Promise, so an unawaited statement drops the interaction result and any rejection.",
-        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+        "fix": "Await or return the call, or chain .then/.catch that handles a rejection. void or an assignment that is never awaited leaves the rejection unhandled."
       }
     },
     {
@@ -259,7 +259,7 @@
         "advisory": true,
         "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/api.ts#L7-L24",
         "requirement": "Every API returned by userEvent.setup() returns a Promise, so an unawaited statement drops the interaction result and any rejection.",
-        "fix": "Await the call, or handle it with void, return, an assignment, or .then/.catch."
+        "fix": "Await or return the call, or chain .then/.catch that handles a rejection. void or an assignment that is never awaited leaves the rejection unhandled."
       }
     },
     {
@@ -785,6 +785,7 @@
           "range": ">=12",
           "rule": {
             "id": "TLUE-007",
+            "advisory": true,
             "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/package.json#L13-L16",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by @testing-library/user-event.",
             "fix": "Allow Node.js 12 or later, or select a @testing-library/user-event release that supports the current runtime."
@@ -849,20 +850,20 @@
       "appliesTo": "Migration from v13 and simple tests that call userEvent.click(...) on the default export",
       "severity": "should",
       "when": "Deciding between `const user = userEvent.setup()` and the direct `userEvent.*` functions.",
-      "guidance": "The direct functions exist to ease the transition from v13 and for one-line tests; the docs recommend the instance methods. Every direct call runs `setupDirect()`, which builds a fresh config (`createConfig(options, defaultOptionsDirect, node)`) and a new `System()` per call, so nothing carries over: `userEvent.keyboard('[ShiftLeft>]')` followed by `userEvent.click(button)` clicks without `shiftKey`, and the pointer position is forgotten. Defaults also differ: `writeToClipboard` is `false` in `defaultOptionsDirect` and `true` in `defaultOptionsSetup`, i.e. a `setup()` instance writes copy/cut data to the clipboard stub while direct `userEvent.copy()` does not. Finally, the direct `clear()` and `tab()` ignore an options argument entirely (`setupDirect()` is called with no options).",
+      "guidance": "The direct functions exist to ease the transition from v13 and for one-line tests; the docs recommend the instance methods. Every direct call runs `setupDirect()`, which builds a fresh config (`createConfig(options, defaultOptionsDirect, node)`) and a new `System()` per call, so nothing carries over: `userEvent.keyboard('[ShiftLeft>]')` followed by `userEvent.click(button)` clicks without `shiftKey`, and the pointer position is forgotten. Defaults also differ: `writeToClipboard` is `false` in `defaultOptionsDirect` and `true` in `defaultOptionsSetup`, i.e. a `setup()` instance writes copy/cut data to the clipboard stub while direct `userEvent.copy()` does not. Finally, the direct `clear()` takes no options and the direct `tab()` uses only `shift`: config options such as `document` are ignored (`setupDirect()` is called with no options).",
       "avoid": "Chaining independent direct calls such as `userEvent.keyboard('[ShiftLeft>]')` then `userEvent.click(el)`, or expecting `userEvent.copy()` to populate the clipboard stub by default.",
       "prefer": "`const user = userEvent.setup()` once per test, then `await user.keyboard('[ShiftLeft>]')` and `await user.click(el)` on that instance.",
       "checklist": [
         "A session with more than one interaction uses a `userEvent.setup()` instance.",
         "Modifier keys, pointer position and click count come from the same instance across calls.",
         "Clipboard assertions expect `writeToClipboard: true` only on setup() instances (or set it explicitly).",
-        "Direct `userEvent.clear`/`userEvent.tab` calls do not rely on an options argument."
+        "Direct `userEvent.clear`/`userEvent.tab` calls do not rely on config options."
       ],
       "example": "import userEvent from '@testing-library/user-event'\n\ntest('shift-click with one instance', async () => {\n  const user = userEvent.setup()\n  await user.keyboard('[ShiftLeft>]') // Shift stays pressed on this instance\n  await user.click(checkboxes[0]) // clicked with shiftKey: true\n  await user.keyboard('[/ShiftLeft]')\n})\n\n// Direct API: each call builds its own System, so Shift is NOT held.\ntest('direct calls do not share state', async () => {\n  await userEvent.keyboard('[ShiftLeft>]')\n  await userEvent.click(checkboxes[0]) // shiftKey: false\n})",
       "exampleLang": "ts",
       "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L96-L117",
       "sources": [
-        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L17",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L11-L104",
         "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L23-L44",
         "https://testing-library.com/docs/user-event/setup"
       ]
@@ -944,16 +945,16 @@
       "appliesTo": "Tests that click or hover elements styled with pointer-events, or that hit the pointer-events error",
       "severity": "avoid",
       "when": "A pointer interaction throws because an element has or inherits `pointer-events: none`, or the check is too slow on deep trees.",
-      "guidance": "Before a pointer interaction the library walks the element and its ancestors calling `getComputedStyle(el).pointerEvents`, and throws when the nearest declaration is `none`. The `pointerEventsCheck` option is a bit flag over `PointerEventsCheckLevel`: `EachTarget = 1`, `EachApiCall = 2` (default), `EachTrigger = 4`, `Never = 0`; levels are combined with `|`. `EachApiCall` caches one check per API call, `EachTrigger` re-checks every event burst, `Never` skips the walk. `selectOptions`/`deselectOptions` also dispatch pointer events and branch on the setting (they treat `pointerEventsCheck === 0` as \"fire pointer events anyway\"). Lower the level for performance or when the CSS is deliberate, but do not blanket-disable it to silence a failure: a `pointer-events: none` overlay in the test DOM means a real user could not reach the element either.",
-      "avoid": "`userEvent.setup({pointerEventsCheck: PointerEventsCheckLevel.Never})` as a suite-wide default to make pointer tests pass, or turning it off to hide an overlapping overlay modal.",
-      "prefer": "Keep the default `EachApiCall`, fix the CSS or the overlay in the test, and use `Never` only where the disabled pointer events are the behaviour under test.",
+      "guidance": "Before a pointer interaction the library walks the element and its ancestors calling `getComputedStyle(el).pointerEvents`, and throws when the nearest declaration is `none`. The `pointerEventsCheck` option is a bit flag over `PointerEventsCheckLevel`: `EachTarget = 1`, `EachApiCall = 2` (default), `EachTrigger = 4`, `Never = 0`; levels are combined with `|`. `EachApiCall` caches one check per API call, `EachTrigger` re-checks every event burst, `Never` skips the walk but still reports a failure that an earlier check cached on the element. `selectOptions`/`deselectOptions` also dispatch pointer events and branch on the setting (they treat `pointerEventsCheck === 0` as \"fire pointer events anyway\"). Lower the level for performance or when the CSS is deliberate, but do not blanket-disable it to silence a failure: `pointer-events: none` on the element or an ancestor means a real user could not click it either. The check does not see another element that covers the target.",
+      "avoid": "`userEvent.setup({pointerEventsCheck: PointerEventsCheckLevel.Never})` as a suite-wide default to make pointer tests pass, or turning it off to hide a `pointer-events: none` ancestor.",
+      "prefer": "Keep the default `EachApiCall`, fix the CSS in the test, and use `Never` only where the disabled pointer events are the behaviour under test.",
       "checklist": [
         "The suite does not set `pointerEventsCheck: Never` globally without a documented reason.",
-        "A pointer-events failure was first checked for an overlay or `pointer-events: none` ancestor in the test DOM.",
+        "A pointer-events failure was first checked for `pointer-events: none` on the element or an ancestor in the test DOM.",
         "Levels are combined with `|` when more than one is needed.",
         "Performance tuning uses the lowest level that still catches the intended bug (EachTarget before Never)."
       ],
-      "example": "import userEvent, {PointerEventsCheckLevel} from '@testing-library/user-event'\n\n// Default: a pointer-events: none ancestor fails the click with an explanation.\nconst strict = userEvent.setup()\nawait expect(strict.click(buttonUnderOverlay)).rejects.toThrow(/pointer-events/)\n\n// Scoped opt-out when the disabled state is the thing under test.\nconst relaxed = userEvent.setup({\n  pointerEventsCheck: PointerEventsCheckLevel.Never,\n})\nawait relaxed.click(buttonUnderOverlay)\n\n// Combine levels (each target once per API call).\nconst combined = userEvent.setup({\n  pointerEventsCheck:\n    PointerEventsCheckLevel.EachTarget | PointerEventsCheckLevel.EachApiCall,\n})",
+      "example": "import userEvent, {PointerEventsCheckLevel} from '@testing-library/user-event'\n\ntest('a pointer-events: none element cannot be clicked', async () => {\n  // Default: the click fails with an explanation.\n  const strict = userEvent.setup()\n  await expect(strict.click(blockedButton)).rejects.toThrow(/pointer-events/)\n})\n\ntest('click handler of a blocked element', async () => {\n  // Scoped opt-out. Use a freshly rendered element: the result of an earlier\n  // check is cached on the element, and Never reuses it.\n  const relaxed = userEvent.setup({\n    pointerEventsCheck: PointerEventsCheckLevel.Never,\n  })\n  await relaxed.click(freshBlockedButton)\n})\n\n// Combine levels (each target once per API call).\nconst combined = userEvent.setup({\n  pointerEventsCheck:\n    PointerEventsCheckLevel.EachTarget | PointerEventsCheckLevel.EachApiCall,\n})",
       "exampleLang": "ts",
       "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L4-L16",
       "sources": [
@@ -1143,7 +1144,7 @@
       "appliesTo": "Tests that render or interact inside iframes, secondary documents, or components mounted outside the global document",
       "severity": "should",
       "when": "The element under test lives in a document other than `globalThis.document` and the interaction goes through a `setup()` instance.",
-      "guidance": "`createConfig()` resolves the document as `options.document ?? (node && getDocumentFromNode(node)) ?? defaults.document`. The direct APIs pass the element as `node`, so `userEvent.click(iframeElement)` automatically uses that element's `ownerDocument`. `userEvent.setup()` has no node: it falls back to `document: globalThis.document` unless you pass `document` explicitly. Everything an instance does follows that document - `prepareDocument`, `patchFocus`, the clipboard stub on `config.document.defaultView`, `copy`/`cut`/`paste` targeting `doc.activeElement ?? doc.body`, and `tab()` focus order resolved from the active element's document. A React portal rendered into the *same* document needs nothing; a different document (iframe, opened window) needs the option, and the elements you pass must belong to it.",
+      "guidance": "`createConfig()` resolves the document as `options.document ?? (node && getDocumentFromNode(node)) ?? defaults.document`. Of the direct APIs only `click()` and `type()` pass the element as `node`, so `userEvent.click(iframeElement)` automatically uses that element's `ownerDocument`; the others use the global document unless you pass `document`. `userEvent.setup()` has no node: it falls back to `document: globalThis.document` unless you pass `document` explicitly. Everything an instance does follows that document - `prepareDocument`, `patchFocus`, the clipboard stub on `config.document.defaultView`, `copy`/`cut`/`paste` targeting `doc.activeElement ?? doc.body`, and `tab()` focus order resolved from the active element's document. A React portal rendered into the *same* document needs nothing; a different document (iframe, opened window) needs the option, and the elements you pass must belong to it.",
       "avoid": "`const user = userEvent.setup()` plus `await user.type(iframeDoc.querySelector('input'), 'x')`, or passing elements from two documents to one instance.",
       "prefer": "`const user = userEvent.setup({document: iframe.contentDocument})` and elements queried from that same document.",
       "checklist": [
@@ -1156,7 +1157,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L176-L184",
       "sources": [
-        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/options.ts#L50-L58",
+        "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/directApi.ts#L15-L98",
         "https://github.com/testing-library/user-event/blob/166517a3d457b9e5a2a348aaf258e7f290fd4c8b/src/setup/setup.ts#L66-L78",
         "https://testing-library.com/docs/user-event/options"
       ]

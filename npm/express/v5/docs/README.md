@@ -12,12 +12,12 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (22: 14 blocking, 8 advisory)
+## Deterministic rules (22: 13 blocking, 9 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | EXPRESS-001 | `express.static()` arg 0 | yes | Root path is required (passed to `serve-static`). |
-| EXPRESS-002 | manifest `engines.node` | yes | Consumer Node range must overlap `>= 18`. |
+| EXPRESS-002 | manifest `engines.node` | no | Consumer Node range must overlap `>= 18`. |
 | EXPRESS-003 | instance `app.del` | no | `app.del()` was removed in Express 5; use `app.delete()`. |
 | EXPRESS-004 | instance `app.engine(ext, cb)` arg 1 | yes | Engine callback must be a function. |
 | EXPRESS-005 | instance `app.use()` arg 0 | no | A missing/nullish first argument leaves no middleware. |

@@ -5,8 +5,8 @@ repo `nestjs/swagger`). Everything in this pack is derived from the pinned check
 archived official documentation; every citation is a pinned `blob/<sha>/...#Lx-Ly` permalink or an
 archived docs URL.
 
-- Rules: **6** unique ids, prefix `NEST-OAS-` — **3 blocking** (NEST-OAS-001, NEST-OAS-002,
-  NEST-OAS-003), **3 advisory** (NEST-OAS-004, NEST-OAS-005, NEST-OAS-006).
+- Rules: **6** unique ids, prefix `NEST-OAS-` — **2 blocking** (NEST-OAS-001, NEST-OAS-002),
+  **4 advisory** (NEST-OAS-003, NEST-OAS-004, NEST-OAS-005, NEST-OAS-006).
 - Manifest declaration: `engines.node` compatibility, range `^20.19.0 || >=22.12.0`.
 - Best practices: **22** entries, prefix `NEST-OAS-BP-`, across the 4 required topics.
 - Engine-independent contract inventory: **60** numbered rows in [`sdk-contracts.md`](sdk-contracts.md).
@@ -18,7 +18,7 @@ archived docs URL.
 | --- | --- | --- | --- |
 | NEST-OAS-001 | `argumentContract` prefix `x-` on `@ApiExtension` argument 0 | yes | `@ApiExtension(key, value)` throws unless the extension key starts with lowercase `x-`. |
 | NEST-OAS-002 | `argumentContract` prefix `x-` on `DocumentBuilder#addExtension` argument 0 | yes | `DocumentBuilder.addExtension(key, value, location)` throws unless the extension key starts with lowercase `x-`. |
-| NEST-OAS-003 | manifest `engines` / `node` compatibility range | yes | The consumer `engines.node` range must intersect `^20.19.0 \|\| >=22.12.0`, the range this release declares. |
+| NEST-OAS-003 | manifest `engines` / `node` compatibility range | no | The consumer `engines.node` range must intersect `^20.19.0 \|\| >=22.12.0`, the range this release declares. |
 | NEST-OAS-004 | `argumentContract` `oneOf` on `DocumentBuilder#addExtension` argument 2 | no | The third argument is `ExtensionLocation = 'root' \| 'info'` (default `'root'`); any other value misplaces the extension or throws. |
 | NEST-OAS-005 | `argumentContract` `array` on `DocumentBuilder#addSecurityRequirements` argument 1 | no | Scope names must be an array of strings (`SecurityRequirementObject = Record<string, string[]>`); a bare string breaks the document. |
 | NEST-OAS-006 | `checks` `function` on `SwaggerModule.setup` argument 3, field `patchDocumentOnRequest` | no | `patchDocumentOnRequest` is invoked as a function while serving `swagger-ui-init.js` and the JSON/YAML routes, so it must be one. |
@@ -52,9 +52,8 @@ archived docs URL.
 
 ## Zero-false-positive notes
 
-- Blocking is limited to the categories the authoring spec allows: the manifest `engines.node` rule
-  (NEST-OAS-003) and the two `x-` guards that throw with paired upstream tests (NEST-OAS-001,
-  NEST-OAS-002).
+- Blocking is limited to the two `x-` guards that throw with paired upstream tests (NEST-OAS-001,
+  NEST-OAS-002). The manifest `engines.node` rule (NEST-OAS-003) is advisory.
 - NEST-OAS-003 fires only when the consumer range and the declared range are **disjoint**: a broad
   range such as `>=18` overlaps and is accepted.
 - NEST-OAS-004 accepts `'root'`, `'info'` and an omitted argument (`allowMissing`), and reports

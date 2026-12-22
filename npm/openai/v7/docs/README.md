@@ -13,15 +13,15 @@ them). See [evidence.md](evidence.md) for the rule ledger and Engine Gaps, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (13: 10 blocking, 3 advisory)
+## Deterministic rules (13: 8 blocking, 5 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| OPENAI-001 | manifest `engines.node` | yes | Consumer Node engine range must overlap `>=22.0.0` (upstream `package.json` `engines.node`). |
+| OPENAI-001 | manifest `engines.node` | no (advisory) | Consumer Node engine range must overlap `>=22.0.0` (upstream `package.json` `engines.node`). |
 | OPENAI-002 | `new OpenAI(options)` | yes | `apiKey` and `workloadIdentity` are mutually exclusive; the constructor throws `OpenAIError`. |
 | OPENAI-003 | `new OpenAI`/`new AzureOpenAI` options | no (advisory) | `httpAgent` was removed in v5 and is silently ignored; transport options belong in `fetchOptions`. |
 | OPENAI-004 | `new AzureOpenAI(options)` | yes | `apiKey` and `azureADTokenProvider` are mutually exclusive. |
-| OPENAI-005 | `new AzureOpenAI(options)` | yes | `baseURL` and `endpoint` are mutually exclusive. |
+| OPENAI-005 | `new AzureOpenAI(options)` | no (advisory) | `baseURL` and `endpoint` are mutually exclusive. |
 | OPENAI-006 | instance methods, request options argument | yes | Per-request `timeout` must be a non-negative integer; non-integer literals throw `timeout must be an integer`. |
 | OPENAI-007 | instance `webhooks.unwrap` / `webhooks.verifySignature` | yes | Verification is async; an un-awaited call trusts the event before verification finishes. |
 | OPENAI-008 | instance `files.create(params)` | yes | A literal `null` multipart field throws `TypeError: Received null for "file"`. |

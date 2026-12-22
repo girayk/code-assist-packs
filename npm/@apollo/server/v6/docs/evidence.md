@@ -5,7 +5,7 @@ package directory `packages/server`. Every link below is either a pinned
 `blob/<sha>/...#Lx-Ly` permalink or the archived official documentation page (kept with its `.md`
 suffix exactly as published). Status meanings:
 
-- **Block** — allowed to fail a build: manifest `engines.node` match, `prohibit` on an entry point or
+- **Block** — allowed to fail a build: `prohibit` on an entry point or
   symbol verified absent from the pinned package, or a runtime `throw` with a paired upstream test.
 - **Document** — real v6 contract but not provable under the blocking bar; shipped as `advisory`.
 - **Hold** — contract known but deliberately not encoded as a rule (reason given).
@@ -14,7 +14,7 @@ suffix exactly as published). Status meanings:
 
 | Rule | Status | Why | Source / test |
 | --- | --- | --- | --- |
-| APOLLO-001 | Block (a) | `packages/server/package.json` declares `engines.node: ">=22.18"`; the manifest declaration rule requires the consumer range to overlap it. | [package.json#L83-L85](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85) |
+| APOLLO-001 | Manifest (advisory) | `packages/server/package.json` declares `engines.node: ">=22.18"`; the manifest declaration rule requires the consumer range to overlap it. | [package.json#L83-L85](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L83-L85) |
 | APOLLO-002 | Block (b) | The `exports` map publishes only `.`, `./errors`, `./standalone`, `./plugin/*`. No `./express`, `./express4` or `./express5` subpath exists, so those imports cannot resolve in v6. | [package.json#L9-L65](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L9-L65), [migration-from-v4.md](https://www.apollographql.com/docs/apollo-server/migration-from-v4.md), [express-middleware.md](https://www.apollographql.com/docs/apollo-server/api/express-middleware.md) |
 | APOLLO-003 | Document (advisory) | `@apollo/server` 6 is one package: the `exports` map lists only its own entry points and `dependencies` contain no `apollo-server*` package. The v2/v3 `apollo-server*` packages are separately published packages, so they are not "absent from the repo" in the blocking sense — the rule stays advisory. | [package.json#L9-L65](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L9-L65), [package.json#L108-L110](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/package.json#L108-L110), [migration-from-v3.md](https://www.apollographql.com/docs/apollo-server/migration-from-v3.md) |
 | APOLLO-004 | Block (c) | The constructor throws when `'hideSchemaDetailsFromClientErrors' in config`, and the upstream test asserts the same message for the same condition. | [ApolloServer.ts#L227-L236](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L227-L236); test [ApolloServer.test.ts#L109-L119](https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/__tests__/ApolloServer.test.ts#L109-L119) |

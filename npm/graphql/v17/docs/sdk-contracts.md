@@ -10,7 +10,7 @@ the contract is encoded as a **blocking** rule, an **advisory** rule, or is **do
 
 | N | Contract | pattern | severity+why | pinned links |
 | --- | --- | --- | --- | --- |
-| 1 | `engines.node` is `^22.0.0 \|\| ^24.0.0 \|\| >=26.0.0` | consumer `package.json` `engines.node` | blocking `GRAPHQL-001` — declared by the package itself; range intersection | `package.json#L28-L30`, `website/pages/upgrade-guides/v16-v17.mdx#L202-L212` |
+| 1 | `engines.node` is `^22.0.0 \|\| ^24.0.0 \|\| >=26.0.0` | consumer `package.json` `engines.node` | advisory `GRAPHQL-001` — declared by the package itself; range intersection | `package.json#L28-L30`, `website/pages/upgrade-guides/v16-v17.mdx#L202-L212` |
 | 2 | Public entry points: `graphql`, `graphql/language`, `graphql/type`, `graphql/execution`, `graphql/validation`, `graphql/utilities`, `graphql/error` | `import … from 'graphql/<module>'` | documented only — only file-level removals are prohibitable, and they are rows 3-7 | `src/index.ts#L1-L21` |
 | 3 | `graphql/subscription` subpath removed | `import … from 'graphql/subscription'` | blocking `GRAPHQL-002` — no such file in `src/` | `website/pages/upgrade-guides/v16-v17.mdx#L244-L252` |
 | 4 | `graphql/execution/subscribe` folded into `graphql/execution/execute` | `import … from 'graphql/execution/subscribe'` | blocking `GRAPHQL-005` — file absent | `website/pages/upgrade-guides/v16-v17.mdx#L1048-L1050` |
@@ -73,9 +73,8 @@ the contract is encoded as a **blocking** rule, an **advisory** rule, or is **do
 
 ## Notes on classification
 
-* Rows flagged **blocking** are the only ones encoded without `advisory: true`: the manifest
-  `engines.node` declaration, the eleven subpaths/symbols that no longer exist in the pinned
-  tree, and the one runtime throw with a matching upstream rejection test.
+* Rows flagged **blocking** are the only ones encoded without `advisory: true`: the eleven
+  subpaths/symbols that no longer exist in the pinned tree, and the one runtime throw with a matching upstream rejection test.
 * Rows flagged **advisory** are deterministic but anchored on a documented type or a
   deprecation; the engine reports `unknown` rather than a violation when the argument cannot be
   resolved statically (object shorthand, spreads, opaque variables).

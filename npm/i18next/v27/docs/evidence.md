@@ -21,7 +21,7 @@ checked with the archive line printer against the pinned commit.
 | `I18NEXT-002` (blocking) | [ResourceStore.js L13-L19](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L13-L19) | [resourceStore.test.js L79-L84](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L79-L84) | Preserved. `assertSeparateArguments()` throws a `TypeError` when any of language/namespace/key is not a string; the test asserts the removed dotted form throws. |
 | `I18NEXT-003` (blocking) | [ResourceStore.js L105-L113](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L105-L113) | [resourceStore.test.js L85-L88](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L85-L88) | Preserved. `addResourceBundle()` runs the same guard on language and namespace. |
 | `I18NEXT-004` (blocking) | [ResourceStore.js L95-L96](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96) | [resourceStore.test.js L89-L89](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L89-L89) | Preserved. `addResources()` runs the guard on language and namespace. |
-| `I18NEXT-006` (manifest, blocking) | [package.json L59-L61](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | n/a (published manifest; the same `engines.node: ">=22"` block is [package.json L46-L48](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/package.json#L46-L48) at the archive commit) | Preserved. The check compares declared semver ranges. |
+| `I18NEXT-006` (manifest, advisory) | [package.json L59-L61](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | n/a (published manifest; the same `engines.node: ">=22"` block is [package.json L46-L48](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/package.json#L46-L48) at the archive commit) | Preserved. The check compares declared semver ranges. |
 | `I18NEXT-007` (advisory) | [i18next.js L297-L304](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L297-L304), signature [L119-L124](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L119-L124) | [i18next.promises.test.js L7-L10](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L7-L10) | `init()` builds a deferred with `defer()`, resolves it in `finish()` and ends with `return deferred`; the test asserts `init()` resolves to a function. The typed form is `init(options?, callback?): Promise<TFunction>` ([index.d.ts L329-L330](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/index.d.ts#L329-L330)). |
 | `I18NEXT-008` (advisory) | [i18next.js L520-L534](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L520-L534) (deferred created at [L461](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L461)) | [i18next.promises.test.js L12-L17](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L12-L17) | `changeLanguage()` returns its deferred; the test asserts it resolves to a function. |
 | `I18NEXT-009` (advisory) | [i18next.js L666-L687](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L666-L687) | [i18next.promises.test.js L26-L31](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.promises.test.js#L26-L31) | `loadNamespaces()` returns its deferred (or `Promise.resolve()` before `init()`). Note: the upstream `loadNamespaces()` block actually awaits `loadLanguages('common')` from the same expectation (an upstream typo); it asserts the promise contract either way. |
@@ -33,13 +33,13 @@ checked with the archive line printer against the pinned commit.
 | `I18NEXT-015` (advisory) | [i18next.js L810-L814](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/i18next.js#L810-L814) | [i18next.reloadResources.test.js L20-L25](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/test/runtime/i18next.reloadResources.test.js#L20-L25) | `createInstance()` returns an `I18n` instance with the same promise-returning methods (the instance inherits the class prototype; `use()` returns `this`, which the selector models with `fluent: ["use"]`). |
 | `I18NEXT-016` (advisory) | [EventEmitter.js L17-L24](https://github.com/i18next/i18next/blob/a18852cce4b6426382bf38c3f72801b9d2b54566/src/EventEmitter.js#L17-L24) | none covers a non-string event (no upstream rejection test) | `on(events, listener)` calls `events.split(' ')`, so a missing, empty or non-string event throws a `TypeError`. `off()` accepts anything (`[events]` when not a string), which is why only `on` is checked. |
 
-### Why only five blocking rules
+### Why only four blocking rules
 
 The blocking bar allows a rule without `"advisory": true` only when it is (a)
-the manifest `engines.node` rule, (b) an official removed symbol `prohibit`, or
-(c) a runtime throw with a paired upstream rejection test permalink.
+an official removed symbol `prohibit`, or (b) a runtime throw with a paired
+upstream rejection test permalink.
 
-* `I18NEXT-006` qualifies under (a).
+* `I18NEXT-006` only compares declared version ranges, so it is advisory.
 * `I18NEXT-001`, `I18NEXT-002`, `I18NEXT-003`, `I18NEXT-004` are preserved
   blocking rules: each is a synchronous `throw` in `src/` with a paired
   upstream rejection test. They are grandfathered byte-identically and were not
@@ -54,7 +54,7 @@ the manifest `engines.node` rule, (b) an official removed symbol `prohibit`, or
     inert code is still working code, so it cannot block.
   * `I18NEXT-016` is a real `TypeError`, but the pinned tree has no upstream
     rejection test for it (the next major of the check would need one), so it
-    does not meet bar (c).
+    does not meet bar (b).
 
 ## 2. Manual verification notes
 

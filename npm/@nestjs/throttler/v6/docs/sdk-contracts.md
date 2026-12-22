@@ -9,7 +9,7 @@ rather than as an automatic finding.
 
 | N | Contract | pattern | severity + why | pinned links |
 | --- | --- | --- | --- | --- |
-| 1 | `engines.node` is `^20.19.0 \|\| ^22.12.0 \|\| >=24.0.0` | manifest `engines`/`node` compatibility range (NEST-THROTTLE-003) | must — the consumer range must overlap the published one; blocking rule | [package.json#L23-L25](https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L23-L25) |
+| 1 | `engines.node` is `^20.19.0 \|\| ^22.12.0 \|\| >=24.0.0` | manifest `engines`/`node` compatibility range (NEST-THROTTLE-003) | must — the consumer range must overlap the published one; advisory rule | [package.json#L23-L25](https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L23-L25) |
 | 2 | Peer dependencies: `@nestjs/common` and `@nestjs/core` `^7 \|\| ^8 \|\| ^9 \|\| ^10 \|\| ^11 \|\| ^12`, `reflect-metadata` `^0.1.13 \|\| ^0.2.0` | dependency range check, not encoded | must — a second copy of either Nest package breaks DI tokens | [package.json#L96-L100](https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L96-L100) |
 | 3 | `ThrottlerModuleOptions` is a union: `Array<ThrottlerOptions>` or an object with `throttlers: Array<ThrottlerOptions>` | type-level contract; `forRoot` selector observes both forms | must — the object form is the only one that can carry `storage` and the module-wide options | [throttler-module-options.interface.ts#L63-L112](https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler-module-options.interface.ts#L63-L112) |
 | 4 | Each entry has optional `name`, required `limit` and `ttl`, optional `blockDuration`, `ignoreUserAgents`, `skipIf`, `getTracker`, `generateKey`, `setHeaders` | `ThrottlerOptions` field list | must — an unread key is silently ignored, so the limit is not what the author thinks | [throttler-module-options.interface.ts#L11-L58](https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler-module-options.interface.ts#L11-L58) |
@@ -60,8 +60,8 @@ rather than as an automatic finding.
 
 ## Notes
 
-- Rows 1 and 8 are shipped as **blocking** rules (NEST-THROTTLE-003, NEST-THROTTLE-001); rows 10, 11, 14
-  and 15 are shipped as **advisory** rules (NEST-THROTTLE-002, 004, 005, 006). Every other row is
+- Row 8 is shipped as a **blocking** rule (NEST-THROTTLE-001); rows 1, 10, 11, 14 and 15 are shipped
+  as **advisory** rules (NEST-THROTTLE-003, 002, 004, 005, 006). Every other row is
   documented as a best practice or reference, with the reasoning in [`evidence.md`](evidence.md).
 - Rows that depend on call ordering, runtime identity, transport context or the consumer's
   deployment topology (for example rows 13, 34, 35, 45) are not encodable as call-site findings; they

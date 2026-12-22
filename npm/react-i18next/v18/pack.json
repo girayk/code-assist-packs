@@ -163,6 +163,7 @@
           "range": ">=22",
           "rule": {
             "id": "REACT-I18NEXT-002",
+            "advisory": true,
             "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L169-L171",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by react-i18next.",
             "fix": "Allow Node.js 22 or later in engines.node, or select a react-i18next release that supports the runtime."
@@ -451,7 +452,7 @@
         "bindI18nStore is set only when bundles are added at runtime.",
         "Test mocks of the instance provide on, off and store.on/store.off when bindI18nStore is set."
       ],
-      "example": "await i18n.init({\n  lng: 'en',\n  resources,\n  react: {\n    bindI18n: 'languageChanged loaded',\n    bindI18nStore: 'added removed',\n  },\n});\n\n// without a subscription: render once per language change from outside\nawait i18n.init({ react: { bindI18n: false } });\n\n// test mock shape that both hooks and Trans accept\nconst mock = { t, options: {}, language: 'en', on: vi.fn(), off: vi.fn(), store: { on: vi.fn(), off: vi.fn() } };",
+      "example": "await i18n.init({\n  lng: 'en',\n  resources,\n  react: {\n    bindI18n: 'languageChanged loaded',\n    bindI18nStore: 'added removed',\n  },\n});\n\n// to switch the subscription off, set this in the same init() call instead:\n// react: { bindI18n: false }\n\n// test mock shape that both useTranslation and Trans accept\nconst mock = { t, getFixedT: () => t, isInitialized: true, options: {}, language: 'en', on: vi.fn(), off: vi.fn(), store: { on: vi.fn(), off: vi.fn() } };",
       "exampleLang": "ts",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L54-L62",
       "sources": [
@@ -542,7 +543,7 @@
       "appliesTo": "React Server Components, the react-server export condition",
       "severity": "must",
       "when": "A Server Component renders translated text, with one i18next instance per request.",
-      "guidance": "The package publishes a react-server condition on its root export (package.json L37-L41). That entry exports only Trans, IcuTrans, TransWithoutContext, IcuTransWithoutContext, nodesToString, initReactI18next and setI18n/getI18n/setDefaults/getDefaults (src/index.react-server.js L9-L13); hooks, HOCs, Translation, I18nextProvider and useSSR stay client-only, and importing the client entry in a Server Component throws 'createContext is not a function' (test/index.react-server.spec.js L60-L62). The server Trans and IcuTrans fall back to the global instance registered by initReactI18next and warn once in development: 'GLOBAL_INSTANCE_ON_SERVER ... With an i18next instance per request, pass that instance as i18n (t is optional).' (src/index.react-server.js L19-L32). A t prop alone does not carry an instance, because a getFixedT t has none.",
+      "guidance": "The package publishes a react-server condition on its root export (package.json L37-L41). That entry exports only Trans, IcuTrans, TransWithoutContext, IcuTransWithoutContext, nodesToString, initReactI18next and setI18n/getI18n/setDefaults/getDefaults (src/index.react-server.js L9-L13); hooks, HOCs, Translation, I18nextProvider and useSSR stay client-only, and importing the client entry in a Server Component throws 'createContext is not a function' (test/index.react-server.spec.js L60-L62). The server Trans and IcuTrans fall back to the global instance registered by initReactI18next and warn once, only in development and with `debug: true` on that instance: 'GLOBAL_INSTANCE_ON_SERVER ... With an i18next instance per request, pass that instance as i18n (t is optional).' (src/index.react-server.js L19-L32). A t prop alone does not carry an instance, because a getFixedT t has none.",
       "avoid": "Importing useTranslation or I18nextProvider in a Server Component, or a server Trans without an i18n prop.",
       "prefer": "<Trans i18n={requestI18n} i18nKey=\"...\" /> and TransWithoutContext/IcuTrans from the react-server entry.",
       "checklist": [
@@ -566,12 +567,12 @@
       "appliesTo": "TypeScript projects, t() keys, Trans i18nKey, ns lists, keyPrefix",
       "severity": "should",
       "when": "The project uses TypeScript and calls t(), Trans or useTranslation with real keys.",
-      "guidance": "react-i18next types everything through i18next's TypeOptions: defaultNS and resources drive ParseKeys, so useTranslation's ns and keyPrefix generics (index.d.ts L309-L337), the i18nKey and values props of Trans (TransWithoutContext.d.ts L26-L52) and FallbackNs (index.d.ts L299-L303) all narrow to the keys that exist. Declare the resources once in a global .d.ts: declare module 'i18next' { interface CustomTypeOptions { defaultNS: 'translation'; resources: { translation: typeof import('./locales/en/translation.json') } } }. With defaultNS missing from the declaration the default is TypeOptions['defaultNS'], and a key, a namespace or a value of the wrong type becomes a compile error instead of a rendered key. With enableSelector set, useTranslation and Trans switch to the selector-typed overloads (index.d.ts L305-L307, TransWithoutContext.d.ts L106-L108).",
+      "guidance": "react-i18next types everything through i18next's TypeOptions: defaultNS and resources drive ParseKeys, so useTranslation's ns and keyPrefix generics (index.d.ts L309-L337), the i18nKey prop of Trans (TransWithoutContext.d.ts L26-L52) and FallbackNs (index.d.ts L299-L303) all narrow to the keys that exist. Declare the resources once in a global .d.ts: declare module 'i18next' { interface CustomTypeOptions { defaultNS: 'translation'; resources: { translation: typeof import('./locales/en/translation.json') } } }. With defaultNS missing from the declaration the default is TypeOptions['defaultNS'], and a wrong key or namespace becomes a compile error instead of a rendered key. Interpolation values are checked only when the resources keep their literal types (`as const` or `i18next-cli types`); a JSON import types every text as `string`. With enableSelector set, useTranslation and Trans switch to the selector-typed overloads (index.d.ts L305-L307, TransWithoutContext.d.ts L106-L108).",
       "avoid": "Any-typed t() and Trans keys in a TypeScript project, or resources declared in two places.",
       "prefer": "One global declare module 'i18next' with defaultNS and resources, imported automatically by tsc.",
       "checklist": [
         "A .d.ts declares module 'i18next' with defaultNS and every namespace in resources.",
-        "A wrong key or a missing variable is a compile error, checked in the type tests.",
+        "A wrong key is a compile error, checked in the type tests.",
         "The declared defaultNS matches the defaultNS passed to i18next.init()."
       ],
       "example": "// src/i18next.d.ts\nimport 'react-i18next';\nimport type translation from '../public/locales/en/translation.json';\nimport type checkout from '../public/locales/en/checkout.json';\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'translation';\n    resources: {\n      translation: typeof translation;\n      checkout: typeof checkout;\n    };\n  }\n}\n\n// now typed: t('welcome') compiles, t('typo') is an error\nconst [t] = useTranslation('checkout');\nconst title = t('title'); // only keys of checkout\n<Trans i18nKey=\"userMessagesUnread\" count={2} values={{ name: 'Tom' }} />;",

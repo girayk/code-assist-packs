@@ -158,6 +158,7 @@
           "range": ">= 0.4.0",
           "rule": {
             "id": "PASSPORT-001",
+            "advisory": true,
             "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/package.json#L50-L52",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by passport 0.7.0 (engines.node \">= 0.4.0\").",
             "fix": "Declare a Node.js range that allows the runtime you actually test on; passport 0.7.0 itself requires Node.js 0.4.0 or newer, so any supported modern range overlaps it."

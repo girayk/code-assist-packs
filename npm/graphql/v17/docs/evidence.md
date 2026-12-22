@@ -11,7 +11,6 @@ Base URL for the links below:
 
 | ID | Status | Why it is safe to block | Source | Test |
 | --- | --- | --- | --- | --- |
-| GRAPHQL-001 | Block (manifest) | The pinned `package.json` itself declares `engines.node`; the range in the rule is copied from it verbatim, and the check is a pure range intersection. | `package.json#L28-L30` | — (manifest declaration; no runtime assertion exists) |
 | GRAPHQL-002 | Block (prohibit) | `src/` has no `subscription` module at all; the package `exports` map (`"./*": "./*.js"`) resolves `graphql/subscription` to a file that does not exist, so any import is dead v16 code. | `website/pages/upgrade-guides/v16-v17.mdx#L244-L252` | — |
 | GRAPHQL-003 | Block (prohibit) | `src/utilities/` contains `findSchemaChanges.ts` only; there is no `findBreakingChanges.ts`, so the file-level specifier cannot resolve. | `website/pages/upgrade-guides/v16-v17.mdx#L1054-L1057` | — |
 | GRAPHQL-004 | Block (prohibit) | `src/utilities/assertValidName.ts` is gone and the guide states there is no same-name replacement file. | `website/pages/upgrade-guides/v16-v17.mdx#L1058-L1061` | — |
@@ -29,6 +28,7 @@ Base URL for the links below:
 
 | ID | Status | Why advisory | Source | Test |
 | --- | --- | --- | --- | --- |
+| GRAPHQL-001 | Manifest (advisory) | The range in the rule is copied verbatim from `engines.node` in the pinned `package.json`, but the check only intersects declared ranges, which does not prove a failure. | `package.json#L28-L30` | — (manifest declaration; no runtime assertion exists) |
 | GRAPHQL-014 | Document | The v17 constructor destructures the second parameter, so a positional nodes array is silently ignored — a bug, but not a throw, so it cannot meet the blocking bar. `null` would throw a destructuring TypeError, but no upstream test asserts it. | `src/error/GraphQLError.ts#L161-L175` | — |
 | GRAPHQL-015 | Document | `originalError` still works in v17 (deprecated, removed in v18); flagging it is migration guidance, not a failure. | `src/error/GraphQLError.ts#L49-L56` | — |
 | GRAPHQL-016 | Document | `maxTokens` is a live deprecated alias; `maxLexicalTokens` is preferred. The parser asserts no error for the alias, so the rule stays advisory. | `src/language/parser.ts#L103-L107` | — |

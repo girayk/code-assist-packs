@@ -1,6 +1,6 @@
 # Helmet
 
-The [pack](../pack.json) pins [Helmet](https://helmetjs.github.io) 9.0.0 (repository commit `53ad221cd2c9e888b44ce5bc550c3b208fa02bed`). It enforces a Node.js range that overlaps `engines.node: ">=22.0.0"`, blocks the two middlewares Helmet no longer ships (`helmet.expectCt()`, `helmet.featurePolicy()`), blocks the duplicated option pairs that make `helmet()` throw when a legacy alias and its header-named replacement are given together, blocks options passed to middlewares that accept none, blocks invalid `Strict-Transport-Security`, `Referrer-Policy` and cross-origin policy values, and flags `helmet()` calls whose first argument is not an options object.
+The [pack](../pack.json) pins [Helmet](https://helmetjs.github.io) 9.0.0 (repository commit `53ad221cd2c9e888b44ce5bc550c3b208fa02bed`). It checks for a Node.js range that overlaps `engines.node: ">=22.0.0"` (advisory), blocks the two middlewares Helmet no longer ships (`helmet.expectCt()`, `helmet.featurePolicy()`), blocks the duplicated option pairs that make `helmet()` throw when a legacy alias and its header-named replacement are given together, blocks options passed to middlewares that accept none, blocks invalid `Strict-Transport-Security`, `Referrer-Policy` and cross-origin policy values, and flags `helmet()` calls whose first argument is not an options object.
 
 Every deterministic rule is either a manifest range (`HELMET-001`), a `prohibit` on an officially removed symbol (`HELMET-003`, `HELMET-004`), or a runtime rejection paired with the upstream test that asserts the same error (`test` permalink on every other rule).
 
@@ -10,7 +10,7 @@ The [evidence](evidence.md) records the upstream lines, the paired tests, the sy
 
 | Rule | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| HELMET-001 | manifest `engines.node` | yes | Consumer Node range must overlap `>=22.0.0`. |
+| HELMET-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=22.0.0`. |
 | HELMET-002 | argument contract | yes | `helmet(x)` rejects any non-object `x` (for example the request produced by `app.use(helmet)`). |
 | HELMET-003 | `prohibit` | yes | `helmet.expectCt()` was removed in Helmet 7. |
 | HELMET-004 | `prohibit` | yes | `helmet.featurePolicy()` was removed in Helmet 4. |

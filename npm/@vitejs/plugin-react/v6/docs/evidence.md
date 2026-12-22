@@ -16,7 +16,7 @@ copy with `grep -n` / `sed -n`. Sibling packages (`packages/plugin-react-swc`,
 
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
-| `VITE-REACT-001` (manifest, blocking) | [package.json L77-L79](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79) | n/a (published manifest) | Preserved. `engines.node` is `^20.19.0 \|\| >=22.12.0`; the check compares declared semver ranges. |
+| `VITE-REACT-001` (manifest, advisory) | [package.json L77-L79](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L77-L79) | n/a (published manifest) | Preserved. `engines.node` is `^20.19.0 \|\| >=22.12.0`; the check compares declared semver ranges. |
 | `VITE-REACT-002` (advisory) | [CHANGELOG.md L117-L140](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L117-L140), corroborated by [src/index.ts L33-L83](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L33-L83) | none (no test asserts that `babel` is unsupported) | 6.0.0-beta.0 "Remove Babel Related Features": babel is no longer a dependency and the related features are removed. The 6.x `Options` interface lists only `include`, `exclude`, `refreshInclude`, `refreshExclude`, `jsxImportSource`, `jsxRuntime`, `reactRefreshHost`, `compiler`. Grep for `babel` in `src/`, `types/`, `tests/`, `package.json` hits only the plugin name `vite:react-babel` ([src/index.ts L116](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L116)) and the `@rolldown/plugin-babel` / `babel-plugin-react-compiler` peer types ([types/optionalTypes.d.ts L3-L16](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/types/optionalTypes.d.ts#L3-L16)). Passing `babel` is inert. |
 | `VITE-REACT-003` (advisory) | [CHANGELOG.md L500-L501](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L500-L501) | none | 4.0.0 removed `fastRefresh` ("should be correctly activated by plugin without configuration") and `jsxPure` (an esbuild.jsxSideEffects passthrough). Grep for `fastRefresh` and `jsxPure` across `src/`, `types/`, `README.md`, `package.json`, `tests/`: zero hits. |
 | `VITE-REACT-004` (advisory) | [CHANGELOG.md L233-L234](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/CHANGELOG.md#L233-L234) | none | 5.0.0-beta.0 replaced the `@vitejs/plugin-react-oxc` recommendation with the built-in Oxc refresh transform and removed the `disableOxcRecommendation` option. Grep across `src/`, `types/`, `README.md`, `package.json`, `tests/`: zero hits. |
@@ -24,22 +24,22 @@ copy with `grep -n` / `sed -n`. Sibling packages (`packages/plugin-react-swc`,
 | `VITE-REACT-006` (advisory) | [src/index.ts L353-L361](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L353-L361) | none (no upstream test runs without the optional peer installed) | `loadCompiler()` dynamic-imports `oxc-transform-react` and calls `onError` with "React Compiler requires the optional `oxc-transform-react` package. Install it in your project before enabling `react({ compiler: true })`." The `config` and `transform` hooks pass `(message) => this.error(message)` ([L368](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L368), [L405](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L405)). The peer is declared optional in [package.json L63-L75](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/package.json#L63-L75). The selector is gated with `when.missingDependencies` so it only fires when the consumer's manifest declares no `oxc-transform-react`. |
 | `VITE-REACT-007` (advisory) | [src/index.ts L118-L146](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L118-L146) | none | In the `config` hook, the `jsxRuntime === 'classic'` branch returns `{ oxc: { jsx: { runtime: 'classic', refresh }, jsxRefreshInclude, jsxRefreshExclude } }`; only the `else` branch adds `importSource: opts.jsxImportSource`, so `jsxImportSource` is not forwarded for the classic runtime. Documented type default for `jsxRuntime` is `"automatic"` ([src/index.ts L63-L67](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L63-L67)). |
 
-### Why only one blocking rule
+### Why no rule is blocking
 
 The blocking bar allows a rule without `"advisory": true` only when it is (a)
-the manifest `engines.node` rule, (b) an official removed-symbol `prohibit`
-verified absent or a throwing stub, or (c) a runtime throw with a paired
-upstream rejection test cited in the rule's `test` permalink.
+an official removed-symbol `prohibit` verified absent or a throwing stub, or
+(b) a runtime throw with a paired upstream rejection test cited in the rule's `test` permalink.
 
-* `VITE-REACT-001` qualifies under (a): it is the preserved manifest rule.
+* `VITE-REACT-001` is the preserved manifest rule. It only compares declared
+  version ranges, so it is advisory.
   `VITE-REACT-002` to `VITE-REACT-007` are all new and all advisory.
-* (b) does not apply: `src/index.ts` still exports the default factory (with
+* (a) does not apply: `src/index.ts` still exports the default factory (with
   `preambleCode` attached), the named `reactCompilerPreset` and the
   `ReactCompilerOptions` type ([src/index.ts L444-L450](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L444-L450)),
   and keeps the `module.exports` shim ([L452-L460](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L452-L460)).
   No exported symbol of this package was removed in 6.x, so no `prohibit` rule
   was written.
-* (c) does not apply: the two throwing paths - the lazy `oxc-transform-react`
+* (b) does not apply: the two throwing paths - the lazy `oxc-transform-react`
   import (`VITE-REACT-006`) and a `null` options argument (`react(null)` throws
   `TypeError: Cannot read properties of null (reading 'include')` at
   [src/index.ts L89-L90](https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L89-L90)) -

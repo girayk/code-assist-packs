@@ -239,6 +239,7 @@
         },
         "rule": {
           "id": "REACT-011",
+          "advisory": true,
           "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useReducer.md#L39-L43",
           "requirement": "useReducer requires a supplied reducer.",
           "fix": "Pass a reducer as the first argument."
@@ -260,6 +261,7 @@
         },
         "rule": {
           "id": "REACT-012",
+          "advisory": true,
           "source": "https://github.com/reactjs/react.dev/blob/3d9862bce9612a3aefb110d6e1f623e907e8bce2/src/content/reference/react/useActionState.md#L40-L44",
           "requirement": "useActionState requires a supplied action callback.",
           "fix": "Pass the action that calculates the next state."
@@ -616,7 +618,7 @@
       "appliesTo": "React 19 with ESLint",
       "severity": "should",
       "when": "Configuring linting or reviewing a React codebase",
-      "guidance": "The official eslint-plugin-react-hooks package ships the Rules of Hooks and Rules of React checks, including rules-of-hooks, exhaustive-deps, refs, purity, immutability, set-state-in-render, set-state-in-effect, static-components and error-boundaries. Enable the recommended preset in CI so violations fail the build instead of reaching review. The plugin also ships diagnostics used by the React Compiler, so a clean lint run is a precondition for adopting automatic memoization later.",
+      "guidance": "The official eslint-plugin-react-hooks package ships the Rules of Hooks and Rules of React checks, including rules-of-hooks, exhaustive-deps, refs, purity, immutability, set-state-in-render, set-state-in-effect, static-components and error-boundaries. Enable the recommended preset in CI and raise the rules it only warns about, such as exhaustive-deps, to errors, so violations fail the build instead of reaching review. The plugin also ships diagnostics used by the React Compiler; the compiler skips the components they report, so a clean lint run is not a precondition for adopting it.",
       "avoid": "Shipping a React codebase with no Hooks lint, or disabling rules-of-hooks/exhaustive-deps file-wide",
       "prefer": "eslint-plugin-react-hooks recommended preset enforced in CI on every React file",
       "checklist": [

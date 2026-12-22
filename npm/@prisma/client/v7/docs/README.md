@@ -13,7 +13,7 @@ Prisma ORM 7 documentation (`/docs/orm/v7/...`, `/docs/guides/upgrade-prisma-orm
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (19: 5 blocking, 14 advisory)
+## Deterministic rules (19: 4 blocking, 15 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ inventory.
 | PRISMA-003 | instance `$executeRaw` arg 0 | no | `$executeRaw` is a tag function: the SQL template or `Prisma.sql` argument is required. |
 | PRISMA-004 | instance `$queryRawUnsafe` arg 0 | no | `$queryRawUnsafe()` requires the SQL string as its first argument. |
 | PRISMA-005 | instance `$executeRawUnsafe` arg 0 | no | `$executeRawUnsafe()` requires the SQL string as its first argument. |
-| PRISMA-006 | manifest `engines.node` | yes | Declared Node.js range must overlap `^20.19 \|\| ^22.12 \|\| >=24.0`, the range in `packages/client/package.json`. |
+| PRISMA-006 | manifest `engines.node` | no | Declared Node.js range must overlap `^20.19 \|\| ^22.12 \|\| >=24.0`, the range in `packages/client/package.json`. |
 | PRISMA-007 | instance `$queryRaw` arg 0 (string) | no | A plain string is rejected: the argument must carry `raw` (tagged template) or `sql` (`Prisma.sql`). |
 | PRISMA-008 | instance `$executeRaw` arg 0 (string) | no | Same tag-function check as PRISMA-007 for `$executeRaw`. |
 | PRISMA-009 | instance `$queryRawUnsafe` arg 0 (interpolation) | no | Interpolated or concatenated runtime values bypass parameter binding in the unsafe method. |

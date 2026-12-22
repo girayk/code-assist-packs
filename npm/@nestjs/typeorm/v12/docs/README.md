@@ -26,15 +26,15 @@ Companion Nest packages are not asserted by any rule or best practice in this pa
 
 ## What this pack verifies
 
-The pack carries 5 selectors, one `manifest` declaration and 6 rule IDs — **1 blocking**
-(`NEST-TYPEORM-004`, the manifest `engines.node` rule added in this pass) and 5 advisory:
+The pack carries 5 selectors, one `manifest` declaration and 6 rule IDs, all
+advisory; no rule blocks (`NEST-TYPEORM-004` is the manifest `engines.node` rule added in this pass):
 
 | Rule | Layer | Status | What it catches | Source |
 | --- | --- | --- | --- | --- |
 | `NEST-TYPEORM-001` | `getRepositoryToken(entity, dataSource?)` | advisory | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 |
 | `NEST-TYPEORM-002` | `@InjectRepository(entity, dataSource?)` | advisory | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 |
 | `NEST-TYPEORM-003` | module graph (`forFeature` ↔ `@InjectRepository`, per data source) | advisory | a repository injected for an entity the owning module never registered on that data source | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.module.ts#L35-L46 |
-| `NEST-TYPEORM-004` | `manifest` `engines.node` | **blocking, manifest** (new) | a consumer `engines.node` range with no overlap with `>=20.19.0` | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/package.json#L30-L32 |
+| `NEST-TYPEORM-004` | `manifest` `engines.node` | advisory, manifest (new) | a consumer `engines.node` range with no overlap with `>=20.19.0` | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/package.json#L30-L32 |
 | `NEST-TYPEORM-005` | `TypeOrmModule.forRootAsync(options)` | advisory (new) | an options object with none of `useFactory`, `useClass`, `useExisting` | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L170-L206 |
 | `NEST-TYPEORM-006` | `new EntitySchema(options)` | advisory (new, paired test) | an `EntitySchema` that declares neither `target` nor `name` → `getRepositoryToken()` throws | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L63-L74 |
 

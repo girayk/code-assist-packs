@@ -25,7 +25,7 @@ deliberately excluded, and no non-Node docs page is cited.
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| SENTRY-NODE-001 | manifest `engines` / `node` | yes | `engines.node` must overlap `>=20.19.0 <22.0.0 \|\| >=22.12.0 <23.0.0 \|\| >=23.2.0` (Node 18 dropped; 22 needs 22.12+, 23 needs 23.2+). |
+| SENTRY-NODE-001 | manifest `engines` / `node` | no (advisory) | `engines.node` must overlap `>=20.19.0 <22.0.0 \|\| >=22.12.0 <23.0.0 \|\| >=23.2.0` (Node 18 dropped; 22 needs 22.12+, 23 needs 23.2+). |
 | SENTRY-NODE-002 | selector `call` → `prohibit` | yes (removed export) | `startTransaction()` and `configureScope()` were removed in 8.x and are absent from the v11 export surface; use `startSpan()` / `getCurrentScope()`. |
 | SENTRY-NODE-003 | selector `call` → `prohibit` | yes (removed export) | `getCurrentHub()` and `getCurrentHubShim()` were removed in 9.x (with the `Hub` class); use `getCurrentScope()` / `getIsolationScope()` / `getClient()`. |
 | SENTRY-NODE-004 | selector `call` → `prohibit` | yes (removed export) | The `Sentry.Handlers` facade (`Handlers.requestHandler`, `Handlers.errorHandler`, `Handlers.trpcMiddleware`) is not part of the v11 export surface. |
@@ -35,7 +35,7 @@ deliberately excluded, and no non-Node docs page is cited.
 | SENTRY-NODE-008 | selector `call` → `requireAwait` | no (advisory) | `Sentry.flush()` and `Sentry.close()` return `Promise<boolean>`; an unawaited call loses buffered events at process or invocation end. |
 | SENTRY-NODE-009 | selector `call` → `prohibit` | no (advisory) | `setupExpressErrorHandler`, `setupFastifyErrorHandler`, `setupKoaErrorHandler`, `setupHapiErrorHandler` and `expressErrorHandler` are deprecated in v11 because the framework integrations capture route errors themselves. |
 
-Blocking ledger: 6 blocking (1 manifest + 5 removed-symbol prohibits) and 3 advisory.
+Blocking ledger: 5 blocking (removed-symbol prohibits) and 4 advisory (1 manifest + 3).
 No rule requires an inline DSN or any inline credential: `Sentry.init()` itself resolves
 `dsn` from `process.env.SENTRY_DSN`, so no init-level "credentials required" rule exists.
 

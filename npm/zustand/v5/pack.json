@@ -141,6 +141,7 @@
           "range": ">=12.20.0",
           "rule": {
             "id": "ZUSTAND-001",
+            "advisory": true,
             "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/package.json#L89-L91",
             "requirement": "The consumer Node.js engine declaration must overlap the range supported by zustand 5.1.0 (engines.node \">=12.20.0\").",
             "fix": "Set engines.node to a range that allows Node.js 12.20.0 or newer, or select a zustand release compatible with the runtime."

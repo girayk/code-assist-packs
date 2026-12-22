@@ -10,7 +10,7 @@
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/docs/docs/upgrading-v6-to-v7.md#L10-L12",
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L549-L575",
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L1152-L1154",
-    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+    "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3692-L3694",
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L427-L435",
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L2859-L2864",
     "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L25-L36",
@@ -28,6 +28,7 @@
           "range": ">=22.17.0",
           "rule": {
             "id": "MIKRO-002",
+            "advisory": true,
             "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/package.json#L69-L71",
             "requirement": "The declared Node.js range must overlap the supported range for this release of @mikro-orm/core.",
             "fix": "Set engines.node to a range that allows Node.js 22.17.0 or newer, or select a compatible MikroORM release."
@@ -193,9 +194,9 @@
           "rule": {
             "id": "MIKRO-009",
             "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L563-L565",
-            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L28-L30",
-            "requirement": "MikroORM.init() throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is present.",
-            "fix": "Provide dbName or clientUrl (and remember that an empty string counts as missing at runtime).",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L25-L27",
+            "requirement": "MikroORM.init() throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is set in the options or through the MIKRO_ORM_DB_NAME or MIKRO_ORM_CLIENT_URL environment variable.",
+            "fix": "Provide dbName or clientUrl in the options or through those variables (and remember that an empty string counts as missing at runtime).",
             "advisory": true
           },
           "whenArg": {
@@ -237,9 +238,9 @@
           "rule": {
             "id": "MIKRO-011",
             "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L563-L565",
-            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L28-L30",
-            "requirement": "new MikroORM(options) throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is present.",
-            "fix": "Provide dbName or clientUrl in the constructor options.",
+            "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/MikroORM.test.ts#L25-L27",
+            "requirement": "new MikroORM(options) throws 'No database specified, please fill in `dbName` or `clientUrl` option' when neither dbName nor clientUrl is set in the options or through the MIKRO_ORM_DB_NAME or MIKRO_ORM_CLIENT_URL environment variable.",
+            "fix": "Provide dbName or clientUrl in the constructor options or through those variables.",
             "advisory": true
           }
         }
@@ -271,7 +272,7 @@
           "expect": "exclusiveKeys",
           "rule": {
             "id": "MIKRO-012",
-            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3692-L3694",
             "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381",
             "requirement": "EntityManager.prepareOptions() throws ValidationError 'Cannot combine `fields` and `exclude` option.' when a find options object sets both.",
             "fix": "Select with either fields (partial loading) or exclude (partial loading by exclusion), never both in the same options object."
@@ -300,7 +301,7 @@
           "expect": "exclusiveKeys",
           "rule": {
             "id": "MIKRO-013",
-            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3697-L3699",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/EntityManager.ts#L3692-L3694",
             "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/features/partial-loading/partial-loading-exclude.mysql.test.ts#L379-L381",
             "requirement": "em.findAll(entity, options) takes its options as the second argument and throws ValidationError 'Cannot combine `fields` and `exclude` option.' when both are set.",
             "fix": "Pass only fields or only exclude in the findAll options."
@@ -462,7 +463,7 @@
       "appliesTo": "All drivers",
       "severity": "must",
       "when": "Creating, updating or deleting entities",
-      "guidance": "Changes on managed entities are computed and flushed by the Unit of Work: you mutate the entity and call em.flush(). Persisting an already managed entity or flushing after every property assignment multiplies round trips and breaks atomicity. Mark new entities with em.persist(), delete with em.remove(), and flush once per logical operation.",
+      "guidance": "Changes on managed entities are computed and flushed by the Unit of Work: you mutate the entity and call em.flush(). Persisting an already managed entity is a no-op, and flushing after every property assignment multiplies round trips and breaks atomicity. Mark new entities with em.persist(), delete with em.remove(), and flush once per logical operation.",
       "avoid": "Calling em.flush() after every property mutation",
       "prefer": "Mutate managed entities, then a single await em.flush()",
       "checklist": [
@@ -786,7 +787,7 @@
       "appliesTo": "All drivers",
       "severity": "should",
       "when": "A database needs baseline or demo data",
-      "guidance": "The seeder (SeedManager extension) runs reproducible seed classes and records which ones ran, keeping demo or baseline data out of the migration history. Keep seeds idempotent and environment-scoped, and never seed production data that migrations must preserve.",
+      "guidance": "The seeder (SeedManager extension) runs reproducible seed classes and keeps demo or baseline data out of the migration history. It does not record which ones ran, so a second run executes them again. Keep seeds idempotent and environment-scoped, and never seed production data that migrations must preserve.",
       "avoid": "Embedding seed data in migrations that also change the schema",
       "prefer": "SeedManager seeds per environment with `mikro-orm seeder:run`",
       "checklist": [

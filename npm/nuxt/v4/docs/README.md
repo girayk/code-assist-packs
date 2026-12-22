@@ -12,11 +12,11 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (12: 3 blocking, 9 advisory)
+## Deterministic rules (12: 2 blocking, 10 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| NUXT-001 | manifest `engines.node` | yes | Consumer Node range must overlap `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`. |
+| NUXT-001 | manifest `engines.node` | no | Consumer Node range must overlap `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`. |
 | NUXT-002 | call `useAsyncData` / `useLazyAsyncData` argument 0 | yes | An empty-string key throws `NUXT_E3008` before the handler runs. |
 | NUXT-003 | call `useCookie` options `secure` when `sameSite` is `none` | yes | `sameSite: 'none'` without `secure: true` cannot be written and throws `NUXT_E7011`. |
 | NUXT-004 | call `useState` argument 0 | no | An empty-string key throws `NUXT_E7009`. |
