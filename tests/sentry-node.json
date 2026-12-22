@@ -1,0 +1,250 @@
+[
+  {
+    "rule": "SENTRY-NODE-002",
+    "blocks": true,
+    "name": "startTransaction in a job",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export async function charge(id: string) {",
+        "  const tx = Sentry.startTransaction({ op: 'task', name: 'charge' });",
+        "  tx.finish();",
+        "  return id;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-002",
+    "blocks": true,
+    "name": "configureScope named import",
+    "files": {
+      "src/a.ts": [
+        "import { configureScope } from '@sentry/node';",
+        "export function tag(id: string) {",
+        "  configureScope((scope) => scope.setTag('id', id));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-002",
+    "blocks": false,
+    "name": "startSpan and getCurrentScope",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export async function charge(id: string) {",
+        "  Sentry.getCurrentScope().setTag('id', id);",
+        "  return Sentry.startSpan({ op: 'task', name: 'charge' }, () => id);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-002",
+    "blocks": false,
+    "name": "startTransaction of another object",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function save(session: { startTransaction(): void }) {",
+        "  session.startTransaction();",
+        "  Sentry.captureMessage('saved');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-002",
+    "blocks": false,
+    "name": "guard with in",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function begin() {",
+        "  return 'startTransaction' in Sentry ? Sentry.startTransaction({ name: 'a' }) : undefined;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-003",
+    "blocks": true,
+    "name": "getCurrentHub in a helper",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function client() {",
+        "  return Sentry.getCurrentHub().getClient();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-003",
+    "blocks": false,
+    "name": "getClient",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function client() {",
+        "  return Sentry.getClient();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-003",
+    "blocks": false,
+    "name": "own getCurrentHub",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "function getCurrentHub() {",
+        "  return Sentry.getCurrentScope();",
+        "}",
+        "export const hub = getCurrentHub();"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-004",
+    "blocks": true,
+    "name": "requestHandler middleware",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function setup(app: { use(handler: unknown): void }) {",
+        "  app.use(Sentry.Handlers.requestHandler());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-004",
+    "blocks": true,
+    "name": "tracingHandler middleware",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function setup(app: { use(handler: unknown): void }) {",
+        "  app.use(Sentry.Handlers.tracingHandler());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-004",
+    "blocks": false,
+    "name": "setupExpressErrorHandler",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export function setup(app: { use(handler: unknown): void }) {",
+        "  Sentry.setupExpressErrorHandler(app);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-004",
+    "blocks": false,
+    "name": "own Handlers object",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "const Handlers = { requestHandler: () => Sentry.getCurrentScope() };",
+        "export const handler = Handlers.requestHandler();"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-005",
+    "blocks": true,
+    "name": "otlpIntegration in init",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "Sentry.init({ integrations: [Sentry.otlpIntegration()] });"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-005",
+    "blocks": true,
+    "name": "inboundFiltersIntegration named import",
+    "files": {
+      "src/a.ts": [
+        "import { init, inboundFiltersIntegration } from '@sentry/node';",
+        "init({ integrations: [inboundFiltersIntegration({ ignoreErrors: ['aborted'] })] });"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-005",
+    "blocks": false,
+    "name": "renamed integrations",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "Sentry.init({ integrations: [Sentry.openTelemetryIntegration(), Sentry.eventFiltersIntegration()] });"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-005",
+    "blocks": false,
+    "name": "typeof guard",
+    "files": {
+      "src/a.ts": [
+        "import * as Sentry from '@sentry/node';",
+        "export const otel = typeof Sentry.otlpIntegration === 'function' ? Sentry.otlpIntegration() : Sentry.openTelemetryIntegration();"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-006",
+    "blocks": true,
+    "name": "side-effect import of preload",
+    "files": {
+      "src/a.ts": [
+        "import '@sentry/node/preload';",
+        "console.log('started');"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-006",
+    "blocks": true,
+    "name": "require of init",
+    "files": {
+      "src/a.ts": [
+        "require('@sentry/node/init');",
+        "console.log('started');"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-006",
+    "blocks": false,
+    "name": "remaining import entry point",
+    "files": {
+      "src/a.ts": [
+        "import '@sentry/node/import';",
+        "console.log('started');"
+      ]
+    }
+  },
+  {
+    "rule": "SENTRY-NODE-006",
+    "blocks": false,
+    "name": "esbuild plugin entry point",
+    "files": {
+      "src/a.ts": [
+        "import { sentryEsbuildPlugin } from '@sentry/node/esbuild';",
+        "export const plugins = [sentryEsbuildPlugin({ telemetry: false })];"
+      ]
+    }
+  }
+]

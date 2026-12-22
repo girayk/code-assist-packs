@@ -28,14 +28,14 @@ deliberately excluded, and no non-Node docs page is cited.
 | SENTRY-NODE-001 | manifest `engines` / `node` | no (advisory) | `engines.node` must overlap `>=20.19.0 <22.0.0 \|\| >=22.12.0 <23.0.0 \|\| >=23.2.0` (Node 18 dropped; 22 needs 22.12+, 23 needs 23.2+). |
 | SENTRY-NODE-002 | selector `call` → `prohibit` | yes (removed export) | `startTransaction()` and `configureScope()` were removed in 8.x and are absent from the v11 export surface; use `startSpan()` / `getCurrentScope()`. |
 | SENTRY-NODE-003 | selector `call` → `prohibit` | yes (removed export) | `getCurrentHub()` and `getCurrentHubShim()` were removed in 9.x (with the `Hub` class); use `getCurrentScope()` / `getIsolationScope()` / `getClient()`. |
-| SENTRY-NODE-004 | selector `call` → `prohibit` | yes (removed export) | The `Sentry.Handlers` facade (`Handlers.requestHandler`, `Handlers.errorHandler`, `Handlers.trpcMiddleware`) is not part of the v11 export surface. |
+| SENTRY-NODE-004 | selector `call` → `prohibit` | yes (removed export) | The `Sentry.Handlers` facade (`Handlers.requestHandler`, `Handlers.tracingHandler`, `Handlers.errorHandler`, `Handlers.trpcMiddleware`) is not part of the v11 export surface. |
 | SENTRY-NODE-005 | selector `call` → `prohibit` | yes (removed export) | v11 removed/renamed `otlpIntegration` → `openTelemetryIntegration`, `inboundFiltersIntegration` → `eventFiltersIntegration`, `instrumentLangGraph` → `instrumentStateGraph`, and deleted `connectIntegration`, `generateInstrumentOnce`, `preloadOpenTelemetry`. |
 | SENTRY-NODE-006 | selector `import` → `prohibit` | yes (removed entry point) | `@sentry/node/init`, `@sentry/node/preload` and `@sentry/node/loader` are gone from the exports map; only `@sentry/node/import` remains. |
 | SENTRY-NODE-007 | selector `call init` → `checks` | no (advisory) | `sendDefaultPii`, `skipOpenTelemetrySetup`, `enableLogs` and `enableMetrics` are no longer read by `init()`; they must be migrated to `dataCollection` / `enableOpenTelemetrySetup` / deleted. |
-| SENTRY-NODE-008 | selector `call` → `requireAwait` | no (advisory) | `Sentry.flush()` and `Sentry.close()` return `Promise<boolean>`; an unawaited call loses buffered events at process or invocation end. |
+| SENTRY-NODE-008 | selector `call` → `requireAwait` | no (advisory) | `Sentry.flush()` and `Sentry.close()` return `Promise<boolean>`; an unawaited call can lose buffered events when `process.exit()` runs or an invocation is frozen. |
 | SENTRY-NODE-009 | selector `call` → `prohibit` | no (advisory) | `setupExpressErrorHandler`, `setupFastifyErrorHandler`, `setupKoaErrorHandler`, `setupHapiErrorHandler` and `expressErrorHandler` are deprecated in v11 because the framework integrations capture route errors themselves. |
 
-Blocking ledger: 5 blocking (removed-symbol prohibits) and 4 advisory (1 manifest + 3).
+Blocking ledger: 5 blocking (removed-symbol prohibits, each reproduced with 11.28.0) and 4 advisory (1 manifest + 3).
 No rule requires an inline DSN or any inline credential: `Sentry.init()` itself resolves
 `dsn` from `process.env.SENTRY_DSN`, so no init-level "credentials required" rule exists.
 

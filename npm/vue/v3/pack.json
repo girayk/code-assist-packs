@@ -37,7 +37,7 @@
         "advisory": true,
         "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/runtime-core/src/apiSetupHelpers.ts#L39-L44",
         "test": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/runtime-core/__tests__/apiSetupHelpers.spec.ts#L32-L44",
-        "requirement": "defineProps, defineEmits, defineExpose, defineOptions, defineSlots, defineModel and withDefaults are <script setup> compiler macros that are compiled away in Single File Components. The runtime exports are compiler-hint stubs that warn '<name>() is a compiler-hint helper that is only usable inside <script setup>' and return null.",
+        "requirement": "defineProps, defineEmits, defineExpose, defineOptions, defineSlots, defineModel and withDefaults are <script setup> compiler macros that are compiled away in Single File Components. The runtime exports are compiler-hint stubs that warn '<name>() is a compiler-hint helper that is only usable inside <script setup>' in development and return null or undefined.",
         "fix": "Declare props, emits, exposed bindings and models inside a <script setup> block of a .vue Single File Component; from plain .ts/.tsx modules use useAttrs/useSlots, props options or defineComponent instead."
       }
     },
@@ -54,14 +54,18 @@
         "default.set",
         "default.delete",
         "default.observable",
-        "default.extend",
-        "default.nextTick"
+        "default.extend"
       ],
       "prohibit": {
         "id": "VUE-002",
         "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/vue/src/index.ts#L106-L107",
-        "requirement": "The vue 3.5.48 package has no default export: packages/vue/src/index.ts only exports compile and re-exports @vue/runtime-dom. A Vue 2 style `import Vue from 'vue'` therefore yields undefined and Vue.use/Vue.set/Vue.component/Vue.mixin/Vue.filter/Vue.extend/Vue.observable/Vue.nextTick throw TypeError at runtime.",
+        "requirement": "The vue 3.5.48 package has no default export. import Vue from 'vue' does not link in ES modules (SyntaxError); in CommonJS, or with a bundler that only warns, Vue is undefined. The module object from require('vue') has no use, set, delete, component, directive, mixin, filter, extend or observable either, so the call throws TypeError.",
         "fix": "Use named imports and the application instance API: import { createApp } from 'vue'; const app = createApp(App); app.use(router); app.component('Name', Comp); app.provide(key, value)."
+      },
+      "when": {
+        "missingDependencies": [
+          "@vue/compat"
+        ]
       }
     },
     {
@@ -83,8 +87,13 @@
       "prohibit": {
         "id": "VUE-003",
         "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/vue/src/index.ts#L106-L107",
-        "requirement": "Vue 2 global APIs (Vue.set, Vue.del, Vue.observable, Vue.extend, Vue.mixin, Vue.use, Vue.component, Vue.directive, Vue.filter, Vue.prototype) are not exported by vue 3.5.48; named imports resolve to undefined and calling them throws TypeError.",
-        "fix": "Use the Vue 3 equivalents: reactive/ref for state, app.mixin/app.use/app.component/app.directive/app.config.globalProperties on the createApp() instance, and readonly() instead of Vue.observable."
+        "requirement": "The Vue 2 global APIs set, del, observable, extend, mixin, use, component, directive, filter and prototype are not exported by vue 3.5.48. A named import of them does not link in ES modules (SyntaxError); through a namespace import, in CommonJS, or with a bundler that only warns, the value is undefined and the call throws TypeError.",
+        "fix": "Use the Vue 3 equivalents: plain assignment on reactive()/ref() state instead of Vue.set and Vue.delete, reactive() instead of Vue.observable, defineComponent() instead of Vue.extend, and app.use/app.mixin/app.component/app.directive/app.config.globalProperties on the createApp() instance. Replace filters with functions or computed()."
+      },
+      "when": {
+        "missingDependencies": [
+          "@vue/compat"
+        ]
       }
     },
     {
@@ -100,9 +109,17 @@
       "argumentContract": {
         "argument": 1,
         "test": {
-          "kind": "plainObject",
-          "allowMissing": true,
-          "allowNull": true
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "allowMissing": true,
+              "allowNull": true
+            },
+            {
+              "kind": "array"
+            }
+          ]
         },
         "rule": {
           "id": "VUE-004",
@@ -140,7 +157,7 @@
           "id": "VUE-005",
           "advisory": true,
           "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/runtime-core/src/apiCreateApp.ts#L257-L261",
-          "requirement": "createApp(rootComponent) expects a component definition (component options object or functional component); a literal string, number, boolean or a missing argument produces an empty root vnode and Vue warns that the component is missing a template or render function.",
+          "requirement": "createApp(rootComponent) expects a component definition (component options object or functional component). A literal string, number, boolean, null or a missing argument becomes an empty component: Vue renders nothing and warns that the component is missing a template or render function, unless the full build finds a template in the mount container.",
           "fix": "Pass the imported root component: createApp(App).mount('#app')."
         }
       }
@@ -166,11 +183,18 @@
         "rule": {
           "id": "VUE-006",
           "advisory": true,
-          "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/runtime-core/src/apiCreateApp.ts#L358-L366",
-          "requirement": "app.mount(rootContainer) renders into the supplied container element or selector; calling mount() without a container passes undefined into the renderer and throws when Vue reads the container's DOM node.",
+          "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/runtime-dom/src/index.ts#L113-L115",
+          "requirement": "app.mount(rootContainer) renders into the supplied container element or selector. Without a container it returns undefined at once: nothing is rendered, and Vue shows no warning and throws no error.",
           "fix": "Pass the mount target: createApp(App).mount('#app') or app.mount(document.getElementById('app')!)."
         }
-      }
+      },
+      "fluent": [
+        "use",
+        "mixin",
+        "provide",
+        "component",
+        "directive"
+      ]
     },
     {
       "feature": "appUsePlugin",
@@ -205,7 +229,14 @@
           "requirement": "app.use(plugin) requires a function or an object with an install() method; a literal string or number plugin triggers the development warning 'A plugin must either be a function or an object with an \"install\" function.' and is ignored.",
           "fix": "Register a real plugin: app.use(router), app.use(pinia) or app.use({ install(app) { /* ... */ } })."
         }
-      }
+      },
+      "fluent": [
+        "use",
+        "mixin",
+        "provide",
+        "component",
+        "directive"
+      ]
     },
     {
       "feature": "watchCallback",
@@ -254,7 +285,7 @@
           "id": "VUE-009",
           "advisory": true,
           "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/reactivity/src/computed.ts#L198-L211",
-          "requirement": "computed(getterOrOptions) expects a getter function or a { get, set } object; anything else (including no argument) leaves the computed ref without a callable getter, so reading .value throws TypeError.",
+          "requirement": "computed(getterOrOptions) expects a getter function or a { get, set } object. No argument, undefined or null throws TypeError in the call itself; a string, number, boolean or array creates a ref without a callable getter, so reading .value throws TypeError.",
           "fix": "Call computed(() => derived) or computed({ get, set }); use ref(initial) for writable state that needs no derivation."
         }
       }
@@ -288,7 +319,7 @@
           "advisory": true,
           "source": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/reactivity/src/reactive.ts#L269-L277",
           "test": "https://github.com/vuejs/core/blob/66fe123e2cf87e5e9ee752e0d90af2494ca3048c/packages/reactivity/__tests__/reactive.spec.ts#L284-L299",
-          "requirement": "reactive()/shallowReactive()/readonly()/shallowReadonly() only proxy objects: a literal number, string, boolean or null target triggers the development warning 'value cannot be made reactive: <value>' and is returned unchanged, so mutations never trigger updates.",
+          "requirement": "reactive()/shallowReactive()/readonly()/shallowReadonly() only proxy objects: a literal number, string, boolean or null target triggers the development warning 'value cannot be made reactive: <value>' (or 'readonly' for the readonly functions) and is returned unchanged, so mutations never trigger updates.",
           "fix": "Pass an object or array, or wrap primitives in ref() instead of reactive()."
         }
       }
@@ -341,7 +372,7 @@
         "Plugins, global components and directives registered on app",
         "app.config.globalProperties used instead of Vue.prototype"
       ],
-      "example": "import { createApp } from 'vue'\nimport App from './App.vue'\nimport router from './router'\n\nconst app = createApp(App)\napp.use(router)\napp.component('GlobalButton', GlobalButton)\napp.provide('apiBase', 'https://api.example')\napp.mount('#app')",
+      "example": "import { createApp } from 'vue'\nimport App from './App.vue'\nimport GlobalButton from './GlobalButton.vue'\nimport router from './router'\n\nconst app = createApp(App)\napp.use(router)\napp.component('GlobalButton', GlobalButton)\napp.provide('apiBase', 'https://api.example')\napp.mount('#app')",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/essentials/application.html",
       "sources": [
@@ -360,7 +391,7 @@
       "avoid": "Template-only Options API with $on/$off, filters, and Vue.set for reactivity fixes",
       "prefer": "<script setup lang=\"ts\"> with ref/computed/defineProps/defineEmits",
       "checklist": [
-        "New components use <script setup>",
+        "New components preferably use <script setup>; the Options API still works",
         "Compiler macros are used only inside SFC <script setup> blocks",
         "No Vue 2 instance APIs ($on/$off/$once/$destroy) or filters remain",
         "State changes go through ref/reactive, not Vue.set"
@@ -389,7 +420,7 @@
         "Compiler macros stay inside .vue <script setup>",
         "Render functions in .tsx import from 'vue' with named imports"
       ],
-      "example": "// main.ts - analyzed by the engine\nimport { createApp } from 'vue'\nimport App from './App.vue'\ncreateApp(App).mount('#app')\n\n// useCounter.ts - analyzed by the engine\nexport function useCounter() { const n = ref(0); return { n, inc: () => n.value++ } }",
+      "example": "// main.ts - analyzed by the engine\nimport { createApp } from 'vue'\nimport App from './App.vue'\ncreateApp(App).mount('#app')\n\n// useCounter.ts - analyzed by the engine\nimport { ref } from 'vue'\nexport function useCounter() { const n = ref(0); return { n, inc: () => n.value++ } }",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/scaling-up/sfc.html",
       "sources": [
@@ -404,7 +435,7 @@
       "appliesTo": "Libraries supporting multiple Vue versions",
       "severity": "info",
       "when": "Publishing a library or migrating a large codebase",
-      "guidance": "vue 3.5.48 exposes `version` (3.5.48) and `compile` only in the full build; there is no runtime flag that turns Vue 3 into Vue 2. During a migration keep both APIs in one build only through the separate @vue/compat build, which is not part of this package; application code should drop Vue 2 idioms (Vue.use, Vue.prototype, filters, $on) instead of guarding them with runtime checks, and libraries should declare the Vue major they support in their peerDependencies.",
+      "guidance": "vue 3.5.48 exports `version` ('3.5.48') in every build. `compile` works only in the full build; in the runtime-only build, which bundlers use by default, it warns and returns undefined. There is no runtime flag that turns Vue 3 into Vue 2. During a migration keep both APIs in one build only through the separate @vue/compat build, which is not part of this package; application code should drop Vue 2 idioms (Vue.use, Vue.prototype, filters, $on) instead of guarding them with runtime checks, and libraries should declare the Vue major they support in their peerDependencies.",
       "avoid": "if (Vue.version.startsWith('2')) ... in shared code shipped for a Vue 3.5 app",
       "prefer": "Feature-detect Vue 3 APIs directly and drop Vue 2 branches",
       "checklist": [
@@ -452,7 +483,7 @@
       "appliesTo": "ref access",
       "severity": "must",
       "when": "Reading or writing refs in TypeScript and templates",
-      "guidance": "A ref is a plain object with a value property: in script code read and write count.value, in templates the compiler unwraps top-level refs so use {{ count }}. Inside reactive objects refs are also unwrapped on property access, and templates auto-unwrap refs declared with let/const in <script setup> or returned from setup(). Forgetting .value in a computed compares object identity instead of the primitive value, and assigning to a const ref name in script does not change the ref.",
+      "guidance": "A ref is an object with a value property: in script code read and write count.value, in templates the compiler unwraps top-level refs so use {{ count }}. Inside reactive objects refs are also unwrapped on property access, and templates auto-unwrap refs declared with let/const in <script setup> or returned from setup(). Refs in arrays and Maps are not unwrapped: use reactive([ref(1)])[0].value. Forgetting .value in script uses the ref object itself: count + 1 is '[object Object]1' and if (count) is always true. count++ or count = 1 on a const ref throws TypeError.",
       "avoid": "count++ on a const count = ref(0) inside script, or computed(() => count + 1)",
       "prefer": "count.value++; const doubled = computed(() => count.value * 2); <p>{{ count }}</p>",
       "checklist": [
@@ -498,7 +529,7 @@
       "appliesTo": "Destructuring reactive sources",
       "severity": "should",
       "when": "Passing reactive properties to composables or destructuring them",
-      "guidance": "Destructuring a reactive object copies the current value into a plain variable and breaks the link. toRef(object, key) creates a ref that stays linked to that property, and toRefs appears when spreading an object into a reactive return. In Vue 3.5, reactive props destructuring inside <script setup> is compiler-compiled and stays reactive, but props passed to composables should still be toRef'd so the composable receives a fresh ref on every access.",
+      "guidance": "Destructuring a reactive object copies the current value into a plain variable and breaks the link. toRef(object, key) creates a ref that stays linked to that property, and toRefs(object) does this for every property, for example before a composable returns a reactive object. In Vue 3.5, destructured props inside <script setup> are compiled to props access and stay reactive, but a destructured prop that is passed to a function is only its current value: pass a getter (() => query) or toRef(() => query). Passing it directly to watch() or toRef() is a compile error.",
       "avoid": "const { query } = filters (plain destructuring of a reactive object)",
       "prefer": "const query = toRef(filters, 'query') or const { query } = toRefs(filters)",
       "checklist": [
@@ -507,7 +538,7 @@
         "Composables accept MaybeRefOrGetter<T> for props that may change",
         "Vue 3.5 props destructuring is relied on only in <script setup>"
       ],
-      "example": "import { toRef, toRefs } from 'vue'\n\nconst query = toRef(filters, 'query')\nconst { page } = toRefs(filters)\nexport function useSearch(queryRef: MaybeRefOrGetter<string>) {\n  return computed(() => toValue(queryRef).trim())\n}",
+      "example": "import { computed, toRef, toRefs, toValue, type MaybeRefOrGetter } from 'vue'\n\nconst query = toRef(filters, 'query')\nconst { page } = toRefs(filters)\nexport function useSearch(queryRef: MaybeRefOrGetter<string>) {\n  return computed(() => toValue(queryRef).trim())\n}",
       "exampleLang": "ts",
       "source": "https://vuejs.org/api/reactivity-utilities.html",
       "sources": [
@@ -522,7 +553,7 @@
       "appliesTo": "Performance of reactivity",
       "severity": "should",
       "when": "Storing big data sets, class instances, maps of external objects or component definitions",
-      "guidance": "Deep reactivity via reactive()/ref() wraps every nested property in a proxy, which is expensive for large object graphs and can break class instances. shallowRef makes only .value reactive (assign a new object to trigger updates), shallowReactive tracks only root properties, and markRaw(object) exempts an object from proxying (for example a chart instance, a Map of DOM nodes or a component definition stored in state).",
+      "guidance": "Deep reactivity via reactive()/ref() wraps every nested object in a proxy when it is read, which is expensive for large object graphs and breaks class instances with private fields. shallowRef makes only .value reactive (assign a new object to trigger updates), shallowReactive tracks only root properties, and markRaw(object) exempts an object from proxying (for example a chart instance, a Map of DOM nodes or a component definition stored in state).",
       "avoid": "reactive(thirdPartyChartInstance) or deep ref() over a 50k-row dataset",
       "prefer": "const rows = shallowRef<Row[]>([]); rows.value = nextRows; const chart = markRaw(createChart())",
       "checklist": [
@@ -546,7 +577,7 @@
       "appliesTo": "computed()",
       "severity": "must",
       "when": "Deriving values from reactive state",
-      "guidance": "computed() is cached and lazily re-evaluated only when its reactive dependencies change; the getter must be pure and synchronous. Writing to state or mutating arrays inside a computed getter causes 'computed is still dirty after getter execution' loops and undefined behaviour. Use watch or explicit actions for side effects, and computeds with get/set only when a writable derived value (such as a full name split into first/last) is needed.",
+      "guidance": "computed() is cached and lazily re-evaluated only when its reactive dependencies change; the getter must be pure and synchronous, because reads after an await are not tracked. Vue does not warn about writes in a getter: a getter that changes its own dependency runs again on every read and returns a different value each time. Use watch or explicit actions for side effects, and computeds with get/set only when a writable derived value (such as a full name split into first/last) is needed.",
       "avoid": "computed(() => { items.push(newItem); return items.length })",
       "prefer": "const total = computed(() => items.value.reduce((sum, i) => sum + i.price, 0))",
       "checklist": [
@@ -569,7 +600,7 @@
       "appliesTo": "defineProps / props option",
       "severity": "must",
       "when": "Declaring component inputs",
-      "guidance": "In <script setup> declare inputs with defineProps<{ count?: number }>() (type-only, erased at compile time) or the runtime form defineProps({ count: { type: Number, default: 0 } }) when you need runtime validation, defaults for missing props or documentation. Props are readonly one-way bindings: never assign to a prop inside the child; emit an event and let the parent update its own state. Use withDefaults only where type-only props need defaults in Vue < 3.5, or use reactive props destructure defaults in 3.5+.",
+      "guidance": "In <script setup> declare inputs with defineProps<{ count?: number }>() (the compiler turns the types into runtime props) or the runtime form defineProps({ count: { type: Number, default: 0 } }) when you need a validator function or write plain JavaScript. Props are readonly one-way bindings: never assign to a prop inside the child; emit an event and let the parent update its own state. Development builds warn and ignore such a write, production builds change only the child's copy. Changing a property of an object prop changes the parent's object. Use withDefaults only where type-only props need defaults in Vue < 3.5, or use reactive props destructure defaults in 3.5+.",
       "avoid": "props.count = 1 inside the child, or mutating an object prop in place",
       "prefer": "defineProps<{ count?: number }>() plus emit('update:count', next)",
       "checklist": [
@@ -593,7 +624,7 @@
       "appliesTo": "defineEmits / emits option",
       "severity": "must",
       "when": "A component notifies its parent",
-      "guidance": "Declare emits with defineEmits<{ (e: 'change', value: string): void }>() or the runtime array/object form so Vue documents and validates the component's event contract. Emitted names use kebab-case in templates (@update:model-value) while camelCase in the emit call is matched automatically. Emits do not bubble like DOM events: a parent listens with v-on on the component tag. Native listeners on the root element fall through as attributes (inheritAttrs), not as declared emits.",
+      "guidance": "Declare emits with defineEmits<{ (e: 'change', value: string): void }>() or the runtime array/object form so Vue documents and validates the component's event contract. Emitted names use kebab-case in templates (@update:model-value) while camelCase in the emit call is matched automatically. If a child emits click without declaring it, one click runs the parent's listener twice: once for the emit and once as a native listener on the root element. Emits do not bubble like DOM events: a parent listens with v-on on the component tag. Native listeners on the root element fall through as attributes (inheritAttrs), not as declared emits.",
       "avoid": "Emitting undeclared events or assuming an emitted event bubbles like a DOM event",
       "prefer": "defineEmits<{ (e: 'update:count', value: number): void }>() and emit('update:count', next)",
       "checklist": [
@@ -624,7 +655,7 @@
         "v-model is implemented with defineModel inside <script setup>",
         "Named models are declared with defineModel('name') and bound with v-model:name",
         "The model is used as a ref in the component",
-        "Defaults are passed via defineModel({ default: ... }) when needed"
+        "defineModel({ default: ... }) is used only when the parent may omit v-model: a bound parent value that is undefined stays undefined while the child shows the default"
       ],
       "example": "<script setup lang=\"ts\">\nconst model = defineModel<string>({ default: '' })\n</script>\n\n<template>\n  <input v-model=\"model\" />\n</template>\n\n<!-- parent: <TextField v-model=\"name\" /> -->",
       "exampleLang": "vue",
@@ -654,7 +685,7 @@
       "source": "https://vuejs.org/guide/components/slots.html",
       "sources": [
         "https://vuejs.org/guide/components/registration.html",
-        "https://vuejs.org/api/built-in-components.html"
+        "https://vuejs.org/api/built-in-special-elements.html"
       ]
     },
     {
@@ -688,16 +719,16 @@
       "appliesTo": "watch / watchEffect",
       "severity": "should",
       "when": "Reacting to state changes in side effects",
-      "guidance": "watch(source, callback) is lazy: it runs only when the explicit source changes, gives you old and new values, and is the right tool for async work keyed to a specific ref (search query, route param). watchEffect(fn) runs immediately and re-tracks every reactive read inside fn, which is convenient for synchronising derived effects but hides the dependency list. Use flush: 'post' when the effect must read the updated DOM, and flush: 'sync' only when you truly need synchronous reactions.",
+      "guidance": "watch(source, callback) is lazy: it runs only when the explicit source changes, gives you old and new values, and is the right tool for async work keyed to a specific ref (search query, route param). watchEffect(fn) runs immediately and re-tracks every reactive read inside fn that happens before its first await, which is convenient for synchronising derived effects but hides the dependency list. Use flush: 'post' when the effect must read the updated DOM, and flush: 'sync' only when you truly need synchronous reactions.",
       "avoid": "watchEffect(() => { fetch(`/api?q=${query.value}`) }) without handling stale responses or options",
-      "prefer": "watch(query, async (value, _old, onCleanup) => { const c = new AbortController(); onCleanup(() => c.abort()); await fetch(url(value), { signal: c.signal }) })",
+      "prefer": "watch(query, async (q, _old, onCleanup) => { const c = new AbortController(); onCleanup(() => c.abort()); try { results.value = await load(q, c.signal) } catch (e) { if (!c.signal.aborted) throw e } })",
       "checklist": [
         "watch is used when the trigger is a specific source",
         "watchEffect is reserved for effects whose dependencies are reactive reads",
         "source is a getter (() => state.x) for deep or derived reads, not a raw value",
         "immediate/deep/flush options are chosen deliberately"
       ],
-      "example": "watch(query, async (q, _old, onCleanup) => {\n  const controller = new AbortController()\n  onCleanup(() => controller.abort())\n  results.value = await fetchResults(q, controller.signal)\n})",
+      "example": "watch(query, async (q, _old, onCleanup) => {\n  const controller = new AbortController()\n  onCleanup(() => controller.abort())\n  try {\n    results.value = await fetchResults(q, controller.signal)\n  } catch (error) {\n    if (!controller.signal.aborted) throw error // an aborted request is not an error\n  }\n})",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/essentials/watchers.html",
       "sources": [
@@ -711,14 +742,14 @@
       "appliesTo": "watch / watchEffect cleanup",
       "severity": "must",
       "when": "A watcher starts async work, subscriptions or timers",
-      "guidance": "A watcher created in setup is bound to the component instance and stopped on unmount, but its outstanding async work is not. Register cleanup inside the watcher: the callback receives onCleanup as its third argument, watchEffect receives it as its first argument, and onWatcherCleanup(fn) can be called during synchronous execution. Cleanup runs before the next re-run of the effect and when the scope is disposed, so abort requests, clear timers and remove listeners there. Explicit stop handles are needed only for watchers created outside a component.",
+      "guidance": "A watcher created in setup is bound to the component instance and stopped on unmount, but its outstanding async work is not. Register cleanup inside the watcher: the callback receives onCleanup as its third argument, watchEffect receives it as its first argument, and onWatcherCleanup(fn) can be called during synchronous execution. Cleanup runs before the next re-run of the effect and when the scope is disposed, so abort requests, clear timers and remove listeners there. Explicit stop handles are needed for watchers created outside a component and for watchers created asynchronously, for example in a setTimeout callback, because Vue does not stop those on unmount.",
       "avoid": "Tracking the previous request manually in a shared variable without aborting, or never cleaning timers",
       "prefer": "watch(source, (value, _old, onCleanup) => { onCleanup(() => cleanup()) })",
       "checklist": [
         "Every async watcher aborts or ignores stale results in onCleanup",
         "Timers and DOM listeners are removed in cleanup",
         "Watchers created outside setup call their stop handle on teardown",
-        "onWatcherCleanup is used when cleanup must be registered after an await"
+        "onWatcherCleanup is called before the first await of the callback; after an await only the onCleanup argument works"
       ],
       "example": "watch(source, (value, _old, onCleanup) => {\n  const timer = setTimeout(() => doWork(value), 200)\n  onCleanup(() => clearTimeout(timer))\n})\n\nconst stop = watchEffect(() => { /* ... */ })\nstop()",
       "exampleLang": "ts",
@@ -735,11 +766,11 @@
       "appliesTo": "onMounted / onUnmounted / onBeforeMount / onUpdated and friends",
       "severity": "must",
       "when": "Using Composition API lifecycle hooks",
-      "guidance": "onMounted, onUnmounted and the other on* hooks register against the active component instance and must be called synchronously during setup() or in a composable called from setup. Calling them after an await or inside a later callback loses the active instance: Vue warns that the hook is called when there is no active component instance. Hooks registered inside an effectScope or a composable still bind to the component that owns the scope. onUnmounted is the cleanup counterpart; onServerPrefetch runs only during SSR.",
+      "guidance": "onMounted, onUnmounted and the other on* hooks register against the active component instance and must be called synchronously during setup() or in a composable called from setup. Calling them after an await in an async setup() or inside a later callback loses the active instance: the hook never runs, and development builds warn that there is no active component instance. A top-level await in <script setup> is safe, because the compiler restores the instance after it. Hooks registered inside an effectScope or a composable bind to the component whose setup is running, not to the owner of the scope. onUnmounted is the cleanup counterpart; onServerPrefetch runs only during SSR.",
       "avoid": "async setup() { await load(); onMounted(() => {}) }",
       "prefer": "Call onMounted/onUnmounted at the top of setup or in a composable called synchronously",
       "checklist": [
-        "All on* hooks are registered before the first await in setup",
+        "All on* hooks are registered before the first await in an async setup() or async composable",
         "Cleanup of timers/subscriptions happens in onUnmounted",
         "Composables register hooks synchronously",
         "onServerPrefetch used for SSR-only data fetching"
@@ -805,7 +836,7 @@
       "topic": "composables-and-di",
       "title": "Extract stateful logic into use* composables that only call lifecycle hooks synchronously",
       "appliesTo": "Composables",
-      "severity": "must",
+      "severity": "should",
       "when": "Sharing stateful logic between components",
       "guidance": "A composable is a plain function named useSomething that uses ref/reactive/computed/watch and lifecycle hooks inside the calling component's setup scope. Return refs (not reactive objects you want destructured without toRefs) and wrap cleanup in effectScope/onScopeDispose so the composable works both inside components and in standalone scopes. Call composables synchronously from setup or other composables; avoid side effects at module scope and accept MaybeRefOrGetter<T> inputs so callers can pass refs, getters or plain values (toValue normalises them).",
       "avoid": "A composable that registers hooks after an await, or exports module-level reactive state",
@@ -816,7 +847,7 @@
         "Inputs accept MaybeRefOrGetter and use toValue",
         "Cleanup is registered with onScopeDispose or the owning component's onUnmounted"
       ],
-      "example": "export function useInterval(callback: () => void, interval: MaybeRefOrGetter<number>) {\n  let timer: ReturnType<typeof setInterval> | undefined\n  const start = () => { timer = setInterval(callback, toValue(interval)) }\n  const stop = () => timer && clearInterval(timer)\n  onMounted(start)\n  onUnmounted(stop)\n  onScopeDispose(stop)\n  return { start, stop }\n}",
+      "example": "export function useInterval(callback: () => void, interval: MaybeRefOrGetter<number>) {\n  let timer: ReturnType<typeof setInterval> | undefined\n  const stop = () => clearInterval(timer)\n  const start = () => {\n    stop() // a second start() must not leak the first timer\n    timer = setInterval(callback, toValue(interval))\n  }\n  onMounted(start)\n  onScopeDispose(stop)\n  return { start, stop }\n}",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/reusability/composables.html",
       "sources": [
@@ -829,15 +860,15 @@
       "topic": "composables-and-di",
       "title": "Type provide/inject keys with InjectionKey symbols and supply defaults",
       "appliesTo": "provide / inject",
-      "severity": "must",
+      "severity": "should",
       "when": "Passing values down a component tree without prop drilling",
-      "guidance": "provide(key, value) makes a value available to all descendants; inject(key, defaultValue) reads it. Use a symbol typed as InjectionKey<T> (export const apiKey: InjectionKey<Api> = Symbol('api')) so provide and inject are type-checked and keys cannot collide with strings. Always supply a default or fail loudly when the provider is optional, and never provide reactive state that the provider does not own: provide a readonly view or refs so injectors cannot mutate the provider's internals. provide/inject work in setup (and app.provide for app-level values); calling provide after an await warns that it can only be used inside setup.",
+      "guidance": "provide(key, value) makes a value available to all descendants; inject(key, defaultValue) reads it. Use a symbol typed as InjectionKey<T> (export const apiKey: InjectionKey<Api> = Symbol('api')) so provide and inject are type-checked and keys cannot collide with strings. Always supply a default or fail loudly when the provider is optional, and do not let injectors change the provider's state: every descendant can write to an injected ref or reactive object, so wrap it in readonly() and provide a function for changes. provide/inject work in setup (and app.provide for app-level values); calling provide after an await warns that it can only be used inside setup.",
       "avoid": "String injection keys shared across libraries, or provide() after an await",
       "prefer": "export const apiKey: InjectionKey<Api> = Symbol('api'); provide(apiKey, api); const api = inject(apiKey, defaultApi)",
       "checklist": [
         "Injection keys are typed InjectionKey symbols exported from one module",
         "inject has a default or an explicit 'must be provided' error",
-        "Provided values are refs/readonly state, not mutable internals",
+        "Provided state is wrapped in readonly(); changes go through provided functions",
         "app.provide is used for application-wide values"
       ],
       "example": "export const apiKey: InjectionKey<ApiClient> = Symbol('api')\n\n// provider\nprovide(apiKey, apiClient)\n\n// consumer\nconst api = inject(apiKey)\nif (!api) throw new Error('ApiClient was not provided')",
@@ -864,7 +895,7 @@
         "inheritAttrs: false precedes manual v-bind=\"$attrs\" forwarding",
         "Named slot presence is checked via slots.header before rendering"
       ],
-      "example": "<script setup lang=\"ts\">\ndefineOptions({ inheritAttrs: false })\nconst attrs = useAttrs()\n</script>\n\n<template>\n  <label>Name <input v-bind=\"attrs\" /></label>\n</template>",
+      "example": "<script setup lang=\"ts\">\nimport { useAttrs } from 'vue'\n\ndefineOptions({ inheritAttrs: false })\nconst attrs = useAttrs()\n</script>\n\n<template>\n  <label>Name <input v-bind=\"attrs\" /></label>\n</template>",
       "exampleLang": "vue",
       "source": "https://vuejs.org/guide/components/attrs.html",
       "sources": [
@@ -879,9 +910,9 @@
       "appliesTo": "Application state sharing",
       "severity": "should",
       "when": "Multiple distant components need the same state",
-      "guidance": "For simple shared state create a composable store module that declares const state = reactive({...}) at module scope and exports read-only state plus mutating functions (the official state-management guide's simple pattern). For app-wide services install a plugin with app.use that calls app.provide(key, store) so tests can supply a fresh instance. Reserve a dedicated state library for large apps; either way components never mutate shared state directly, they call the exported actions.",
+      "guidance": "For simple shared state create a composable store module that declares const state = reactive({...}) at module scope and exports read-only state plus mutating functions (the official state-management guide's simple pattern). For app-wide services install a plugin with app.use that calls app.provide(key, store) so tests can supply a fresh instance. Reserve a dedicated state library for large apps; either way components never mutate shared state directly, they call the exported actions. With server-side rendering a module-level store is shared by all requests and leaks data between users: create it per request (VUE-BP-029).",
       "avoid": "Exporting a mutable reactive object that components write to directly",
-      "prefer": "export const store = reactive({ count: 0 }); export function increment() { store.count++ }",
+      "prefer": "const state = reactive({ count: 0 }); export const counter = readonly(state); export function increment() { state.count++ }",
       "checklist": [
         "Shared state is created in one module or provided by a plugin",
         "Mutations go through exported actions",
@@ -912,7 +943,7 @@
         "Registration happens on the app instance before mount()",
         "No Vue 2 style global Vue.directive/Vue.use calls"
       ],
-      "example": "const focus = { mounted(el: HTMLElement) { el.focus() } }\n\nconst plugin = { install(app: App) { app.directive('focus', focus) } }\n\nconst app = createApp(App)\napp.use(plugin)\napp.mount('#app')",
+      "example": "const focus = { mounted(el: HTMLElement) { el.focus() } }\n\nconst plugin = { install(app: App) { app.directive('focus', focus) } }\n\nconst app = createApp(RootComponent)\napp.use(plugin)\napp.mount('#app')",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/reusability/custom-directives.html",
       "sources": [
@@ -923,25 +954,26 @@
     {
       "id": "VUE-BP-026",
       "topic": "performance-and-ssr",
-      "title": "Load route-level and heavy components with defineAsyncComponent and Suspense boundaries",
+      "title": "Load heavy components with defineAsyncComponent and add Suspense only on purpose",
       "appliesTo": "defineAsyncComponent / <Suspense>",
       "severity": "should",
       "when": "A component is large, rarely used or should not block the initial render",
-      "guidance": "defineAsyncComponent(() => import('./Heavy.vue')) code-splits the component; pass the options object form ({ loader, loadingComponent, errorComponent, delay, timeout, onError }) to control the loading and failure states. Async components can be awaited by a parent <Suspense> boundary with fallback and error slots. Use defineAsyncComponent for components, and keep the trigger (v-if / dynamic component) explicit so the loader is not started until needed.",
+      "guidance": "defineAsyncComponent(() => import('./Heavy.vue')) code-splits the component; pass the options object form ({ loader, loadingComponent, errorComponent, delay, timeout, onError }) to control the loading and failure states. delay defaults to 200 ms and timeout to never. Do not use it for routes: give the router the import function itself (component: () => import('./Page.vue')). Below a parent <Suspense> the fallback slot is shown and loadingComponent, delay and timeout are ignored, unless suspensible: false is set. <Suspense> is experimental and has only the default and fallback slots; handle errors with errorComponent or onErrorCaptured. Keep the trigger (v-if / dynamic component) explicit so the loader is not started until needed.",
       "avoid": "defineAsyncComponent() with a non-loader argument, or importing every component eagerly",
       "prefer": "defineAsyncComponent({ loader: () => import('./Heavy.vue'), loadingComponent: Spinner, errorComponent: ErrorBox, delay: 200, timeout: 10000 })",
       "checklist": [
         "Loader is a function returning an import()",
         "loadingComponent/errorComponent are provided for user feedback",
         "delay/timeout are tuned to avoid flashing spinners",
-        "Suspense boundaries wrap async components where appropriate"
+        "A <Suspense> boundary is used only where its fallback should replace loadingComponent, delay and timeout"
       ],
       "example": "const HeavyChart = defineAsyncComponent({\n  loader: () => import('./HeavyChart.vue'),\n  loadingComponent: Spinner,\n  errorComponent: ErrorBox,\n  delay: 200,\n  timeout: 10000,\n})",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/components/async.html",
       "sources": [
         "https://vuejs.org/guide/built-ins/suspense.html",
-        "https://vuejs.org/guide/best-practices/performance.html"
+        "https://vuejs.org/guide/best-practices/performance.html",
+        "https://router.vuejs.org/guide/advanced/lazy-loading.html"
       ]
     },
     {
@@ -951,16 +983,16 @@
       "appliesTo": "Render performance",
       "severity": "should",
       "when": "Diagnosing re-render or DOM update costs",
-      "guidance": "Vue's own performance guide starts with measuring (browser profiler, Vue Devtools timeline) rather than applying patterns blindly. The highest-leverage built-in tools are computed caching (replace method calls in templates that recompute derived values), stable keys in v-for lists so the renderer reuses DOM nodes, v-once for static subtrees, shallowRef/markRaw for large structures (VUE-BP-009) and lazy loading of heavy components. Keep each list item keyed by a stable identity, never by index when items can reorder.",
+      "guidance": "Vue's own performance guide starts with measuring (browser profiler, Vue Devtools timeline) rather than applying patterns blindly. The highest-leverage built-in tools are computed caching (replace method calls in templates that recompute derived values), stable keys in v-for lists so the renderer reuses DOM nodes, v-once for content that must never change after the first render (the compiler already caches fully static markup), shallowRef/markRaw for large structures (VUE-BP-009) and lazy loading of heavy components. Keep each list item keyed by a stable identity, never by index when items can reorder.",
       "avoid": "v-for=\"item in items\" without :key, or method calls in templates that derive aggregates",
-      "prefer": ":key=\"item.id\", computed for derived values, v-once for static markup",
+      "prefer": ":key=\"item.id\", computed for derived values, v-once for content that never changes after the first render",
       "checklist": [
         "Every v-for has a stable :key",
         "Derived values in templates come from computed properties",
-        "Static subtrees use v-once where safe",
+        "v-once is used only on content that must not update after the first render",
         "Performance work is driven by profiler measurements"
       ],
-      "example": "<template>\n  <li v-for=\"item in sortedItems\" :key=\"item.id\">{{ item.name }}</li>\n</template>\n\n<script setup lang=\"ts\">\nconst sortedItems = computed(() => [...items.value].sort((a, b) => a.name.localeCompare(b.name)))\n</script>",
+      "example": "<script setup lang=\"ts\">\nimport { computed } from 'vue'\n\nconst props = defineProps<{ items: { id: number; name: string }[] }>()\nconst sortedItems = computed(() => [...props.items].sort((a, b) => a.name.localeCompare(b.name)))\n</script>\n\n<template>\n  <li v-for=\"item in sortedItems\" :key=\"item.id\">{{ item.name }}</li>\n</template>",
       "exampleLang": "vue",
       "source": "https://vuejs.org/guide/best-practices/performance.html",
       "sources": [
@@ -975,7 +1007,7 @@
       "appliesTo": "SSR with vue/server-renderer",
       "severity": "must",
       "when": "Serving server-rendered HTML and hydrating it in the browser",
-      "guidance": "Server-rendered apps use createSSRApp(App) on both sides: renderToString from vue/server-renderer produces the HTML on the server and the client calls createSSRApp(App).mount('#app') so Vue hydrates the existing markup instead of re-rendering it. The server and client must render the same tree in the same state; any mismatch is reported as a hydration warning and forces client re-render. Pass data to the app as props or provide it from a per-request store.",
+      "guidance": "Server-rendered apps use createSSRApp(App) on both sides: renderToString from vue/server-renderer produces the HTML on the server and the client calls createSSRApp(App).mount('#app') so Vue hydrates the existing markup instead of re-rendering it. The server and client must render the same tree in the same state; development builds warn about a mismatch. Vue repairs different text and elements, but keeps a wrong class, style or attribute from the server, and a production build does not report those. Pass data to the app as props or provide it from a per-request store.",
       "avoid": "createApp on the client when the HTML was server-rendered, or rendering different trees on server and client",
       "prefer": "createSSRApp(App) on both sides; renderToString(app) on the server, mount('#app') on the client",
       "checklist": [
@@ -984,7 +1016,7 @@
         "Initial data is identical on both sides",
         "Hydration warnings fail the build/test"
       ],
-      "example": "// entry-server.ts\nimport { createSSRApp } from 'vue'\nimport { renderToString } from 'vue/server-renderer'\nexport async function render() {\n  const app = createSSRApp(App)\n  return await renderToString(app)\n}\n\n// entry-client.ts\ncreateSSRApp(App).mount('#app')",
+      "example": "// entry-server.ts\nimport { createSSRApp } from 'vue'\nimport { renderToString } from 'vue/server-renderer'\nimport App from './App.vue'\n\nexport async function render() {\n  const app = createSSRApp(App)\n  return await renderToString(app)\n}\n\n// entry-client.ts\nimport { createSSRApp } from 'vue'\nimport App from './App.vue'\n\ncreateSSRApp(App).mount('#app')",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/scaling-up/ssr.html",
       "sources": [
@@ -1071,21 +1103,21 @@
       "appliesTo": "TypeScript dependency injection",
       "severity": "should",
       "when": "Providing services or config through the component tree or app instance",
-      "guidance": "Declare an injection key as `const key: InjectionKey<Service> = Symbol('service')`; provide(key, service) and inject(key) then check types and return Service | undefined. For app.config.globalProperties declarations, augment the ComponentCustomProperties interface in an ambient declaration file so templates and Options API code see the added properties. useTemplateRef, useSlots and useAttrs return properly typed objects without any cast.",
+      "guidance": "Declare an injection key as `const key: InjectionKey<Service> = Symbol('service')`; provide(key, service) and inject(key) then check types and return Service | undefined. For app.config.globalProperties declarations, augment the ComponentCustomProperties interface with declare module 'vue' so templates and Options API code see the added properties. The file needs at least one top-level import or export, for example export {}: without it the declaration replaces all types of vue. Values from useAttrs() are typed unknown.",
       "avoid": "String keys and `as any` casts to recover the injected type",
       "prefer": "Symbol keys typed as InjectionKey<T>, with module augmentation for globalProperties",
       "checklist": [
         "Injection keys are InjectionKey<T> symbols",
         "inject results are narrowed (default or throw)",
-        "Global property augmentations live in a .d.ts module augmentation",
+        "Global property augmentations live in a file with a top-level import or export (add export {} to a .d.ts)",
         "No any casts at inject sites"
       ],
-      "example": "// keys.ts\nexport const configKey: InjectionKey<AppConfig> = Symbol('config')\n\ndeclare module 'vue' {\n  interface ComponentCustomProperties {\n    $config: AppConfig\n  }\n}",
+      "example": "// keys.ts\nimport type { InjectionKey } from 'vue'\n\nexport const configKey: InjectionKey<AppConfig> = Symbol('config')\n\ndeclare module 'vue' {\n  interface ComponentCustomProperties {\n    $config: AppConfig\n  }\n}",
       "exampleLang": "ts",
       "source": "https://vuejs.org/guide/typescript/composition-api.html",
       "sources": [
         "https://vuejs.org/guide/components/provide-inject.html",
-        "https://vuejs.org/guide/typescript/overview.html"
+        "https://vuejs.org/guide/typescript/options-api.html"
       ]
     },
     {
@@ -1095,7 +1127,7 @@
       "appliesTo": "Render functions / TSX components",
       "severity": "info",
       "when": "A component must be authored as a .tsx render function instead of an SFC",
-      "guidance": "Components can be authored with defineComponent({ setup() { return () => h('div', ...) } }) or JSX in a .tsx file using the jsx-runtime export of vue; these files are analyzed by plain TypeScript tooling and by this pack. In render functions import h, defineComponent and the reactivity helpers as named imports, keep props typed with PropType or the object-of-constructors form, and remember there are no compiler macros: props come from the first argument of setup(props, ctx), and v-model becomes explicit modelValue/onUpdate:modelValue props.",
+      "guidance": "Components can be authored with defineComponent({ setup() { return () => h('div', ...) } }) or JSX in a .tsx file (tsconfig \"jsx\": \"preserve\" and \"jsxImportSource\": \"vue\"); these files are analyzed by plain TypeScript tooling and by this pack. In render functions import h, defineComponent and the reactivity helpers as named imports, keep props typed with PropType or the object-of-constructors form, and remember there are no compiler macros: props come from the first argument of setup(props, ctx), and v-model becomes explicit modelValue/onUpdate:modelValue props.",
       "avoid": "Copying <script setup> macros (defineProps) into .tsx files, where they hit the runtime stub",
       "prefer": "defineComponent with typed props and a returned render function, or SFCs for template-heavy components",
       "checklist": [

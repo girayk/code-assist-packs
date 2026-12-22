@@ -16,18 +16,18 @@ engine-independent contract inventory.
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | SVELTE-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=18`. |
-| SVELTE-002 | call `walk` from `svelte/compiler` | yes | `walk` was removed from `svelte/compiler` in v5; the stub always throws. |
+| SVELTE-002 | call `walk` from `svelte/compiler` | yes | `walk` was removed from `svelte/compiler` in v5; the stub always throws. Install `estree-walker` and import `walk` from it. |
 | SVELTE-003 | call `createEventDispatcher` from `svelte` | no | Deprecated in v5; components should accept callback props. |
-| SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; only meaningful in legacy mode. |
-| SVELTE-005 | call `render` from `svelte/server` option `csp` | yes | `csp.hash: true` together with `csp.nonce` throws `invalid_csp`. |
-| SVELTE-006 | call `mount` options `target` | no | `mount(component, { target })` needs a DOM target. |
-| SVELTE-007 | call `hydrate` options `target` | no | `hydrate(component, { target })` reads `options.target`. |
+| SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; works in legacy mode, throws `lifecycle_legacy_only` in runes mode. |
+| SVELTE-005 | call `render` from `svelte/server` option `csp` | yes | `csp.hash` and `csp.nonce` that are both truthy throw `invalid_csp`; an empty nonce does not. |
+| SVELTE-006 | call `mount` options `target`, `anchor`, `renderer` | no | `mount(component, { target })` needs a DOM target; reported when all three are missing. |
+| SVELTE-007 | call `hydrate` options `target` | no | `hydrate(component, { target })` reads `options.target` and throws a `TypeError` without it. |
 | SVELTE-008 | call `unmount` argument 0 | no | `unmount` needs the instance returned by `mount`/`hydrate`. |
 
 The complete, engine-independent inventory of 116 catalogued rows (API and
 removal contracts plus every runtime error code) is catalogued in
-[sdk-contracts.md](sdk-contracts.md), including the eight engine gaps that the
-current AST engine cannot express without false positives.
+[sdk-contracts.md](sdk-contracts.md). The contracts that the current AST engine
+cannot express without false positives are listed in [evidence.md](evidence.md).
 
 ## Best practices (35 across 7 topics)
 
@@ -43,8 +43,8 @@ patterns, a `checklist` and a short `example`.
 | components-and-snippets | 5 | `children` snippet, parameterised/recursive snippets, callback props, `$props()` destructuring, keyed `{#each}`. |
 | effects-and-lifecycle | 5 | Effect cleanup, `onMount`/`onDestroy`, `$effect.pre` vs legacy update hooks, `untrack`/`tick`/`flushSync`, `getAbortSignal`/`$effect.root`. |
 | bindings-and-events | 5 | `onclick` event attributes, `bind:value`/`bind:group`, `bind:this`, actions and `{@attach}`, bindings inside `{#each}`. |
-| ssr-and-hydration | 5 | `render`/`hydrate` entry points, CSP hash vs nonce, SSR-safe browser access, `<svelte:boundary>`, await expressions and hydratable data. |
-| v5-migration | 5 | `let`/`export let`/`$:` mapping, `mount` instead of `new`, slots to snippets, removed compiler options, `svelte/legacy` debt. |
+| ssr-and-hydration | 5 | `render`/`hydrate` entry points, CSP hash vs nonce, SSR-safe browser access, `<svelte:boundary>` and `transformError`, await expressions and `hydratable`. |
+| v5-migration | 5 | `let`/`export let`/`$:` mapping, `mount` instead of `new`, slots to snippets, removed and ignored compiler options, `svelte/legacy` debt. |
 
 ## Scope boundaries
 

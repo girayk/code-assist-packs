@@ -1,0 +1,121 @@
+[
+  {
+    "rule": "VUE-002",
+    "blocks": true,
+    "name": "Vue 2 plugin registration on the default import",
+    "files": {
+      "src/main.ts": [
+        "import Vue from 'vue';",
+        "const plugin = { install() {} };",
+        "Vue.use(plugin);"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-002",
+    "blocks": true,
+    "name": "Vue.set on the default import inside a function",
+    "files": {
+      "src/user.ts": [
+        "import Vue from 'vue';",
+        "export function rename(user: Record<string, unknown>, name: string) {",
+        "  Vue.set(user, 'name', name);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-002",
+    "blocks": false,
+    "name": "nextTick exists on the CommonJS module object",
+    "files": {
+      "src/a.js": [
+        "const Vue = require('vue');",
+        "module.exports = async function flush() {",
+        "  await Vue.nextTick();",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-002",
+    "blocks": false,
+    "name": "nextTick through a namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as Vue from 'vue';",
+        "export const flush = () => Vue.nextTick();"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-002",
+    "blocks": false,
+    "name": "the migration build has the Vue 2 default export",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"type\":\"module\",\"dependencies\":{\"vue\":\"3.5.48\",\"@vue/compat\":\"3.5.48\"}}"
+      ],
+      "package-lock.json": [
+        "{\"lockfileVersion\":3,\"packages\":{\"\":{\"dependencies\":{\"vue\":\"3.5.48\",\"@vue/compat\":\"3.5.48\"}},\"node_modules/vue\":{\"version\":\"3.5.48\"},\"node_modules/@vue/compat\":{\"version\":\"3.5.48\"}}}"
+      ],
+      "src/main.ts": [
+        "import Vue from 'vue';",
+        "Vue.use({ install() {} });"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-003",
+    "blocks": true,
+    "name": "named import of set",
+    "files": {
+      "src/user.ts": [
+        "import { set } from 'vue';",
+        "export function rename(user: Record<string, unknown>, name: string) {",
+        "  set(user, 'name', name);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-003",
+    "blocks": true,
+    "name": "global component registration through a namespace import",
+    "files": {
+      "src/main.ts": [
+        "import * as Vue from 'vue';",
+        "Vue.component('AppButton', { template: '<button />' });"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-003",
+    "blocks": false,
+    "name": "component registration on the app instance",
+    "files": {
+      "src/main.ts": [
+        "import * as Vue from 'vue';",
+        "export const app = Vue.createApp({ render: () => null }).component('AppButton', { render: () => null });"
+      ]
+    }
+  },
+  {
+    "rule": "VUE-003",
+    "blocks": false,
+    "name": "set exported by the project next to the vue exports",
+    "files": {
+      "src/vue-tools.ts": [
+        "export * from 'vue';",
+        "export function set(target: Record<string, unknown>, key: string, value: unknown) {",
+        "  target[key] = value;",
+        "}"
+      ],
+      "src/user.ts": [
+        "import { reactive, set } from './vue-tools';",
+        "const user = reactive<Record<string, unknown>>({});",
+        "set(user, 'name', 'Ada');"
+      ]
+    }
+  }
+]

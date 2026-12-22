@@ -11,14 +11,14 @@ cited verbatim as the page's frontmatter `url:`.
 
 ## Deterministic rule evidence
 
-| Rule | Source (pinned blob) | Upstream test | Verified contract |
-| --- | --- | --- | --- |
-| SUPABASE-001 | `packages/core/supabase-js/package.json#L174-L176` (`engines.node: ">=22.0.0"`) | — (manifest requirement) | The release declares Node.js 22+; `src/index.ts#L102-L108` also warns at import time on Node ≤ 20. |
-| SUPABASE-002 | `packages/core/supabase-js/src/lib/helpers.ts#L253-L268` (`validateSupabaseUrl`) | `packages/core/supabase-js/test/unit/SupabaseClient.test.ts#L56-L71` | Empty/whitespace URL throws `supabaseUrl is required.`; a non-http(s) scheme (`postgresql://`, `http:/localhost`) throws `Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.`; an unparseable URL (`http://[invalid`) throws `Invalid supabaseUrl: Provided URL is malformed.` |
-| SUPABASE-003 | `packages/core/supabase-js/src/SupabaseClient.ts#L323-L324` | `packages/core/supabase-js/test/unit/SupabaseClient.test.ts#L28-L31` | Falsy key throws `supabaseKey is required.`; the key check runs *after* URL validation. |
-| SUPABASE-004 | Same as SUPABASE-002 (`validateSupabaseUrl` is called from the constructor, `SupabaseClient.ts#L323`) | `SupabaseClient.test.ts#L56-L71` | `new SupabaseClient(url, key)` validates the URL identically; `createClient` is a thin wrapper (`src/index.ts#L49-L72`) around `new SupabaseClient(...)`. |
-| SUPABASE-005 | Same as SUPABASE-003 (`SupabaseClient.ts#L323-L324`) | `SupabaseClient.test.ts#L28-L31` | `new SupabaseClient(url, key)` rejects an empty key with the same message. |
-| SUPABASE-006 (advisory) | `packages/core/supabase-js/src/lib/helpers.ts#L35-L53` (`checkTopLevelSchemaOption`) | `packages/core/supabase-js/test/unit/helpers.test.ts#L61-L85` (`is silent for undefined, empty, and non-object options`; `is silent when a top-level schema is explicitly undefined`; `warns, but does not throw, for a top-level schema`; `warns only once per process`) | A top-level `schema` on the options object is not part of the options shape; the SDK logs a one-time `console.warn` and queries keep using the default schema. It never throws. |
+| Rule | Status | Source (pinned blob) | Upstream test | Verified contract |
+| --- | --- | --- | --- | --- |
+| SUPABASE-001 | Advisory | `packages/core/supabase-js/package.json#L174-L176` (`engines.node: ">=22.0.0"`) | — (manifest requirement) | The release declares Node.js 22+; `src/index.ts#L102-L108` also warns at import time on Node ≤ 20. On Node 20.20.2 `createClient()` throws `Node.js detected but native WebSocket not found.` unless `realtime.transport` is set. |
+| SUPABASE-002 | Reproduced | `packages/core/supabase-js/src/lib/helpers.ts#L253-L268` (`validateSupabaseUrl`) | `packages/core/supabase-js/test/unit/SupabaseClient.test.ts#L56-L71` | Empty/whitespace URL throws `supabaseUrl is required.`; a non-http(s) scheme (`postgresql://`, `http:/localhost`) throws `Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.`; an unparseable URL (`http://[invalid`) throws `Invalid supabaseUrl: Provided URL is malformed.` The rule reports only an empty or missing URL and values that are not strings; blank strings, wrong schemes and malformed URLs are not reported. |
+| SUPABASE-003 | Reproduced | `packages/core/supabase-js/src/SupabaseClient.ts#L323-L324` | `packages/core/supabase-js/test/unit/SupabaseClient.test.ts#L28-L31` | Falsy key throws `supabaseKey is required.`; the key check runs *after* URL validation. |
+| SUPABASE-004 | Reproduced | Same as SUPABASE-002 (`validateSupabaseUrl` is called from the constructor, `SupabaseClient.ts#L323`) | `SupabaseClient.test.ts#L56-L71` | `new SupabaseClient(url, key)` validates the URL identically; `createClient` is a thin wrapper (`src/index.ts#L49-L72`) around `new SupabaseClient(...)`. |
+| SUPABASE-005 | Reproduced | Same as SUPABASE-003 (`SupabaseClient.ts#L323-L324`) | `SupabaseClient.test.ts#L28-L31` | `new SupabaseClient(url, key)` rejects an empty key with the same message. |
+| SUPABASE-006 | Advisory | `packages/core/supabase-js/src/lib/helpers.ts#L35-L53` (`checkTopLevelSchemaOption`) | `packages/core/supabase-js/test/unit/helpers.test.ts#L61-L85` (`is silent for undefined, empty, and non-object options`; `is silent when a top-level schema is explicitly undefined`; `warns, but does not throw, for a top-level schema`; `warns only once per process`) | A top-level `schema` on the options object is not part of the options shape; the SDK logs a one-time `console.warn` and queries keep using the default schema. It never throws. |
 
 Supporting evidence already attached to the pack (`evidence` array): the
 `validateSupabaseUrl` call site (`SupabaseClient.ts#L318-L325`), the `accessToken`
@@ -48,7 +48,7 @@ expected set exactly.
 | Case | Snippet | Expected | Observed |
 | --- | --- | --- | --- |
 | empty url | `createClient('', 'sb_publishable_abc')` | `SUPABASE-002` | `["SUPABASE-002"]` PASS |
-| non-http url | `createClient('postgresql://user:pw@db.test:5432/postgres', 'sb_publishable_abc')` | `SUPABASE-002` | `["SUPABASE-002"]` PASS |
+| non-http url (throws, not reported) | `createClient('postgresql://user:pw@db.test:5432/postgres', 'sb_publishable_abc')` | — (missed case) | `[]` PASS |
 | empty key | `createClient('https://xyz.supabase.co', '')` | `SUPABASE-003` | `["SUPABASE-003"]` PASS |
 | valid client | `createClient('https://xyz.supabase.co', 'sb_publishable_abc')` | — (clean) | `[]` PASS |
 | opaque vars | `const url = process.env.SUPABASE_URL as string; createClient(url, key)` | — (clean) | `[]` PASS |
@@ -83,7 +83,7 @@ Claims were read out of the archived page text, not assumed from the URL.
 | --- | --- |
 | `sb_publishable_…` replaces `anon`; `sb_secret_…` replaces `service_role`; secret keys return 401 from a browser; legacy keys deprecated early 2027; `pg_net` must send `apikey` | `guides/getting-started/migrating-to-new-api-keys` |
 | `SUPABASE_PUBLISHABLE_KEYS` / `SUPABASE_SECRET_KEYS` are JSON keyed by name in Edge Functions | `guides/getting-started/migrating-to-new-api-keys`, `guides/functions/secrets` |
-| Every call returns `{ data, error }` instead of throwing; `error.hint` holds the fix; branch on `error.code` | `guides/api/handling-errors-in-supabase-js` |
+| Failed requests return `{ data, error }` instead of throwing; `error.hint` can hold the fix; branch on `error.code` | `guides/api/handling-errors-in-supabase-js` |
 | PostgREST/Postgres codes (`23505`, `42501`, `PGRST106`, `PGRST108`, `PGRST116`, `PGRST301`) | `guides/api/rest/postgrest-error-codes` |
 | Built-in retries: GET/HEAD/OPTIONS only, 503/520 + network, `.rpc()` is POST so not retried, `{ get: true }`, `db.retry: false`, `abortSignal(AbortSignal.timeout(...))` | `guides/api/automatic-retries-in-supabase-js` |
 | `db: { schema }` vs `.schema()`, exposed schemas, second generic for typed clients | `guides/api/using-custom-schemas` |
@@ -99,7 +99,7 @@ Claims were read out of the archived page text, not assumed from the URL.
 | Session revocation is only detected by `getUser()`; `getClaims()` verifies signature/expiry; `@supabase/ssr` v0.10.0 passes cache headers | `guides/auth/server-side/advanced-guide` |
 | Choose `@supabase/ssr` (cookies) vs `@supabase/server` (Bearer) vs supabase-js | `guides/auth/choosing-a-server-package`, `guides/auth/server-side` |
 | Access tokens 5 min–1 h, single-use refresh tokens, 10-second reuse interval, parent-token exception, `autoRefreshToken` default | `guides/auth/sessions` |
-| `flowType: 'pkce'`, `exchangeCodeForSession(code, { flowId })`, `sb_flow_id` | `guides/auth/sessions/pkce-flow` |
+| `flowType: 'pkce'`, `detectSessionInUrl`, `exchangeCodeForSession(code, { flowId })`, `sb_flow_id` with `experimental.appendPkceFlowIdToRedirects` | `guides/auth/sessions/pkce-flow` |
 | `signOut` scopes (`global` default, `local`, `others`), revoked access tokens valid until `exp` | `guides/auth/signout` |
 | JWT claims: `role`, `aal` (`aal1`/`aal2`), `session_id`, `is_anonymous`, `app_metadata` vs `user_metadata` | `guides/auth/jwt-fields` |
 | MFA `enroll` → `challenge` → `verify`, AAL2 | `guides/auth/auth-mfa/totp` |
@@ -114,8 +114,9 @@ Claims were read out of the archived page text, not assumed from the URL.
 | Uploads: `contentType`, `upsert: true`, signed-URL `upsert`, `x-upsert`, "The resource already exists" | `guides/storage/uploads/standard-uploads` |
 | File limits: 50 MB Free global, up to 500 GB Pro+, per-bucket limits | `guides/storage/uploads/file-limits`, `guides/storage/uploads/resumable-uploads` |
 | Image transformations via `transform`, Pro plan and above, options frozen in the signed token | `guides/storage/serving/image-transformations` |
-| Storage error fields (`statusCode`, error name) | `guides/storage/debugging/error-codes` |
-| Edge Function auth headers: `apikey` vs `Authorization`, new keys are not JWTs, `Invalid JWT`, `verify_jwt` per function | `guides/functions/auth-headers`, `guides/functions/auth` |
+| Storage error codes (the SDK error has `status`, `statusCode` and `code`) | `guides/storage/debugging/error-codes` |
+| Edge Function auth headers: `apikey` vs `Authorization`, new keys are not JWTs, `verify_jwt` per function and its acceptance of API keys | `guides/functions/auth-headers`, `guides/functions/auth` |
+| New keys as Bearer can be rejected with `Invalid JWT` | `guides/getting-started/migrating-to-new-api-keys` |
 | `FunctionsHttpError` / `FunctionsRelayError` / `FunctionsFetchError` and `error.context.json()` | `guides/functions/error-handling` |
 | `corsHeaders` import and OPTIONS preflight | `guides/functions/cors` |
 | Secrets: `Deno.env.get`, `SUPABASE_` prefix reserved, 100 secrets, 256-char names, 48 KiB | `guides/functions/secrets` |
@@ -127,17 +128,16 @@ Claims were read out of the archived page text, not assumed from the URL.
 Real contracts from [sdk-contracts.md](sdk-contracts.md) that the current engine
 cannot express cleanly. Each gap below was confirmed by running the pack through
 `.build/engine.js` with the snippet in the last column; the observed output is
-reproduced so the gap can be re-checked.
+reproduced so the gap can be re-checked. Gaps 1, 3, 5 and 6 were checked again with the current engine. `require()` is no longer a gap: `const { createClient } = require('@supabase/supabase-js')` is resolved.
 
 | # | Contract | Why the engine cannot express it cleanly | Evidence |
 | --- | --- | --- | --- |
 | 1 | `global.clientInfo` invalid/reserved keys and empty values throw (`helpers.ts#L136-L153`) | `checks[].fields` is a flat list of key names at one object level (`src/pack.ts`, `fields: z.array(word).min(1).max(64)`), so the nested shape `global.clientInfo.<key>` cannot be declared, and a reserved-key list would need one entry per key. | probe `createClient(url, key, { global: { clientInfo: { runtime: 'x' } } })` → `[]` |
-| 2 | CJS origins: `const { createClient } = require('@supabase/supabase-js')` | `require()` is tracked as an import site, not as a value origin for the selector namespace. | probe `cjs require` → `[]` |
-| 3 | Dynamic import: `const { createClient } = await import('@supabase/supabase-js')` | Same as #2 — the binding is not resolved to the package namespace. | probe `dynamic import` → `[]` |
+| 3 | Dynamic import: `const { createClient } = await import('@supabase/supabase-js')` | The binding is not resolved to the package namespace. | probe `dynamic import` → `[]` |
 | 4 | `accessToken` mode: every `supabase.auth.*` access throws (`SupabaseClient.ts#L356-L368`) | Requires linking the object literal of argument 2 of one call to the property accesses on the returned binding in later statements — cross-statement data flow the argument-contract model does not perform. | probe `clientInfo`-style object at arg 2 is understood, but no auth-property resolution exists; `s.from('t')` → `[]` |
 | 5 | PostgREST / Realtime / Storage / Functions contracts (sdk-contracts rows 33–54) | They hang off instance receivers and fluent chains: `supabase.from(...).select().single()`, `supabase.storage.from(b).upload(...)`, `supabase.channel(n).subscribe()`, `supabase.functions.invoke(...)`. The engine does not follow call results or property-access receivers. | probe `const s = createClient(...); s.from('t')` → `[]` |
 | 6 | Top-level `schema` passed through a variable (`const o = { schema: 'x' }`) | Works today (the engine resolves the binding), but the same shape for `global.clientInfo` does not — the gap is the nesting depth, not the indirection. | probe `options var with top-level schema` → `["SUPABASE-006"]` |
-| 7 | Warn-only paths: unknown `sb_` key subtype (`fetch.ts#L52-L66`), `getSession()` on the server (`GoTrueClient.ts#L3134-L3142`), `tracePropagation` without the tracing runtime (`fetch.ts#L161-L172`), Node ≤ 20 import warning (`index.ts#L102-L108`) | These log and continue. A blocking rule would fail working code, so they are documented as contracts and best practices instead. | `src/pack.ts` has no warn-level rule kind; `test/unit/SupabaseClient.test.ts#L33-L54` asserts no throw |
+| 7 | Warn-only paths: unknown `sb_` key subtype (`fetch.ts#L52-L66`), `getSession()` on the server (`GoTrueClient.ts#L3134-L3142`), `tracePropagation` without the tracing runtime (`fetch.ts#L161-L172`), Node ≤ 20 import warning (`index.ts#L102-L108`) | These log and continue. A blocking rule would fail working code, so they are documented as contracts and best practices instead. | Only an advisory rule would fit, as for SUPABASE-006; `test/unit/SupabaseClient.test.ts#L33-L54` asserts no throw |
 | 8 | `tracePropagation: true` requires `@supabase/supabase-js/tracing` to be imported at the entry point | Requires cross-file knowledge of the app entry point, which a per-file selector cannot see. | `src/lib/fetch.ts#L161-L172` |
 | 9 | `getUser()` returns `AuthSessionMissingError` unless a custom `Authorization` header was set | Depends on whether an object literal inside `global.headers` contains an `authorization` key — the same nested-shape limitation as #1. | `packages/core/auth-js/src/GoTrueClient.ts#L3264-L3266` |
 | 10 | `db.schema` must be a schema exposed in the project API settings (`PGRST106`) | The exposed-schema list lives in project configuration, not in the repository being scanned. | `guides/api/using-custom-schemas`, `guides/api/rest/postgrest-error-codes` |
@@ -156,4 +156,4 @@ reproduced so the gap can be re-checked.
   (`src/lib/fetch.ts#L87-L105`); there is no static misuse shape to match.
 - **Node.js ≥ 22 (`SUPABASE-BP-005`)**: the manifest rule SUPABASE-001 already
   covers the engine range; the best practice adds the import-time warning, the
-  native-`fetch` requirement and the supported-runtime list.
+  global `fetch` and `WebSocket` requirements and the supported-runtime list.

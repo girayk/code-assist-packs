@@ -75,9 +75,10 @@
           },
           "rule": {
             "id": "NUXT-003",
+            "advisory": true,
             "source": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/app/composables/cookie.ts#L509-L527",
             "test": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/test/nuxt/use-cookie.test.ts#L391-L399",
-            "requirement": "Writable useCookie(name, { sameSite: 'none' }) must also set secure: true; without it writing fails serialization and throws NUXT_E7011 (readonly: true never writes).",
+            "requirement": "useCookie(name, { sameSite: 'none' }) without secure: true cannot store a value: a write in the browser throws NUXT_E7011, and the server sends a cookie that browsers reject. Reading the cookie works.",
             "fix": "Add secure: true to the cookie options, or pick sameSite: 'lax' or 'strict' for cookies that must also work over plain HTTP."
           },
           "unlessTrue": "readonly"
@@ -105,7 +106,6 @@
         },
         "rule": {
           "id": "NUXT-004",
-          "advisory": true,
           "source": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/app/composables/state.ts#L23-L28",
           "requirement": "useState(key, init) throws NUXT_E7009 when the key is an empty string, because the key is prefixed and registered in the payload state.",
           "fix": "Use a non-empty string key such as useState('counter', () => 0), or pass only the initializer so the auto-key is used."
@@ -133,9 +133,8 @@
         },
         "rule": {
           "id": "NUXT-005",
-          "advisory": true,
           "source": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/app/composables/once.ts#L25-L30",
-          "requirement": "callOnce(key, fn) throws NUXT_E7010 when the key is an empty string, so the callback never runs and nothing is de-duplicated.",
+          "requirement": "callOnce(key, fn) rejects with NUXT_E7010 when the key is an empty string, so the callback never runs.",
           "fix": "Use a non-empty string key such as callOnce('init', fn), or omit the key so Nuxt injects the auto-key."
         }
       }
@@ -173,8 +172,7 @@
       "feature": "defineNuxtConfigObject",
       "kind": "call",
       "from": [
-        "nuxt/config",
-        "#imports"
+        "nuxt/config"
       ],
       "names": [
         "defineNuxtConfig"
@@ -188,7 +186,7 @@
           "id": "NUXT-007",
           "advisory": true,
           "source": "https://github.com/nuxt/nuxt/blob/da381c44540ad418531867068abdc872d22f0b78/packages/nuxt/src/config/index.ts#L6-L8",
-          "requirement": "defineNuxtConfig(config: NuxtConfig) is an identity helper; its argument is the config object itself, not a factory or an array.",
+          "requirement": "defineNuxtConfig(config) returns its argument unchanged. With an array, a string or no argument the build still runs, but every option in it is ignored.",
           "fix": "Pass a plain object literal, for example export default defineNuxtConfig({ ssr: true })."
         }
       }
@@ -197,7 +195,7 @@
       "feature": "definePageMetaObject",
       "kind": "call",
       "from": [
-        "#app",
+        "#imports",
         "#app/composables/pages"
       ],
       "names": [
@@ -243,8 +241,7 @@
       "kind": "call",
       "from": [
         "nuxt/app",
-        "#app",
-        "#imports"
+        "#app"
       ],
       "names": [
         "useId"
@@ -439,7 +436,7 @@
         "Parent pages that have children render a nested <NuxtPage />",
         "Params are read from useRoute().params or declared as page props"
       ],
-      "example": "<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data: user } = await useFetch(`/api/users/${route.params.id}`)\n</script>\n\n<template>\n  <h1>{{ user?.name }}</h1>\n  <NuxtPage />\n</template>",
+      "example": "<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data: user } = await useFetch(`/api/users/${route.params.id}`)\n</script>\n\n<template>\n  <div>\n    <h1>{{ user?.name }}</h1>\n    <NuxtPage />\n  </div>\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/directory-structure/app/pages",
       "sources": [
@@ -453,14 +450,14 @@
       "appliesTo": "Page components under app/pages/",
       "severity": "should",
       "when": "Setting a layout, middleware, route name, alias or validate() for one page",
-      "guidance": "definePageMeta({ ... }) is a compiler macro that is extracted from the page's <script setup> block, so it must be called statically at the top level of a page in app/pages/ and must receive a plain object literal. It accepts layout, middleware, name, path, alias, props, key, keepalive, pageTransition, validate and scrollToTop. Because it is a macro, it has to be called directly in the page script with a literal object; a call that survives to runtime outside a route component only warns (NUXT_E1007).",
+      "guidance": "definePageMeta({ ... }) is a compiler macro that is extracted from the page's <script setup> block, so it must be called statically at the top level of a page in app/pages/ and must receive a plain object literal. It accepts layout, middleware, name, path, alias, props, key, keepalive, pageTransition, validate and scrollToTop. Because it is a macro, it has to be called directly in the page script with a literal object; a variable of the page script is not in scope there. A call outside a page component has no effect and only warns in development (NUXT_E1007).",
       "avoid": "Wrapping definePageMeta in a try/catch, calling it conditionally, or importing it into shared composables",
       "prefer": "definePageMeta({ layout: 'dashboard', middleware: 'auth', name: 'dashboard' }) at the top of the page script",
       "checklist": [
         "definePageMeta is called directly in the script block of a page in app/pages/",
         "Its argument is an object literal, not a variable assembled at runtime",
         "Layout and middleware names match files in app/layouts and app/middleware",
-        "Per-page route rules use defineRouteRules, not an extra key inside definePageMeta"
+        "Per-page route rules use routeRules, or defineRouteRules with experimental.inlineRouteRules enabled, not an extra key inside definePageMeta"
       ],
       "example": "<script setup lang=\"ts\">\ndefinePageMeta({\n  layout: 'dashboard',\n  middleware: ['auth'],\n  name: 'settings',\n  scrollToTop: true,\n})\n</script>\n\n<template>\n  <SettingsPanel />\n</template>",
       "exampleLang": "vue",
@@ -474,10 +471,10 @@
       "topic": "directory-and-routing",
       "title": "Write route middleware with defineNuxtRouteMiddleware and return navigateTo or abortNavigation",
       "appliesTo": "Files in app/middleware/ and calls to addRouteMiddleware",
-      "severity": "should",
+      "severity": "must",
       "when": "Guarding routes, redirecting before render, or aborting a navigation",
-      "guidance": "A file in app/middleware/ exports its handler as the default export of defineNuxtRouteMiddleware((to, from) => ...). Global middleware uses the .global suffix (auth.global.ts) and runs on every route change, while named middleware runs when named in definePageMeta({ middleware: 'auth' }) or addRouteMiddleware. Return navigateTo('/login') to redirect (pass { redirectCode: 301 } for a permanent redirect) and return abortNavigation(error) to stop the navigation. Avoid useRoute() inside middleware: the to and from arguments are authoritative (NUXT_E2005).",
-      "avoid": "Reading useRoute() inside middleware, or throwing instead of returning abortNavigation/navigateTo",
+      "guidance": "A file in app/middleware/ exports its handler as the default export of defineNuxtRouteMiddleware((to, from) => ...). Global middleware uses the .global suffix (auth.global.ts) and runs on every route change, while named middleware runs when named in definePageMeta({ middleware: 'auth' }) or addRouteMiddleware. Return navigateTo('/login') to redirect (pass { redirectCode: 301 } for a permanent redirect) and return abortNavigation(error) to stop the navigation; a navigateTo() call that is not returned lets the server render the guarded page. Avoid useRoute() inside middleware: the to and from arguments are authoritative (development warns with NUXT_E2005).",
+      "avoid": "Reading useRoute() inside middleware, or calling navigateTo() without returning it",
       "prefer": "defineNuxtRouteMiddleware((to) => { if (!ok) { return navigateTo('/login') } })",
       "checklist": [
         "Middleware default-exports defineNuxtRouteMiddleware(...)",
@@ -485,7 +482,7 @@
         "Navigation outcomes are returned: navigateTo(...) or abortNavigation(...)",
         "Middleware decisions use the to and from arguments rather than useRoute()"
       ],
-      "example": "// app/middleware/auth.ts\nexport default defineNuxtRouteMiddleware((to) => {\n  const session = useState<{ user?: string }>('session')\n  if (!session.value.user && to.path !== '/login') {\n    return navigateTo('/login', { redirectCode: 302 })\n  }\n})",
+      "example": "// app/middleware/auth.ts\nexport default defineNuxtRouteMiddleware((to) => {\n  const session = useState<{ user?: string } | null>('session', () => null)\n  if (!session.value?.user && to.path !== '/login') {\n    return navigateTo('/login', { redirectCode: 302 })\n  }\n})",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/directory-structure/app/middleware",
       "sources": [
@@ -523,7 +520,7 @@
       "appliesTo": "Templates in the Vue app",
       "severity": "should",
       "when": "Linking to another route of the same application",
-      "guidance": "<NuxtLink> renders an anchor that resolves the route through the Vue router, performs a client-side transition with prefetching, and falls back to a full page load for external URLs or files. Use to=\"/users\" for a path or to={ name: 'user', params: { id } } for a named route, and active-class for the active state. NuxtLink decides internal vs. external itself and applies the recommended anchor attributes, so only add the external prop for static files in public/ or another app on the same domain that Vue Router must not resolve, and no-prefetch when a link should not be preloaded.",
+      "guidance": "<NuxtLink> renders an anchor that resolves the route through the Vue router, performs a client-side transition with prefetching, and falls back to a full page load for external URLs or files. Use to=\"/users\" for a path or :to=\"{ name: 'users-id', params: { id } }\" for a named route (users-id is the generated name of app/pages/users/[id].vue; an unknown name throws), and active-class for the active state. NuxtLink decides internal vs. external itself and applies the recommended anchor attributes, so only add the external prop for static files in public/ or another app on the same domain that Vue Router must not resolve, and no-prefetch when a link should not be preloaded.",
       "avoid": "Anchor tags for internal routes, which trigger a full reload, or relying on router resolution for files in public/",
       "prefer": "<NuxtLink to=\"/users\"> and named-route objects",
       "checklist": [
@@ -532,7 +529,7 @@
         "no-prefetch is used only where prefetching would waste bandwidth",
         "Active link styling uses active-class rather than manual path comparison"
       ],
-      "example": "<template>\n  <nav>\n    <NuxtLink to=\"/\" active-class=\"font-bold\">Home</NuxtLink>\n    <NuxtLink :to=\"{ name: 'user', params: { id: 42 } }\">Profile</NuxtLink>\n    <NuxtLink to=\"/brochure.pdf\" external>Brochure</NuxtLink>\n    <NuxtLink to=\"/reports\" no-prefetch>Reports</NuxtLink>\n  </nav>\n</template>",
+      "example": "<template>\n  <nav>\n    <NuxtLink to=\"/\" active-class=\"font-bold\">Home</NuxtLink>\n    <NuxtLink :to=\"{ name: 'users-id', params: { id: 42 } }\">Profile</NuxtLink>\n    <NuxtLink to=\"/brochure.pdf\" external>Brochure</NuxtLink>\n    <NuxtLink to=\"/reports\" no-prefetch>Reports</NuxtLink>\n  </nav>\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/api/components/nuxt-link"
     },
@@ -541,7 +538,7 @@
       "topic": "data-fetching",
       "title": "Fetch page data in setup with useFetch or useAsyncData so it is transferred in the payload",
       "appliesTo": "Page and component setup functions",
-      "severity": "must",
+      "severity": "should",
       "when": "Loading data that the server-rendered HTML needs",
       "guidance": "useFetch and useAsyncData run during setup, await the request while the server renders, and send the resolved value to the client in the payload so the browser does not fetch it again. Calling $fetch in setup instead fetches twice, once on the server and once during hydration, which causes flicker and hydration mismatches. Awaiting the composable blocks client-side navigation until the data is ready; omitting await keeps the navigation instant and leaves you to render the pending state from the returned status ref.",
       "avoid": "$fetch inside setup for data the template renders, or window.fetch in a page",
@@ -552,7 +549,7 @@
         "status and error refs drive loading and error UI",
         "No fetch call runs at module scope"
       ],
-      "example": "<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data: post, status, error } = await useFetch(`/api/posts/${route.params.slug}`)\n\nif (error.value) {\n  throw createError({ status: 404, statusText: 'Post not found', fatal: true })\n}\n</script>\n\n<template>\n  <article v-if=\"post\">\n    <h1>{{ post.title }}</h1>\n    <p>{{ post.body }}</p>\n  </article>\n  <p v-else-if=\"status === 'pending'\">Loading...</p>\n</template>",
+      "example": "<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data: post, status, error } = await useFetch(`/api/posts/${route.params.slug}`)\n\nif (error.value) {\n  throw createError({ status: error.value.status ?? 500, statusText: 'Post not available', fatal: true })\n}\n</script>\n\n<template>\n  <article v-if=\"post\">\n    <h1>{{ post.title }}</h1>\n    <p>{{ post.body }}</p>\n  </article>\n  <p v-else-if=\"status === 'pending'\">Loading...</p>\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/getting-started/data-fetching",
       "sources": [
@@ -586,25 +583,26 @@
     {
       "id": "NUXT-BP-012",
       "topic": "data-fetching",
-      "title": "Use $fetch for user-triggered requests and pass the request event on the server",
+      "title": "Use $fetch for user-triggered requests and forward the request headers explicitly on the server",
       "appliesTo": "Event handlers, actions and server-side code",
       "severity": "should",
       "when": "Submitting a form, refreshing after an action, or calling an internal API route from server code",
-      "guidance": "$fetch never runs during hydration, so it is the right tool for requests triggered after setup: form submits, button clicks and store actions. It returns the parsed body and only rejects on network and HTTP errors, so wrap it in try/catch for validation failures. In server code, useRequestFetch() returns a $fetch that forwards the incoming request headers and cookies, which keeps cookie-authenticated internal calls working.",
-      "avoid": "$fetch in setup for data the template renders, or calling your own /api routes from a server handler without useRequestFetch()",
-      "prefer": "$fetch in event handlers and useRequestFetch() inside server code",
+      "guidance": "$fetch never runs during hydration, so it is the right tool for requests triggered after setup: form submits, button clicks and store actions. It returns the parsed body and only rejects on network and HTTP errors, so wrap it in try/catch for validation failures. While the Vue app renders on the server, useRequestFetch() returns a $fetch that forwards the incoming request headers and cookies; in a Nitro handler use event.$fetch() for the same purpose, because useRequestFetch() is not available there. Both also send the cookie and authorization headers to an absolute URL, so use them only for your own routes.",
+      "avoid": "$fetch in setup for data the template renders, or forwarding the user's headers to a third-party URL",
+      "prefer": "$fetch in event handlers, useRequestFetch() in the Vue app during SSR and event.$fetch() in Nitro handlers",
       "checklist": [
         "Requests triggered after mount use $fetch",
         "Failures are caught and surfaced through the error ref or a toast",
-        "Server-side calls to internal routes use useRequestFetch()",
+        "Internal calls that need the user's cookies use useRequestFetch() in the Vue app and event.$fetch() in Nitro handlers",
         "Request bodies and query strings are typed at the call site"
       ],
-      "example": "<script setup lang=\"ts\">\nconst saved = ref(false)\nconst pending = ref(false)\n\nasync function onSubmit (payload: { title: string }) {\n  pending.value = true\n  try {\n    await $fetch('/api/posts', { method: 'POST', body: payload })\n    saved.value = true\n    await refreshNuxtData('posts')\n  } finally {\n    pending.value = false\n  }\n}\n</script>\n\n<template>\n  <form @submit.prevent=\"onSubmit({ title: 'Hello' })\">\n    <button :disabled=\"pending\">Save</button>\n  </form>\n</template>",
+      "example": "<script setup lang=\"ts\">\nconst saved = ref(false)\nconst pending = ref(false)\nconst errorText = ref('')\n\nasync function onSubmit (payload: { title: string }) {\n  pending.value = true\n  errorText.value = ''\n  try {\n    await $fetch('/api/posts', { method: 'POST', body: payload })\n    saved.value = true\n    await refreshNuxtData('posts')\n  } catch {\n    errorText.value = 'Could not save the post'\n  } finally {\n    pending.value = false\n  }\n}\n</script>\n\n<template>\n  <form @submit.prevent=\"onSubmit({ title: 'Hello' })\">\n    <button :disabled=\"pending\">Save</button>\n    <p v-if=\"errorText\" role=\"alert\">{{ errorText }}</p>\n  </form>\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/api/utils/$fetch",
       "sources": [
         "https://nuxt.com/docs/4.x/getting-started/data-fetching",
-        "https://nuxt.com/docs/4.x/api/composables/use-request-fetch"
+        "https://nuxt.com/docs/4.x/api/composables/use-request-fetch",
+        "https://nuxt.com/docs/4.x/directory-structure/server"
       ]
     },
     {
@@ -637,12 +635,12 @@
       "appliesTo": "Cross-component data and optimistic updates",
       "severity": "should",
       "when": "One action should refresh or clear data owned by another component",
-      "guidance": "Data fetched with an explicit key lives in nuxtApp.payload.data. useNuxtData(key) exposes a ref to that entry, refreshNuxtData(keys) re-runs the matching fetches on the client and clears the server payload copy, and clearNuxtState/clearNuxtData clear entries entirely. That makes it possible to update a detail view optimistically from a list response, or to refresh an index after a mutation, without sharing refs between components.",
+      "guidance": "Data fetched with an explicit key lives in nuxtApp.payload.data. useNuxtData(key) exposes a ref to that entry, refreshNuxtData(keys) re-runs the handlers of the matching useFetch and useAsyncData calls that are mounted (it does nothing on the server), and clearNuxtData(keys) resets entries to their default value. That makes it possible to update a detail view optimistically from a list response, or to refresh an index after a mutation, without sharing refs between components.",
       "avoid": "Passing refs around between pages to keep them in sync, or relying on a full page reload after a mutation",
       "prefer": "A stable key plus useNuxtData(key) and refreshNuxtData(key) after mutations",
       "checklist": [
         "Keys are stable strings that both the fetch and the invalidator use",
-        "Optimistic updates write to useNuxtData(key).value and are rolled back on error",
+        "Optimistic updates write to the data ref of useNuxtData(key) and are rolled back on error",
         "refreshNuxtData is awaited before navigating away",
         "clearNuxtData is used for entries belonging to a deleted resource"
       ],
@@ -661,16 +659,16 @@
       "appliesTo": "Applications that call an external or shared API from many pages",
       "severity": "should",
       "when": "Every call repeats baseURL, headers, key or error handling",
-      "guidance": "createUseFetch(options) (and createUseAsyncData) returns a composable with default options baked in: pass a plain object for defaults that the call site can override, or a function for options that the factory controls. The result keeps the same useFetch signature, so call sites stay familiar while baseURL, headers, addons and key generators are defined once. Define the composable in app/composables so auto-imports find it, and let the compiler register it for automatic key injection.",
+      "guidance": "createUseFetch(options) (and createUseAsyncData) returns a composable with default options baked in: pass a plain object for defaults that the call site can override, or a function for options that the factory controls. A headers object at the call site replaces default headers completely, so set shared headers in onRequest, which keeps both. The result keeps the same useFetch signature, so call sites stay familiar while baseURL, headers, addons and key generators are defined once. Define the composable in app/composables so auto-imports find it, and let the compiler register it for automatic key injection.",
       "avoid": "Repeating baseURL, authorization headers and error handling in every $fetch or useFetch call",
       "prefer": "const useApiFetch = createUseFetch({ baseURL: '/api' }) in app/composables/useApiFetch.ts",
       "checklist": [
         "One factory per API endpoint set, exported from app/composables",
         "Defaults are overridable at the call site (object form) or enforced (function form)",
         "The factory is called at module scope, not inside a component",
-        "Addons and headers are configured centrally instead of per call"
+        "Shared headers are set in onRequest, so a call that passes its own headers does not remove them"
       ],
-      "example": "// app/composables/useApiFetch.ts\nexport const useApiFetch = createUseFetch({\n  baseURL: '/api',\n  headers: { 'x-client': 'web' },\n})\n\n// app/pages/index.vue\nconst { data } = await useApiFetch('/posts', { query: { limit: 10 } })",
+      "example": "// app/composables/useApiFetch.ts\nexport const useApiFetch = createUseFetch({\n  baseURL: '/api',\n  onRequest ({ options }) {\n    options.headers.set('x-client', 'web')\n  },\n})\n\n// app/pages/index.vue\nconst { data } = await useApiFetch('/posts', { query: { limit: 10 } })",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/api/composables/create-use-fetch",
       "sources": [
@@ -731,7 +729,7 @@
       "topic": "server-routes-and-nitro",
       "title": "Throw createError for HTTP failures and use status/statusText, never statusCode/statusMessage",
       "appliesTo": "Server handlers, middleware and setup functions",
-      "severity": "must",
+      "severity": "should",
       "when": "Returning a 4xx or 5xx from a handler, middleware or page setup",
       "guidance": "createError accepts a string or an object with status, statusText, message, data, fatal and cause; the statusCode and statusMessage spellings are deprecated aliases that Nuxt keeps only until the next major (a createError({ statusCode }) call is flagged by rule NUXT-006). Throw the error to abort the request: on the server Nitro turns it into an HTTP response, and in the Vue app a thrown fatal error renders the error page. Use showError only when you need to trigger the error page without throwing, and clearError({ redirect }) to leave it.",
       "avoid": "statusCode/statusMessage in new code, or returning an error object with a 200 status",
@@ -766,7 +764,7 @@
         "Secrets stay in server-only code and never reach app/",
         "Middleware does not assume it protects client-side rendering"
       ],
-      "example": "// server/utils/session.ts\nexport function requireUser (event: H3Event) {\n  const userId = getHeader(event, 'x-user-id')\n  if (!userId) {\n    throw createError({ status: 401, statusText: 'Unauthorized' })\n  }\n  return userId\n}\n\n// server/middleware/timing.ts\nexport default defineEventHandler((event) => {\n  event.context.startedAt = Date.now()\n})",
+      "example": "// server/utils/session.ts\nimport type { H3Event } from 'h3'\n\nexport async function requireUser (event: H3Event) {\n  const session = await useSession<{ userId?: string }>(event, {\n    password: useRuntimeConfig(event).sessionPassword, // NUXT_SESSION_PASSWORD, at least 32 characters\n    maxAge: 60 * 60 * 8,\n  })\n  if (!session.data.userId) {\n    throw createError({ status: 401, statusText: 'Unauthorized' })\n  }\n  return session.data.userId\n}\n\n// server/middleware/timing.ts\nexport default defineEventHandler((event) => {\n  event.context.startedAt = Date.now()\n})",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/directory-structure/server/utils",
       "sources": [
@@ -779,11 +777,11 @@
       "topic": "server-routes-and-nitro",
       "title": "Cache expensive server work deliberately with Nitro cached handlers and cache route rules",
       "appliesTo": "Server handlers that call slow upstreams or compute expensive results",
-      "severity": "should",
+      "severity": "must",
       "when": "A handler's response can be reused for a known time, or a page can be served stale while it revalidates",
-      "guidance": "Nitro caches in three ways with the same options: defineCachedEventHandler() wraps a handler, routeRules apply to every matching request, and cached functions wrap non-handler work. Only GET and HEAD are cached, the full URL including the query string is part of the key, and only the headers listed in varies reach the handler, so responses that depend on cookies or authorization must opt those headers in. Responses with set-cookie, private/no-store cache-control, or an error status are not stored. Never add a custom getKey that drops values the response depends on, or one user can be served another user's response.",
-      "avoid": "Caching a per-user response without varies/getKey, or caching a POST endpoint",
-      "prefer": "defineCachedEventHandler(handler, { maxAge, getKey, varies }) or routeRules: { '/blog/**': { swr: 600 } }",
+      "guidance": "Nitro caches in three ways with the same options: defineCachedEventHandler() wraps a handler, routeRules apply to every matching request, and cached functions wrap non-handler work. Only GET and HEAD are cached, the full URL including the query string is part of the key, and only the headers listed in varies reach the handler, so responses that depend on cookies or authorization must opt those headers in. Responses with set-cookie, private/no-store cache-control, or an error status are not stored. A custom getKey replaces the whole key, including the headers in varies, so a getKey that leaves out the user serves one user the response of another.",
+      "avoid": "Caching a per-user response with a custom getKey that does not contain the user, or caching a POST endpoint",
+      "prefer": "defineCachedEventHandler(handler, { maxAge }), plus varies: ['cookie'] without getKey for per-user data, or routeRules: { '/blog/**': { swr: 600 } }",
       "checklist": [
         "The cached handler is idempotent and only serves GET/HEAD",
         "Per-user data lists every dependent header in varies",
@@ -826,9 +824,9 @@
       "topic": "state-and-composables",
       "title": "Author composables as one function per file in app/composables and call Nuxt composables inside setup",
       "appliesTo": "Composables under app/composables/",
-      "severity": "should",
+      "severity": "must",
       "when": "Extracting reusable reactive logic or wrapping a Nuxt composable",
-      "guidance": "A composable in app/composables/ is auto-imported, so name the file after the exported function (useCart.ts exports useCart) and export it as a named function. Nuxt composables rely on the Nuxt context, which is only available during setup, in plugins, middleware and hooks; calling useFetch or useNuxtApp later (for example inside an await continuation or a detached callback) throws NUXT_E1001. To use them inside async helpers either keep the helper synchronous, pass the needed values in, or wrap the work in nuxtApp.runWithContext().",
+      "guidance": "A composable in app/composables/ is auto-imported, so name the file after the exported function (useCart.ts exports useCart) and export it as a named function. Nuxt composables rely on the Nuxt context, which is only available during setup, in plugins, middleware and hooks; calling useFetch or useNuxtApp later (for example after an await in a helper function) throws NUXT_E1001 on the server, although it can work in the browser. The compiler keeps the context after an await only in <script setup> and in functions such as defineNuxtPlugin and defineNuxtRouteMiddleware. To use them inside async helpers either keep the helper synchronous, pass the needed values in, or wrap the work in nuxtApp.runWithContext().",
       "avoid": "A composable that calls useFetch in an event handler, or a module that exports a ref created at import time",
       "prefer": "A function returning refs and functions, with all Nuxt composable calls made while setup is running",
       "checklist": [
@@ -848,11 +846,11 @@
     {
       "id": "NUXT-BP-023",
       "topic": "state-and-composables",
-      "title": "Use app.config.ts and useAppConfig for values that vary per environment but stay build-time",
+      "title": "Use app.config.ts and useAppConfig for public settings that are fixed at build time",
       "appliesTo": "Theme tokens, feature flags and UI settings",
       "severity": "should",
-      "when": "A value must be changeable per deployment without runtime environment variables",
-      "guidance": "defineAppConfig({ ... }) in app/app.config.ts declares build-time configurable values that can be overridden by layers and modules, and useAppConfig() reads them reactively anywhere in the app, including templates as $config. App config is bundled into the client, so it is the wrong place for secrets; environment-dependent secrets belong in runtimeConfig, and values that must be shared between app and server belong in runtimeConfig.public. updateAppConfig() replaces values at runtime, which is handy for tests and previews.",
+      "when": "A public value, such as a theme token, is known when the app is built",
+      "guidance": "defineAppConfig({ ... }) in app/app.config.ts declares build-time configurable values that can be overridden by layers and modules, and useAppConfig() reads them reactively anywhere in the app. $config in templates is the runtime config, not the app config, and on the server it also contains the private keys, so never print it. App config is bundled into the client, so it is the wrong place for secrets; secrets belong in runtimeConfig, and public values that change per deployment belong in runtimeConfig.public. updateAppConfig() merges values at runtime, which is handy for tests and previews.",
       "avoid": "Putting tokens, passwords or per-request data in app.config.ts, or reading process.env in components",
       "prefer": "app.config.ts for static, public, layer-overridable settings and runtimeConfig for environment values",
       "checklist": [
@@ -876,16 +874,16 @@
       "appliesTo": "Calls to useCookie and refreshCookie",
       "severity": "should",
       "when": "A value must be readable on the server and kept in the browser between requests",
-      "guidance": "useCookie(name, options) returns a ref that is read on the server from the request and written back with Set-Cookie; the defaults are path '/', watch true, httpOnly false, secure false and sameSite undefined, and the value is JSON encoded and decoded. Set httpOnly: true for anything the client script must not read, secure: true (required whenever sameSite is 'none') and sameSite: 'lax' or 'strict' for session cookies, plus maxAge or expires for persistent ones. Set watch: 'shallow' or false for large objects, and readonly: true for cookies you only read.",
-      "avoid": "sameSite: 'none' without secure: true (the write fails with NUXT_E7011), or storing secrets in a cookie the page script can read",
-      "prefer": "useCookie('session', { httpOnly: true, secure: true, sameSite: 'lax', maxAge: 60 * 60 * 24 })",
+      "guidance": "useCookie(name, options) returns a ref that is read on the server from the request and written back with Set-Cookie; the defaults are path '/', watch true, httpOnly false, secure false and sameSite undefined, and the value is JSON encoded and decoded. Set httpOnly: true for anything the client script must not read, and write or delete such a cookie only on the server, because the browser ignores the assignment without an error. Set secure: true (required whenever sameSite is 'none') and sameSite: 'lax' or 'strict' for session cookies, plus maxAge or expires for persistent ones. Set watch: 'shallow' or false for large objects, and readonly: true for cookies you only read.",
+      "avoid": "sameSite: 'none' without secure: true (a write in the browser throws NUXT_E7011), or storing secrets in a cookie the page script can read",
+      "prefer": "useCookie('theme', { sameSite: 'lax', maxAge: 60 * 60 * 24 * 365 }) for values the page may change, and setCookie() in a server route for the session",
       "checklist": [
         "Cookie name is a non-empty string with no spaces or reserved characters",
         "sameSite: 'none' is accompanied by secure: true",
-        "Session cookies set httpOnly and an explicit maxAge or expires",
+        "Session cookies set httpOnly and an explicit maxAge or expires, and a server route writes and deletes them",
         "refreshCookie is called when a cookie changed elsewhere in the same session"
       ],
-      "example": "<script setup lang=\"ts\">\nconst session = useCookie<string | null>('session', {\n  httpOnly: true,\n  secure: true,\n  sameSite: 'lax',\n  maxAge: 60 * 60 * 24,\n  path: '/',\n})\n\nfunction signOut () {\n  session.value = null\n}\n</script>",
+      "example": "<script setup lang=\"ts\">\nconst theme = useCookie<'light' | 'dark'>('theme', {\n  default: () => 'light',\n  sameSite: 'lax',\n  maxAge: 60 * 60 * 24 * 365,\n})\n\nasync function signOut () {\n  // The route calls deleteCookie(event, 'session'): the browser cannot delete an httpOnly cookie\n  await $fetch('/api/auth/logout', { method: 'POST' })\n  await navigateTo('/login')\n}\n</script>\n\n<template>\n  <button @click=\"theme = theme === 'light' ? 'dark' : 'light'\">{{ theme }}</button>\n  <button @click=\"signOut\">Sign out</button>\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/api/composables/use-cookie",
       "sources": [
@@ -899,12 +897,12 @@
       "appliesTo": "Any value stored in useState",
       "severity": "must",
       "when": "Storing objects, arrays or class instances in shared state",
-      "guidance": "Everything in useState is serialized into the payload, so classes, functions, symbols, Map/Set instances and other non-serializable values are lost or blow up during hydration. Store plain objects and arrays, and convert dates to ISO strings or timestamps. When the value is a large object and only top-level replacement matters, combine useState with shallowRef: useState('list', () => shallowRef([...])) keeps deep reactivity off and avoids proxying every nested field. Also avoid naming your own function useState, because the compiler transforms that name.",
+      "guidance": "Everything in useState is serialized into the payload, so a class instance, an Error, a function or a symbol fails the server render with HTTP 500. Plain objects, arrays, Date, Map, Set, RegExp, URL and BigInt survive. When the value is a large object and only top-level replacement matters, combine useState with shallowRef: useState('list', () => shallowRef([...])) keeps deep reactivity off and avoids proxying every nested field. Also avoid naming your own function useState, because the compiler transforms that name.",
       "avoid": "Storing a class instance or a function in useState, or naming a composable useState",
-      "prefer": "Plain data plus shallowRef(() => ({ ... })) when deep reactivity is not needed",
+      "prefer": "Plain data, and useState('list', () => shallowRef([])) when deep reactivity is not needed",
       "checklist": [
-        "Every value in useState can survive JSON/devalue serialization",
-        "No Date, Map, Set, class instance or function is stored directly",
+        "Every value in useState can be serialized with devalue",
+        "No class instance, function or symbol is stored",
         "Large collections use shallowRef",
         "No local function is named useState"
       ],
@@ -922,7 +920,7 @@
       "appliesTo": "Deployment and rendering strategy",
       "severity": "should",
       "when": "Deciding how each section of the app is rendered",
-      "guidance": "Nuxt renders pages on the server and hydrates them on the client by default (universal rendering), which gives crawlers finished HTML and fast first paint. Global ssr: false in nuxt.config switches the whole app to client-side rendering; a single route or subtree is switched with routeRules, for example '/admin/**': { ssr: false }. Pages covered by ssr: false are dropped from the server bundle, unless a nested rule re-enables SSR. Hybrid rendering and route rules are not available with nuxt generate.",
+      "guidance": "Nuxt renders pages on the server and hydrates them on the client by default (universal rendering), which gives crawlers finished HTML and fast first paint. Global ssr: false in nuxt.config switches the whole app to client-side rendering; a single route or subtree is switched with routeRules, for example '/admin/**': { ssr: false }. Pages covered by ssr: false are dropped from the server bundle, unless a nested rule re-enables SSR. Hybrid rendering needs a server or a platform preset: nuxt generate writes static files, so it applies only rules that work at build time, such as ssr: false and prerender.",
       "avoid": "Turning SSR off globally to fix one problematic component, or branching on process.client for rendering decisions in templates",
       "prefer": "Default universal rendering plus per-route routeRules overrides",
       "checklist": [
@@ -945,16 +943,16 @@
       "appliesTo": "Marketing pages, docs and mostly static sites",
       "severity": "should",
       "when": "A route's content is known at build time and can be served from static files",
-      "guidance": "routeRules: { '/about': { prerender: true } } prerenders one route, while the top-level prerender option (prerender.routes and prerender.ignore) and nitro.prerender drive the build-wide list. The crawler follows links automatically; set crawlLinks: true when you also list routes the crawler cannot discover, such as /rss.xml or /robots.txt. nuxt generate is equivalent to nuxt build --prerender and produces a static output. Prerendered routes still emit _payload.json files, so client navigation keeps working.",
-      "avoid": "Prerendering routes whose data changes per request, or forgetting to prerender dynamic routes that only exist as links",
+      "guidance": "routeRules: { '/about': { prerender: true } } prerenders one route, while the top-level prerender option (prerender.routes and prerender.ignore) and nitro.prerender drive the build-wide list. nuxt generate follows links automatically; with nuxt build set prerender.crawlLinks: true, which also prerenders every page without parameters. List routes that no page links to, such as /rss.xml, in prerender.routes; a listed route that does not exist fails the build. nuxt generate is equivalent to nuxt build --prerender and produces a static output. Prerendered routes still emit _payload.json files, so client navigation keeps working.",
+      "avoid": "Prerendering routes whose data changes per request, or forgetting to list dynamic routes that no page links to",
       "prefer": "routeRules prerender for single routes and the top-level prerender option for build-wide lists",
       "checklist": [
         "Static routes are marked with prerender: true or listed in prerender.routes",
-        "crawlLinks is enabled when listing routes the crawler cannot reach",
+        "Routes that no page links to are listed in prerender.routes",
         "Routes with per-user data are excluded with prerender.ignore or prerender: false",
         "The build output is inspected for the expected HTML and payload files"
       ],
-      "example": "export default defineNuxtConfig({\n  prerender: {\n    crawlLinks: true,\n    routes: ['/', '/about', '/rss.xml'],\n    ignore: ['/admin'],\n  },\n  routeRules: {\n    '/blog/**': { prerender: true },\n  },\n})",
+      "example": "export default defineNuxtConfig({\n  prerender: {\n    crawlLinks: true,\n    routes: ['/', '/about', '/rss.xml'], // /rss.xml needs server/routes/rss.xml.ts\n    ignore: ['/admin'],\n  },\n  routeRules: {\n    '/blog/**': { prerender: true },\n  },\n})",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/getting-started/prerendering",
       "sources": [
@@ -969,7 +967,7 @@
       "appliesTo": "Components that read window, document or browser-only APIs",
       "severity": "should",
       "when": "A third-party widget or a component touches browser globals during setup or render",
-      "guidance": "<ClientOnly> renders its slot only on the client and takes a #fallback slot (or the placeholder/placeholderTag props) that is rendered on the server and shown until the client mounts. Wrap components that read window or document during setup, or that render different markup on the server and client, so the server HTML matches the first client render. Nuxt also provides <DevOnly> for development-only UI and <NuxtClientFallback> to render a fallback when a child component fails to render on the client.",
+      "guidance": "<ClientOnly> renders its slot only on the client and takes a #fallback slot (or the placeholder/placeholderTag props) that is rendered on the server and shown until the client mounts. Wrap components that read window or document during setup, or that render different markup on the server and client, so the server HTML matches the first client render. Nuxt also provides <DevOnly> for development-only UI and <NuxtErrorBoundary> to show a fallback when a child component throws in the browser. <NuxtClientFallback>, which retries on the client after a server-side error, is deprecated and needs experimental.clientFallback.",
       "avoid": "Reading window or document in setup without a guard, or branching on process.client inside template expressions",
       "prefer": "<ClientOnly><BrowserWidget /></ClientOnly> with a skeleton in the #fallback slot",
       "checklist": [
@@ -1016,7 +1014,7 @@
       "appliesTo": "Content pages served through a Nitro server or CDN",
       "severity": "should",
       "when": "A page can be served stale for a few seconds while it regenerates in the background",
-      "guidance": "A routeRule of swr: 600 caches the server response for 600 seconds and serves the stale copy while regenerating it; isr behaves the same and also pushes the response to the CDN cache on platforms that support it, and prerender captures the page at build time. Routes using swr or isr also emit a _payload.json file next to the HTML, which client-side navigation loads instead of re-fetching. Use the short boolean form of swr/isr only when a stale-while-revalidate header without a max age is acceptable.",
+      "guidance": "A routeRule of swr: 600 caches the server response for 600 seconds and serves the stale copy while regenerating it; isr stores the response in the CDN cache on platforms that support it (Vercel, Netlify) and does not cache at all with the Node server preset, and prerender captures the page at build time. Routes using swr or isr also emit a _payload.json file next to the HTML, which client-side navigation loads instead of re-fetching. swr: true sends stale-while-revalidate without a max age, and isr: true keeps the page until the next deploy.",
       "avoid": "Caching personalized pages with swr or isr, or mixing cache rules with user-specific payload data",
       "prefer": "routeRules: { '/blog/**': { swr: 600 } } for shared content",
       "checklist": [
@@ -1038,9 +1036,9 @@
       "topic": "seo-and-assets",
       "title": "Describe pages with useSeoMeta so titles, descriptions and social cards are typed and reactive",
       "appliesTo": "Pages and layouts that set search and social metadata",
-      "severity": "must",
-      "when": "A route needs a title, description, canonical URL or Open Graph/Twitter tags",
-      "guidance": "useSeoMeta({ title, description, ogTitle, ogDescription, ogImage, twitterCard, robots }) sets every meta tag for the page and is fully typed, so misspelled keys are caught at compile time. It is reactive: pass computed values or refs to keep tags in sync with page state. Everything set with useSeoMeta is also rendered on the server for crawlers, and the titleTemplate from useHead applies. Prefer it over useServerSeoMeta, which is deprecated.",
+      "severity": "should",
+      "when": "A route needs a title, description or Open Graph/Twitter tags",
+      "guidance": "useSeoMeta({ title, description, ogTitle, ogDescription, ogImage, twitterCard, robots }) sets the title and meta tags of the page and is fully typed, so misspelled keys are caught at compile time. A canonical URL is a link tag: set it with useHead. It is reactive: pass computed values or refs to keep tags in sync with page state. Everything set with useSeoMeta is also rendered on the server for crawlers, and the titleTemplate from useHead applies. Prefer it over useServerSeoMeta, which is deprecated.",
       "avoid": "Hand-written <meta> tags in templates, or the deprecated useServerSeoMeta helper",
       "prefer": "useSeoMeta({ title, description, ogImage }) with computed values",
       "checklist": [
@@ -1064,7 +1062,7 @@
       "appliesTo": "Head management in pages, layouts and plugins",
       "severity": "should",
       "when": "Adding a <link rel=\"canonical\">, a JSON-LD script, a preconnect or an html lang attribute",
-      "guidance": "useHead accepts a reactive head object: title and titleTemplate, meta, link, script, style, noscript, plus html/body attributes as tags like { tagPosition: 'bodyClose' }. Prefer the object form over template strings; use a ref or computed for anything that changes. Server-only helpers (useServerHead, useServerHeadSafe, useServerSeoMeta) are deprecated: wrap useHead in if (import.meta.server) instead. For multiple head entries from one component, call useHead once per feature so each entry stays traceable.",
+      "guidance": "useHead accepts a reactive head object: title and titleTemplate, meta, link, script, style, noscript, plus htmlAttrs and bodyAttrs for attributes of <html> and <body>. tagPosition: 'bodyClose' moves a script to the end of the body. Prefer the object form over template strings; use a ref or computed for anything that changes. Server-only helpers (useServerHead, useServerHeadSafe, useServerSeoMeta) are deprecated: wrap useHead in if (import.meta.server) instead. For multiple head entries from one component, call useHead once per feature so each entry stays traceable.",
       "avoid": "Mutating document.head directly, or the deprecated useServerHead helper",
       "prefer": "useHead({ link: [{ rel: 'canonical', href }], script: [{ type: 'application/ld+json', innerHTML }] })",
       "checklist": [
@@ -1087,8 +1085,8 @@
       "appliesTo": "Titles, descriptions and metadata built from user content",
       "severity": "must",
       "when": "A head value comes from a database field, a query parameter or any user-controlled source",
-      "guidance": "useHead accepts arbitrary script and innerHTML values, so a user-controlled string in an attribute can break out of the tag. useHeadSafe only allows a small set of safe attributes and sanitizes values, which makes it the right helper for metadata assembled from user input; useSeoMeta is also attribute-only and typed, so it is safe for titles and descriptions. Never interpolate user input into a script innerHTML; serialize it as JSON and validate the shape first.",
-      "avoid": "useHead({ title: userInput }) with an interpolated raw value, or inline JSON without validation",
+      "guidance": "useHead and useSeoMeta escape titles and attribute values, so quotes and angle brackets cannot break out of a tag. The danger of useHead is what it accepts: script innerHTML, event-handler attributes such as onload, javascript: URLs and http-equiv=\"refresh\". useHeadSafe drops these and only allows a small set of safe attributes, which makes it the right helper for tags assembled from user input; useSeoMeta is safe for titles and descriptions. Never interpolate user input into a script innerHTML; serialize it as JSON and validate the shape first.",
+      "avoid": "Building script innerHTML, event-handler attributes or link and script URLs in useHead from user input, or inline JSON without validation",
       "prefer": "useSeoMeta for meta tags, useHeadSafe for anything else that carries user input",
       "checklist": [
         "User-controlled metadata goes through useSeoMeta or useHeadSafe",
@@ -1110,7 +1108,7 @@
       "appliesTo": "Images, fonts, stylesheets and downloadable files",
       "severity": "should",
       "when": "Adding an asset to a Nuxt 4 project",
-      "guidance": "Files in public/ are served at the root URL untouched (public/robots.txt becomes /robots.txt) and are not processed, hashed or optimized. Assets imported from app/assets/ go through the bundler, so they get content hashes, minification and inlining rules and can be referenced with the ~/assets alias. Use public/ for files that must keep a stable path (favicons, robots.txt, verification files, externally referenced downloads) and app/assets/ for anything imported by components, especially images that should be hashed for cache busting. Stylesheets imported from nuxt.config are global; component styles stay scoped.",
+      "guidance": "Files in public/ are served at the root URL untouched (public/robots.txt becomes /robots.txt) and are not processed, hashed or optimized. Assets imported from app/assets/ go through the bundler, so they get content hashes, minification and inlining rules and can be referenced with the ~/assets alias. Use public/ for files that must keep a stable path (favicons, robots.txt, verification files, externally referenced downloads) and app/assets/ for anything imported by components, especially images that should be hashed for cache busting. Stylesheets imported from nuxt.config are global; component styles are scoped only in <style scoped>.",
       "avoid": "Referencing bundled assets by an absolute /public/... path, or putting hashed build output in public/",
       "prefer": "public/ for stable-path files and app/assets/ for imported, hashed assets",
       "checklist": [
@@ -1143,7 +1141,7 @@
         "Relative times use the relative prop",
         "Timestamps are stored in UTC and converted for display only"
       ],
-      "example": "<script setup lang=\"ts\">\nconst { data: post } = await useFetch('/api/posts/1')\n</script>\n\n<template>\n  <time v-if=\"post\">\n    <NuxtTime :datetime=\"post.createdAt\" locale=\"en-US\" time-zone=\"UTC\" relative />\n  </time>\n</template>",
+      "example": "<script setup lang=\"ts\">\nconst { data: post } = await useFetch('/api/posts/1')\n</script>\n\n<template>\n  <NuxtTime v-if=\"post\" :datetime=\"post.createdAt\" locale=\"en-US\" time-zone=\"UTC\" relative />\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/api/components/nuxt-time",
       "sources": [
@@ -1166,7 +1164,7 @@
         "Public values are limited to what the browser genuinely needs",
         "Values that must stay strings are quoted when set in the environment"
       ],
-      "example": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  runtimeConfig: {\n    apiSecret: '', // NUXT_API_SECRET, server only\n    public: { apiBase: '/api' }, // NUXT_PUBLIC_API_BASE\n  },\n})\n\n// server/api/proxy.ts\nexport default defineEventHandler(async (event) => {\n  const { apiSecret } = useRuntimeConfig(event)\n  if (!apiSecret) {\n    throw createError({ status: 500, statusText: 'API secret is not configured' })\n  }\n  return proxyRequest(event, 'https://internal.example.com')\n})",
+      "example": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  runtimeConfig: {\n    apiSecret: '', // NUXT_API_SECRET, server only\n    public: { apiBase: '/api' }, // NUXT_PUBLIC_API_BASE\n  },\n})\n\n// server/api/proxy.ts\nexport default defineEventHandler(async (event) => {\n  const { apiSecret } = useRuntimeConfig(event)\n  if (!apiSecret) {\n    throw createError({ status: 500, statusText: 'API secret is not configured' })\n  }\n  return await $fetch('https://internal.example.com/reports', {\n    headers: { authorization: `Bearer ${apiSecret}` },\n  })\n})",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/guide/going-further/runtime-config",
       "sources": [
@@ -1181,7 +1179,7 @@
       "appliesTo": "Session, token and preference cookies",
       "severity": "must",
       "when": "A cookie is used for authentication or any value the client script must not read",
-      "guidance": "useCookie defaults are httpOnly: false, secure: false and sameSite: undefined, which is acceptable for a theme toggle and risky for a session token. Set httpOnly: true so document.cookie cannot read the value, secure: true so it is only sent over HTTPS, and sameSite: 'lax' (or 'strict') to keep it off cross-site requests. SameSite=None is only accepted together with Secure; without secure the write fails and useCookie throws NUXT_E7011. Add maxAge or expires so the cookie does not live forever, and keep the cookie small because every request carries it.",
+      "guidance": "useCookie defaults are httpOnly: false, secure: false and sameSite: undefined, which is acceptable for a theme toggle and risky for a session token. Set httpOnly: true so document.cookie cannot read the value, secure: true so it is only sent over HTTPS, and sameSite: 'lax' (or 'strict') to keep it off cross-site requests. SameSite=None is only accepted together with Secure; without secure a write in the browser throws NUXT_E7011, and the server sends a cookie that browsers reject. Set and delete identity cookies in a server route: useCookie in the browser cannot write an httpOnly cookie, and the token would be visible to scripts. Add maxAge or expires so the cookie does not live forever, and keep the cookie small because every request carries it.",
       "avoid": "A readable session cookie, or sameSite: 'none' without secure: true",
       "prefer": "httpOnly: true, secure: true, sameSite: 'lax', maxAge set, path limited",
       "checklist": [
@@ -1190,7 +1188,7 @@
         "maxAge or expires is provided for persistent cookies",
         "No secret is stored in a non-httpOnly cookie"
       ],
-      "example": "<script setup lang=\"ts\">\nconst token = useCookie<string | null>('session', {\n  httpOnly: true,\n  secure: true,\n  sameSite: 'strict',\n  maxAge: 60 * 60 * 8,\n  path: '/',\n})\n\nasync function login (credentials: { email: string, password: string }) {\n  token.value = await $fetch('/api/auth/login', { method: 'POST', body: credentials })\n}\n</script>",
+      "example": "// server/api/auth/login.post.ts\nexport default defineEventHandler(async (event) => {\n  const body = await readBody<{ email?: unknown, password?: unknown }>(event)\n  const session = await createSession(body?.email, body?.password) // your own check, null when it fails\n  if (!session) {\n    throw createError({ status: 401, statusText: 'Invalid credentials' })\n  }\n  setCookie(event, 'session', session.id, {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax',\n    maxAge: 60 * 60 * 8,\n    path: '/',\n  })\n  return { ok: true }\n})\n\n// app/pages/login.vue\n<script setup lang=\"ts\">\nasync function login (credentials: { email: string, password: string }) {\n  await $fetch('/api/auth/login', { method: 'POST', body: credentials })\n  await navigateTo('/')\n}\n</script>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/api/composables/use-cookie",
       "sources": [
@@ -1204,7 +1202,7 @@
       "appliesTo": "Calls to navigateTo and reloadNuxtApp with user-derived paths",
       "severity": "must",
       "when": "A redirect target comes from a query parameter, a form field or an API response",
-      "guidance": "navigateTo treats an absolute URL as external and refuses it unless you pass { external: true } (NUXT_E2001), and it blocks script-capable protocols such as javascript: and data: (NUXT_E2002). That is a safety net, not a sanitizer: validate the target against an allowlist of internal paths before calling navigateTo, and only pass { external: true } with a hard-coded or verified URL. For internal redirects use a path that starts with a single slash, and remember { redirectCode: 301 } when the redirect must be permanent for crawlers.",
+      "guidance": "navigateTo treats an absolute URL as external and refuses it unless you pass { external: true } (NUXT_E2001), and it blocks script-capable protocols such as javascript: and data: (NUXT_E2002). That is a safety net, not a sanitizer: validate the target against an allowlist of internal paths before calling navigateTo, and only pass { external: true } with a hard-coded or verified URL. A path check must also reject //host and /\\host, which navigateTo treats as external; compare the origin of the parsed URL. For internal redirects use a path that starts with a single slash, and remember { redirectCode: 301 } when the redirect must be permanent for crawlers.",
       "avoid": "navigateTo(searchParams.get('next')) or navigateTo(url, { external: true }) with an unvalidated url",
       "prefer": "Validate the path, then navigateTo(safePath) without the external flag",
       "checklist": [
@@ -1213,7 +1211,7 @@
         "Open redirects are not possible through query parameters",
         "data: and javascript: URLs are rejected before use"
       ],
-      "example": "// app/middleware/redirect.ts\nexport default defineNuxtRouteMiddleware((to) => {\n  const next = to.query.next\n  const target = typeof next === 'string' && next.startsWith('/') && !next.startsWith('//')\n    ? next\n    : '/dashboard'\n  if (to.path === '/login' && to.query.next) {\n    return navigateTo(target)\n  }\n})",
+      "example": "// app/utils/safeRedirect.ts\nexport function safeRedirect (next: unknown, fallback = '/dashboard') {\n  if (typeof next !== 'string' || !next.startsWith('/')) { return fallback }\n  try {\n    return new URL(next, 'http://app.invalid').origin === 'http://app.invalid' ? next : fallback\n  } catch {\n    return fallback\n  }\n}\n\n// app/pages/login.vue, after the sign-in request succeeded\nawait navigateTo(safeRedirect(route.query.next))",
       "exampleLang": "ts",
       "source": "https://nuxt.com/docs/4.x/api/utils/navigate-to",
       "sources": [
@@ -1227,7 +1225,7 @@
       "appliesTo": "Projects upgrading from Nuxt 3",
       "severity": "should",
       "when": "Moving a Nuxt 3 project to Nuxt 4 or reviewing a fresh Nuxt 4 layout",
-      "guidance": "Nuxt 4 moves the app source into app/ (pages, components, composables, layouts, middleware, plugins, utils, assets) while public/, server/ and shared/ stay at the project root. Route paths are unchanged, but aliases now point into app/ (~ and @ resolve to app/), so imports and relative paths need updating. The v4 line also drops the top-level generate configuration (use nitro.prerender) and the experimental.treeshakeClientOnly, experimental.configSchema, experimental.polyfillVueUseHead and experimental.respectNoSSRHeader switches, and removes window.__NUXT__ after hydration in favour of useNuxtApp().payload.",
+      "guidance": "Nuxt 4 moves the app source into app/ (pages, components, composables, layouts, middleware, plugins, utils, assets) while public/, server/ and shared/ stay at the project root. Route paths are unchanged, but aliases now point into app/ (~ and @ resolve to app/), so imports and relative paths need updating. The v4 line also removes the top-level generate option from the config types (use prerender or nitro.prerender) and drops the experimental.treeshakeClientOnly, experimental.configSchema, experimental.polyfillVueUseHead and experimental.respectNoSSRHeader switches, and removes window.__NUXT__ after hydration in favour of useNuxtApp().payload.",
       "avoid": "Keeping Nuxt 3 root-level pages/ and composables/ while adding app/ files, or configuring removed experimental switches",
       "prefer": "One app/ directory for app code, root-level public/, server/ and shared/, and nitro.prerender for static output",
       "checklist": [
@@ -1252,7 +1250,7 @@
       "appliesTo": "Existing code being upgraded to Nuxt 4",
       "severity": "should",
       "when": "Touching code that still uses deprecated helpers or removed shapes",
-      "guidance": "Several helpers still exist in Nuxt 4 but are deprecated and flagged by this pack: useServerHead, useServerHeadSafe and useServerSeoMeta (guard useHead, useHeadSafe or useSeoMeta with import.meta.server), Nuxt's useId (import it from vue), the getRouteRules(url) overload (use getRouteRules({ path }) or the request event), and the statusCode/statusMessage error fields (use status and statusText, since createError reads those). Keep route rules and middleware decisions out of security-critical paths: middleware runs on the client too, so authorization belongs in server routes.",
+      "guidance": "Several helpers still exist in Nuxt 4 but are deprecated and flagged by this pack: useServerHead, useServerHeadSafe and useServerSeoMeta (guard useHead, useHeadSafe or useSeoMeta with import.meta.server), Nuxt's useId (import it from vue), the getRouteRules(url) overload (use getRouteRules({ path }) or the request event), and the statusCode/statusMessage error fields (use status and statusText; both spellings give the same error until they are removed). Keep route rules and middleware decisions out of security-critical paths: middleware runs on the client too, so authorization belongs in server routes.",
       "avoid": "New code that uses the deprecated spellings, or treating client middleware as an authorization boundary",
       "prefer": "The supported helper in each case, with authorization enforced in server/api or server/middleware",
       "checklist": [
@@ -1262,7 +1260,7 @@
         "createError uses status and statusText",
         "Authorization checks run in server code, not only in route middleware"
       ],
-      "example": "<script setup lang=\"ts\">\nimport { useId } from 'vue'\n\nconst id = useId()\nconst rules = getRouteRules({ path: '/blog/hello' })\n\nif (import.meta.server) {\n  useSeoMeta({ title: 'Blog post', description: 'Written on the server' })\n}\n\nif (rules.prerender === undefined) {\n  throw createError({ status: 500, statusText: 'Route rules unavailable' })\n}\n</script>",
+      "example": "<script setup lang=\"ts\">\nimport { useId } from 'vue'\n\nconst id = useId()\nconst rules = getRouteRules({ path: '/blog/hello' })\n\nuseSeoMeta({ title: 'Blog post' })\nif (import.meta.server) {\n  useSeoMeta({ description: 'Written on the server' })\n}\n</script>\n\n<template>\n  <label :for=\"id\">Comment</label>\n  <input :id=\"id\" :data-prerendered=\"Boolean(rules.prerender)\">\n</template>",
       "exampleLang": "vue",
       "source": "https://nuxt.com/docs/4.x/getting-started/upgrade",
       "sources": [

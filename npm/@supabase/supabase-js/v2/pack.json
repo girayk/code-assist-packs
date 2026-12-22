@@ -143,7 +143,7 @@
         "Read SUPABASE_PUBLISHABLE_KEYS / SUPABASE_SECRET_KEYS as JSON objects in Edge Functions and index by key name",
         "Rotate a leaked key in the dashboard rather than editing code"
       ],
-      "example": "// browser / public code\nconst supabase = createClient(url, 'sb_publishable_...')\n\n// trusted server code only\nconst supabaseAdmin = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY)",
+      "example": "// browser / public code\nconst supabase = createClient(url, 'sb_publishable_...')\n\n// trusted server code only\nconst supabaseAdmin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!)",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys.md",
       "sources": [
@@ -158,14 +158,14 @@
       "appliesTo": "All supabase-js queries, storage, auth and Edge Function calls",
       "severity": "must",
       "when": "Calling any supabase-js method that returns a response object",
-      "guidance": "supabase-js returns a `{ data, error }` pair instead of throwing. Only client construction (`createClient()` / `new SupabaseClient()`) throws synchronously; everything after it reports failure in `error`. Unchecked errors therefore look like empty data. Log the whole `error` object (not just `error.message`) so `hint`, `details`, `code` and `status` survive: Postgres puts the literal fix in `hint` (for example the exact `GRANT` statement for a `42501`). Use `try/catch` only around the client factory or when you deliberately opt in with `.throwOnError()`.",
+      "guidance": "Database, auth, storage and function calls resolve to `{ data, error }` instead of throwing when the server or the network fails, so an unchecked error looks like empty data. Wrong use still throws: `createClient()` without a URL or key, `.from('')`, `auth.admin.getUserById('not-a-uuid')`, `supabase.auth.*` on a client with the `accessToken` option, and every failure after `.throwOnError()`. Log the whole `error` object (not just `error.message`) so `hint`, `details`, `code` and `status` survive: `hint` can hold the literal fix (for example the exact `GRANT` statement for a `42501`). Use `try/catch` for wrong use and `.throwOnError()`, not to detect a failed query. `storage.getPublicUrl()` and `auth.onAuthStateChange()` return only `data`.",
       "avoid": "Calling await supabase.from(...) inside a try/catch and assuming a failure throws",
       "prefer": "Destructure `{ data, error }` and branch on `error` before touching `data`",
       "checklist": [
         "Every await destructures `{ data, error }`",
         "`if (error)` logs the full error object and returns early",
         "Errors are surfaced to the caller, not swallowed",
-        "`try/catch` is reserved for client construction and deliberate `.throwOnError()`"
+        "`try/catch` is reserved for client construction, invalid arguments and deliberate `.throwOnError()`"
       ],
       "example": "const { data, error } = await supabase.from('users').select()\nif (error) {\n  console.error(error) // keeps code, hint, details, status\n  return { error }\n}\n// data is only used after the error branch",
       "exampleLang": "ts",
@@ -180,16 +180,16 @@
       "title": "Enable Row Level Security on every table in a schema exposed to the Data API",
       "severity": "must",
       "when": "Creating a table in `public` or any schema listed under Exposed schemas",
-      "guidance": "A table in an exposed schema with RLS off (or with RLS on and no policies) is the single most common Supabase data leak: grants decide whether a role can reach the object, RLS decides which rows it gets, and a table with RLS disabled returns every row to the `anon` role. Bundle the `alter table ... enable row level security` statement, the policies and the explicit `grant` statements in the same migration so the object is never reachable in an unprotected intermediate state. Grants and RLS are two independent controls — revoking default grants does not replace policies.",
+      "guidance": "A table in an exposed schema with RLS off is the most common Supabase data leak: grants decide whether a role can reach the object, RLS decides which rows it gets, and without RLS every role with a grant, often `anon`, reads and writes every row. RLS without a policy is safe but denies every row. Bundle the `alter table ... enable row level security` statement, the policies and the explicit `grant` statements in the same migration so the object is never reachable in an unprotected intermediate state. Do not rely on default grants: older projects give `anon`, `authenticated` and `service_role` access to new tables automatically, newer ones may not. Grants and RLS are two independent controls — revoking default grants does not replace policies.",
       "avoid": "Shipping a migration that creates a table and adds policies in a later, separate migration",
       "prefer": "One migration that creates the table, enables RLS, writes the policies and grants the required privileges",
       "checklist": [
         "`alter table public.<t> enable row level security;` in the same migration as `create table`",
-        "A grant statement for the roles that legitimately need the table (default grants are to anon, authenticated, service_role)",
+        "A `grant` statement for the roles that need the table, and a `revoke` for the others where default grants still exist",
         "At least one policy per operation you intend to expose",
         "Security Advisor / `pg_class.relrowsecurity` check in CI"
       ],
-      "example": "alter table public.todos enable row level security;\n\ncreate policy \"Individuals can view their own todos\"\non public.todos for select\nto authenticated\nusing ( (select auth.uid()) = user_id );",
+      "example": "alter table public.todos enable row level security;\nrevoke all on public.todos from anon;\ngrant select on public.todos to authenticated;\n\ncreate policy \"Individuals can view their own todos\"\non public.todos for select\nto authenticated\nusing ( (select auth.uid()) = user_id );",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/database/postgres/row-level-security.md",
       "sources": [
@@ -212,7 +212,7 @@
         "Server: a new client inside the request handler / server component",
         "Choose @supabase/ssr for cookie sessions, @supabase/server for Bearer tokens"
       ],
-      "example": "import { createClient } from '@supabase/supabase-js'\n\nconst supabase = createClient(\n  process.env.SUPABASE_URL!,\n  process.env.SUPABASE_PUBLISHABLE_KEY!\n)",
+      "example": "import { createClient } from '@supabase/supabase-js'\n\n// server: one client per request, acting as the caller\nexport function clientFor(request: Request) {\n  const authorization = request.headers.get('Authorization')\n  return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_PUBLISHABLE_KEY!, {\n    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },\n    global: { headers: authorization ? { Authorization: authorization } : {} },\n  })\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/choosing-a-server-package.md",
       "sources": [
@@ -226,7 +226,7 @@
       "appliesTo": "Node.js servers, scripts and CI",
       "severity": "must",
       "when": "Declaring engines.node, choosing a base image, or upgrading the SDK",
-      "guidance": "This release declares `engines.node: \">=22.0.0\"` and, at import time, prints a deprecation warning on Node.js 20 and below (\"Node.js 20 and below are deprecated... Please upgrade to Node.js 22 or later\"). The `@supabase/node-fetch` polyfill was removed in 2.79.0, so the SDK uses the runtime global `fetch`; on older Node that surfaces as `fetch is not defined`. Supported runtimes are Node.js 22+, modern browsers, Deno 2.x, Bun 0.1+, and React Native/Expo with a bundled fetch polyfill. Where the global fetch is missing or must be customized, pass `global.fetch` instead of polyfilling.",
+      "guidance": "This release declares `engines.node: \">=22.0.0\"` and needs a global `WebSocket`, also when you never use Realtime. On Node.js 20 the import prints a deprecation warning (\"Node.js 20 and below are deprecated... Please upgrade to Node.js 22 or later\") and `createClient()` then throws `Node.js detected but native WebSocket not found.`, unless you pass `realtime: { transport: ws }` with the `ws` package. The `@supabase/node-fetch` polyfill was removed in 2.79.0, so the SDK uses the runtime global `fetch`; where it is missing, calls return the error `fetch is not defined`. Supported runtimes are Node.js 22+, modern browsers, Deno 2.x, Bun 0.1+, and React Native/Expo with a bundled fetch polyfill. Where the global fetch is missing or must be customized, pass `global.fetch` instead of polyfilling.",
       "avoid": "Pinning engine ranges to Node 18/20 while depending on @supabase/supabase-js 2.120.x",
       "prefer": "`\"engines\": { \"node\": \">=22.0.0\" }` and a runtime that ships native fetch",
       "checklist": [
@@ -240,7 +240,8 @@
       "source": "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/supabase-js/package.json#L174-L176",
       "sources": [
         "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/supabase-js/src/index.ts#L102-L108",
-        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/docs/MIGRATION.md#L22-L32"
+        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/docs/MIGRATION.md#L22-L32",
+        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/realtime-js/src/lib/websocket-factory.ts#L109-L124"
       ]
     },
     {
@@ -255,7 +256,7 @@
       "checklist": [
         "`Database` type generated from the project schema",
         "Generated file committed and regenerated after each migration",
-        "Table/column/RPC names resolved through the generic, not string literals",
+        "Table, column and RPC names written as literals, so that the generic can check them",
         "Custom schemas passed as `createClient<Database, 'myschema'>` or via `.schema()`"
       ],
       "example": "import { createClient } from '@supabase/supabase-js'\nimport type { Database } from './database.types'\n\nconst supabase = createClient<Database>(url, key)\nconst { data, error } = await supabase.from('countries').select('id, name')",
@@ -340,20 +341,21 @@
       "title": "Use the PKCE flow (flowType: \"pkce\") for browser and SSR OAuth",
       "severity": "should",
       "when": "Signing users in with OAuth or magic links in a browser or SSR framework",
-      "guidance": "Set `auth.flowType: 'pkce'` so the OAuth redirect carries a `code` parameter that is exchanged for a session, instead of returning tokens in the URL fragment (the default `implicit` flow). Exchange the code with `supabase.auth.exchangeCodeForSession(code)`; when the client created a flow id, pass it along as `exchangeCodeForSession(code, { flowId })` so the correct code verifier is used — read it from `data.flowId` or the `sb_flow_id` query parameter in the redirect URL. PKCE keeps the tokens out of the browser URL and history, which is why the SSR guides pair it with cookie storage. Register every redirect target in the project's Redirect URLs settings, including localhost.",
-      "avoid": "The default `implicit` flow for SSR apps, or dropping the `flowId` from the code exchange",
-      "prefer": "`auth: { flowType: 'pkce' }` plus `exchangeCodeForSession(code, { flowId })`",
+      "guidance": "Set `auth.flowType: 'pkce'` so the OAuth redirect carries a `code` parameter that is exchanged for a session, instead of returning tokens in the URL fragment (the default `implicit` flow). A browser client with the default `detectSessionInUrl: true` exchanges the code itself when it is created; a second `exchangeCodeForSession(code)` then fails with `AuthPKCECodeVerifierMissingError`. On a server callback route call `supabase.auth.exchangeCodeForSession(code)` yourself. When several flows can run at once, enable `auth.experimental.appendPkceFlowIdToRedirects`: the redirect URL then carries `sb_flow_id`, which you pass as `exchangeCodeForSession(code, { flowId })` to select the right code verifier. PKCE keeps the tokens out of the browser URL and history, which is why the SSR guides pair it with cookie storage. Register every redirect target in the project's Redirect URLs settings, including localhost.",
+      "avoid": "The default `implicit` flow for SSR apps, or a manual code exchange in a browser client that already does it",
+      "prefer": "`auth: { flowType: 'pkce' }` plus `exchangeCodeForSession(code)` on the server callback route",
       "checklist": [
         "`flowType: 'pkce'` set on the client that starts the flow",
         "Redirect target allow-listed in Redirect URLs",
-        "`exchangeCodeForSession()` consumes the `code` on the callback route",
-        "`flowId` forwarded when the flow issued one"
+        "The `code` is exchanged once: by `detectSessionInUrl` in the browser or by `exchangeCodeForSession()` on the server",
+        "`flowId` forwarded when `appendPkceFlowIdToRedirects` is enabled"
       ],
-      "example": "const supabase = createClient(url, key, { auth: { flowType: 'pkce' } })\n// on the callback route\nconst { data, error } = await supabase.auth.exchangeCodeForSession(code, { flowId })",
+      "example": "// browser: detectSessionInUrl (default true) exchanges the ?code= of the redirect itself\nconst supabase = createClient(url, key, { auth: { flowType: 'pkce' } })\nawait supabase.auth.signInWithOAuth({\n  provider: 'github',\n  options: { redirectTo: 'https://example.com/auth/callback' },\n})\n\n// server callback route with a createServerClient() from @supabase/ssr, which always uses PKCE\nconst { data, error } = await serverClient.auth.exchangeCodeForSession(code)",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/sessions/pkce-flow.md",
       "sources": [
-        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/auth-js/src/GoTrueClient.ts#L2054"
+        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/auth-js/src/GoTrueClient.ts#L2054",
+        "https://supabase.com/docs/guides/auth/server-side/advanced-guide.md"
       ]
     },
     {
@@ -386,7 +388,7 @@
       "appliesTo": "Apps requiring a second factor",
       "severity": "should",
       "when": "Enrolling a TOTP/phone factor or gating a route behind multi-factor authentication",
-      "guidance": "A factor is enrolled once with `supabase.auth.mfa.enroll()`, which returns a QR code / secret and a factor id. To use it, list the user's factors, call `supabase.auth.mfa.challenge({ factorId })` to obtain a challenge id, then `supabase.auth.mfa.verify({ factorId, challengeId, code })`. Only after a successful verify does the session reach `aal2`; the JWT carries the level in the `aal` claim (`aal1` for single-factor, `aal2` for multi-factor), so RLS policies and server checks can require `aal2` by reading `auth.jwt()->>'aal'`. Sign-in checks the factor list first: users with a factor must complete the challenge/verify path to reach AAL2. Read the `error` from each of the three calls — a failed challenge or verify still returns the previous aal.",
+      "guidance": "A factor is enrolled once with `supabase.auth.mfa.enroll()`, which returns a QR code / secret and a factor id. To use it, list the user's factors, call `supabase.auth.mfa.challenge({ factorId })` to obtain a challenge id, then `supabase.auth.mfa.verify({ factorId, challengeId, code })`. Only after a successful verify does the session reach `aal2`; the JWT carries the level in the `aal` claim (`aal1` for single-factor, `aal2` for multi-factor), so RLS policies and server checks can require `aal2` by reading `auth.jwt()->>'aal'`. Sign-in checks the factor list first: users with a factor must complete the challenge/verify path to reach AAL2. Read the `error` from each of the three calls: a failed call returns `data: null`, and the session stays at `aal1`.",
       "avoid": "Setting a client-side `isMfaVerified` flag instead of verifying the aal claim on the server",
       "prefer": "`getAuthenticatorAssuranceLevel()` / the JWT `aal` claim checked server-side and in RLS",
       "checklist": [
@@ -395,7 +397,7 @@
         "`error` checked at each step",
         "Server routes and policies enforce `aal === 'aal2'` where required"
       ],
-      "example": "const { data: challenge } = await supabase.auth.mfa.challenge({ factorId })\nconst { data, error } = await supabase.auth.mfa.verify({\n  factorId,\n  challengeId: challenge.id,\n  code: verifyCode,\n})",
+      "example": "const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId })\nif (challengeError) throw challengeError\n\nconst { error } = await supabase.auth.mfa.verify({\n  factorId,\n  challengeId: challenge.id,\n  code: verifyCode,\n})\nif (error) throw error // the session is still aal1",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/auth-mfa/totp.md",
       "sources": [
@@ -411,14 +413,14 @@
       "when": "Enabling anonymous sign-ins for a guest or trial flow",
       "guidance": "An anonymous user assumes the `authenticated` role, so every RLS policy written for signed-in users applies to them too — review existing policies before enabling the feature. Anonymous users are distinguishable only by the `is_anonymous` claim in the JWT; use it (in policies, or the access-control patterns built on it) to restrict what guest accounts can do. Because each anonymous user is a real row in your database, the endpoint can be abused to inflate database size: enable invisible CAPTCHA / Cloudflare Turnstile, and note anonymous sign-ins carry an IP-based rate limit of 30 requests per hour by default. Convert a guest with an identity-linking flow before granting permanent capabilities, and disable static page rendering for Next.js pages that cache user metadata, or one anonymous user's metadata can be served to another.",
       "avoid": "Assuming the `authenticated` role implies a verified, permanent user",
-      "prefer": "`is_anonymous` claim checks plus CAPTCHA and a periodic cleanup of stale anonymous rows",
+      "prefer": "`is_anonymous` claim checks plus CAPTCHA and a periodic cleanup of abandoned anonymous rows",
       "checklist": [
         "Existing RLS policies reviewed for anonymous users",
         "Policies that must exclude guests check `is_anonymous`",
         "CAPTCHA enabled on the auth endpoints",
         "Stale anonymous rows cleaned up on a schedule"
       ],
-      "example": "delete from auth.users\nwhere is_anonymous is true and created_at < now() - interval '30 days';",
+      "example": "-- created_at says nothing about activity: guests who still use the app are deleted too,\n-- and rows that reference auth.users with \"on delete cascade\" go with them\ndelete from auth.users\nwhere is_anonymous is true and created_at < now() - interval '30 days';",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/auth/auth-anonymous.md",
       "sources": [
@@ -440,7 +442,7 @@
         "`admin.getUserById()` used only for other users; `getUser()` for the caller",
         "Errors from invite/delete calls checked and surfaced"
       ],
-      "example": "// server only\nconst supabaseAdmin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!)\nconst { data, error } = await supabaseAdmin.auth.admin.inviteUserByEmail('someone@example.com', {\n  redirectTo: 'https://example.com/welcome',\n})",
+      "example": "// server only\nconst supabaseAdmin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!, {\n  auth: { autoRefreshToken: false, persistSession: false },\n})\nconst { data, error } = await supabaseAdmin.auth.admin.inviteUserByEmail('someone@example.com', {\n  redirectTo: 'https://example.com/welcome',\n})",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/users.md",
       "sources": [
@@ -453,12 +455,12 @@
       "title": "Write one policy per operation and remember that UPDATE also requires a SELECT policy",
       "severity": "must",
       "when": "Writing RLS policies for a table that users read and modify",
-      "guidance": "Policies are permissive and per-operation: `for select`, `for insert`, `for update`, `for delete` each need their own policy, and a table with RLS enabled and no matching policy returns no rows (or rejects the write) rather than failing open. An `update` needs both a `using` clause (which existing rows may be updated) and a `with check` clause (what the resulting row must satisfy); writing only `using` leaves the new values unchecked. To perform an `UPDATE`, a corresponding `SELECT` policy is required — without it the update will not work as expected. For `insert` and `delete`, check only the user who can create or remove the row, otherwise one user can delete a row that belongs to both of them.",
-      "avoid": "A single `for all` policy, or an `update` policy with only a `using` clause",
+      "guidance": "Policies are permissive and per-operation: `for select`, `for insert`, `for update`, `for delete` each need their own policy, and a table with RLS enabled and no matching policy returns no rows (or rejects the write) rather than failing open. In an `update` policy `using` decides which existing rows may be updated and `with check` what the resulting row must satisfy; without `with check` Postgres applies the `using` expression to the new row too, so write `with check` when the two must differ. To perform an `UPDATE`, a corresponding `SELECT` policy is required — without it the update will not work as expected. When a row belongs to two users, let the `delete` policy check only the one who may remove it, otherwise one user can delete it for both.",
+      "avoid": "A single `for all` policy, or an `update` policy without a matching `select` policy",
       "prefer": "Separate `for select` / `for insert` / `for update` / `for delete` policies with explicit `to` roles",
       "checklist": [
         "A `for select` policy exists whenever rows are read or updated",
-        "`for update` sets both `using` and `with check`",
+        "`for update` states `using` and, for clarity, `with check`",
         "`for insert` uses `with check` only",
         "Each policy names the role it applies to (`to authenticated`)"
       ],
@@ -484,7 +486,7 @@
         "`EXPLAIN` checked for `Rows Removed by Filter`",
         "Wrapping applied only to expressions independent of row data"
       ],
-      "example": "-- policy\nusing ( (select auth.uid()) = user_id );\n-- index\ncreate index todos_user_id_idx on public.todos (user_id);",
+      "example": "create policy \"Individuals can view their own todos\"\non public.todos for select\nto authenticated\nusing ( (select auth.uid()) = user_id );\n\ncreate index todos_user_id_idx on public.todos (user_id);",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/database/postgres/row-level-security-performance.md",
       "sources": [
@@ -528,7 +530,7 @@
         "`grant` / `grant execute` for `supabase_auth_admin` present",
         "The hook is enabled in the dashboard or config before policies depend on it"
       ],
-      "example": "claims := jsonb_set(claims, '{user_role}', to_jsonb(user_role));\n-- in a policy\nusing ( (auth.jwt() ->> 'user_role') = 'admin' );",
+      "example": "-- in the access token hook; without coalesce a user without a role gets null claims\nclaims := jsonb_set(claims, '{user_role}', coalesce(to_jsonb(user_role), 'null'));\n\n-- the policy\ncreate policy \"Admins can delete posts\"\non public.posts for delete\nto authenticated\nusing ( (select auth.jwt() ->> 'user_role') = 'admin' );",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/api/custom-claims-and-role-based-access-control-rbac.md",
       "sources": [
@@ -569,11 +571,11 @@
       "prefer": "Place `security definer` helpers in a non-exposed schema, or avoid them entirely",
       "checklist": [
         "No `security definer` function exists in a schema listed under Exposed schemas",
-        "Helper functions called from policies live in a private schema",
+        "Helper functions called from policies live in a private schema, check `auth.uid()` themselves, and grant `execute` only to the roles that need it",
         "`search_path` pinned on any `security definer` function that remains",
         "Migration review covers functions as well as tables and views"
       ],
-      "example": "create schema if not exists private;\ncreate function private.is_member(list_id uuid)\nreturns boolean language sql security definer set search_path = ''\nas $ select exists (select 1 from public.list_members where id = list_id) $;",
+      "example": "create schema if not exists private;\n\ncreate function private.user_list_ids()\nreturns setof uuid language sql security definer stable set search_path = ''\nas $$ select list_id from public.list_members where user_id = (select auth.uid()) $$;\n\nrevoke execute on function private.user_list_ids from public;\ngrant usage on schema private to authenticated;\ngrant execute on function private.user_list_ids to authenticated;\n\ncreate policy \"Members can read their lists\"\non public.lists for select\nto authenticated\nusing ( id in (select private.user_list_ids()) );",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/database/postgres/row-level-security.md",
       "sources": [
@@ -586,7 +588,7 @@
       "title": "Test RLS policies with pgTAP instead of trusting them by inspection",
       "severity": "should",
       "when": "A migration adds or changes policies on a table that holds user data",
-      "guidance": "Policy bugs fail open: a missing `to authenticated`, a forgotten `with check`, or a permissive policy OR-ed over a strict one all look correct in SQL review and leak rows at runtime. Follow the Supabase testing guide approach: write pgTAP tests that `set local role authenticated`, `set request.jwt.claims` to a specific user id, and assert row counts and `throws_ok`/`lives_ok` outcomes per operation. Run them locally (`supabase test db`) and in CI next to the migration. Test at least: each role (`anon`, `authenticated`), each operation, and the cross-tenant case where user A must not see user B's rows.",
+      "guidance": "Policy bugs can fail open: a table without RLS, a `using (true)`, or a permissive policy OR-ed over a strict one look correct in SQL review and leak rows at runtime. Follow the Supabase testing guide approach: write pgTAP tests that `set local role authenticated`, `set request.jwt.claims` to a specific user id, and assert row counts and `throws_ok`/`lives_ok` outcomes per operation. Run them locally (`supabase test db`) and in CI next to the migration. Test at least: each role (`anon`, `authenticated`), each operation, and the cross-tenant case where user A must not see user B's rows.",
       "avoid": "Shipping policy changes verified only by clicking around the dashboard as a signed-in user",
       "prefer": "pgTAP tests per policy per role run in CI (`supabase test db`)",
       "checklist": [
@@ -595,7 +597,7 @@
         "Writes asserted with `throws_ok` / `lives_ok`",
         "Tests run in CI alongside the migration"
       ],
-      "example": "begin;\nselect plan(2);\nset local role authenticated;\nset local request.jwt.claims = '{\"sub\":\"00000000-0000-0000-0000-000000000001\",\"role\":\"authenticated\"}';\nselect results_eq('select count(*) from public.todos', 2::bigint);\nselect * from finish();\nrollback;",
+      "example": "begin;\nselect plan(2);\ninsert into auth.users (id, email) values\n  ('00000000-0000-0000-0000-000000000001', 'a@example.com'),\n  ('00000000-0000-0000-0000-000000000002', 'b@example.com');\ninsert into public.todos (title, user_id) values\n  ('A', '00000000-0000-0000-0000-000000000001'),\n  ('B', '00000000-0000-0000-0000-000000000002');\n\nset local role authenticated;\nset local request.jwt.claims = '{\"sub\":\"00000000-0000-0000-0000-000000000001\",\"role\":\"authenticated\"}';\nselect results_eq('select title from public.todos', array['A'], 'user A sees only own rows');\nselect throws_ok(\n  $$ insert into public.todos (title, user_id) values ('X', '00000000-0000-0000-0000-000000000002') $$,\n  '42501'\n);\nselect * from finish();\nrollback;",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/database/postgres/testing-row-level-security.md",
       "sources": [
@@ -609,7 +611,7 @@
       "appliesTo": "PostgREST writes through supabase.from().insert() / .update() / .delete()",
       "severity": "should",
       "when": "You need the created/updated row (for example a generated id or server default)",
-      "guidance": "A write without `.select()` returns no rows: the response carries only `status` and `statusText`, so `data` is empty and the example response for `.insert({...})` without `.select()` is just `{\"status\": 201}`. Append `.select()` (`insert({...}).select()`) to have PostgREST return the affected columns, optionally narrowed: `.select('id, created_at')`. `.insert([...])` with an array is a bulk create handled in a single transaction — if any row fails, none are inserted, which is the right way to write related rows atomically. Pair every write with an error check, since Postgres unique/exclusion violations arrive as `23505` etc. in `error.code`.",
+      "guidance": "A write without `.select()` returns no rows: `data` is `null` and only `status` and `statusText` (201 `Created`) tell you that it worked. Append `.select()` (`insert({...}).select()`) to have PostgREST return the affected columns, optionally narrowed: `.select('id, created_at')`. `.insert([...])` with an array is a bulk create handled in a single transaction — if any row fails, none are inserted, which is the right way to write related rows atomically. Pair every write with an error check, since Postgres unique/exclusion violations arrive as `23505` etc. in `error.code`.",
       "avoid": "`const { data } = await supabase.from(...).insert(row)` and then reading `data[0].id`",
       "prefer": "`const { data, error } = await supabase.from(...).insert(row).select().single()`",
       "checklist": [
@@ -631,13 +633,13 @@
       "title": "Use .single() only when exactly one row must exist, and .maybeSingle() when none is fine",
       "severity": "should",
       "when": "Fetching one row by primary key or a unique column",
-      "guidance": "`.single()` sends `Accept: application/vnd.pgrst.object+json`, which asks PostgREST for a single JSON object; the query must return exactly one row or the request errors (PostgREST answers `406` with `PGRST116`: \"More than 1 or no items where returned when requesting a singular response\"). So `.single()` is correct for a primary-key lookup and wrong for \"find the user's pending order\" style queries. `.maybeSingle()` fetches the list and enforces cardinality client-side, returning `data: null` with no error for zero rows and an error for more than one — which is what a \"may not exist\" query wants. Combine `.single()` with `.limit(1)` when filtering by a non-unique column and you only want the newest match.",
+      "guidance": "`.single()` sends `Accept: application/vnd.pgrst.object+json`, which asks PostgREST for a single JSON object; the query must return exactly one row or the request errors (PostgREST answers `406` with `PGRST116`: \"Cannot coerce the result to a single JSON object\"). So `.single()` is correct for a primary-key lookup and wrong for \"find the user's pending order\" style queries. `.maybeSingle()` fetches the list and enforces cardinality client-side, returning `data: null` with no error for zero rows and an error for more than one — which is what a \"may not exist\" query wants. For the newest match of a non-unique filter combine `.order('created_at', { ascending: false })`, `.limit(1)` and `.single()` (or `.maybeSingle()`); without `.order()` you get an arbitrary row.",
       "avoid": "`.single()` on a filter that can match zero or many rows, then treating the resulting error as \"not found\"",
       "prefer": "`.maybeSingle()` for optional lookups and `.single()` behind a primary-key filter",
       "checklist": [
         "Primary-key / unique lookups use `.single()`",
         "Optional lookups use `.maybeSingle()` and handle `data === null`",
-        "`.single()` behind a non-unique filter is paired with `.limit(1)`",
+        "`.single()` behind a non-unique filter is paired with `.order()` and `.limit(1)`",
         "`error.code === 'PGRST116'` handled explicitly where `.single()` is kept"
       ],
       "example": "// may not exist\nconst { data, error } = await supabase.from('characters').select().eq('name', 'Katniss').maybeSingle()\n// must exist, exactly one\nconst { data: one, error: notFound } = await supabase.from('characters').select('name').eq('id', 1).limit(1).single()",
@@ -676,20 +678,21 @@
       "title": "Paginate with .range(from, to) or .limit() instead of selecting whole tables",
       "severity": "must",
       "when": "A list endpoint can return more rows than the UI shows at once",
-      "guidance": "`.range(from, to)` is an inclusive row slice: it sets the `offset` query parameter to `from` and `limit` to `to - from + 1`. It can also be scoped to an embedded relation (`{ foreignTable }` / `{ referencedTable }`), which sets the prefixed `table.offset` / `table.limit` parameters. Combine it with `.order()` so the page boundaries are deterministic — without an explicit order, pages can repeat or skip rows between requests. `.limit(n)` on its own is fine for \"top N\"; use `.range()` when walking pages. Always cap the page size in your own handler: an unbounded `.select()` on a large table is both a latency and an egress problem.",
+      "guidance": "`.range(from, to)` is an inclusive row slice: it sets the `offset` query parameter to `from` and `limit` to `to - from + 1`. It can also be scoped to an embedded relation (`{ foreignTable }` / `{ referencedTable }`), which sets the prefixed `table.offset` / `table.limit` parameters. Combine it with `.order()` on a unique column, or add one as a tie-breaker — otherwise pages can repeat or skip rows between requests. `.limit(n)` on its own is fine for \"top N\"; use `.range()` when walking pages. An unbounded `.select()` does not return the whole table: the API cuts the result at its max rows setting (1,000 by default) without an error, so later rows are silently missing. Cap the page size in your own handler too.",
       "avoid": "`.select()` with no `.limit()`/`.range()` on a table that keeps growing",
-      "prefer": "`.order('created_at', { ascending: false }).range(0, 19)` for page 1, then `range(20, 39)`, ...",
+      "prefer": "`.order('created_at', { ascending: false }).order('id').range(0, 19)` for page 1, then `range(20, 39)`, ...",
       "checklist": [
-        "Every list query has an explicit `.order()` and a page size",
+        "Every list query has a page size and an `.order()` that ends with a unique column",
         "Page boundaries computed with inclusive `from`/`to` (`to = from + size - 1`)",
         "Embedded relation pages scoped with `{ referencedTable }`",
         "Totals fetched with the `count` option, not by fetching all rows"
       ],
-      "example": "const { data, error } = await supabase\n  .from('players')\n  .select('first_name,last_name')\n  .order('last_name', { ascending: true })\n  .range(0, 19)",
+      "example": "const { data, error } = await supabase\n  .from('players')\n  .select('first_name,last_name')\n  .order('last_name', { ascending: true })\n  .order('id')\n  .range(0, 19)",
       "exampleLang": "ts",
       "source": "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/postgrest-js/src/PostgrestTransformBuilder.ts#L560-L576",
       "sources": [
-        "https://supabase.com/docs/guides/api/sql-to-api.md"
+        "https://supabase.com/docs/guides/api/sql-to-api.md",
+        "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts#L124"
       ]
     },
     {
@@ -743,7 +746,7 @@
       "title": "Reach a non-public schema with db.schema or .schema(), and expose it first",
       "severity": "should",
       "when": "Querying a schema other than `public`",
-      "guidance": "A client can only query one schema at a time by default, chosen with `createClient(url, key, { db: { schema: 'myschema' } })` (the default is `public`), which sets the `Accept-Profile` header on every request. `.schema('myschema')` returns a PostgREST client scoped to that schema and can be used per call: `supabase.schema('myschema').from('todos').select('*')`. Either way the schema must be listed under Exposed schemas in the project API settings, otherwise the request fails with `PGRST106` (\"The schema specified when switching schemas is not exposed to the API\"). With generated types, `db.schema` is type-checked against `public` only unless you pass the schema name as the second generic (`createClient<Database, 'myschema'>`), while `.schema()` infers per call.",
+      "guidance": "A client can only query one schema at a time by default, chosen with `createClient(url, key, { db: { schema: 'myschema' } })` (the default is `public`), which sets the `Accept-Profile` header on reads and `Content-Profile` on writes. `.schema('myschema')` returns a PostgREST client scoped to that schema and can be used per call: `supabase.schema('myschema').from('todos').select('*')`. Either way the schema must be listed under Exposed schemas in the project API settings, otherwise the request fails with `PGRST106` (\"Invalid schema: myschema\"). With generated types, `db.schema` is type-checked against `public` only unless you pass the schema name as the second generic (`createClient<Database, 'myschema'>`), while `.schema()` infers per call.",
       "avoid": "Passing a top-level `schema` option (ignored, see SUPABASE-006) or querying an unexposed schema",
       "prefer": "`db: { schema }` for the client default, `.schema('x')` for occasional cross-schema reads",
       "checklist": [
@@ -765,7 +768,7 @@
       "title": "Cap query duration and watch the 8000-character URL limit on big filters",
       "severity": "should",
       "when": "Queries run over slow networks, or filters carry long lists such as .in(ids)",
-      "guidance": "PostgREST requests carry every filter in the query string, so a large `.in('id', [...])` or an embedded select with many columns can exceed the URL length limit; postgrest-js defaults `urlLengthLimit` to 8000 characters and uses it when reporting an aborted request. Set `db: { urlLengthLimit }` if your proxy enforces a different limit, and prefer a server-side function (`.rpc()`) over a huge filter list. Separately, a request that hangs never reaches the retry logic: pass `.abortSignal(AbortSignal.timeout(ms))` per call or set `db: { timeout: ms }` on the client, which bounds the whole wrapped fetch call including retries.",
+      "guidance": "PostgREST requests carry every filter in the query string, so a large `.in('id', [...])` or an embedded select with many columns can exceed the URL length limit; postgrest-js does not reject a long URL: `urlLengthLimit` (default 8000 characters) only adds a hint to the error of an aborted request. Set `db: { urlLengthLimit }` if your proxy enforces a different limit, and prefer a server-side function (`.rpc()`) over a huge filter list. Separately, a request that hangs never reaches the retry logic: pass `.abortSignal(AbortSignal.timeout(ms))` per call, which bounds the whole call including retries, or set `db: { timeout: ms }` on the client, which bounds each attempt, so a retried read can take longer.",
       "avoid": "Unbounded `.in()` filters, or queries with no timeout in a request handler",
       "prefer": "`db: { timeout: 10_000 }` on the client plus an `.abortSignal()` on user-triggered reads",
       "checklist": [
@@ -797,7 +800,7 @@
         "Browser client created once through `createBrowserClient`",
         "`setAll` writes `{ name, value, options }` verbatim"
       ],
-      "example": "import { createServerClient } from '@supabase/ssr'\nimport { cookies } from 'next/headers'\n\nconst supabase = createServerClient(url, publishableKey, {\n  cookies: {\n    getAll() { return cookieStore.getAll() },\n    setAll(cookiesToSet) {\n      try { cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options)) } catch {}\n    },\n  },\n})",
+      "example": "import { createServerClient } from '@supabase/ssr'\nimport { cookies } from 'next/headers'\n\n// call it once per request\nexport async function createClient() {\n  const cookieStore = await cookies()\n  return createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n        getAll() { return cookieStore.getAll() },\n        setAll(cookiesToSet) {\n          try {\n            cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))\n          } catch {\n            // Server Component: the proxy writes the cookies\n          }\n        },\n      },\n    }\n  )\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/server-side/creating-a-client.md",
       "sources": [
@@ -811,16 +814,16 @@
       "title": "Return the response object that setAll last built, with its cache headers",
       "severity": "must",
       "when": "Refreshing sessions in Next.js proxy/middleware or any request/response framework",
-      "guidance": "On a token refresh the library calls `setAll(cookiesToSet, headers)` where the second argument carries `Cache-Control`, `Expires` and `Pragma`. Those headers must reach the HTTP response, or a CDN can cache the response and serve one user's session to another; `@supabase/ssr` v0.10.0+ passes them automatically. In proxy/middleware the client builds a `supabaseResponse` object, `setAll` writes cookies onto it and possibly replaces it — you must return that last response. Returning an earlier response (for example one you constructed yourself) drops the refreshed cookies and the user is signed out on the next request. If you must build your own response, copy the cookies across: `myNewResponse.cookies.setAll(supabaseResponse.cookies.getAll())`.",
+      "guidance": "On a token refresh the library calls `setAll(cookiesToSet, headers)` where the second argument carries `Cache-Control`, `Expires` and `Pragma`. Those headers must reach the HTTP response, or a CDN can cache the response and serve one user's session to another; `@supabase/ssr` v0.10.0+ passes them automatically. In proxy/middleware the client builds a `supabaseResponse` object, `setAll` writes cookies onto it and possibly replaces it — you must return that last response. Returning an earlier response (for example one you constructed yourself) drops the refreshed cookies and the user is signed out on the next request. If you must build your own response, copy each cookie and the three cache headers across; `NextResponse.cookies` has no `setAll()`, so use `supabaseResponse.cookies.getAll().forEach((c) => res.cookies.set(c))`.",
       "avoid": "Returning a fresh `NextResponse.next()` after the client refreshed cookies",
       "prefer": "Return the `supabaseResponse` that `setAll` last produced, with the cache headers applied",
       "checklist": [
         "Middleware/proxy returns the response object built by the client",
-        "Custom responses copy cookies from `supabaseResponse`",
+        "Custom responses copy the cookies and the cache headers from `supabaseResponse`",
         "`Cache-Control`, `Expires`, `Pragma` from `setAll` applied to the response",
         "No CDN caching of authenticated HTML"
       ],
-      "example": "let supabaseResponse = NextResponse.next({ request })\nconst supabase = createServerClient(url, key, {\n  cookies: {\n    getAll() { return request.cookies.getAll() },\n    setAll(cookiesToSet, headers) {\n      cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))\n      supabaseResponse = NextResponse.next({ request })\n      cookiesToSet.forEach(({ name, value, options }) => supabaseResponse.cookies.set(name, value, options))\n      Object.entries(headers ?? {}).forEach(([k, v]) => supabaseResponse.headers.set(k, v))\n    },\n  },\n})\nreturn supabaseResponse",
+      "example": "let supabaseResponse = NextResponse.next({ request })\nconst supabase = createServerClient(url, key, {\n  cookies: {\n    getAll() { return request.cookies.getAll() },\n    setAll(cookiesToSet, headers) {\n      cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))\n      supabaseResponse = NextResponse.next({ request })\n      cookiesToSet.forEach(({ name, value, options }) => supabaseResponse.cookies.set(name, value, options))\n      Object.entries(headers).forEach(([k, v]) => supabaseResponse.headers.set(k, v))\n    },\n  },\n})\nawait supabase.auth.getClaims() // refreshes the session, so setAll runs before the return\nreturn supabaseResponse",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/server-side/creating-a-client.md",
       "sources": [
@@ -842,7 +845,7 @@
         "Redirects are decided after the claims are read",
         "One server client per request"
       ],
-      "example": "// Do not run code between createServerClient and supabase.auth.getClaims().\nconst { data } = await supabase.auth.getClaims()\nif (!data) return NextResponse.redirect(new URL('/login', request.url))",
+      "example": "// Do not run code between createServerClient and supabase.auth.getClaims().\nconst { data } = await supabase.auth.getClaims()\nconst { pathname } = request.nextUrl\nif (!data && !pathname.startsWith('/login') && !pathname.startsWith('/auth')) {\n  return NextResponse.redirect(new URL('/login', request.url))\n}\nreturn supabaseResponse",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/server-side/creating-a-client.md",
       "sources": [
@@ -855,13 +858,13 @@
       "title": "Expect setAll to fail inside Server Components and let the proxy own cookie writes",
       "severity": "should",
       "when": "Creating the server client in a React Server Component (Next.js App Router)",
-      "guidance": "A Server Component cannot write cookies, so `setAll` throws there. The SSR guide's pattern wraps the writes in `try/catch` and ignores the error, because the proxy/middleware refreshes the session and writes the cookies and headers on every request anyway. Do not let the caught error mask a missing proxy: if the session refresh only happens in Server Components, the cookies are never written and users are logged out. Keep exactly one place that performs the write (the proxy) and treat the Server Component client as read-only.",
+      "guidance": "A Server Component cannot write cookies, so `setAll` throws there. The SSR guide's pattern wraps the writes in `try/catch` and ignores the error, because the proxy/middleware refreshes the session and writes the cookies and headers on every request anyway. Do not let the caught error mask a missing proxy: if the session refresh only happens in Server Components, the cookies are never written and users are logged out. Let only the proxy refresh the session and treat the Server Component client as read-only; Server Actions and Route Handlers can write cookies and do so at sign-in and sign-out.",
       "avoid": "A Server Component client without a matching proxy, or letting the ignored setAll error hide the missing refresh",
       "prefer": "try/catch around `setAll` in Server Components plus a proxy that refreshes on every request",
       "checklist": [
         "Proxy/middleware file exists at the right path (`proxy.ts` on Next.js 16+, `middleware.ts` earlier)",
         "`setAll` in Server Components wrapped in try/catch",
-        "Exactly one code path writes session cookies",
+        "Only the proxy refreshes sessions; Server Actions and Route Handlers write cookies only at sign-in and sign-out",
         "Caught errors logged in development"
       ],
       "example": "setAll(cookiesToSet) {\n  try {\n    cookiesToSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))\n  } catch {\n    // The `setAll` method was called from a Server Component.\n    // Safe to ignore if middleware refreshes sessions.\n  }\n}",
@@ -908,7 +911,7 @@
         "Only one code path performs the refresh",
         "Refresh-token rotation never duplicated across handlers"
       ],
-      "example": "// Next.js 16: src/proxy.ts ; Next.js <= 15: src/middleware.ts\nexport async function proxy(request: NextRequest) {\n  const supabaseResponse = NextResponse.next({ request })\n  // ...createServerClient + await supabase.auth.getClaims()\n  return supabaseResponse\n}",
+      "example": "// Next.js 16: src/proxy.ts ; Next.js <= 15: src/middleware.ts\nexport async function proxy(request: NextRequest) {\n  let supabaseResponse = NextResponse.next({ request }) // setAll replaces it\n  // ...createServerClient + await supabase.auth.getClaims()\n  return supabaseResponse\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/auth/server-side/creating-a-client.md",
       "sources": [
@@ -930,7 +933,7 @@
         "Policy checks `realtime.topic()` and `realtime.messages.extension`",
         "\"Allow public access\" disabled in Realtime settings"
       ],
-      "example": "create policy \"authenticated can receive broadcast\"\non realtime.messages for select\nto authenticated\nusing (\n  (select realtime.topic()) = 'room-1'\n  and realtime.messages.extension in ('broadcast')\n);\n\nsupabase.channel('room-1', { config: { private: true } })",
+      "example": "create policy \"authenticated can receive broadcast\"\non realtime.messages for select\nto authenticated\nusing (\n  (select realtime.topic()) = 'room-1'\n  and realtime.messages.extension in ('broadcast')\n);\n\n-- in the client: supabase.channel('room-1', { config: { private: true } })",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/realtime/authorization.md",
       "sources": [
@@ -966,16 +969,16 @@
       "title": "Wire Postgres Changes completely: publication, per-user RLS policy, replica identity",
       "severity": "must",
       "when": "Subscribing to INSERT/UPDATE/DELETE on a table from a client",
-      "guidance": "A Postgres Changes subscription needs three things beyond the `.on('postgres_changes', ...)` binding. First, the table must be in the `supabase_realtime` publication (`alter publication supabase_realtime add table ...;`), otherwise the server refuses the subscription with \"Unable to subscribe to changes with given parameters\". Second, Realtime sends an INSERT or UPDATE only to a subscriber whose role can read the row, so signed-in users (who subscribe as `authenticated`) need an RLS policy that matches their rows — the quick-start `anon` policy sends them nothing. Third, `DELETE` events are the exception to RLS filtering: Realtime cannot apply RLS to them, and a `DELETE` filtered on a column other than the primary key never arrives unless the table uses `replica identity full`, which is also what fills in `old` values on updates.",
+      "guidance": "A Postgres Changes subscription needs three things beyond the `.on('postgres_changes', ...)` binding. First, the table must be in the `supabase_realtime` publication (`alter publication supabase_realtime add table ...;`), otherwise the server refuses the subscription with \"Unable to subscribe to changes with given parameters\". Second, Realtime sends an INSERT or UPDATE only to a subscriber whose role can read the row, so signed-in users (who subscribe as `authenticated`) need a `select` grant and an RLS policy that matches their rows. Without the policy nothing arrives and no error appears; without the grant, events arrive as `Error 401: Unauthorized`. Third, `DELETE` events are the exception to RLS filtering: Realtime cannot apply RLS to them, and a `DELETE` filtered on a column other than the primary key never arrives unless the table uses `replica identity full`, which is also what fills in `old` values on updates.",
       "avoid": "Listening for filtered DELETE events on a table with default replica identity, or with no `authenticated` policy",
       "prefer": "Add the table to `supabase_realtime`, write an `authenticated` SELECT policy, set `replica identity full` when old values matter",
       "checklist": [
         "Table added to the `supabase_realtime` publication",
-        "RLS SELECT policy for `authenticated` matching the subscriber's rows",
+        "RLS enabled, a `select` grant and a SELECT policy for `authenticated` matching the subscriber's rows",
         "`alter table <t> replica identity full` when previous values or filtered deletes are needed",
         "Subscription created only for the `public` schema tables you actually need"
       ],
-      "example": "alter publication supabase_realtime add table public.messages;\nalter table public.messages replica identity full;\n\ncreate policy \"Users receive their own messages\"\non public.messages for select\nto authenticated\nusing ( (select auth.uid()) = user_id );",
+      "example": "alter publication supabase_realtime add table public.messages;\nalter table public.messages replica identity full;\n\nalter table public.messages enable row level security;\ngrant select on public.messages to authenticated;\ncreate policy \"Users receive their own messages\"\non public.messages for select\nto authenticated\nusing ( (select auth.uid()) = user_id );",
       "exampleLang": "sql",
       "source": "https://supabase.com/docs/guides/realtime/postgres-changes.md",
       "sources": [
@@ -988,7 +991,7 @@
       "title": "Remove channels when you no longer need them and stay inside the per-connection limits",
       "severity": "should",
       "when": "Components subscribe on mount and multiple channels can accumulate",
-      "guidance": "`supabase.channel(name, opts)` registers a channel on the Realtime client; `supabase.removeChannel(channel)` unsubscribes and tears the channel down, and `supabase.removeAllChannels()` unsubscribes, tears down every channel and disconnects. Supabase cleans up 30 seconds after a client disconnects, but unused channels degrade the Realtime service and your database while clients stay subscribed. Each connection is capped at 100 channels, and the plan caps concurrent connections, messages per second, channel joins per second, presence keys per object (10), presence messages per second and presence calls per client per 30 seconds (5) — navigating between views without removing channels reaches those limits fast. Broadcast payloads are capped at 256 KB on Free (3 MB on Pro+), and Postgres change payloads at 1,024 KB.",
+      "guidance": "`supabase.channel(name, opts)` registers a channel on the Realtime client, or returns the open one when the name is already in use, so a second component with the same name throws ``cannot add `postgres_changes` callbacks ... after `subscribe()` ``; `supabase.removeChannel(channel)` unsubscribes and tears the channel down, and `supabase.removeAllChannels()` unsubscribes, tears down every channel and disconnects. Supabase cleans up 30 seconds after a client disconnects, but unused channels degrade the Realtime service and your database while clients stay subscribed. Each connection is capped at 100 channels, and the plan caps concurrent connections, messages per second, channel joins per second, presence keys per object (10), presence messages per second and presence calls per client per 30 seconds (5) — navigating between views without removing channels reaches those limits fast. Broadcast payloads are capped at 256 KB on Free (3 MB on Pro+), and Postgres change payloads at 1,024 KB.",
       "avoid": "Subscribing in a React effect without a cleanup that calls `supabase.removeChannel(channel)`",
       "prefer": "`useEffect(() => { const ch = supabase.channel(...).subscribe(); return () => { supabase.removeChannel(ch) } }, [])`",
       "checklist": [
@@ -996,7 +999,8 @@
         "On sign-out or route teardown, `removeAllChannels()` used where appropriate",
         "Channel count per connection kept well under 100",
         "Presence payloads kept small (10 keys per object)",
-        "Broadcast payloads under the plan limit (256 KB Free / 3 MB Pro)"
+        "Broadcast payloads under the plan limit (256 KB Free / 3 MB Pro)",
+        "Components that can be mounted together use different channel names"
       ],
       "example": "useEffect(() => {\n  const channel = supabase.channel('schema-db-changes').on(\n    'postgres_changes',\n    { event: '*', schema: 'public' },\n    (payload) => setState(payload)\n  ).subscribe()\n\n  return () => { supabase.removeChannel(channel) }\n}, [])",
       "exampleLang": "tsx",
@@ -1034,16 +1038,16 @@
       "title": "Keep the Realtime auth token fresh — the SDK forwards it for you on auth events",
       "severity": "must",
       "when": "Channels hold user data, or the app uses custom/third-party auth",
-      "guidance": "supabase-js forwards the session token to Realtime on every auth state change: on `SIGNED_IN`, `TOKEN_REFRESHED` and `INITIAL_SESSION` it calls `realtime.setAuth(token)` when the token changed, and on `SIGNED_OUT` it clears it (`setAuth()` with no argument). In `accessToken` mode the client bootstraps Realtime with the callback's token at construction and then keeps it in callback mode, so the callback is called on connect and on every heartbeat (`heartbeatIntervalMs`, default 25000 ms) — the token it returns must stay valid past the next heartbeat or the server closes the channel at expiry with no automatic resubscribe. A manual `setAuth(token)` does not switch a callback-configured client out of callback mode, so do not rely on it as a refresh mechanism.",
+      "guidance": "supabase-js forwards the session token to Realtime on every auth state change: on `SIGNED_IN`, `TOKEN_REFRESHED` and `INITIAL_SESSION` it calls `realtime.setAuth(token)` when the token changed. On `SIGNED_OUT` it calls `setAuth()` without an argument, which falls back to the API key; the channels stay open, so remove private channels yourself. The client always keeps Realtime in callback mode: it asks for the token on connect and on every heartbeat (`heartbeatIntervalMs`, default 25000 ms). With the `accessToken` option that callback is yours, and the token it returns must stay valid past the next heartbeat or the server closes the channel at expiry with no automatic resubscribe. A manual `realtime.setAuth(token)` is replaced at the next heartbeat, so do not use it for a custom JWT: pass `accessToken` instead.",
       "avoid": "Storing a JWT once at subscribe time and never refreshing it, or calling `auth.setSession()` ad hoc inside channel handlers",
       "prefer": "Let the auth-state listener drive `setAuth`, or return a fresh token from the `accessToken` callback",
       "checklist": [
         "Channels receive the user's token (not the anon key) after sign-in",
-        "Sign-out clears the Realtime token",
+        "Private channels are removed on sign-out",
         "In `accessToken` mode the callback returns a token valid beyond the next heartbeat",
         "`heartbeatIntervalMs` (default 25000) considered when token lifetimes are short"
       ],
-      "example": "// supabase-js does this for you on every auth event:\nthis.auth.onAuthStateChange((event, session) => {\n  this._handleTokenChanged(event, 'CLIENT', session?.access_token)\n})\n// ...which calls realtime.setAuth(token) on SIGNED_IN / TOKEN_REFRESHED / INITIAL_SESSION",
+      "example": "// the SDK forwards new tokens; after sign-out it falls back to the API key\nsupabase.auth.onAuthStateChange((event) => {\n  if (event === 'SIGNED_OUT') void supabase.removeAllChannels()\n})",
       "exampleLang": "ts",
       "source": "https://github.com/supabase/supabase-js/blob/89a9ba91d9a428db76e763c4b14c0a0991ad6dd4/packages/core/supabase-js/src/SupabaseClient.ts#L718-L741",
       "sources": [
@@ -1080,17 +1084,17 @@
       "title": "Set contentType (and upsert) explicitly on uploads, and use upsert only when you mean to overwrite",
       "severity": "should",
       "when": "Calling supabase.storage.from(bucket).upload(path, file, options)",
-      "guidance": "`.upload(path, fileBody, fileOptions)` returns `{ data: { id, path, fullPath }, error }`; pass `contentType` so Storage does not have to guess and the object is served with the right MIME type, and `cacheControl` to control CDN caching. Without `upsert: true` a second upload to the same path fails (the first of two concurrent uploads wins); with `upsert: true` the last one wins — so overwriting is an explicit opt-in. On a signed upload URL the `upsert` flag on the upload call has no effect: pass `{ upsert: true }` when calling `createSignedUploadUrl()` instead, or creating the URL for an existing path fails with HTTP 400 \"The resource already exists\". Upserting needs `select`, `insert` **and** `update` permissions on `objects`, while a plain upload needs only `insert`. In React Native, `Blob`, `File` and `FormData` do not behave correctly — upload an `ArrayBuffer` instead.",
-      "avoid": "Passing `upsert: true` by default so every upload silently overwrites, or omitting `contentType`",
+      "guidance": "`.upload(path, fileBody, fileOptions)` returns `{ data: { id, path, fullPath }, error }`; pass `contentType` for a string, `ArrayBuffer` or stream body, which is otherwise stored as `text/plain;charset=UTF-8`, and `cacheControl` to control CDN caching. A `File`, `Blob` or `FormData` body keeps its own type and ignores `contentType`, so create it with the right one: `new Blob([bytes], { type: 'image/png' })`. Without `upsert: true` a second upload to the same path fails (the first of two concurrent uploads wins); with `upsert: true` the last one wins — so overwriting is an explicit opt-in. On a signed upload URL the `upsert` flag on the upload call has no effect: pass `{ upsert: true }` when calling `createSignedUploadUrl()` instead, or creating the URL for an existing path fails with HTTP 400 \"The resource already exists\". Upserting needs `select`, `insert` **and** `update` permissions on `objects`, while a plain upload needs only `insert`. In React Native, `Blob`, `File` and `FormData` do not behave correctly — upload an `ArrayBuffer` instead.",
+      "avoid": "Passing `upsert: true` by default so every upload silently overwrites, or omitting `contentType` for an `ArrayBuffer`",
       "prefer": "Explicit `contentType` + `upsert: true` only when replacing a known object; `ArrayBuffer` bodies on React Native",
       "checklist": [
-        "`contentType` set on every upload",
+        "`contentType` set for every body that is not a `File`, `Blob` or `FormData`",
         "`upsert: true` only where overwriting is intended",
         "Signed upload URLs created with `{ upsert: true }` when replacing",
         "RLS grants cover `select`+`insert`+`update` for upserts",
         "React Native uploads send an `ArrayBuffer`"
       ],
-      "example": "const { data, error } = await supabase.storage\n  .from('avatars')\n  .upload('public/avatar1.png', file, { contentType: 'image/png' })",
+      "example": "const { data, error } = await supabase.storage\n  .from('avatars')\n  .upload('public/avatar1.png', await file.arrayBuffer(), { contentType: 'image/png' })",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/storage/uploads/standard-uploads.md",
       "sources": [
@@ -1102,17 +1106,17 @@
       "topic": "storage",
       "title": "Size uploads against the project file limit and use resumable uploads for large files",
       "severity": "should",
-      "when": "Users upload files that can approach 50 MB or more",
-      "guidance": "File size is capped by a global *Global file size limit* in Storage Settings — 50 MB on Free projects, up to 500 GB on Pro and above — and a per-bucket maximum that cannot exceed it. Set the global limit to the largest file your app accepts and put tighter limits (plus allowed MIME types) on each bucket. For large files prefer resumable uploads (TUS) over the standard single-request upload, so a dropped connection does not restart the transfer. Report the failure to the user from the returned `error` (Storage errors carry `statusCode` and the Storage error name, e.g. `Duplicate`), rather than letting the upload silently fail.",
+      "when": "Users upload files larger than 6 MB",
+      "guidance": "File size is capped by a global *Global file size limit* in Storage Settings — 50 MB on Free projects, up to 500 GB on Pro and above — and a per-bucket maximum that cannot exceed it. Set the global limit to the largest file your app accepts and put tighter limits (plus allowed MIME types) on each bucket. For files above 6 MB prefer resumable uploads (TUS) over the standard single-request upload, so a dropped connection does not restart the transfer. Report the failure to the user from the returned `error` (a `StorageApiError` carries `status`, `statusCode` and `code`, e.g. `EntityTooLarge`), rather than letting the upload silently fail.",
       "avoid": "A single-request upload for multi-hundred-MB files, or no per-bucket limit on top of the global one",
       "prefer": "Per-bucket size/MIME restrictions plus resumable uploads for large objects",
       "checklist": [
         "Global file size limit set intentionally in Storage settings",
         "Per-bucket max size and allowed MIME types configured",
-        "Resumable (TUS) uploads used above a documented threshold",
-        "Upload `error` surfaced with `statusCode` and Storage error name"
+        "Resumable (TUS) uploads used above 6 MB",
+        "Upload `error` surfaced with `status` and `code`"
       ],
-      "example": "const { data, error } = await supabase.storage.from('photos').upload(path, file, { contentType: 'image/jpeg' })\nif (error) {\n  console.error(error) // keeps statusCode and the Storage error name\n}",
+      "example": "const { data, error } = await supabase.storage.from('photos').upload(path, file, { contentType: 'image/jpeg' })\nif (error) {\n  console.error(error) // keeps status, statusCode and code\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/storage/uploads/file-limits.md",
       "sources": [
@@ -1148,7 +1152,7 @@
       "title": "Select the destination bucket explicitly — object paths must stay inside it",
       "severity": "must",
       "when": "Building object paths from user input, or migrating from relative paths",
-      "guidance": "Since v2.119.2 an object request must resolve within the configured bucket endpoint. Paths that resolve outside it return a `StorageError` without sending a request; `.throwOnError()` throws instead and `exists()` propagates the error. The complete request URL is also checked against the intended Storage endpoint, independently of the bucket argument, so bucket arguments that would make the final URL leave that endpoint fail locally. Valid paths are unchanged: nested paths, spaces, Unicode, pre-encoded bucket names and paths like `folder/../photo.jpg` that normalise inside the same bucket still work, and `getPublicUrl()` string generation is unchanged. The fix for cross-bucket \"relative\" paths is to name the bucket: `.from('avatars').upload('photo.jpg', file)` instead of `.from('uploads').upload('../avatars/photo.jpg', file)`. If you mock or wrap fetch, compare URLs with `new URL(url).href`, because URLs are now normalised (spaces/Unicode percent-encoded, dot segments collapsed) before fetch.",
+      "guidance": "Since v2.119.2 an object request must resolve within the configured bucket endpoint. Paths that resolve outside it return a `StorageError` without sending a request (`remove()` and `move()` send their paths in the body, so only the server checks them); `.throwOnError()` throws instead and `exists()` propagates the error. The complete request URL is also checked against the intended Storage endpoint, independently of the bucket argument, so bucket arguments that would make the final URL leave that endpoint fail locally. Valid paths are unchanged: nested paths, spaces, Unicode, pre-encoded bucket names and paths like `folder/../photo.jpg` that normalise inside the same bucket still work, and `getPublicUrl()` string generation is unchanged. The fix for cross-bucket \"relative\" paths is to name the bucket: `.from('avatars').upload('photo.jpg', file)` instead of `.from('uploads').upload('../avatars/photo.jpg', file)`. If you mock or wrap fetch, compare URLs with `new URL(url).href`, because URLs are now normalised (spaces/Unicode percent-encoded, dot segments collapsed) before fetch.",
       "avoid": "`supabase.storage.from('uploads').upload('../avatars/photo.jpg', file)` or interpolating user input into bucket names",
       "prefer": "`supabase.storage.from('avatars').upload('photo.jpg', file)` with a sanitised object path",
       "checklist": [
@@ -1170,7 +1174,7 @@
       "title": "Keep the API key in apikey and the user JWT in Authorization",
       "severity": "must",
       "when": "Calling a function with supabase.functions.invoke() or from another service",
-      "guidance": "Every Edge Function request passes two auth layers: the platform `verify_jwt` check, then your handler. The two headers have different jobs — `Authorization: Bearer <user-jwt>` carries a signed-in user, while `apikey: sb_publishable_... / sb_secret_...` identifies the client or service. New-format keys are not JWTs: sending one as `Authorization: Bearer sb_publishable_...` makes the platform try to parse it as a JWT and reject the request with `Invalid JWT`. supabase-js already does the right thing — its functions fetch never falls back to a new-format key as a bearer, so an unauthenticated invoke sends `apikey` only, while other services (PostgREST, Storage, Realtime) keep the legacy fallback for old JWT keys. A signed-in invoke sends both: the session JWT in `Authorization`, the publishable key in `apikey`. Code inside a function that reads the key out of the Authorization header should read `apikey` instead.",
+      "guidance": "Every Edge Function request passes two auth layers: the platform `verify_jwt` check, then your handler. The two headers have different jobs — `Authorization: Bearer <user-jwt>` carries a signed-in user, while `apikey: sb_publishable_... / sb_secret_...` identifies the client or service. New-format keys are not JWTs: do not send one as `Authorization: Bearer sb_publishable_...`. The platform check accepts it only for migration compatibility, your handler cannot verify it as a JWT, and the key migration guide warns of `Invalid JWT` rejections. supabase-js already does the right thing — its functions fetch never falls back to a new-format key as a bearer, so an unauthenticated invoke sends `apikey` only, while the PostgREST and Storage requests still send the key as a bearer when there is no session. A signed-in invoke sends both: the session JWT in `Authorization`, the publishable key in `apikey`. Code inside a function that reads the key out of the Authorization header should read `apikey` instead.",
       "avoid": "`headers: { Authorization: `Bearer ${publishableKey}` }` on a functions.invoke() call",
       "prefer": "Let `supabase.functions.invoke()` set the headers, or send the key in `apikey` and the user JWT in `Authorization`",
       "checklist": [
@@ -1193,8 +1197,8 @@
       "title": "Branch on FunctionsHttpError / FunctionsFetchError / FunctionsRelayError, not on data being empty",
       "severity": "must",
       "when": "Handling the result of supabase.functions.invoke()",
-      "guidance": "`functions.invoke(name, options)` returns `{ data, error }`. A non-2xx response from your function produces a `FunctionsHttpError` whose message is \"Edge Function returned a non-2xx status code\" and whose `context` is the `Response` — read the body with `await error.context.json()`. A transport failure produces `FunctionsFetchError` (\"Failed to send a request to the Edge Function\") and a platform-level relay rejection produces `FunctionsRelayError` (\"Relay Error invoking the Edge Function\"). All three extend `FunctionsError`, which carries `context` and a `toJSON()`. Inside the function, return proper HTTP status codes (400 for bad input, 404 for missing, 500 for server errors) with a JSON body, so the client branch is meaningful instead of a generic failure.",
-      "avoid": "`const { data } = await supabase.functions.invoke(...)` then assuming a failed call returns `data === null`",
+      "guidance": "`functions.invoke(name, options)` returns `{ data, error }`. A non-2xx response from your function produces a `FunctionsHttpError` whose message is \"Edge Function returned a non-2xx status code\" and whose `context` is the `Response` — read the body with `await error.context.json()`, which throws when the body is not JSON (a crash or a gateway timeout), or with `.text()`. A transport failure produces `FunctionsFetchError` (\"Failed to send a request to the Edge Function\") and a platform-level relay rejection produces `FunctionsRelayError` (\"Relay Error invoking the Edge Function\"). All three extend `FunctionsError`, which carries `context` and a `toJSON()`. Keep a final `else if (error)`: a success response with invalid JSON gives a plain `SyntaxError`. Inside the function, return proper HTTP status codes (400 for bad input, 404 for missing, 500 for server errors) with a JSON body, so the client branch is meaningful instead of a generic failure.",
+      "avoid": "`const { data } = await supabase.functions.invoke(...)` and treating `data === null` as an empty result",
       "prefer": "`if (error instanceof FunctionsHttpError) await error.context.json()` plus distinct branches for the other two",
       "checklist": [
         "All three error classes imported from `@supabase/supabase-js`",
@@ -1202,7 +1206,7 @@
         "Function returns a JSON body and a matching status code on failure",
         "Caller-facing message derived from the parsed body"
       ],
-      "example": "import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from '@supabase/supabase-js'\n\nconst { data, error } = await supabase.functions.invoke('hello', { body: { name: 'Functions' } })\nif (error instanceof FunctionsHttpError) {\n  console.log('Function returned an error', await error.context.json())\n} else if (error instanceof FunctionsRelayError) {\n  console.log('Relay error:', error.message)\n} else if (error instanceof FunctionsFetchError) {\n  console.log('Fetch error:', error.message)\n}",
+      "example": "import { FunctionsFetchError, FunctionsHttpError, FunctionsRelayError } from '@supabase/supabase-js'\n\nconst { data, error } = await supabase.functions.invoke('hello', { body: { name: 'Functions' } })\nif (error instanceof FunctionsHttpError) {\n  // .json() throws when the body is not JSON\n  console.error('Function returned an error', error.context.status, await error.context.text())\n} else if (error instanceof FunctionsRelayError) {\n  console.error('Relay error:', error.message)\n} else if (error instanceof FunctionsFetchError) {\n  console.error('Fetch error:', error.message)\n} else if (error) {\n  throw error // for example invalid JSON in a success response\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/functions/error-handling.md",
       "sources": [
@@ -1215,7 +1219,7 @@
       "title": "Import corsHeaders from @supabase/supabase-js/cors and answer the OPTIONS preflight",
       "severity": "should",
       "when": "A function is invoked from a browser",
-      "guidance": "The SDK sends a fixed set of headers on every request — `authorization`, `x-client-info`, `apikey`, `content-type`, `x-retry-count`, `traceparent`, `tracestate`, `baggage` — and its methods are GET, POST, PUT, PATCH, DELETE and OPTIONS. If your function does not allow those headers and methods in its CORS response, the browser blocks the preflight before your code sees the request. Rather than hand-maintaining the list, import `corsHeaders` from `@supabase/supabase-js/cors` (also reachable as `npm:@supabase/supabase-js@^2/cors` inside a Deno function); it exports `Access-Control-Allow-Origin: *`, the full header list and the method list, kept in sync with the SDK by unit tests. Return early on `req.method === 'OPTIONS'` and spread `corsHeaders` into every other response, including error responses.",
+      "guidance": "The SDK can send `authorization`, `x-client-info`, `apikey`, `content-type`, `x-retry-count` (retries), `traceparent`, `tracestate` and `baggage` (with `tracePropagation`), and its methods are GET, POST, PUT, PATCH, DELETE and OPTIONS. If your function does not allow those headers and methods in its CORS response, the browser blocks the preflight before your code sees the request. Rather than hand-maintaining the list, import `corsHeaders` from `@supabase/supabase-js/cors` (also reachable as `npm:@supabase/supabase-js@^2/cors` inside a Deno function); it exports `Access-Control-Allow-Origin: *`, the full header list and the method list, kept in sync with the SDK by unit tests. The list has no `x-region`: add it when browsers call `invoke()` with a `region`. Return early on `req.method === 'OPTIONS'` and spread `corsHeaders` into every other response, including error responses.",
       "avoid": "Hand-writing `Access-Control-Allow-Headers` (and forgetting `x-retry-count` or the trace headers)",
       "prefer": "`import { corsHeaders } from '@supabase/supabase-js/cors'` on every response including OPTIONS and errors",
       "checklist": [
@@ -1271,7 +1275,7 @@
         "Bundle size under the CLI/dashboard limit",
         "No recursive function chains beyond the trace limit"
       ],
-      "example": "EdgeRuntime.waitUntil(asyncLongRunningTask())\n\nasync function asyncLongRunningTask() {\n  try {\n    await uploadToStorage()\n  } catch (e) {\n    console.error(e)\n  }\n}",
+      "example": "Deno.serve(async (req) => {\n  const job = await req.json()\n  EdgeRuntime.waitUntil(processJob(job)) // not awaited: the response is sent first\n  return Response.json({ accepted: true }, { status: 202 })\n})\n\nasync function processJob(job: unknown) {\n  try {\n    await uploadToStorage(job)\n  } catch (e) {\n    console.error(e)\n  }\n}",
       "exampleLang": "ts",
       "source": "https://supabase.com/docs/guides/functions/limits.md",
       "sources": [
@@ -1284,14 +1288,14 @@
       "title": "Set verify_jwt per function to match how it is called",
       "severity": "should",
       "when": "A function is called by webhooks, cron or service-to-service rather than by a signed-in user",
-      "guidance": "With `verify_jwt` enabled (the default) the platform inspects the `Authorization` header before your code runs and returns 401 if it is missing, malformed or signed with a different key; your handler can then trust that a valid JWT is present. Keep it on for functions invoked from the client with `supabase.functions.invoke` — the platform rejects unauthenticated requests before they reach you. Turn it off for functions called without an `Authorization` header, such as webhooks from external providers or service-to-service calls that authenticate with an API key, and authorize the request in your own code. Configure it per function in `supabase/config.toml` (`[functions.stripe-webhook]` / `verify_jwt = false`) or `supabase/config.jsonc`. Note the migration caveat: for compatibility the check also accepts publishable and secret keys on either header, so the check alone does not authenticate a caller that sends only an API key.",
+      "guidance": "With `verify_jwt` enabled (the default) the platform inspects the `Authorization` header before your code runs and returns 401 if it is missing, malformed or signed with a different key; keep it on for functions invoked from the client with `supabase.functions.invoke`. Turn it off for functions called without an `Authorization` header, such as webhooks from external providers or service-to-service calls that authenticate with an API key, and authorize the request in your own code. Configure it per function in `supabase/config.toml` (`[functions.stripe-webhook]` / `verify_jwt = false`) or `supabase/config.jsonc`. The check does not prove that a user is signed in: for migration compatibility it also accepts publishable and secret keys on either header, and `invoke()` without a session sends exactly that. Verify the user in the handler, for example with `supabase.auth.getClaims(token)`.",
       "avoid": "`verify_jwt = false` with no in-code authorization, or `verify_jwt = true` on a provider webhook that sends no JWT",
       "prefer": "`verify_jwt` on for user-invoked functions, off plus explicit verification for webhooks",
       "checklist": [
         "`verify_jwt` set per function in `supabase/config.toml` or `config.jsonc`",
         "Webhook functions verify the provider signature in code",
         "User-invoked functions keep `verify_jwt = true`",
-        "Handler does not treat a lone `apikey` as an authenticated user"
+        "The handler verifies the user token itself and does not treat a lone `apikey` as a signed-in user"
       ],
       "example": "[functions.stripe-webhook]\nverify_jwt = false",
       "exampleLang": "toml",

@@ -1,0 +1,156 @@
+[
+  {
+    "rule": "NUXT-002",
+    "blocks": true,
+    "name": "empty key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useAsyncData } from '#imports';",
+        "export const usePosts = () => useAsyncData('', () => $fetch('/api/posts'));"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-002",
+    "blocks": true,
+    "name": "empty key, lazy variant from nuxt/app",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useLazyAsyncData } from 'nuxt/app';",
+        "export const usePosts = () => useLazyAsyncData('', () => $fetch('/api/posts'));"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-002",
+    "blocks": false,
+    "name": "key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useAsyncData } from '#imports';",
+        "export const usePosts = () => useAsyncData('posts', () => $fetch('/api/posts'));"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-002",
+    "blocks": false,
+    "name": "no key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useAsyncData } from '#imports';",
+        "export const usePosts = () => useAsyncData(() => $fetch('/api/posts'), { lazy: true });"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-002",
+    "blocks": false,
+    "name": "space as key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useAsyncData } from '#imports';",
+        "export const usePosts = () => useAsyncData(' ', () => $fetch('/api/posts'));"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-004",
+    "blocks": true,
+    "name": "empty key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useState } from '#imports';",
+        "export const useCounter = () => useState('', () => 0);"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-004",
+    "blocks": true,
+    "name": "empty key only, from nuxt/app",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useState } from 'nuxt/app';",
+        "export const useCounter = () => useState<number>('');"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-004",
+    "blocks": false,
+    "name": "key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useState } from '#imports';",
+        "export const useCounter = () => useState('counter', () => 0);"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-004",
+    "blocks": false,
+    "name": "no key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useState } from '#imports';",
+        "export const useCounter = () => useState(() => 0);"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-004",
+    "blocks": false,
+    "name": "useState of react",
+    "files": {
+      "app/composables/a.ts": [
+        "import { useState } from 'react';",
+        "export const useName = () => useState('');"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-005",
+    "blocks": true,
+    "name": "empty key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { callOnce } from '#imports';",
+        "export const init = () => callOnce('', async () => { await $fetch('/api/init'); });"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-005",
+    "blocks": true,
+    "name": "empty key with mode, from nuxt/app",
+    "files": {
+      "app/composables/a.ts": [
+        "import { callOnce } from 'nuxt/app';",
+        "export const init = () => callOnce('', () => {}, { mode: 'navigation' });"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-005",
+    "blocks": false,
+    "name": "key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { callOnce } from '#imports';",
+        "export const init = () => callOnce('init', () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "NUXT-005",
+    "blocks": false,
+    "name": "no key",
+    "files": {
+      "app/composables/a.ts": [
+        "import { callOnce } from '#imports';",
+        "export const init = () => callOnce(() => {});"
+      ]
+    }
+  }
+]

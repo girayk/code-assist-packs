@@ -1,0 +1,213 @@
+[
+  {
+    "rule": "SVELTEKIT-002",
+    "blocks": true,
+    "name": "message passed as the status in a server load",
+    "files": {
+      "src/routes/posts/[slug]/+page.server.ts": [
+        "import { error } from '@sveltejs/kit';",
+        "export function load() {",
+        "  error('Not found' as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-002",
+    "blocks": true,
+    "name": "success status in an endpoint",
+    "files": {
+      "src/routes/api/orders/+server.js": [
+        "import { error } from '@sveltejs/kit';",
+        "export function GET() {",
+        "  throw error(200, 'No orders');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-002",
+    "blocks": false,
+    "name": "numeric string is accepted at runtime",
+    "files": {
+      "src/routes/posts/+page.server.js": [
+        "import { error } from '@sveltejs/kit';",
+        "export function load() {",
+        "  error('404', 'Not found');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-002",
+    "blocks": false,
+    "name": "status from a response is unknown",
+    "files": {
+      "src/routes/posts/+page.server.ts": [
+        "import { error } from '@sveltejs/kit';",
+        "export async function load({ fetch }: { fetch: typeof globalThis.fetch }) {",
+        "  const response = await fetch('https://api.example.com/posts');",
+        "  if (!response.ok) error(response.status, 'Upstream failed');",
+        "  return { posts: await response.json() };",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-002",
+    "blocks": false,
+    "name": "production browser code does not validate the status",
+    "files": {
+      "src/routes/spa/+page.ts": [
+        "import { error } from '@sveltejs/kit';",
+        "export const ssr = false;",
+        "export function load() {",
+        "  error(200, 'shown on the error page');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-003",
+    "blocks": true,
+    "name": "location passed as the status in an action",
+    "files": {
+      "src/routes/login/+page.server.ts": [
+        "import { redirect } from '@sveltejs/kit';",
+        "export const actions = {",
+        "  default: async () => {",
+        "    redirect('/dashboard' as any, 303 as any);",
+        "  }",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-003",
+    "blocks": true,
+    "name": "success status in a server load",
+    "files": {
+      "src/routes/old/+page.server.js": [
+        "import { redirect } from '@sveltejs/kit';",
+        "export function load() {",
+        "  redirect(200, '/new');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-003",
+    "blocks": false,
+    "name": "numeric string is accepted at runtime",
+    "files": {
+      "src/routes/old/+page.server.js": [
+        "import { redirect } from '@sveltejs/kit';",
+        "export function load() {",
+        "  redirect('303', '/new');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-003",
+    "blocks": false,
+    "name": "valid redirect in handle",
+    "files": {
+      "src/hooks.server.ts": [
+        "import { redirect } from '@sveltejs/kit';",
+        "export async function handle({ event, resolve }: any) {",
+        "  if (!event.locals.user && event.route.id?.startsWith('/(app)')) redirect(303, '/login');",
+        "  return resolve(event);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-003",
+    "blocks": false,
+    "name": "production browser code does not validate the status",
+    "files": {
+      "src/routes/spa/+page.js": [
+        "import { redirect } from '@sveltejs/kit';",
+        "export const ssr = false;",
+        "export function load() {",
+        "  redirect(200, '/target');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-005",
+    "blocks": true,
+    "name": "service worker with the removed module",
+    "files": {
+      "src/service-worker.js": [
+        "import { build, files, version } from '$service-worker';",
+        "const CACHE = `cache-${version}`;",
+        "self.addEventListener('install', (event) => {",
+        "  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([...build, ...files])));",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-005",
+    "blocks": false,
+    "name": "type only import is erased",
+    "files": {
+      "src/lib/cache.ts": [
+        "import type { version } from '$service-worker';",
+        "export const key = (value: typeof version) => `cache-${value}`;"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-005",
+    "blocks": false,
+    "name": "service worker with the new modules",
+    "files": {
+      "src/service-worker.js": [
+        "import { version } from '$app/env';",
+        "import { assets, immutable } from '$app/manifest';",
+        "import { resolve } from '$app/paths';",
+        "const ASSETS = [...immutable, ...assets].map((asset) => resolve(asset.path));",
+        "self.addEventListener('install', (event) => {",
+        "  event.waitUntil(caches.open(`cache-${version}`).then((cache) => cache.addAll(ASSETS)));",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-007",
+    "blocks": true,
+    "name": "polyfills in a custom server",
+    "files": {
+      "server/index.js": [
+        "import { installPolyfills } from '@sveltejs/kit/node/polyfills';",
+        "installPolyfills();"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-007",
+    "blocks": true,
+    "name": "side effect import in the server hooks",
+    "files": {
+      "src/hooks.server.js": [
+        "import '@sveltejs/kit/node/polyfills';",
+        "export const handle = ({ event, resolve }) => resolve(event);"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTEKIT-007",
+    "blocks": false,
+    "name": "the node entry still exists",
+    "files": {
+      "server/stream.js": [
+        "import { createReadableStream } from '@sveltejs/kit/node';",
+        "export const body = (file) => createReadableStream(file);"
+      ]
+    }
+  }
+]

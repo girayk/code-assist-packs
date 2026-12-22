@@ -18,16 +18,16 @@ inventory.
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| VUE-001 | call `defineProps`/`defineEmits`/`defineExpose`/`defineOptions`/`defineSlots`/`defineModel`/`withDefaults` from `vue` | no | Compiler macros are `<script setup>` hints; the runtime exports warn and return `null`. |
-| VUE-002 | call `default.use`/`default.component`/… on a default-imported `vue` | yes | `vue` 3.5.48 has no default export; Vue 2 style `Vue.use`/`Vue.set` throw `TypeError`. |
-| VUE-003 | call Vue 2 named globals (`set`, `del`, `observable`, `extend`, `mixin`, `use`, `component`, `directive`, `filter`, `prototype`) from `vue` | yes | These symbols are absent from the Vue 3 exports map. |
-| VUE-004 | call `createApp`/`createSSRApp` argument 1 | no | Root props must be an object; other literals warn and are discarded. |
-| VUE-005 | call `createApp`/`createSSRApp` argument 0 | no | Root component must be a component definition/function. |
-| VUE-006 | call `app.mount` argument 0 | no | `mount()` without a container passes `undefined` to the renderer. |
+| VUE-001 | call `defineProps`/`defineEmits`/`defineExpose`/`defineOptions`/`defineSlots`/`defineModel`/`withDefaults` from `vue` | no | Compiler macros are `<script setup>` hints; the runtime exports warn in development and return `null` or `undefined`. |
+| VUE-002 | call `default.use`/`default.component`/… on a default-imported or required `vue` | yes | `vue` 3.5.48 has no default export: the import does not link, or `Vue.use`/`Vue.set` throw `TypeError`. Not checked when the project declares `@vue/compat`. |
+| VUE-003 | call Vue 2 named globals (`set`, `del`, `observable`, `extend`, `mixin`, `use`, `component`, `directive`, `filter`, `prototype`) from `vue` | yes | `vue` 3.5.48 does not export these names: the import does not link, or the call throws `TypeError`. Not checked when the project declares `@vue/compat`. |
+| VUE-004 | call `createApp`/`createSSRApp` argument 1 | no | Root props must be an object; strings, numbers and booleans warn and are discarded. |
+| VUE-005 | call `createApp`/`createSSRApp` argument 0 | no | Root component must be a component definition/function; other literals render nothing, unless the full build finds a template in the container. |
+| VUE-006 | call `app.mount` argument 0 | no | `mount()` without a container returns `undefined`: nothing is rendered and nothing is reported. |
 | VUE-007 | call `app.use` argument 0 | no | Plugins must be functions or objects with `install`. |
 | VUE-008 | call `watch` argument 1 | no | The second argument must be a callback function (`watch(fn, options)` warns). |
 | VUE-009 | call `computed` argument 0 | no | Must be a getter function or `{ get, set }` object. |
-| VUE-010 | call `reactive`/`shallowReactive`/`readonly`/`shallowReadonly` argument 0 | no | Primitive targets warn and are returned unchanged. |
+| VUE-010 | call `reactive`/`shallowReactive`/`readonly`/`shallowReadonly` argument 0 | no | Primitive targets warn in development and are returned unchanged. |
 | VUE-011 | call `defineAsyncComponent` argument 0 | no | Must be a loader function or an options object with `loader`. |
 
 The complete, engine-independent inventory of 46 catalogued rows (application

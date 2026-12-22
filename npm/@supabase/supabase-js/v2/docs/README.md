@@ -21,9 +21,9 @@ engine-independent contract inventory.
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| SUPABASE-001 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=22.0.0` (`package.json#L174-L176`; the SDK also warns at import time on Node ≤ 20). |
-| SUPABASE-002 | `createClient()` arg 0 | yes | URL must be an `http://`/`https://` literal: empty throws `supabaseUrl is required.`, a non-http(s) scheme throws `Invalid supabaseUrl: Must be a valid HTTP or HTTPS URL.` |
-| SUPABASE-003 | `createClient()` arg 1 | yes | Key must be a non-empty string; a falsy key throws `supabaseKey is required.` |
+| SUPABASE-001 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=22.0.0` (`package.json#L174-L176`; on Node 20 the SDK also warns at import time and `createClient()` throws, because there is no global `WebSocket`). |
+| SUPABASE-002 | `createClient()` arg 0 | yes | URL must be a non-empty string: an empty or missing URL throws `supabaseUrl is required.`, another type throws a `TypeError`. A non-http(s) scheme also throws, but the rule does not report it. |
+| SUPABASE-003 | `createClient()` arg 1 | yes | Key must be a non-empty string; a falsy key throws `supabaseKey is required.`, another type throws a `TypeError`. |
 | SUPABASE-004 | `new SupabaseClient()` arg 0 | yes | Same URL validation as SUPABASE-002, reached through the constructor. |
 | SUPABASE-005 | `new SupabaseClient()` arg 1 | yes | Same key validation as SUPABASE-003, reached through the constructor. |
 | SUPABASE-006 | `createClient()` arg 2 | advisory | A top-level `schema` option is ignored and only logs a one-time warning; use `db: { schema: 'myschema' }`. |
@@ -41,7 +41,7 @@ short `example`.
 
 | Topic | Count | Focus |
 | --- | --- | --- |
-| core | 6 | Secret vs publishable key boundary, `{ data, error }` handling, RLS on every exposed table, one client per runtime, Node ≥ 22 with native fetch, generated `Database` types. |
+| core | 6 | Secret vs publishable key boundary, `{ data, error }` handling, RLS on every exposed table, one client per runtime, Node ≥ 22 with native fetch and WebSocket, generated `Database` types. |
 | auth-and-sessions | 8 | `getClaims()`/`getUser()` vs `getSession()`, `signOut({ scope })` semantics, refresh-token rotation and reuse detection, PKCE flow, the `accessToken` Proxy, MFA → `aal2`, anonymous sign-ins, Auth Admin API on the server. |
 | rls-and-security | 7 | Per-operation policies and the UPDATE/SELECT dependency, `(select auth.uid())` + indexes, `to authenticated` and the `auth.uid() is null` trap, `app_metadata`/custom-claims authorization, `security_invoker` views, `security definer` schemas, pgTAP tests. |
 | database-queries | 8 | `.select()` after writes, `.single()` vs `.maybeSingle()`, the `count` option, `.range()` pagination, foreign-key embedding with `!inner`, what the built-in retries cover, `db.schema`/.schema(), timeouts and the 8000-char URL limit. |

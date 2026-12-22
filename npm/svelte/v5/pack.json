@@ -30,7 +30,7 @@
         "id": "SVELTE-002",
         "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/compiler/index.js#L227-L234",
         "requirement": "Svelte 5 removed the walk re-export from svelte/compiler; the remaining export always throws.",
-        "fix": "Import walk from estree-walker instead of svelte/compiler."
+        "fix": "Install estree-walker, which svelte no longer brings along, and import walk from it."
       }
     },
     {
@@ -62,8 +62,8 @@
       "prohibit": {
         "id": "SVELTE-004",
         "advisory": true,
-        "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/index-client.js#L200-L223",
-        "requirement": "beforeUpdate and afterUpdate are deprecated in Svelte 5 and only behave as documented in legacy mode.",
+        "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/index-client.js#L196-L233",
+        "requirement": "beforeUpdate and afterUpdate are deprecated in Svelte 5 and work only in legacy mode; in a runes-mode component they throw lifecycle_legacy_only.",
         "fix": "Use $effect or $effect.pre for reactive side effects, or $derived for values derived from state."
       }
     },
@@ -79,10 +79,9 @@
         {
           "argument": 1,
           "fields": [
-            "csp.hash",
             "csp.nonce"
           ],
-          "expect": "exclusiveKeys",
+          "expect": "falsy",
           "when": {
             "field": "csp.hash",
             "truthy": true
@@ -91,7 +90,7 @@
             "id": "SVELTE-005",
             "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/internal/server/index.js#L71-L76",
             "test": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/tests/server-side-rendering/samples/csp-config-error/_config.js#L1-L7",
-            "requirement": "render() throws invalid_csp when csp.hash is truthy and csp.nonce is also set.",
+            "requirement": "render() throws invalid_csp when csp.hash and csp.nonce are both truthy.",
             "fix": "Choose one CSP strategy per render: either hash-based (csp: { hash: true }) or nonce-based (csp: { nonce: '...' })."
           }
         }
@@ -109,14 +108,16 @@
         {
           "argument": 1,
           "fields": [
-            "target"
+            "target",
+            "anchor",
+            "renderer"
           ],
-          "expect": "present",
+          "expect": "atLeastOnePresent",
           "rule": {
             "id": "SVELTE-006",
             "advisory": true,
-            "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/types/index.d.ts#L351-L355",
-            "requirement": "mount(component, options) requires an options object with a target: Document, Element or ShadowRoot.",
+            "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/internal/client/render.js#L201-L202",
+            "requirement": "mount(component, options) needs a target (Document, Element or ShadowRoot); without target, anchor and renderer it throws a TypeError.",
             "fix": "Pass { target } as the second argument, for example mount(App, { target: document.getElementById('app') })."
           }
         }
@@ -141,7 +142,7 @@
             "id": "SVELTE-007",
             "advisory": true,
             "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/internal/client/render.js#L102-L104",
-            "requirement": "hydrate(component, options) reads options.target to locate the server-rendered markup.",
+            "requirement": "hydrate(component, options) reads options.target to locate the server-rendered markup; without it hydrate throws a TypeError.",
             "fix": "Pass { target } as the second argument, for example hydrate(App, { target: document.body })."
           }
         }
@@ -197,7 +198,7 @@
       "appliesTo": "Svelte 5.0+ components",
       "severity": "must",
       "when": "Creating a .svelte component or migrating an existing legacy component",
-      "guidance": "A component switches to runes mode as soon as any rune ($state, $props, $derived, $effect, $bindable, $inspect, $host) appears in it. From that point export let, $: statements, on: directives and <slot> are no longer allowed in the same file. Decide per file: new components use runes, and a legacy component is converted completely in one change rather than edited halfway.",
+      "guidance": "A component switches to runes mode as soon as any rune ($state, $props, $derived, $effect, $bindable, $inspect, $host) appears in it. From that point export let, $: statements, $$props/$$restProps and imports of beforeUpdate/afterUpdate are compile errors. on: directives and <slot> still compile with a deprecation warning, but not next to their replacements: on:click together with onclick, or <slot> together with {@render}, is a compile error. Decide per file: new components use runes, and a legacy component is converted completely in one change rather than edited halfway.",
       "avoid": "Adding a single $state to a component that still declares export let and $: statements",
       "prefer": "Convert the whole component: export let -> $props(), $: -> $derived or $effect, on:click -> onclick",
       "checklist": [
@@ -206,7 +207,7 @@
         "Legacy-only helpers (createEventDispatcher, beforeUpdate/afterUpdate) stay out of runes-mode files",
         "The migration is applied per component, not interleaved with new runes in a legacy file"
       ],
-      "example": "<script>\n\tlet { count = 0 } = $props();\n\tlet doubled = $derived(count * 2);\n</script>\n\n<button onclick={() => (count += 1)}>{count} / {doubled}</button>",
+      "example": "<script>\n\tlet { step = 1 } = $props();\n\tlet count = $state(0);\n\tlet doubled = $derived(count * 2);\n</script>\n\n<button onclick={() => (count += step)}>{count} / {doubled}</button>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/what-are-runes",
       "sources": [
@@ -221,7 +222,7 @@
       "appliesTo": "Reusable state containers outside components",
       "severity": "should",
       "when": "Two or more components need the same reactive state or behaviour",
-      "guidance": "Runes compile only in .svelte files and in .svelte.js/.svelte.ts modules; a plain .js/.ts file cannot declare $state. Export a class or factory function from a .svelte.ts module and instantiate it per consumer, so $state fields and $derived getters keep tracking across the module boundary. Give the factory a name ending in `svelte.ts` so tooling compiles the runes.",
+      "guidance": "Runes compile only in .svelte files and in .svelte.js/.svelte.ts modules; a plain .js/.ts file cannot declare $state. Export a class or factory function from a .svelte.ts module and instantiate it per consumer, so $state fields and $derived getters keep tracking across the module boundary. Give the file a name ending in `.svelte.ts` or `.svelte.js` so tooling compiles the runes; in a plain .ts file $state throws.",
       "avoid": "Copying the same let/state logic into each component, or expecting $state to work in a plain .ts file",
       "prefer": "Export a class or factory from a .svelte.ts module and instantiate it where needed",
       "checklist": [
@@ -242,18 +243,18 @@
       "topic": "core",
       "title": "Pass request data through $props and context, never through module-level state",
       "appliesTo": "Server-rendered and multi-instance apps",
-      "severity": "should",
+      "severity": "must",
       "when": "Sharing a value or service between components, or writing a component used more than once",
-      "guidance": "A module-level `let` (or a .svelte.js module singleton) is evaluated once per module, so every instance of the component and every server request shares it. Parent-to-child data belongs in $props; services needed by deep descendants belong in setContext/getContext. In SSR, create per-request state inside the component tree or in a factory called during render, not at module scope.",
+      "guidance": "A module-level `let` (or a .svelte.js module singleton) is evaluated once per module, so every instance of the component and every server request shares it: data of one user can end up in the HTML of another user. Parent-to-child data belongs in $props; services needed by deep descendants belong in context. createContext() (Svelte 5.40+) returns typed get and set functions, and its getter throws missing_context when no ancestor has set the value; getContext(key) returns undefined instead. In SSR, create per-request state inside the component tree or in a factory called during render, not at module scope.",
       "avoid": "Exporting a mutable module-level variable from a component file and reading it in siblings",
-      "prefer": "setContext('key', service) in a provider component and getContext('key') in descendants",
+      "prefer": "const [getSession, setSession] = createContext<Session>(); then setSession(...) in a provider component and getSession() in descendants",
       "checklist": [
         "No mutable module-level let in component or shared modules that hold request/user data",
-        "Cross-cutting services use setContext/getContext with a stable key",
+        "Cross-cutting services use createContext, or setContext/getContext with a stable key",
         "Per-instance state lives in $state inside the component or in a factory instance",
         "Server handlers create their own state object per request"
       ],
-      "example": "<!-- session.svelte.ts -->\nexport function createSession() {\n\tlet user = $state(null);\n\treturn { get user() { return user; }, set user(v) { user = v; } };\n}\n\n<!-- App.svelte -->\n<script>\n\timport { setContext } from 'svelte';\n\timport { createSession } from './session.svelte.ts';\n\tsetContext('session', createSession());\n</script>\n\n<!-- Profile.svelte -->\n<script>\n\timport { getContext } from 'svelte';\n\tconst session = getContext('session');\n</script>\n\n<p>{session.user?.name ?? 'Guest'}</p>",
+      "example": "// session.svelte.ts\nimport { createContext } from 'svelte';\n\nexport class Session {\n\tuser = $state<{ name: string } | null>(null);\n}\n\nexport const [getSession, setSession] = createContext<Session>();\n\n<!-- App.svelte -->\n<script lang=\"ts\">\n\timport Profile from './Profile.svelte';\n\timport { Session, setSession } from './session.svelte.ts';\n\n\t// one instance per rendered app, so also one per request\n\tsetSession(new Session());\n</script>\n\n<Profile />\n\n<!-- Profile.svelte -->\n<script lang=\"ts\">\n\timport { getSession } from './session.svelte.ts';\n\n\tconst session = getSession();\n</script>\n\n<p>{session.user?.name ?? 'Guest'}</p>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/context",
       "sources": [
@@ -291,7 +292,7 @@
       "severity": "should",
       "when": "Storing arrays, nested objects or data that is replaced wholesale",
       "guidance": "$state wraps arrays and plain objects in a deep proxy, so every read and write of a nested property is tracked. That is what you want for form models and small collections, but it is wasted work for immutable payloads (API responses, large lists you always replace). $state.raw keeps the value untouched and only reacts when the whole value is reassigned; nested mutations on a raw value do not trigger updates.",
-      "avoid": "Storing a big API response as $state and mutating deep properties of it, or mutating a $state.raw value in place",
+      "avoid": "Storing a big response that is only ever replaced as $state, or mutating a $state.raw value in place",
       "prefer": "$state for editable models; $state.raw for values that are always replaced as a whole",
       "checklist": [
         "Editable form/UI models use $state",
@@ -308,7 +309,7 @@
       "topic": "runes-and-reactivity",
       "title": "Express derived values with $derived instead of synchronising them in $effect",
       "appliesTo": "Any value computed from other state",
-      "severity": "must",
+      "severity": "should",
       "when": "A value can be computed from existing reactive state",
       "guidance": "$derived recalculates lazily when a dependency changes and stays consistent during SSR and hydration. Computing the same value in an $effect and assigning it to another $state introduces a second source of truth, an extra render pass and a value that is briefly stale. Anything read synchronously inside the $derived expression (or $derived.by body) is a dependency.",
       "avoid": "`$effect(() => { total = items.length * price; })`",
@@ -317,7 +318,7 @@
         "Derived values are declared with $derived, not assigned inside $effect",
         "No $effect exists whose only job is writing to another state variable",
         "Dependencies of a derived are the reactive values read in the expression",
-        "A derived that reads async state is handled with await expressions, not effects"
+        "A derived that needs async data uses an await expression, which requires the experimental.async compiler option"
       ],
       "example": "<script>\n\tlet { items, price } = $props();\n\tlet total = $derived(items.length * price);\n</script>\n\n<p>{total}</p>",
       "exampleLang": "svelte",
@@ -333,16 +334,16 @@
       "appliesTo": "$derived declarations",
       "severity": "should",
       "when": "A derivation needs several statements, or a derived value must be temporarily overridden",
-      "guidance": "$derived.by takes a function, so loops, early returns and local variables are allowed while dependencies are still collected from every read in the body. A $derived declared with let (not const) can be reassigned to show optimistic UI: the override lasts until its dependencies change again, at which point the derivation wins.",
+      "guidance": "$derived.by takes a function, so loops, early returns and local variables are allowed while dependencies are still collected from every read in the body. A $derived declared with let (not const) can be reassigned (Svelte 5.25+) to show optimistic UI: the override lasts until its dependencies change again, at which point the derivation wins.",
       "avoid": "Hiding a multi-step computation inside an $effect or a helper that reads state outside the derivation",
       "prefer": "`let value = $derived.by(() => { ...; return result; });` and reassign `value` only for optimistic updates",
       "checklist": [
         "Multi-statement calculations use $derived.by with an explicit return",
         "Optimistic overrides reassign a let-declared derived, not the source state",
         "A const derived is used whenever no override is needed",
-        "Dependencies are read inside the derivation body, not captured in closures from elsewhere"
+        "Dependencies are read synchronously while the derivation runs, directly or in a function that it calls"
       ],
-      "example": "<script>\n\tlet { items } = $props();\n\tlet stats = $derived.by(() => {\n\t\tlet total = 0;\n\t\tfor (const item of items) total += item.price;\n\t\treturn { count: items.length, total };\n\t});\n\n\tlet liked = $derived(likes);\n\tfunction optimistic() {\n\t\tliked = true; // reverts when `likes` next changes\n\t}\n</script>",
+      "example": "<script>\n\tlet { items, likes, onlike } = $props();\n\n\tlet stats = $derived.by(() => {\n\t\tlet total = 0;\n\t\tfor (const item of items) total += item.price;\n\t\treturn { count: items.length, total };\n\t});\n\n\tlet shownLikes = $derived(likes);\n\n\tasync function like() {\n\t\tshownLikes += 1; // shown until `likes` changes\n\t\ttry {\n\t\t\tawait onlike();\n\t\t} catch {\n\t\t\tshownLikes -= 1; // roll back\n\t\t}\n\t}\n</script>\n\n<p>{stats.count} items, {stats.total}</p>\n<button onclick={like}>{shownLikes}</button>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/$derived"
     },
@@ -353,12 +354,12 @@
       "appliesTo": "Logging, structuredClone, postMessage and third-party libraries",
       "severity": "should",
       "when": "Passing a $state proxy to code that expects a plain object",
-      "guidance": "$state.snapshot returns a plain, non-reactive copy of a deep state proxy. Use it before structuredClone, postMessage, JSON assertions in tests, or third-party libraries that introspect or compare objects by identity, which otherwise see the proxy instead of the value.",
+      "guidance": "$state.snapshot returns a plain, non-reactive copy of a deep state proxy. structuredClone and postMessage throw a DataCloneError for the proxy, so pass them a snapshot, and do the same for third-party libraries that inspect or change the objects they receive. Every call returns a new object, so snapshots cannot be compared by identity.",
       "avoid": "Passing a $state proxy straight into structuredClone or a third-party store",
       "prefer": "$state.snapshot(value) at the boundary",
       "checklist": [
         "Boundary calls that need a plain value receive $state.snapshot(value)",
-        "Tests compare snapshots, not proxies",
+        "Snapshots are compared by content, not by identity",
         "Snapshotting happens at the boundary, not by disabling reactivity everywhere"
       ],
       "example": "<script>\n\tlet counter = $state({ count: 0 });\n\n\tfunction clone() {\n\t\tconst plain = $state.snapshot(counter);\n\t\tconsole.log(plain, structuredClone(plain));\n\t}\n</script>",
@@ -373,9 +374,9 @@
       "topic": "runes-and-reactivity",
       "title": "Restrict $effect to synchronising with the outside world",
       "appliesTo": "$effect in components and .svelte.ts modules",
-      "severity": "must",
+      "severity": "should",
       "when": "Writing to the DOM, subscribing to a browser API or calling a third-party imperative library",
-      "guidance": "$effect runs after the DOM has been updated and can only be created inside a component or an effect root, so it is the wrong tool for computing state. Use it for external side effects (timers, subscriptions, non-Svelte libraries) and return a teardown function for cleanup. Reads that happen before an await are tracked; values read after an await are not.",
+      "guidance": "$effect runs after the DOM has been updated, so it is the wrong tool for computing state. It can only be created while a component initialises, inside another effect or in $effect.root; in an event handler or after an await it throws effect_orphan. Use it for external side effects (timers, subscriptions, non-Svelte libraries) and return a teardown function for cleanup. Reads that happen before an await are tracked; values read after an await are not.",
       "avoid": "Using $effect to derive state, or creating effects at module top level",
       "prefer": "$derived for values; $effect only for side effects with a teardown",
       "checklist": [
@@ -384,7 +385,7 @@
         "No state is assigned inside an effect purely to mirror other state",
         "Effects are created during component setup, not after an await or in a callback at module level"
       ],
-      "example": "<script>\n\tlet { element } = $props();\n\n\t$effect(() => {\n\t\tconst observer = new ResizeObserver(() => {\n\t\t\tconsole.log(element.clientWidth);\n\t\t});\n\t\tobserver.observe(element);\n\t\treturn () => observer.disconnect();\n\t});\n</script>",
+      "example": "<script>\n\tlet box;\n\n\t$effect(() => {\n\t\tconst observer = new ResizeObserver(([entry]) => {\n\t\t\tconsole.log(entry.contentRect.width);\n\t\t});\n\t\tobserver.observe(box);\n\t\treturn () => observer.disconnect();\n\t});\n</script>\n\n<div bind:this={box}>Resize me</div>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/$effect"
     },
@@ -395,13 +396,13 @@
       "appliesTo": "Components that accept bind:value or bind:checked",
       "severity": "should",
       "when": "A child component needs to write back to a value owned by its parent",
-      "guidance": "Props are owned by the parent. Declare the ones the child may write with $bindable() (optionally with a default) and let the parent opt in with bind:prop. Without $bindable the write is a no-op warning in development and the parent never sees it; mutating the object itself rather than reassigning hides the contract and breaks non-bindable usage.",
-      "avoid": "Assigning to a plain prop inside the child, or exporting a mutable object and mutating it",
+      "guidance": "Props are owned by the parent. Declare the ones the child may write with $bindable() (optionally with a default) and let the parent opt in with bind:prop. Assigning to a plain prop changes only the local value in the child, without a warning, and the parent never sees it. Mutating a $state object that arrived as a plain prop does change the data of the parent and logs ownership_invalid_mutation in development. bind:prop on a prop that is not bindable does not throw; only svelte-check reports it. When a bindable prop has a default, binding a variable that is undefined throws props_invalid_value.",
+      "avoid": "Assigning to a plain prop and expecting the parent to change, or mutating an object that arrived as a plain prop",
       "prefer": "`let { value = $bindable('') } = $props();` with `bind:value` on the parent",
       "checklist": [
         "Every prop the child reassigns is declared with $bindable()",
         "The parent opts in with bind:prop at the usage site",
-        "Defaults are provided for bindable props that can be omitted",
+        "Bindable props that can be omitted have a default, and the parent does not bind undefined to them",
         "Non-bindable props are treated as read-only inside the child"
       ],
       "example": "<!-- TextInput.svelte -->\n<script>\n\tlet { value = $bindable(''), placeholder = '' } = $props();\n</script>\n\n<input bind:value {placeholder} />\n\n<!-- Form.svelte -->\n<script>\n\timport TextInput from './TextInput.svelte';\n\tlet name = $state('');\n</script>\n\n<TextInput bind:value={name} placeholder=\"Your name\" />",
@@ -427,7 +428,7 @@
         "No prop is named children alongside passed content",
         "Named slots are replaced by named snippet props"
       ],
-      "example": "<!-- Card.svelte -->\n<script>\n\tlet { children, header } = $props();\n</script>\n\n<article>\n\t{#if header}<header>{@render header()}</header>{/if}\n\t{@render children?.()}\n</article>\n\n<Card>\n\t{#snippet header()}<h2>Title</h2>{/snippet}\n\t<p>Body</p>\n</Card>",
+      "example": "<!-- Card.svelte -->\n<script>\n\tlet { children, header } = $props();\n</script>\n\n<article>\n\t{#if header}<header>{@render header()}</header>{/if}\n\t{@render children?.()}\n</article>\n\n<!-- App.svelte -->\n<script>\n\timport Card from './Card.svelte';\n</script>\n\n<Card>\n\t{#snippet header()}<h2>Title</h2>{/snippet}\n\t<p>Body</p>\n</Card>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/snippet",
       "sources": [
@@ -441,7 +442,7 @@
       "appliesTo": "Reusable markup fragments, lists and recursive trees",
       "severity": "should",
       "when": "The same markup must be rendered in several places or with per-item arguments",
-      "guidance": "A {#snippet name(args)} block is a template function that can take parameters (with defaults and destructuring, but no rest parameters) and is rendered with {@render name(...)}. Snippets declared at the top level of a component become props, which makes them the replacement for named slots; snippets declared inside a block are only visible in that scope. Recursive rendering of a snippet is allowed.",
+      "guidance": "A {#snippet name(args)} block is a template function that can take parameters (with defaults and destructuring, but no rest parameters) and is rendered with {@render name(...)}. Snippets declared directly inside the tags of a component become props of that component, which makes them the replacement for named slots. A snippet declared inside another element or block is only visible there. Recursive rendering of a snippet is allowed.",
       "avoid": "Re-implementing the same list markup three times, or passing pre-rendered HTML strings",
       "prefer": "A named snippet with parameters, rendered via {@render row(item)}",
       "checklist": [
@@ -450,7 +451,7 @@
         "Snippets passed as props are typed as Snippet",
         "Optional snippets are rendered with {@render prop?.()}"
       ],
-      "example": "{#snippet row(label, value)}\n\t<li>{label}: {value}</li>\n{/snippet}\n\n<ul>\n\t{#each entries as entry}\n\t\t{@render row(entry.label, entry.value)}\n\t{/each}\n</ul>",
+      "example": "<script>\n\tlet { entries } = $props();\n</script>\n\n{#snippet row(label, value)}\n\t<li>{label}: {value}</li>\n{/snippet}\n\n<ul>\n\t{#each entries as entry (entry.label)}\n\t\t{@render row(entry.label, entry.value)}\n\t{/each}\n</ul>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/snippet",
       "sources": [
@@ -473,7 +474,7 @@
         "Callbacks are invoked with the payload as a normal argument",
         "Parents pass inline handlers or function references"
       ],
-      "example": "<!-- Row.svelte -->\n<script>\n\tlet { item, onselect } = $props();\n</script>\n\n<button onclick={() => onselect?.(item)}>{item.name}</button>\n\n<!-- List.svelte -->\n<Row {item} onselect={(selected) => console.log(selected.id)} />",
+      "example": "<!-- Row.svelte -->\n<script>\n\tlet { item, onselect } = $props();\n</script>\n\n<button onclick={() => onselect?.(item)}>{item.name}</button>\n\n<!-- List.svelte -->\n<script>\n\timport Row from './Row.svelte';\n\n\tlet { items } = $props();\n</script>\n\n{#each items as item (item.id)}\n\t<Row {item} onselect={(selected) => console.log(selected.id)} />\n{/each}",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/v5-migration-guide",
       "sources": [
@@ -496,7 +497,7 @@
         "Renamed props use the `name: alias` form",
         "Rest props are spread onto the element that needs them"
       ],
-      "example": "<script>\n\tlet { size = 'md', class: klass = '', ...rest } = $props();\n</script>\n\n<button class=\"btn {klass}\" data-size={size} {...rest}>\n\t{rest.label}\n</button>",
+      "example": "<script>\n\tlet { label, size = 'md', class: klass = '', ...rest } = $props();\n</script>\n\n<button class=\"btn {klass}\" data-size={size} {...rest}>\n\t{label}\n</button>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/$props"
     },
@@ -507,17 +508,20 @@
       "appliesTo": "{#each} blocks over mutable lists",
       "severity": "should",
       "when": "Rendering a list where items have identity (ids, objects) and can change order",
-      "guidance": "An unkeyed {#each items as item} block diffs by index, so removing or reordering items updates the wrong DOM nodes and loses local component state (inputs, focus, animations). Provide a key expression `{#each items as item (item.id)}` so Svelte moves the existing DOM instead. Use {@const} inside the block for per-item derived values.",
+      "guidance": "An unkeyed {#each items as item} block diffs by index, so removing or reordering items updates the wrong DOM nodes and loses local component state (inputs, focus, animations). Provide a key expression `{#each items as item (item.id)}` so Svelte moves the existing DOM instead. A duplicate key throws each_key_duplicate. For per-item derived values use a declaration tag such as {const label = $derived(...)} (Svelte 5.56+, runes mode); {@const} is the legacy form.",
       "avoid": "{#each items as item} over objects that can be reordered",
       "prefer": "{#each items as item (item.id)}",
       "checklist": [
         "Every list of objects has a key expression tied to stable identity",
         "Keys are unique and stable, not array indexes",
-        "Per-item computed values use {@const} inside the block"
+        "Per-item computed values use {const name = $derived(...)} inside the block"
       ],
-      "example": "{#each items as item (item.id)}\n\t{@const label = item.name.toUpperCase()}\n\t<li>{label}</li>\n{/each}",
+      "example": "<script>\n\tlet { items } = $props();\n</script>\n\n<ul>\n\t{#each items as item (item.id)}\n\t\t{const label = $derived(item.name.toUpperCase())}\n\t\t<li>{label}</li>\n\t{/each}\n</ul>",
       "exampleLang": "svelte",
-      "source": "https://svelte.dev/docs/svelte/each"
+      "source": "https://svelte.dev/docs/svelte/each",
+      "sources": [
+        "https://svelte.dev/docs/svelte/declaration-tags"
+      ]
     },
     {
       "id": "SVELTE-BP-016",
@@ -526,16 +530,16 @@
       "appliesTo": "$effect bodies",
       "severity": "must",
       "when": "An effect subscribes to something, starts a timer or instantiates an imperative API",
-      "guidance": "$effect runs after the DOM is updated and re-runs whenever the state it read changes. Return a function to release whatever it acquired (observer.disconnect, clearInterval, removeEventListener, player.destroy) so the previous run is always unwound before the next one. Because the effect may re-run, acquisition must be safe to repeat and must not push state back into the component each time.",
+      "guidance": "$effect runs after the DOM is updated and re-runs whenever the state it read changes. Return a function to release whatever it acquired (observer.disconnect, clearInterval, removeEventListener, player.destroy) so the previous run is always unwound before the next one. Because the effect may re-run, acquisition must be safe to repeat, and the effect must not write state that it also reads: that loops until effect_update_depth_exceeded is thrown.",
       "avoid": "Subscribing or starting an interval without returning a teardown",
       "prefer": "Return a cleanup function from the effect and recreate the resource on every run",
       "checklist": [
         "Every resource acquired in an effect is released in its return value",
         "Cleanup closes over the exact resource that was created",
         "The effect does not write to state it also reads",
-        "Browser-only APIs are not touched outside effects"
+        "Browser-only APIs are not touched during component setup"
       ],
-      "example": "<script>\n\tlet { url } = $props();\n\n\t$effect(() => {\n\t\tconst controller = new AbortController();\n\t\tfetch(url, { signal: controller.signal }).then(render);\n\t\treturn () => controller.abort();\n\t});\n</script>",
+      "example": "<script>\n\tlet { url } = $props();\n\tlet messages = $state([]);\n\n\t$effect(() => {\n\t\tconst source = new EventSource(url);\n\t\tsource.onmessage = (event) => messages.push(event.data);\n\t\treturn () => source.close();\n\t});\n</script>\n\n<p>{messages.length} messages</p>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/$effect"
     },
@@ -569,15 +573,15 @@
       "appliesTo": "Legacy update hooks",
       "severity": "should",
       "when": "A component calls beforeUpdate or afterUpdate",
-      "guidance": "Both hooks are deprecated in Svelte 5 and only keep their documented meaning in legacy mode. The replacement depends on intent: reading state before the DOM updates is $effect.pre; reacting after the DOM is updated is $effect; computing a value from state is $derived. Before reaching for untrack in $effect.pre, check whether the same logic can be a $derived.",
-      "avoid": "beforeUpdate(() => autoscroll()) for logic that only derives a value",
+      "guidance": "Both hooks are deprecated in Svelte 5 and work only in legacy-mode components: in a runes-mode component the import is a compile error, and a call through a helper module throws lifecycle_legacy_only. The replacement depends on intent: reading state before the DOM updates is $effect.pre; reacting after the DOM is updated is $effect; computing a value from state is $derived. Before reaching for untrack in $effect.pre, check whether the same logic can be a $derived. An effect runs again only for state that it reads, so read the value that should trigger it.",
+      "avoid": "beforeUpdate or afterUpdate in a component that uses runes, or an $effect that only computes a value",
       "prefer": "$effect.pre for pre-DOM work, $effect for post-DOM work, $derived for computed values",
       "checklist": [
         "No component imports beforeUpdate or afterUpdate",
         "Each former hook is classified as derived value, pre-DOM or post-DOM work",
         "Pre-DOM work uses $effect.pre and documents why"
       ],
-      "example": "<script>\n\tlet { messages } = $props();\n\tlet list;\n\n\t$effect.pre(() => {\n\t\t// runs before the DOM is updated\n\t\tlastCount = messages.length;\n\t});\n\n\t$effect(() => {\n\t\tlist?.scrollTo({ top: list.scrollHeight });\n\t});\n</script>",
+      "example": "<script>\n\timport { tick } from 'svelte';\n\n\tlet { messages } = $props();\n\tlet list = $state();\n\n\t$effect.pre(() => {\n\t\tmessages.length; // run again for every new message\n\t\tif (!list) return; // not mounted yet\n\n\t\t// measure before the DOM changes, scroll after it\n\t\tif (list.offsetHeight + list.scrollTop > list.scrollHeight - 20) {\n\t\t\ttick().then(() => list?.scrollTo(0, list.scrollHeight));\n\t\t}\n\t});\n</script>\n\n<div bind:this={list}>\n\t{#each messages as message (message.id)}\n\t\t<p>{message.text}</p>\n\t{/each}\n</div>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/lifecycle-hooks",
       "sources": [
@@ -591,7 +595,7 @@
       "appliesTo": "The svelte module runtime helpers",
       "severity": "should",
       "when": "An effect must read a value without subscribing, or code must wait for a DOM update",
-      "guidance": "untrack(fn) reads reactive state without registering it as a dependency, which is the escape hatch when an effect needs a current value but must not re-run for it. tick() returns a promise that resolves once pending state changes are applied to the DOM, which is what tests and async handlers should await. flushSync(fn) forces pending effects to run immediately for testing or integration with non-Svelte DOM code.",
+      "guidance": "untrack(fn) reads reactive state without registering it as a dependency, which is the escape hatch when an effect needs a current value but must not re-run for it. tick() returns a promise that resolves once pending state changes are applied to the DOM, which is what tests and async handlers should await. flushSync(fn) forces pending effects to run immediately for testing or integration with non-Svelte DOM code. Do not call flushSync inside an effect: it logs flush_sync_ignored and with experimental.async it does not flush.",
       "avoid": "Reading an untracked value and hoping the effect re-runs, or using setTimeout to wait for the DOM",
       "prefer": "untrack for untracked reads, await tick() before asserting on the DOM",
       "checklist": [
@@ -600,7 +604,7 @@
         "flushSync is limited to tests and imperative DOM integration",
         "Helper imports come from 'svelte'"
       ],
-      "example": "<script>\n\timport { untrack, tick, flushSync } from 'svelte';\n\n\tlet count = $state(0);\n\n\t$effect(() => {\n\t\tconsole.log('tracked', count);\n\t\tconsole.log('untracked', untrack(() => other));\n\t});\n\n\tasync function bump() {\n\t\tcount += 1;\n\t\tawait tick();\n\t\tflushSync();\n\t}\n</script>",
+      "example": "<script>\n\timport { tick, untrack } from 'svelte';\n\n\tlet count = $state(0);\n\tlet label = $state('clicks');\n\tlet output;\n\n\t$effect(() => {\n\t\t// runs again for `count`, not for `label`\n\t\tconsole.log(count, untrack(() => label));\n\t});\n\n\tasync function bump() {\n\t\tcount += 1;\n\t\tawait tick();\n\t\tconsole.log(output.textContent); // already the new count\n\t}\n</script>\n\n<input bind:value={label} />\n<button onclick={bump}>+1</button>\n<output bind:this={output}>{count}</output>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/svelte",
       "sources": [
@@ -614,15 +618,16 @@
       "appliesTo": "Async derived/effect work and imperative mounts",
       "severity": "should",
       "when": "A derived or effect performs a fetch, or an effect must live outside a component",
-      "guidance": "getAbortSignal() returns an AbortSignal that aborts when the current derived or effect re-runs or is destroyed; it must be called while that derived or effect is running and before anything is awaited. When effects must be created outside component initialisation (for example in a test or an imperative widget), wrap them in $effect.root, which returns a teardown that destroys every effect inside.",
+      "guidance": "getAbortSignal() returns an AbortSignal that aborts when the current derived or effect re-runs or is destroyed; it must be called while that derived or effect is running and before anything is awaited. When effects must be created outside component initialisation (for example in a test or an imperative widget), wrap them in $effect.root, which returns a teardown that destroys every effect inside. The abort rejects the fetch with a StaleReactionError: an await expression handles it, in an $effect you must catch it. await inside $derived needs the experimental.async compiler option.",
       "avoid": "Starting a fetch in an effect without cancellation, leaving stale responses racing",
       "prefer": "Pass getAbortSignal() as fetch's signal; scope manual effects in $effect.root",
       "checklist": [
         "Async effects and async derivations pass getAbortSignal() to fetch",
         "getAbortSignal is called synchronously inside the effect/derived",
-        "Long-lived effect setups created outside a component use $effect.root and call the returned teardown"
+        "Long-lived effect setups created outside a component use $effect.root and call the returned teardown",
+        "A fetch that starts in an $effect catches the abort rejection"
       ],
-      "example": "<script>\n\timport { getAbortSignal } from 'svelte';\n\n\tlet { id } = $props();\n\n\tasync function load(id) {\n\t\tconst res = await fetch(`/api/items/${id}`, { signal: getAbortSignal() });\n\t\treturn res.json();\n\t}\n\n\tlet item = $derived(await load(id));\n</script>",
+      "example": "<!-- await needs compilerOptions: { experimental: { async: true } } -->\n<script>\n\timport { getAbortSignal } from 'svelte';\n\n\tlet { id } = $props();\n\n\tasync function load(id) {\n\t\tconst res = await fetch(`/api/items/${id}`, { signal: getAbortSignal() });\n\t\tif (!res.ok) throw new Error(`HTTP ${res.status}`);\n\t\treturn res.json();\n\t}\n\n\tlet item = $derived(await load(id));\n</script>\n\n<h1>{item.name}</h1>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/svelte",
       "sources": [
@@ -637,7 +642,7 @@
       "appliesTo": "DOM and component event handlers",
       "severity": "should",
       "when": "Attaching an event listener in a template",
-      "guidance": "Svelte 5 event handlers are plain attributes: onclick={handler} (and onclickcapture for capture phase). The on: directive and its modifiers belong to legacy mode; modifiers such as preventDefault, once or self are expressed in the handler body, and a component listener is just a callback prop. Because handlers are attributes they can be spread, passed through props and checked by TypeScript.",
+      "guidance": "Svelte 5 event handlers are plain attributes: onclick={handler} (and onclickcapture for capture phase). The on: directive and its modifiers belong to legacy mode: with runes they still compile with a deprecation warning, but a component that uses both on:click and onclick does not compile. Modifiers such as preventDefault, once or self are expressed in the handler body, passive listeners are added with on() from svelte/events, and a component listener is just a callback prop. Because handlers are attributes they can be spread, passed through props and checked by TypeScript.",
       "avoid": "<button on:click|preventDefault={save}> in a runes-mode component",
       "prefer": "<button onclick={(event) => { event.preventDefault(); save(); }}>",
       "checklist": [
@@ -648,10 +653,10 @@
       ],
       "example": "<script>\n\tlet { onsave } = $props();\n\tlet count = $state(0);\n</script>\n\n<button onclick={() => (count += 1)}>+1</button>\n<form onsubmit={(event) => { event.preventDefault(); onsave?.(); }}></form>",
       "exampleLang": "svelte",
-      "source": "https://svelte.dev/docs/svelte/$props",
+      "source": "https://svelte.dev/docs/svelte/basic-markup",
       "sources": [
         "https://svelte.dev/docs/svelte/legacy-on",
-        "https://svelte.dev/docs/svelte/basic-markup"
+        "https://svelte.dev/docs/svelte/v5-migration-guide"
       ]
     },
     {
@@ -661,7 +666,7 @@
       "appliesTo": "Form inputs and $bindable props",
       "severity": "should",
       "when": "An input, select or child component should write back to a state variable",
-      "guidance": "bind:value on a text input, bind:checked on a checkbox and bind:group on a radio/checkbox group keep the state variable in sync without writing manual listeners. Binding also works on component props, but only for props the child declared with $bindable(). Bind to state that is actually writable: a plain $derived const or a prop the child cannot write is a compile-time or runtime error.",
+      "guidance": "bind:value on a text input, bind:checked on a checkbox and bind:group on a radio/checkbox group keep the state variable in sync without writing manual listeners. Binding also works on component props, but only for props the child declared with $bindable(). Bind to a variable that is writable: a const $derived or an import is a compile error (constant_binding). bind:value on a checkbox throws bind_invalid_checkbox_value.",
       "avoid": "Manually wiring oninput={(e) => value = e.currentTarget.value} for every field",
       "prefer": "<input bind:value={name} /> and <Child bind:value={name} /> for $bindable props",
       "checklist": [
@@ -706,15 +711,15 @@
       "appliesTo": "Reusable DOM behaviour",
       "severity": "should",
       "when": "The same imperative behaviour (focus trap, tooltip, IntersectionObserver) is needed on several elements",
-      "guidance": "A `use:action` directive attaches an action function to an element; the action may return `{ update, destroy }` to react to parameters. Attachment functions (`{@attach fn}` from svelte/attachments) are the lower-level, composable primitive: an attachment receives the element and runs when it is mounted, and cleanup happens through the returned function. Both keep the behaviour out of the component's state logic.",
+      "guidance": "An attachment ({@attach fn}, Svelte 5.29+) is a function that receives the element when it is mounted and may return a cleanup function. It runs again when state that it reads changes, so it can take parameters. Prefer attachments for new code. `use:action` attaches an action function, which runs once; it may return { update, destroy } to react to parameters. fromAction from svelte/attachments turns an existing action into an attachment. Both keep the behaviour out of the component's state logic.",
       "avoid": "Copying the same querySelector + addEventListener block into every component",
-      "prefer": "use:tooltip actions for parameterised behaviour, {@attach} for composable element setup",
+      "prefer": "{@attach visible(options)} for new behaviour, use:action for existing actions",
       "checklist": [
         "Repeated DOM setup is extracted to an action or attachment",
-        "Actions return a destroy/cleanup function when they allocate resources",
+        "Attachments return a cleanup function and actions return { destroy } when they allocate resources",
         "Element references are not passed around globally"
       ],
-      "example": "<script>\n\timport { tooltip } from './tooltip.js';\n</script>\n\n<button use:tooltip={'Save changes'}>Save</button>",
+      "example": "<script>\n\tlet { rootMargin = '0px' } = $props();\n\n\t/** @returns {import('svelte/attachments').Attachment} */\n\tfunction onVisible(callback, rootMargin) {\n\t\treturn (element) => {\n\t\t\tconst observer = new IntersectionObserver(\n\t\t\t\t([entry]) => entry.isIntersecting && callback(element),\n\t\t\t\t{ rootMargin }\n\t\t\t);\n\t\t\tobserver.observe(element);\n\t\t\treturn () => observer.disconnect();\n\t\t};\n\t}\n</script>\n\n<section {@attach onVisible((el) => console.log('visible', el), rootMargin)}>...</section>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/svelte-attachments",
       "sources": [
@@ -729,8 +734,8 @@
       "appliesTo": "bind: inside {#each} and to derived values",
       "severity": "should",
       "when": "Binding a form control inside a list or to a computed value",
-      "guidance": "Inside an {#each items as item} block you can bind:value={item.name} to a property of a reactive object or array, which keeps the list in sync. Binding to the loop variable itself does not write back to the array, and binding to a const $derived or an imported binding is not allowed. For checkboxes/radios in lists use bind:group with the array.",
-      "avoid": "bind:value={item} inside {#each} expecting the array element to be replaced",
+      "guidance": "Inside an {#each items as item} block you can bind:value={item.name} to a property of a reactive object or array, which keeps the list in sync. Binding to the loop variable itself is a compile error in runes mode (each_item_invalid_assignment); for a list of plain values bind to items[i]. Binding to a const $derived or an import is a compile error too. For checkboxes/radios in lists use bind:group with the array.",
+      "avoid": "bind:value={item} on the loop variable of an {#each} block",
       "prefer": "bind:value={item.name} on an object property, or bind:group={selected} for multi-select",
       "checklist": [
         "Bindings inside {#each} target a property of the item, not the item variable",
@@ -751,16 +756,17 @@
       "appliesTo": "Server-side rendering entry points",
       "severity": "must",
       "when": "Building an SSR entry that returns HTML and boots the app in the browser",
-      "guidance": "render(Component, { props, context }) from 'svelte/server' returns { head, body } and is the only supported server render API; the component never runs in the browser for that pass. The browser entry must call hydrate(Component, { target }) on the container that already holds the server HTML, not mount(), otherwise the markup is thrown away and re-created. The compiled output for the server is produced with the server compile target.",
+      "guidance": "render(Component, { props, context }) from 'svelte/server' returns { head, body } and can be awaited, which is required when components use await. The browser entry must call hydrate(Component, { target, props }) on the element that contains the server body and nothing else, not mount(), which adds a second copy of the markup. Send only props that the browser may see and escape < when you write them into an inline script, otherwise a value with </script> can inject code. The compiled output for the server is produced with the server compile target.",
       "avoid": "Calling mount() on a container that already contains server-rendered markup",
       "prefer": "render() on the server, hydrate() on the client with the same props",
       "checklist": [
         "The server entry imports render from 'svelte/server'",
         "The client entry calls hydrate(Component, { target })",
         "The same props are used on both sides so markup matches",
-        "The server build uses the server compile condition"
+        "The server build uses the server compile condition",
+        "Props in the HTML contain no private data and < is escaped"
       ],
-      "example": "// server.js\nimport { render } from 'svelte/server';\nimport App from './App.svelte';\n\nexport function handle(request) {\n\tconst { head, body } = render(App, { props: { user: request.user } });\n\treturn `<!doctype html><html><head>${head}</head><body>${body}</body></html>`;\n}\n\n// client.js\nimport { hydrate } from 'svelte';\nimport App from './App.svelte';\n\nhydrate(App, { target: document.getElementById('app'), props: { user: window.__USER__ } });",
+      "example": "// server.ts\nimport { render } from 'svelte/server';\nimport App from './App.svelte';\n\nexport async function page(name: string) {\n\tconst props = { name }; // only data that the browser may see\n\tconst { head, body } = await render(App, { props });\n\tconst json = JSON.stringify(props).replace(/</g, '\\\\u003c');\n\n\treturn `<!doctype html>\n<html>\n\t<head>${head}</head>\n\t<body>\n\t\t<div id=\"app\">${body}</div>\n\t\t<script>window.__PROPS__ = ${json}</script>\n\t\t<script type=\"module\" src=\"/client.js\"></script>\n\t</body>\n</html>`;\n}\n\n// client.ts\nimport { hydrate } from 'svelte';\nimport App from './App.svelte';\n\nhydrate(App, {\n\ttarget: document.getElementById('app')!,\n\tprops: (window as any).__PROPS__\n});",
       "exampleLang": "ts",
       "source": "https://svelte.dev/docs/svelte/svelte-server",
       "sources": [
@@ -774,17 +780,20 @@
       "appliesTo": "render() csp option",
       "severity": "must",
       "when": "Rendering with a Content-Security-Policy",
-      "guidance": "render() accepts csp: { nonce?: string; hash?: boolean }. Setting hash: true while also passing a nonce throws invalid_csp (deterministic rule SVELTE-005), so a single render call must choose. Use hash: true when the policy lists script/style hashes and you want Svelte to report them, or a per-request nonce when the policy uses 'nonce-...'.",
+      "guidance": "render() accepts csp: { nonce?: string; hash?: boolean } for the inline scripts that Svelte adds to head (hydratable data). Setting hash: true while also passing a nonce throws invalid_csp (deterministic rule SVELTE-005), so a single render call must choose. Use a nonce per request for dynamic responses and put the same value into the header. Use hash: true for static HTML and add the returned hashes.script values to script-src. Svelte returns no style hashes.",
       "avoid": "render(App, { csp: { hash: true, nonce: cspNonce } })",
       "prefer": "render(App, { csp: { hash: true } }) or render(App, { csp: { nonce: cspNonce } })",
       "checklist": [
         "The render call sets only one of csp.hash and csp.nonce",
-        "The nonce is generated per response, not shared",
+        "The nonce is generated per response, and the header has the same value",
         "Generated hashes are forwarded into the CSP header"
       ],
-      "example": "import { render } from 'svelte/server';\nimport App from './App.svelte';\n\n// nonce mode\nconst { head, body } = render(App, { csp: { nonce: crypto.randomUUID() } });\n\n// or hash mode\nconst hashed = render(App, { csp: { hash: true } });",
+      "example": "import { render } from 'svelte/server';\nimport App from './App.svelte';\n\n// dynamic response: a new nonce every time\nexport async function page() {\n\tconst nonce = crypto.randomUUID();\n\tconst { head, body } = await render(App, { csp: { nonce } });\n\treturn new Response(`<!doctype html><head>${head}</head><body>${body}</body>`, {\n\t\theaders: {\n\t\t\t'content-type': 'text/html',\n\t\t\t'content-security-policy': `script-src 'self' 'nonce-${nonce}'`\n\t\t}\n\t});\n}\n\n// static HTML: hashes\nexport async function prerender() {\n\tconst { head, body, hashes } = await render(App, { csp: { hash: true } });\n\tconst scriptSrc = [\"'self'\", ...hashes.script.map((hash) => `'${hash}'`)].join(' ');\n\treturn { head, body, csp: `script-src ${scriptSrc}` };\n}",
       "exampleLang": "ts",
-      "source": "https://svelte.dev/docs/svelte/svelte-server"
+      "source": "https://svelte.dev/docs/svelte/svelte-server",
+      "sources": [
+        "https://svelte.dev/docs/svelte/hydratable"
+      ]
     },
     {
       "id": "SVELTE-BP-028",
@@ -793,7 +802,7 @@
       "appliesTo": "SSR-safe components and shared modules",
       "severity": "must",
       "when": "Code reads window, document, localStorage or navigator",
-      "guidance": "During server-side rendering there is no DOM: component setup, $derived expressions and module-level code all run on the server, and onMount/$effect do not run there at all. Guard browser access behind onMount or $effect when it is client-only, or behind an explicit `typeof window !== 'undefined'` check in shared modules. Module-level access is the most dangerous form because it also leaks between requests.",
+      "guidance": "During server-side rendering there is no DOM: component setup, $derived expressions and module-level code all run on the server, and onMount/$effect do not run there at all. Guard browser access behind onMount or $effect when it is client-only, or behind an explicit `typeof window !== 'undefined'` check in shared modules. Module-level access already fails when the server imports the module (ReferenceError: window is not defined).",
       "avoid": "`const width = window.innerWidth;` or `localStorage.getItem('token')` at module top level",
       "prefer": "Read browser APIs inside onMount or $effect, or guard with a runtime check in server-safe helpers",
       "checklist": [
@@ -812,20 +821,21 @@
     {
       "id": "SVELTE-BP-029",
       "topic": "ssr-and-hydration",
-      "title": "Use <svelte:boundary> to handle async and error states during SSR and hydration",
+      "title": "Use <svelte:boundary> for error and pending states, and transformError for server errors",
       "appliesTo": "Error boundaries and pending UI",
       "severity": "should",
-      "when": "A subtree can throw, fail during hydration or await async data",
-      "guidance": "<svelte:boundary> renders a `failed` snippet when its children throw and a `pending` snippet while an async child is still resolving. Wrap subtrees that depend on external data or browser state, and provide `onerror` for logging. During hydration a boundary can recover from a mismatch by re-rendering its children on the client, which is preferable to a blank page.",
+      "when": "A subtree can throw while rendering or awaits async data",
+      "guidance": "<svelte:boundary> renders a `failed` snippet when its children throw while rendering or in an effect, and a `pending` snippet while an await expression inside it resolves for the first time (needs experimental.async). Errors in event handlers, timers and other callbacks are not caught. On the server a boundary catches nothing by default and render() fails; since 5.51 you can pass transformError to render() and return a message without private details. A boundary with `pending` sends only the pending snippet in the server HTML, so leave it out when the content must be there. A boundary does not repair a hydration mismatch: hydrate() then renders the whole app again.",
       "avoid": "Letting one failing subtree blank the whole page, or duplicating try/catch inside every child",
       "prefer": "<svelte:boundary onerror={...}> with failed and pending snippets around risky subtrees",
       "checklist": [
         "Risky data-dependent subtrees are wrapped in <svelte:boundary>",
         "The failed snippet renders a useful message with a retry affordance",
         "onerror logs the error for observability",
-        "Optional pending snippet shows loading UI instead of an empty region"
+        "Optional pending snippet shows loading UI instead of an empty region",
+        "The server passes transformError to render() and returns a message without private details"
       ],
-      "example": "<svelte:boundary onerror={(error) => console.error(error)}>\n\t{#snippet failed(error, reset)}\n\t\t<p>Something went wrong. <button onclick={reset}>Retry</button></p>\n\t{/snippet}\n\t{#snippet pending()}\n\t\t<p>Loading…</p>\n\t{/snippet}\n\n\t<Dashboard />\n</svelte:boundary>",
+      "example": "<script>\n\timport Dashboard from './Dashboard.svelte';\n</script>\n\n<svelte:boundary onerror={(error) => console.error(error)}>\n\t<Dashboard />\n\n\t{#snippet failed(error, reset)}\n\t\t<p>Something went wrong. <button onclick={reset}>Retry</button></p>\n\t{/snippet}\n</svelte:boundary>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/svelte-boundary",
       "sources": [
@@ -835,19 +845,20 @@
     {
       "id": "SVELTE-BP-030",
       "topic": "ssr-and-hydration",
-      "title": "Use await expressions and hydratable data for streaming server rendering",
+      "title": "Use await expressions and hydratable for data that is loaded during server rendering",
       "appliesTo": "Async SSR with experimental async mode",
       "severity": "info",
       "when": "Server rendering must wait for data inside components",
-      "guidance": "With await expressions enabled, $derived can await a promise and the template can render it inside {#await} or a boundary's pending snippet while the server streams. Data that arrives after the initial HTML must be resolvable during hydration, so pair it with the hydratable() helper (svelte/hydratable) when the value is only computed on the server, otherwise the client recomputes it and produces different markup.",
+      "guidance": "With the experimental.async compiler option components can await in $derived, in the script and in the markup, and `await render(App)` waits for the result; reading head or body without await throws await_invalid. The HTML is complete before it is sent, Svelte does not stream it yet. During hydration the browser would load the same data again: wrap the load in hydratable(key, fn) from 'svelte', so the server stores the result in head and the browser uses it instead of calling fn. fn must also work in the browser, because it runs there for keys that the server did not render.",
       "avoid": "Fire-and-forget fetches in the server render that the client cannot reproduce",
-      "prefer": "await in $derived plus hydratable data for values that only exist on the server",
+      "prefer": "$derived(await hydratable(key, fn)) for data that the server has already loaded",
       "checklist": [
-        "Async values rendered during SSR are also available during hydration",
-        "Streaming boundaries provide pending UI",
-        "Server-only data is serialised with the hydratable pattern"
+        "experimental.async is enabled for the server and the browser build",
+        "The server awaits render() and writes head into the page",
+        "Every hydratable key belongs to exactly one value",
+        "hydratable data may be public, because it is written into the HTML"
       ],
-      "example": "<script>\n\tasync function load(id) {\n\t\treturn fetch(`/api/items/${id}`).then((r) => r.json());\n\t}\n\n\tlet { id } = $props();\n\tlet item = $derived(await load(id));\n</script>\n\n{#snippet pending()}<p>Loading…</p>{/snippet}\n\n{#await item then value}<h1>{value.name}</h1>{/await}",
+      "example": "<!-- needs compilerOptions: { experimental: { async: true } } -->\n<script>\n\timport { hydratable } from 'svelte';\n\timport { loadItem } from './items.js'; // runs on the server and in the browser\n\n\tlet { id } = $props();\n\tlet item = $derived(await hydratable(`item:${id}`, () => loadItem(id)));\n</script>\n\n<h1>{item.name}</h1>",
       "exampleLang": "svelte",
       "source": "https://svelte.dev/docs/svelte/await-expressions",
       "sources": [
@@ -862,7 +873,7 @@
       "appliesTo": "Svelte 4 components being migrated",
       "severity": "should",
       "when": "Mechanically converting a legacy component",
-      "guidance": "The migration guide maps the old primitives directly: a `$:` statement that computes a value becomes `$derived` (use $derived.by for blocks with statements or loops), a `$:` statement that performs a side effect becomes `$effect`, `export let` becomes a destructured `$props()`, and `let` reassigned in the template becomes `$state`. Reactive stores accessed with `$store` keep working in runes mode.",
+      "guidance": "The migration guide maps the old primitives directly: a `$:` statement that computes a value becomes `$derived` (use $derived.by for blocks with statements or loops), a `$:` statement that performs a side effect becomes `$effect`, `export let` becomes a destructured `$props()`, and a top-level `let` that changes and is shown in the template becomes `$state`. Reactive stores accessed with `$store` keep working in runes mode.",
       "avoid": "Converting `$:` side-effect statements into $derived, or leaving $: in place next to runes",
       "prefer": "One pass per file: replace all three legacy primitives, then verify with svelte-check",
       "checklist": [
@@ -891,7 +902,7 @@
         "Tests call flushSync() before asserting on DOM",
         "Legacy class interop is limited to compatibility.componentApi: 4 with a removal plan"
       ],
-      "example": "// before\nnew App({ target: document.body, props: { name: 'world' } });\n\n// after\nimport { mount, unmount, flushSync } from 'svelte';\nconst app = mount(App, { target: document.body, props: { name: 'world' } });\nflushSync();\nunmount(app);",
+      "example": "// before\nnew App({ target: document.body, props: { name: 'world' } });\n\n// after\nimport { mount, unmount, flushSync } from 'svelte';\nimport App from './App.svelte';\n\nconst app = mount(App, { target: document.body, props: { name: 'world' } });\nflushSync();\n\n// later\nunmount(app);",
       "exampleLang": "ts",
       "source": "https://svelte.dev/docs/svelte/v5-migration-guide",
       "sources": [
@@ -928,16 +939,16 @@
       "appliesTo": "svelte.config.js and component templates",
       "severity": "should",
       "when": "Upgrading a project from Svelte 4 to Svelte 5",
-      "guidance": "The legacy compiler option (IE-friendly output) is gone, the css option no longer accepts true/false/'none', and hydratable, enableSourcemap, tag, loopGuardTimeout, format, sveltePath, errorMode and varsReport were removed. In templates, <svelte:component> is no longer needed (components are dynamic values) and <svelte:self> is deprecated in runes mode in favour of a self-referential snippet. CSS is no longer returned by render() unless the css option is set to 'injected'.",
+      "guidance": "Compiling fails for the removed options legacy, tag, format, sveltePath, errorMode and varsReport and for css: true, false or 'none'. hydratable, enableSourcemap and loopGuardTimeout only log a warning and are ignored. In templates, <svelte:component> is no longer needed (components are dynamic values) and <svelte:self> is deprecated in runes mode: the component imports itself instead. CSS is no longer returned by render() unless the css option is set to 'injected'; then it is part of head.",
       "avoid": "Leaving removed options such as legacy or hydratable in the Svelte config",
       "prefer": "A minimal compilerOptions block: css: 'injected' only if SSR needs component styles",
       "checklist": [
         "svelte.config.js contains no removed compiler options",
         "<svelte:component> is replaced by rendering the component value directly",
-        "<svelte:self> is replaced by a recursive snippet",
+        "<svelte:self> is replaced by an import of the component's own file",
         "SSR style handling is decided explicitly (css: 'injected' or external CSS)"
       ],
-      "example": "// before\ncompilerOptions: { legacy: true, hydratable: true, css: false }\n\n// after\ncompilerOptions: { css: 'injected' }",
+      "example": "// before\ncompilerOptions: { legacy: true, hydratable: true, css: false }\n\n// after: css defaults to 'external'; use 'injected' only if render() must return the styles\ncompilerOptions: {}",
       "exampleLang": "ts",
       "source": "https://svelte.dev/docs/svelte/v5-migration-guide",
       "sources": [
@@ -954,7 +965,7 @@
       "when": "A migrated component imports helpers from svelte/legacy",
       "guidance": "svelte/legacy exports shims (asClassComponent, createClassComponent, createBubbler, handlers, passive/nonpassive/once/preventDefault/self/stopImmediatePropagation/stopPropagation/trusted, run) that exist only to make incremental migration possible. Every one of them is marked deprecated in the docs, so track each usage and replace it with the runes-era equivalent instead of shipping it as the final state.",
       "avoid": "Shipping new components that import from svelte/legacy",
-      "prefer": "Use callback props, actions/attachments and $effect/run replacements, then delete the shim imports",
+      "prefer": "Handlers without modifiers instead of the event shims, callback props instead of createBubbler, $derived or $effect instead of run, mount() instead of the class shims",
       "checklist": [
         "No new code adds svelte/legacy imports",
         "Each existing svelte/legacy import has a follow-up replacement task",

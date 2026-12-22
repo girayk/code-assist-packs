@@ -12,25 +12,25 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (12: 2 blocking, 10 advisory)
+## Deterministic rules (12: 3 blocking, 9 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | NUXT-001 | manifest `engines.node` | no | Consumer Node range must overlap `^22.22.3 \|\| ^24.15.0 \|\| >=26.0.0`. |
 | NUXT-002 | call `useAsyncData` / `useLazyAsyncData` argument 0 | yes | An empty-string key throws `NUXT_E3008` before the handler runs. |
-| NUXT-003 | call `useCookie` options `secure` when `sameSite` is `none` | yes | `sameSite: 'none'` without `secure: true` cannot be written and throws `NUXT_E7011`. |
-| NUXT-004 | call `useState` argument 0 | no | An empty-string key throws `NUXT_E7009`. |
-| NUXT-005 | call `callOnce` argument 0 | no | An empty-string key throws `NUXT_E7010`. |
-| NUXT-006 | call `createError` options `statusCode` / `statusMessage` | no | Deprecated aliases; `createError` reads `status` and `statusText` since h3 v2. |
-| NUXT-007 | call `defineNuxtConfig` argument 0 | no | `defineNuxtConfig` is an identity helper: the argument is the config object itself. |
+| NUXT-003 | call `useCookie` options `secure` when `sameSite` is `none` | no | `sameSite: 'none'` without `secure: true` cannot store a value: a write in the browser throws `NUXT_E7011`, the server sends a cookie that browsers reject. |
+| NUXT-004 | call `useState` argument 0 | yes | An empty-string key throws `NUXT_E7009`. |
+| NUXT-005 | call `callOnce` argument 0 | yes | An empty-string key rejects with `NUXT_E7010`; the callback never runs. |
+| NUXT-006 | call `createError` options `statusCode` / `statusMessage` | no | Deprecated aliases that still work; use `status` and `statusText`. |
+| NUXT-007 | call `defineNuxtConfig` argument 0 | no | `defineNuxtConfig` is an identity helper: options in an array or string argument are ignored. |
 | NUXT-008 | call `definePageMeta` argument 0 | no | The compiler macro takes a single `PageMeta` object literal. |
 | NUXT-009 | prohibit `useServerHead`, `useServerHeadSafe`, `useServerSeoMeta` | no | Deprecated; guard `useHead`/`useHeadSafe`/`useSeoMeta` with `import.meta.server`. |
 | NUXT-010 | prohibit `useId` from `nuxt/app` | no | Deprecated Nuxt re-export; import `useId` from `vue`. |
 | NUXT-011 | call `getRouteRules` argument 0 | no | The `getRouteRules(url: string)` overload is deprecated; pass `{ path }` or the event. |
-| NUXT-012 | call `useCookie` argument 0 | no | The cookie name must be a non-empty string or serialization throws `NUXT_E7011`. |
+| NUXT-012 | call `useCookie` argument 0 | no | The cookie name must be a non-empty string; a write with an empty name throws `NUXT_E7011`. |
 
-Selectors are scoped to the package specifiers `nuxt/app`, `#app`, `#imports` and
-`nuxt/config`, so a call site has to import the composable explicitly (or from
+Selectors are scoped to the package specifiers `nuxt/app`, `#app`, `#imports`,
+`#app/composables/pages` and `nuxt/config`, so a call site has to import the composable explicitly (or from
 `#imports`); see the auto-import note in [evidence.md](evidence.md).
 
 The complete, engine-independent inventory of 78 catalogued rows (API and

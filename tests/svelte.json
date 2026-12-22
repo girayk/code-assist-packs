@@ -1,0 +1,147 @@
+[
+  {
+    "rule": "SVELTE-002",
+    "blocks": true,
+    "name": "collect tags from a parsed component",
+    "files": {
+      "src/a.ts": [
+        "import { parse, walk } from 'svelte/compiler';",
+        "export function run(source = '<h1>Hi</h1>') {",
+        "  const tags: string[] = [];",
+        "  walk(parse(source, { modern: true }).fragment as any, {",
+        "    enter(node: any) {",
+        "      if (node.type === 'RegularElement') tags.push(node.name);",
+        "    },",
+        "  });",
+        "  return tags;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-002",
+    "blocks": true,
+    "name": "namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as compiler from 'svelte/compiler';",
+        "export function run(source = '<h1>Hi</h1>') {",
+        "  const ast = compiler.parse(source, { modern: true });",
+        "  return compiler.walk(ast.fragment as any, { enter() {} });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-002",
+    "blocks": false,
+    "name": "walk from estree-walker",
+    "files": {
+      "src/a.ts": [
+        "import { parse } from 'svelte/compiler';",
+        "import { walk } from 'estree-walker';",
+        "export function run(source = '<h1>Hi</h1>') {",
+        "  const tags: string[] = [];",
+        "  walk(parse(source, { modern: true }).fragment as any, {",
+        "    enter(node: any) {",
+        "      if (node.type === 'RegularElement') tags.push(node.name);",
+        "    },",
+        "  });",
+        "  return tags;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-002",
+    "blocks": false,
+    "name": "own walk function next to parse",
+    "files": {
+      "src/a.ts": [
+        "import { parse } from 'svelte/compiler';",
+        "function walk(node: any, visit: (node: any) => void) {",
+        "  visit(node);",
+        "  for (const child of node.nodes ?? node.fragment?.nodes ?? []) walk(child, visit);",
+        "}",
+        "export function run(source = '<h1>Hi</h1>') {",
+        "  const types: string[] = [];",
+        "  walk(parse(source, { modern: true }).fragment, (node) => types.push(node.type));",
+        "  return types;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-005",
+    "blocks": true,
+    "name": "hash and nonce in a page renderer",
+    "files": {
+      "src/a.ts": [
+        "import { render } from 'svelte/server';",
+        "import App from './App.svelte';",
+        "const nonce = 'page-nonce';",
+        "export async function run() {",
+        "  const { head, body } = await render(App, { props: { name: 'Ada' }, csp: { hash: true, nonce } });",
+        "  return `<!doctype html><head>${head}</head><body>${body}</body>`;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-005",
+    "blocks": true,
+    "name": "namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as server from 'svelte/server';",
+        "import App from './App.svelte';",
+        "export function run() {",
+        "  return server.render(App, { csp: { nonce: 'page-nonce', hash: true } }).body;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-005",
+    "blocks": false,
+    "name": "hash only",
+    "files": {
+      "src/a.ts": [
+        "import { render } from 'svelte/server';",
+        "import App from './App.svelte';",
+        "export async function run() {",
+        "  const { body, hashes } = await render(App, { csp: { hash: true } });",
+        "  return { body, scripts: hashes.script };",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-005",
+    "blocks": false,
+    "name": "empty nonce next to hash",
+    "files": {
+      "src/a.ts": [
+        "import { render } from 'svelte/server';",
+        "import App from './App.svelte';",
+        "export function run() {",
+        "  return render(App, { csp: { hash: true, nonce: '' } }).body;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SVELTE-005",
+    "blocks": false,
+    "name": "nonce with hash turned off",
+    "files": {
+      "src/a.ts": [
+        "import { render } from 'svelte/server';",
+        "import App from './App.svelte';",
+        "export function run() {",
+        "  return render(App, { csp: { hash: false, nonce: 'page-nonce' } }).body;",
+        "}"
+      ]
+    }
+  }
+]

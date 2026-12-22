@@ -1,0 +1,170 @@
+[
+  {
+    "rule": "SUPABASE-002",
+    "blocks": true,
+    "name": "empty URL",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('', 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-002",
+    "blocks": true,
+    "name": "no arguments",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = (createClient as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-002",
+    "blocks": false,
+    "name": "padded URL is trimmed",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('  https://xyz.supabase.co  ', 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-002",
+    "blocks": false,
+    "name": "URL from the environment with an empty fallback",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient(process.env.SUPABASE_URL ?? '', 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-002",
+    "blocks": false,
+    "name": "URL set later",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "let url = '';",
+        "url = 'https://xyz.supabase.co';",
+        "export const supabase = createClient(url, 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-003",
+    "blocks": true,
+    "name": "empty key",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('https://xyz.supabase.co', '');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-003",
+    "blocks": true,
+    "name": "options in place of the key",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('https://xyz.supabase.co', { db: { schema: 'app' } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-003",
+    "blocks": false,
+    "name": "blank key is not checked",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('https://xyz.supabase.co', ' ');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-003",
+    "blocks": false,
+    "name": "key from the environment",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from '@supabase/supabase-js';",
+        "export const supabase = createClient('https://xyz.supabase.co', process.env.SUPABASE_KEY!);"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-004",
+    "blocks": true,
+    "name": "empty URL in the constructor",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "export const supabase = new SupabaseClient('', 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-004",
+    "blocks": false,
+    "name": "URL with credentials",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "export const supabase = new SupabaseClient('http://user:pass@localhost:54321', 'sb_publishable_invented');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-004",
+    "blocks": false,
+    "name": "arguments from a spread",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "const args: [string, string] = ['https://xyz.supabase.co', 'sb_publishable_invented'];",
+        "export const supabase = new SupabaseClient(...args);"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-005",
+    "blocks": true,
+    "name": "missing key in the constructor",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "export const supabase = new (SupabaseClient as any)('https://xyz.supabase.co');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-005",
+    "blocks": true,
+    "name": "empty key in the constructor",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "export const supabase = new SupabaseClient('https://xyz.supabase.co', '');"
+      ]
+    }
+  },
+  {
+    "rule": "SUPABASE-005",
+    "blocks": false,
+    "name": "valid constructor call",
+    "files": {
+      "src/a.ts": [
+        "import { SupabaseClient } from '@supabase/supabase-js';",
+        "export const supabase = new SupabaseClient('https://xyz.supabase.co', 'sb_publishable_invented');"
+      ]
+    }
+  }
+]
