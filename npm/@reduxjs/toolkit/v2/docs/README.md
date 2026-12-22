@@ -2,34 +2,35 @@
 
 The [pack](../pack.json) pins **@reduxjs/toolkit 2.16.0** at its npm provenance commit `78e9a12f1176e2eace65731f76f9ef7168e881cb` ([package manifest](https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/package.json#L1-L4)). The package manifest declares **no `engines` field**, so this pack carries no manifest engine rule; its optional peers are `react`/`react-redux` ([peerDependencies](https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/package.json#L254-L258)) and it depends on `redux`, `redux-thunk`, `reselect` and `immer` ([dependencies](https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/package.json#L246-L253)).
 
-## Deterministic checks (15 rules)
+## Deterministic checks (16 rules)
 
-**Blocking (7)**
+**Blocking (9)**
 
 | Rule | Contract |
 | --- | --- |
 | RTK-001 | `configureStore` requires a `reducer` option; a missing or invalid value throws. |
-| RTK-002 | `configureStore` `middleware` must be a callback, never a plain array (throws). |
-| RTK-003 | `configureStore` `enhancers` must be a callback, never a plain array (throws). |
-| RTK-004 | `createSlice` `extraReducers` must be a builder callback; the v1 object notation was removed and throws. |
+| RTK-002 | `configureStore` `middleware` must be a callback, never a plain array (throws outside production builds). |
+| RTK-003 | `configureStore` `enhancers` must be a callback, never a plain array (throws outside production builds). |
+| RTK-004 | `createSlice` `extraReducers` must be a builder callback; the v1 object notation was removed and throws when the reducer first runs (outside production builds). |
 | RTK-005 | `createReducer`'s second argument must be a builder callback; the v1 action-map object was removed and throws. |
-| RTK-006 | Standalone `getDefaultMiddleware()` was removed in v2; the import resolves to `undefined` and the call throws. |
+| RTK-006 | Standalone `getDefaultMiddleware()` was removed in v2; an ES module import fails, and with `require()` the call throws. |
 | RTK-007 | `getType()` was removed in v2; use `actionCreator.type` instead. |
+| RTK-008 | `createSlice` requires a non-empty `name`; a missing or falsy name throws. |
+| RTK-013 | `createApi` requires an `endpoints` callback; without one it throws while the API is created. |
 
-**Advisory (8)**
+**Advisory (7)**
 
 | Rule | Contract |
 | --- | --- |
-| RTK-008 | `createSlice` requires a non-empty `name` (throws when falsy). |
-| RTK-009 | `createSlice` `initialState` must not be left `undefined` (dev-mode console error). |
+| RTK-009 | `createSlice` `initialState` must not be left `undefined`: in a reducer map the store cannot be created; as the root reducer the slice runs with undefined state. |
 | RTK-010 | `createSlice` `reducers` is required in the v2 types; omitting it yields an empty case-reducer map. |
 | RTK-011 | `createAsyncThunk`'s first argument is a non-empty `typePrefix` string (type contract, not validated at runtime). |
-| RTK-012 | `createAsyncThunk`'s second argument must be the `payloadCreator` function (type contract; only fails when dispatched). |
-| RTK-013 | `createApi` requires both `baseQuery` and `endpoints`; a missing `endpoints` throws while the API is created. |
+| RTK-012 | `createAsyncThunk`'s second argument must be the `payloadCreator` function (type contract; without it every dispatch ends in a rejected action). |
 | RTK-014 | `configureStore` options accept only `reducer`, `middleware`, `devTools`, `duplicateMiddlewareCheck`, `preloadedState`, `enhancers`. |
 | RTK-015 | `configureStore` `devTools` must be a boolean or a DevTools options object. |
+| RTK-016 | An endpoint with a `query` needs the `baseQuery` of its API; only `queryFn` endpoints work without it. |
 
-Each blocking rule is backed by an upstream removal or by a runtime throw with a paired upstream rejection test. Rules whose throw has no upstream test stay advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
+Each blocking rule was reproduced with the 2.16.0 package. RTK-002, RTK-003 and RTK-004 fail in development, in tests and when `NODE_ENV` is not set; a production build skips these three checks. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
 
 ## Best practices (36 entries, 7 topics)
 

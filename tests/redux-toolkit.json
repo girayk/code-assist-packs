@@ -1,0 +1,439 @@
+[
+  {
+    "rule": "RTK-001",
+    "blocks": true,
+    "name": "missing reducer",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "const logger = () => (next) => (action) => {",
+        "  console.log(action.type)",
+        "  return next(action)",
+        "}",
+        "",
+        "export const store = configureStore({",
+        "  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-001",
+    "blocks": false,
+    "name": "slice reducer map",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore, createSlice } from '@reduxjs/toolkit'",
+        "",
+        "const todosSlice = createSlice({ name: 'todos', initialState: [], reducers: {} })",
+        "",
+        "export const store = configureStore({ reducer: { todos: todosSlice.reducer } })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-001",
+    "blocks": false,
+    "name": "empty reducer map",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "export const store = configureStore({ reducer: {} })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-002",
+    "blocks": true,
+    "name": "middleware array",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "const logger = () => (next) => (action) => {",
+        "  console.log(action.type)",
+        "  return next(action)",
+        "}",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  middleware: [logger],",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-002",
+    "blocks": false,
+    "name": "middleware callback",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "const logger = () => (next) => (action) => {",
+        "  console.log(action.type)",
+        "  return next(action)",
+        "}",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-002",
+    "blocks": false,
+    "name": "middleware null uses the defaults",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  middleware: null,",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-003",
+    "blocks": true,
+    "name": "enhancer array",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "const offline = (createStore) => (reducer, state) => createStore(reducer, state)",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  enhancers: [offline],",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-003",
+    "blocks": false,
+    "name": "enhancer callback",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "const offline = (createStore) => (reducer, state) => createStore(reducer, state)",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(offline),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-003",
+    "blocks": false,
+    "name": "enhancers null uses the defaults",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  enhancers: null,",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-004",
+    "blocks": true,
+    "name": "extraReducers object map",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore, createAction, createSlice } from '@reduxjs/toolkit'",
+        "",
+        "const todoAdded = createAction('todos/added')",
+        "",
+        "const todosSlice = createSlice({",
+        "  name: 'todos',",
+        "  initialState: [],",
+        "  reducers: {},",
+        "  extraReducers: {",
+        "    [todoAdded.type]: (state, action) => {",
+        "      state.push(action.payload)",
+        "    },",
+        "  },",
+        "})",
+        "",
+        "export const store = configureStore({ reducer: { todos: todosSlice.reducer } })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-004",
+    "blocks": false,
+    "name": "extraReducers builder callback",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore, createAction, createSlice } from '@reduxjs/toolkit'",
+        "",
+        "const todoAdded = createAction('todos/added')",
+        "",
+        "const todosSlice = createSlice({",
+        "  name: 'todos',",
+        "  initialState: [],",
+        "  reducers: {},",
+        "  extraReducers: (builder) => {",
+        "    builder.addCase(todoAdded, (state, action) => {",
+        "      state.push(action.payload)",
+        "    })",
+        "  },",
+        "})",
+        "",
+        "export const store = configureStore({ reducer: { todos: todosSlice.reducer } })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-004",
+    "blocks": false,
+    "name": "extraReducers false is ignored",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore, createSlice } from '@reduxjs/toolkit'",
+        "",
+        "const todosSlice = createSlice({",
+        "  name: 'todos',",
+        "  initialState: [],",
+        "  reducers: {},",
+        "  extraReducers: false,",
+        "})",
+        "",
+        "export const store = configureStore({ reducer: { todos: todosSlice.reducer } })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-005",
+    "blocks": true,
+    "name": "createReducer object map",
+    "files": {
+      "src/store.ts": [
+        "import { createReducer } from '@reduxjs/toolkit'",
+        "",
+        "export const todosReducer = createReducer([], {",
+        "  ADD_TODO: (state, action) => {",
+        "    state.push(action.payload)",
+        "  },",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-005",
+    "blocks": false,
+    "name": "createReducer builder callback",
+    "files": {
+      "src/store.ts": [
+        "import { createReducer } from '@reduxjs/toolkit'",
+        "",
+        "export const todosReducer = createReducer([], (builder) => {",
+        "  builder.addCase('ADD_TODO', (state, action) => {",
+        "    state.push(action.payload)",
+        "  })",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-006",
+    "blocks": true,
+    "name": "getDefaultMiddleware import",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore, getDefaultMiddleware } from '@reduxjs/toolkit'",
+        "",
+        "const logger = () => (next) => (action) => {",
+        "  console.log(action.type)",
+        "  return next(action)",
+        "}",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  middleware: () => [...getDefaultMiddleware(), logger],",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-006",
+    "blocks": false,
+    "name": "getDefaultMiddleware callback argument",
+    "files": {
+      "src/store.ts": [
+        "import { configureStore } from '@reduxjs/toolkit'",
+        "",
+        "export const store = configureStore({",
+        "  reducer: (state = { count: 0 }) => state,",
+        "  middleware: (getDefaultMiddleware) => getDefaultMiddleware({ serializableCheck: false }),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-007",
+    "blocks": true,
+    "name": "getType import",
+    "files": {
+      "src/store.ts": [
+        "import { createAction, getType } from '@reduxjs/toolkit'",
+        "",
+        "const todoAdded = createAction('todos/added')",
+        "",
+        "export const todoAddedType = getType(todoAdded)"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-007",
+    "blocks": false,
+    "name": "action creator type",
+    "files": {
+      "src/store.ts": [
+        "import { createAction } from '@reduxjs/toolkit'",
+        "",
+        "const todoAdded = createAction('todos/added')",
+        "",
+        "export const todoAddedType = todoAdded.type"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-007",
+    "blocks": false,
+    "name": "own getType helper",
+    "files": {
+      "src/store.ts": [
+        "import { createAction } from '@reduxjs/toolkit'",
+        "",
+        "const getType = (actionCreator) => actionCreator.type",
+        "",
+        "export const todoAddedType = getType(createAction('todos/added'))"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-008",
+    "blocks": true,
+    "name": "slice without a name",
+    "files": {
+      "src/store.ts": [
+        "import { createSlice } from '@reduxjs/toolkit'",
+        "",
+        "export const todosSlice = createSlice({",
+        "  initialState: [],",
+        "  reducers: {",
+        "    todoAdded(state, action) {",
+        "      state.push(action.payload)",
+        "    },",
+        "  },",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-008",
+    "blocks": false,
+    "name": "slice with a name",
+    "files": {
+      "src/store.ts": [
+        "import { createSlice } from '@reduxjs/toolkit'",
+        "",
+        "export const todosSlice = createSlice({",
+        "  name: 'todos',",
+        "  initialState: [],",
+        "  reducers: {",
+        "    todoAdded(state, action) {",
+        "      state.push(action.payload)",
+        "    },",
+        "  },",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-008",
+    "blocks": false,
+    "name": "slice name from a parameter",
+    "files": {
+      "src/store.ts": [
+        "import { createSlice } from '@reduxjs/toolkit'",
+        "",
+        "export const createListSlice = (name) => createSlice({ name, initialState: [], reducers: {} })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-013",
+    "blocks": true,
+    "name": "api without endpoints",
+    "files": {
+      "src/store.ts": [
+        "import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'",
+        "",
+        "export const api = createApi({",
+        "  reducerPath: 'api',",
+        "  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-013",
+    "blocks": true,
+    "name": "core api without endpoints",
+    "files": {
+      "src/store.ts": [
+        "import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query'",
+        "",
+        "export const api = createApi({ baseQuery: fetchBaseQuery({ baseUrl: '/api' }), tagTypes: ['Todo'] })"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-013",
+    "blocks": false,
+    "name": "api with injected endpoints",
+    "files": {
+      "src/store.ts": [
+        "import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'",
+        "",
+        "export const api = createApi({",
+        "  reducerPath: 'api',",
+        "  baseQuery: fetchBaseQuery({ baseUrl: '/api' }),",
+        "  endpoints: () => ({}),",
+        "})"
+      ]
+    }
+  },
+  {
+    "rule": "RTK-013",
+    "blocks": false,
+    "name": "api with a queryFn endpoint and no baseQuery",
+    "files": {
+      "src/store.ts": [
+        "import { createApi } from '@reduxjs/toolkit/query/react'",
+        "",
+        "export const api = createApi({",
+        "  endpoints: (build) => ({",
+        "    getNow: build.query({ queryFn: () => ({ data: 1 }) }),",
+        "  }),",
+        "})"
+      ]
+    }
+  }
+]

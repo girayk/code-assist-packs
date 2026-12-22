@@ -68,13 +68,23 @@
           "fields": [
             "middleware"
           ],
-          "expect": "function",
+          "expect": "anyOf",
+          "anyOf": [
+            "function",
+            "oneOf"
+          ],
+          "values": [
+            false,
+            0,
+            ""
+          ],
           "allowMissing": true,
+          "allowNull": true,
           "rule": {
             "id": "RTK-002",
             "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/configureStore.ts#L153-L159",
             "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/configureStore.test.ts#L100-L107",
-            "requirement": "The `middleware` option must be a callback `(getDefaultMiddleware) => middlewareArray`; the array form was removed in RTK 2.0 and passing one throws \"`middleware` field must be a callback\".",
+            "requirement": "The `middleware` option must be a callback `(getDefaultMiddleware) => middlewareArray`; the array form was removed in RTK 2.0. An array or another truthy value throws \"`middleware` field must be a callback\". Only a production build skips this check, and it then ignores the array, so the middleware never runs.",
             "fix": "Rewrite as middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(myMiddleware) so the default dev checks and thunk stay installed."
           }
         }
@@ -93,13 +103,23 @@
           "fields": [
             "enhancers"
           ],
-          "expect": "function",
+          "expect": "anyOf",
+          "anyOf": [
+            "function",
+            "oneOf"
+          ],
+          "values": [
+            false,
+            0,
+            ""
+          ],
           "allowMissing": true,
+          "allowNull": true,
           "rule": {
             "id": "RTK-003",
             "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/configureStore.ts#L211-L217",
             "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/configureStore.test.ts#L319-L330",
-            "requirement": "The `enhancers` option must be a callback `(getDefaultEnhancers) => enhancerArray`; passing an array throws \"`enhancers` field must be a callback\" and a callback that returns a non-array throws \"`enhancers` callback must return an array\".",
+            "requirement": "The `enhancers` option must be a callback `(getDefaultEnhancers) => enhancerArray`. An array or another truthy value throws \"`enhancers` field must be a callback\"; only a production build skips this check and then ignores the array. A callback that returns a non-array throws \"`enhancers` callback must return an array\".",
             "fix": "Rewrite as enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(myEnhancer); the default enhancers already include the middleware enhancer."
           }
         }
@@ -112,23 +132,29 @@
       "names": [
         "createSlice"
       ],
-      "argumentContract": {
-        "argument": 0,
-        "test": {
-          "kind": "function",
-          "path": [
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
             "extraReducers"
           ],
-          "allowMissing": true
-        },
-        "rule": {
-          "id": "RTK-004",
-          "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createSlice.ts#L676-L681",
-          "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/createSlice.test.ts#L462-L497",
-          "requirement": "The legacy object notation for createSlice's `extraReducers` was removed in RTK 2.0; a plain object (for example { [addTodo.type]: handler } or { todos: (state) => {} }) throws \"The object notation for `createSlice.extraReducers` has been removed\" the first time the reducer is built.",
-          "fix": "Use the builder callback: extraReducers: (builder) => { builder.addCase(actionCreatorOrType, handler); builder.addMatcher(matcher, handler); builder.addDefaultCase(handler) }."
+          "expect": "anyOf",
+          "anyOf": [
+            "function",
+            "boolean",
+            "number",
+            "string"
+          ],
+          "allowMissing": true,
+          "rule": {
+            "id": "RTK-004",
+            "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createSlice.ts#L676-L681",
+            "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/createSlice.test.ts#L462-L497",
+            "requirement": "The object notation for createSlice's `extraReducers` was removed in RTK 2.0; an object such as { [addTodo.type]: handler } throws \"The object notation for `createSlice.extraReducers` has been removed\" the first time the reducer runs, which is when the store is created. Only a production build skips this check.",
+            "fix": "Use the builder callback: extraReducers: (builder) => { builder.addCase(actionCreatorOrType, handler); builder.addMatcher(matcher, handler); builder.addDefaultCase(handler) }."
+          }
         }
-      }
+      ]
     },
     {
       "feature": "createReducerBuilderCallback",
@@ -147,7 +173,7 @@
           "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createReducer.ts#L140-L146",
           "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/createReducer.test.ts#L78-L95",
           "requirement": "createReducer()'s second argument must be a builder callback; the legacy action-type lookup table `{ \"ADD_TODO\": (state, action) => {} }` was removed in RTK 2.0 and passing an object throws \"The object notation for `createReducer` has been removed\".",
-          "fix": "Use createReducer(initialState, (builder) => { builder.addCase(actionCreatorOrType, handler) }); run npx @reduxjs/rtk-codemods createReducerBuilder ./src to migrate object maps."
+          "fix": "Use createReducer(initialState, (builder) => { builder.addCase(actionCreatorOrType, handler) }). `npx @reduxjs/rtk-codemods createReducerBuilder ./src` migrates object maps, but it turns a plain key { ADD: handler } into addCase(ADD, handler): put the quotes back."
         }
       }
     },
@@ -160,8 +186,8 @@
       ],
       "prohibit": {
         "id": "RTK-006",
-        "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
-        "requirement": "The standalone `getDefaultMiddleware` export was removed in RTK 2.0 (index.ts no longer exports it), so importing and calling it throws a TypeError because the identifier resolves to undefined.",
+        "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/index.ts#L5-L220",
+        "requirement": "The standalone `getDefaultMiddleware` export was removed in RTK 2.0. An ES module import fails with \"does not provide an export named 'getDefaultMiddleware'\" (bundlers report a missing export); with require() the name is undefined and the call throws a TypeError.",
         "fix": "Use the first argument of the configureStore `middleware` callback: middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(myMiddleware)."
       }
     },
@@ -174,8 +200,8 @@
       ],
       "prohibit": {
         "id": "RTK-007",
-        "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
-        "requirement": "The `getType` export was removed in RTK 2.0 (index.ts no longer exports it); calling it throws a TypeError because the identifier resolves to undefined.",
+        "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/index.ts#L5-L220",
+        "requirement": "The `getType` export was removed in RTK 2.0. An ES module import fails with \"does not provide an export named 'getType'\" (bundlers report a missing export); with require() the name is undefined and the call throws a TypeError.",
         "fix": "Read the static `actionCreator.type` property (or `actionCreator.toString()`) instead of calling getType(actionCreator)."
       }
     },
@@ -192,13 +218,18 @@
           "fields": [
             "name"
           ],
-          "expect": "nonEmptyString",
+          "expect": "notEquals",
+          "values": [
+            "",
+            0,
+            false
+          ],
           "rule": {
             "id": "RTK-008",
-            "advisory": true,
             "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createSlice.ts#L584-L587",
             "requirement": "createSlice() throws \"`name` is a required option for createSlice\" when `name` is missing or falsy; the name also prefixes every generated action type (`name/reducerName`) and is the default reducerPath.",
-            "fix": "Pass a non-empty name, for example name: 'todos'."
+            "fix": "Pass a non-empty name, for example name: 'todos'.",
+            "test": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/tests/createSlice.test.ts#L26-L56"
           }
         }
       ]
@@ -216,13 +247,17 @@
           "fields": [
             "initialState"
           ],
-          "expect": "present",
+          "expect": "notEquals",
+          "values": [
+            "undefined"
+          ],
+          "allowNull": true,
           "rule": {
             "id": "RTK-009",
             "advisory": true,
             "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createSlice.ts#L589-L598",
-            "requirement": "`initialState` must not be left undefined: in development createSlice logs \"You must provide an `initialState` value that is not `undefined`. You may have misspelled `initialState`\" and the first reducer call then receives undefined state.",
-            "fix": "Provide initialState (a value or a lazy `() => state` initializer) instead of omitting it."
+            "requirement": "`initialState` must not be undefined. In a reducer map the store cannot be created: 'The slice reducer for key \"todos\" returned undefined during initialization'. As the root reducer the slice runs with undefined state, and only NODE_ENV=development logs \"You must provide an `initialState` value that is not `undefined`\".",
+            "fix": "Provide initialState: a value, null for \"nothing yet\", or a lazy `() => state` initializer."
           }
         }
       ]
@@ -266,7 +301,7 @@
         "rule": {
           "id": "RTK-011",
           "advisory": true,
-          "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createAsyncThunk.ts#L533-L546",
+          "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createAsyncThunk.ts#L533-L591",
           "requirement": "createAsyncThunk(typePrefix, payloadCreator, options?) requires a non-empty string typePrefix as its first argument; it is concatenated into `/pending`, `/fulfilled` and `/rejected` action types and RTK does not validate it at runtime.",
           "fix": "Pass a non-empty type prefix such as 'todos/fetchById' as the first argument."
         }
@@ -287,8 +322,8 @@
         "rule": {
           "id": "RTK-012",
           "advisory": true,
-          "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createAsyncThunk.ts#L533-L546",
-          "requirement": "createAsyncThunk(typePrefix, payloadCreator, options?) requires a payloadCreator function as its second argument; RTK does not validate it at creation time, so a missing creator only throws when the thunk is dispatched.",
+          "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/createAsyncThunk.ts#L693-L728",
+          "requirement": "createAsyncThunk(typePrefix, payloadCreator, options?) requires a payloadCreator function as its second argument. RTK does not validate it: without one, every dispatch of the thunk ends in a rejected action with the error \"payloadCreator is not a function\".",
           "fix": "Pass the payload creator as the second argument: createAsyncThunk('todos/fetchById', async (id: string, thunkAPI) => { ... })."
         }
       }
@@ -307,16 +342,28 @@
         {
           "argument": 0,
           "fields": [
-            "baseQuery",
             "endpoints"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "RTK-013",
+            "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/query/createApi.ts#L460-L527",
+            "requirement": "createApi(options) requires an `endpoints` callback: createApi passes options.endpoints straight to injectEndpoints, which calls it, so a missing or non-function value throws \"inject.endpoints is not a function\" while the api is created.",
+            "fix": "Pass endpoints: (build) => ({ getTodos: build.query({ query: () => 'todos' }) }), or endpoints: () => ({}) when all endpoints are injected later."
+          }
+        },
+        {
+          "argument": 0,
+          "fields": [
+            "baseQuery"
           ],
           "expect": "present",
           "rule": {
-            "id": "RTK-013",
-            "advisory": true,
-            "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/query/createApi.ts#L527-L527",
-            "requirement": "createApi(options) requires both `baseQuery` and `endpoints`; baseCreateApi forwards options.endpoints straight to api.injectEndpoints, so a missing endpoints callback throws a TypeError while the api is being created, and a missing baseQuery breaks every endpoint call.",
-            "fix": "Pass baseQuery (for example fetchBaseQuery({ baseUrl: '/' })) and endpoints: (build) => ({ myQuery: build.query(...) })."
+            "id": "RTK-016",
+            "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/query/core/buildThunks.ts#L728-L738",
+            "requirement": "An endpoint with a `query` function calls the `baseQuery` of the api; without it every such request ends with the error \"baseQuery is not a function\". Only endpoints with a `queryFn` work without it.",
+            "fix": "Pass baseQuery: fetchBaseQuery({ baseUrl: '/api' }), or fakeBaseQuery() when every endpoint uses queryFn.",
+            "advisory": true
           }
         }
       ]
@@ -373,7 +420,7 @@
             "id": "RTK-015",
             "advisory": true,
             "source": "https://github.com/reduxjs/redux-toolkit/blob/78e9a12f1176e2eace65731f76f9ef7168e881cb/packages/toolkit/src/configureStore.ts#L62-L67",
-            "requirement": "devTools defaults to true and accepts a boolean or a DevToolsEnhancerOptions object; the value is spread into composeWithDevTools, so a string, number or array is truthy but contributes no valid options.",
+            "requirement": "devTools defaults to true and accepts a boolean or a DevToolsEnhancerOptions object. Only an object is spread into composeWithDevTools; a non-empty string or a number only switches the DevTools on with default options, and an array contributes no valid options.",
             "fix": "Pass devTools: true/false or an options object such as { name: 'My App', trace: true, maxAge: 50 }."
           }
         }
@@ -388,20 +435,21 @@
       "appliesTo": "Redux Toolkit 2.16.0 applications",
       "severity": "must",
       "when": "Setting up a new Redux store or refactoring code that still calls createStore directly",
-      "guidance": "configureStore is the supported store factory: it derives the root reducer, installs redux-thunk, adds the dev-mode immutable-state and serializability checks, enables the autoBatch enhancer and wires the Redux DevTools Extension in development. Call it once per runtime (one store per browser tab, one per server request) and export the store together with `ReturnType<typeof store.getState>` and `typeof store.dispatch`. Do not call Redux's createStore directly and do not rebuild the store inside a component render: a second store instance disconnects slices and RTK Query caches.",
+      "guidance": "configureStore is the supported store factory: it derives the root reducer, installs redux-thunk, adds the dev-mode immutable-state and serializability checks, enables the autoBatch enhancer and connects the Redux DevTools Extension (on by default in production too, so set `devTools` yourself). Call it once per runtime: at module scope in a browser app, and in a `makeStore()` function per request on a server, where a module-level store would show one user's state to the next. Export the store together with `ReturnType<typeof store.getState>` and `typeof store.dispatch`. Do not call Redux's createStore directly and do not rebuild the store inside a component render: a second store instance disconnects slices and RTK Query caches.",
       "avoid": "Instantiating createStore() by hand or creating the store inside a React component",
       "prefer": "One module that calls configureStore({ reducer }) and exports store, RootState and AppDispatch",
       "checklist": [
-        "Call configureStore exactly once at module scope",
+        "Create one store: at module scope in the browser, per request with `makeStore()` on a server",
         "Pass the root reducer either as a function or as an object map of slice reducers",
         "Export the store plus inferred RootState and AppDispatch types from the same module",
-        "Never rebuild the store during render or inside a request handler that is reused"
+        "Never rebuild the store during render, and never share one store between server requests"
       ],
       "example": "import { configureStore } from '@reduxjs/toolkit'\nimport todosReducer from './features/todos/todosSlice'\n\nexport const store = configureStore({\n  reducer: { todos: todosReducer },\n  devTools: process.env.NODE_ENV !== 'production',\n})\n\nexport type RootState = ReturnType<typeof store.getState>\nexport type AppDispatch = typeof store.dispatch",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/configureStore",
       "sources": [
-        "https://redux.js.org/usage/configuring-your-store"
+        "https://redux.js.org/usage/configuring-your-store",
+        "https://redux.js.org/usage/nextjs"
       ]
     },
     {
@@ -411,7 +459,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 configureStore",
       "severity": "must",
       "when": "Installing custom middleware or adding an RTK Query/listener middleware to the store",
-      "guidance": "`middleware` must be a callback that receives `getDefaultMiddleware` and returns an array. The pre-2.0 array form was removed and now throws `middleware` field must be a callback, because a raw array silently dropped thunk and the dev-mode state checks. Call `getDefaultMiddleware()` first and use the Tuple methods `.concat(...)`/`.prepend(...)` so the middleware types are preserved; spread (`[...getDefaultMiddleware()]`) loses those types. When you supply `middleware` and `enhancers` together, declare `middleware` first so TypeScript inference of the dispatch extensions still works.",
+      "guidance": "`middleware` must be a callback that receives `getDefaultMiddleware` and returns an array. The pre-2.0 array form was removed and now throws \"`middleware` field must be a callback\" (a production build ignores the array instead), because a raw array silently dropped thunk and the dev-mode state checks. Call `getDefaultMiddleware()` first and use the Tuple methods `.concat(...)`/`.prepend(...)` so the middleware types are preserved; spread (`[...getDefaultMiddleware()]`) loses those types. When you supply `middleware` and `enhancers` together, declare `middleware` first so TypeScript inference of the dispatch extensions still works.",
       "avoid": "middleware: [myMiddleware] or [...getDefaultMiddleware(), myMiddleware]",
       "prefer": "middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(myMiddleware)",
       "checklist": [
@@ -432,9 +480,9 @@
       "topic": "core",
       "title": "Customize enhancers through getDefaultEnhancers so the middleware enhancer is kept",
       "appliesTo": "Redux Toolkit 2.16.0 configureStore",
-      "severity": "should",
+      "severity": "must",
       "when": "Adding a store enhancer such as autoBatch or an offline/persistence enhancer",
-      "guidance": "`enhancers` is a callback that receives `getDefaultEnhancers`. The defaults already contain the middleware enhancer built from your middleware configuration and the autoBatchEnhancer. Returning a bare array such as `[myEnhancer]` discards the middleware enhancer: configureStore logs a console error when middleware was configured but the middleware enhancer is missing from the result. Use `getDefaultEnhancers().concat(myEnhancer)`, and tune auto batching via `getDefaultEnhancers({ autoBatch: { type: 'tick' } })` rather than inventing a custom batcher.",
+      "guidance": "`enhancers` is a callback that receives `getDefaultEnhancers`. The defaults already contain the middleware enhancer built from your middleware configuration and the autoBatchEnhancer. Returning a bare array such as `[myEnhancer]` discards the middleware enhancer, so no middleware runs at all: dispatching a thunk throws \"Actions must be plain objects\" and RTK Query stops working. The only hint is a console error outside production builds. Use `getDefaultEnhancers().concat(myEnhancer)`, and tune auto batching via `getDefaultEnhancers({ autoBatch: { type: 'tick' } })` rather than inventing a custom batcher.",
       "avoid": "enhancers: (getDefaultEnhancers) => [myEnhancer]",
       "prefer": "enhancers: (getDefaultEnhancers) => getDefaultEnhancers({ autoBatch: { type: 'tick' } }).concat(myEnhancer)",
       "checklist": [
@@ -443,7 +491,7 @@
         "Use the autoBatch option instead of a hand-written batching enhancer",
         "Prefer the middleware option when you only need to add middleware"
       ],
-      "example": "import { configureStore } from '@reduxjs/toolkit'\nimport { offline } from './offline'\n\nexport const store = configureStore({\n  reducer: rootReducer,\n  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),\n  enhancers: (getDefaultEnhancers) =>\n    getDefaultEnhancers({ autoBatch: { type: 'tick' } }).concat(offline),\n})",
+      "example": "import { configureStore } from '@reduxjs/toolkit'\nimport { logger } from './logger'\nimport { offline } from './offline'\nimport { rootReducer } from './rootReducer'\n\nexport const store = configureStore({\n  reducer: rootReducer,\n  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger),\n  enhancers: (getDefaultEnhancers) =>\n    getDefaultEnhancers({ autoBatch: { type: 'tick' } }).concat(offline),\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/getDefaultEnhancers",
       "sources": [
@@ -458,16 +506,16 @@
       "appliesTo": "Redux Toolkit 2.16.0 with RTK Query or createListenerMiddleware",
       "severity": "must",
       "when": "Adding an RTK Query service or a listener middleware instance to an existing store",
-      "guidance": "An RTK Query service contributes two things to the store: `api.reducer` mounted under `api.reducerPath` in the reducer map, and `api.middleware` appended in the `middleware` callback. Both are required - without the reducer there is no cache state, without the middleware cache entries are never tracked or invalidated. Listener middleware is likewise a middleware (`listenerMiddleware.middleware`), while its started/unsubscribed actions are handled by the listener itself. Do not try to combine an API reducer with `combineReducers` outside `configureStore`, and give every API a distinct `reducerPath`.",
+      "guidance": "An RTK Query service contributes two things to the store: `api.reducer` mounted under `api.reducerPath` in the reducer map, and `api.middleware` appended in the `middleware` callback. Both are required: without the reducer results are never stored; without the middleware starting a query throws \"Middleware for RTK-Query API at reducerPath ... has not been added to the store\", and a production build, which skips that check, never refetches invalidated data. `listenerMiddleware.middleware` goes into the same callback, first and with `.prepend(...)`, because its `addListener` action carries a function that the serializability check would report. The API reducer may sit in `combineReducers` or `combineSlices` as long as its key is `api.reducerPath`. Give every API a distinct `reducerPath`.",
       "avoid": "Registering only api.middleware, or storing API slices inside a feature slice's extraReducers",
       "prefer": "reducer: { [api.reducerPath]: api.reducer } plus middleware: (gDM) => gDM().concat(api.middleware)",
       "checklist": [
         "Add [api.reducerPath]: api.reducer to the reducer map",
         "Append api.middleware in the middleware callback",
         "Use a unique reducerPath when the app has several createApi services",
-        "Add listenerMiddleware.middleware there too instead of a custom middleware wrapper"
+        "Add listenerMiddleware.middleware there too, with .prepend()"
       ],
-      "example": "import { configureStore } from '@reduxjs/toolkit'\nimport { api } from './services/api'\nimport { listenerMiddleware } from './listenerMiddleware'\n\nexport const store = configureStore({\n  reducer: {\n    [api.reducerPath]: api.reducer,\n  },\n  middleware: (getDefaultMiddleware) =>\n    getDefaultMiddleware().concat(api.middleware, listenerMiddleware.middleware),\n})",
+      "example": "import { configureStore } from '@reduxjs/toolkit'\nimport { api } from './services/api'\nimport { listenerMiddleware } from './listenerMiddleware'\n\nexport const store = configureStore({\n  reducer: {\n    [api.reducerPath]: api.reducer,\n  },\n  middleware: (getDefaultMiddleware) =>\n    getDefaultMiddleware()\n      .prepend(listenerMiddleware.middleware)\n      .concat(api.middleware),\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/rtk-query/api/created-api/redux-integration",
       "sources": [
@@ -482,7 +530,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 with the default dev-mode middleware",
       "severity": "must",
       "when": "Designing state shape or dispatching actions that carry Dates, Maps, class instances or Symbols",
-      "guidance": "The default middleware includes `createImmutableStateInvariantMiddleware` and `createSerializableStateInvariantMiddleware`, which warn in development when state or an action contains non-serializable values (Date, Map/Set, class instances, functions) or when state was mutated outside a reducer. Redux 5 also enforces that `action.type` is a string: dispatching an action whose type is a Symbol or number throws. Store plain JSON-compatible data (use ISO strings for timestamps, plain objects for maps) and put the logic that operates on rich objects in middleware, listeners or thunks instead of putting the objects in state.",
+      "guidance": "Outside production builds the default middleware includes `createSerializableStateInvariantMiddleware`, which logs an error when state or an action contains a non-serializable value (Date, Map/Set, class instance, function), and `createImmutableStateInvariantMiddleware`, which throws when state was mutated outside a reducer. State from a slice is frozen in every build, so such a mutation usually throws a TypeError at once. Redux 5 also enforces that `action.type` is a string: dispatching an action whose type is a Symbol or number throws. Store plain JSON-compatible data (use ISO strings for timestamps, plain objects for maps) and put the logic that operates on rich objects in middleware, listeners or thunks instead of putting the objects in state.",
       "avoid": "Storing Date, Map, Set, File or class instances in state, or using Symbol action types",
       "prefer": "Serializable JSON fields in state; keep rich objects local to thunks/middleware and store their ids or ISO strings",
       "checklist": [
@@ -504,7 +552,7 @@
       "topic": "store-and-typescript",
       "title": "Derive RootState and AppDispatch from the store instance instead of declaring them by hand",
       "appliesTo": "TypeScript projects using Redux Toolkit 2.16.0",
-      "severity": "must",
+      "severity": "should",
       "when": "Bootstrapping a typed store or adding a new slice to the reducer map",
       "guidance": "Let TypeScript infer the store shape: `export type RootState = ReturnType<typeof store.getState>` and `export type AppDispatch = typeof store.dispatch`. Hand-written state interfaces drift as soon as a slice is added, and a hand-written dispatch type loses the thunk and middleware extensions. Because `store.dispatch` is typed from the middleware tuple, the AppDispatch type automatically dispatches async thunks once the default (or Tuple-typed) middleware is used. Keep both types in the store module so slices and components import them from a single place.",
       "avoid": "Manually writing `interface RootState { todos: TodoState }` or typing dispatch as Redux's plain Dispatch",
@@ -515,7 +563,7 @@
         "Import RootState/AppDispatch everywhere instead of re-deriving them",
         "Re-check the inferred types after adding a slice or middleware"
       ],
-      "example": "export const store = configureStore({ reducer: { todos: todosReducer, counter: counterReducer } })\n\nexport type RootState = ReturnType<typeof store.getState>\nexport type AppDispatch = typeof store.dispatch\nexport type AppThunk<ReturnType = void> = ThunkAction<\n  ReturnType,\n  RootState,\n  unknown,\n  UnknownAction\n>",
+      "example": "import { configureStore, type ThunkAction, type UnknownAction } from '@reduxjs/toolkit'\n\nexport const store = configureStore({ reducer: { todos: todosReducer, counter: counterReducer } })\n\nexport type RootState = ReturnType<typeof store.getState>\nexport type AppDispatch = typeof store.dispatch\nexport type AppThunk<ReturnType = void> = ThunkAction<\n  ReturnType,\n  RootState,\n  unknown,\n  UnknownAction\n>",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/usage-with-typescript",
       "sources": [
@@ -549,7 +597,7 @@
       "appliesTo": "TypeScript projects using Redux Toolkit 2.16.0",
       "severity": "should",
       "when": "Writing a thunk by hand instead of using createAsyncThunk",
-      "guidance": "A classic thunk is `(dispatch, getState) => ...`. Type it with `ThunkAction<ReturnType, RootState, ExtraThunkArg, BasicAction>`; in RTK 2 / Redux 5 use `UnknownAction` as the action generic because `AnyAction` is deprecated and treats every field as any. The extra argument generic (`unknown` unless you use `withExtraArgument`) must match what `configureStore` installs. Declaring one `AppThunk` alias keeps thunk signatures readable and makes `getState()` return the typed RootState inside the thunk.",
+      "guidance": "A classic thunk is `(dispatch, getState) => ...`. Type it with `ThunkAction<ReturnType, RootState, ExtraThunkArg, BasicAction>`; in RTK 2 / Redux 5 use `UnknownAction` as the action generic because `AnyAction` is deprecated and treats every field as any. The extra argument generic (`unknown` unless you pass one with `getDefaultMiddleware({ thunk: { extraArgument } })`) must match the store setup. Declaring one `AppThunk` alias keeps thunk signatures readable and makes `getState()` return the typed RootState inside the thunk.",
       "avoid": "Typing a thunk as (dispatch: any, getState: any) => void or using the deprecated AnyAction generic",
       "prefer": "type AppThunk<R = void> = ThunkAction<R, RootState, unknown, UnknownAction>",
       "checklist": [
@@ -572,16 +620,16 @@
       "appliesTo": "TypeScript projects using createAsyncThunk in Redux Toolkit 2.16.0",
       "severity": "should",
       "when": "Several createAsyncThunk calls need the same state, dispatch and rejectValue types",
-      "guidance": "`createAsyncThunk.withTypes<{ State: RootState; Dispatch: AppDispatch; RejectValue: ApiError }>()` returns a version of createAsyncThunk with those generics bound, so each thunk only declares its return and argument types and `thunkAPI.getState()`, `thunkAPI.dispatch()` and `thunkAPI.rejectWithValue()` are typed automatically. Without it every call repeats the generics and it is easy to forget `RejectValue`, which silently widens `action.payload` on rejected actions.",
+      "guidance": "`createAsyncThunk.withTypes<{ state: RootState; dispatch: AppDispatch; rejectValue: ApiError }>()` returns a version of createAsyncThunk with those generics bound, so each thunk only declares its return and argument types and `thunkAPI.getState()`, `thunkAPI.dispatch()` and `thunkAPI.rejectWithValue()` are typed automatically. Without it every call repeats the generics and it is easy to forget `rejectValue`, which leaves `action.payload` of rejected actions `unknown`. The keys are lower case; `State` or `RejectValue` are not recognized.",
       "avoid": "Repeating createAsyncThunk<Returned, Arg, { state: RootState; dispatch: AppDispatch; rejectValue: ApiError }> in every slice",
       "prefer": "const createAppAsyncThunk = createAsyncThunk.withTypes<{ state: RootState; dispatch: AppDispatch; rejectValue: ApiError }>()",
       "checklist": [
         "Create one createAppAsyncThunk export in a shared module",
-        "Include State, Dispatch and RejectValue in the bound config",
+        "Include state, dispatch and rejectValue (lower case) in the bound config",
         "Use the bound version in every slice",
         "Check that rejected actions expose the typed payload in extraReducers"
       ],
-      "example": "import { createAsyncThunk } from '@reduxjs/toolkit'\nimport type { AppDispatch, RootState } from './store'\n\nexport interface ApiError { message: string; status?: number }\n\nexport const createAppAsyncThunk = createAsyncThunk.withTypes<{\n  state: RootState\n  dispatch: AppDispatch\n  rejectValue: ApiError\n}>()\n\nexport const fetchTodos = createAppAsyncThunk('todos/fetch', async () => {\n  const res = await fetch('/api/todos')\n  return (await res.json()) as Todo[]\n})",
+      "example": "import { createAsyncThunk } from '@reduxjs/toolkit'\nimport type { AppDispatch, RootState } from './store'\n\nexport interface ApiError { message: string; status?: number }\n\nexport const createAppAsyncThunk = createAsyncThunk.withTypes<{\n  state: RootState\n  dispatch: AppDispatch\n  rejectValue: ApiError\n}>()\n\nexport const fetchTodos = createAppAsyncThunk('todos/fetch', async (_: void, { rejectWithValue }) => {\n  const res = await fetch('/api/todos')\n  if (!res.ok) return rejectWithValue({ message: 'Could not load todos', status: res.status })\n  return (await res.json()) as Todo[]\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/createAsyncThunk",
       "sources": [
@@ -594,17 +642,17 @@
       "title": "Break circular types in exported slices by typing state and reducers explicitly",
       "appliesTo": "TypeScript projects using Redux Toolkit 2.16.0",
       "severity": "should",
-      "when": "TypeScript reports that a slice's type cannot be inferred or a selector references RootState from inside a slice",
-      "guidance": "A slice that imports RootState (for a selector or a cross-slice lookup) while the store imports the slice creates a circular type reference: TS then fails to resolve the slice's inferred type and often reports `implicitly has type any` or an excessively deep type. The documented fix is to declare the slice state interface and the case reducer types explicitly and pass them as generic arguments to createSlice, and to type the slice selectors against that state shape rather than the root state. The same pattern fixes circularity when a thunk inside the slice uses `createAppAsyncThunk` from a module that imports the slice.",
-      "avoid": "Importing RootState inside a slice module to annotate a selector",
-      "prefer": "interface TodosState { ... } passed as createSlice<TodosState, {}, 'todos'>({ ... }) with selectors typed against TodosState",
+      "when": "TypeScript reports a circular reference between a slice and the store (TS7022, TS2303, TS2456)",
+      "guidance": "Importing `RootState` into a slice with `import type` is fine; selectors and thunks that use it compile. A cycle appears when the type of the slice itself depends on `RootState`, for example a `prepare` callback with a `RootState` parameter or a `create.asyncThunk` whose inferred result reads `getState() as RootState`. Break it with explicit types: export the reducer through an annotated constant (`const reducer: Reducer<TodosState> = todosSlice.reducer`) and give such thunks an explicit return type (`Promise<number>`). The inline cast `todosSlice.reducer as Reducer<TodosState>` does not break these cycles with TypeScript 5.9. When a typed middleware causes the cycle, use `type RootState = ReturnType<typeof rootReducer>`.",
+      "avoid": "createSlice<TodosState, {}, 'todos'>(...) - createSlice expects 4-5 type arguments - or importing the store itself into a slice",
+      "prefer": "import type { RootState } plus const reducer: Reducer<TodosState> = todosSlice.reducer",
       "checklist": [
         "Declare the slice state interface in the slice file",
-        "Pass State, CaseReducers and Name generics to createSlice when inference cycles",
-        "Type selectors against the slice state, not RootState",
-        "Keep RootState imports out of slice modules"
+        "Import RootState with `import type` only",
+        "Export the reducer through a constant annotated as Reducer<State> when the types cycle",
+        "Give thunks that read RootState inside a slice an explicit return type"
       ],
-      "example": "interface TodosState { items: Todo[]; loading: boolean }\nconst initialState: TodosState = { items: [], loading: false }\n\nexport const todosSlice = createSlice<\n  TodosState,\n  { setLoading(state: TodosState, action: PayloadAction<boolean>): void },\n  'todos'\n>({\n  name: 'todos',\n  initialState,\n  reducers: {\n    setLoading(state, action) {\n      state.loading = action.payload\n    },\n  },\n})",
+      "example": "import { createSlice, type PayloadAction, type Reducer } from '@reduxjs/toolkit'\nimport type { RootState } from '../../app/store'\n\ninterface TodosState { items: Todo[]; loading: boolean }\nconst initialState: TodosState = { items: [], loading: false }\n\nexport const todosSlice = createSlice({\n  name: 'todos',\n  initialState,\n  reducers: {\n    setLoading(state, action: PayloadAction<boolean>) {\n      state.loading = action.payload\n    },\n  },\n})\n\nexport const selectTodos = (state: RootState) => state.todos.items\n\n// the annotation keeps RootState from depending on the type of this slice\nconst reducer: Reducer<TodosState> = todosSlice.reducer\nexport default reducer",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/usage-with-typescript",
       "sources": [
@@ -641,7 +689,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 createSlice/createReducer case reducers",
       "severity": "must",
       "when": "Writing a case reducer that updates nested objects or arrays",
-      "guidance": "createSlice and createReducer wrap the case reducer in Immer, so you may write `state.items.push(todo)` directly; the draft is turned into a new immutable state. Two rules make this safe: do not both mutate the draft and return a value (returning wins and the mutations are discarded, which hides bugs), and do not mutate nested state that you did not receive as the draft. Assign a whole new object/array when replacing a subtree (`state.items = []`), and return a fully new object when you cannot express the change as a mutation.",
+      "guidance": "createSlice and createReducer wrap the case reducer in Immer, so you may write `state.items.push(todo)` directly; the draft is turned into a new immutable state. Two rules make this safe: do not both mutate the draft and return a value (Immer throws \"An immer producer returned a new value *and* modified its draft\"; an arrow reducer such as `(state) => (state.count = 5)` does both), and do not mutate nested state that you did not receive as the draft. Assign a whole new object/array when replacing a subtree (`state.items = []`; reassigning `state` itself has no effect), and return a fully new object when you cannot express the change as a mutation.",
       "avoid": "Mutating the draft and also `return`ing a value from the same case reducer",
       "prefer": "Mutate the draft directly, or return a new state object without mutating anything",
       "checklist": [
@@ -687,7 +735,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 createSlice/createReducer",
       "severity": "must",
       "when": "A slice must handle actions defined elsewhere, such as a createAsyncThunk lifecycle or another slice's action",
-      "guidance": "The object notation for `extraReducers` (and for createReducer's action map) was removed in RTK 2.0 and throws when the reducer is built. Use the builder callback: `builder.addCase(actionCreatorOrType, handler)` for a single action, `builder.addMatcher(matcher, handler)` for groups such as `isRejected(a, b)`, and `builder.addDefaultCase` for the fallback. Match thunk lifecycles with the provided matchers (`isPending`, `isFulfilled`, `isRejected`, `isRejectedWithValue`) instead of hand-written type strings. `npx @reduxjs/rtk-codemods createSliceBuilder ./src` converts legacy object maps.",
+      "guidance": "The object notation for `extraReducers` (and for createReducer's action map) was removed in RTK 2.0: createReducer throws at once, createSlice throws when the reducer first runs (outside production builds). Use the builder callback: `builder.addCase(actionCreatorOrType, handler)` for a single action, `builder.addMatcher(matcher, handler)` for groups such as `isRejected(a, b)`, and `builder.addDefaultCase` for the fallback, called in this order. Match thunk lifecycles with the provided matchers (`isPending`, `isFulfilled`, `isRejected`, `isRejectedWithValue`) instead of hand-written type strings. `npx @reduxjs/rtk-codemods createSliceBuilder ./src` converts legacy object maps.",
       "avoid": "extraReducers: { [addTodo.type]: (state, action) => {} } or extraReducers: { todos: (state) => {} }",
       "prefer": "extraReducers: (builder) => { builder.addCase(fetchTodos.fulfilled, (state, action) => {}); builder.addMatcher(isRejected, (state) => {}) }",
       "checklist": [
@@ -712,16 +760,16 @@
       "appliesTo": "Redux Toolkit 2.16.0 code-split applications",
       "severity": "should",
       "when": "A route or feature is loaded on demand and its slice must be added at runtime",
-      "guidance": "RTK 2 ships `combineSlices`, a lazy reducer map: pass the statically known slices up front and expose `withLazyLoadedSlices` types for the ones that come later. A lazily created slice is attached with `slice.injectInto(combinedReducer)`, which returns a combined slice that adds the key; use those returned actions/selectors rather than the original slice object. Set `configureStore({ reducer: combinedReducer })` once. This keeps a single store while code-split chunks contribute reducers, without calling replaceReducer by hand.",
+      "guidance": "RTK 2 ships `combineSlices`, a lazy reducer map: pass the statically known slices up front and declare the later ones with `.withLazyLoadedSlices<LazyLoadedSlices>()`. A lazily created slice is attached with `slice.injectInto(combinedReducer)`, which returns an injected slice; use its selectors: they give the initial state until the next action adds the key, while those of the original slice throw. The actions are the same. Set `configureStore({ reducer: combinedReducer })` once. This keeps a single store while code-split chunks contribute reducers, without calling replaceReducer by hand.",
       "avoid": "Calling store.replaceReducer() with a hand-built combineReducers map in every lazy chunk",
       "prefer": "slice.injectInto(combinedReducer) and the returned combined slice",
       "checklist": [
         "Build the root reducer with combineSlices({ ...staticSlices })",
-        "Declare the lazy slice keys on the reducer type",
+        "Declare the lazy slices with .withLazyLoadedSlices<LazyLoadedSlices>()",
         "Attach lazy slices with slice.injectInto(combinedReducer)",
-        "Use the actions/selectors returned by injectInto"
+        "Use the selectors of the slice that injectInto returns"
       ],
-      "example": "import { combineSlices, configureStore } from '@reduxjs/toolkit'\nimport { todosSlice } from './features/todos/todosSlice'\n\nexport const rootReducer = combineSlices({ todos: todosSlice.reducer })\nexport type LazyLoadedSlices = { counter: CounterState }\n\nexport const store = configureStore({ reducer: rootReducer })\n\n// in a lazy route chunk\nconst injected = counterSlice.injectInto(rootReducer)\nstore.dispatch(injected.actions.incremented())",
+      "example": "import { combineSlices, configureStore } from '@reduxjs/toolkit'\nimport { todosSlice } from './features/todos/todosSlice'\n\nexport interface LazyLoadedSlices { counter: CounterState }\nexport const rootReducer = combineSlices({\n  todos: todosSlice.reducer,\n}).withLazyLoadedSlices<LazyLoadedSlices>()\n\nexport const store = configureStore({ reducer: rootReducer })\n\n// in a lazy route chunk\nconst injected = counterSlice.injectInto(rootReducer)\nstore.dispatch(injected.actions.incremented())",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/combineSlices",
       "sources": [
@@ -781,16 +829,16 @@
       "appliesTo": "Redux Toolkit 2.16.0 createAsyncThunk",
       "severity": "should",
       "when": "A button can be clicked repeatedly or a component can unmount while a request is in flight",
-      "guidance": "The `condition(arg, { getState, dispatch })` option short-circuits the thunk before the payloadCreator runs (return `false` to skip, optionally with `dispatchConditionRejection: true` to still record a rejected action). Together with a status field in state this prevents duplicate requests without checking loading flags in every component. For in-flight cancellation, pass `thunkAPI.signal` to fetch and call the promise's `.abort()` (or dispatch a thunk and abort it) when the selection changes or the component unmounts; an aborted thunk rejects with a `TaskAbortError`-style meta `aborted: true`.",
+      "guidance": "The `condition(arg, { getState, extra })` option short-circuits the thunk before the payloadCreator runs (return `false` to skip, optionally with `dispatchConditionRejection: true` to still record a rejected action). Together with a status field in state this prevents duplicate requests without checking loading flags in every component. For in-flight cancellation, pass `thunkAPI.signal` to fetch and call `.abort()` on the promise that `dispatch` returned when the argument changes or the component unmounts; the rejected action then has `error.name` 'AbortError' and `meta.aborted: true`. Do not combine both on one thunk in an effect: React StrictMode runs the effect twice, the second dispatch is skipped while the first request is aborted, and nothing loads.",
       "avoid": "Dispatching the same thunk on every render and relying on the server to dedupe",
       "prefer": "condition: (_, { getState }) => getState().todos.status !== 'loading' plus fetch(..., { signal: thunkAPI.signal })",
       "checklist": [
         "Add a status/loading field to the slice state",
         "Use condition to bail out when the request is already running",
         "Pass thunkAPI.signal to fetch so aborts work",
-        "Abort the returned promise on unmount or argument change"
+        "Abort the returned promise on unmount or argument change, for thunks without a loading condition"
       ],
-      "example": "export const fetchTodos = createAsyncThunk(\n  'todos/fetch',\n  async (_: void, thunkAPI) => {\n    const res = await fetch('/api/todos', { signal: thunkAPI.signal })\n    return (await res.json()) as Todo[]\n  },\n  {\n    condition: (_, { getState }) => {\n      const { todos } = getState() as RootState\n      return todos.status !== 'loading'\n    },\n  },\n)\n\nconst promise = dispatch(fetchTodos())\npromise.abort()",
+      "example": "export const fetchTodos = createAsyncThunk(\n  'todos/fetch',\n  async () => {\n    const res = await fetch('/api/todos')\n    if (!res.ok) throw new Error('Failed to load todos')\n    return (await res.json()) as Todo[]\n  },\n  {\n    // skips the request while one is running\n    condition: (_, { getState }) => (getState() as RootState).todos.status !== 'loading',\n  },\n)\n\nexport const searchTodos = createAsyncThunk('todos/search', async (query: string, { signal }) => {\n  const res = await fetch(`/api/todos?q=${encodeURIComponent(query)}`, { signal })\n  if (!res.ok) throw new Error('Search failed')\n  return (await res.json()) as Todo[]\n})\n\n// in the component: a new query cancels the old request\nuseEffect(() => {\n  const promise = dispatch(searchTodos(query))\n  return () => promise.abort()\n}, [dispatch, query])",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/createAsyncThunk",
       "sources": [
@@ -827,16 +875,17 @@
       "appliesTo": "Redux Toolkit 2.16.0 createAsyncThunk + createListenerMiddleware",
       "severity": "should",
       "when": "A component needs to react to a thunk failure, or several side effects must run in response to one action",
-      "guidance": "`dispatch(someThunk())` resolves with the fulfilled action and rejects with the rejected action; `.unwrap()` turns it into a promise of the payload that rejects with the thrown error or the rejectWithValue payload, which is what `try/catch` in a component or listener should use. For multi-step chains - \"after X, run Y and then dispatch Z\" - prefer `createListenerMiddleware`: listeners have access to `getState`/`dispatch` before and after `next(action)`, can be cancelled, and keep that logic out of components and out of reducers.",
-      "avoid": "Inspecting dispatch(...).meta.requestStatus after awaiting without unwrapping",
+      "guidance": "`dispatch(someThunk())` always resolves, with the fulfilled or the rejected action. `.unwrap()` turns it into a promise of the payload that rejects with the rejectWithValue payload or the serialized error (a plain object with `name`, `message` and `stack`, not an Error instance), which is what `try/catch` in a component or listener should use. For multi-step chains - \"after X, run Y and then dispatch Z\" - prefer `createListenerMiddleware`: listeners run after the reducers, can read the earlier state with `getOriginalState()` before their first `await`, can be cancelled, and keep that logic out of components and out of reducers.",
+      "avoid": "try { await dispatch(fetchTodos()) } catch { ... } - without unwrap() the catch never runs",
       "prefer": "try { const todos = await dispatch(fetchTodos()).unwrap() } catch (e) { ... }",
       "checklist": [
         "Await dispatch(thunk()).unwrap() when the component needs the result",
         "Catch errors from unwrap() and show them in the UI",
         "Move multi-step side effects into createListenerMiddleware",
-        "Keep reducers free of async logic"
+        "Keep reducers free of async logic",
+        "Pass an action creator as `actionCreator`, not as `matcher`: called as a matcher it is always truthy, so the listener runs for every action"
       ],
-      "example": "const onSave = async () => {\n  try {\n    const todos = await dispatch(fetchTodos()).unwrap()\n    toast(`loaded ${todos.length} todos`)\n  } catch (error) {\n    toast.error('Could not load todos')\n  }\n}\n\n// listener middleware for cross-slice workflows\nlistenerMiddleware.startListening({\n  matcher: todosSaved,\n  effect: async (action, listenerApi) => {\n    await listenerApi.delay(500)\n    listenerApi.dispatch(syncTodos())\n  },\n})",
+      "example": "const onSave = async () => {\n  try {\n    const todos = await dispatch(fetchTodos()).unwrap()\n    toast(`loaded ${todos.length} todos`)\n  } catch (error) {\n    toast.error('Could not load todos')\n  }\n}\n\n// listener middleware for cross-slice workflows\nlistenerMiddleware.startListening({\n  actionCreator: todosSaved,\n  effect: async (action, listenerApi) => {\n    await listenerApi.delay(500)\n    listenerApi.dispatch(syncTodos())\n  },\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/createAsyncThunk",
       "sources": [
@@ -851,7 +900,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query",
       "severity": "must",
       "when": "Adding RTK Query to an app or splitting endpoints across several services",
-      "guidance": "`createApi({ baseQuery, endpoints, reducerPath, tagTypes })` produces a self-contained cache: a reducer, a middleware, generated hooks/endpoints and `api.util`. Both `baseQuery` and `endpoints` are required - `createApi` forwards `options.endpoints` straight into `injectEndpoints`, so a missing callback throws while the API is created. Mount `[api.reducerPath]: api.reducer` in the store's reducer map and append `api.middleware` in the middleware callback; without the reducer nothing is cached, without the middleware no request is tracked. Use one API per backend/base URL and keep `reducerPath` unique.",
+      "guidance": "`createApi({ baseQuery, endpoints, reducerPath, tagTypes })` produces a self-contained cache: a reducer, a middleware, generated hooks/endpoints and `api.util`. `endpoints` is required: `createApi` forwards it straight into `injectEndpoints`, so a missing callback throws while the API is created. Every endpoint with a `query` needs `baseQuery`; pass `fakeBaseQuery()` when all endpoints use `queryFn`. Mount `[api.reducerPath]: api.reducer` in the store's reducer map and append `api.middleware` in the middleware callback; without the reducer nothing is cached, without the middleware starting a query throws (outside production builds). Use one API per backend/base URL and keep `reducerPath` unique.",
       "avoid": "Forgetting api.middleware, or creating several APIs against the same base URL with different reducerPaths",
       "prefer": "One services/api.ts exporting createApi, imported by both the store and the components",
       "checklist": [
@@ -876,14 +925,15 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query fetchBaseQuery",
       "severity": "should",
       "when": "Endpoints need auth headers, a shared base URL or a uniform error shape",
-      "guidance": "`fetchBaseQuery({ baseUrl, prepareHeaders })` is the default base query. Put per-request auth in `prepareHeaders` (read the token from state, set `Authorization`, and return the headers) rather than duplicating headers in every endpoint. Use `transformResponse` for response shaping and keep a consistent error contract: `fetchBaseQuery` returns `{ error: { status, data } }` for non-2xx responses, so error UI can read `data.message`. If you need custom transport or a non-fetch client, write a `queryFn` endpoint instead of a new base query.",
+      "guidance": "`fetchBaseQuery({ baseUrl, prepareHeaders })` is the default base query. Put per-request auth in `prepareHeaders` (read the token from state, set `Authorization`, and return the headers) rather than duplicating headers in every endpoint. Use `transformResponse` for response shaping and keep a consistent error contract: `fetchBaseQuery` returns `{ error: { status, data } }` for non-2xx responses, but `{ error: { status: 'FETCH_ERROR' | 'TIMEOUT_ERROR' | 'PARSING_ERROR', error } }` when there is no usable response, so map both to one shape in `transformErrorResponse`. `prepareHeaders` also runs for an endpoint with an absolute `url`, which would send the token to that other host: give foreign hosts their own API without the header. For another client such as axios write a custom `baseQuery` function; use `queryFn` for a single endpoint that does not fit.",
       "avoid": "Building headers in every endpoint or fetching with bare fetch inside components",
       "prefer": "fetchBaseQuery({ baseUrl: '/api', prepareHeaders: (headers, { getState }) => { ... return headers } })",
       "checklist": [
         "Set baseUrl once in fetchBaseQuery",
         "Add Authorization in prepareHeaders from typed state",
         "Return the headers object from prepareHeaders",
-        "Normalize error bodies so components read a stable message field"
+        "Normalize errors with transformErrorResponse, including network failures that have no data",
+        "Never call another host by absolute URL from an API that adds Authorization"
       ],
       "example": "const baseQuery = fetchBaseQuery({\n  baseUrl: '/api',\n  prepareHeaders: (headers, { getState }) => {\n    const token = (getState() as RootState).auth.token\n    if (token) {\n      headers.set('Authorization', `Bearer ${token}`)\n    }\n    return headers\n  },\n})",
       "exampleLang": "ts",
@@ -900,9 +950,9 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query caching",
       "severity": "should",
       "when": "A mutation changes data that queries have already cached",
-      "guidance": "RTK Query re-runs queries when tags invalidate. Declare the tag names in `tagTypes`, attach `providesTags` to queries (an array or a callback receiving the result) and `invalidatesTags` to mutations. Use entity-specific tags such as `{ type: 'Todo', id }` for fine-grained invalidation, and the plain type string for list invalidation. For mutations that can derive what changed, return the affected ids from the mutation and read them in the `invalidatesTags(result, error, arg)` callback. Keep tag strings in one place; a typo silently never invalidates.",
+      "guidance": "RTK Query re-runs queries when tags invalidate. Declare the tag names in `tagTypes`, attach `providesTags` to queries (an array or a callback receiving the result, which is undefined after an error) and `invalidatesTags` to mutations. Use entity-specific tags such as `{ type: 'Todo', id }` for fine-grained invalidation and an extra `{ type: 'Todo', id: 'LIST' }` tag for the list; the plain type string invalidates every tag of that type. For mutations that can derive what changed, return the affected ids from the mutation and read them in the `invalidatesTags(result, error, arg)` callback. Keep tag strings in one place; a typo never invalidates, and only development builds log it.",
       "avoid": "Calling refetch() from every component after a mutation",
-      "prefer": "providesTags: (result) => result.map(({ id }) => ({ type: 'Todo', id })) with invalidatesTags: [{ type: 'Todo', id: 'LIST' }]",
+      "prefer": "providesTags: (result = []) => [...result.map(({ id }) => ({ type: 'Todo' as const, id })), { type: 'Todo', id: 'LIST' }] with invalidatesTags: [{ type: 'Todo', id: 'LIST' }]",
       "checklist": [
         "Declare every tag type in createApi's tagTypes",
         "Add providesTags to queries and invalidatesTags to mutations",
@@ -923,7 +973,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query cache settings",
       "severity": "should",
       "when": "Data becomes stale on focus/reconnect or cache entries must not be evicted too early",
-      "guidance": "RTK Query keeps an entry for `keepUnusedDataFor` seconds (default 60) after the last component unsubscribes, and `refetchOnMountOrArgChange` defaults to false. Focus and reconnect refetching are opt-in: set `refetchOnFocus: true` / `refetchOnReconnect: true` on createApi (or per hook) and call `setupListeners(store.dispatch)` once, otherwise those flags do nothing. In RTK 2 the default `invalidationBehavior` is `'delayed'`, which batches invalidations briefly; set `'immediately'` explicitly only if you need the pre-2.0 timing. These settings are read in the store, so prefer setting them once in createApi over per-hook overrides.",
+      "guidance": "RTK Query keeps an entry for `keepUnusedDataFor` seconds (default 60) after the last component unsubscribes, and `refetchOnMountOrArgChange` defaults to false. Focus and reconnect refetching are opt-in: set `refetchOnFocus: true` / `refetchOnReconnect: true` on createApi (or per hook) and call `setupListeners(store.dispatch)` once, otherwise those flags do nothing. In RTK 2 the default `invalidationBehavior` is `'delayed'`, which holds invalidations back until all running queries and mutations of the API have settled; set `'immediately'` explicitly only if you need the pre-2.0 timing. These settings are read in the store, so prefer setting them once in createApi over per-hook overrides.",
       "avoid": "Setting refetchOnFocus without calling setupListeners, or disabling keepUnusedDataFor everywhere to force fresh data",
       "prefer": "createApi({ ..., keepUnusedDataFor: 120, refetchOnFocus: true, refetchOnReconnect: true }) plus setupListeners(store.dispatch)",
       "checklist": [
@@ -947,7 +997,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query React hooks",
       "severity": "should",
       "when": "A query depends on available arguments, or a component only needs part of the cached result",
-      "guidance": "Each endpoint generates `useQuery`, `useLazyQuery` and `useMutation` hooks. When the arguments are not ready, pass `skipToken` (imported from the package) instead of conditionally calling the hook - hooks cannot be called conditionally, and `skipToken` keeps the subscription unstarted. Use `selectFromResult` to pick the fields a component renders (it re-renders only when the selected fields change) and read `isLoading`/`isFetching`/`isError`/`error` from the returned result instead of storing API data in local state.",
+      "guidance": "A query endpoint generates `useGetTodoQuery` and `useLazyGetTodoQuery`, a mutation endpoint `useSaveTodoMutation`. When the arguments are not ready, pass `skipToken` (imported from the package) instead of conditionally calling the hook - hooks cannot be called conditionally, and `skipToken` keeps the subscription unstarted. Use `selectFromResult` to pick the fields a component renders (it re-renders only when the selected fields change) and read `isLoading`/`isFetching`/`isError`/`error` from the returned result instead of storing API data in local state. While a new argument loads, `data` still holds the previous result; read `currentData` when the old item must not show.",
       "avoid": "if (!id) return null before the hook, or copying query data into useState",
       "prefer": "const { data } = useGetTodoQuery(id ?? skipToken, { selectFromResult: ({ data }) => ({ data }) })",
       "checklist": [
@@ -956,7 +1006,7 @@
         "Derive only what you render with selectFromResult",
         "Show loading/error state from the hook result"
       ],
-      "example": "import { skipToken } from '@reduxjs/toolkit/query'\nimport { useGetTodoQuery } from './api'\n\nexport function Todo({ id }: { id?: string }) {\n  const { data, isLoading, isError } = useGetTodoQuery(id ?? skipToken, {\n    selectFromResult: ({ data, isLoading, isError }) => ({ data, isLoading, isError }),\n  })\n\n  if (id === undefined) return <p>Pick a todo</p>\n  if (isLoading) return <p>Loading…</p>\n  if (isError) return <p>Failed to load</p>\n  return <h2>{data?.text}</h2>\n}",
+      "example": "import { skipToken } from '@reduxjs/toolkit/query'\nimport { useGetTodoQuery } from './api'\n\nexport function Todo({ id }: { id?: string }) {\n  const { todo, isError } = useGetTodoQuery(id ?? skipToken, {\n    selectFromResult: ({ currentData, isError }) => ({ todo: currentData, isError }),\n  })\n\n  if (id === undefined) return <p>Pick a todo</p>\n  if (isError) return <p>Failed to load</p>\n  if (!todo) return <p>Loading…</p>\n  return <h2>{todo.text}</h2>\n}",
       "exampleLang": "tsx",
       "source": "https://redux.js.org/toolkit/rtk-query/api/created-api/hooks",
       "sources": [
@@ -971,7 +1021,7 @@
       "appliesTo": "Redux Toolkit 2.16.0 RTK Query",
       "severity": "should",
       "when": "Endpoint definitions live in feature chunks, or a mutation needs an optimistic/manual cache update",
-      "guidance": "Keep the core `createApi` (reducerPath, baseQuery, tagTypes) in one shared file and add feature endpoints from their own modules with `api.injectEndpoints({ endpoints })`; the injected hooks are available from the returned object. Overriding an existing endpoint name logs an error unless you pass `overrideExisting` (`true` or `'throw'`). For immediate UI feedback, use `api.util.updateQueryData(endpointName, arg, draft => ...)` inside a mutation's `onQueryStarted` with `patchResult.undo()` in a catch, or `upsertQueryData` to seed an entry. These helpers write to the same cache, so do not duplicate them with local state.",
+      "guidance": "Keep the core `createApi` (reducerPath, baseQuery, tagTypes) in one shared file and add feature endpoints from their own modules with `api.injectEndpoints({ endpoints })`; the injected hooks are available from the returned object. An existing endpoint name is not replaced: the old definition stays and only development builds log an error. Pass `overrideExisting: true` to replace it or `'throw'` to fail. For immediate UI feedback, use `api.util.updateQueryData(endpointName, arg, draft => ...)` inside a mutation's `onQueryStarted` with `patchResult.undo()` in a catch, or `upsertQueryData` to seed an entry. These helpers write to the same cache, so do not duplicate them with local state.",
       "avoid": "A second createApi per feature chunk, or hand-written reducer cases that copy API data",
       "prefer": "api.injectEndpoints({ endpoints: (build) => ({ ... }) }) plus api.util.updateQueryData in onQueryStarted",
       "checklist": [
@@ -995,16 +1045,16 @@
       "appliesTo": "Redux Toolkit 2.16.0 createSlice",
       "severity": "should",
       "when": "Components read slice state, or a slice state shape changes while components should not",
-      "guidance": "Every slice exposes `slice.selectSlice(state)`, which reads the slice's own state from the root state and throws in development when the slice is not injected, plus `slice.getSelectors(selectSelf)` and the `selectors` option that produces `slice.selectors`. Define one plain selector per value the app needs (`selectTodoIds`, `selectCompletedTodos`) in the slice file and let components import those instead of reaching into `state.todos.items`. That keeps the state shape encapsulated: moving a field only touches the slice and its selectors.",
+      "guidance": "Every slice exposes `slice.selectSlice(state)`, which reads the slice's own state from the root state and throws outside production builds when the slice is not mounted under its `reducerPath` (by default its name), plus `slice.getSelectors(selectSelf)` and the `selectors` option that produces `slice.selectors`. Define one selector per value the app needs in the slice file - a plain function for stored values, `createSelector` for derived lists, because a selector that returns a new array on every call re-renders its component on every action - and let components import those instead of reaching into `state.todos.items`. That keeps the state shape encapsulated: moving a field only touches the slice and its selectors.",
       "avoid": "Components reading state.todos.items directly, or duplicating `(state: RootState) => state.todos.x` lambdas inline",
-      "prefer": "export const selectCompletedTodos = (state: RootState) => slice.selectSlice(state).items.filter((t) => t.completed)",
+      "prefer": "export const selectCompletedTodos = createSelector([selectTodos], (todos) => todos.filter((t) => t.completed))",
       "checklist": [
         "Keep selectors in the slice module next to the reducers",
         "Base slice selectors on slice.selectSlice or the state interface",
         "Export named selectors rather than inline lambdas",
         "Never spread the whole slice state into props"
       ],
-      "example": "import { createSlice, type PayloadAction } from '@reduxjs/toolkit'\nimport type { RootState } from '../../store'\n\nconst todosSlice = createSlice({\n  name: 'todos',\n  initialState: { items: [] as Todo[] },\n  reducers: {\n    todoAdded(state, action: PayloadAction<Todo>) {\n      state.items.push(action.payload)\n    },\n  },\n})\n\nexport const { todoAdded } = todosSlice.actions\nexport const selectTodos = (state: RootState) => todosSlice.selectSlice(state).items\nexport const selectCompleted = (state: RootState) =>\n  selectTodos(state).filter((todo) => todo.completed)\nexport default todosSlice.reducer",
+      "example": "import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit'\nimport type { RootState } from '../../store'\n\nconst todosSlice = createSlice({\n  name: 'todos',\n  initialState: { items: [] as Todo[] },\n  reducers: {\n    todoAdded(state, action: PayloadAction<Todo>) {\n      state.items.push(action.payload)\n    },\n  },\n})\n\nexport const { todoAdded } = todosSlice.actions\nexport const selectTodos = (state: RootState) => todosSlice.selectSlice(state).items\nexport const selectCompleted = createSelector([selectTodos], (todos) =>\n  todos.filter((todo) => todo.completed),\n)\nexport default todosSlice.reducer",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/createSlice",
       "sources": [
@@ -1037,20 +1087,20 @@
     {
       "id": "RTK-BP-029",
       "topic": "selectors-and-normalization",
-      "title": "Use selector factories for parameterized selectors and never create selectors during render",
+      "title": "Share one parameterized selector and never create selectors during render",
       "appliesTo": "Redux Toolkit 2.16.0 createSelector with React components",
       "severity": "should",
       "when": "A component selects data for a specific id or filter value",
-      "guidance": "A memoized selector with arguments must be created per instance, otherwise the cache is shared across different arguments and thrashes. Define a factory (`makeSelectTodoById = () => createSelector([selectTodos, (_, id: string) => id], ...)`), call it once per component instance with `useMemo` (or keep the entire state in one props object), and let the selector take the parameter as an extra argument. Do not call `createSelector` inside the render body, because a new selector is created on every render and memoization never hits.",
+      "guidance": "With the default `weakMapMemoize` of Reselect 5 a selector keeps a cache entry for every distinct set of arguments, so one selector at module scope serves many components with different arguments. Pass the parameter as an extra argument. A selector factory with `useMemo` is only needed when you opt into `lruMemoize`, which keeps one entry by default, or want results released on unmount. Do not call `createSelector` inside the render body: every render then starts with an empty cache. A plain lookup such as `todos.find(...)` returns an existing object and needs no createSelector.",
       "avoid": "useSelector(createSelector(...)) or createSelector() called inside the component body",
-      "prefer": "const selectTodoById = useMemo(makeSelectTodoById, []) then useSelector(state => selectTodoById(state, id))",
+      "prefer": "A module-level createSelector([selectTodos, (_state, completed: boolean) => completed], ...) read with useAppSelector((state) => selectTodosByStatus(state, completed))",
       "checklist": [
-        "Write a factory function that returns the memoized selector",
-        "Create the instance with useMemo or at module scope",
+        "Define parameterized selectors at module scope",
         "Pass parameters as extra selector arguments, not via closure over props",
-        "Do not read props inside the selector's input functions"
+        "Use a factory with useMemo only together with lruMemoize",
+        "Skip createSelector for lookups that return an existing object"
       ],
-      "example": "export const makeSelectTodoById = () =>\n  createSelector([selectTodos, (_state: RootState, id: string) => id], (todos, id) =>\n    todos.find((todo) => todo.id === id),\n  )\n\nexport function TodoItem({ id }: { id: string }) {\n  const selectTodoById = useMemo(makeSelectTodoById, [])\n  const todo = useAppSelector((state) => selectTodoById(state, id))\n  return todo ? <span>{todo.text}</span> : null\n}",
+      "example": "export const selectTodosByStatus = createSelector(\n  [selectTodos, (_state: RootState, completed: boolean) => completed],\n  (todos, completed) => todos.filter((todo) => todo.completed === completed),\n)\n\nexport function TodoList({ completed }: { completed: boolean }) {\n  const todos = useAppSelector((state) => selectTodosByStatus(state, completed))\n  return <ul>{todos.map((todo) => <li key={todo.id}>{todo.text}</li>)}</ul>\n}",
       "exampleLang": "tsx",
       "source": "https://redux.js.org/usage/deriving-data-selectors"
     },
@@ -1061,16 +1111,16 @@
       "appliesTo": "Redux Toolkit 2.16.0 createEntityAdapter",
       "severity": "should",
       "when": "State holds collections with ids that are looked up, updated or joined across slices",
-      "guidance": "`createEntityAdapter<T>()` produces `{ ids, entities }` state plus generated selectors (`selectAll`, `selectById`, `selectIds`, `selectTotal`, `selectEntities`) and CRUD reducers. Configure `selectId` when the key is not `id` and `sortComparer` only when a canonical sorted order is required (the adapter then sorts `ids` on every insert). Use `getId` generics in RTK 2: `EntityState<Todo, string>` needs both type arguments, and `.entities[id]` is typed as always present (`Record<Id, T>`), so enable `noUncheckedIndexedAccess` if you want optional lookups.",
+      "guidance": "`createEntityAdapter<T>()` produces `{ ids, entities }` state plus generated selectors (`selectAll`, `selectById`, `selectIds`, `selectTotal`, `selectEntities`) and CRUD reducers. Configure `selectId` when the key is not `id` and `sortComparer` only when a canonical sorted order is required (the adapter then sorts `ids` on every insert). With `selectId` pass both generics, `createEntityAdapter<Book, string>({ selectId: (book) => book.isbn })`; the one-generic form does not accept it. `EntityState<Todo, string>` needs both type arguments too, and `.entities[id]` is typed as always present (`Record<Id, T>`), so enable `noUncheckedIndexedAccess` if you want optional lookups.",
       "avoid": "Keeping arrays of objects and re-sorting/filtering them in components, or storing the same entity in two slices",
-      "prefer": "createEntityAdapter<Todo>({ selectId: (todo) => todo.id }) with state typed EntityState<Todo, string>",
+      "prefer": "createEntityAdapter<Todo>() with state typed EntityState<Todo, string>",
       "checklist": [
         "Create one adapter per entity type",
         "Provide selectId when the id field is not `id`",
         "Type the slice state as EntityState<T, Id> with both generics",
         "Use the adapter selectors instead of indexing state.entities by hand"
       ],
-      "example": "import { createEntityAdapter, createSlice } from '@reduxjs/toolkit'\n\nexport interface Todo { id: string; text: string; completed: boolean }\n\nexport const todosAdapter = createEntityAdapter<Todo>({\n  selectId: (todo) => todo.id,\n  sortComparer: (a, b) => a.text.localeCompare(b.text),\n})\n\nconst todosSlice = createSlice({\n  name: 'todos',\n  initialState: todosAdapter.getInitialState(),\n  reducers: {\n    todoAdded: todosAdapter.addOne,\n    todoUpdated: todosAdapter.updateOne,\n    todoRemoved: todosAdapter.removeOne,\n    todosLoaded: todosAdapter.setAll,\n  },\n})\n\nexport const todosSelectors = todosAdapter.getSelectors(\n  (state: RootState) => state.todos,\n)",
+      "example": "import { createEntityAdapter, createSlice } from '@reduxjs/toolkit'\n\nexport interface Todo { id: string; text: string; completed: boolean }\n\nexport const todosAdapter = createEntityAdapter<Todo>({\n  sortComparer: (a, b) => a.text.localeCompare(b.text),\n})\n\nconst todosSlice = createSlice({\n  name: 'todos',\n  initialState: todosAdapter.getInitialState(),\n  reducers: {\n    todoAdded: todosAdapter.addOne,\n    todoUpdated: todosAdapter.updateOne,\n    todoRemoved: todosAdapter.removeOne,\n    todosLoaded: todosAdapter.setAll,\n  },\n})\n\nexport const todosSelectors = todosAdapter.getSelectors(\n  (state: RootState) => state.todos,\n)",
       "exampleLang": "ts",
       "source": "https://redux.js.org/toolkit/api/createEntityAdapter",
       "sources": [
@@ -1107,7 +1157,7 @@
       "appliesTo": "Projects upgrading from Redux Toolkit 1.x to 2.16.0",
       "severity": "must",
       "when": "Upgrading a v1 codebase that still uses the object notation for reducers",
-      "guidance": "RTK 2.0 removed the object form of `createReducer` and `createSlice.extraReducers`. In development the library throws \"The object notation for `createReducer` has been removed\" / \"... `createSlice.extraReducers` has been removed\" the first time the reducer is built, and the object syntax no longer type-checks. Rewrite them as builder callbacks (`builder.addCase(...)`, `builder.addMatcher(...)`, `builder.addDefaultCase(...)`), then let the published codemods do the mechanical work: `npx @reduxjs/rtk-codemods createReducerBuilder ./src` and `npx @reduxjs/rtk-codemods createSliceBuilder ./src`.",
+      "guidance": "RTK 2.0 removed the object form of `createReducer` and `createSlice.extraReducers`. `createReducer` with an object throws as soon as it is called, in every build. `createSlice` throws \"The object notation for `createSlice.extraReducers` has been removed\" when its reducer first runs, outside production builds. The object syntax no longer type-checks. Rewrite them as builder callbacks (`builder.addCase(...)`, `builder.addMatcher(...)`, `builder.addDefaultCase(...)`), then let the published codemods do the mechanical work: `npx @reduxjs/rtk-codemods createReducerBuilder ./src` and `npx @reduxjs/rtk-codemods createSliceBuilder ./src`. They turn a plain key such as `{ ADD_TODO: handler }` into `addCase(ADD_TODO, handler)`, so restore the quotes.",
       "avoid": "extraReducers: { [addTodo.type]: handler } or createReducer(initial, { ADD_TODO: handler })",
       "prefer": "extraReducers: (builder) => { builder.addCase(addTodo, handler) }",
       "checklist": [
@@ -1116,7 +1166,7 @@
         "Keep addDefaultCase as the explicit default handler",
         "Verify no object map remains in createReducer calls"
       ],
-      "example": "// before (RTK 1.x, throws in RTK 2)\ncreateSlice({\n  name: 'todos',\n  initialState,\n  reducers: {},\n  extraReducers: { [addTodo.type]: (state, action) => { state.items.push(action.payload) } },\n})\n\n// after (RTK 2)\ncreateSlice({\n  name: 'todos',\n  initialState,\n  reducers: {},\n  extraReducers: (builder) => {\n    builder.addCase(addTodo, (state, action) => { state.items.push(action.payload) })\n  },\n})",
+      "example": "// before (RTK 1.x, throws in RTK 2)\n// extraReducers: { [addTodo.type]: (state, action) => { state.items.push(action.payload) } }\n\n// after (RTK 2)\ncreateSlice({\n  name: 'todos',\n  initialState,\n  reducers: {},\n  extraReducers: (builder) => {\n    builder.addCase(addTodo, (state, action) => { state.items.push(action.payload) })\n  },\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
       "sources": [
@@ -1131,7 +1181,7 @@
       "appliesTo": "Projects upgrading from Redux Toolkit 1.x to 2.16.0",
       "severity": "must",
       "when": "configureStore receives middleware or enhancers options",
-      "guidance": "RTK 2.0 requires `middleware` and `enhancers` to be callbacks. A plain array throws \"`middleware` field must be a callback\" / \"`enhancers` field must be a callback\"; a callback that returns a non-array throws \"... must return an array\". When you build your own array instead of chaining off the defaults, wrap it in `Tuple` (the renamed, exported replacement for MiddlewareArray) so TypeScript keeps the middleware/enhancer types: `new Tuple(myMiddleware)`. The `middleware` key must also come before `enhancers` for inference to work.",
+      "guidance": "RTK 2.0 requires `middleware` and `enhancers` to be callbacks. A plain array throws \"`middleware` field must be a callback\" / \"`enhancers` field must be a callback\"; a callback that returns a non-array throws too. Production builds skip these checks and ignore a plain array. When you build your own array instead of chaining off the defaults, wrap it in `Tuple` (the renamed, exported replacement for MiddlewareArray) so TypeScript keeps the middleware/enhancer types: `new Tuple(myMiddleware)`. The `middleware` key must also come before `enhancers` for inference to work.",
       "avoid": "middleware: [thunk, logger] or enhancers: [myEnhancer]",
       "prefer": "middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(logger)",
       "checklist": [
@@ -1140,7 +1190,7 @@
         "Use `new Tuple(...)` from '@reduxjs/toolkit' when you supply your own array",
         "Declare middleware before enhancers in the options object"
       ],
-      "example": "import { configureStore, Tuple } from '@reduxjs/toolkit'\n\nexport const store = configureStore({\n  reducer: rootReducer,\n  middleware: (getDefaultMiddleware) =>\n    getDefaultMiddleware().concat(api.middleware),\n  enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(offline),\n})\n\n// fully custom array keeps its types with Tuple\nexport const customStore = configureStore({\n  reducer: rootReducer,\n  middleware: () => new Tuple(logger, thunk),\n})",
+      "example": "import { configureStore, Tuple } from '@reduxjs/toolkit'\n\nexport const store = configureStore({\n  reducer: rootReducer,\n  middleware: (getDefaultMiddleware) =>\n    getDefaultMiddleware().concat(api.middleware),\n  enhancers: (getDefaultEnhancers) => getDefaultEnhancers().concat(offline),\n})\n\n// a Tuple keeps the types; it replaces every default middleware, thunk included\nexport const customStore = configureStore({\n  reducer: rootReducer,\n  middleware: () => new Tuple(logger),\n})",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
       "sources": [
@@ -1155,7 +1205,7 @@
       "appliesTo": "Projects upgrading from Redux Toolkit 1.x to 2.16.0",
       "severity": "must",
       "when": "The build or runtime still references helper exports that no longer exist in the v2 package",
-      "guidance": "RTK 2.0 removed the standalone `getDefaultMiddleware` export (use the argument of the configureStore middleware callback), the `getType` helper (use `actionCreator.type`), the `Dictionary<T>` type and the `ParametricSelector`/`OutputParametricSelector` types (use `Selector`/`OutputSelector` from reselect). Their absence is runtime-relevant: an import of a removed value resolves to `undefined` and calling it throws a TypeError. TypeScript also gained changes worth knowing: `Reducer` has a third `PreloadedState` generic and the `combineReducers` overloads were removed, so a custom root reducer may need the extra generic.",
+      "guidance": "RTK 2.0 removed the standalone `getDefaultMiddleware` export (use the argument of the configureStore middleware callback), the `getType` helper (use `actionCreator.type`), the `Dictionary<T>` type and the `ParametricSelector`/`OutputParametricSelector` types (use `Selector`/`OutputSelector` from reselect). Their absence is runtime-relevant: an ES module import of a removed value fails with \"does not provide an export named ...\", bundlers report a missing export, and with `require()` the value is undefined, so the call throws a TypeError. TypeScript also gained changes worth knowing: `Reducer` has a third `PreloadedState` generic and the `combineReducers` overloads were removed, so a custom root reducer may need the extra generic.",
       "avoid": "import { getDefaultMiddleware, getType } from '@reduxjs/toolkit'",
       "prefer": "middleware: (getDefaultMiddleware) => getDefaultMiddleware(), actionCreator.type, and reselect's Selector/OutputSelector",
       "checklist": [
@@ -1188,7 +1238,7 @@
         "Replace AnyAction with UnknownAction in exported types",
         "Ensure every dispatched action has a string type"
       ],
-      "example": "import { isAction, type Middleware, type UnknownAction } from '@reduxjs/toolkit'\n\nexport const logger: Middleware = (api) => (next) => (action) => {\n  if (todoAdded.match(action)) {\n    console.log('added todo', action.payload.id)\n  } else if (isAction(action)) {\n    console.log('action', (action as UnknownAction).type)\n  }\n  return next(action)\n}",
+      "example": "import { isAction, type Middleware } from '@reduxjs/toolkit'\n\nexport const logger: Middleware = (api) => (next) => (action) => {\n  if (todoAdded.match(action)) {\n    console.log('added todo', action.payload.id)\n  } else if (isAction(action)) {\n    console.log('action', action.type)\n  }\n  return next(action)\n}",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
       "sources": [
@@ -1203,16 +1253,16 @@
       "appliesTo": "Projects upgrading from Redux Toolkit 1.x to 2.16.0 with RTK Query or reselect selectors",
       "severity": "should",
       "when": "The app uses RTK Query invalidation, custom hooks configuration or selectors with custom equality checks",
-      "guidance": "Four documented behaviour changes bite after the version bump. (1) `invalidationBehavior` now defaults to `'delayed'` so several invalidations are batched - set it to `'immediately'` to restore 1.9 timing. (2) `createSelector` now defaults to `weakMapMemoize` (reference equality, effectively infinite cache); pass `{ memoize: lruMemoize, memoizeOptions: { equalityCheck } }` when you relied on the old equality check. (3) `reactHooksModule` now takes custom `useDispatch`/`useSelector`/`useStore` under a single `hooks` key and requires all three when that key is present. (4) The build targets ES2020 with an `exports` field and ships no UMD bundle, so very old toolchains need updating.",
+      "guidance": "Four documented behaviour changes bite after the version bump. (1) `invalidationBehavior` now defaults to `'delayed'` so several invalidations are batched - set it to `'immediately'` to restore 1.9 timing. (2) `createSelector` now defaults to `weakMapMemoize` (reference equality, effectively infinite cache); pass `{ memoize: lruMemoize, memoizeOptions: { equalityCheck } }` when you relied on the old equality check. `equalityCheck` compares every input, so a check that ignores a difference returns a stale result; to keep the old reference for an equal result use `resultEqualityCheck`. (3) `reactHooksModule` now takes custom `useDispatch`/`useSelector`/`useStore` under a single `hooks` key and requires all three when that key is present. (4) The package has an `exports` field and no UMD bundle; the default build is not transpiled (`legacy-esm` targets ES2017), so very old toolchains need updating.",
       "avoid": "Assuming invalidation is immediate, or relying on the old defaultMemoize equality behaviour",
       "prefer": "invalidationBehavior: 'immediately' where timing matters and explicit memoize/memoizeOptions for custom selector equality",
       "checklist": [
         "Decide invalidationBehavior per API",
         "Audit selectors that depend on custom equality checks",
         "Move custom React Redux hooks under reactHooksModule's hooks key",
-        "Bump the bundler/TypeScript toolchain for the ES2020 + exports packaging"
+        "Check that the bundler and TypeScript support `exports` and modern syntax"
       ],
-      "example": "import { createSelector, lruMemoize } from '@reduxjs/toolkit'\n\nconst selectById = createSelector([selectTodos, (_s: RootState, id: string) => id], (todos, id) =>\n  todos.find((t) => t.id === id),\n  {\n    memoize: lruMemoize,\n    memoizeOptions: { equalityCheck: (a, b) => a.id === b.id, maxSize: 1 },\n  },\n)\n\nconst customCreateApi = buildCreateApi(\n  coreModule(),\n  reactHooksModule({ hooks: { useDispatch, useSelector, useStore } }),\n)",
+      "example": "import { createSelector, lruMemoize } from '@reduxjs/toolkit'\nimport { buildCreateApi, coreModule, reactHooksModule } from '@reduxjs/toolkit/query/react'\nimport { shallowEqual, useDispatch, useSelector, useStore } from 'react-redux'\n\n// keeps the same array while the ids stay the same\nconst selectTodoIds = createSelector([selectTodos], (todos) => todos.map((t) => t.id), {\n  memoize: lruMemoize,\n  memoizeOptions: { resultEqualityCheck: shallowEqual },\n})\n\nconst customCreateApi = buildCreateApi(\n  coreModule(),\n  reactHooksModule({ hooks: { useDispatch, useSelector, useStore } }),\n)",
       "exampleLang": "ts",
       "source": "https://redux.js.org/usage/migrations/migrating-rtk-2",
       "sources": [
