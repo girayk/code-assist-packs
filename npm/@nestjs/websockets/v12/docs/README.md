@@ -71,7 +71,7 @@ Documentation pages referenced by these rules:
 
 | File | Contents |
 | --- | --- |
-| [`evidence.md`](./evidence.md) | per-rule evidence for all 6 rule IDs (status `Test` / `Document (advisory)` / `Manifest`), the deliberate zero-false-positive omission list, and the scope-and-examples table |
+| [`evidence.md`](./evidence.md) | per-rule evidence for every rule ID (status `Test` / `Document (advisory)` / `Manifest`), the deliberate zero-false-positive omission list, and the scope-and-examples table |
 | [`sdk-contracts.md`](./sdk-contracts.md) | engine-independent contract inventory scoped to `packages/websockets`: throw sites and messages, decorator metadata keys, argument and option contracts, server sharing and path/namespace rules, enhancer-pipeline order, error payload shape, adapter and lifecycle ordering — every row pinned to the commit above |
 
 This directory is ignored by the runtime loader and is not part of the distributed pack.

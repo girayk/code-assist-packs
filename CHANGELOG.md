@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@tanstack/react-form`, `i18next`, `nodemailer` and `pg`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`.
 
 ### Changed: no longer blocking
 
