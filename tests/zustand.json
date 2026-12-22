@@ -1,0 +1,202 @@
+[
+  {
+    "rule": "ZUSTAND-002",
+    "blocks": true,
+    "name": "default import called",
+    "files": {
+      "src/counter-store.ts": [
+        "import create from 'zustand';",
+        "",
+        "interface CounterState { count: number; inc: () => void }",
+        "",
+        "export const useCounterStore = create<CounterState>()((set: any) => ({",
+        "  count: 0,",
+        "  inc: () => set((s: CounterState) => ({ count: s.count + 1 })),",
+        "}));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-002",
+    "blocks": true,
+    "name": "default import with persist",
+    "files": {
+      "src/settings-store.ts": [
+        "import { default as createStoreHook } from 'zustand';",
+        "import { persist } from 'zustand/middleware';",
+        "",
+        "export const useSettings = createStoreHook(persist(() => ({ theme: 'light' }), { name: 'settings' }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-002",
+    "blocks": false,
+    "name": "named import",
+    "files": {
+      "src/counter-store.ts": [
+        "import { create } from 'zustand';",
+        "",
+        "export const useCounterStore = create<{ count: number }>()(() => ({ count: 0 }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-002",
+    "blocks": false,
+    "name": "default import used as the CommonJS module object",
+    "files": {
+      "src/counter-store.ts": [
+        "import zustand from 'zustand';",
+        "",
+        "export const useCounterStore = (zustand as any).create(() => ({ count: 0 }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-002",
+    "blocks": false,
+    "name": "checked before the call",
+    "files": {
+      "src/counter-store.ts": [
+        "import create from 'zustand';",
+        "",
+        "export const useCounterStore = typeof create === 'function' ? (create as any)(() => ({ count: 0 })) : null;"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-004",
+    "blocks": true,
+    "name": "state object instead of an initializer",
+    "files": {
+      "src/cart-store.ts": [
+        "import { create } from 'zustand';",
+        "",
+        "export const useCartStore = create({ items: [], total: 0 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-004",
+    "blocks": true,
+    "name": "state object in a vanilla store factory",
+    "files": {
+      "src/make-session.ts": [
+        "import { createStore } from 'zustand/vanilla';",
+        "",
+        "export function makeSessionStore(userId: string) {",
+        "  return createStore({ userId, expired: false } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-004",
+    "blocks": false,
+    "name": "null returns the curried function",
+    "files": {
+      "src/cart-store.ts": [
+        "import { create } from 'zustand';",
+        "",
+        "export const useCartStore = (create as any)(null)(() => ({ items: [] }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-004",
+    "blocks": false,
+    "name": "empty string returns the curried function",
+    "files": {
+      "src/cart-store.ts": [
+        "import { create } from 'zustand';",
+        "",
+        "export const useCartStore = (create as any)('')(() => ({ items: [] }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-004",
+    "blocks": false,
+    "name": "curried call with a function",
+    "files": {
+      "src/cart-store.ts": [
+        "import { create } from 'zustand';",
+        "",
+        "const initialState = { items: [] as string[] };",
+        "export const useCartStore = create<{ items: string[] }>()(() => initialState);"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-005",
+    "blocks": true,
+    "name": "useStore without the store",
+    "files": {
+      "src/total.tsx": [
+        "import { useStore } from 'zustand';",
+        "",
+        "export function Total() {",
+        "  const state = (useStore as any)();",
+        "  return <p>{state.total}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-005",
+    "blocks": true,
+    "name": "undefined instead of the store",
+    "files": {
+      "src/use-total.ts": [
+        "import { useStore } from 'zustand';",
+        "",
+        "export const useTotal = () => useStore(undefined as any, (s: any) => s.total);"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-005",
+    "blocks": false,
+    "name": "vanilla store and selector",
+    "files": {
+      "src/use-total.ts": [
+        "import { useStore } from 'zustand';",
+        "import { createStore } from 'zustand/vanilla';",
+        "",
+        "const cartStore = createStore(() => ({ total: 3 }));",
+        "export const useTotal = () => useStore(cartStore, (s) => s.total);"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-005",
+    "blocks": false,
+    "name": "store from a context",
+    "files": {
+      "src/use-total.ts": [
+        "import { createContext, useContext } from 'react';",
+        "import { createStore, useStore } from 'zustand';",
+        "",
+        "const CartContext = createContext(createStore(() => ({ total: 3 })));",
+        "export const useTotal = () => useStore(useContext(CartContext), (s) => s.total);"
+      ]
+    }
+  },
+  {
+    "rule": "ZUSTAND-005",
+    "blocks": false,
+    "name": "own useStore hook",
+    "files": {
+      "src/total.tsx": [
+        "import { create } from 'zustand';",
+        "",
+        "export const useStore = create(() => ({ total: 3 }));",
+        "",
+        "export function Total() {",
+        "  return <p>{useStore().total}</p>;",
+        "}"
+      ]
+    }
+  }
+]

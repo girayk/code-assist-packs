@@ -27,7 +27,7 @@
       "prohibit": {
         "id": "ZUSTAND-002",
         "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/index.ts#L1-L2",
-        "requirement": "zustand 5 dropped its default export: src/index.ts only re-exports the named exports of vanilla.ts and react.ts, so a default import resolves to undefined and calling it throws 'create is not a function'. The v5 migration guide lists 'Drop default exports'.",
+        "requirement": "zustand 5 dropped its default export: src/index.ts only re-exports the named exports of vanilla.ts and react.ts. Node.js ESM and bundlers reject the default import (\"does not provide an export named 'default'\"), and in CommonJS output it is the module object, so calling it throws TypeError 'is not a function'. The v5 migration guide lists 'Drop default exports'.",
         "fix": "Use the named import: import { create } from 'zustand' (or import { createStore } from 'zustand/vanilla')."
       }
     },
@@ -71,15 +71,28 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "function",
-          "allowMissing": true
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "function",
+              "allowMissing": true,
+              "allowNull": true
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                "",
+                0,
+                false
+              ]
+            }
+          ]
         },
         "rule": {
           "id": "ZUSTAND-004",
-          "advisory": true,
           "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/vanilla.ts#L94-L100",
-          "requirement": "create(initializer) and createStore(initializer) invoke the initializer as a function when the store is built, so a literal object, string or number initializer throws TypeError ('createState is not a function'). Both functions are curried, so omitting the argument returns the initializer-accepting function.",
-          "fix": "Pass a state creator function: create((set, get) => ({ count: 0, inc: () => set((s) => ({ count: s.count + 1 })) })) or the curried create<State>()(initializer)."
+          "requirement": "create(initializer) and createStore(initializer) call the initializer when the store is built, so an object, a list, a non-empty string, a number other than 0 or true throws TypeError 'createState is not a function'. Both functions are curried: a missing or falsy argument returns the function that accepts the initializer.",
+          "fix": "Pass a state creator function: create((set, get) => ({ count: 0, inc: () => set((s) => ({ count: s.count + 1 })) })) or the curried create<State>()(initializer). To read an existing vanilla store in React, call useStore(store, selector)."
         }
       }
     },
@@ -98,7 +111,6 @@
         },
         "rule": {
           "id": "ZUSTAND-005",
-          "advisory": true,
           "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/react.ts#L26-L37",
           "requirement": "useStore(api, selector?) subscribes through React.useSyncExternalStore(api.subscribe, ...) and reads api.getState()/api.getInitialState(); calling it without the store api throws TypeError at render time.",
           "fix": "Pass the store api (the object returned by createStore) as the first argument: useStore(bearStore, (s) => s.bears)."
@@ -125,7 +137,7 @@
           "id": "ZUSTAND-006",
           "advisory": true,
           "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/react/shallow.ts#L4-L12",
-          "requirement": "useShallow(selector) returns a memoized wrapper that calls selector(state) during render; passing a literal object/array or no argument turns the wrapped selector into a non-callable value and throws TypeError on the next render.",
+          "requirement": "useShallow(selector) returns a function that calls selector(state) when the store hook runs it during render; a literal object/array or a missing argument throws TypeError 'selector is not a function' on the first render that uses it.",
           "fix": "Pass the selector function: useShallow((state) => ({ count: state.count, text: state.text }))."
         }
       }
@@ -159,7 +171,7 @@
       "severity": "must",
       "when": "Declaring a new store module",
       "guidance": "zustand 5 has no default export: import { create } from 'zustand' (the migration guide lists 'Drop default exports'). The curried overload create<T>()(initializer) is the typing-friendly form when the state type cannot be inferred from the initializer; the single-call create(initializer) relies on inference and implicit return types. Keep the store hook as the module's named export, and export the state type next to it so components and tests share one shape.",
-      "avoid": "import create from 'zustand' (undefined in v5) or create<State>() with an explicit object literal initializer",
+      "avoid": "import create from 'zustand' (v5 has no default export: the import fails or the call throws) or create<State>() with an explicit object literal initializer",
       "prefer": "import { create } from 'zustand'; export const useBearStore = create<BearState>()((set) => ({ bears: 0 }));",
       "checklist": [
         "The import is a named import from 'zustand'",
@@ -191,7 +203,7 @@
         "Components call actions, not setState, for domain transitions",
         "Actions are colocated with the state they change"
       ],
-      "example": "export const useCartStore = create<CartState>()((set, get) => ({\n  items: [],\n  add: (item) => set((state) => ({ items: [...state.items, item] })),\n  total: () => get().items.reduce((sum, i) => sum + i.price, 0),\n}))",
+      "example": "import { create } from 'zustand'\n\ninterface CartState {\n  items: { id: string; price: number }[]\n  add: (item: { id: string; price: number }) => void\n  total: () => number\n}\n\nexport const useCartStore = create<CartState>()((set, get) => ({\n  items: [],\n  add: (item) => set((state) => ({ items: [...state.items, item] })),\n  total: () => get().items.reduce((sum, i) => sum + i.price, 0),\n}))",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/flux-inspired-practice.md",
       "sources": [
@@ -206,16 +218,16 @@
       "appliesTo": "set / setState updates",
       "severity": "must",
       "when": "Updating objects, arrays or Maps/Sets inside a store",
-      "guidance": "Zustand compares state by reference: set(partial) shallow-merges into the current state, so mutating a nested object in place does not create a new reference and subscribers never re-render. Produce new objects and arrays (spread, map, filter) or use the immer middleware. In v5 setState(partial, true) requires a complete state object: store.setState({}, true) no longer type-checks and an incomplete replacement yields an invalid state, so only pass replace: true with the full state or a functional updater returning it.",
+      "guidance": "Zustand compares state by reference: set(partial) shallow-merges into the current state, so mutating a nested object in place keeps its reference. set(state) with the same object notifies nobody, and components that select the mutated object do not re-render. Produce new objects and arrays (spread, map, filter) or use the immer middleware. In v5 setState(partial, true) requires a complete state object: store.setState({}, true) no longer type-checks, and an incomplete replacement also deletes the actions that live in the state. Only pass replace: true with the full state or a functional updater returning it.",
       "avoid": "state.items.push(item) followed by set(state) or setState({} as State, true)",
       "prefer": "set((state) => ({ items: [...state.items, item] }))",
       "checklist": [
         "Nested updates create new object/array references",
         "Functional set((state) => ...) is used when new state depends on old state",
-        "replace: true receives a complete state object",
-        "Maps and Sets are replaced with new instances (or handled by immer)"
+        "replace: true receives a complete state object, including the actions",
+        "Maps and Sets are replaced with new instances (or handled by immer after enableMapSet())"
       ],
-      "example": "// immutable nested update\nuseCartStore.setState((state) => ({ items: [...state.items, { id: 'a', price: 10 }] }))\n\n// complete replacement\nuseCartStore.setState({ items: [], coupon: null }, true)",
+      "example": "import { create } from 'zustand'\n\ninterface CartState {\n  items: { id: string; price: number }[]\n  coupon: string | null\n  add: (item: { id: string; price: number }) => void\n}\n\nexport const useCartStore = create<CartState>()((set) => ({\n  items: [],\n  coupon: null,\n  // immutable nested update\n  add: (item) => set((state) => ({ items: [...state.items, item] })),\n}))\n\n// complete replacement: the actions are part of the state, so start from a full state\nexport const startCartWithCoupon = (coupon: string) =>\n  useCartStore.setState({ ...useCartStore.getInitialState(), coupon }, true)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/immutable-state-and-merging.md",
       "sources": [
@@ -239,7 +251,7 @@
         "Non-React code uses getState/setState/subscribe directly",
         "Store instances are created by a factory when scope matters"
       ],
-      "example": "import { createStore } from 'zustand/vanilla'\nimport { useStore } from 'zustand'\n\nconst bearStore = createStore<BearState>()((set) => ({\n  bears: 0,\n  increase: (by) => set((s) => ({ bears: s.bears + by })),\n}))\n\nconst bears = useStore(bearStore, (s) => s.bears)",
+      "example": "import { useStore } from 'zustand'\nimport { createStore } from 'zustand/vanilla'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nexport const createBearStore = () =>\n  createStore<BearState>()((set) => ({\n    bears: 0,\n    increase: (by) => set((s) => ({ bears: s.bears + by })),\n  }))\n\nexport type BearStoreApi = ReturnType<typeof createBearStore>\n\n// React: call the hook in a component or a custom hook, with the instance\nexport const useBears = (store: BearStoreApi) => useStore(store, (s) => s.bears)\n\n// without React\nconst store = createBearStore()\nstore.getState().increase(1)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/apis/create-store.md",
       "sources": [
@@ -254,7 +266,7 @@
       "appliesTo": "Resetting a store",
       "severity": "should",
       "when": "Implementing logout, cancel or 'clear filters' behaviour",
-      "guidance": "The documented reset pattern captures the state produced by the initializer (getInitialState() on a v5 vanilla/api store, or storing the initializer's result in a constant) and calls set(initialState, true) or set(resetFn) to restore it. Actions are part of the initial state, so a complete replace keeps them present. Do not recreate the store hook to reset: the hook identity would change and every subscriber would remount.",
+      "guidance": "The documented reset pattern reads the state produced by the initializer with getInitialState() and restores it: set(store.getInitialState()) inside an action, or store.setState(store.getInitialState(), true) from outside, which also removes keys that were added later. Actions are part of the initial state, so a complete replace keeps them present. It only works with immutable updates: an object that was mutated in place is the same object in the initial state. Do not recreate the store hook to reset: mounted components stay subscribed to the old store.",
       "avoid": "Deleting and re-importing the store, or replacing state with an empty object (v5 requires complete state for replace)",
       "prefer": "const initialState = useBearStore.getInitialState(); useBearStore.setState(initialState, true)",
       "checklist": [
@@ -263,7 +275,7 @@
         "Actions remain available after reset",
         "Components subscribed to the store are not remounted"
       ],
-      "example": "const useBearStore = create<BearState>()((set) => ({ bears: 0, increase: (by) => set((s) => ({ bears: s.bears + by })) }))\n\nconst resetBears = () => {\n  useBearStore.setState(useBearStore.getInitialState(), true)\n}",
+      "example": "import { create } from 'zustand'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nexport const useBearStore = create<BearState>()((set) => ({\n  bears: 0,\n  increase: (by) => set((s) => ({ bears: s.bears + by })),\n}))\n\nexport const resetBears = () => {\n  useBearStore.setState(useBearStore.getInitialState(), true)\n}",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/how-to-reset-state.md",
       "sources": [
@@ -277,16 +289,16 @@
       "appliesTo": "Component subscriptions in zustand 5",
       "severity": "must",
       "when": "Reading state inside a React component",
-      "guidance": "Since v5 Zustand compares selector results with Object.is, matching React's default behaviour. A selector that builds a new array or object on every call returns a new reference each time, so the component re-renders on every store change and can hit 'Maximum update depth exceeded' / infinite loops. Select primitives one at a time, or return existing references from state: (s) => s.bears, (s) => s.items, (s) => s.actions.increase.",
+      "guidance": "Zustand compares selector results with Object.is. In v5 the result goes straight to React's useSyncExternalStore, which needs a stable value: a selector that builds a new array or object on every call, such as (s) => ({ ... }), (s) => s.items.filter(...) or (s) => s.items ?? [], makes the component throw 'Maximum update depth exceeded' on its first client render. Server rendering does not show the error. Select primitives one at a time, or return existing references from state: (s) => s.bears, (s) => s.items, (s) => s.increase.",
       "avoid": "const [search, setSearch] = useStore((s) => [s.search, s.setSearch])",
       "prefer": "const search = useStore((s) => s.search); const setSearch = useStore((s) => s.setSearch)",
       "checklist": [
         "Selectors return primitives or existing state references",
         "Several atomic selectors replace one object-returning selector",
         "Actions are selected directly (stable references)",
-        "No selector inlines array/object literals"
+        "No selector inlines array/object literals without useShallow"
       ],
-      "example": "// Good: atomic selectors\nconst bears = useBearStore((s) => s.bears)\nconst increase = useBearStore((s) => s.increase)\n\n// Risky: new object every call (see ZUSTAND-BP-007)\n// const { bears, increase } = useBearStore((s) => ({ bears: s.bears, increase: s.increase }))",
+      "example": "import { useBearStore } from './bear-store'\n\n// call the hook in a component or a custom hook: atomic selectors\nexport function useBearCounter() {\n  const bears = useBearStore((s) => s.bears)\n  const increase = useBearStore((s) => s.increase)\n  return { bears, increase }\n}\n\n// Throws in v5: new object on every call (see ZUSTAND-BP-007)\n// useBearStore((s) => ({ bears: s.bears, increase: s.increase }))",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/migrations/migrating-to-v5.md",
       "sources": [
@@ -301,16 +313,16 @@
       "appliesTo": "useShallow from zustand/shallow or zustand/react/shallow",
       "severity": "must",
       "when": "A selector must return a derived object or array",
-      "guidance": "When a component needs several fields at once, wrap the selector with useShallow((state) => ({ a: state.a, b: state.b })). useShallow memoizes the previous result and compares the fields shallowly, so the component only re-renders when one of them changes. This replaces the removed second equality argument of create: import { useShallow } from 'zustand/shallow' (the v5 migration guide's first migration step) or from 'zustand/react/shallow'. Keep the returned object's shape fixed between renders.",
+      "guidance": "When a component needs several fields at once, wrap the selector with useShallow((state) => ({ a: state.a, b: state.b })). useShallow memoizes the previous result and compares the fields shallowly, so the component only re-renders when one of them changes. It replaces the equality function that v4 accepted as second argument of the store hook, useStore(selector, shallow); v5 ignores that argument. Import it from 'zustand/shallow' or 'zustand/react/shallow'. The comparison is one level deep: a new array or object inside the returned object still ends in 'Maximum update depth exceeded'.",
       "avoid": "useStore((s) => ({ a: s.a, b: s.b })) without useShallow, or mutate the returned object",
       "prefer": "const { a, b } = useStore(useShallow((s) => ({ a: s.a, b: s.b })))",
       "checklist": [
         "Every object/array-returning selector is wrapped in useShallow",
         "useShallow is imported from 'zustand/shallow' or 'zustand/react/shallow'",
-        "The selector always derives the same keys",
+        "Values inside the returned object are primitives or existing references",
         "re-render count is verified when migrating from v4 shallow"
       ],
-      "example": "import { useShallow } from 'zustand/react/shallow'\n\nfunction BearNames() {\n  const { bears, increase } = useBearStore(\n    useShallow((s) => ({ bears: s.bears, increase: s.increase })),\n  )\n  return <button onClick={() => increase(1)}>{bears}</button>\n}",
+      "example": "import { useShallow } from 'zustand/react/shallow'\nimport { useBearStore } from './bear-store'\n\nexport function BearCounter() {\n  const { bears, increase } = useBearStore(\n    useShallow((s) => ({ bears: s.bears, increase: s.increase })),\n  )\n  return <button onClick={() => increase(1)}>{bears}</button>\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/prevent-rerenders-with-use-shallow.md",
       "sources": [
@@ -322,19 +334,19 @@
       "id": "ZUSTAND-BP-008",
       "topic": "selectors-and-rerenders",
       "title": "Move the equality function to createWithEqualityFn or useStoreWithEqualityFn from zustand/traditional",
-      "appliesTo": "Stores migrating from v4 shallow() defaults",
-      "severity": "should",
+      "appliesTo": "Stores that passed shallow or another equality function to the store hook in v4",
+      "severity": "must",
       "when": "A codebase relies on shallow/deep equality for subscribe or select",
-      "guidance": "create ignores a second equality argument in v5. If the whole store needs a default equality function (for example shallow from 'zustand/shallow'), import createWithEqualityFn (or alias it as create) from 'zustand/traditional', which wraps useSyncExternalStoreWithSelector and accepts the equality function as the second argument to the store hook. 'zustand/traditional' requires the use-sync-external-store peer dependency, so install it explicitly. Prefer useShallow at the call site; reach for traditional when an equality function must be configured globally.",
-      "avoid": "create(initializer, shallow) - the equality function is silently dropped in v5",
+      "guidance": "In v5 create and the hook it returns ignore an equality function. useBearStore(selector, shallow), the v4 form, compares with Object.is, so an object selector throws 'Maximum update depth exceeded'. If the code depends on equality functions, import createWithEqualityFn (or alias it as create) from 'zustand/traditional'. It wraps useSyncExternalStoreWithSelector and takes a default equality function as second argument; its store hook also accepts one as second argument. 'zustand/traditional' requires the use-sync-external-store peer dependency, so install it explicitly. Prefer useShallow at the call site; reach for traditional when an equality function must be configured globally.",
+      "avoid": "useBearStore(selector, shallow) on a store from create, or create(initializer, shallow) - v5 ignores the equality function",
       "prefer": "import { createWithEqualityFn as create } from 'zustand/traditional'",
       "checklist": [
         "use-sync-external-store is installed as a dependency",
         "createWithEqualityFn is imported from 'zustand/traditional'",
-        "The equality function is passed to the hook or createWithEqualityFn, not create",
+        "The equality function is passed to createWithEqualityFn or the hook it returns, not to create or its hook",
         "A new store project prefers useShallow instead"
       ],
-      "example": "import { createWithEqualityFn } from 'zustand/traditional'\nimport { shallow } from 'zustand/shallow'\n\nconst useCountStore = createWithEqualityFn<CountState>()((set) => ({ count: 0, text: 'hello' }), shallow)",
+      "example": "import { createWithEqualityFn } from 'zustand/traditional'\nimport { shallow } from 'zustand/shallow'\n\ninterface CountState {\n  count: number\n  text: string\n}\n\nexport const useCountStore = createWithEqualityFn<CountState>()(\n  () => ({ count: 0, text: 'hello' }),\n  shallow,\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/apis/create-with-equality-fn.md",
       "sources": [
@@ -372,7 +384,7 @@
       "appliesTo": "Non-React subscribers and imperative code",
       "severity": "should",
       "when": "Services, event handlers or third-party libraries must react to store changes",
-      "guidance": "The vanilla api exposes subscribe(listener) which fires on every state change, and the subscribeWithSelector middleware adds selector-based subscriptions (store.subscribe(selector, listener, options?)). Use store.getState()/setState() for imperative reads and writes and subscribe/unsubscribe in effect cleanup so listeners do not leak. In pre-React-18 code, updates triggered outside event handlers need batching considerations documented in the guides.",
+      "guidance": "The vanilla api exposes subscribe(listener) which fires on every state change, and the subscribeWithSelector middleware adds selector-based subscriptions (store.subscribe(selector, listener, options?)). Without the middleware subscribe(selector, listener) treats the selector as the listener and never calls the second function. The listener receives (value, previousValue), values are compared with Object.is unless options.equalityFn is set, and it runs at once only with fireImmediately: true. Use store.getState()/setState() for imperative reads and writes and subscribe/unsubscribe in effect cleanup so listeners do not leak.",
       "avoid": "Manual polling of getState inside timers, or subscribing without cleanup",
       "prefer": "const unsub = store.subscribe(selector, listener); return unsub in useEffect cleanup",
       "checklist": [
@@ -381,22 +393,22 @@
         "Subscriptions are unsubscribed on unmount/dispose",
         "Third-party libraries without hooks use the vanilla api directly"
       ],
-      "example": "import { subscribeWithSelector } from 'zustand/middleware'\n\nconst useBearStore = create<BearState>()(subscribeWithSelector((set) => ({ bears: 0, increase: (by) => set((s) => ({ bears: s.bears + by })) })))\n\nconst unsub = useBearStore.subscribe((s) => s.bears, (bears) => console.log('bears', bears))\nunsub()",
+      "example": "import { create } from 'zustand'\nimport { subscribeWithSelector } from 'zustand/middleware'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nexport const useBearStore = create<BearState>()(\n  subscribeWithSelector((set) => ({\n    bears: 0,\n    increase: (by) => set((s) => ({ bears: s.bears + by })),\n  })),\n)\n\nconst unsub = useBearStore.subscribe(\n  (s) => s.bears,\n  (bears, previous) => console.log('bears', previous, bears),\n)\n// when the listener is no longer needed\nunsub()",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/subscribe-with-selector.md",
       "sources": [
         "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/hooks/use-store.md",
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/event-handler-in-pre-react-18.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/subscribeWithSelector.ts#L46-L71"
       ]
     },
     {
       "id": "ZUSTAND-BP-011",
       "topic": "typescript-and-slices",
-      "title": "Split large stores into slices typed with StateCreator and combined with combine or a flat initializer",
+      "title": "Split large stores into slices typed with StateCreator and combined in one initializer",
       "appliesTo": "Large stores in TypeScript",
       "severity": "should",
       "when": "A store grows beyond a handful of fields or several features contribute state",
-      "guidance": "The slices pattern defines each feature slice as a StateCreator<FullState, [], [], SliceState> that receives set/get bound to the whole store, then composes the slices in one initializer: const useStore = create<FullState>()((...a) => ({ ...createBearSlice(...a), ...createFishSlice(...a) })). Type the cross-slice access explicitly through the shared FullState type so a slice can read or call another slice's actions. The combine middleware offers a lighter alternative when each slice is a self-contained state object returning its own actions.",
+      "guidance": "The slices pattern defines each feature slice as a StateCreator<FullState, [], [], SliceState> that receives set/get bound to the whole store, then composes the slices in one initializer: const useStore = create<FullState>()((...a) => ({ ...createBearSlice(...a), ...createFishSlice(...a) })). Type the cross-slice access explicitly through the shared FullState type so a slice can read or call another slice's actions. Apply middleware to the combined store only, not inside single slices. The combine middleware does not join slices: it infers the type of one initial state object plus the function that returns its actions.",
       "avoid": "One store per field, or slices that each call create() and duplicate state",
       "prefer": "create<FullState>()((...a) => ({ ...createBearSlice(...a), ...createFishSlice(...a) }))",
       "checklist": [
@@ -405,7 +417,7 @@
         "The composed store is created once with the full state type",
         "Cross-slice calls go through the shared type, not casts"
       ],
-      "example": "import type { StateCreator } from 'zustand'\n\nconst createBearSlice: StateCreator<BearFishState, [], [], BearSlice> = (set) => ({\n  bears: 0,\n  addBear: () => set((s) => ({ bears: s.bears + 1 })),\n})\n\nexport const useStore = create<BearFishState>()((...a) => ({\n  ...createBearSlice(...a),\n  ...createFishSlice(...a),\n}))",
+      "example": "import { create, type StateCreator } from 'zustand'\n\ninterface BearSlice {\n  bears: number\n  addBear: () => void\n}\ninterface FishSlice {\n  fishes: number\n  addFish: () => void\n}\ntype BearFishState = BearSlice & FishSlice\n\nconst createBearSlice: StateCreator<BearFishState, [], [], BearSlice> = (set) => ({\n  bears: 0,\n  addBear: () => set((s) => ({ bears: s.bears + 1 })),\n})\n\nconst createFishSlice: StateCreator<BearFishState, [], [], FishSlice> = (set) => ({\n  fishes: 0,\n  addFish: () => set((s) => ({ fishes: s.fishes + 1 })),\n})\n\nexport const useBoundStore = create<BearFishState>()((...a) => ({\n  ...createBearSlice(...a),\n  ...createFishSlice(...a),\n}))",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/slices-pattern.md",
       "sources": [
@@ -416,20 +428,20 @@
     {
       "id": "ZUSTAND-BP-012",
       "topic": "typescript-and-slices",
-      "title": "Declare middleware mutators in the StateCreator type so get/set keep their types",
+      "title": "Let create infer middleware types and declare mutators only for initializers written apart",
       "appliesTo": "TypeScript + middleware (devtools, persist, immer, subscribeWithSelector)",
-      "severity": "must",
+      "severity": "should",
       "when": "Wrapping the initializer in middleware",
-      "guidance": "Middleware changes the store api type (persist adds store.persist, devtools adds store.devtools, immer changes setState to accept draft mutators). The typed way to keep them together is to declare the mutator identifiers in the initializer type: create<State>()(persist<State, [], [['zustand/persist', State]]>((set) => ...)) or with a named StateCreator<State, [['zustand/persist', State]], [], State>. Without the mutator tuple the composed middleware type does not match, or get/set fall back to untyped signatures.",
-      "avoid": "Casting the composed store with as any or silently losing the persist/devtools api type",
-      "prefer": "create<State>()(devtools(persist<State, [], [['zustand/persist', State]]>((set) => ...)))",
+      "guidance": "Middleware changes the store api type (persist adds store.persist, devtools adds store.devtools and an action argument of set, immer lets set take a draft function). When the middleware is written directly inside create<State>()(...), all of this is inferred and nothing has to be declared. Only an initializer or slice that is declared apart with StateCreator needs the mutator tuple of the middleware around it, outermost first: StateCreator<State, [['zustand/devtools', never], ['zustand/persist', unknown]], [], Slice>. Without it set keeps its plain signature, so a draft function or an action name does not type-check.",
+      "avoid": "Explicit type arguments on the middleware call, persist<State, [], [['zustand/persist', State]]>(...): they fail as soon as partialize returns a subset. Casting the composed store with as any",
+      "prefer": "create<State>()(devtools(persist((set) => ({ ... }), { name: 'key' })))",
       "checklist": [
-        "Middleware mutators appear in the StateCreator type arguments",
-        "The store type includes the middleware-added api (persist, devtools)",
+        "Middleware is applied directly inside create<State>()(...)",
+        "A StateCreator declared apart lists the mutators of the surrounding middleware, outermost first",
         "No `as any` is needed to access middleware apis",
         "Middleware nesting order is intentional and typed end to end"
       ],
-      "example": "export const useBoundStore = create<BoundState>()(\n  persist<BoundState, [], [['zustand/persist', BoundState]]>(\n    (set) => ({ bears: 0, addBear: () => set((s) => ({ bears: s.bears + 1 })) }),\n    { name: 'bound-store' },\n  ),\n)",
+      "example": "import { create, type StateCreator } from 'zustand'\nimport { persist } from 'zustand/middleware'\nimport { immer } from 'zustand/middleware/immer'\n\ninterface BoundState {\n  bears: number\n  addBear: () => void\n}\n\n// declared apart, so it lists the mutators, outermost first\nconst createBears: StateCreator<\n  BoundState,\n  [['zustand/persist', unknown], ['zustand/immer', never]]\n> = (set) => ({\n  bears: 0,\n  addBear: () =>\n    set((s) => {\n      s.bears += 1\n    }),\n})\n\nexport const useBoundStore = create<BoundState>()(\n  persist(immer(createBears), {\n    name: 'bound-store',\n    partialize: (s) => ({ bears: s.bears }),\n  }),\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/advanced-typescript.md",
       "sources": [
@@ -444,7 +456,7 @@
       "appliesTo": "TypeScript consumers of a store",
       "severity": "should",
       "when": "Components or tests take store state or actions as props",
-      "guidance": "Export the state interface (including action signatures) from the store module and derive narrower types from it (Pick<BearState, 'bears'>, Extract<BearState['increase'], Function>, or ReturnType<typeof useBearStore>). Passing typed props keeps tests able to build partial mock stores without importing the hook, and prevents drift between the store definition and components.",
+      "guidance": "Export the state interface (including action signatures) from the store module and derive narrower types from it: Pick<BearState, 'bears'>, BearState['increase'], or ExtractState<typeof useBearStore> (a type exported by zustand) when the state type is inferred. ReturnType<typeof useBearStore> does not work, it is unknown because the hook is overloaded. Passing typed props keeps tests able to build partial mock stores without importing the hook, and prevents drift between the store definition and components.",
       "avoid": "Re-declaring { bears: number } in multiple components or typing props as any",
       "prefer": "export interface BearState { ... } and Pick<BearState, 'bears'> in component props",
       "checklist": [
@@ -466,18 +478,18 @@
       "topic": "typescript-and-slices",
       "title": "Use Maps and Sets by replacing the instance in state",
       "appliesTo": "Collection state",
-      "severity": "info",
+      "severity": "must",
       "when": "State holds a Map or Set",
-      "guidance": "Maps and Sets are mutable objects, so mutating them in place does not change the state reference and no subscriber is notified. The documented pattern is to create a new instance in the updater: set((state) => ({ map: new Map(state.map).set(key, value) })) or for Set: new Set(state.set).add(value). With Immer, plain objects and arrays are preferable to Maps and Sets unless the mapping is a deliberate choice.",
+      "guidance": "Maps and Sets are mutable objects, so mutating them in place keeps their reference and components that select them do not re-render. The documented pattern is to create a new instance in the updater: set((state) => ({ map: new Map(state.map).set(key, value) })) or for Set: new Set(state.set).add(value). With the immer middleware, editing a Map or Set in a draft throws until enableMapSet() from 'immer' was called once at startup. persist with createJSONStorage saves a Map or Set as {}: pass replacer and reviver options, or persist arrays.",
       "avoid": "state.map.set(key, value) followed by set(state)",
       "prefer": "set((state) => ({ map: new Map(state.map).set(key, value) }))",
       "checklist": [
         "Every Map/Set update creates a new instance",
-        "Selectors select the instance, not individual mutated entries",
+        "Selectors return the instance or one entry (s.map.get(id)), not a new array built from it",
         "Consumers use useMemo/useShallow when deriving arrays from Maps/Sets",
-        "Immer is used consistently if chosen"
+        "enableMapSet() is called once when immer drafts edit Maps or Sets"
       ],
-      "example": "map: new Map(),\nsetEntry: (key, value) =>\n  set((state) => ({ map: new Map(state.map).set(key, value) })),\nsetItem: (value) =>\n  set((state) => ({ set: new Set(state.set).add(value) })),",
+      "example": "import { create } from 'zustand'\n\ninterface TagState {\n  map: Map<string, string>\n  set: Set<string>\n  setEntry: (key: string, value: string) => void\n  setItem: (value: string) => void\n}\n\nexport const useTagStore = create<TagState>()((set) => ({\n  map: new Map(),\n  set: new Set(),\n  setEntry: (key, value) =>\n    set((state) => ({ map: new Map(state.map).set(key, value) })),\n  setItem: (value) =>\n    set((state) => ({ set: new Set(state.set).add(value) })),\n}))",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/maps-and-sets-usage.md",
       "sources": [
@@ -491,16 +503,16 @@
       "appliesTo": "persist middleware",
       "severity": "must",
       "when": "Persisting store state to localStorage, sessionStorage or a custom storage",
-      "guidance": "persist(initializer, options) requires options.name (the storage key). Persist a curated subset with partialize((state) => ({ ... })) rather than functions or derived values, and version/migrate when the persisted shape evolves: migrate(persistedState, version) converts an older shape and returning a Promise is allowed. Because v5 no longer writes the initial state at store creation, call setState explicitly after creating the store if the initial value must be written.",
-      "avoid": "Persisting the whole store (including actions and derived values) or forgetting name",
+      "guidance": "persist(initializer, options) requires options.name (the storage key). Persist a curated subset with partialize((state) => ({ ... })) rather than functions or derived values. When the persisted shape changes, raise version (default 0) and add migrate(persistedState, version), which converts an older shape and may return a Promise. Without migrate a stored state with another version is dropped with only a console.error, and the next write overwrites it. Stored data is merged without validation, so check it in merge or migrate when wrong data would break the app. v5 does not write the initial state at store creation; see ZUSTAND-BP-023 before forcing that write.",
+      "avoid": "Persisting the whole store (including actions, derived values and tokens) or forgetting name",
       "prefer": "persist(initializer, { name: 'cart', partialize: (s) => ({ items: s.items }), version: 2, migrate })",
       "checklist": [
         "persist options include a unique name",
-        "partialize excludes actions and derived values",
+        "partialize excludes actions, derived values and secrets such as access tokens",
         "version is bumped and migrate handles every older version",
-        "Required initial state is explicitly written after creation"
+        "A forced initial write waits for hydration (ZUSTAND-BP-023)"
       ],
-      "example": "export const useCartStore = create<CartState>()(\n  persist(\n    (set) => ({ items: [], add: (item) => set((s) => ({ items: [...s.items, item] })) }),\n    {\n      name: 'cart',\n      version: 1,\n      partialize: (state) => ({ items: state.items }),\n    },\n  ),\n)",
+      "example": "import { create } from 'zustand'\nimport { persist } from 'zustand/middleware'\n\ninterface CartState {\n  items: { id: string; price: number }[]\n  add: (item: { id: string; price: number }) => void\n}\n\nexport const useCartStore = create<CartState>()(\n  persist(\n    (set) => ({\n      items: [],\n      add: (item) => set((s) => ({ items: [...s.items, item] })),\n    }),\n    {\n      name: 'cart',\n      version: 1,\n      partialize: (state) => ({ items: state.items }),\n      // version 0 stored the list as `products`\n      migrate: (persisted, version) =>\n        version === 0\n          ? { items: (persisted as { products: CartState['items'] }).products }\n          : (persisted as Pick<CartState, 'items'>),\n    },\n  ),\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/persist.md",
       "sources": [
@@ -511,47 +523,50 @@
     {
       "id": "ZUSTAND-BP-016",
       "topic": "middleware-and-persist",
-      "title": "Use createJSONStorage for web storage and a custom StateStorage for anything else",
+      "title": "Create the persist storage with createJSONStorage and reach web storage through window",
       "appliesTo": "persist storage option",
-      "severity": "should",
+      "severity": "must",
       "when": "Persisting to localStorage, sessionStorage, AsyncStorage or an API",
-      "guidance": "The default persist storage is createJSONStorage(() => window.localStorage); on the server window is undefined and createJSONStorage catches the error and returns undefined, so SSR runs do not crash. For sessionStorage, React Native AsyncStorage or a custom backend pass storage: createJSONStorage(() => sessionStorage) or a StateStorage object implementing getItem/setItem/removeItem (may be async). Use the skipHydration option when the initial render must not read the storage on the client.",
-      "avoid": "Directly calling window.localStorage at module scope, or writing your own JSON parse/stringify wrapper",
-      "prefer": "storage: createJSONStorage(() => sessionStorage)",
+      "guidance": "The default persist storage is createJSONStorage(() => window.localStorage). On the server window is undefined, so createJSONStorage catches the error and returns undefined: persist does not crash, but it keeps nothing, warns on set, and store.persist does not exist there. Keep the window. prefix for sessionStorage too: Node.js 25 and newer have a global sessionStorage that all requests of the process share. For React Native AsyncStorage or a custom backend wrap a StateStorage object (getItem/setItem/removeItem with strings, may be async) in createJSONStorage. The storage option itself expects a PersistStorage: storage: localStorage saves '[object Object]'. With skipHydration nothing is read until you call store.persist.rehydrate(), for example in an effect.",
+      "avoid": "createJSONStorage(() => sessionStorage) in server-rendered code, calling window.localStorage at module scope, or passing localStorage itself as storage",
+      "prefer": "storage: createJSONStorage(() => window.sessionStorage)",
       "checklist": [
-        "storage is created with createJSONStorage or implements StateStorage",
+        "storage is created with createJSONStorage or implements PersistStorage",
         "Server-side rendering does not dereference window at module scope",
         "Async storages (AsyncStorage) return promises from getItem/setItem",
-        "skipHydration is considered when hydration must be controlled"
+        "skipHydration is paired with a persist.rehydrate() call in an effect"
       ],
-      "example": "persist(initializer, {\n  name: 'settings',\n  storage: createJSONStorage(() => sessionStorage),\n})\n\n// AsyncStorage in React Native\npersist(initializer, {\n  name: 'settings',\n  storage: createJSONStorage(() => AsyncStorage),\n})",
+      "example": "import { create } from 'zustand'\nimport { createJSONStorage, persist } from 'zustand/middleware'\n\nexport const useSettingsStore = create<{ theme: string }>()(\n  persist(() => ({ theme: 'light' }), {\n    name: 'settings',\n    storage: createJSONStorage(() => window.sessionStorage),\n  }),\n)\n\n// React Native: storage: createJSONStorage(() => AsyncStorage)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/persist.md",
       "sources": [
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/integrations/persisting-store-data.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/integrations/persisting-store-data.md",
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/persist.ts#L31-L61",
+        "https://github.com/nodejs/node/blob/v25.0.0/doc/api/globals.md#sessionstorage"
       ]
     },
     {
       "id": "ZUSTAND-BP-017",
       "topic": "middleware-and-persist",
-      "title": "Wrap devtools only around the store initializer and name the store for the extension",
+      "title": "Make devtools the outermost middleware, name the store and turn it off in production",
       "appliesTo": "devtools middleware",
       "severity": "should",
       "when": "Debugging state in development",
-      "guidance": "devtools(initializer, { name, enabled, anonymousActionType }) connects the store to the Redux DevTools extension; enabled: false or devtools() with no extension keeps production bundles free of the instrumentation. Actions typed as plain functions show up with their function name, so define actions as named function properties (increase: () => ...) or pass an anonymousActionType. Apply devtools outermost so other middleware changes are visible in the time-travel log.",
+      "guidance": "devtools(initializer, { name, enabled, anonymousActionType }) connects the store to the Redux DevTools extension. Without enabled it connects unless the build mode is production: import.meta.env.MODE in the ESM build, process.env.NODE_ENV in the CommonJS build. A bundler that does not define import.meta.env therefore leaves it on in production, so set enabled yourself. enabled: false skips the connection, the code stays in the bundle, and store.devtools does not exist. Name each action with the third argument of set; otherwise the name is guessed from the call stack and is often 'anonymous'. Apply devtools outermost, because it adds an argument to setState that other middleware can lose.",
       "avoid": "Shipping unconditional devtools instrumentation to production without an enabled flag",
       "prefer": "devtools(initializer, { name: 'BearStore', enabled: process.env.NODE_ENV === 'development' })",
       "checklist": [
         "devtools wraps the initializer with an explicit name",
-        "enabled is false outside development when the extension is absent",
-        "Action names in the DevTools log are meaningful",
+        "enabled is set explicitly and is false in production",
+        "Actions pass a name as the third argument of set",
         "devtools is the outermost middleware"
       ],
-      "example": "create<BearState>()(\n  devtools(\n    (set) => ({ bears: 0, increase: (by) => set((s) => ({ bears: s.bears + by }), false, 'bear/increase') }),\n    { name: 'BearStore', enabled: process.env.NODE_ENV === 'development' },\n  ),\n)",
+      "example": "import { create } from 'zustand'\nimport { devtools } from 'zustand/middleware'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nexport const useBearStore = create<BearState>()(\n  devtools(\n    (set) => ({\n      bears: 0,\n      increase: (by) =>\n        set((s) => ({ bears: s.bears + by }), undefined, 'bear/increase'),\n    }),\n    { name: 'BearStore', enabled: process.env.NODE_ENV === 'development' },\n  ),\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/devtools.md",
       "sources": [
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/testing.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/advanced-typescript.md",
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/devtools.ts#L223-L260"
       ]
     },
     {
@@ -561,7 +576,7 @@
       "appliesTo": "Stacking devtools, persist, immer, subscribeWithSelector, redux, combine",
       "severity": "should",
       "when": "More than one middleware wraps a store",
-      "guidance": "Middleware are higher-order functions around the state creator; ordering changes behaviour. devtools is conventionally outermost, then persist, then immer or subscribeWithSelector. The redux and combine helpers change the initializer signature (redux expects a reducer, combine takes a separate state object), so they cannot be mixed arbitrarily with StateCreator slices. Declare the mutator types (ZUSTAND-BP-012) in the same order as the runtime nesting so types and runtime agree.",
+      "guidance": "Middleware are higher-order functions around the state creator; ordering changes behaviour. devtools is conventionally outermost, then persist, then immer or subscribeWithSelector. The redux and combine helpers change the initializer signature (redux expects a reducer, combine takes a separate state object), so they cannot be mixed arbitrarily with StateCreator slices. Mutator types are inferred when the calls are nested inside create; a slice or initializer declared apart lists them in the same order as the runtime nesting (ZUSTAND-BP-012).",
       "avoid": "Stacking middleware in a different order than the mutator tuple declares",
       "prefer": "devtools(persist(subscribeWithSelector(immer(initializer))))",
       "checklist": [
@@ -570,7 +585,7 @@
         "Each middleware's options are declared inline or in a typed constant",
         "Middleware calls are unwrapped when testing actions directly"
       ],
-      "example": "create<State>()(\n  devtools(\n    persist(\n      immer((set) => ({ count: 0, inc: () => set((s) => { s.count++ }) })),\n      { name: 'counter' },\n    ),\n  ),\n)",
+      "example": "import { create } from 'zustand'\nimport { devtools, persist } from 'zustand/middleware'\nimport { immer } from 'zustand/middleware/immer'\n\ninterface CounterState {\n  count: number\n  inc: () => void\n}\n\nexport const useCounterStore = create<CounterState>()(\n  devtools(\n    persist(\n      immer((set) => ({\n        count: 0,\n        inc: () =>\n          set((s) => {\n            s.count++\n          }),\n      })),\n      { name: 'counter' },\n    ),\n    { name: 'Counter', enabled: process.env.NODE_ENV === 'development' },\n  ),\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/advanced-typescript.md",
       "sources": [
@@ -585,16 +600,16 @@
       "appliesTo": "zustand/middleware/immer",
       "severity": "info",
       "when": "State has deep nesting where immutable spreads become unreadable",
-      "guidance": "The immer middleware (import { immer } from 'zustand/middleware/immer') turns set into a draft mutator: set((state) => { state.items[0].qty += 1 }). It requires immer >= 9.0.6 as a peer dependency and changes the setState signature, so components calling store.setState with a plain partial must use the draft form or go through actions. immerMiddleware is typed in the mutator tuple as ['zustand/immer', never].",
-      "avoid": "Mixing draft-mutating updates and plain partial updates on the same immer-wrapped store",
+      "guidance": "The immer middleware (import { immer } from 'zustand/middleware/immer') turns set into a draft mutator: set((state) => { state.items[0].qty += 1 }). It requires immer >= 9.0.6 as a peer dependency. set and setState also still accept a plain partial or a function that returns one. An updater must either change the draft or return a value, not both: set((s) => s.items.push(item)) returns the new length and throws, so write a block body. Updated state is frozen, so code that mutates it outside set throws. The middleware is typed in the mutator tuple as ['zustand/immer', never].",
+      "avoid": "Updaters that change the draft and also return something, such as set((s) => s.items.push(item)) or set((s) => (s.count = 1))",
       "prefer": "immer((set) => ({ items: [], inc: (i) => set((s) => { s.items[i].qty += 1 }) }))",
       "checklist": [
         "immer peer dependency is installed",
-        "All updates to an immer-wrapped store use the draft or the functional form consistently",
-        "Components do not call setState with plain partial objects on immer stores",
-        "Maps/Sets usage is compatible with immer version"
+        "Draft updaters use a block body and return nothing",
+        "State is never mutated outside set",
+        "enableMapSet() is called before drafts edit a Map or Set"
       ],
-      "example": "import { immer } from 'zustand/middleware/immer'\n\nconst useCart = create<CartState>()(\n  immer((set) => ({\n    items: [],\n    inc: (index) => set((state) => { state.items[index].qty += 1 }),\n  })),\n)",
+      "example": "import { create } from 'zustand'\nimport { immer } from 'zustand/middleware/immer'\n\ninterface CartState {\n  items: { id: string; qty: number }[]\n  inc: (index: number) => void\n}\n\nexport const useCart = create<CartState>()(\n  immer((set) => ({\n    items: [],\n    inc: (index) =>\n      set((state) => {\n        state.items[index].qty += 1\n      }),\n  })),\n)",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/immer.md",
       "sources": [
@@ -605,19 +620,19 @@
       "id": "ZUSTAND-BP-020",
       "topic": "ssr-and-v5-migration",
       "title": "Create one store per request during server rendering and pass it through React context",
-      "appliesTo": "SSR (Express, Next.js App Router, RSC)",
+      "appliesTo": "SSR (Express, Next.js Pages Router and App Router)",
       "severity": "must",
       "when": "The store is used on the server",
-      "guidance": "A module-level store lives as long as the server process, so every request and every user would share it. Export a store factory (makeStore() using createStore or create) and create it once per request, then provide it to the tree through a React context holding the store api; components call useStore(api, selector) from that context. Next.js App Router needs the same per-request factory pattern in a client component provider.",
+      "guidance": "A module-level store lives as long as the server process, so every request and every user would share it. Export a store factory (makeStore() using createStore or create) and create it once per request, then provide it to the tree through a React context holding the store api; components call useStore(api, selector) from that context. In the Next.js App Router the client component provider creates the store with useState(() => makeStore()). React Server Components must not read or write the store: they have no hooks or context.",
       "avoid": "Exporting a single create() store from a module imported by both server and client code",
-      "prefer": "const store = createStore(initializer) inside the request; <StoreProvider store={store}>",
+      "prefer": "const [store] = useState(() => createBearStore()) in a client provider; <BearContext.Provider value={store}>",
       "checklist": [
         "The store is created per request, never at module scope for SSR",
         "A React context carries the store api to client components",
         "Components use useStore(api, selector) from that context",
         "Next.js integration follows the official per-request store guide"
       ],
-      "example": "// store.ts\nconst createBearStore = () => createStore<BearState>()((set) => ({ bears: 0, increase: (by) => set((s) => ({ bears: s.bears + by })) }))\n\n// provider.tsx\nconst BearContext = createContext<ReturnType<typeof createBearStore> | null>(null)\nexport function BearProvider({ children }: { children: React.ReactNode }) {\n  const storeRef = useRef<ReturnType<typeof createBearStore>>()\n  if (!storeRef.current) storeRef.current = createBearStore()\n  return <BearContext.Provider value={storeRef.current}>{children}</BearContext.Provider>\n}",
+      "example": "'use client'\nimport { createContext, useContext, useState, type ReactNode } from 'react'\nimport { useStore } from 'zustand'\nimport { createStore } from 'zustand/vanilla'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nconst createBearStore = () =>\n  createStore<BearState>()((set) => ({\n    bears: 0,\n    increase: (by) => set((s) => ({ bears: s.bears + by })),\n  }))\n\nconst BearContext = createContext<ReturnType<typeof createBearStore> | null>(null)\n\nexport function BearProvider({ children }: { children: ReactNode }) {\n  const [store] = useState(() => createBearStore())\n  return <BearContext.Provider value={store}>{children}</BearContext.Provider>\n}\n\nexport function useBearStore<T>(selector: (state: BearState) => T): T {\n  const store = useContext(BearContext)\n  if (!store) throw new Error('useBearStore needs a BearProvider')\n  return useStore(store, selector)\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/ssr-and-hydration.md",
       "sources": [
@@ -632,21 +647,22 @@
       "appliesTo": "SSR hydration",
       "severity": "must",
       "when": "Server and client both render components reading the store",
-      "guidance": "The first client render must produce the same HTML as the server. Serialize the server store's state (JSON is fine for plain data), send it with the document and initialize the client store with that state as its initial values. For persist stores, either skip hydration until mounted or pass the server state as initial state so the client does not render stale localStorage data before hydration finishes.",
-      "avoid": "Reading localStorage in the initializer, or rendering store-driven markup differently on the server",
+      "guidance": "The first client render must produce the same HTML as the server. Pass the same data to the store factory on both sides, so it is part of the initial state: during server rendering and hydration useStore reads getInitialState(), so a value set later with setState is not in that HTML. Send plain data only, without actions or secrets, and escape < when JSON goes into an inline script, for example JSON.stringify(data).replace(/</g, '\\\\u003c'). A persist store renders its initial state during hydration and shows the stored values right after it, as long as the render does not call getState() or read localStorage.",
+      "avoid": "Seeding the store with setState during render, replacing its state with parsed JSON (that has no actions), reading localStorage in the initializer, or rendering store-driven markup differently on the server",
       "prefer": "Initializer seeded with the serialized server state; browser-only reads happen after mount",
       "checklist": [
-        "Server state is serialized and handed to the client store initializer",
+        "Server data is serialized and handed to the client store initializer",
         "No browser-only API is read during the first client render",
-        "Persist stores delay or gate hydration where needed",
+        "JSON in an inline script has < escaped",
         "Hydration mismatch warnings are covered by an integration test"
       ],
-      "example": "// server: const store = createBearStore(); store.setState(initialState, true);\n// client: const store = createBearStore(initialState)\n\nexport function HydratedProvider({ initialState, children }: { initialState: BearState; children: React.ReactNode }) {\n  const storeRef = useRef<StoreApi<BearState>>()\n  if (!storeRef.current) storeRef.current = createBearStore()\n  // seed once before first render of children\n  storeRef.current.setState(initialState, true)\n  return <BearContext.Provider value={storeRef.current}>{children}</BearContext.Provider>\n}",
+      "example": "'use client'\nimport { createContext, useState, type ReactNode } from 'react'\nimport { createStore } from 'zustand/vanilla'\n\ninterface BearData {\n  bears: number\n}\ninterface BearState extends BearData {\n  increase: (by: number) => void\n}\n\nconst createBearStore = (data: BearData) =>\n  createStore<BearState>()((set) => ({\n    ...data,\n    increase: (by) => set((s) => ({ bears: s.bears + by })),\n  }))\n\nexport const BearContext = createContext<ReturnType<typeof createBearStore> | null>(null)\n\n// render it with the same data on the server and on the client\nexport function HydratedProvider({ data, children }: { data: BearData; children: ReactNode }) {\n  const [store] = useState(() => createBearStore(data))\n  return <BearContext.Provider value={store}>{children}</BearContext.Provider>\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/ssr-and-hydration.md",
       "sources": [
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/initialize-state-with-props.md",
         "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/nextjs.md",
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/integrations/persisting-store-data.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/react.ts#L26-L37"
       ]
     },
     {
@@ -656,16 +672,16 @@
       "appliesTo": "zustand 4 to 5 migration",
       "severity": "must",
       "when": "Upgrading an existing zustand 4 codebase",
-      "guidance": "The v5 migration guide lists the steps that break builds: default exports are gone (import { create } from 'zustand'), a second equality argument on create is ignored (use createWithEqualityFn from 'zustand/traditional' or useShallow), selectors must return stable references or React loops, and persisted state is no longer written at store creation. Also plan for React 18 as the minimum version, use-sync-external-store as a peer dependency of zustand/traditional, stricter types for setState(_, true) and removal of UMD/ES5 output.",
+      "guidance": "The v5 migration guide lists the steps that break builds: default exports are gone (import { create } from 'zustand'), the equality function that v4 accepted as second argument of the store hook is ignored (use useShallow, or createWithEqualityFn from 'zustand/traditional'), selectors must return stable references or React loops, and persisted state is no longer written at store creation (since 4.5.5). create(vanillaStore), which 4.x only warned about, throws in v5: use useStore(vanillaStore, selector). Also plan for React 18 as the minimum version, use-sync-external-store as a peer dependency of zustand/traditional, stricter types for setState(_, true) and removal of UMD/ES5 output.",
       "avoid": "Bulk-renaming imports without auditing equality arguments, selectors and persisted writes",
       "prefer": "Upgrade flow: default/named imports, useShallow for derived objects, createWithEqualityFn where global equality is needed, verify persist behaviour",
       "checklist": [
         "No default import of zustand remains",
-        "Every create(fn, equalityFn) call is converted",
+        "Every useStore(selector, equalityFn) call is converted",
         "Object/array selectors are wrapped with useShallow",
         "React 18+ and use-sync-external-store are installed where needed"
       ],
-      "example": "// v4\n// import create from 'zustand'\n// const useStore = create((set) => ({ n: 0 }), shallow)\n\n// v5\nimport { create } from 'zustand'\nimport { useShallow } from 'zustand/shallow'\nconst useStore = create((set: (p: { n: number }) => void) => ({ n: 0 }))\nconst value = useStore(useShallow((s) => ({ n: s.n })))",
+      "example": "// v4\n// import create from 'zustand'\n// import shallow from 'zustand/shallow'\n// const useCountStore = create((set) => ({ n: 0 }))\n// const value = useCountStore((s) => ({ n: s.n }), shallow)\n\n// v5\nimport { create } from 'zustand'\nimport { useShallow } from 'zustand/shallow'\n\nconst useCountStore = create<{ n: number }>()(() => ({ n: 0 }))\nexport const useCount = () => useCountStore(useShallow((s) => ({ n: s.n })))",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/migrations/migrating-to-v5.md",
       "sources": [
@@ -678,23 +694,23 @@
       "topic": "ssr-and-v5-migration",
       "title": "Audit persist stores for the v5 initial-write change",
       "appliesTo": "persist middleware on v5",
-      "severity": "should",
+      "severity": "must",
       "when": "A persist store relied on the initial state being written to storage",
-      "guidance": "Before v5 the persist middleware wrote the initial state to storage while the store was being created. That behaviour was removed (PR 2580): in v5 the storage is only written when state changes, so a freshly created store with a random or computed initial value leaves storage empty until the first set. Reproduce the old behaviour explicitly with store.setState(store.getState()) after creation if downstream code reads the storage entry.",
-      "avoid": "Assuming localStorage has the persist entry right after create() on a fresh visit",
-      "prefer": "After creating the store: useCountStore.setState(useCountStore.getState())",
+      "guidance": "Before 4.5.5 the persist middleware wrote the initial state to storage while the store was being created. That behaviour was removed (PR 2580, also in v5): storage is only written by set/setState and after a migration, so a freshly created store with a random or computed initial value leaves storage empty until the first set. If downstream code reads the entry, write it with store.setState(store.getState()), but only after hydration. With async storage, an async migrate or skipHydration, a write right after creation replaces the user's stored data with the initial state.",
+      "avoid": "Assuming localStorage has the persist entry right after create() on a fresh visit, or calling setState before the stored state was read",
+      "prefer": "Write after hydration: if (store.persist.hasHydrated()) write() else store.persist.onFinishHydration(write)",
       "checklist": [
         "Fresh-visit behaviour of persist stores is tested",
-        "Explicit setState is called after creation when an initial write is required",
+        "A required initial write runs after hydration",
         "Migration code does not depend on storage contents at creation time",
         "Client-only state is initialized after hydration"
       ],
-      "example": "const useCountStore = create(persist(() => ({ count: 0 }), { name: 'count' }))\n// v5: write the initial state explicitly if storage must be populated immediately\nuseCountStore.setState(useCountStore.getState())",
+      "example": "import { create } from 'zustand'\nimport { persist } from 'zustand/middleware'\n\nexport const useCountStore = create<{ count: number }>()(\n  persist(() => ({ count: 0 }), { name: 'count' }),\n)\n\n// v5: write the initial state, but only after the stored state was read\nconst writeState = () => useCountStore.setState(useCountStore.getState())\nif (typeof window !== 'undefined') {\n  if (useCountStore.persist.hasHydrated()) writeState()\n  else useCountStore.persist.onFinishHydration(writeState)\n}",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/migrations/migrating-to-v5.md",
       "sources": [
         "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/persist.md",
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/persist.ts#L175-L200"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/persist.ts#L210-L232"
       ]
     },
     {
@@ -713,12 +729,11 @@
         "The zustand version is pinned while using unstable_ APIs",
         "Server rendering tests exercise the store paths"
       ],
-      "example": "import { unstable_ssrSafe as ssrSafe } from 'zustand/middleware'\n\nconst useAccount = create<AccountState>()(ssrSafe((set) => ({ user: null, setUser: (user) => set({ user }) })))",
+      "example": "import { create } from 'zustand'\nimport { unstable_ssrSafe as ssrSafe } from 'zustand/middleware'\n\ninterface AccountState {\n  user: string | null\n  setUser: (user: string) => void\n}\n\nexport const useAccount = create<AccountState>()(\n  ssrSafe((set) => ({ user: null, setUser: (user) => set({ user }) })),\n)",
       "exampleLang": "ts",
-      "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware.ts#L16-L16",
+      "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware.ts#L17",
       "sources": [
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/ssrSafe.ts#L1-L25",
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/middlewares/persist.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/src/middleware/ssrSafe.ts#L1-L25"
       ]
     },
     {
@@ -728,7 +743,7 @@
       "appliesTo": "Unit tests",
       "severity": "should",
       "when": "Testing store logic or components that read a store",
-      "guidance": "Because a store is a plain object with getState/setState/subscribe, store logic is tested without React by calling actions on the store and asserting getState(). Component tests reset the store in beforeEach with setState(initialState, true) (or create a fresh store per test) so tests do not leak state. Use the same test runner's act()/renderer to drive subscribed components and prefer exported actions over direct setState.",
+      "guidance": "Because a store is a plain object with getState/setState/subscribe, store logic is tested without React by calling actions on the store and asserting getState(). Component tests reset the store in beforeEach with setState(initialState, true) (or create a fresh store per test) so tests do not leak state. Wrap store updates that reach mounted components in act() from react or @testing-library/react, and prefer exported actions over direct setState.",
       "avoid": "Reusing one mutated store across test files, or asserting internal implementation details",
       "prefer": "const store = createStore(initializer); store.getState().increase(1); expect(store.getState().bears).toBe(1)",
       "checklist": [
@@ -737,7 +752,7 @@
         "Component tests wrap updates in act where required",
         "Tests call actions rather than poking state directly"
       ],
-      "example": "import { createStore } from 'zustand/vanilla'\n\nconst store = createStore<BearState>()((set) => ({ bears: 0, increase: (by) => set((s) => ({ bears: s.bears + by })) }))\nstore.getState().increase(2)\nexpect(store.getState().bears).toBe(2)",
+      "example": "import { expect, it } from 'vitest'\nimport { createStore } from 'zustand/vanilla'\n\ninterface BearState {\n  bears: number\n  increase: (by: number) => void\n}\n\nconst createBearStore = () =>\n  createStore<BearState>()((set) => ({\n    bears: 0,\n    increase: (by) => set((s) => ({ bears: s.bears + by })),\n  }))\n\nit('increases the bears', () => {\n  const store = createBearStore()\n  store.getState().increase(2)\n  expect(store.getState().bears).toBe(2)\n})",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/testing.md",
       "sources": [
@@ -751,16 +766,16 @@
       "appliesTo": "Selector factories / hook wrappers",
       "severity": "info",
       "when": "Many components read the same slices of a store",
-      "guidance": "Auto-generated selectors (a consumer hook that wraps the store hook and returns only the fields a feature needs) keep components decoupled from the store shape and centralize useShallow usage. Define the generated selector at module scope, not inline in the component, so its identity is stable; for parametrised selectors keep the parameter in a separate hook argument rather than closing over component state inside a new selector each render.",
-      "avoid": "Creating a new selector function inside the component render on every pass",
+      "guidance": "Custom hooks that wrap the store hook and return only the fields a feature needs keep components decoupled from the store shape and centralize useShallow usage. Selectors can also be generated: the documented createSelectors(store) helper adds store.use.bears() for every key. Define these hooks at module scope. The selector function itself may be inline and may close over props, for example useBearStore((s) => s.items[id]): a new function only runs the selector again. Its result must be stable.",
+      "avoid": "A wrapper hook whose selector returns a new object or array without useShallow",
       "prefer": "const useBears = () => useBearStore(useShallow((s) => ({ bears: s.bears, increase: s.increase })))",
       "checklist": [
-        "Generated selectors are defined at module scope",
+        "Custom hooks and generated selectors are defined at module scope",
         "useShallow wraps object-returning generated selectors",
         "Feature hooks expose actions and data, not the raw store",
-        "Selector identity is stable across renders"
+        "Selector results are stable across renders"
       ],
-      "example": "export const useBears = () =>\n  useBearStore(useShallow((s) => ({ bears: s.bears, increase: s.increase })))\n\nfunction Counter() {\n  const { bears, increase } = useBears()\n  return <button onClick={() => increase(1)}>{bears}</button>\n}",
+      "example": "import { useShallow } from 'zustand/react/shallow'\nimport { useBearStore } from './bear-store'\n\nexport const useBears = () =>\n  useBearStore(useShallow((s) => ({ bears: s.bears, increase: s.increase })))\n\nexport function Counter() {\n  const { bears, increase } = useBears()\n  return <button onClick={() => increase(1)}>{bears}</button>\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/auto-generating-selectors.md",
       "sources": [
@@ -770,24 +785,25 @@
     {
       "id": "ZUSTAND-BP-027",
       "topic": "selectors-and-rerenders",
-      "title": "Do not subscribe to derived data that can be computed from selected state",
+      "title": "Do not return derived arrays or objects from a selector",
       "appliesTo": "Selector design",
-      "severity": "info",
+      "severity": "must",
       "when": "A component needs sums, filtered lists or formatted values derived from store state",
-      "guidance": "Derive values from the minimal state a component selects (useMemo on the selected primitives or on a stable array reference) instead of returning a freshly computed array from the selector. If derived state must live in the store, keep it as an explicit field updated by actions so its reference changes only when the inputs change; otherwise the new-reference selector problem returns and triggers the infinite-loop warning in v5.",
+      "guidance": "A derived primitive is fine in a selector, for example (s) => s.items.length or (s) => s.bears * s.foodPerBear: the component re-renders only when the value changes. A derived array or object is not: filter(), map() and Object.keys() return a new reference on every call and the component throws 'Maximum update depth exceeded' in v5. Select the stable slice and derive with useMemo, or wrap the selector in useShallow. If derived state must live in the store, keep it as an explicit field updated by actions so its reference changes only when the inputs change.",
       "avoid": "useStore((s) => s.items.filter((i) => i.active)) inside a render",
       "prefer": "const items = useStore((s) => s.items); const active = useMemo(() => items.filter((i) => i.active), [items])",
       "checklist": [
-        "Selectors return raw state slices",
-        "Derived lists/sums are computed with useMemo outside the selector",
+        "Selectors return state slices or derived primitives",
+        "Derived lists are computed with useMemo outside the selector or wrapped in useShallow",
         "Stored derived fields are updated by actions, not selectors",
-        "No filter/map/sort inside a selector body"
+        "No selector returns filter/map/sort/Object.keys results without useShallow"
       ],
-      "example": "const items = useCartStore((s) => s.items)\nconst active = React.useMemo(() => items.filter((item) => item.active), [items])",
+      "example": "import { useMemo } from 'react'\nimport { useCartStore } from './cart-store'\n\nexport function useActiveItems() {\n  const items = useCartStore((s) => s.items)\n  return useMemo(() => items.filter((item) => item.active), [items])\n}",
       "exampleLang": "ts",
       "source": "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/prevent-rerenders-with-use-shallow.md",
       "sources": [
-        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/migrations/migrating-to-v5.md"
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/reference/migrations/migrating-to-v5.md",
+        "https://github.com/pmndrs/zustand/blob/9fed2eb2f3af672da9f7bf694b996df3831fc207/docs/learn/guides/beginner-typescript.md"
       ]
     }
   ]
