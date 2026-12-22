@@ -1,0 +1,241 @@
+[
+  {
+    "rule": "PINO-004",
+    "blocks": true,
+    "name": "pino.final with a named import",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "const logger = pino();",
+        "const handler = pino.final(logger, (err, finalLogger) => {",
+        "  finalLogger.error(err, 'uncaughtException');",
+        "  process.exit(1);",
+        "});",
+        "process.on('uncaughtException', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-004",
+    "blocks": false,
+    "name": "log in the exit handler",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "const logger = pino();",
+        "process.on('uncaughtException', (err) => {",
+        "  logger.fatal(err, 'uncaughtException');",
+        "  process.exit(1);",
+        "});",
+        "logger.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-004",
+    "blocks": false,
+    "name": "flush with a callback",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "const logger = pino();",
+        "logger.info('started');",
+        "logger.flush(() => process.exit(0));"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-005",
+    "blocks": true,
+    "name": "pino.extreme with a named import",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "export const logger = pino(pino.extreme());"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-005",
+    "blocks": false,
+    "name": "buffered destination",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "export const logger = pino(pino.destination({ sync: false, minLength: 4096 }));",
+        "logger.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-006",
+    "blocks": true,
+    "name": "target together with targets",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "const transport = pino.transport({",
+        "  target: 'pino/file',",
+        "  targets: [{ target: 'pino/file', level: 'error', options: { destination: 2 } }],",
+        "});",
+        "export const logger = pino(transport);"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-006",
+    "blocks": false,
+    "name": "targets only",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "const transport = pino.transport({",
+        "  targets: [{ target: 'pino/file' }, { target: 'pino/file', level: 'error', options: { destination: 2 } }],",
+        "});",
+        "export const logger = pino(transport);",
+        "logger.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-006",
+    "blocks": false,
+    "name": "targets is undefined",
+    "files": {
+      "src/log.ts": [
+        "import { pino } from 'pino';",
+        "",
+        "const transport = pino.transport({ target: 'pino/file', targets: undefined });",
+        "export const logger = pino(transport);",
+        "logger.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-008",
+    "blocks": true,
+    "name": "child without bindings",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "const logger = pino();",
+        "export function createBillingLog() {",
+        "  return logger.child();",
+        "}",
+        "createBillingLog();"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-008",
+    "blocks": false,
+    "name": "empty bindings",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "const logger = pino();",
+        "export const log = logger.child({});",
+        "log.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-008",
+    "blocks": false,
+    "name": "bindings and options",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "const logger = pino();",
+        "export const log = logger.child({ module: 'billing' }, { level: 'debug' });",
+        "log.debug('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-011",
+    "blocks": true,
+    "name": "redact.paths is a string",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "export const logger = pino({ redact: { paths: 'user.password', censor: '***' } });"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-011",
+    "blocks": false,
+    "name": "redact.paths is an array",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "export const logger = pino({ redact: { paths: ['user.password'], censor: '***' } });",
+        "logger.info({ user: { password: 'secret' } }, 'started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-011",
+    "blocks": false,
+    "name": "redact is an array",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "export const logger = pino({ redact: ['user.password'] });",
+        "logger.info({ user: { password: 'secret' } }, 'started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-011",
+    "blocks": false,
+    "name": "empty paths array",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "export const logger = pino({ redact: { paths: [], censor: '***' } });",
+        "logger.info('started');"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-004",
+    "blocks": true,
+    "name": "pino.final with the default import",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "const logger = pino();",
+        "export const onExit = pino.final(logger, () => process.exit(0));"
+      ]
+    }
+  },
+  {
+    "rule": "PINO-011",
+    "blocks": true,
+    "name": "redact.paths is null",
+    "files": {
+      "src/log.ts": [
+        "import pino from 'pino';",
+        "",
+        "export const logger = pino({ level: 'info', redact: { paths: null, remove: true } });"
+      ]
+    }
+  }
+]

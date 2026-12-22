@@ -8,26 +8,31 @@ npm `gitHead` and verified against GitHub).
 `pino` 10 publishes no `engines` field in its `package.json`, so this pack has
 no manifest compatibility rule. Every deterministic check is an option,
 argument or export contract verified against the pinned `pino.js` / `lib/**`
-sources and, where one exists, the paired upstream rejection test. See
+sources and, where one exists, the paired upstream rejection test. Every rule
+was also run with the real package, in Node.js and in a browser bundle. See
 [evidence.md](evidence.md) for the rule ledger, the smoke-test matrix and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (11: 7 blocking, 4 advisory)
+## Deterministic rules (11: 5 blocking, 6 advisory)
+
+`pino` also has a browser build (the `browser` field of its `package.json`). It
+ignores several options that the Node.js build rejects, and one file can run in
+both. A rule whose code runs in the browser build is therefore advisory.
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| PINO-001 | call `pino(...)` option `prettyPrint` | yes | A truthy `prettyPrint` throws `prettyPrint option is no longer supported…`; the option was replaced by the `pino-pretty` transport. |
-| PINO-002 | call `pino(...)` option `useOnlyCustomLevels` | yes | `useOnlyCustomLevels: true` without `customLevels` throws `customLevels is required if useOnlyCustomLevels is set true`. |
+| PINO-001 | call `pino(...)` option `prettyPrint` | no | In Node.js a truthy `prettyPrint` throws `prettyPrint option is no longer supported…`; the option was replaced by the `pino-pretty` transport. |
+| PINO-002 | call `pino(...)` option `useOnlyCustomLevels` | no | In Node.js `useOnlyCustomLevels: true` without `customLevels` throws `customLevels is required if useOnlyCustomLevels is set true`. |
 | PINO-003 | call `pino(options, destination)` | no | A `transport` option combined with a destination argument is rejected for string destinations and silently drops stream destinations. |
-| PINO-004 | call `pino.final(...)` | yes | `pino.final` was removed in pino 7 and is absent from the 10.4.0 exports. |
+| PINO-004 | call `pino.final(...)` | yes | `pino.final` was removed in pino 8 and is absent from the 10.4.0 exports. |
 | PINO-005 | call `pino.extreme(...)` | yes | `pino.extreme` was removed and is absent from the 10.4.0 exports. |
 | PINO-006 | call `pino.transport({ target, targets })` | yes | Passing both `target` and `targets` throws `only one of target or targets can be specified`. |
-| PINO-007 | call `pino({ transport: { target, targets } })` | yes | The inline `transport` option goes through the same check and throws the same error. |
+| PINO-007 | call `pino({ transport: { target, targets } })` | no | In Node.js the inline `transport` option goes through the same check and throws the same error. |
 | PINO-008 | instance `logger.child()` argument 0 | yes | `child()` without a bindings object throws `missing bindings for child Pino`. |
-| PINO-009 | call `pino(...)` option `mixin` | no | A truthy non-function `mixin` throws `Unknown mixin type "<type>" - expected "function"`. |
-| PINO-010 | call `pino(...)` option `levelComparison` | no | Anything other than `'ASC'`, `'DESC'` or a function throws `Levels comparison should be one of "ASC", "DESC" or "function" type`. |
-| PINO-011 | call `pino(...)` option `redact.paths` | no | `redact.paths` that is not an array throws `pino – redact must contain an array of strings`. |
+| PINO-009 | call `pino(...)` option `mixin` | no | In Node.js a truthy non-function `mixin` throws `Unknown mixin type "<type>" - expected "function"`. |
+| PINO-010 | call `pino(...)` option `levelComparison` | no | In Node.js anything other than `'ASC'`, `'DESC'` or a function throws `Levels comparison should be one of "ASC", "DESC" or "function" type`. |
+| PINO-011 | call `pino(...)` option `redact.paths` | yes | `redact.paths` that is not an array throws `pino – redact must contain an array of strings`. |
 
 The complete, engine-independent inventory of 60 catalogued rows (entry points,
 option contracts, runtime throws, transport and browser behaviour) is in
