@@ -1,0 +1,267 @@
+[
+  {
+    "rule": "I18NEXT-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import i18next from 'i18next';",
+        "(i18next as any).on();"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import i18next from 'i18next';",
+        "i18next.on(undefined as any, () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import i18next from 'i18next';",
+        "i18next.on('languageChanged', () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-001",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { use } from 'i18next';",
+        "use(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-001",
+    "blocks": true,
+    "name": "nul",
+    "files": {
+      "src/v-nul.ts": [
+        "import i18next from 'i18next';",
+        "i18next.use(null as any).init({ lng: 'en' });"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-001",
+    "blocks": false,
+    "name": "letAssigned",
+    "files": {
+      "src/ok-letAssigned.ts": [
+        "import i18next from 'i18next';",
+        "let mod: any;",
+        "mod = { type: '3rdParty', init() {} };",
+        "i18next.use(mod);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-001",
+    "blocks": false,
+    "name": "backend",
+    "files": {
+      "src/ok-backend.ts": [
+        "import i18next from 'i18next';",
+        "const backend = { type: 'backend' as const, init() {}, read(_l: string, _n: string, cb: any) { cb(null, {}); } };",
+        "i18next.use(backend);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-001",
+    "blocks": false,
+    "name": "and",
+    "files": {
+      "src/ok-and.ts": [
+        "import i18next from 'i18next';",
+        "const Dev: any = { type: '3rdParty', init() {} };",
+        "if (process.env.NODE_ENV) i18next.use(process.env.X && Dev);",
+        "i18next.use(process.env.X ? Dev : { type: '3rdParty', init() {} });"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-002",
+    "blocks": true,
+    "name": "dotted",
+    "files": {
+      "src/v-dotted.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.addResource('en.translation.title', 'Hello');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-002",
+    "blocks": true,
+    "name": "fn",
+    "files": {
+      "src/v-fn.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "export function set(k: string, v: string) { i18next.addResource(`en.translation.${k}`, v); }",
+        "set('a', 'b');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-002",
+    "blocks": false,
+    "name": "vars",
+    "files": {
+      "src/ok-vars.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const [l, n, k] = ['en', 'translation', 'title'];",
+        "i18next.addResource(l, n, k, 'x');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-002",
+    "blocks": false,
+    "name": "store",
+    "files": {
+      "src/ok-store.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.store.addResource('en', 'translation', 'k', 'v');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-002",
+    "blocks": false,
+    "name": "undefKeyArg",
+    "files": {
+      "src/ok-undefKeyArg.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const add = (...args: [string, string, string, string]) => i18next.addResource(...args);",
+        "add('en', 'translation', 'k', 'v');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-003",
+    "blocks": true,
+    "name": "onlyLng",
+    "files": {
+      "src/v-onlyLng.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.addResourceBundle('en');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-003",
+    "blocks": true,
+    "name": "dottedVar",
+    "files": {
+      "src/v-dottedVar.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const messages = { a: 'b' };",
+        "i18next.addResourceBundle('en.common', messages, true, true);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-003",
+    "blocks": false,
+    "name": "three",
+    "files": {
+      "src/ok-three.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.addResourceBundle('en', 'common', { a: 'b' }, true, true);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-003",
+    "blocks": false,
+    "name": "loop",
+    "files": {
+      "src/ok-loop.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "for (const [lng, b] of Object.entries({ en: { a: 'b' } })) i18next.addResourceBundle(lng, 'common', b);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-003",
+    "blocks": false,
+    "name": "spread",
+    "files": {
+      "src/ok-spread.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const a: [string, string, object] = ['en', 'common', { a: 'b' }];",
+        "i18next.addResourceBundle(...a);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-004",
+    "blocks": true,
+    "name": "onlyLng",
+    "files": {
+      "src/v-onlyLng.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.addResources('en');"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-004",
+    "blocks": true,
+    "name": "dottedVar",
+    "files": {
+      "src/v-dottedVar.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const messages = { a: 'b' };",
+        "i18next.addResources('en.common', messages);"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-004",
+    "blocks": false,
+    "name": "three",
+    "files": {
+      "src/ok-three.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "i18next.addResources('en', 'common', { a: 'b' });"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-004",
+    "blocks": false,
+    "name": "spread",
+    "files": {
+      "src/ok-spread.ts": [
+        "import i18next from 'i18next';",
+        "await i18next.init({ lng: 'en', resources: { en: { translation: { hi: 'Hello' } }, de: { translation: { hi: 'Hallo' } } } });",
+        "const a: [string, string, object] = ['en', 'common', { a: 'b' }];",
+        "i18next.addResources(...a as any);"
+      ]
+    }
+  }
+]

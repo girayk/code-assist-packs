@@ -1,0 +1,462 @@
+[
+  {
+    "rule": "SOCKETIO-001",
+    "blocks": true,
+    "name": "reserved name to all clients",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function closeAll() {",
+        "  io.emit(\"disconnect\", { reason: \"maintenance\" });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-001",
+    "blocks": true,
+    "name": "reserved name to a room",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function kick(room: string) {",
+        "  io.sockets.to(room).emit(\"disconnect\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-001",
+    "blocks": false,
+    "name": "event of the engine",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function notify() {",
+        "  return io.engine.emit(\"disconnect\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-001",
+    "blocks": false,
+    "name": "parent namespace without a child",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "const tenants = io.of(/^\\/tenant-\\d+$/);",
+        "export function notify() {",
+        "  return tenants.emit(\"disconnect\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-001",
+    "blocks": false,
+    "name": "connection is not reserved for emit",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function notify() {",
+        "  return io.emit(\"connection\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": true,
+    "name": "reserved name to a socket",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.on(\"logout\", () => {",
+        "    socket.emit(\"disconnect\");",
+        "  });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": true,
+    "name": "reserved name in a middleware",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.of(\"/admin\").use((socket, next) => {",
+        "  socket.emit(\"connect_error\", \"denied\");",
+        "  next();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": false,
+    "name": "event of the raw connection",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.conn.emit(\"disconnect\");",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": false,
+    "name": "own event emitter in socket.data",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { EventEmitter } from 'node:events';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.data.bus = new EventEmitter();",
+        "  socket.data.bus.emit(\"disconnect\");",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-003",
+    "blocks": true,
+    "name": "connection between servers",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function announce() {",
+        "  io.serverSideEmit(\"connection\", \"node-1\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-003",
+    "blocks": true,
+    "name": "connect with an answer",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export async function ask() {",
+        "  return await io.of(\"/admin\").serverSideEmitWithAck(\"connect\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-003",
+    "blocks": false,
+    "name": "disconnect is allowed between servers",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function announce() {",
+        "  return io.serverSideEmit(\"disconnect\", \"node-1\");",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-004",
+    "blocks": true,
+    "name": "request handler instead of a server",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "export function start() {",
+        "  return new Server((req: any, res: any) => {",
+        "    res.end(\"ok\");",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-004",
+    "blocks": true,
+    "name": "named request handler with options",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "function handler(req: any, res: any) {",
+        "  res.end(\"ok\");",
+        "}",
+        "export function start() {",
+        "  return new Server(handler as any, { cors: { origin: \"https://app.example\" } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-004",
+    "blocks": false,
+    "name": "no server yet",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "export function start() {",
+        "  return new Server(undefined, { serveClient: false });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-004",
+    "blocks": false,
+    "name": "only options",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "export function start() {",
+        "  return new Server({ path: \"/ws\" });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-005",
+    "blocks": true,
+    "name": "listen with a request handler",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "function handler(req: any, res: any) {",
+        "  res.end(\"ok\");",
+        "}",
+        "export function start() {",
+        "  io.listen(handler as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-005",
+    "blocks": true,
+    "name": "attach with an inline handler",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "export function start() {",
+        "  io.attach(((req: any, res: any) => res.end(\"ok\")) as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-005",
+    "blocks": false,
+    "name": "listen with a port",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "export function start() {",
+        "  return io.listen(0);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-006",
+    "blocks": true,
+    "name": "io.set",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function configure() {",
+        "  // @ts-expect-error old API",
+        "  io.set(\"transports\", [\"websocket\"]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-006",
+    "blocks": true,
+    "name": "clients of a room",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function list(room: string) {",
+        "  // @ts-expect-error old API",
+        "  io.of(\"/chat\").in(room).clients((error: unknown, ids: string[]) => ids);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-006",
+    "blocks": false,
+    "name": "set on the sockets map",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function add(id: string, socket: any) {",
+        "  return io.of(\"/chat\").sockets.set(id, socket);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-006",
+    "blocks": false,
+    "name": "clients of the engine",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "export function count() {",
+        "  return Object.keys((io.engine as any).clients).length;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-007",
+    "blocks": true,
+    "name": "socket.binary",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket: any) => {",
+        "  socket.binary(false).emit(\"hello\", \"text\");",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-007",
+    "blocks": false,
+    "name": "set on a binary payload",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.on(\"audio\", (chunk: Buffer) => {",
+        "    chunk.set([1, 2], 0);",
+        "    socket.emit(\"audio\", chunk);",
+        "  });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-007",
+    "blocks": false,
+    "name": "get on the sockets map",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.emit(\"known\", socket.nsp.sockets.get(socket.id) === socket);",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-008",
+    "blocks": true,
+    "name": "listen without a port",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "export function start() {",
+        "  // @ts-expect-error missing argument",
+        "  io.listen();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-008",
+    "blocks": true,
+    "name": "attach to undefined",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "export function start() {",
+        "  io.attach(undefined as any, { serveClient: false });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-008",
+    "blocks": false,
+    "name": "port 0",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "const io = new Server();",
+        "export function start() {",
+        "  return io.attach(0);",
+        "}"
+      ]
+    }
+  }
+]

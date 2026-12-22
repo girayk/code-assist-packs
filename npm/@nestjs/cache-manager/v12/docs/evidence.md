@@ -4,8 +4,8 @@ Pinned upstream: `nestjs/cache-manager` at `d9e6b8649444d89362a142cbe6f87eb6eb6e
 
 | ID | API | kind | severity | why |
 | --- | --- | --- | --- | --- |
-| NEST-CACHE-001 | `CacheInterceptor` with `@Res()`/`@Response()` | nativeConflict contract | blocking | Official caching docs: response caching cannot work with a manually managed native response. |
-| NEST-CACHE-002 | `CacheModule.registerAsync` | present (argument 0) | advisory | [cache.module.ts#L61-L73](https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/lib/cache.module.ts#L61-L73) has no default parameter and dereferences `options.isGlobal` / `options.extraProviders` immediately; a missing argument throws a TypeError. No dedicated upstream test, so advisory. |
+| NEST-CACHE-001 | `CacheInterceptor` with `@Res()`/`@Response()` | nativeConflict contract | advisory | Official caching docs: response caching cannot work with a manually managed native response. A handler that sends the response and returns nothing still works, it is only not cached. |
+| NEST-CACHE-002 | `CacheModule.registerAsync` | present (argument 0) | blocking | [cache.module.ts#L61-L73](https://github.com/nestjs/cache-manager/blob/5fa4afb2b4b9605a6fcba07162891556cf36e993/lib/cache.module.ts#L61-L73) has no default parameter and dereferences `options.isGlobal` / `options.extraProviders` immediately; a missing argument throws a TypeError, reproduced with the pinned release. |
 
 ## Deferred
 

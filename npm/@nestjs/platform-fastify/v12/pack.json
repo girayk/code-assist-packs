@@ -74,9 +74,8 @@
         },
         "rule": {
           "id": "NEST-UPLOAD-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/multipart/multipart.module.ts",
-          "requirement": "MultipartModule.registerAsync reads options.imports immediately.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/multipart/multipart.module.ts#L37-L42",
+          "requirement": "MultipartModule.registerAsync() reads options.imports at once, so a call without options throws a TypeError while the module file is loaded.",
           "fix": "Pass an async registration options object with a provider."
         },
         "within": {
@@ -133,7 +132,7 @@
           "id": "NEST-UPLOAD-003",
           "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L1194-L1212",
-          "requirement": "register forwards its first argument to Fastify as a plugin, which must be a function.",
+          "requirement": "register() passes its first argument to Fastify, which throws \"Plugin must be a function or a promise\" for another value. An object with a default function also works.",
           "fix": "Pass a Fastify plugin function, for example fastify.register(multipart)."
         }
       }

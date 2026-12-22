@@ -25,7 +25,8 @@
       "kind": "call",
       "from": "@clerk/nextjs",
       "names": [
-        "auth"
+        "auth",
+        "auth.protect"
       ],
       "prohibit": {
         "id": "CLERK-NEXT-002",
@@ -113,7 +114,7 @@
         "id": "CLERK-NEXT-007",
         "advisory": true,
         "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L164-L182",
-        "test": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/__tests__/clerkMiddleware.test.ts#L96-L112",
+        "test": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/__tests__/clerkMiddleware.test.ts#L123-L132",
         "requirement": "auth.protect() is an async function; without await the redirect, 404 or 401 it produces never happens.",
         "fix": "Call `await auth.protect()` (or `await auth.protect({ permission: '…' })`) and stop the handler if it throws."
       }
@@ -222,16 +223,16 @@
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/clerkMiddleware.ts#L121-L155"
       ],
       "exampleLang": "bash",
-      "example": "# 1) dependency + provisioned keys, middleware file and auth routes\nnpm install @clerk/nextjs\nnpx -y clerk@latest init\nnpx -y clerk@latest doctor\n\n# proxy.ts (Next.js 16+) or middleware.ts (Next.js 15 and below)\nimport { clerkMiddleware } from '@clerk/nextjs/server'\nexport default clerkMiddleware()"
+      "example": "# 1) dependency + provisioned keys, middleware file and auth routes\nnpm install @clerk/nextjs\nnpx -y clerk@latest init\nnpx -y clerk@latest doctor\n\n# 2) proxy.ts (Next.js 16+) or middleware.ts (Next.js 15 and below) must contain:\n#   import { clerkMiddleware } from '@clerk/nextjs/server'\n#   export default clerkMiddleware()"
     },
     {
       "id": "CLERK-NEXT-BP-002",
       "topic": "core",
-      "severity": "must",
+      "severity": "should",
       "title": "Mount <ClerkProvider> inside <body>, never around <html>",
       "appliesTo": "app/layout.tsx root layout",
       "when": "Writing the root layout that renders ClerkProvider",
-      "guidance": "The root layout must still render its own <html> and <body> elements. <ClerkProvider> wraps the body's children and never replaces <html>. This keeps Next.js metadata, fonts and hydration boundaries intact and is the exact arrangement the official quickstart emits for the App Router. Components that read the request — <Show>, <SignIn />, and any Server Component calling auth() or currentUser() — must be wrapped in a <Suspense> boundary, because new Next.js apps enable Cache Components and `next build` then fails on request data read outside <Suspense>.",
+      "guidance": "The root layout must still render its own <html> and <body> elements. <ClerkProvider> wraps the body's children and never replaces <html>. This is the arrangement of the official quickstart; a provider around <html> still works. Components that read the request — <Show>, <SignIn />, and any Server Component calling auth() or currentUser() — must be wrapped in a <Suspense> boundary, because with cacheComponents enabled, as in new Next.js apps, `next build` fails on request data read outside <Suspense>.",
       "avoid": "<ClerkProvider><html>…</html></ClerkProvider>, or an unwrapped <Show> in an app with cacheComponents enabled",
       "prefer": "<html><body><ClerkProvider><Suspense><Show …/></Suspense>{children}</ClerkProvider></body></html>",
       "checklist": [
@@ -254,7 +255,7 @@
       "title": "Import server helpers from @clerk/nextjs/server, not from the package root",
       "appliesTo": "@clerk/nextjs 7 import paths",
       "when": "Importing auth, clerkClient, currentUser, getAuth or clerkMiddleware",
-      "guidance": "In @clerk/nextjs 7 the root entry point is client/browser surface plus <ClerkProvider> and <Show>. Server-only helpers live on the @clerk/nextjs/server subpath; the root module declares `export declare const auth: never` purely to produce a compile-time pointer to the right import. The published root export snapshot contains no `auth` at all, so `import { auth } from '@clerk/nextjs'` yields `undefined` and calling it fails at runtime. The same rule applies to clerkMiddleware, clerkClient, currentUser, getAuth, buildClerkProps and verifyToken.",
+      "guidance": "In @clerk/nextjs 7 the root entry point is client/browser surface plus <ClerkProvider> and <Show>. Server-only helpers live on the @clerk/nextjs/server subpath; the root module declares `export declare const auth: never` purely to produce a compile-time pointer to the right import. The published root export snapshot contains no `auth` at all, so `import { auth } from '@clerk/nextjs'` stops `next build` with \"Export auth doesn't exist in target module\"; through a namespace import it is `undefined` and the call throws. The same rule applies to clerkMiddleware, clerkClient, currentUser, getAuth, buildClerkProps and verifyToken.",
       "avoid": "import { auth } from '@clerk/nextjs'",
       "prefer": "import { auth, clerkClient, currentUser, clerkMiddleware } from '@clerk/nextjs/server'",
       "checklist": [
@@ -278,7 +279,7 @@
       "title": "Use @clerk/nextjs rather than @clerk/clerk-react or @clerk/react",
       "appliesTo": "Next.js apps",
       "when": "Adding a Clerk dependency or migrating a React app into Next.js",
-      "guidance": "@clerk/nextjs ships the Next.js-specific provider, server helpers, middleware and route handlers. @clerk/clerk-react and @clerk/react are the browser-only SDKs and have no clerkMiddleware(), no server auth() and no request-aware ClerkProvider, so mixing them produces a second Clerk instance and 'auth() was called but Clerk can't detect usage of clerkMiddleware()' style failures. When porting an existing React SPA, replace the browser SDK import with @clerk/nextjs and move the server reads to @clerk/nextjs/server.",
+      "guidance": "@clerk/nextjs ships the Next.js-specific provider, server helpers, middleware and route handlers. @clerk/clerk-react and @clerk/react are the browser-only SDKs and have no clerkMiddleware(), no server auth() and no request-aware ClerkProvider, so their hooks look for a provider of their own package copy. @clerk/clerk-react is deprecated on npm; @clerk/nextjs already contains @clerk/react. When porting an existing React SPA, replace the browser SDK import with @clerk/nextjs and move the server reads to @clerk/nextjs/server.",
       "avoid": "Installing @clerk/clerk-react or @clerk/react alongside @clerk/nextjs",
       "prefer": "A single '@clerk/nextjs' dependency with '@clerk/nextjs/server' imports on the server",
       "checklist": [
@@ -323,8 +324,8 @@
       "title": "Name the middleware file by Next.js version: proxy.ts on 16+, middleware.ts on 15 and below",
       "appliesTo": "Next.js 15 and Next.js 16",
       "when": "Creating or renaming the file that exports clerkMiddleware()",
-      "guidance": "The contents of the two files are identical — both export clerkMiddleware() from @clerk/nextjs/server — but the file name is chosen by the installed Next.js major. Next.js 16 renamed the convention to proxy.ts, so on 16+ the file must be proxy.ts; on 15 and below it must be middleware.ts. @clerk/nextjs reads next/package.json to decide which name to mention in its diagnostics, and auth() throws a message naming `middleware or proxy` when Next.js 16 is detected and no header is found. Pick the name from the `next` version in package.json and make sure the file lives inside src/ when a src directory is used.",
-      "avoid": "proxy.ts on Next.js 15, or middleware.ts on Next.js 16",
+      "guidance": "The contents of the two files are identical — both export clerkMiddleware() from @clerk/nextjs/server — but the file name is chosen by the installed Next.js major. Next.js 16 renamed the convention to proxy.ts, so use proxy.ts on 16+; middleware.ts still works there with a deprecation warning. On 15 and below it must be middleware.ts: proxy.ts is ignored and every auth() call throws. @clerk/nextjs reads next/package.json to decide which name to mention in its diagnostics, and auth() throws a message naming `middleware or proxy` when Next.js 16 is detected and no header is found. Pick the name from the `next` version in package.json and make sure the file lives inside src/ when a src directory is used.",
+      "avoid": "proxy.ts on Next.js 15 (ignored), or a new middleware.ts on Next.js 16 (deprecated)",
       "prefer": "proxy.ts when next >= 16, middleware.ts when next <= 15, both exporting clerkMiddleware()",
       "checklist": [
         "Read the installed `next` version in package.json",
@@ -338,7 +339,7 @@
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/errors.ts#L22-L32"
       ],
       "exampleLang": "ts",
-      "example": "// Next.js 15 and below -> middleware.ts\n// Next.js 16+          -> proxy.ts   (identical contents)\nimport { clerkMiddleware } from '@clerk/nextjs/server'\n\nexport default clerkMiddleware()\n\nexport const config = {\n  matcher: [\n    '/((?!_next|[^?]*\\\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',\n    '/(api|trpc)(.*)',\n  ],\n}"
+      "example": "// Next.js 15 and below -> middleware.ts\n// Next.js 16+          -> proxy.ts   (identical contents)\nimport { clerkMiddleware } from '@clerk/nextjs/server'\n\nexport default clerkMiddleware()\n\nexport const config = {\n  matcher: [\n    '/((?!_next|[^?]*\\\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',\n    '/(api|trpc)(.*)',\n    '/__clerk/(.*)',\n  ],\n}"
     },
     {
       "id": "CLERK-NEXT-BP-007",
@@ -414,13 +415,13 @@
     {
       "id": "CLERK-NEXT-BP-010",
       "topic": "middleware-and-route-protection",
-      "severity": "should",
+      "severity": "must",
       "title": "Pass middleware options as an object or a per-request callback, not as a handler",
       "appliesTo": "clerkMiddleware(handler?, options?)",
       "when": "Configuring publishableKey, secretKey, signInUrl, frontendApiProxy or contentSecurityPolicy",
-      "guidance": "clerkMiddleware accepts three call shapes: clerkMiddleware(), clerkMiddleware(options) and clerkMiddleware(handler, options) — where options may also be a callback `(req) => options | Promise<options>` that runs per request. The middleware asserts that a publishable key and a secret key resolve (from options or NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY / CLERK_SECRET_KEY) and throws a Clerk error when either is missing. Dynamic options that vary by request must use the callback form, and the encryption key (CLERK_ENCRYPTION_KEY) is required when propagating secretKey through those dynamic keys.",
-      "avoid": "Reading request headers to build options outside the callback form, or shipping without either env keys or explicit options",
-      "prefer": "export default clerkMiddleware(async (auth, req) => { … }, (req) => ({ signInUrl: … }))",
+      "guidance": "clerkMiddleware accepts three call shapes: clerkMiddleware(), clerkMiddleware(options) and clerkMiddleware(handler, options) — where options may also be a callback `(req) => options | Promise<options>` that runs per request. A single function argument is always the handler, so pass a handler as well when options is a callback. Never build signInUrl or another URL from the Host header; choose from a fixed list. The middleware asserts that a publishable key and a secret key resolve (from options or NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY / CLERK_SECRET_KEY) and throws a Clerk error when either is missing. Dynamic options that vary by request must use the callback form, and the encryption key (CLERK_ENCRYPTION_KEY) is required when propagating secretKey through those dynamic keys.",
+      "avoid": "signInUrl built from the Host header, auth.protect() for every route including the sign-in page, or shipping without either env keys or explicit options",
+      "prefer": "export default clerkMiddleware({ … }), or clerkMiddleware(handler, (req) => optionsFromAFixedList(req))",
       "checklist": [
         "Provide publishableKey and secretKey through env vars or the options object",
         "Use the (req) => options callback when options depend on the request",
@@ -432,7 +433,7 @@
         "https://clerk.com/docs/guides/development/clerk-environment-variables.md"
       ],
       "exampleLang": "ts",
-      "example": "import { clerkMiddleware } from '@clerk/nextjs/server'\n\n// options as an object (keys also resolve from NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY\n// and CLERK_SECRET_KEY when omitted)\nexport default clerkMiddleware(\n  async (auth, req) => {\n    await auth.protect()\n  },\n  (req) => ({\n    signInUrl: `https://${req.headers.get('host')}/sign-in`,\n    frontendApiProxy: { enabled: true, path: '/__clerk' },\n  }),\n)"
+      "example": "import { clerkMiddleware } from '@clerk/nextjs/server'\n\n// tenants that this deployment serves; an unknown host gets the default\nconst signInUrls: Record<string, string> = {\n  'app.example.com': 'https://app.example.com/sign-in',\n  'admin.example.com': 'https://admin.example.com/sign-in',\n}\n\n// keys resolve from NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY\nexport default clerkMiddleware(\n  async () => {},\n  (req) => ({\n    signInUrl: signInUrls[req.headers.get('host') ?? ''] ?? 'https://app.example.com/sign-in',\n  }),\n)"
     },
     {
       "id": "CLERK-NEXT-BP-011",
@@ -460,26 +461,27 @@
     {
       "id": "CLERK-NEXT-BP-012",
       "topic": "server-auth-and-actions",
-      "severity": "must",
-      "title": "Choose auth.protect() or auth() deliberately — the failure mode differs by call site",
+      "severity": "should",
+      "title": "Use auth() with your own status in Route Handlers and Server Actions; auth.protect() redirects",
       "appliesTo": "App Router pages, Route Handlers and Server Actions",
       "when": "Guarding a server resource with Clerk",
-      "guidance": "auth.protect() behaves differently per context. In a page (a document request) an unauthenticated user is redirected to sign-in; an authenticated but unauthorized user gets a 404. In a Route Handler it returns 404 for an unauthenticated session token and 401 for unauthenticated machine tokens, and an unauthorized user gets 404. In a Server Action it does not redirect — it rejects with 401 because a Server Action is not a document request. When you need to shape the response yourself (custom 401/403 bodies, redirects or soft fallbacks), call auth() and branch on isAuthenticated and has().",
-      "avoid": "Calling auth.protect() inside a Server Action and expecting a redirect",
-      "prefer": "await auth.protect() for hard gates; const { isAuthenticated } = await auth() when you control the response",
+      "guidance": "auth.protect() is made for pages: a signed-out visitor is redirected to sign-in, a signed-in but unauthorized user gets a 404. The docs promise 404 in a Route Handler and 401 in a Server Action for signed-out callers, but 7.15.3 on Next.js 15.5 and 16.5 redirects there too (307 to the sign-in URL). The protected code does not run, yet an API client that follows the redirect receives the sign-in page with status 200. For machine tokens, auth.protect({ token: \"api_key\" }) answers 401. When the caller is not a browser page, call auth(), check isAuthenticated and has(), and return 401 or 403 yourself.",
+      "avoid": "auth.protect() in a Route Handler or Server Action when the caller expects a 401 or 404",
+      "prefer": "await auth.protect() in pages; const { isAuthenticated } = await auth() with an explicit status in Route Handlers and Server Actions",
       "checklist": [
-        "Use auth.protect() when a 404/redirect is the desired answer",
-        "Use auth() + isAuthenticated when you return a custom status or body",
-        "Remember Server Actions get 401, not a redirect",
-        "Remember machine tokens get 401 and session tokens get 404 from a Route Handler"
+        "Use auth.protect() in pages, where a redirect is the right answer",
+        "Use auth() + isAuthenticated in Route Handlers and return 401 yourself",
+        "Use auth() + has() and return 403 for a signed-in user without the permission",
+        "Test the signed-out answer of every API route"
       ],
       "source": "https://clerk.com/docs/nextjs/guides/secure/protect-content",
       "sources": [
+        "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/protect.ts#L113-L126",
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/auth.ts#L164-L182",
         "https://clerk.com/docs/nextjs/guides/secure/authorization-checks"
       ],
       "exampleLang": "tsx",
-      "example": "// page.tsx — redirects unauthenticated visitors, 404s unauthorized ones\nimport { auth } from '@clerk/nextjs/server'\nexport default async function Page() {\n  await auth.protect()\n  return <h1>Hello</h1>\n}\n\n// app/actions.ts — Server Action: 401 instead of a redirect\n'use server'\nimport { auth } from '@clerk/nextjs/server'\nexport async function createPost(formData: FormData) {\n  const { isAuthenticated, userId } = await auth()\n  if (!isAuthenticated) throw new Error('You must be signed in to create a post.')\n  // ...\n}"
+      "example": "// app/dashboard/page.tsx — redirects signed-out visitors, 404 without the role\nimport { auth } from '@clerk/nextjs/server'\n\nexport default async function Page() {\n  await auth.protect({ role: 'org:admin' })\n  return <h1>Hello</h1>\n}\n\n// app/api/invoices/route.ts — own status codes\nimport { auth } from '@clerk/nextjs/server'\n\nexport async function GET() {\n  const { isAuthenticated, has, userId } = await auth()\n  if (!isAuthenticated) return Response.json({ error: 'Unauthorized' }, { status: 401 })\n  if (!has({ permission: 'org:invoices:read' })) return Response.json({ error: 'Forbidden' }, { status: 403 })\n  return Response.json({ userId })\n}"
     },
     {
       "id": "CLERK-NEXT-BP-013",
@@ -559,7 +561,7 @@
       "title": "Wrap auth-reading Server Components in <Suspense> when Cache Components are enabled",
       "appliesTo": "Next.js apps created with the current create-next-app defaults",
       "when": "A Server Component calls auth(), currentUser() or renders <Show>",
-      "guidance": "New Next.js applications enable Cache Components, and `next build` then fails when request data is read outside a <Suspense> boundary. Put a loading.tsx next to any page that reads auth data — it wraps the page in <Suspense> — and wrap smaller auth-dependent subtrees (<Show>, <SignIn />, a component calling auth()) in their own <Suspense> as close to the auth-dependent UI as possible. This also keeps the rest of the page statically renderable.",
+      "guidance": "With cacheComponents enabled, as in new Next.js applications, `next build` fails when request data is read outside a <Suspense> boundary. Put a loading.tsx next to any page that reads auth data — it wraps the page in <Suspense> — and wrap smaller auth-dependent subtrees (<Show>, <SignIn />, a component calling auth()) in their own <Suspense> as close to the auth-dependent UI as possible. This also keeps the rest of the page statically renderable.",
       "avoid": "An async page that awaits auth() with no loading.tsx or <Suspense> around it",
       "prefer": "export default function Page() { return <Suspense><TeamSettings /></Suspense> } with async TeamSettings calling auth()",
       "checklist": [
@@ -574,7 +576,7 @@
         "https://clerk.com/docs/nextjs/guides/development/custom-sign-in-or-up-page"
       ],
       "exampleLang": "tsx",
-      "example": "// app/page.tsx\nimport { Suspense } from 'react'\nexport default function Page() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <TeamSettings />\n    </Suspense>\n  )\n}\n\nasync function TeamSettings() {\n  const { has } = await auth()\n  if (!has({ permission: 'org:team_settings:manage' })) return null\n  return <h1>Team Settings</h1>\n}"
+      "example": "// app/page.tsx\nimport { Suspense } from 'react'\nimport { auth } from '@clerk/nextjs/server'\n\nexport default function Page() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <TeamSettings />\n    </Suspense>\n  )\n}\n\nasync function TeamSettings() {\n  const { has } = await auth()\n  if (!has({ permission: 'org:team_settings:manage' })) return null\n  return <h1>Team Settings</h1>\n}"
     },
     {
       "id": "CLERK-NEXT-BP-017",
@@ -647,7 +649,7 @@
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/CHANGELOG.md#L689-L693"
       ],
       "exampleLang": "tsx",
-      "example": "'use client'\nimport { Show } from '@clerk/nextjs'\n\n// before: <SignedIn>…</SignedIn> / <SignedOut>…</SignedOut> / <Protect role=\"admin\">…\n// after:\n<Show when=\"signed-in\"><UserButton /></Show>\n<Show when=\"signed-out\"><SignInButton /></Show>\n<Show when={{ permission: 'org:billing:manage' }} fallback={<Upgrade />}>\n  <BillingPanel />\n</Show>\n<Show when={{ role: 'org:admin' }}><AdminTools /></Show>\n<Show when={{ plan: 'pro' }}><ProFeatures /></Show>"
+      "example": "import { Show, SignInButton, UserButton } from '@clerk/nextjs'\n\n// before: <SignedIn>…</SignedIn> / <SignedOut>…</SignedOut> / <Protect role=\"admin\">…\nexport function Nav() {\n  return (\n    <nav>\n      <Show when=\"signed-in\"><UserButton /></Show>\n      <Show when=\"signed-out\"><SignInButton /></Show>\n      <Show when={{ permission: 'org:billing:manage' }} fallback={<span>No billing access</span>}>\n        <a href=\"/billing\">Billing</a>\n      </Show>\n      <Show when={{ role: 'org:admin' }}><a href=\"/admin\">Admin</a></Show>\n    </nav>\n  )\n}"
     },
     {
       "id": "CLERK-NEXT-BP-020",
@@ -675,13 +677,13 @@
     {
       "id": "CLERK-NEXT-BP-021",
       "topic": "client-components-and-hooks",
-      "severity": "should",
+      "severity": "must",
       "title": "Use useReverification() for sensitive operations instead of rolling your own step-up flow",
       "appliesTo": "Sensitive actions such as deleting an account or changing an email",
       "when": "A Clerk resource method can fail with a session reverification error",
-      "guidance": "Clerk's session reverification flow lets a user re-prove possession of their credential before a sensitive operation. useReverification() wraps a fetch/action so Clerk can run the reverification UI when the server answers with a reverification error, and returns a tuple you call instead of the raw function. Using it keeps the flow consistent with the Clerk components, and it is the documented replacement for building a custom step-up prompt.",
+      "guidance": "Clerk's session reverification flow lets a user re-prove possession of their credential before a sensitive operation. useReverification() wraps a fetch/action so Clerk can run the reverification UI when the server answers with a reverification error, and returns one function that you call instead of the raw one. When the user closes the dialog, that function rejects with an error that isReverificationCancelledError() from @clerk/nextjs/errors recognises. Using it keeps the flow consistent with the Clerk components, and it is the documented replacement for building a custom step-up prompt.",
       "avoid": "Catching a reverification error manually and building a bespoke re-auth modal",
-      "prefer": "const [updateUser] = useReverification(updateUserRaw); await updateUser({ … })",
+      "prefer": "const updateUser = useReverification(updateUserRaw); await updateUser({ … })",
       "checklist": [
         "Wrap the sensitive call in useReverification()",
         "Trigger the wrapped function instead of the raw one",
@@ -693,7 +695,7 @@
         "https://clerk.com/docs/nextjs/reference/objects/session"
       ],
       "exampleLang": "tsx",
-      "example": "'use client'\nimport { useReverification, useUser } from '@clerk/nextjs'\n\nexport default function DeleteAccount() {\n  const { user } = useUser()\n  const [deleteSelf] = useReverification(() => user?.delete())\n  return <button onClick={() => deleteSelf()}>Delete account</button>\n}"
+      "example": "'use client'\nimport { useReverification, useUser } from '@clerk/nextjs'\nimport { isReverificationCancelledError } from '@clerk/nextjs/errors'\n\nexport default function DeleteAccount() {\n  const { user } = useUser()\n  const deleteSelf = useReverification(() => user?.delete())\n\n  async function onClick() {\n    try {\n      await deleteSelf()\n    } catch (err) {\n      if (isReverificationCancelledError(err)) return // the user closed the dialog\n      throw err\n    }\n  }\n  return <button onClick={onClick}>Delete account</button>\n}"
     },
     {
       "id": "CLERK-NEXT-BP-022",
@@ -757,6 +759,8 @@
       "checklist": [
         "Import verifyWebhook from '@clerk/nextjs/webhooks'",
         "await verifyWebhook(req) before reading evt.data",
+        "Type the handler parameter as NextRequest",
+        "Keep the webhook route public in clerkMiddleware()",
         "Return 200 on success and 400 when verification throws",
         "Set CLERK_WEBHOOK_SIGNING_SECRET in the deployment environment"
       ],
@@ -767,7 +771,7 @@
         "https://clerk.com/docs/nextjs/getting-started/quickstart.md"
       ],
       "exampleLang": "ts",
-      "example": "// app/api/webhooks/clerk/route.ts\nimport { verifyWebhook } from '@clerk/nextjs/webhooks'\n\nexport async function POST(req: Request) {\n  try {\n    const evt = await verifyWebhook(req)\n    if (evt.type === 'user.created') console.log('New user:', evt.data.id)\n    return new Response('Success', { status: 200 })\n  } catch (err) {\n    console.error('Webhook verification failed:', err)\n    return new Response('Webhook verification failed', { status: 400 })\n  }\n}"
+      "example": "// app/api/webhooks/clerk/route.ts\nimport { verifyWebhook } from '@clerk/nextjs/webhooks'\nimport type { NextRequest } from 'next/server'\n\nexport async function POST(req: NextRequest) {\n  try {\n    const evt = await verifyWebhook(req)\n    if (evt.type === 'user.created') console.log('New user:', evt.data.id)\n    return new Response('Success', { status: 200 })\n  } catch (err) {\n    console.error('Webhook verification failed:', err)\n    return new Response('Webhook verification failed', { status: 400 })\n  }\n}"
     },
     {
       "id": "CLERK-NEXT-BP-025",
@@ -778,7 +782,7 @@
       "when": "The body has already been consumed or re-encoded by a parser",
       "guidance": "The Svix signature is computed over the exact request bytes. For an App Router Route Handler, pass the Request you received straight to verifyWebhook(req) and do not read the body first. For the Pages Router, @clerk/nextjs reconstructs a Request by JSON.stringify-ing req.body, which only matches the signature when the payload round-trips byte-for-byte; keep a single JSON body parser and never mutate the body, or better, move the endpoint to a Route Handler and pass the original Request. Either way, verification must happen before any business logic runs.",
       "avoid": "await req.json() followed by verifyWebhook(req) in the same App Router handler",
-      "prefer": "export const POST = async (req: Request) => { const evt = await verifyWebhook(req); … }",
+      "prefer": "export const POST = async (req: NextRequest) => { const evt = await verifyWebhook(req); … }",
       "checklist": [
         "Pass the untouched Request to verifyWebhook()",
         "Do not add a body-parsing middleware ahead of verification",
@@ -790,53 +794,56 @@
         "https://clerk.com/docs/nextjs/getting-started/quickstart.md"
       ],
       "exampleLang": "ts",
-      "example": "export async function POST(req: Request) {\n  // correct: hand the original Request to verifyWebhook\n  const evt = await verifyWebhook(req)\n\n  // wrong: reading the body first (or re-stringifying it) breaks the Svix HMAC\n  // const body = await req.json()\n  // await verifyWebhook(new Request(req.url, { method: 'POST', body: JSON.stringify(body) }))\n\n  return Response.json({ ok: true, id: evt.data.id })\n}"
+      "example": "import { verifyWebhook } from '@clerk/nextjs/webhooks'\nimport type { NextRequest } from 'next/server'\n\nexport async function POST(req: NextRequest) {\n  // correct: hand the original Request to verifyWebhook\n  const evt = await verifyWebhook(req)\n\n  // wrong: reading the body first (or re-stringifying it) breaks the Svix HMAC\n  // const body = await req.json()\n  // await verifyWebhook(new Request(req.url, { method: 'POST', body: JSON.stringify(body) }))\n\n  return Response.json({ ok: true, id: evt.data.id })\n}"
     },
     {
       "id": "CLERK-NEXT-BP-026",
       "topic": "webhooks-and-user-sync",
-      "severity": "should",
+      "severity": "must",
       "title": "Make webhook handlers idempotent and keyed on the Svix message id",
       "appliesTo": "User and Organization sync into your own database",
       "when": "Upserting users, organizations or memberships from Clerk events",
-      "guidance": "Svix retries deliveries, so the same event can arrive more than once and out of order. Store the svix-id header with the processed event (or use it as a unique key) and skip duplicates. Treat user.created and user.updated with the same upsert; treat user.deleted as a soft or hard delete keyed on evt.data.id. For organization events keep the organization id and membership ids as the natural keys. Respond quickly — do the heavy work asynchronously — because a slow or failing handler triggers retries.",
-      "avoid": "INSERT without a conflict strategy, or assuming events arrive in creation order",
-      "prefer": "Upsert by evt.data.id and record the svix-id before acknowledging",
+      "guidance": "Svix retries deliveries, so the same event can arrive more than once and out of order. Verify first. Then write the change and the svix-id in one transaction: a svix-id stored before the write makes the retry of a failed write look like a duplicate, and the event is lost. Treat user.created and user.updated with the same upsert, but skip an event whose data.updated_at is older than the stored one. Make user.deleted a soft delete, so that a late user.updated cannot bring the user back. For organization events keep the organization id and membership ids as the natural keys. Respond quickly — do the heavy work asynchronously — because a slow or failing handler triggers retries.",
+      "avoid": "Storing the svix-id before the write succeeded, INSERT without a conflict strategy, or assuming events arrive in creation order",
+      "prefer": "Upsert by evt.data.id and record the svix-id in the same transaction, then answer 200",
       "checklist": [
         "Persist or dedupe on the svix-id header",
         "Upsert on user.created and user.updated with the same code path",
-        "Handle user.deleted by evt.data.id",
+        "Skip events with an older data.updated_at",
+        "Soft-delete on user.deleted by evt.data.id",
         "Acknowledge with 200 only after the write succeeds"
       ],
-      "source": "https://clerk.com/docs/guides/development/clerk-environment-variables.md",
+      "source": "https://clerk.com/docs/guides/development/webhooks/overview",
       "sources": [
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/webhooks.ts#L50-L57",
-        "https://clerk.com/docs/guides/users/managing.md"
+        "https://clerk.com/docs/guides/development/webhooks/syncing",
+        "https://clerk.com/docs/guides/development/clerk-environment-variables.md"
       ],
       "exampleLang": "ts",
-      "example": "export async function POST(req: Request) {\n  const svixId = req.headers.get('svix-id')\n  if (!svixId) return new Response('Missing headers', { status: 400 })\n\n  const seen = await db.webhookEvent.findUnique({ where: { svixId } })\n  if (seen) return new Response('Duplicate', { status: 200 })   // Svix retry\n\n  const evt = await verifyWebhook(req)\n  await db.webhookEvent.create({ data: { svixId } })\n\n  if (evt.type === 'user.created' || evt.type === 'user.updated') {\n    await db.user.upsert({ where: { id: evt.data.id }, create: {...}, update: {...} })\n  }\n  if (evt.type === 'user.deleted') {\n    await db.user.deleteMany({ where: { id: evt.data.id } })\n  }\n  return new Response('Success', { status: 200 })\n}"
+      "example": "import { verifyWebhook } from '@clerk/nextjs/webhooks'\nimport type { NextRequest } from 'next/server'\nimport { db } from '@/lib/db' // Prisma; svixId is unique\n\nexport async function POST(req: NextRequest) {\n  const svixId = req.headers.get('svix-id') ?? ''\n  const evt = await verifyWebhook(req).catch(() => null)\n  if (!evt) return new Response('Invalid signature', { status: 400 })\n\n  // one transaction: a failed write also drops the svix-id, so the retry runs again\n  await db.$transaction(async (tx) => {\n    if (await tx.webhookEvent.findUnique({ where: { svixId } })) return\n    await tx.webhookEvent.create({ data: { svixId } })\n\n    if (evt.type === 'user.created' || evt.type === 'user.updated') {\n      const { id, updated_at, first_name } = evt.data\n      const old = await tx.user.findUnique({ where: { id } })\n      if (old && (old.deletedAt || old.clerkUpdatedAt > updated_at)) return // late event\n      const data = { firstName: first_name, clerkUpdatedAt: updated_at }\n      await tx.user.upsert({ where: { id }, create: { id, ...data }, update: data })\n    }\n    if (evt.type === 'user.deleted' && evt.data.id) {\n      const { id } = evt.data, deletedAt = new Date()\n      await tx.user.upsert({ where: { id }, create: { id, clerkUpdatedAt: 0, deletedAt }, update: { deletedAt } })\n    }\n  })\n  return new Response('Success', { status: 200 })\n}"
     },
     {
       "id": "CLERK-NEXT-BP-027",
       "topic": "webhooks-and-user-sync",
       "severity": "should",
-      "title": "Never read user data back from Clerk when the webhook payload already carries it",
+      "title": "Sync from the webhook payload and avoid a Backend API read for every event",
       "appliesTo": "Webhook-driven data sync",
       "when": "Processing a Clerk webhook event",
-      "guidance": "The verified event payload contains the resource snapshot (evt.data) for the event type, so syncing does not require an additional Backend API round trip. Extra reads consume the Backend API rate limit and introduce a race where the record has already changed. Use the payload as the source of truth for the sync, and reserve clerkClient() calls for data the event does not carry.",
+      "guidance": "The verified event payload contains the resource snapshot (evt.data) for the event type, so syncing does not require an additional Backend API round trip. Extra reads consume the Backend API rate limit. The payload is a snapshot of the moment of the event and can arrive late, so compare data.updated_at with the stored value before you write. When a decision needs the current state, fetch the object with clerkClient() instead.",
       "avoid": "Looping over webhook events and calling clerkClient().users.getUser for each one",
-      "prefer": "Upsert from evt.data directly; call the Backend API only for fields the event lacks",
+      "prefer": "Upsert from evt.data directly; call the Backend API for fields the event lacks or when the current state matters",
       "checklist": [
         "Read ids, names and metadata from evt.data",
         "Keep Backend API calls out of the hot webhook path",
         "Watch the Backend API rate limits if you must enrich"
       ],
-      "source": "https://clerk.com/docs/guides/how-clerk-works/system-limits",
+      "source": "https://clerk.com/docs/guides/development/webhooks/overview",
       "sources": [
+        "https://clerk.com/docs/guides/how-clerk-works/system-limits",
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/webhooks.ts#L50-L57"
       ],
       "exampleLang": "ts",
-      "example": "// the verified event already carries the snapshot\nconst evt = await verifyWebhook(req)\nif (evt.type === 'user.created') {\n  await db.user.upsert({\n    where: { id: evt.data.id },\n    create: { id: evt.data.id, email: evt.data.email_addresses[0]?.email_address },\n    update: {},\n  })\n}\n\n// avoid: an extra Backend API call per event\n// const client = await clerkClient()\n// const user = await client.users.getUser(evt.data.id)"
+      "example": "// the verified event already carries the snapshot\nconst evt = await verifyWebhook(req) // req: NextRequest of the route handler\nif (evt.type === 'user.created') {\n  await db.user.upsert({\n    where: { id: evt.data.id },\n    create: { id: evt.data.id, email: evt.data.email_addresses[0]?.email_address },\n    update: {},\n  })\n}\n\n// avoid: an extra Backend API call per event\n// const client = await clerkClient()\n// const user = await client.users.getUser(evt.data.id)"
     },
     {
       "id": "CLERK-NEXT-BP-028",
@@ -866,7 +873,7 @@
     {
       "id": "CLERK-NEXT-BP-029",
       "topic": "organizations-and-rbac",
-      "severity": "must",
+      "severity": "should",
       "title": "Prefer permission-based checks over role-based and feature-based over plan-based",
       "appliesTo": "Authorization with Organizations and Billing",
       "when": "Writing an authorization check with has() or <Show>",
@@ -939,15 +946,16 @@
       "id": "CLERK-NEXT-BP-032",
       "topic": "organizations-and-rbac",
       "severity": "should",
-      "title": "Keep authorization metadata in Clerk's Organization metadata rather than in a parallel table",
+      "title": "Keep Organization settings in Clerk's metadata, and know that has() does not read them",
       "appliesTo": "Organization configuration such as plans, quotas or feature flags",
-      "guidance": "Organization metadata is attached to the Organization in Clerk and is available in the session token, so it can drive both server-side has() checks and client rendering without an extra query. publicMetadata is readable by the client, privateMetadata is server-only, and unsafeMetadata can be written from the client — pick deliberately. Keep an authoritative copy in your own database only if you need relational queries over it, and then treat Clerk as the source of truth for membership and roles.",
+      "guidance": "Organization metadata is attached to the Organization in Clerk. publicMetadata is readable by the client and privateMetadata is server-only; both can be written only through the Backend API. Neither is in the session token unless you add single fields as custom claims in the Clerk Dashboard (keep them under 1.2KB; a change shows after the next token refresh). has() never reads metadata: it checks roles, custom permissions, features and plans only. Keep an authoritative copy in your own database only if you need relational queries over it, and then treat Clerk as the source of truth for membership and roles.",
       "avoid": "Replicating roles and memberships into local tables and checking those instead of Clerk",
       "prefer": "Organization publicMetadata / privateMetadata for configuration, Clerk membership for roles",
       "checklist": [
         "Use publicMetadata for client-readable flags",
         "Use privateMetadata for server-only data",
-        "Never trust unsafeMetadata for authorization"
+        "Add a field as a session token claim when you need it on every request",
+        "Do not expect has() to see metadata"
       ],
       "source": "https://clerk.com/docs/guides/organizations/metadata",
       "sources": [
@@ -955,7 +963,8 @@
         "https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures"
       ],
       "exampleLang": "ts",
-      "example": "import { clerkClient } from '@clerk/nextjs/server'\n\nconst client = await clerkClient()\nawait client.organizations.updateOrganizationMetadata(orgId, {\n  publicMetadata: { plan: 'pro' },        // readable on the client\n  privateMetadata: { internalSeatLimit: 50 }, // server-only\n})\n\n// unsafeMetadata is writable from the client - never use it for authorization"
+      "example": "import { clerkClient } from '@clerk/nextjs/server'\n\nexport async function saveOrgSettings(orgId: string) {\n  const client = await clerkClient()\n  await client.organizations.updateOrganizationMetadata(orgId, {\n    publicMetadata: { region: 'eu' }, // readable on the client\n    privateMetadata: { internalSeatLimit: 50 }, // server-only\n  })\n}",
+      "when": "Storing settings, quotas or flags for an Organization"
     },
     {
       "id": "CLERK-NEXT-BP-033",
@@ -1056,25 +1065,26 @@
       "id": "CLERK-NEXT-BP-037",
       "topic": "security-and-env",
       "severity": "should",
-      "title": "Know where Clerk stores the session: __client_uat plus the httpOnly __session cookie",
+      "title": "Know where Clerk stores the session: __session on your domain, __client on the Frontend API domain",
       "appliesTo": "Cookie and proxy configuration",
       "when": "Debugging session loss behind a proxy or on a custom domain",
-      "guidance": "Clerk's session cookies are httpOnly and scoped to the Frontend API domain, and __client_uat is the client-side marker that tells the app whether a session exists. Requests from a Client Component to a Route Handler read the session from those cookies and do not need a Bearer token. Misconfigured domains, third-party cookie blocking or a proxy that strips the Clerk headers break the handshake and surface as the auth() 'can't detect usage of clerkMiddleware()' error. Clerk's routing guidance covers the satellite and proxy setups for multi-domain apps.",
+      "guidance": "Clerk uses three cookies. __session holds the session token (a JWT that lives 60 seconds) on the domain of your app; the browser SDK writes it, so it is not HttpOnly and an XSS hole can read it. __client is the long-lived token, HttpOnly, on the Frontend API domain. __client_uat tells the app whether a session exists. Requests from a Client Component to a Route Handler read the session from those cookies and do not need a Bearer token. A wrong domain or proxy setup breaks the handshake. The error 'can't detect usage of clerkMiddleware()' means that the middleware did not run for the route. Clerk's routing guidance covers the satellite and proxy setups for multi-domain apps.",
       "avoid": "Assuming a Bearer token is required for same-origin client→Route Handler calls",
       "prefer": "Keep cookies first-party, use Clerk's proxy/satellite configuration for custom domains",
       "checklist": [
         "Do not require a Bearer token for same-origin session calls",
         "Review the proxy / satellite configuration when the app is on a separate domain",
-        "Never strip Clerk's headers in an upstream proxy"
+        "Forward cookies and the Location header unchanged in an upstream proxy",
+        "Treat __session as readable by scripts and prevent XSS"
       ],
-      "source": "https://clerk.com/docs/guides/how-clerk-works/cookies",
+      "source": "https://clerk.com/docs/guides/how-clerk-works/overview",
       "sources": [
         "https://clerk.com/docs/guides/how-clerk-works/routing",
         "https://clerk.com/docs/guides/how-clerk-works/tokens-and-signatures",
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/errors.ts#L22-L32"
       ],
       "exampleLang": "ts",
-      "example": "// same-origin Client Component -> Route Handler: the session rides in the\n// httpOnly Clerk cookie set on the Frontend API domain, so no Bearer token is needed\nexport const GET = async () => {\n  const { userId } = await auth()\n  if (!userId) return Response.json(null, { status: 401 })\n  return Response.json({ userId })\n}\n\n// upstream proxies must forward Clerk's request headers; stripping them\n// produces \"Clerk: auth() was called but Clerk can't detect usage of clerkMiddleware()\"\n"
+      "example": "import { auth } from '@clerk/nextjs/server'\n\n// same-origin Client Component -> Route Handler: the browser sends the\n// __session cookie of your own domain, so no Bearer token is needed\nexport const GET = async () => {\n  const { userId } = await auth()\n  if (!userId) return Response.json(null, { status: 401 })\n  return Response.json({ userId })\n}"
     },
     {
       "id": "CLERK-NEXT-BP-038",
@@ -1083,13 +1093,14 @@
       "title": "Tune abuse protection (bot protection, user lockout, enumeration) at the instance level",
       "appliesTo": "Production Clerk instances",
       "when": "Hardening sign-up and sign-in against automated abuse",
-      "guidance": "Clerk's Protect features run at the instance level: bot protection challenges automated sign-ups and sign-ins, user lockout throttles repeated failed attempts, and user enumeration protection flattens the responses that would otherwise reveal whether an account exists. Because the end-user experience is affected, decide them deliberately per environment, and account for bot protection when automating tests — the quickstart notes that an automated browser can be blocked and that Clerk's test email convention plus the 424242 verification code is the supported path.",
+      "guidance": "Clerk's Protect features run at the instance level: bot protection challenges automated sign-ups and sign-ins, user lockout throttles repeated failed attempts, and user enumeration protection flattens the responses that would otherwise reveal whether an account exists. Because the end-user experience is affected, decide them deliberately per environment, and account for bot protection when automating tests — the quickstart notes that an automated browser can be blocked and that Clerk's test email convention plus the 424242 verification code is the supported path. That needs Test mode: use it in development instances only, because with it anyone can sign in as a +clerk_test address with 424242.",
       "avoid": "Building custom rate limiting for Clerk's own sign-in endpoints",
       "prefer": "Enable the Protect features in the Clerk Dashboard and test with Clerk's test-user conventions",
       "checklist": [
         "Enable bot protection and user lockout for production",
         "Enable user enumeration protection where account existence is sensitive",
-        "Use Clerk test emails and the 424242 code in automated sign-in tests"
+        "Use Clerk test emails and the 424242 code in automated tests of a development instance",
+        "Keep Test mode disabled in production"
       ],
       "source": "https://clerk.com/docs/guides/protect/bot-protection",
       "sources": [
@@ -1097,7 +1108,7 @@
         "https://clerk.com/docs/nextjs/getting-started/quickstart.md"
       ],
       "exampleLang": "bash",
-      "example": "# automated sign-in against an instance with bot protection enabled\nnpx -y clerk@latest users create \\\n  --email \"qa-agent+clerk_test@example.com\" \\\n  --password \"correct-horse-battery-1\" \\\n  --yes\n\n# the verification code prompt for @clerk_test addresses accepts 424242"
+      "example": "# development instance only (Test mode)\nnpx -y clerk@latest users create \\\n  --email \"qa-agent+clerk_test@example.com\" \\\n  --password \"$QA_USER_PASSWORD\" \\\n  --yes\n\n# the verification code prompt for +clerk_test addresses accepts 424242"
     },
     {
       "id": "CLERK-NEXT-BP-039",
@@ -1106,7 +1117,7 @@
       "title": "Remove use of authMiddleware() — it was deleted in @clerk/nextjs 6.0.0",
       "appliesTo": "Apps upgrading from @clerk/nextjs 5 or earlier",
       "when": "Searching an old codebase for middleware imports",
-      "guidance": "The 6.0.0 changelog entry reads 'Removes deprecated APIs: authMiddleware(), redirectToSignIn(), and redirectToSignUp()'. In 7.x the server entry point exports clerkMiddleware and no authMiddleware, so an old `import { authMiddleware } from '@clerk/nextjs/server'` resolves to undefined and calling it throws. Replace it with clerkMiddleware() and move any route protection out of the middleware into per-resource checks. withClerkMiddleware from v4 has been gone far longer.",
+      "guidance": "The 6.0.0 changelog entry reads 'Removes deprecated APIs: authMiddleware(), redirectToSignIn(), and redirectToSignUp()'. In 7.x the server entry point exports clerkMiddleware and no authMiddleware, so an old `import { authMiddleware } from '@clerk/nextjs/server'` stops `next build` with \"Export authMiddleware doesn't exist in target module\". Replace it with clerkMiddleware() and move any route protection out of the middleware into per-resource checks. withClerkMiddleware from v4 has been gone far longer.",
       "avoid": "import { authMiddleware } from '@clerk/nextjs/server'",
       "prefer": "import { clerkMiddleware } from '@clerk/nextjs/server'",
       "checklist": [
@@ -1130,7 +1141,7 @@
       "title": "Move every server import from the package root onto @clerk/nextjs/server",
       "appliesTo": "Apps upgrading from any pre-5 layout",
       "when": "Upgrading to @clerk/nextjs 5 or later",
-      "guidance": "The 5.0.0 changelog records the move of the server-side APIs from '@clerk/nextjs' to '@clerk/nextjs/server': WebhookEventType, WebhookEvent, verifyToken, redirectToSignIn, auth, buildClerkProps, clerkClient, currentUser, getAuth, redirectToSignUp and authMiddleware. In 7.x the root module still declares `export declare const auth: never` as a compile-time hint, and the published root export snapshot confirmed by the upstream test contains no `auth`. Auditing for `from '@clerk/nextjs'` imports of server helpers is therefore the highest-value migration step.",
+      "guidance": "The 5.0.0 changelog records the move of the server-side APIs from '@clerk/nextjs' to '@clerk/nextjs/server': WebhookEventType, WebhookEvent, verifyToken, redirectToSignIn, auth, buildClerkProps, clerkClient, currentUser, getAuth, redirectToSignUp and authMiddleware. In 7.x the root module still declares `export declare const auth: never` as a compile-time hint, and the root exports contain none of these helpers, so `next build` fails on such an import. Auditing for `from '@clerk/nextjs'` imports of server helpers is therefore the highest-value migration step.",
       "avoid": "import { auth, clerkClient, currentUser } from '@clerk/nextjs'",
       "prefer": "import { auth, clerkClient, currentUser } from '@clerk/nextjs/server'",
       "checklist": [
@@ -1142,7 +1153,7 @@
       "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/index.ts#L100-L110",
       "sources": [
         "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/__tests__/__snapshots__/exports.test.ts.snap#L3-L63",
-        "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/CHANGELOG.md#L1459-L1514"
+        "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/CHANGELOG.md#L5012-L5014"
       ],
       "exampleLang": "ts",
       "example": "// before — root entry point has no auth (only `export declare const auth: never`)\n// import { auth, clerkClient, currentUser } from '@clerk/nextjs'\n\n// after\nimport { auth, clerkClient, currentUser } from '@clerk/nextjs/server'\n\nexport default async function Page() {\n  const { userId } = await auth()\n  const user = userId ? await currentUser() : null\n  return <div>{user?.firstName}</div>\n}"

@@ -7,7 +7,7 @@ pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL
 ([rate-limiting.md](https://docs.nestjs.com/security/rate-limiting.md),
 [llms-full.txt#rate-limiting](https://docs.nestjs.com/llms-full.txt#rate-limiting)).
 
-- Rules: **6** unique ids, prefix `NEST-THROTTLE-` — **1 blocking**, **5 advisory**.
+- Rules: **6** unique ids, prefix `NEST-THROTTLE-` — **2 blocking**, **4 advisory**.
 - Best practices: **24** entries, prefix `NEST-THROTTLE-BP-`, across the 4 mandated topics.
 - Engine-independent contract inventory: **48** numbered rows in [`sdk-contracts.md`](sdk-contracts.md).
 - Per-rule status and justification: [`evidence.md`](evidence.md).
@@ -17,7 +17,7 @@ pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | NEST-THROTTLE-001 | participants `numericOptions` | yes | Effective guard values for `limit`, `ttl` and `blockDuration` (module options or `@Throttle()` metadata) must be numeric or numeric strings; the guard throws `Invalid "<option>" for the "<name>" throttler: expected a number, got …` otherwise. |
-| NEST-THROTTLE-002 | `argumentContract` `present` | no | `ThrottlerModule.forRootAsync()` has no default and reads `options.imports` immediately, so calling it without an argument throws while the module is defined. |
+| NEST-THROTTLE-002 | `argumentContract` `present` | yes | `ThrottlerModule.forRootAsync()` has no default and reads `options.imports` immediately, so calling it without an argument throws while the module is defined. |
 | NEST-THROTTLE-003 | manifest `engines.node` | no | Consumer `package.json` `engines.node` must overlap `^20.19.0 \|\| ^22.12.0 \|\| >=24.0.0`, the range this release declares. |
 | NEST-THROTTLE-004 | `argumentContract` `atLeastOnePresent` | no | `ThrottlerModule.forRootAsync({...})` must provide one of `useFactory`, `useClass` or `useExisting`; with none of the three the options provider injects `[options.useExisting \|\| options.useClass]`, which resolves to nothing. |
 | NEST-THROTTLE-005 | `argumentContract` `plainObject` | no | `@Throttle(...)` takes one options object keyed by throttler name since v5; the removed two-parameter form `@Throttle(limit, ttl)` registers no metadata. |
@@ -53,9 +53,9 @@ pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL
 
 ## Zero-false-positive notes
 
-- Blocking is limited to the existing `numericOptions` participants contract with a paired upstream
-  test (NEST-THROTTLE-001). The manifest `engines.node` rule (NEST-THROTTLE-003) and everything new
-  are advisory.
+- Two rules block: the `numericOptions` participants contract with a paired upstream test
+  (NEST-THROTTLE-001) and the missing `forRootAsync()` argument, reproduced with the pinned release
+  (NEST-THROTTLE-002). The other rules are advisory.
 - NEST-THROTTLE-004 uses `atLeastOnePresent` with `allowMissing: true`: it only reports the case
   where a `forRootAsync` options object is present and declares none of `useFactory`/`useClass`/
   `useExisting`. Combinations that are merely redundant (for example `useFactory` plus `useClass`)

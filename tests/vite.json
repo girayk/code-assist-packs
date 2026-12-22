@@ -1,0 +1,182 @@
+[
+  {
+    "rule": "VITE-003",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { resolveConfig } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { await (resolveConfig as any)(undefined, 'build'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { resolveConfig } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { await resolveConfig({}, 'build'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-004",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { (loadEnv as any)('x'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv('x', ''); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv('x', false); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv('x', process.cwd()); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-007",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv('local', '.'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-007",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv('dev', '.'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-007",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { loadEnv } from 'vite';",
+        "export async function t(el: any, o: any, s: any) { loadEnv(s, '.'); }"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-001",
+    "blocks": true,
+    "name": "inline callback",
+    "files": {
+      "src/a.tsx": [
+        "import { mergeConfig } from 'vite';",
+        "export const config = () => mergeConfig((() => ({ base: '/x' })) as any, { mode: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-001",
+    "blocks": false,
+    "name": "called callback",
+    "files": {
+      "src/a.tsx": [
+        "import { mergeConfig } from 'vite';",
+        "const shared = ({ mode }: { mode: string }) => ({ base: mode });",
+        "export const config = (env = { mode: 'x' }) => mergeConfig(shared(env), { mode: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-001",
+    "blocks": false,
+    "name": "no base",
+    "files": {
+      "src/a.tsx": [
+        "import { mergeConfig } from 'vite';",
+        "export const config = () => mergeConfig(undefined as any, { mode: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-002",
+    "blocks": false,
+    "name": "optional overrides",
+    "files": {
+      "src/a.tsx": [
+        "import { mergeConfig } from 'vite';",
+        "const ci = process.env.CI ? { build: { sourcemap: true } } : undefined;",
+        "export const config = () => [mergeConfig({ base: '/' }, ci as any), mergeConfig({ base: '/' }, undefined as any)];"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-006",
+    "blocks": true,
+    "name": "empty prefix",
+    "files": {
+      "src/a.tsx": [
+        "import { resolveEnvPrefix } from 'vite';",
+        "export const prefix = () => resolveEnvPrefix({ envPrefix: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-006",
+    "blocks": true,
+    "name": "empty item",
+    "files": {
+      "src/a.tsx": [
+        "import { resolveEnvPrefix } from 'vite';",
+        "export const prefix = () => resolveEnvPrefix({ envPrefix: ['', 'APP_'] });"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-006",
+    "blocks": false,
+    "name": "prefixes",
+    "files": {
+      "src/a.tsx": [
+        "import { resolveEnvPrefix } from 'vite';",
+        "export const prefix = () => [resolveEnvPrefix({ envPrefix: ['VITE_', 'APP_'] }), resolveEnvPrefix({ envPrefix: undefined }), resolveEnvPrefix({})];"
+      ]
+    }
+  },
+  {
+    "rule": "VITE-002",
+    "blocks": true,
+    "name": "callback overrides",
+    "files": {
+      "src/a.tsx": [
+        "import { mergeConfig } from 'vite';",
+        "export const config = () => mergeConfig({ base: '/' }, (({ mode }: any) => ({ mode })) as any);"
+      ]
+    }
+  }
+]

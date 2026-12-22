@@ -78,6 +78,10 @@ Status legend:
 
 `metadataDecorators` in `pack.json` lists the [`@nestjs/common` decorators](https://github.com/nestjs/nest/tree/v12.7.2/packages/common/decorators) that only record metadata. `Bind`, `applyDecorators` and `mixin` are left out because they run other decorators or create a class.
 
+On 12.6.3 the host check of `NEST-CTRL-003` and the middleware check of `NEST-MW-001` do not exist: an application with these values starts. The [12.6.3 pin](../releases/12.6.3.json) lists both as not applicable.
+
+`scope.lookup.constructs` names the class decorators for which Nest creates the class and [passes the instances of its parameter types](https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L1252-L1287). The `instrument` start option can replace every instance (line 1279). Run with 12.7.2 and 12.6.3: the parameter receives the package's own instance, and another object with `useValue`, `useClass`, `useFactory` or `useExisting`.
+
 ## Deferred (needs engine support) / zero-FP omissions
 
 No new selectors were authored for this pack. Each candidate below was evaluated and left

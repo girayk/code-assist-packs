@@ -13,8 +13,8 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 | Rule | API | Check | Severity |
 | --- | --- | --- | --- |
-| `NEST-AXIOS-001` | `HttpModule.register(config)` | Config argument is non-nullish | advisory |
-| `NEST-AXIOS-002` | `HttpModule.registerAsync(options)` | Options argument is non-nullish | advisory |
+| `NEST-AXIOS-001` | `HttpModule.register(config)` | Config argument is non-nullish | blocking |
+| `NEST-AXIOS-002` | `HttpModule.registerAsync(options)` | Options argument is non-nullish | blocking |
 | `NEST-AXIOS-003` | `HttpService.get(url)` | URL argument is supplied | advisory |
 
 Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

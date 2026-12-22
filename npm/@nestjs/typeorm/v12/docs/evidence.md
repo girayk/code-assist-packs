@@ -16,6 +16,8 @@ Full pinned commit of the archive checkout (new rules, best practices, all docum
 ## Status legend
 
 - **Manifest** — decided from package metadata (compares declared semver ranges).
+- **Reproduced** — the rule blocks: the failure follows from the cited source and was reproduced
+  with the pinned package.
 - **Document (advisory)** — the selector only reports an explicit, provable literal misuse; the evidence
   is the runtime contract at the cited lines.
 - **Test** — an upstream test exercises the same runtime failure for the same condition (the rule still
@@ -25,8 +27,8 @@ Full pinned commit of the archive checkout (new rules, best practices, all docum
 
 | Rule | Layer | Status | Evidence | Source | Test |
 | --- | --- | --- | --- | --- | --- |
-| `NEST-TYPEORM-001` | `getRepositoryToken(entity, dataSource?)` argument 0 | Document (advisory) | A nullish entity is rejected with `CircularDependencyException('@InjectRepository()')`; the `nonNullish` test reports only a provable nullish literal. | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 | — |
-| `NEST-TYPEORM-002` | `@InjectRepository(entity, dataSource?)` argument 0 | Document (advisory) | Same guard as `NEST-TYPEORM-001`, reached through the decorator. | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 | — |
+| `NEST-TYPEORM-001` | `getRepositoryToken(entity, dataSource?)` argument 0 | Reproduced | A nullish entity is rejected with `CircularDependencyException('@InjectRepository()')`; the `nonNullish` test reports only a provable nullish literal. | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50 | — |
+| `NEST-TYPEORM-002` | `@InjectRepository(entity, dataSource?)` argument 0 | Reproduced | Same guard as `NEST-TYPEORM-001`, reached through the decorator. | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50 | — |
 | `NEST-TYPEORM-003` | module graph: repository visibility per data source | Document (advisory) | An injected repository must be registered with `TypeOrmModule.forFeature([Entity], dataSource)` in a module visible to the owner (or exported through an import). | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.module.ts#L35-L46 | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/tests/e2e/typeorm.spec.ts#L12-L25 |
 | `NEST-TYPEORM-004` | `manifest` `engines.node` | **Manifest** (advisory) — **new** | The published package declares `engines: { node: ">=20.19.0" }`. The check compares the consumer's declared range with that range; a missing `engines.node` field is not reported. | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/package.json#L30-L32 | — |
 | `NEST-TYPEORM-005` | `TypeOrmModule.forRootAsync(options)` argument 0 | Document (advisory) — **new** | `createAsyncProviders` builds the options provider from `useExisting`/`useFactory`/`useClass`; with none of the three, `createAsyncOptionsProvider` injects `[undefined]` and registers a provider with `useClass: undefined`. The `atLeastOnePresent` check sees only the literal options object; an identifier or spread stays unresolved. | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L170-L206 | — |

@@ -1,0 +1,412 @@
+[
+  {
+    "rule": "IOREDIS-002",
+    "blocks": true,
+    "name": "call without a command",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "export const run = () => redis.call();"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-002",
+    "blocks": false,
+    "name": "call with a command",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "export const run = () => redis.call('ping');"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-002",
+    "blocks": false,
+    "name": "call with a spread list",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "export const run = (args: [string, ...string[]]) => redis.call(...args);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-003",
+    "blocks": true,
+    "name": "no definition",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "redis.defineCommand('myget');"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-003",
+    "blocks": false,
+    "name": "definition from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "export const define = (def: { lua: string }) => redis.defineCommand('myget', def);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-005",
+    "blocks": true,
+    "name": "unknown subscriber role",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { subscriberNodeRole: 'replica' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-005",
+    "blocks": false,
+    "name": "undefined subscriber role",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { subscriberNodeRole: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-005",
+    "blocks": false,
+    "name": "slave",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { subscriberNodeRole: 'slave' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-006",
+    "blocks": true,
+    "name": "unknown node role",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "const cluster = new Cluster([{ host: 'localhost' }]);",
+        "export const nodes = () => cluster.nodes('replica' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-006",
+    "blocks": false,
+    "name": "undefined node role",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "const cluster = new Cluster([{ host: 'localhost' }]);",
+        "export const nodes = () => cluster.nodes(undefined);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-007",
+    "blocks": true,
+    "name": "definition without lua",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "redis.defineCommand('myget', { numberOfKeys: 1 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-007",
+    "blocks": false,
+    "name": "empty lua",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "redis.defineCommand('noop', { numberOfKeys: 0, lua: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-007",
+    "blocks": false,
+    "name": "lua is assigned later",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "const redis = new Redis();",
+        "const definition: any = { numberOfKeys: 0 };",
+        "definition.lua = 'return 1';",
+        "redis.defineCommand('one', definition);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-009",
+    "blocks": true,
+    "name": "resp3 mapping with protocol 2",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ protocol: 2, replyMapping: 'resp3' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-009",
+    "blocks": false,
+    "name": "protocol is undefined",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ protocol: undefined, replyMapping: 'resp3' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-009",
+    "blocks": false,
+    "name": "legacy mapping with protocol 2",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ protocol: 2, replyMapping: 'legacy' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-010",
+    "blocks": true,
+    "name": "empty sentinel list",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: [], name: 'mymaster' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-010",
+    "blocks": false,
+    "name": "null sentinels",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-010",
+    "blocks": false,
+    "name": "false sentinels",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: false as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-010",
+    "blocks": false,
+    "name": "custom connector",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "import { MyConnector } from './connector';",
+        "export const redis = new Redis({ sentinels: [], Connector: MyConnector });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-011",
+    "blocks": true,
+    "name": "sentinels without a master name",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: [{ host: 'localhost', port: 26379 }] });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-011",
+    "blocks": true,
+    "name": "empty master name",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: [{ host: 'localhost', port: 26379 }], name: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-011",
+    "blocks": false,
+    "name": "null sentinels need no name",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-011",
+    "blocks": false,
+    "name": "name in a second options object",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: [{ host: 'localhost', port: 26379 }] }, { name: 'mymaster' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-011",
+    "blocks": false,
+    "name": "numeric name",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ sentinels: [{ host: 'localhost', port: 26379 }], name: 5 as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-013",
+    "blocks": true,
+    "name": "unknown scaleReads",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { scaleReads: 'replica' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-013",
+    "blocks": false,
+    "name": "scaleReads function",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { scaleReads: nodes => nodes[0] });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-013",
+    "blocks": false,
+    "name": "undefined scaleReads",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { scaleReads: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-014",
+    "blocks": true,
+    "name": "interval below one second",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { shardedSubscriberHealthCheckInterval: 500 });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-014",
+    "blocks": false,
+    "name": "null disables the check",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { shardedSubscriberHealthCheckInterval: null });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-014",
+    "blocks": false,
+    "name": "one second",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { shardedSubscriberHealthCheckInterval: 1000 });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-019",
+    "blocks": true,
+    "name": "one fieldset without a list",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ himportFieldsets: { name: 'profile', fields: ['email'] } as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-019",
+    "blocks": false,
+    "name": "empty list",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "export const redis = new Redis({ himportFieldsets: [] });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-019",
+    "blocks": false,
+    "name": "class instance",
+    "files": {
+      "src/a.ts": [
+        "import { Redis } from 'ioredis';",
+        "class Fieldset { name = 'profile'; fields = ['email']; }",
+        "export const redis = new Redis({ himportFieldsets: [new Fieldset()] });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-021",
+    "blocks": true,
+    "name": "null fieldsets on a cluster",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { himportFieldsets: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "IOREDIS-021",
+    "blocks": false,
+    "name": "fieldset list on a cluster",
+    "files": {
+      "src/a.ts": [
+        "import { Cluster } from 'ioredis';",
+        "export const cluster = new Cluster([{ host: 'localhost' }], { himportFieldsets: [{ name: 'profile', fields: ['email'] }] });"
+      ]
+    }
+  }
+]

@@ -30,7 +30,7 @@
         "id": "JOSE-001",
         "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/package.json#L124-L131",
         "requirement": "jose 6.3.1 only publishes the './errors' and './base64url' subpaths. The internal 'jose/util/*' paths are absent from the package exports map, so importing them fails with ERR_PACKAGE_PATH_NOT_EXPORTED.",
-        "fix": "Import the errors namespace from 'jose' (import { errors } from 'jose') or from 'jose/errors', and base64url from 'jose' or 'jose/base64url'."
+        "fix": "Import the errors namespace from 'jose' (import { errors } from 'jose') or the classes from 'jose/errors' (import { JOSEError } from 'jose/errors'), and base64url from 'jose' or its functions from 'jose/base64url' (import { encode, decode } from 'jose/base64url')."
       }
     },
     {
@@ -164,16 +164,27 @@
           "fields": [
             "timeoutDuration"
           ],
-          "expect": "number",
+          "expect": "anyOf",
+          "anyOf": [
+            "number",
+            "string",
+            "boolean",
+            "instanceOf"
+          ],
+          "classes": [
+            "Object"
+          ],
           "integer": true,
           "min": 0,
           "allowMissing": true,
+          "allowNull": true,
+          "objectOnly": true,
           "rule": {
             "id": "JOSE-007",
             "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L439-L445",
             "test": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/test/jwks/remote.test.ts#L480-L488",
-            "requirement": "createRemoteJWKSet(url, { timeoutDuration }) throws TypeError('\"timeoutDuration\" option must be a non-negative integer') for negative, fractional or non-finite timeoutDuration values.",
-            "fix": "Set timeoutDuration to a non-negative integer number of milliseconds (0 disables the timeout)."
+            "requirement": "createRemoteJWKSet(url, { timeoutDuration }) throws TypeError('\"timeoutDuration\" option must be a non-negative integer') for a negative, fractional or non-finite number. Values of another type are ignored.",
+            "fix": "Set timeoutDuration to a whole number of milliseconds, for example 5000. Do not use 0: every fetch then times out at once."
           }
         }
       ]
@@ -200,11 +211,11 @@
             "sha3-384",
             "sha3-512"
           ],
-          "allowMissing": true
+          "allowMissing": true,
+          "allowNull": true
         },
         "rule": {
           "id": "JOSE-008",
-          "advisory": true,
           "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwk/thumbprint.ts#L70-L74",
           "requirement": "calculateJwkThumbprint(key, digestAlgorithm?) throws TypeError('digestAlgorithm must be one of \"sha256\", \"sha384\", \"sha512\", \"sha3-256\", \"sha3-384\", or \"sha3-512\"') for any other digest name; the option defaults to sha256 when omitted.",
           "fix": "Pass one of the six supported digest algorithm names or omit the argument (sha256)."
@@ -226,7 +237,6 @@
         },
         "rule": {
           "id": "JOSE-009",
-          "advisory": true,
           "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/jwks/remote.ts#L432-L436",
           "requirement": "createRemoteJWKSet(url, options?) throws TypeError('url must be an instance of URL'); a string literal such as 'https://as.example.com/jwks' is not accepted.",
           "fix": "Construct the endpoint with new URL('https://as.example.com/jwks') and pass that URL instance."
@@ -263,7 +273,6 @@
           },
           "rule": {
             "id": "JOSE-010",
-            "advisory": true,
             "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/key/import.ts#L315-L322",
             "requirement": "importJWK(jwk, alg?, options?) throws TypeError('\"alg\" argument is required when \"jwk.alg\" is not present') when an asymmetric JWK (kty RSA/EC/OKP/AKP) carries no 'alg' member and no second argument is supplied; 'oct' JWKs are exempt.",
             "fix": "Pass the algorithm as the second argument (importJWK(jwk, 'RS256')) or include 'alg' in the JWK itself."
@@ -289,7 +298,6 @@
         },
         "rule": {
           "id": "JOSE-011",
-          "advisory": true,
           "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/jwt_claims_set.ts#L301-L307",
           "requirement": "JWTClaimsBuilder, the base class of SignJWT and EncryptJWT, throws TypeError('JWT Claims Set MUST be an object') when the constructor payload is not a plain object; omitting the argument is valid and defaults to {}.",
           "fix": "Pass a claims object literal, for example new SignJWT({ 'urn:example:claim': true }), or omit the argument."
@@ -428,16 +436,17 @@
       "appliesTo": "Error handling around verification and decryption",
       "severity": "should",
       "when": "Translating verification failures into HTTP responses or refresh flows",
-      "guidance": "jose throws subclasses of JOSEError with a stable `code` property (ERR_JWT_EXPIRED, ERR_JWT_CLAIM_VALIDATION_FAILED, ERR_JWS_SIGNATURE_VERIFICATION_FAILED, ERR_JOSE_ALG_NOT_ALLOWED, ERR_JOSE_NOT_SUPPORTED, ERR_JWKS_NO_MATCHING_KEY, ERR_JWKS_MULTIPLE_MATCHING_KEYS, ERR_JWKSTimeout, ERR_JWE_DECRYPTION_FAILED, ...). Import the classes from the `errors` namespace exported by 'jose' or from 'jose/errors'. Treat JWTExpired and JWTClaimValidationFailed as authentication failures and JWKS errors as infrastructure problems; never leak raw messages to clients.",
+      "guidance": "jose throws subclasses of JOSEError with a stable `code` property (ERR_JWT_EXPIRED, ERR_JWT_CLAIM_VALIDATION_FAILED, ERR_JWS_SIGNATURE_VERIFICATION_FAILED, ERR_JOSE_ALG_NOT_ALLOWED, ERR_JOSE_NOT_SUPPORTED, ERR_JWKS_NO_MATCHING_KEY, ERR_JWKS_MULTIPLE_MATCHING_KEYS, ERR_JWKS_TIMEOUT, ERR_JWE_DECRYPTION_FAILED, ...). Use the `errors` namespace of 'jose' or import the classes from 'jose/errors'. The client controls the token header, so an unknown kid (JWKSNoMatchingKey) or an unsupported alg (JOSENotSupported) is an invalid token: 401. Only a failed key fetch is an infrastructure problem: JWKSTimeout, JWKSInvalid, the base JOSEError with code ERR_JOSE_GENERIC (no HTTP 200 or no JSON) and fetch's own TypeError. Never leak raw messages to clients.",
       "avoid": "Catching every error and returning 500, or matching on error message strings",
-      "prefer": "if (err instanceof errors.JWTExpired) return refresh(); else if (err instanceof errors.JOSEError) return unauthorized();",
+      "prefer": "if (err instanceof errors.JWTExpired) return refresh(); if (isJwksFetchError(err)) throw err; if (err instanceof errors.JOSEError) return unauthorized();",
       "checklist": [
-        "Import { errors } from 'jose' or 'jose/errors'",
+        "Import { errors } from 'jose', or the classes themselves from 'jose/errors'",
         "Switch on err.code or instanceof for expired/claim/signature failures",
-        "Map JWKSTimeout and JOSENotSupported to 5xx or retry logic, not to 401",
+        "Map JWKSTimeout, JWKSInvalid, ERR_JOSE_GENERIC and fetch errors to 5xx or retry logic, not to 401",
+        "Map JWKSNoMatchingKey and JOSENotSupported to 401: a client can trigger both with a forged header",
         "Never echo raw jose error messages to end users"
       ],
-      "example": "import { errors } from 'jose';\n\ntry {\n  await jwtVerify(token, key);\n} catch (err) {\n  if (err instanceof errors.JWTExpired) return res.status(401).json({ error: 'token_expired' });\n  if (err instanceof errors.JOSEError) return res.status(401).json({ error: 'invalid_token' });\n  throw err;\n}",
+      "example": "import { errors, jwtVerify } from 'jose';\n\nconst keyFetchErrors = ['ERR_JWKS_TIMEOUT', 'ERR_JWKS_INVALID', 'ERR_JOSE_GENERIC'];\n\ntry {\n  await jwtVerify(token, JWKS, { algorithms: ['RS256'] });\n} catch (err) {\n  if (err instanceof errors.JWTExpired) return res.status(401).json({ error: 'token_expired' });\n  if (err instanceof errors.JOSEError && !keyFetchErrors.includes(err.code)) {\n    return res.status(401).json({ error: 'invalid_token' });\n  }\n  throw err; // key fetch failed or a bug: 5xx\n}",
       "exampleLang": "ts",
       "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/docs/util/errors/README.md",
       "sources": [
@@ -473,16 +482,16 @@
       "topic": "signing-and-verification",
       "title": "Always constrain jwtVerify with an explicit algorithms allow-list",
       "appliesTo": "JWT access-token and ID-token verification",
-      "severity": "must",
+      "severity": "should",
       "when": "Calling jwtVerify, jwtDecrypt, compactVerify, flattenedVerify or generalVerify on untrusted input",
-      "guidance": "Pass `algorithms` with the exact JWS alg values your issuer uses, for example ['RS256'] or ['ES256']. Without it jose accepts any algorithm that the supplied key can support, including symmetric HS* algorithms for an oct key, which turns a confused-key mistake into a forgery vector. The option must be an array of strings; any non-string entry throws TypeError('\"algorithms\" option must be an array of strings').",
-      "avoid": "await jwtVerify(token, key) without algorithms because the key type already implies RS256",
+      "guidance": "Pass `algorithms` with the exact JWS alg values your issuer uses, for example ['RS256'] or ['ES256']. Without it jose accepts every algorithm that the supplied key supports: HS256, HS384 and HS512 for a Uint8Array secret, one algorithm for a CryptoKey, and 'none' never. The list makes the decision explicit, protects a getKey function that returns the wrong kind of key, and turns a wrong alg into JOSEAlgNotAllowed instead of a TypeError about the key. The option must be an array of strings; anything else throws TypeError('\"algorithms\" option must be an array of strings'). jwtDecrypt ignores `algorithms`; it has keyManagementAlgorithms and contentEncryptionAlgorithms.",
+      "avoid": "await jwtVerify(token, key) without algorithms, or raw PEM bytes as the key: jose uses a Uint8Array as an HMAC secret",
       "prefer": "await jwtVerify(token, key, { algorithms: ['RS256'], issuer, audience })",
       "checklist": [
         "algorithms lists only the values the issuing service actually mints",
         "Symmetric and asymmetric tokens use separate allow-lists",
         "algorithms is an array of strings (never a single string)",
-        "The same option is passed on jwtDecrypt as algorithms/contentEncryptionAlgorithms where relevant"
+        "jwtDecrypt gets keyManagementAlgorithms and contentEncryptionAlgorithms, not algorithms"
       ],
       "example": "const { payload } = await jwtVerify(token, publicKey, {\n  algorithms: ['RS256'],\n  issuer: 'https://issuer.example',\n  audience: 'https://api.example',\n});",
       "exampleLang": "ts",
@@ -522,14 +531,14 @@
       "appliesTo": "jwtVerify and jwtDecrypt claim validation",
       "severity": "should",
       "when": "Clocks between issuer and verifier can drift, or tokens are minted by third parties",
-      "guidance": "`clockTolerance` widens both nbf and exp validation by the given seconds and `maxTokenAge` rejects tokens whose iat is older than the allowed lifetime. Keep clockTolerance at seconds-to-a-minute scale; a large value silently extends every token's lifetime and weakens revocation. Prefer maxTokenAge over a very long exp when you control issuance. jose accepts numeric seconds, a string duration like '30s' or an object, and throws TypeError for anything else.",
+      "guidance": "`clockTolerance` widens nbf and exp validation by the given seconds, and `maxTokenAge` rejects tokens whose iat is older than the allowed lifetime; it makes the iat claim required. Keep clockTolerance at seconds-to-a-minute scale; a large value silently extends every token's lifetime and weakens revocation. Prefer maxTokenAge over a very long exp when you control issuance. Both options take a number of seconds or a string duration like '30s'; an object, null, a negative number or an unknown string throws TypeError, but only when a token with a valid signature is verified.",
       "avoid": "clockTolerance: '1h' or offsetting exp by a large constant inside every route",
       "prefer": "clockTolerance: '30s', maxTokenAge: '15m' for short-lived access tokens",
       "checklist": [
         "clockTolerance is at most a few minutes and documented",
         "maxTokenAge is set when tokens should not outlive a session window",
         "Tolerance is identical across services so a token does not expire at different times",
-        "Invalid tolerance values are treated as configuration errors at boot"
+        "Tolerance values from configuration are validated at boot; jose reports a bad value only when it verifies a token"
       ],
       "example": "const { payload } = await jwtVerify(token, key, {\n  algorithms: ['ES256'],\n  issuer, audience,\n  clockTolerance: '30s',\n  maxTokenAge: '15m',\n});",
       "exampleLang": "ts",
@@ -569,8 +578,8 @@
       "appliesTo": "Key generation and header assembly",
       "severity": "should",
       "when": "Bootstrapping signing keys, shared secrets or building protected headers",
-      "guidance": "generateKeyPair(alg, { extractable: true }) returns a CryptoKey pair and generateSecret(alg) returns a symmetric key or Uint8Array secret for the requested algorithm, so you never invent key material of the wrong size. exportJWK/exportSPKI/exportPKCS8 produce the wire formats that importJWK/importSPKI/importPKCS8 expect, and the exported base64url encode/decode handle the URL-safe alphabet. Hand-rolled header JSON or base64url with '+' or '/' produces tokens jose rejects as JWSInvalid.",
-      "avoid": "Buffer.from(...).toString('base64') for JOSE segments, or crypto.randomBytes(48) for an HS256 key",
+      "guidance": "generateKeyPair(alg, { extractable: true }) returns a CryptoKey pair and generateSecret(alg) returns a CryptoKey, or a Uint8Array for the A*CBC-HS* algorithms, so you never invent key material of the wrong size. Keys are non-extractable by default: pass { extractable: true } when the secret or key must be stored. jose does not check the length of an HMAC secret, so a secret from configuration needs at least 32 random bytes for HS256. exportJWK/exportSPKI/exportPKCS8 produce the wire formats that importJWK/importSPKI/importPKCS8 expect, and the exported base64url encode/decode handle the URL-safe alphabet. Base64 with '+' or '/' in a token is rejected as JWSInvalid.",
+      "avoid": "Buffer.from(...).toString('base64') for JOSE segments, or a short or human-chosen text as an HS256 secret",
       "prefer": "await generateSecret('HS256') plus base64url.encode/decode from 'jose'",
       "checklist": [
         "Key material comes from generateKeyPair/generateSecret",
@@ -590,15 +599,15 @@
       "id": "JOSE-BP-010",
       "topic": "signing-and-verification",
       "title": "Use detached or flattened JWS for large payloads and keep the payload as bytes",
-      "appliesTo": "compactVerify / flattenedVerify / generalVerify",
+      "appliesTo": "CompactSign / FlattenedSign / GeneralSign and their verify functions",
       "severity": "should",
       "when": "Signing or verifying raw payloads rather than claims, or when the payload must travel outside the token",
-      "guidance": "CompactSign/FlattenedSign/GeneralSign sign bytes: the constructor payload must be a Uint8Array and throws TypeError('payload must be an instance of Uint8Array') for strings or other literals (encode text with TextEncoder). compactVerify returns the verified payload as a Uint8Array. For payloads that should not be embedded, set { b64: false } in the protected header and pass the detached payload to the verify function; JWTs themselves must never use b64:false.",
+      "guidance": "CompactSign, FlattenedSign and GeneralSign sign bytes: a payload that is not a Uint8Array gives TypeError('payload must be an instance of Uint8Array'), in the constructor for CompactSign and FlattenedSign and in sign() for GeneralSign. Encode text with TextEncoder. compactVerify returns the verified payload as a Uint8Array. For a payload that travels outside the token use FlattenedSign with { b64: false, crit: ['b64'] } in the protected header and pass the payload to flattenedVerify({ ...jws, payload: bytes }). Without crit the b64 parameter has no effect, and CompactSign refuses b64: false. JWTs must never use b64: false.",
       "avoid": "new CompactSign('{\"sub\":\"1\"}') and then decoding the signature result as a string",
       "prefer": "new CompactSign(new TextEncoder().encode(payload)) with TextDecoder on the verified bytes",
       "checklist": [
         "Payloads are Uint8Array before sign/encrypt",
-        "Detached payloads (b64: false) are passed back to the verifier",
+        "Detached payloads use FlattenedSign with b64: false and crit: ['b64'], and are passed back to flattenedVerify",
         "JWT signing never sets b64: false (JWTInvalid)",
         "The verified result payload is decoded explicitly with TextDecoder"
       ],
@@ -615,9 +624,9 @@
       "topic": "keys-and-jwks",
       "title": "Verify with a remote JWKS that is created once, not per request",
       "appliesTo": "createRemoteJWKSet",
-      "severity": "must",
+      "severity": "should",
       "when": "Verifying tokens whose signing keys rotate at an identity provider",
-      "guidance": "createRemoteJWKSet(new URL('https://.../jwks'), options?) returns a resolver that caches the key set and exposes .reload() and .jwks(). Create it once per issuer at module scope and pass it to jwtVerify; creating it per request discards the cache and refetches keys for every token. The first argument must be a URL instance (a string throws TypeError). Tune timeoutDuration (default 5000ms, non-negative integer), cooldownDuration (30000ms) and cacheMaxAge (600000ms, Infinity disables expiry); all duration values must not be negative or NaN.",
+      "guidance": "createRemoteJWKSet(new URL('https://.../jwks'), options?) returns a resolver that caches the key set and exposes .reload() and .jwks(). Create it once per issuer at module scope and pass it to jwtVerify; creating it per request discards the cache and refetches keys for every token. The first argument must be a URL instance (a string throws TypeError). Tune timeoutDuration (default 5000ms, non-negative integer), cooldownDuration (30000ms) and cacheMaxAge (600000ms, Infinity disables expiry); no duration may be negative or NaN, and timeoutDuration: 0 makes every fetch time out at once.",
       "avoid": "const JWKS = createRemoteJWKSet(new URL(url)); inside each request handler",
       "prefer": "module-level const JWKS = createRemoteJWKSet(new URL(jwksUrl)); await jwtVerify(token, JWKS)",
       "checklist": [
@@ -665,12 +674,12 @@
       "appliesTo": "importJWK, importSPKI, importPKCS8, importX509, importRawPublic, importRawSeed",
       "severity": "must",
       "when": "Loading a configured public key, private key or secret at startup",
-      "guidance": "importJWK(jwk, alg?, options?) throws TypeError('JWK must be an object') for non-objects and TypeError('\"alg\" argument is required when \"jwk.alg\" is not present') for asymmetric JWKs (kty RSA/EC/OKP/AKP) when neither the JWK nor the second argument names the algorithm; 'oct' JWKs are the exception. importSPKI/importPKCS8 expect PEM strings (a non-string throws TypeError), and importX509 parses an X.509 certificate. Since jose 6 every importer resolves to a CryptoKey, so never compare the result to a Node.js KeyObject.",
+      "guidance": "importJWK(jwk, alg?, options?) throws TypeError('JWK must be an object') for non-objects and TypeError('\"alg\" argument is required when \"jwk.alg\" is not present') for asymmetric JWKs (kty RSA/EC/OKP/AKP) when neither the JWK nor the second argument names the algorithm; 'oct' JWKs are the exception. An AKP key (ML-DSA) needs alg inside the JWK. importSPKI/importPKCS8 expect a PEM string that starts with its BEGIN line, and importX509 parses an X.509 certificate; anything else throws TypeError. Since jose 6 the importers resolve to a CryptoKey, except importJWK for an 'oct' key, which returns a Uint8Array.",
       "avoid": "importJWK({ kty: 'RSA', n, e }) without an alg, or hand-parsing PEM into a private KeyObject",
       "prefer": "await importJWK({ kty: 'RSA', n, e }, 'RS256') or await importSPKI(pem, 'RS256')",
       "checklist": [
         "The importer matches the key encoding (JWK, SPKI, PKCS#8, X.509, raw)",
-        "Asymmetric JWKs have alg either inside the JWK or as the second argument",
+        "Asymmetric JWKs have alg either inside the JWK or as the second argument (AKP: inside the JWK)",
         "Values are typed as CryptoKey/Uint8Array, not Node.js KeyObject",
         "Import happens once at boot and failures abort startup"
       ],
@@ -690,7 +699,7 @@
       "appliesTo": "exportJWK, exportSPKI, exportPKCS8",
       "severity": "should",
       "when": "Publishing a JWKS or persisting key material",
-      "guidance": "exportJWK accepts a CryptoKey, KeyObject or JWK and throws TypeError for non-extractable CryptoKeys; exportSPKI/exportPKCS8 return PEM strings. Generate deployment keys with { extractable: true } once when you must publish them, then import them back non-extractable for runtime use. Public keys imported from JWK or PEM are extractable by default in jose 6, so treat that as a convenience for publishing, not a reason to export private material at request time.",
+      "guidance": "exportJWK accepts a CryptoKey, KeyObject or Uint8Array and throws TypeError for a JWK and for a non-extractable CryptoKey; exportSPKI/exportPKCS8 return PEM strings. Generate deployment keys with { extractable: true } once when you must publish them, then import them back non-extractable for runtime use. Public keys imported from JWK or PEM are extractable by default in jose 6, so treat that as a convenience for publishing, not a reason to export private material at request time.",
       "avoid": "Generating an extractable private key on every request, or exporting the private key to sign tokens",
       "prefer": "Persist private keys in a secrets manager and import them non-extractable for signing",
       "checklist": [
@@ -714,7 +723,7 @@
       "appliesTo": "calculateJwkThumbprint and calculateJwkThumbprintUri",
       "severity": "should",
       "when": "Caching keys, naming key versions or binding tokens to a key",
-      "guidance": "calculateJwkThumbprint(key, digestAlgorithm?) computes the RFC 7638 thumbprint over the required JWK members of a JWK, CryptoKey or KeyObject; calculateJwkThumbprintUri returns the RFC 9278 `urn:ietf:params:oauth:jwk-thumbprint:...` URI. Both are async. The digest is one of sha256 (default), sha384, sha512, sha3-256, sha3-384 or sha3-512 and any other value throws TypeError. Use the thumbprint as a stable cache key or kid when you do not control key generation.",
+      "guidance": "calculateJwkThumbprint(key, digestAlgorithm?) computes the RFC 7638 thumbprint over the required JWK members of a JWK, KeyObject or extractable CryptoKey (a non-extractable private key throws TypeError, so use the public key); calculateJwkThumbprintUri returns the RFC 9278 `urn:ietf:params:oauth:jwk-thumbprint:...` URI. Both are async. The digest is one of sha256 (default), sha384, sha512, sha3-256, sha3-384 or sha3-512 and any other value throws TypeError. Use the thumbprint as a stable cache key or kid when you do not control key generation.",
       "avoid": "JSON.stringify(jwk) or sha256 of the PEM as a key identifier",
       "prefer": "await calculateJwkThumbprint(jwk, 'sha256') as the kid/cache key",
       "checklist": [
@@ -737,12 +746,12 @@
       "appliesTo": "EmbeddedJWK and jku/jwk headers",
       "severity": "avoid",
       "when": "A token carries jwk, jku or x5c headers from an untrusted party",
-      "guidance": "EmbeddedJWK is a resolver that reads the `jwk` (or `jku`/`x5c`) header of the very token being verified. Using it on untrusted input lets an attacker supply both the token and its verification key. Only use EmbeddedJWK when the header is constrained by an application-controlled trusted source and an explicit alg allow-list; otherwise resolve keys from your own JWKS. Remote JWKS fetching deliberately does not follow the jku header.",
+      "guidance": "EmbeddedJWK is a resolver that reads the `jwk` header of the very token being verified; it does not read `jku` or `x5c`. Using it on untrusted input lets an attacker supply both the token and its verification key. Only use EmbeddedJWK when the application then compares the key with one it already trusts, for example by its thumbprint, and with an explicit alg allow-list; otherwise resolve keys from your own JWKS. Remote JWKS fetching deliberately does not follow the jku header.",
       "avoid": "await jwtVerify(token, EmbeddedJWK) on tokens from clients",
       "prefer": "await jwtVerify(token, JWKS, { algorithms: ['RS256'] }) with keys you control",
       "checklist": [
         "Verification keys come from a JWKS or configuration you control",
-        "EmbeddedJWK is never the key resolver for externally supplied tokens",
+        "EmbeddedJWK is never the only source of trust for externally supplied tokens (DPoP proofs also compare the thumbprint)",
         "jku/x5c headers from clients are ignored",
         "algorithms is always set explicitly"
       ],
@@ -791,7 +800,7 @@
         "Plaintext is a Uint8Array before encrypt()",
         "enc is one of the AEAD ciphers listed in the pack contracts",
         "alg is not RSA1_5",
-        "compactDecrypt/flattenedDecrypt/generalDecrypt pass algorithms or contentEncryptionAlgorithms"
+        "compactDecrypt/flattenedDecrypt/generalDecrypt pass keyManagementAlgorithms and contentEncryptionAlgorithms"
       ],
       "example": "const jwe = await new CompactEncrypt(new TextEncoder().encode('secret text'))\n  .setProtectedHeader({ alg: 'RSA-OAEP-256', enc: 'A256GCM' })\n  .encrypt(publicKey);\n\nconst { plaintext } = await compactDecrypt(jwe, privateKey, {\n  contentEncryptionAlgorithms: ['A256GCM'],\n  keyManagementAlgorithms: ['RSA-OAEP-256'],\n});",
       "exampleLang": "ts",
@@ -880,13 +889,13 @@
       "appliesTo": "Algorithm choices across JWS, JWE and JWK",
       "severity": "must",
       "when": "Choosing algorithms or migrating existing signing keys",
-      "guidance": "jose 6 dropped Ed448, X448, secp256k1 and RSA1_5 and ignores the JWK `key_ops` and CryptoKey usages '(un)wrapKey'/'deriveKey'; unsupported choices fail with JOSENotSupported or JOSEAlgNotAllowed at runtime. Use ES256/ES384/ES512, EdDSA/Ed25519, RS256/PS256, HS256/HS384/HS512 and ML-DSA-* for signatures, and RSA-OAEP-256/ECDH-ES/A*KW/PBES2/dir with AES-GCM or CBC-HMAC for encryption. An RSA key must be at least 2048 bits; smaller moduli throw TypeError from key validation.",
+      "guidance": "jose 6 dropped Ed448, X448, secp256k1 and RSA1_5; an unsupported choice fails with JOSENotSupported at runtime. A JWK must allow the operation: when it has `key_ops`, verification needs 'verify' in it, otherwise jose throws TypeError, or JWKSNoMatchingKey for a key set. Use ES256/ES384/ES512, EdDSA/Ed25519, RS256/PS256, HS256/HS384/HS512 and ML-DSA-* for signatures, and RSA-OAEP-256/ECDH-ES/A*KW/PBES2/dir with AES-GCM or CBC-HMAC for encryption. An RSA key must be at least 2048 bits: a smaller key can be imported, but signing and verifying throw TypeError.",
       "avoid": "Generating secp256k1/Ed448 keys, RSA 1024 keys, or advertising RSA1_5 in a JWKS",
       "prefer": "ES256/EdDSA for signing, RS256 when RSA is mandated, RSA-OAEP-256 or ECDH-ES for JWE",
       "checklist": [
-        "No Ed448, X448, secp256k1, RSA1_5 or key_ops-dependent logic",
+        "No Ed448, X448, secp256k1 or RSA1_5",
         "RSA keys are 2048 bits or larger",
-        "The alg advertised in a JWK matches the algorithm used to sign/verify",
+        "The alg, use and key_ops of a published JWK match the operation that consumes it",
         "JOSENotSupported is handled as a configuration error at boot"
       ],
       "example": "const { publicKey, privateKey } = await generateKeyPair('ES256');\nconst jwk = { ...(await exportJWK(publicKey)), alg: 'ES256', use: 'sig', kid: '2026-01' };\nconst { payload } = await jwtVerify(token, await importJWK(jwk, 'ES256'), { algorithms: ['ES256'] });",
@@ -894,6 +903,7 @@
       "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/CHANGELOG.md#L453-L471",
       "sources": [
         "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/docs/util/errors/classes/JOSENotSupported.md",
+        "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/key.ts#L10-L41",
         "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/key.ts#L210-L225"
       ]
     },
@@ -904,16 +914,16 @@
       "appliesTo": "jose 6 cryptographic inputs",
       "severity": "must",
       "when": "Migrating jose 5 code that passed Node.js KeyObject instances",
-      "guidance": "In jose 6 private KeyObject instances can no longer be used for verification or encryption operations, and generateSecret/import*/generateKeyPair yield CryptoKeys instead of KeyObjects. Convert PEM or JWK material with importPKCS8/importSPKI (optionally importing a KeyObject into a CryptoKey first), and pass the CryptoKey or Uint8Array directly to verify/encrypt. All verify and decrypt results are normalized to CryptoKey or Uint8Array, so type key inputs accordingly.",
+      "guidance": "In jose 6 private KeyObject instances can no longer be used for verification or encryption; a public KeyObject still works, and a private one still signs. import*/generateKeyPair yield CryptoKeys instead of KeyObjects, and generateSecret yields a CryptoKey except for the A*CBC-HS* algorithms (Uint8Array). Convert PEM material with importSPKI for verification and importPKCS8 for signing. When verify or decrypt gets a key function, the returned `key` is normalized to CryptoKey or Uint8Array.",
       "avoid": "jwtVerify(token, createPrivateKey(pem)) or relying on KeyObject identity checks",
       "prefer": "jwtVerify(token, await importSPKI(spki, 'RS256')) and type inputs as CryptoKey | Uint8Array",
       "checklist": [
         "No private KeyObject is passed to verify or encrypt operations",
-        "Key inputs are typed as jose KeyInput (CryptoKey, Uint8Array, JWK)",
+        "Key inputs are typed as jose KeyInput (CryptoKey, KeyObject, JWK, Uint8Array)",
         "Migration code does not assume KeyObject return values",
         "PEM handling uses importSPKI/importPKCS8/importX509"
       ],
-      "example": "const publicKey = await importSPKI(spkiPem, 'RS256');\nconst { payload } = await jwtVerify(token, publicKey, { algorithms: ['RS256'] });\nconst secret: Uint8Array = await generateSecret('HS256');",
+      "example": "const publicKey = await importSPKI(spkiPem, 'RS256');\nconst { payload } = await jwtVerify(token, publicKey, { algorithms: ['RS256'] });\nconst secret: CryptoKey = await generateSecret('HS256');",
       "exampleLang": "ts",
       "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/CHANGELOG.md#L460-L468",
       "sources": [
@@ -928,16 +938,16 @@
       "appliesTo": "createRemoteJWKSet with customFetch and jwksCache",
       "severity": "should",
       "when": "The JWKS endpoint needs mTLS, proxies, retries or a shared cache",
-      "guidance": "jose 6 replaced the Node-only `agent` option with fetch; the agent property was removed. Provide [customFetch]: (...) => fetch(...) (for example with undici's proxy dispatcher or a retrying client) and [jwksCache] to share the fetched key set between resolver instances or across workers. customFetch receives the Request/URL arguments and options that jose builds, so it must return a standard Response; the fetched body must be a valid JWK Set or JWKSInvalid/JOSEError is thrown.",
+      "guidance": "jose 6 replaced the Node-only `agent` option with fetch; an `agent` property is ignored. Provide [customFetch]: (url, options) => fetch(url, options) (for example with undici's proxy dispatcher or a retrying client). It receives the URL as a string and { method, headers, redirect, signal }; pass the options on, or the timeout and the redirect protection are lost, and return a Response with status 200 and a JSON JWK Set. [jwksCache] is an object that jose reads and updates; it is meant for runtimes that lose their memory between calls, and only trusted code may write it, because its keys are trusted.",
       "avoid": "createRemoteJWKSet(url, { agent: httpsAgent }) from jose 5 examples",
       "prefer": "createRemoteJWKSet(url, { [customFetch]: (input, init) => myFetch(input, init) })",
       "checklist": [
         "No agent option is passed to createRemoteJWKSet",
-        "customFetch returns a normal Response with a JWK Set body",
-        "jwksCache is used to share state instead of recreating resolvers",
-        "Fetch failures surface as JOSE errors and are logged with the endpoint"
+        "customFetch passes url and options on and returns a 200 Response with a JWK Set body",
+        "A long-running process shares one resolver; jwksCache is for runtimes without memory between calls",
+        "Fetch failures are logged with the endpoint: a network error is a TypeError from fetch, not a JOSEError"
       ],
-      "example": "const JWKS = createRemoteJWKSet(new URL('https://as.example.com/jwks'), {\n  [customFetch]: (input, init) => undici.fetch(input, { ...init, dispatcher: proxyAgent }),\n  [jwksCache]: sharedCache,\n});",
+      "example": "// undici's fetch types differ from the global ones, so the options need a cast\nconst JWKS = createRemoteJWKSet(new URL('https://as.example.com/jwks'), {\n  [customFetch]: (url, options) =>\n    undici.fetch(url, { ...options, dispatcher: proxyAgent } as any) as any,\n});",
       "exampleLang": "ts",
       "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/docs/jwks/remote/variables/customFetch.md",
       "sources": [
@@ -952,7 +962,7 @@
       "appliesTo": "UnsecuredJWT and alg: none",
       "severity": "avoid",
       "when": "Decoding or creating `alg: none` JWTs",
-      "guidance": "UnsecuredJWT implements RFC 7519 'none' tokens, which carry no signature: UnsecuredJWT.decode() accepts any claims an attacker wrote. It exists for interoperability tests and inspection only. Never use it as a verifier, never accept alg 'none' in production, and never mark it as the preferred path in shared helpers; jwtVerify with an explicit algorithms allow-list is the only safe verification entry point.",
+      "guidance": "UnsecuredJWT implements RFC 7519 'none' tokens, which carry no signature: UnsecuredJWT.decode() accepts any claims an attacker wrote. It exists for interoperability tests and inspection only. Never use it as a verifier and never mark it as the preferred path in shared helpers. jwtVerify never accepts alg 'none', not even with algorithms: ['none'] (JOSENotSupported).",
       "avoid": "if (protectedHeader.alg === 'none') return UnsecuredJWT.decode(token);",
       "prefer": "Reject alg none outright and verify only with jwtVerify(token, key, { algorithms: [...] })",
       "checklist": [
@@ -961,7 +971,7 @@
         "Tests may use UnsecuredJWT to craft fixtures only",
         "Any token without a verified signature is rejected"
       ],
-      "example": "// test fixture only\nconst token = new UnsecuredJWT({ sub: 'fixture' }).encode();\n\n// production verifier rejects alg none because 'none' is not in algorithms:\nawait jwtVerify(token, key, { algorithms: ['RS256'] });",
+      "example": "// test fixture only\nconst token = new UnsecuredJWT({ sub: 'fixture' }).encode();\n\n// jwtVerify rejects alg none, here with JOSEAlgNotAllowed:\nawait jwtVerify(token, key, { algorithms: ['RS256'] });",
       "exampleLang": "ts",
       "source": "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/docs/jwt/unsecured/classes/UnsecuredJWT.md",
       "sources": [
@@ -975,7 +985,7 @@
       "appliesTo": "jose 5 to 6 migration",
       "severity": "must",
       "when": "Upgrading from jose 5.x or adopting jose in a CommonJS-only project",
-      "guidance": "jose 6 is an ES2022 ESM package that uses Web Crypto only: the Node.js-specific builds and the runtime-specific npm packages are gone, CJS require() works only where require(esm) exists, Node.js 18 and earlier are unsupported, PEMImportOptions became KeyImportOptions, createRemoteJWKSet switched to fetch (agent removed), Ed448/X448/secp256k1/RSA1_5 support was removed, private KeyObject instances are no longer valid for verify/encrypt, import/generate functions return CryptoKey, and deprecated experimental APIs plus Key 'Type' generics were dropped. The removed jose/util/* deep imports were never part of the exports map; use jose/errors and jose/base64url.",
+      "guidance": "jose 6 is an ES2022 ESM package that uses Web Crypto only: the Node.js-specific builds and the runtime-specific npm packages are gone, CJS require() works only where require(esm) exists, Node.js 18 and earlier are unsupported, PEMImportOptions became KeyImportOptions, createRemoteJWKSet switched to fetch (agent removed), Ed448/X448/secp256k1/RSA1_5 support was removed, private KeyObject instances are no longer valid for verify/encrypt, import/generate functions return CryptoKey, and deprecated experimental APIs plus Key 'Type' generics were dropped. The subpaths jose/util/errors and jose/util/base64url from jose 3 do not exist; use jose/errors and jose/base64url.",
       "avoid": "Upgrading in place without checking the Node.js floor, ESM/CJS story and removed algorithms",
       "prefer": "Upgrade the runtime to an ESM-capable Node.js release, replace agent with customFetch and convert KeyObject flows to CryptoKey",
       "checklist": [
@@ -999,8 +1009,8 @@
       "appliesTo": "All byte-accepting constructors and importers",
       "severity": "should",
       "when": "Calling CompactSign, FlattenedSign, GeneralSign, CompactEncrypt, FlattenedEncrypt, GeneralEncrypt, importRawPublic, importRawSeed or importJWK",
-      "guidance": "Every byte-oriented jose entry point asserts its input class at runtime: signer/encrypter constructors require Uint8Array (TypeError '<label> must be an instance of Uint8Array'), importJWK requires an object ('JWK must be an object'), and importSPKI/importPKCS8 require strings starting with the correct PEM armour. Encode text with TextEncoder, decode base64url with the exported base64url decoder, keep PEM intact including its header line, and pass raw keys as Uint8Array from a Buffer or arrayBuffer view.",
-      "avoid": "new CompactSign(payloadString), importJWK(JSON.parse(jwkJson)) shortcuts, or trimmed PEM strings",
+      "guidance": "Every byte-oriented jose entry point asserts its input class at runtime: CompactSign, FlattenedSign, CompactEncrypt and FlattenedEncrypt throw TypeError '<label> must be an instance of Uint8Array' in the constructor, GeneralSign and GeneralEncrypt when sign() or encrypt() runs. importJWK requires an object ('JWK must be an object'), and importSPKI/importPKCS8 require strings starting with the correct PEM armour. Encode text with TextEncoder, decode base64url with the exported base64url decoder, keep PEM intact including its header line, and pass raw keys as Uint8Array.",
+      "avoid": "new CompactSign(payloadString), importJWK(jwkJson) with the JSON text, or PEM strings without their BEGIN line",
       "prefer": "new CompactSign(new TextEncoder().encode(payload)) and importJWK(jwkObject, alg)",
       "checklist": [
         "All byte inputs are Uint8Array (TextEncoder for text)",

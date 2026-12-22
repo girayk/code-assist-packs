@@ -1,0 +1,132 @@
+[
+  {
+    "rule": "NEST-SEQUELIZE-002",
+    "blocks": true,
+    "name": "property injection @InjectModel(undefined)",
+    "files": {
+      "src/a.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Injectable() export class S { @InjectModel(undefined as any) m: any; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-002",
+    "blocks": true,
+    "name": "@InjectModel(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { SequelizeModule, InjectModel } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Injectable() export class S { constructor(@InjectModel(undefined as any) readonly m: any) {} }",
+        "@Module({ imports: [SequelizeModule.forRoot({ dialect: 'sqlite', storage: ':memory:', autoLoadModels: true, logging: false }), SequelizeModule.forFeature([Cat])], providers: [S] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-002",
+    "blocks": false,
+    "name": "@InjectModel(Cat)",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { SequelizeModule, InjectModel } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Injectable() export class S { constructor(@InjectModel(Cat) readonly m: any) {} }",
+        "@Module({ imports: [SequelizeModule.forRoot({ dialect: 'sqlite', storage: ':memory:', autoLoadModels: true, logging: false }), SequelizeModule.forFeature([Cat])], providers: [S] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-001",
+    "blocks": true,
+    "name": "getModelToken(undefined, 'conn')",
+    "files": {
+      "src/a.ts": [
+        "import { getModelToken } from '@nestjs/sequelize';",
+        "export const t = (getModelToken as any)(undefined, 'conn');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-001",
+    "blocks": true,
+    "name": "in providers of a test module",
+    "files": {
+      "src/a.ts": [
+        "import { getModelToken } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "import { Test } from '@nestjs/testing';",
+        "const m = await Test.createTestingModule({ providers: [{ provide: getModelToken(undefined as any), useValue: {} }] }).compile();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-001",
+    "blocks": false,
+    "name": "imported model",
+    "files": {
+      "src/m.ts": [
+        "export class M {}"
+      ],
+      "src/a.ts": [
+        "import { getModelToken } from '@nestjs/sequelize';",
+        "import { M } from './m';",
+        "export const t = getModelToken(M);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-001",
+    "blocks": false,
+    "name": "getModelToken({} as any)",
+    "files": {
+      "src/a.ts": [
+        "import { getModelToken } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "export const t = (getModelToken as any)({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-001",
+    "blocks": false,
+    "name": "getModelToken('Cat' as any)",
+    "files": {
+      "src/a.ts": [
+        "import { getModelToken } from '@nestjs/sequelize';",
+        "import { Table, Column, Model } from 'sequelize-typescript';",
+        "@Table export class Cat extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "@Table export class Dog extends Model { @Column({ type: 'STRING' as any }) declare name: string; }",
+        "export const t = (getModelToken as any)('Cat' as any);"
+      ]
+    }
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": true,
+    "name": "new CommandBus().execute()",
+    "files": {
+      "src/a.ts": [
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new CommandBus({} as any);",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": true,
+    "name": "new CommandBus().execute(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new CommandBus({} as any);",
+        "export const r = (bus as any).execute(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new CommandBus({} as any);",
+        "export const r = bus.execute(new Create());"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": false,
+    "name": "execute replaced on the instance",
+    "files": {
+      "src/a.ts": [
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new CommandBus({} as any);",
+        "(bus as any).execute = async () => 1;",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": false,
+    "name": "execute mocked with node:test",
+    "files": {
+      "src/a.ts": [
+        "import { mock } from 'node:test';",
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new CommandBus({} as any);",
+        "mock.method(bus, 'execute', async () => 1);",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-004",
+    "blocks": false,
+    "name": "subclass that overrides execute",
+    "files": {
+      "src/a.ts": [
+        "import { CommandBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "class MyBus extends CommandBus { override execute(c?: any): any { return Promise.resolve(1); } }",
+        "const bus = new MyBus({} as any);",
+        "export const r = bus.execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": true,
+    "name": "new QueryBus().execute()",
+    "files": {
+      "src/a.ts": [
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new QueryBus({} as any);",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": true,
+    "name": "new QueryBus().execute(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new QueryBus({} as any);",
+        "export const r = (bus as any).execute(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Find { constructor(readonly id = 1) {} }",
+        "const bus = new QueryBus({} as any);",
+        "export const r = bus.execute(new Find());"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": false,
+    "name": "execute replaced on the instance",
+    "files": {
+      "src/a.ts": [
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new QueryBus({} as any);",
+        "(bus as any).execute = async () => 1;",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": false,
+    "name": "execute mocked with node:test",
+    "files": {
+      "src/a.ts": [
+        "import { mock } from 'node:test';",
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "const bus = new QueryBus({} as any);",
+        "mock.method(bus, 'execute', async () => 1);",
+        "export const r = (bus as any).execute();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-005",
+    "blocks": false,
+    "name": "subclass that overrides execute",
+    "files": {
+      "src/a.ts": [
+        "import { QueryBus } from '@nestjs/cqrs';",
+        "export class Create { constructor(readonly id = 1) {} }",
+        "class MyBus extends QueryBus { override execute(c?: any): any { return Promise.resolve(1); } }",
+        "const bus = new MyBus({} as any);",
+        "export const r = bus.execute();"
+      ]
+    }
+  }
+]

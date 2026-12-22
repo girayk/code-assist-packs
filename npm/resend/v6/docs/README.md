@@ -6,7 +6,7 @@ This pack teaches an assistant to write correct code against the Resend Node SDK
 
 ## Deterministic rules
 
-10 rules, all advisory: the `engines.node` manifest rule and 9 selector rules. They are real, verified contracts, but they are not provable as hard blockers under this pack's zero-false-positive policy, so they never fail a build.
+10 rules: 1 blocking and 9 advisory. RESEND-006 blocks because verification always throws. The others are advisory: the SDK returns an error result, sends a different request, or the code still runs.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
@@ -15,8 +15,8 @@ This pack teaches an assistant to write correct code against the Resend Node SDK
 | RESEND-003 | instance requireAwait | advisory | `resend.batch.send/create` are async and resolve to `{ data, error }` (per-email ids plus `errors` in permissive mode) - await them. |
 | RESEND-004 | new argumentContract | advisory | `new Resend(key?)` accepts a string key, a sync/async key function, or nothing (then `RESEND_API_KEY` is read); an options object such as `{ apiKey }` is not supported. |
 | RESEND-005 | instance checks | advisory | `idempotencyKey` belongs in the second (request options) argument; inside the email payload it is dropped by `parseEmailToApiOptions()` and no `Idempotency-Key` header is sent. |
-| RESEND-006 | instance checks | advisory | `resend.webhooks.verify()` is synchronous and takes one object `{ payload, headers: { id, timestamp, signature }, webhookSecret }`; positional arguments or the raw `svix-*` header bag make verification throw. |
-| RESEND-007 | instance checks | advisory | `contacts.get/update` with an options object need `id` or `email`; otherwise the SDK returns `missing_required_field` (message: Missing "id" or "email" field) without calling the API. |
+| RESEND-006 | instance checks | yes | `resend.webhooks.verify()` is synchronous and takes one object `{ payload, headers: { id, timestamp, signature }, webhookSecret }`; positional arguments or the raw `svix-*` header bag make verification throw. |
+| RESEND-007 | instance checks | advisory | `contacts.get` with an options object needs `id` or `email`; otherwise the SDK returns `missing_required_field` (message: Missing "id" or "email" field) without calling the API. |
 | RESEND-008 | instance checks | advisory | `contacts.update({...})` returns `missing_required_field` when the payload carries neither `id` nor `email`. |
 | RESEND-009 | instance checks | advisory | `contactProperties.update({...})` returns `missing_required_field` (message: Missing "id" field) when `id` is empty or missing. |
 | RESEND-010 | instance checks | advisory | `contacts.create({ audienceId, segments })` returns `invalid_parameter` - the deprecated `audienceId` cannot be combined with `segments` or `topics`. |

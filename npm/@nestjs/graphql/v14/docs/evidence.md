@@ -10,7 +10,8 @@ archived official documentation page kept with its `.md` suffix exactly as publi
 Status meanings:
 
 - **Block** — allowed to fail a build: `prohibit` on a symbol verified absent from the pinned
-  package, or a runtime `throw` with a paired upstream test.
+  package, or a certain failure that follows from the source and was reproduced with the pinned
+  package.
 - **Document** — a real contract that is not provable under the blocking bar; shipped as `advisory`
   (or as best practice only, when no selector can express it).
 - **Hold** — contract known but deliberately not encoded as a rule (reason given).
@@ -22,12 +23,11 @@ Status meanings:
 | NEST-GQL-001 | Block (c) | `registerEnumType` throws `registerEnumType requires an "options" object with a non-empty "name" ...` when the options object has no non-empty string `name`, and the upstream validation spec asserts the same rejection. The rule checks `name` on argument 1. | [register-enum-type.factory.ts#L49-L68](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/type-factories/register-enum-type.factory.ts#L49-L68); test [enum-union-options-validation.spec.ts#L20-L73](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73) |
 | NEST-GQL-002 | Block (c) | `createUnionType` validates the same way: a missing or empty `name` throws, asserted by the same upstream spec. The rule checks `name` on argument 0. | [create-union-type.factory.ts#L58-L80](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/type-factories/create-union-type.factory.ts#L58-L80); test [enum-union-options-validation.spec.ts#L20-L73](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73) |
 | NEST-GQL-003 | Block (c) | The same factory requires `types` to be a thunk: an array is rejected at runtime, and the upstream spec covers the `types` shape. The rule checks `types` on argument 0 is a function. | [create-union-type.factory.ts#L58-L80](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/type-factories/create-union-type.factory.ts#L58-L80); test [enum-union-options-validation.spec.ts#L20-L73](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/tests/type-factories/enum-union-options-validation.spec.ts#L20-L73) |
-| NEST-GQL-004 | Document (advisory) | `@ResolveField()` writes its metadata onto a method; the decorator's descriptor handling is not exercised by an accessor, so the resolver is never registered. No upstream test asserts the accessor case, so the rule stays advisory (`argumentContract` `decoratorTarget` rejecting `accessor`). | [resolve-field.decorator.ts#L100-L115](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/resolve-field.decorator.ts#L100-L115); documented as `NEST-GQL-BP-008` |
-| NEST-GQL-005 | Document (advisory) | `GraphQLModule.forRoot` calls `assertDriver(options)`, which logs and throws `Missing "driver" option...` when the options object has none; the driver class is then bound with `useClass: options.driver`. The throw is real but has no paired upstream test in the pinned checkout, so the rule stays advisory. See the section below. | [graphql.module.ts#L109-L127](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L109-L127), [graphql.module.ts#L241-L251](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L241-L251), [quick-start.md](https://docs.nestjs.com/graphql/quick-start.md) |
-| NEST-GQL-006 | Document (advisory) | `GraphQLModule.forRootAsync` runs the same `assertDriver` before the options are resolved, and the factory result is typed `Omit<T, 'driver'>`, so a driver returned from `useFactory` is silently unused. Same throw, no paired test: advisory. See the section below. | [graphql.module.ts#L129-L148](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L129-L148), [gql-module-options.interface.ts#L167-L187](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/gql-module-options.interface.ts#L167-L187), [quick-start.md](https://docs.nestjs.com/graphql/quick-start.md) |
+| NEST-GQL-004 | Block (reproduced) | `@ResolveField()` passes the descriptor to metadata decorators that read `descriptor.value`. An accessor has none, so the class throws a `TypeError` when it is loaded (`argumentContract` `decoratorTarget` rejecting `accessor`). | [resolve-field.decorator.ts#L100-L115](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/decorators/resolve-field.decorator.ts#L100-L115); documented as `NEST-GQL-BP-008` |
+| NEST-GQL-005 | Block (reproduced) | `GraphQLModule.forRoot` calls `assertDriver(options)`, which logs and throws `Missing "driver" option...` when the options object has none; the driver class is then bound with `useClass: options.driver`. See the section below. | [graphql.module.ts#L109-L127](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L109-L127), [graphql.module.ts#L241-L251](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L241-L251), [quick-start.md](https://docs.nestjs.com/graphql/quick-start.md) |
+| NEST-GQL-006 | Block (reproduced) | `GraphQLModule.forRootAsync` runs the same `assertDriver` before the options are resolved, and the factory result is typed `Omit<T, 'driver'>`, so a driver returned from `useFactory` is silently unused. Same throw. See the section below. | [graphql.module.ts#L129-L148](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/graphql.module.ts#L129-L148), [gql-module-options.interface.ts#L167-L187](https://github.com/nestjs/graphql/blob/2aa74f24ba581bff9cd2a37b3a991aead9bdb317/packages/graphql/lib/interfaces/gql-module-options.interface.ts#L167-L187), [quick-start.md](https://docs.nestjs.com/graphql/quick-start.md) |
 
-Pack totals: **6** rules — **3 blocking** (NEST-GQL-001, NEST-GQL-002, NEST-GQL-003) and **3 advisory**
-(NEST-GQL-004, NEST-GQL-005, NEST-GQL-006). No `manifest` declaration is added: the archive
+Pack totals: **6** rules — all **blocking**. No `manifest` declaration is added: the archive
 `manifest.json` records `"engines": null` for `@nestjs/graphql@14.2.2`, so there is no published
 `engines.node` range for a compatibility rule to compare against.
 
@@ -40,7 +40,7 @@ Pack totals: **6** rules — **3 blocking** (NEST-GQL-001, NEST-GQL-002, NEST-GQ
     "argument": 0,
     "within": { "decorator": { "from": "@nestjs/common", "name": "Module" }, "field": "imports" },
     "test": { "kind": "function", "path": ["driver"] },
-    "rule": { "id": "NEST-GQL-005", "advisory": true, "source": "…graphql.module.ts#L109-L127", … } } }
+    "rule": { "id": "NEST-GQL-005", "source": "…graphql.module.ts#L109-L127", … } } }
 ```
 
 - **Why it fires:** `forRoot` calls `this.assertDriver(options)` as its first statement, and
@@ -75,7 +75,7 @@ Pack totals: **6** rules — **3 blocking** (NEST-GQL-001, NEST-GQL-002, NEST-GQ
     "argument": 0,
     "within": { "decorator": { "from": "@nestjs/common", "name": "Module" }, "field": "imports" },
     "test": { "kind": "function", "path": ["driver"] },
-    "rule": { "id": "NEST-GQL-006", "advisory": true, "source": "…graphql.module.ts#L129-L148", … } } }
+    "rule": { "id": "NEST-GQL-006", "source": "…graphql.module.ts#L129-L148", … } } }
 ```
 
 - **Why it fires:** `forRootAsync` calls `assertDriver(options)` on the async options object before

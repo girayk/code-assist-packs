@@ -1,0 +1,252 @@
+[
+  {
+    "rule": "VALIBOT-001",
+    "blocks": true,
+    "name": "coerce was removed",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "// @ts-ignore",
+        "export const BornAt = v.coerce(v.date(), (input) => new Date(input as string));"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-001",
+    "blocks": false,
+    "name": "coerce behind an export check",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const BornAt = 'coerce' in v ? (v as any).coerce(v.date(), (i: string) => new Date(i)) : v.date();"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-002",
+    "blocks": true,
+    "name": "merge was removed",
+    "files": {
+      "src/a.ts": [
+        "// @ts-ignore",
+        "import { merge, object, string } from 'valibot';",
+        "export const User = merge([object({ id: string() }), object({ name: string() })]);"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-002",
+    "blocks": false,
+    "name": "spread entries",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "const Base = v.object({ id: v.string() });",
+        "export const User = v.object({ ...Base.entries, name: v.string() });"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-003",
+    "blocks": true,
+    "name": "special was renamed",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "// @ts-ignore",
+        "export const Px = v.special((input) => typeof input === 'string' && input.endsWith('px'));"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-003",
+    "blocks": false,
+    "name": "custom",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const Px = v.custom<`${number}px`>((input) => typeof input === 'string' && input.endsWith('px'));"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-004",
+    "blocks": true,
+    "name": "toTrimmed was renamed",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "// @ts-ignore",
+        "export const Name = v.pipe(v.string(), v.toTrimmed(), v.minLength(1));"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-004",
+    "blocks": false,
+    "name": "local alias toTrimmed",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "const toTrimmed = v.trim;",
+        "export const Name = v.pipe(v.string(), toTrimmed());"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-005",
+    "blocks": true,
+    "name": "stringAsync was removed",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const User = v.objectAsync({",
+        "  // @ts-ignore",
+        "  name: v.stringAsync(),",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-005",
+    "blocks": false,
+    "name": "sync schema in an async object",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const User = v.objectAsync({",
+        "  name: v.pipeAsync(v.string(), v.checkAsync(async (name) => name !== 'root')),",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-006",
+    "blocks": true,
+    "name": "parse with plain entries",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export function loadConfig(env: unknown) {",
+        "  return v.parse({ HOST: v.string() } as any, env);",
+        "}",
+        "export const config = loadConfig({ HOST: 'localhost' });"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-006",
+    "blocks": true,
+    "name": "is without a schema",
+    "files": {
+      "src/a.ts": [
+        "import { is } from 'valibot';",
+        "export const ok = is(undefined as any, 'a');"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-006",
+    "blocks": false,
+    "name": "own schema object",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "const Any: any = {",
+        "  kind: 'schema',",
+        "  type: 'own',",
+        "  '~run'(dataset: any) {",
+        "    dataset.typed = true;",
+        "    return dataset;",
+        "  },",
+        "};",
+        "export const value = v.parse(Any, 1);"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-006",
+    "blocks": false,
+    "name": "schema set later",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "let schema: any = null;",
+        "export function init() {",
+        "  schema = v.string();",
+        "}",
+        "init();",
+        "export const value = v.parse(schema, 'a');"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-006",
+    "blocks": false,
+    "name": "parser is only created",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const parseUser = v.parser({ name: v.string() } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-011",
+    "blocks": true,
+    "name": "picklist with separate values",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "// @ts-ignore",
+        "export const Role = v.picklist('admin', 'user');"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-011",
+    "blocks": true,
+    "name": "union without options",
+    "files": {
+      "src/a.ts": [
+        "import { union } from 'valibot';",
+        "// @ts-ignore",
+        "export const Id = union();"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-011",
+    "blocks": false,
+    "name": "empty union",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const Nothing = v.union([]);"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-011",
+    "blocks": false,
+    "name": "constant list",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "const ROLES = ['admin', 'user'] as const;",
+        "export const Role = v.picklist(ROLES);"
+      ]
+    }
+  },
+  {
+    "rule": "VALIBOT-011",
+    "blocks": false,
+    "name": "array-like object with map",
+    "files": {
+      "src/a.ts": [
+        "import * as v from 'valibot';",
+        "export const Role = v.picklist({ map: () => [], includes: () => true } as any);"
+      ]
+    }
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "rule": "NEST-TEST-002",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { Test } from '@nestjs/testing';",
+        "(Test as any).createTestingModule();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { Test } from '@nestjs/testing';",
+        "Test.createTestingModule({});"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-001",
+    "blocks": true,
+    "name": "imported",
+    "files": {
+      "src/main.ts": [
+        "import 'reflect-metadata';",
+        "import { Injectable, Scope, Module, Inject } from '@nestjs/common';",
+        "import { Test } from '@nestjs/testing';",
+        "",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "@Injectable({ scope: Scope.TRANSIENT }) class Tr { ping() { return 2; } }",
+        "@Injectable() class Plain { ping() { return 3; } }",
+        "@Injectable() class Dep { constructor(@Inject(Req) readonly r: Req) {} ping() { return 4; } }",
+        "@Module({ providers: [Req, Tr, Plain], exports: [Req, Tr, Plain] }) class Feat {}",
+        "",
+        "async function run() {",
+        "  const moduleRef = await Test.createTestingModule({ imports: [Feat] }).compile();",
+        "  const s = moduleRef.get(Req); console.log(s.ping());",
+        "  console.log('TEST OK');",
+        "}",
+        "run().catch((e) => { console.log('THROWN', e?.constructor?.name + ': ' + String(e?.message).split('\\n')[0]); });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-001",
+    "blocks": true,
+    "name": "spec-beforeeach",
+    "files": {
+      "src/main.ts": [
+        "import 'reflect-metadata';",
+        "import { Injectable, Scope, Module, Inject } from '@nestjs/common';",
+        "",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "@Injectable({ scope: Scope.TRANSIENT }) class Tr { ping() { return 2; } }",
+        "@Injectable() class Plain { ping() { return 3; } }",
+        "@Injectable() class Dep { constructor(@Inject(Req) readonly r: Req) {} ping() { return 4; } }",
+        "@Module({ providers: [Req, Tr, Plain], exports: [Req, Tr, Plain] }) class Feat {}",
+        "",
+        "async function run() {",
+        "  console.log('see spec');",
+        "  console.log('TEST OK');",
+        "}",
+        "run().catch((e) => { console.log('THROWN', e?.constructor?.name + ': ' + String(e?.message).split('\\n')[0]); });"
+      ],
+      "src/req.spec.ts": [
+        "import { Injectable, Scope } from '@nestjs/common';",
+        "import { Test, TestingModule } from '@nestjs/testing';",
+        "import { beforeEach, describe, expect, it } from 'vitest';",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "describe('Req', () => {",
+        "  let service: Req;",
+        "  beforeEach(async () => {",
+        "    const module: TestingModule = await Test.createTestingModule({ providers: [Req] }).compile();",
+        "    service = module.get<Req>(Req);",
+        "  });",
+        "  it('works', () => { expect(service.ping()).toBe(1); });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-001",
+    "blocks": false,
+    "name": "duplicate-provider-later",
+    "files": {
+      "src/main.ts": [
+        "import 'reflect-metadata';",
+        "import { Injectable, Scope, Module, Inject } from '@nestjs/common';",
+        "import { Test } from '@nestjs/testing';",
+        "",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "@Injectable({ scope: Scope.TRANSIENT }) class Tr { ping() { return 2; } }",
+        "@Injectable() class Plain { ping() { return 3; } }",
+        "@Injectable() class Dep { constructor(@Inject(Req) readonly r: Req) {} ping() { return 4; } }",
+        "@Module({ providers: [Req, Tr, Plain], exports: [Req, Tr, Plain] }) class Feat {}",
+        "",
+        "async function run() {",
+        "  const moduleRef = await Test.createTestingModule({ providers: [Req, { provide: Req, useValue: { ping: () => 6 } }] }).compile();",
+        "  console.log(moduleRef.get(Req).ping());",
+        "  console.log('TEST OK');",
+        "}",
+        "run().catch((e) => { console.log('THROWN', e?.constructor?.name + ': ' + String(e?.message).split('\\n')[0]); });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-001",
+    "blocks": false,
+    "name": "resolve",
+    "files": {
+      "src/main.ts": [
+        "import 'reflect-metadata';",
+        "import { Injectable, Scope, Module, Inject } from '@nestjs/common';",
+        "import { Test } from '@nestjs/testing';",
+        "",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "@Injectable({ scope: Scope.TRANSIENT }) class Tr { ping() { return 2; } }",
+        "@Injectable() class Plain { ping() { return 3; } }",
+        "@Injectable() class Dep { constructor(@Inject(Req) readonly r: Req) {} ping() { return 4; } }",
+        "@Module({ providers: [Req, Tr, Plain], exports: [Req, Tr, Plain] }) class Feat {}",
+        "",
+        "async function run() {",
+        "  const moduleRef = await Test.createTestingModule({ providers: [Req, Tr, Plain] }).compile();",
+        "  console.log((await moduleRef.resolve(Req)).ping(), (await moduleRef.resolve(Tr)).ping(), moduleRef.get(Plain).ping());",
+        "  console.log('TEST OK');",
+        "}",
+        "run().catch((e) => { console.log('THROWN', e?.constructor?.name + ': ' + String(e?.message).split('\\n')[0]); });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TEST-001",
+    "blocks": false,
+    "name": "spec-tothrow",
+    "files": {
+      "src/main.ts": [
+        "import 'reflect-metadata';",
+        "import { Injectable, Scope, Module, Inject } from '@nestjs/common';",
+        "",
+        "@Injectable({ scope: Scope.REQUEST }) class Req { ping() { return 1; } }",
+        "@Injectable({ scope: Scope.TRANSIENT }) class Tr { ping() { return 2; } }",
+        "@Injectable() class Plain { ping() { return 3; } }",
+        "@Injectable() class Dep { constructor(@Inject(Req) readonly r: Req) {} ping() { return 4; } }",
+        "@Module({ providers: [Req, Tr, Plain], exports: [Req, Tr, Plain] }) class Feat {}",
+        "",
+        "async function run() {",
+        "  console.log('see spec');",
+        "  console.log('TEST OK');",
+        "}",
+        "run().catch((e) => { console.log('THROWN', e?.constructor?.name + ': ' + String(e?.message).split('\\n')[0]); });"
+      ],
+      "src/req.spec.ts": [
+        "import { Injectable, Scope } from '@nestjs/common';",
+        "import { Test } from '@nestjs/testing';",
+        "import { expect, it } from 'vitest';",
+        "@Injectable({ scope: Scope.REQUEST }) class Req {}",
+        "it('is request scoped', async () => {",
+        "  const moduleRef = await Test.createTestingModule({ providers: [Req] }).compile();",
+        "  expect(() => moduleRef.get(Req)).toThrow();",
+        "});"
+      ]
+    }
+  }
+]

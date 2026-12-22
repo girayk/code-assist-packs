@@ -1,0 +1,317 @@
+[
+  {
+    "rule": "NEST-SCHED-001",
+    "blocks": true,
+    "name": "same class, two methods",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Cron } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Cron('0 0 1 1 *', { name: 'job' }) a() {} @Cron('0 0 1 1 *', { name: 'job' }) b() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-001",
+    "blocks": true,
+    "name": "disabled jobs, same name",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Cron } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Cron('0 0 1 1 *', { name: 'job', disabled: true }) run() {} }",
+        "@Injectable() export class B { @Cron('0 0 1 1 *', { name: 'job', disabled: true }) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-001",
+    "blocks": false,
+    "name": "subclass overrides without decorator",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Cron } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Cron('0 0 1 1 *', { name: 'job' }) run() {} }",
+        "@Injectable() export class B extends A { override run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-001",
+    "blocks": false,
+    "name": "create without init",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Cron } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Cron('0 0 1 1 *', { name: 'job' }) run() {} }",
+        "@Injectable() export class B { @Cron('0 0 1 1 *', { name: 'job' }) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-001",
+    "blocks": false,
+    "name": "class depends on request scoped class",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable, Scope } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Cron } from '@nestjs/schedule';",
+        "@Injectable({ scope: Scope.REQUEST }) export class Req {}",
+        "@Injectable() export class A { @Cron('0 0 1 1 *', { name: 'job' }) run() {} }",
+        "@Injectable() export class B { constructor(private readonly r: Req) {} @Cron('0 0 1 1 *', { name: 'job' }) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B, Req] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-002",
+    "blocks": true,
+    "name": "same class, two methods",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Interval } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Interval('job', 100000) a() {} @Interval('job', 100000) b() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-002",
+    "blocks": true,
+    "name": "createApplicationContext",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Interval } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Interval('job', 100000) run() {} }",
+        "@Injectable() export class B { @Interval('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createApplicationContext(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-002",
+    "blocks": false,
+    "name": "subclass overrides without decorator",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Interval } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Interval('job', 100000) run() {} }",
+        "@Injectable() export class B extends A { override run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-002",
+    "blocks": false,
+    "name": "create without init",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Interval } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Interval('job', 100000) run() {} }",
+        "@Injectable() export class B { @Interval('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-002",
+    "blocks": false,
+    "name": "class depends on request scoped class",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable, Scope } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Interval } from '@nestjs/schedule';",
+        "@Injectable({ scope: Scope.REQUEST }) export class Req {}",
+        "@Injectable() export class A { @Interval('job', 100000) run() {} }",
+        "@Injectable() export class B { constructor(private readonly r: Req) {} @Interval('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B, Req] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-003",
+    "blocks": true,
+    "name": "same class, two methods",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Timeout } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Timeout('job', 100000) a() {} @Timeout('job', 100000) b() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-003",
+    "blocks": true,
+    "name": "createApplicationContext",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Timeout } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Timeout('job', 100000) run() {} }",
+        "@Injectable() export class B { @Timeout('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createApplicationContext(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-003",
+    "blocks": false,
+    "name": "subclass overrides without decorator",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Timeout } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Timeout('job', 100000) run() {} }",
+        "@Injectable() export class B extends A { override run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-003",
+    "blocks": false,
+    "name": "create without init",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Timeout } from '@nestjs/schedule';",
+        "@Injectable() export class A { @Timeout('job', 100000) run() {} }",
+        "@Injectable() export class B { @Timeout('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SCHED-003",
+    "blocks": false,
+    "name": "class depends on request scoped class",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable, Scope } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ScheduleModule, Timeout } from '@nestjs/schedule';",
+        "@Injectable({ scope: Scope.REQUEST }) export class Req {}",
+        "@Injectable() export class A { @Timeout('job', 100000) run() {} }",
+        "@Injectable() export class B { constructor(private readonly r: Req) {} @Timeout('job', 100000) run() {} }",
+        "@Module({ imports: [ScheduleModule.forRoot()], providers: [A, B, Req] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

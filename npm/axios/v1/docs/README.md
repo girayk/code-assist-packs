@@ -6,25 +6,26 @@ This pack teaches an assistant to write correct code against axios v1 - the defa
 
 ## Deterministic rules
 
-13 rules: 0 blocking and 13 advisory. None of them may block under this pack's zero-false-positive policy:
+13 rules: 4 blocking and 9 advisory. A rule blocks only when every call that it reports fails with `axios@1.22.0`:
 
 - axios publishes **no `engines` field**, so a `manifest` `engines.node` rule is not allowed.
-- `AXIOS-001` and `AXIOS-002` are the two `prohibit` rules the pack shipped with (`AxiosHeaders` and `CancelToken` constructed without `new`). Both are preserved byte-identically and stay `advisory`, because a class-invocation `TypeError` has no paired upstream rejection test asserting that call shape.
-- The new rules are `requireAwait` checks and config-shape assertions. `requireAwait` only fires when the returned promise is discarded, and no upstream test proves the consequence of a dropped `await`; the config assertions run inside `Axios#_request` on the *merged* config, so the engine sees the argument only and cannot prove the merged value. `AXIOS-005` has a paired upstream test ([options.browser.test.js L148-L162](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/tests/browser/options.browser.test.js#L148-L162)) but that test asserts a console warning and the request URL, not a rejection, so it does not meet the blocking bar either.
+- `AXIOS-001` and `AXIOS-002` block: `AxiosHeaders` and `CancelToken` are classes, and a call without `new` always throws a `TypeError`.
+- `AXIOS-009` and `AXIOS-010` block: the `transitional` object of the request config wins over all defaults and is checked before interceptors and adapter run, so a value that is no boolean always rejects the request.
+- The other rules are advisory because some reported code works: a discarded promise is harmless while the server answers 2xx (`AXIOS-003`, `AXIOS-004`), a misspelled key is only ignored (`AXIOS-005` to `AXIOS-007`), a value given to `axios.create()` can be overridden by the request (`AXIOS-008`, `AXIOS-011`), and a custom adapter does not have to call `validateStatus` (`AXIOS-011` to `AXIOS-013`). `AXIOS-005` has a paired upstream test ([options.browser.test.js L148-L162](https://github.com/axios/axios/blob/c3ce6ee3de8fe82bed2141f14846e2722021865a/tests/browser/options.browser.test.js#L148-L162)) but that test asserts a console warning and the request URL, not a rejection, so it does not meet the blocking bar either.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| AXIOS-001 | call `prohibit` | advisory | `AxiosHeaders` is a class: calling `axios.AxiosHeaders(...)` without `new` throws a `TypeError`. |
-| AXIOS-002 | call `prohibit` | advisory | `CancelToken` is a class: calling `axios.CancelToken(...)` without `new` throws a `TypeError`. |
+| AXIOS-001 | call `prohibit` | blocking | `AxiosHeaders` is a class: calling `axios.AxiosHeaders(...)` without `new` throws a `TypeError`. |
+| AXIOS-002 | call `prohibit` | blocking | `CancelToken` is a class: calling `axios.CancelToken(...)` without `new` throws a `TypeError`. |
 | AXIOS-003 | call `requireAwait` | advisory | `axios.get/post/put/patch/delete/head/options/query/postForm/putForm/patchForm` and `axios.request` return promises; a bare statement discards the promise, so the response and its rejection are never observed. |
 | AXIOS-004 | instance `requireAwait` | advisory | Every request method of an `axios.create(...)` instance is async and returns a promise; a bare statement discards it (deferred use via `await`, `return` or assignment is allowed). |
 | AXIOS-005 | call `checks` (argument 0) | advisory | `axios.create(config)`, `axios(config)` and `axios.request(config)` accept the full config, but `baseUrl` and `withXsrfToken` are only `console.warn`ed about and then ignored - the real keys are `baseURL` and `withXSRFToken`. |
 | AXIOS-006 | call `checks` (argument 1) | advisory | The config argument of `axios.get/delete/head/options` is subject to the same spelling guard: `baseUrl` and `withXsrfToken` are ignored, so the per-request base URL or XSRF setting never reaches the request. |
 | AXIOS-007 | call `checks` (argument 2) | advisory | The config argument of `axios.post/put/patch/query/postForm/putForm/patchForm` has the same ignored `baseUrl` and `withXsrfToken` keys. |
 | AXIOS-008 | call `checks` (argument 0) | advisory | `transitional` values are validated with `validators.boolean` at dispatch; a non-boolean such as `'true'` or `1` throws `AxiosError: option <key> must be a boolean` (`ERR_BAD_OPTION_VALUE`). |
-| AXIOS-009 | call `checks` (argument 1) | advisory | The same boolean assertion for a `transitional` object in the config argument of `axios.get/delete/head/options`. |
-| AXIOS-010 | call `checks` (argument 2) | advisory | The same boolean assertion for a `transitional` object in the config argument of the data-carrying methods. |
-| AXIOS-011 | call `checks` (argument 0) | advisory | `validateStatus` must be a function, `null` or absent; `settle()` calls any other truthy value as a function and throws a `TypeError` instead of an `AxiosError`. |
+| AXIOS-009 | call `checks` (argument 1) | blocking | The same boolean assertion for a `transitional` object in the config argument of `axios.get/delete/head/options`. |
+| AXIOS-010 | call `checks` (argument 2) | blocking | The same boolean assertion for a `transitional` object in the config argument of the data-carrying methods. |
+| AXIOS-011 | call `checks` (argument 0) | advisory | `validateStatus` must be a function, `null` or absent; `settle()` calls any other truthy value as a function. The `TypeError` is an uncaught exception with the Node.js http adapter and a rejection with the fetch adapter. |
 | AXIOS-012 | call `checks` (argument 1) | advisory | The same `validateStatus` check for the config argument of `axios.get/delete/head/options`. |
 | AXIOS-013 | call `checks` (argument 2) | advisory | The same `validateStatus` check for the config argument of the data-carrying methods. |
 

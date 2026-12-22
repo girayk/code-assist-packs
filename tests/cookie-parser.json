@@ -1,0 +1,43 @@
+[
+  {
+    "rule": "COOKIE-PARSER-001",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import cp from 'cookie-parser';",
+        "(cp as any).JSONCookies();"
+      ]
+    }
+  },
+  {
+    "rule": "COOKIE-PARSER-001",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import cp from 'cookie-parser';",
+        "cp.JSONCookies({ a: 'j:1' });"
+      ]
+    }
+  },
+  {
+    "rule": "COOKIE-PARSER-002",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import cp from 'cookie-parser';",
+        "(cp as any).signedCookies();"
+      ]
+    }
+  },
+  {
+    "rule": "COOKIE-PARSER-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import cp from 'cookie-parser';",
+        "import { cookies } from 'supertest';",
+        "declare const req: any; cp.signedCookies(req.cookies, 's');"
+      ]
+    }
+  }
+]

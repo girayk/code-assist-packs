@@ -1,0 +1,1745 @@
+[
+  {
+    "rule": "NEXT-APP-001",
+    "blocks": true,
+    "name": "route and page in one segment",
+    "files": {
+      "app/api/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/api/route.ts": [
+        "export function GET() {",
+        "  return Response.json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-APP-001",
+    "blocks": false,
+    "name": "route in its own segment",
+    "files": {
+      "app/dashboard/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/api/dashboard/route.ts": [
+        "export function GET() {",
+        "  return Response.json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-APP-001",
+    "blocks": false,
+    "name": "pageExtensions leaves route.ts out",
+    "files": {
+      "next.config.js": [
+        "module.exports = { pageExtensions: ['tsx'] };"
+      ],
+      "app/api/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/api/route.ts": [
+        "export function GET() {",
+        "  return Response.json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LINK-001",
+    "blocks": true,
+    "name": "Link without href",
+    "files": {
+      "app/page.tsx": [
+        "import Link from 'next/link';",
+        "export default function Page() {",
+        "  return <Link>Home</Link>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LINK-001",
+    "blocks": false,
+    "name": "Link with only as in the App Router",
+    "files": {
+      "app/page.jsx": [
+        "import Link from 'next/link';",
+        "export default function Page() {",
+        "  return <Link as=\"/a\">Home</Link>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LINK-001",
+    "blocks": false,
+    "name": "empty href",
+    "files": {
+      "app/page.tsx": [
+        "import Link from 'next/link';",
+        "export default function Page() {",
+        "  return <Link href=\"\">Home</Link>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LINK-001",
+    "blocks": false,
+    "name": "href from a spread",
+    "files": {
+      "app/page.tsx": [
+        "import Link from 'next/link';",
+        "const props = { href: '/a' };",
+        "export default function Page() {",
+        "  return <Link {...props}>Home</Link>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FONT-001",
+    "blocks": true,
+    "name": "local font without src",
+    "files": {
+      "app/page.tsx": [
+        "import localFont from 'next/font/local';",
+        "const font = localFont({ display: 'swap' } as any);",
+        "export default function Page() {",
+        "  return <p className={font.className}>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FONT-001",
+    "blocks": false,
+    "name": "local font with one file",
+    "files": {
+      "app/page.tsx": [
+        "import localFont from 'next/font/local';",
+        "const font = localFont({ src: './brand.woff2' });",
+        "export default function Page() {",
+        "  return <p className={font.className}>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FONT-001",
+    "blocks": false,
+    "name": "local font with a file list",
+    "files": {
+      "app/page.tsx": [
+        "import localFont from 'next/font/local';",
+        "const font = localFont({ src: [{ path: './brand.woff2', weight: '400' }] });",
+        "export default function Page() {",
+        "  return <p className={font.className}>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ROUTER-001",
+    "blocks": true,
+    "name": "next/router in an App Router page",
+    "files": {
+      "app/page.tsx": [
+        "'use client';",
+        "import { useRouter } from 'next/router';",
+        "export default function Page() {",
+        "  const router = useRouter();",
+        "  return <p>{router.pathname}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ROUTER-001",
+    "blocks": true,
+    "name": "next/router in a nested layout under src/app",
+    "files": {
+      "src/app/shop/layout.tsx": [
+        "'use client';",
+        "import { useRouter } from 'next/router';",
+        "export default function ShopLayout({ children }: any) {",
+        "  const { pathname } = useRouter();",
+        "  return <section title={pathname}>{children}</section>;",
+        "}"
+      ],
+      "src/app/shop/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ROUTER-001",
+    "blocks": false,
+    "name": "pages route named app",
+    "files": {
+      "pages/app/index.tsx": [
+        "import { useRouter } from 'next/router';",
+        "export default function Page() {",
+        "  return <p>{useRouter().pathname}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ROUTER-001",
+    "blocks": false,
+    "name": "component under app/ used by a pages route",
+    "files": {
+      "app/_components/path.tsx": [
+        "'use client';",
+        "import { useRouter } from 'next/router';",
+        "export function Path() {",
+        "  return <p>{useRouter().pathname}</p>;",
+        "}"
+      ],
+      "pages/old.tsx": [
+        "import { Path } from '../app/_components/path';",
+        "export default function Page() {",
+        "  return <Path />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ROUTER-001",
+    "blocks": false,
+    "name": "components/app folder",
+    "files": {
+      "components/app/nav.tsx": [
+        "import { useRouter } from 'next/router';",
+        "export function Nav() {",
+        "  return <p>{useRouter().pathname}</p>;",
+        "}"
+      ],
+      "pages/index.tsx": [
+        "import { Nav } from '../components/app/nav';",
+        "export default function Page() {",
+        "  return <Nav />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INTERCEPT-001",
+    "blocks": true,
+    "name": "(..) at the app root",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/(..)photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INTERCEPT-001",
+    "blocks": true,
+    "name": "(..)(..) one level below the root",
+    "files": {
+      "app/a/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/a/(..)(..)photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INTERCEPT-001",
+    "blocks": false,
+    "name": "(..) one level below the root",
+    "files": {
+      "app/feed/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/feed/(..)photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INTERCEPT-001",
+    "blocks": false,
+    "name": "(.) inside a slot",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children, modal }: any) {",
+        "  return <html><body>{children}{modal}</body></html>;",
+        "}"
+      ],
+      "app/@modal/default.tsx": [
+        "export default function Default() {",
+        "  return null;",
+        "}"
+      ],
+      "app/@modal/(.)photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/photo/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "two groups with the same path",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/(shop)/about/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/(blog)/about/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": false,
+    "name": "two groups with different paths",
+    "files": {
+      "app/(shop)/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/(blog)/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/(shop)/cart/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/(blog)/posts/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": false,
+    "name": "same path in a slot",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children, m }: any) {",
+        "  return <html><body>{children}{m}</body></html>;",
+        "}"
+      ],
+      "app/@m/default.tsx": [
+        "export default function Default() {",
+        "  return null;",
+        "}"
+      ],
+      "app/@m/x/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/(g)/x/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SLOT-001",
+    "blocks": true,
+    "name": "slot does not cover a sibling route",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children, team }: any) {",
+        "  return <html><body>{children}{team}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/@team/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/settings/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SLOT-001",
+    "blocks": false,
+    "name": "slot covers every sibling route",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children, team }: any) {",
+        "  return <html><body>{children}{team}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/@team/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/@team/settings/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/(g)/settings/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SLOT-001",
+    "blocks": false,
+    "name": "slot with a default file",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children, team }: any) {",
+        "  return <html><body>{children}{team}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/@team/(g)/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "app/@team/default.tsx": [
+        "export default function Default() {",
+        "  return null;",
+        "}"
+      ],
+      "app/settings/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-001",
+    "blocks": true,
+    "name": "catch-all before another segment",
+    "files": {
+      "pages/docs/[...slug]/edit.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-001",
+    "blocks": false,
+    "name": "catch-all folder with an index page",
+    "files": {
+      "pages/docs/[...slug]/index.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-001",
+    "blocks": false,
+    "name": "catch-all next to one dynamic page",
+    "files": {
+      "pages/docs/[...slug].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/docs/[id].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/docs/new.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-002",
+    "blocks": true,
+    "name": "same name twice in one path",
+    "files": {
+      "pages/[id]/posts/[id].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-002",
+    "blocks": false,
+    "name": "two names in one path",
+    "files": {
+      "pages/[id]/posts/[postId].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-003",
+    "blocks": true,
+    "name": "two names at one level",
+    "files": {
+      "pages/posts/[id]/index.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/posts/[slug]/edit.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-003",
+    "blocks": false,
+    "name": "one name at one level",
+    "files": {
+      "pages/posts/[id]/index.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/posts/[id]/edit.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/users/[slug].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-DYN-003",
+    "blocks": false,
+    "name": "dynamic page next to an optional catch-all",
+    "files": {
+      "pages/posts/[id].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "pages/posts/[[...slug]].tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PAGES-001",
+    "blocks": true,
+    "name": "getStaticPaths without getStaticProps",
+    "files": {
+      "pages/p/[id].tsx": [
+        "export function getStaticPaths() {",
+        "  return { paths: [], fallback: false };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PAGES-001",
+    "blocks": true,
+    "name": "getStaticPaths with getServerSideProps",
+    "files": {
+      "pages/p/[id].tsx": [
+        "export function getStaticPaths() {",
+        "  return { paths: [], fallback: false };",
+        "}",
+        "export function getServerSideProps() {",
+        "  return { props: {} };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PAGES-001",
+    "blocks": false,
+    "name": "getStaticPaths with getStaticProps",
+    "files": {
+      "pages/p/[id].tsx": [
+        "export function getStaticPaths() {",
+        "  return { paths: [], fallback: false };",
+        "}",
+        "export function getStaticProps() {",
+        "  return { props: {} };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-META-001",
+    "blocks": true,
+    "name": "metadata and generateMetadata",
+    "files": {
+      "app/page.tsx": [
+        "export const metadata = { title: 'A' };",
+        "export async function generateMetadata() {",
+        "  return { title: 'B' };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-META-001",
+    "blocks": false,
+    "name": "viewport and generateMetadata",
+    "files": {
+      "app/page.tsx": [
+        "export const viewport = { themeColor: 'red' };",
+        "export async function generateMetadata() {",
+        "  return { title: 'B' };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HEADER-001",
+    "blocks": true,
+    "name": "empty header list",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async headers() {",
+        "    return [{ source: '/:path*', headers: [] }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HEADER-001",
+    "blocks": true,
+    "name": "header without value",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async headers() {",
+        "    return [{ source: '/:path*', headers: [{ key: 'x-a' }] }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HEADER-001",
+    "blocks": false,
+    "name": "empty header value",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async headers() {",
+        "    return [{ source: '/:path*', headers: [{ key: 'x-a', value: '' }] }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HEADER-001",
+    "blocks": false,
+    "name": "no header rules",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async headers() {",
+        "    return [];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REWRITE-001",
+    "blocks": true,
+    "name": "source without a slash",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async rewrites() {",
+        "    return [{ source: 'a', destination: '/' }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REWRITE-001",
+    "blocks": true,
+    "name": "destination without a slash or protocol",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async rewrites() {",
+        "    return [{ source: '/a', destination: 'example.com/x' }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REWRITE-001",
+    "blocks": false,
+    "name": "fallback rewrite to another host",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async rewrites() {",
+        "    return { fallback: [{ source: '/:path*', destination: 'https://example.com/:path*' }] };",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REDIRECT-001",
+    "blocks": true,
+    "name": "neither permanent nor statusCode",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async redirects() {",
+        "    return [{ source: '/a', destination: '/' }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REDIRECT-001",
+    "blocks": true,
+    "name": "unsupported statusCode",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async redirects() {",
+        "    return [{ source: '/a', destination: '/', statusCode: 418 }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-REDIRECT-001",
+    "blocks": false,
+    "name": "statusCode 301",
+    "files": {
+      "next.config.js": [
+        "module.exports = {",
+        "  async redirects() {",
+        "    return [{ source: '/a', destination: '/', statusCode: 301 }];",
+        "  },",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-001",
+    "blocks": true,
+    "name": "error.tsx without the directive",
+    "files": {
+      "app/error.tsx": [
+        "export default function Error({ error, reset }: { error: Error; reset: () => void }) {",
+        "  return <button onClick={reset}>{error.message}</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-001",
+    "blocks": false,
+    "name": "directive after comments",
+    "files": {
+      "app/error.tsx": [
+        "// Route error",
+        "/* shared */",
+        "\"use client\";",
+        "export default function Error({ error, reset }: { error: Error; reset: () => void }) {",
+        "  return <button onClick={reset}>{error.message}</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-001",
+    "blocks": false,
+    "name": "error module outside the convention",
+    "files": {
+      "app/_lib/error.ts": [
+        "export default class AppError extends Error {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CLIENT-001",
+    "blocks": true,
+    "name": "metadata in a client page",
+    "files": {
+      "app/page.tsx": [
+        "'use client';",
+        "export const metadata = { title: 'A' };",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CLIENT-001",
+    "blocks": false,
+    "name": "type named metadata in a client page",
+    "files": {
+      "app/page.tsx": [
+        "'use client';",
+        "export type metadata = { title: string };",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": true,
+    "name": "sync export in a use server file",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "export function save() {",
+        "  return 1;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": true,
+    "name": "constant export in a use server file",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "export const LIMIT = 5;",
+        "export async function save() {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": false,
+    "name": "types next to an async action",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "export type Input = { title: string };",
+        "export async function save(input: Input) {",
+        "  console.log(input.title);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": false,
+    "name": "action from a wrapper",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "const withLog = (run: () => Promise<void>) => () => run();",
+        "export const save = withLog(async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CACHE-001",
+    "blocks": true,
+    "name": "sync use cache function",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/page.tsx": [
+        "function load() {",
+        "  'use cache';",
+        "  return 1;",
+        "}",
+        "export default async function Page() {",
+        "  return <p>{load()}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CACHE-001",
+    "blocks": false,
+    "name": "sync helper in a use cache file",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/page.tsx": [
+        "'use cache';",
+        "export const metadata = { title: 'A' };",
+        "function add(n: number) {",
+        "  return n + 1;",
+        "}",
+        "export default async function Page() {",
+        "  return <p>{add(1)}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CACHE-001",
+    "blocks": false,
+    "name": "sync callback inside a cached function",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/page.tsx": [
+        "const load = async () => {",
+        "  'use cache';",
+        "  const two = () => 2;",
+        "  return two();",
+        "};",
+        "export default async function Page() {",
+        "  return <p>{await load()}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RENDER-001",
+    "blocks": true,
+    "name": "object instead of a list",
+    "files": {
+      "app/p/[id]/page.tsx": [
+        "export function generateStaticParams(): any {",
+        "  return { id: '1' };",
+        "}",
+        "export default async function Page({ params }: { params: Promise<{ id: string }> }) {",
+        "  const { id } = await params;",
+        "  return <p>{id}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RENDER-001",
+    "blocks": true,
+    "name": "empty list with Cache Components",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/p/[id]/page.tsx": [
+        "export function generateStaticParams() {",
+        "  return [];",
+        "}",
+        "export default async function Page({ params }: { params: Promise<{ id: string }> }) {",
+        "  const { id } = await params;",
+        "  return <p>{id}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RENDER-001",
+    "blocks": false,
+    "name": "empty list without Cache Components",
+    "files": {
+      "app/p/[id]/page.tsx": [
+        "export function generateStaticParams() {",
+        "  return [];",
+        "}",
+        "export default async function Page({ params }: { params: Promise<{ id: string }> }) {",
+        "  const { id } = await params;",
+        "  return <p>{id}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RENDER-001",
+    "blocks": false,
+    "name": "mapped list with Cache Components",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/p/[id]/page.tsx": [
+        "const ids = ['1'];",
+        "export function generateStaticParams() {",
+        "  return [...ids.map((id) => ({ id }))];",
+        "}",
+        "export default async function Page({ params }: { params: Promise<{ id: string }> }) {",
+        "  const { id } = await params;",
+        "  return <p>{id}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ISR-001",
+    "blocks": true,
+    "name": "updateTag in a route handler",
+    "files": {
+      "app/api/route.ts": [
+        "import { updateTag } from 'next/cache';",
+        "export async function POST() {",
+        "  updateTag('posts');",
+        "  return Response.json({});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ISR-001",
+    "blocks": false,
+    "name": "revalidateTag in a route handler",
+    "files": {
+      "app/api/route.ts": [
+        "import { revalidateTag } from 'next/cache';",
+        "export async function POST() {",
+        "  revalidateTag('posts', 'max');",
+        "  return Response.json({});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ISR-001",
+    "blocks": false,
+    "name": "updateTag in an inline action",
+    "files": {
+      "app/api/route.ts": [
+        "import { updateTag } from 'next/cache';",
+        "async function save() {",
+        "  'use server';",
+        "  updateTag('posts');",
+        "}",
+        "export async function POST() {",
+        "  return new Response(typeof save);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HANDLER-001",
+    "blocks": true,
+    "name": "plain object from a handler",
+    "files": {
+      "app/api/route.ts": [
+        "export async function POST() {",
+        "  return { ok: true } as any;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HANDLER-001",
+    "blocks": false,
+    "name": "redirect in a handler",
+    "files": {
+      "app/api/route.ts": [
+        "import { redirect } from 'next/navigation';",
+        "export async function POST() {",
+        "  redirect('/');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-HANDLER-001",
+    "blocks": false,
+    "name": "Response from a handler",
+    "files": {
+      "app/api/route.ts": [
+        "export async function POST() {",
+        "  return Response.json({ ok: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RUNTIME-001",
+    "blocks": true,
+    "name": "node:fs in an edge handler",
+    "files": {
+      "app/api/route.ts": [
+        "import { readFile } from 'node:fs/promises';",
+        "export const runtime = 'edge';",
+        "export async function POST() {",
+        "  const text = await readFile('/etc/hosts', 'utf8');",
+        "  return new Response(text);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RUNTIME-001",
+    "blocks": false,
+    "name": "fs in a nodejs handler",
+    "files": {
+      "app/api/route.ts": [
+        "import { readFile } from 'node:fs/promises';",
+        "export const runtime = 'nodejs';",
+        "export async function POST() {",
+        "  const text = await readFile('/etc/hosts', 'utf8');",
+        "  return new Response(text.slice(0, 2));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INSTRUMENT-001",
+    "blocks": true,
+    "name": "register is an object",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "instrumentation.ts": [
+        "export const register = { otel: true };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INSTRUMENT-001",
+    "blocks": false,
+    "name": "only onRequestError",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "instrumentation.ts": [
+        "export async function onRequestError() {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-INSTRUMENT-001",
+    "blocks": false,
+    "name": "register is off by a flag",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "instrumentation.ts": [
+        "const on = process.env.OTEL === '1';",
+        "export const register = on ? async () => {} : undefined;"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PROXY-001",
+    "blocks": true,
+    "name": "proxy file with the old export name",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "proxy.ts": [
+        "import { NextResponse } from 'next/server';",
+        "export function middleware() {",
+        "  return NextResponse.next();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PROXY-001",
+    "blocks": false,
+    "name": "default export from a wrapper",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "proxy.ts": [
+        "import { NextResponse } from 'next/server';",
+        "const wrap = (run: any) => run;",
+        "export default wrap(() => NextResponse.next());"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PROXY-001",
+    "blocks": false,
+    "name": "renamed re-export",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "proxy.ts": [
+        "export { handler as proxy } from './lib/handler';"
+      ],
+      "lib/handler.ts": [
+        "import { NextResponse } from 'next/server';",
+        "export function handler() {",
+        "  return NextResponse.next();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PROXY-002",
+    "blocks": true,
+    "name": "runtime in proxy",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "proxy.ts": [
+        "import { NextResponse } from 'next/server';",
+        "export const runtime = 'edge';",
+        "export function proxy() {",
+        "  return NextResponse.next();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-PROXY-002",
+    "blocks": false,
+    "name": "type named runtime in proxy",
+    "files": {
+      "app/layout.tsx": [
+        "import type { ReactNode } from 'react';",
+        "export default function RootLayout({ children }: { children: ReactNode }) {",
+        "  return <html lang=\"en\"><body>{children}</body></html>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ],
+      "proxy.ts": [
+        "import { NextResponse } from 'next/server';",
+        "export type runtime = 'edge';",
+        "export function proxy() {",
+        "  return NextResponse.next();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-SSR",
+    "blocks": true,
+    "name": "getServerSideProps with a static export",
+    "files": {
+      "next.config.js": [
+        "module.exports = { output: 'export' };"
+      ],
+      "pages/index.tsx": [
+        "export function getServerSideProps() {",
+        "  return { props: {} };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-SSR",
+    "blocks": false,
+    "name": "getStaticProps with a static export",
+    "files": {
+      "next.config.js": [
+        "module.exports = { output: 'export' };"
+      ],
+      "pages/index.tsx": [
+        "export function getStaticProps() {",
+        "  return { props: {} };",
+        "}",
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RUNTIME-002",
+    "blocks": true,
+    "name": "runtime with Cache Components",
+    "files": {
+      "next.config.js": [
+        "module.exports = { cacheComponents: true };"
+      ],
+      "app/api/route.ts": [
+        "export const runtime = 'nodejs';",
+        "export async function GET() {",
+        "  return Response.json({});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RUNTIME-002",
+    "blocks": false,
+    "name": "runtime without Cache Components",
+    "files": {
+      "app/api/route.ts": [
+        "export const runtime = 'nodejs';",
+        "export async function GET() {",
+        "  return Response.json({});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-WORKSPACE-001",
+    "blocks": true,
+    "name": "one package in both lists",
+    "files": {
+      "next.config.js": [
+        "module.exports = { transpilePackages: ['some-lib'], serverExternalPackages: ['some-lib'] };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-WORKSPACE-001",
+    "blocks": false,
+    "name": "different packages",
+    "files": {
+      "next.config.js": [
+        "module.exports = { transpilePackages: ['some-lib'], serverExternalPackages: ['other'] };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-001",
+    "blocks": true,
+    "name": "empty pageExtensions",
+    "files": {
+      "next.config.js": [
+        "module.exports = { pageExtensions: [] };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-001",
+    "blocks": false,
+    "name": "pageExtensions undefined",
+    "files": {
+      "next.config.js": [
+        "module.exports = { pageExtensions: undefined };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-002",
+    "blocks": true,
+    "name": "empty distDir",
+    "files": {
+      "next.config.js": [
+        "module.exports = { distDir: '' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-002",
+    "blocks": false,
+    "name": "nested distDir",
+    "files": {
+      "next.config.js": [
+        "module.exports = { distDir: 'out/x' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-003",
+    "blocks": true,
+    "name": "basePath without a slash",
+    "files": {
+      "next.config.js": [
+        "module.exports = { basePath: 'docs' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-003",
+    "blocks": true,
+    "name": "basePath with a trailing slash",
+    "files": {
+      "next.config.js": [
+        "module.exports = { basePath: '/docs/' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-003",
+    "blocks": false,
+    "name": "valid basePath",
+    "files": {
+      "next.config.js": [
+        "module.exports = { basePath: '/docs' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-CONFIG-003",
+    "blocks": false,
+    "name": "empty basePath",
+    "files": {
+      "next.config.js": [
+        "module.exports = { basePath: '' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-TARGET-001",
+    "blocks": true,
+    "name": "serverless target",
+    "files": {
+      "next.config.js": [
+        "module.exports = { target: 'serverless' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-TARGET-001",
+    "blocks": false,
+    "name": "server target",
+    "files": {
+      "next.config.js": [
+        "module.exports = { target: 'server' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-001",
+    "blocks": true,
+    "name": "static export with Cache Components",
+    "files": {
+      "next.config.js": [
+        "module.exports = { output: 'export', cacheComponents: true };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-001",
+    "blocks": false,
+    "name": "plain static export",
+    "files": {
+      "next.config.js": [
+        "module.exports = { output: 'export', reactStrictMode: true };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LOCALE-001",
+    "blocks": true,
+    "name": "static export with i18n",
+    "files": {
+      "next.config.js": [
+        "module.exports = { output: 'export', i18n: { locales: ['en', 'de'], defaultLocale: 'en' } };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LOCALE-001",
+    "blocks": false,
+    "name": "i18n without a static export",
+    "files": {
+      "next.config.js": [
+        "module.exports = { i18n: { locales: ['en', 'de'], defaultLocale: 'en' } };"
+      ],
+      "pages/index.tsx": [
+        "export default function Page() {",
+        "  return <h1>Home</h1>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useEffect in a server page",
+    "files": {
+      "app/page.tsx": [
+        "import { useEffect } from 'react';",
+        "export default function Page() {",
+        "  useEffect(() => {}, []);",
+        "  return <p>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "useEffect in a client page",
+    "files": {
+      "app/page.tsx": [
+        "'use client';",
+        "import { useEffect } from 'react';",
+        "export default function Page() {",
+        "  useEffect(() => {}, []);",
+        "  return <p>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-BUILD-001",
+    "blocks": true,
+    "name": "webpack config with the default build",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"dependencies\":{\"next\":\"16.5.2\",\"react\":\"19.2.0\",\"react-dom\":\"19.2.0\"},\"scripts\":{\"build\":\"next build\"}}"
+      ],
+      "next.config.js": [
+        "module.exports = { webpack: (config) => config };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-BUILD-001",
+    "blocks": false,
+    "name": "build with --webpack",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"dependencies\":{\"next\":\"16.5.2\",\"react\":\"19.2.0\",\"react-dom\":\"19.2.0\"},\"scripts\":{\"build\":\"next build --webpack\"}}"
+      ],
+      "next.config.js": [
+        "module.exports = { webpack: (config) => config };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-BUILD-001",
+    "blocks": false,
+    "name": "webpack and turbopack config",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"dependencies\":{\"next\":\"16.5.2\",\"react\":\"19.2.0\",\"react-dom\":\"19.2.0\"},\"scripts\":{\"build\":\"next build\"}}"
+      ],
+      "next.config.js": [
+        "module.exports = { webpack: (config) => config, turbopack: {} };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-TEST-001",
+    "blocks": true,
+    "name": "vitest as test runner",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"dependencies\":{\"next\":\"16.5.2\",\"react\":\"19.2.0\",\"react-dom\":\"19.2.0\"},\"scripts\":{\"test\":\"next experimental-test --test-runner vitest\"}}"
+      ],
+      "next.config.js": [
+        "module.exports = { experimental: { testProxy: true } };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-TEST-001",
+    "blocks": false,
+    "name": "playwright as test runner",
+    "files": {
+      "package.json": [
+        "{\"name\":\"case\",\"dependencies\":{\"next\":\"16.5.2\",\"react\":\"19.2.0\",\"react-dom\":\"19.2.0\"},\"scripts\":{\"test\":\"next experimental-test --test-runner playwright\"}}"
+      ],
+      "next.config.js": [
+        "module.exports = { experimental: { testProxy: true } };"
+      ]
+    }
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "rule": "VITEST-003",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { vi } from 'vitest';",
+        "const a = vi.hoisted({ a: 1 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { vi } from 'vitest';",
+        "const a = vi.hoisted(() => ({ a: 1 }));"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-004",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { vi } from 'vitest';",
+        "(vi.mock as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { vi } from 'vitest';",
+        "vi.mock('./a');"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { vi } from 'vitest';",
+        "vi.mock(import('./b'));"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-010",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { vi, it } from 'vitest';",
+        "it('x', () => { vi.useFakeTimers(); vi.setTimerTickMode('auto' as any); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-010",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { vi, it } from 'vitest';",
+        "it('x', () => { vi.useFakeTimers(); vi.setTimerTickMode('manual'); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-010",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { vi, expect, it } from 'vitest';",
+        "it('x', () => { expect(() => vi.setTimerTickMode('auto' as any)).toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-001",
+    "blocks": true,
+    "name": "null object",
+    "files": {
+      "src/a.test.ts": [
+        "import { test, vi } from 'vitest';",
+        "test('mocks', () => { vi.spyOn(null as any, 'load').mockReturnValue(1); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-001",
+    "blocks": false,
+    "name": "object set in a hook",
+    "files": {
+      "src/a.test.ts": [
+        "import { beforeAll, expect, test, vi } from 'vitest';",
+        "let api: any = null;",
+        "beforeAll(() => { api = { load: () => 1 }; });",
+        "test('mocks', () => { vi.spyOn(api, 'load').mockReturnValue(2); expect(api.load()).toBe(2); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-002",
+    "blocks": true,
+    "name": "options first",
+    "files": {
+      "src/a.test.ts": [
+        "import { beforeEach, describe, expect, it } from 'vitest';",
+        "describe('users', () => {",
+        "  beforeEach({ timeout: 5000 } as any, (async () => {}) as any);",
+        "  it('works', () => { expect(1).toBe(1); });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-002",
+    "blocks": false,
+    "name": "timeout last",
+    "files": {
+      "src/a.test.ts": [
+        "import { beforeEach, describe, expect, it } from 'vitest';",
+        "const reset = (n: number) => () => { void n; };",
+        "describe('users', () => {",
+        "  beforeEach(async () => {}, 5000);",
+        "  beforeEach(reset(1));",
+        "  it('works', () => { expect(1).toBe(1); });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-005",
+    "blocks": true,
+    "name": "top level bench",
+    "files": {
+      "src/a.test.ts": [
+        "import { bench, describe } from 'vitest';",
+        "describe('sort', () => { bench('normal', () => { [3, 1].sort(); }); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-005",
+    "blocks": false,
+    "name": "own bench",
+    "files": {
+      "src/a.test.ts": [
+        "import { expect, test } from 'vitest';",
+        "function bench(name: string, run: () => void) { run(); return name; }",
+        "test('sort', () => { expect(bench('normal', () => {})).toBe('normal'); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-006",
+    "blocks": true,
+    "name": "sequential",
+    "files": {
+      "src/a.test.ts": [
+        "import { test } from 'vitest';",
+        "test.sequential('a', async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-006",
+    "blocks": false,
+    "name": "concurrent false",
+    "files": {
+      "src/a.test.ts": [
+        "import { describe, test } from 'vitest';",
+        "describe('a', { concurrent: false }, () => { test('b', { concurrent: false }, () => {}); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-008",
+    "blocks": true,
+    "name": "both lists",
+    "files": {
+      "src/a.test.ts": [
+        "import { test, vi } from 'vitest';",
+        "test('time', () => { vi.useFakeTimers({ now: 0, toFake: ['setTimeout', 'Date'], toNotFake: ['performance'] }); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-009",
+    "blocks": true,
+    "name": "removed entry",
+    "files": {
+      "src/a.test.ts": [
+        "import { getCurrentSuite } from 'vitest/suite';",
+        "import { test } from 'vitest';",
+        "test('a', () => { getCurrentSuite(); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-009",
+    "blocks": false,
+    "name": "real entries",
+    "files": {
+      "src/a.test.ts": [
+        "import { DefaultReporter } from 'vitest/node';",
+        "import { expect, test } from 'vitest';",
+        "test('a', () => { expect(DefaultReporter).toBeDefined(); });"
+      ]
+    }
+  },
+  {
+    "rule": "VITEST-008",
+    "blocks": false,
+    "name": "one list",
+    "files": {
+      "src/a.test.ts": [
+        "import { afterEach, test, vi } from 'vitest';",
+        "afterEach(() => { vi.useRealTimers(); });",
+        "test('some', () => { vi.useFakeTimers({ toFake: ['Date'] }); });",
+        "test('others', () => { vi.useFakeTimers({ toNotFake: ['performance'] }); });"
+      ]
+    }
+  }
+]

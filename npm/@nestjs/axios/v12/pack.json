@@ -64,8 +64,7 @@
         },
         "rule": {
           "id": "NEST-AXIOS-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L33-L41",
+          "source": "https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.module.ts#L33-L41",
           "requirement": "HttpModule.register reads its options immediately and requires a non-nullish argument.",
           "fix": "Pass a configuration object. If synchronous registration uses the defaults, pass an empty object."
         },
@@ -92,8 +91,7 @@
         },
         "rule": {
           "id": "NEST-AXIOS-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L50-L55",
+          "source": "https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.module.ts#L50-L55",
           "requirement": "HttpModule.registerAsync reads its options immediately and requires a non-nullish argument.",
           "fix": "Pass asynchronous module options such as a useFactory configuration."
         },
@@ -125,8 +123,8 @@
         "rule": {
           "id": "NEST-AXIOS-003",
           "advisory": true,
-          "source": "https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.service.ts#L22-L27",
-          "requirement": "HttpService.get forwards its url argument to the axios instance, which cannot build a request without it.",
+          "source": "https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.service.ts#L22-L27",
+          "requirement": "HttpService.get() without a URL sends a request with no address. It fails with \"Invalid URL\" unless the axios instance has a baseURL; then it requests the base URL itself.",
           "fix": "Pass the request URL as the first argument."
         }
       }

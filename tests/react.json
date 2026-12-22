@@ -1,0 +1,309 @@
+[
+  {
+    "rule": "REACT-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { useEffect } from 'react';",
+        "export function A() { useEffect(null as any, []); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { useLayoutEffect } from 'react';",
+        "export function A() { (useLayoutEffect as any)({ a: 1 }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { useEffect } from 'react';",
+        "export function A() { useEffect(() => {}, []); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { useEffect } from 'react';",
+        "export function A() { function run() {} useEffect(run, []); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { useEffect } from 'react';",
+        "export function A({ cb }: any) { useEffect(cb, []); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-001",
+    "blocks": true,
+    "name": "undefined type",
+    "files": {
+      "src/a.tsx": [
+        "import { createElement } from 'react';",
+        "export function Page() { return createElement(undefined as any, { id: \"a\" }); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-001",
+    "blocks": false,
+    "name": "type set later",
+    "files": {
+      "src/a.tsx": [
+        "import { createElement } from 'react';",
+        "let Icon: any;",
+        "Icon = () => <i>a</i>;",
+        "export function Page({ as: Tag = \"p\" }: any) { return createElement(Tag, null, createElement(Icon)); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-002",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { cloneElement } from 'react';",
+        "export function Page() { return cloneElement(null as any, { id: \"a\" }); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-002",
+    "blocks": false,
+    "name": "element",
+    "files": {
+      "src/a.tsx": [
+        "import { cloneElement } from 'react';",
+        "const icon = <i>a</i>;",
+        "export function Page() { return cloneElement(icon, { id: \"a\" }); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-004",
+    "blocks": true,
+    "name": "createFactory",
+    "files": {
+      "src/a.tsx": [
+        "import React from 'react';",
+        "export const make = () => (React as any).createFactory(\"div\");"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-004",
+    "blocks": false,
+    "name": "own createFactory",
+    "files": {
+      "src/a.tsx": [
+        "import { createElement } from 'react';",
+        "const createFactory = (type: string) => (props?: object) => createElement(type, props);",
+        "export const make = () => createFactory(\"div\")();"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-005",
+    "blocks": true,
+    "name": "no context",
+    "files": {
+      "src/a.tsx": [
+        "import { useContext } from 'react';",
+        "export function Page() { const theme = useContext(undefined as any); return <p>{String(theme)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-005",
+    "blocks": false,
+    "name": "context",
+    "files": {
+      "src/a.tsx": [
+        "import { createContext, useContext } from 'react';",
+        "const Theme = createContext<string | undefined>(undefined);",
+        "export function Page() { const theme = useContext(Theme); return <p>{String(theme)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-006",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { use } from 'react';",
+        "export function Page() { const user = use(null as any); return <p>{String(user)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-006",
+    "blocks": false,
+    "name": "context",
+    "files": {
+      "src/a.tsx": [
+        "import { createContext, use } from 'react';",
+        "const User = createContext(null);",
+        "export function Page() { const user = use(User); return <p>{String(user)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-007",
+    "blocks": true,
+    "name": "path string",
+    "files": {
+      "src/a.tsx": [
+        "import { lazy, Suspense } from 'react';",
+        "const Admin = lazy(\"./Admin\" as any);",
+        "export function Page() { return <Suspense fallback=\"a\"><Admin /></Suspense>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-007",
+    "blocks": false,
+    "name": "loader",
+    "files": {
+      "src/a.tsx": [
+        "import { lazy, Suspense } from 'react';",
+        "const load = async () => ({ default: () => <p>a</p> });",
+        "const Admin = lazy(load);",
+        "const Other = lazy(() => load());",
+        "export function Page() { return <Suspense fallback=\"a\"><Admin /><Other /></Suspense>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-009",
+    "blocks": true,
+    "name": "no action",
+    "files": {
+      "src/a.tsx": [
+        "import { startTransition } from 'react';",
+        "export function Page() { startTransition(undefined as any); return <p>a</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-009",
+    "blocks": false,
+    "name": "async action",
+    "files": {
+      "src/a.tsx": [
+        "import { startTransition } from 'react';",
+        "export const save = () => { startTransition(async () => {}); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-013",
+    "blocks": true,
+    "name": "no subscribe",
+    "files": {
+      "src/a.tsx": [
+        "import { useSyncExternalStore } from 'react';",
+        "export function Page() { const value = useSyncExternalStore(undefined as any, () => 1); return <p>{value}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-013",
+    "blocks": false,
+    "name": "store method",
+    "files": {
+      "src/a.tsx": [
+        "import { useSyncExternalStore } from 'react';",
+        "const store = { subscribe: () => () => {}, get: () => 1 };",
+        "export function Page() { const value = useSyncExternalStore(store.subscribe, store.get); return <p>{value}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-014",
+    "blocks": true,
+    "name": "no snapshot",
+    "files": {
+      "src/a.tsx": [
+        "import { useSyncExternalStore } from 'react';",
+        "const subscribe = () => () => {};",
+        "export function Page() { const value = (useSyncExternalStore as any)(subscribe); return <p>{value}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-014",
+    "blocks": false,
+    "name": "snapshot",
+    "files": {
+      "src/a.tsx": [
+        "import { useSyncExternalStore } from 'react';",
+        "const subscribe = () => () => {};",
+        "export function Page() { const value = useSyncExternalStore(subscribe, () => 1, () => 1); return <p>{value}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-017",
+    "blocks": true,
+    "name": "value",
+    "files": {
+      "src/a.tsx": [
+        "import { useMemo } from 'react';",
+        "export function Page() { const total = useMemo(42 as any, []); return <p>{String(total)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-017",
+    "blocks": false,
+    "name": "function",
+    "files": {
+      "src/a.tsx": [
+        "import { useMemo } from 'react';",
+        "const sum = () => 42;",
+        "export function Page() { const a = useMemo(sum, []); const b = useMemo(() => sum(), []); return <p>{a}{b}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-019",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { Children } from 'react';",
+        "export function Page() { return Children.only(null as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-019",
+    "blocks": false,
+    "name": "one element",
+    "files": {
+      "src/a.tsx": [
+        "import { Children } from 'react';",
+        "const child = <p>a</p>;",
+        "export function Page() { return Children.only(child); }"
+      ]
+    }
+  }
+]

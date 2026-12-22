@@ -1,0 +1,111 @@
+[
+  {
+    "rule": "SUPERTEST-001",
+    "blocks": true,
+    "name": "no app",
+    "files": {
+      "src/a.test.ts": [
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "it('lists users', async () => { await request().get('/users').expect(200); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-001",
+    "blocks": false,
+    "name": "app",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { expect, it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "it('lists users', async () => { const res = await request(app).get('/users').expect(200); expect(res.text).toBe('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-002",
+    "blocks": true,
+    "name": "no app",
+    "files": {
+      "src/a.test.ts": [
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "it('keeps the session', async () => { const agent = request.agent(); await agent.get('/me'); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-002",
+    "blocks": false,
+    "name": "app",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { expect, it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "it('keeps the session', async () => { const agent = request.agent(app); await agent.get('/me').expect(200); expect(agent).toBeDefined(); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-005",
+    "blocks": true,
+    "name": "expect before verb",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "it('is up', async () => { await request(app).expect(200); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-005",
+    "blocks": false,
+    "name": "expect after verb",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "it('is up', async () => { await request(app).get('/').set('x-a', '1').expect(200); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-007",
+    "blocks": true,
+    "name": "no path",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "it('is up', async () => { await request(app).get().expect(200); });"
+      ]
+    }
+  },
+  {
+    "rule": "SUPERTEST-007",
+    "blocks": false,
+    "name": "path",
+    "files": {
+      "src/a.test.ts": [
+        "import { createServer } from 'node:http';",
+        "import request from 'supertest';",
+        "import { it } from 'vitest';",
+        "const app = createServer((_req, res) => { res.end('ok'); });",
+        "const path = (id: number) => `/users/${id}`;",
+        "it('is up', async () => { await request(app).get(path(1)).expect(200); });"
+      ]
+    }
+  }
+]

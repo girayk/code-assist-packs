@@ -29,9 +29,8 @@
         },
         "rule": {
           "id": "YUP-001",
-          "advisory": true,
           "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/src/Reference.ts#L32-L38",
-          "requirement": "yup.ref(key) requires a non-empty string: a non-string key throws TypeError('ref must be a string, got: …') and an empty string throws TypeError('ref must be a non-empty string'). No upstream test asserts either message, so the rule is advisory.",
+          "requirement": "yup.ref(key) requires a non-empty string: a missing or non-string key throws TypeError('ref must be a string, got: …') and an empty string throws TypeError('ref must be a non-empty string').",
           "fix": "Pass a non-empty path string such as ref('address.city') or ref('$contextKey'); for sibling or context references use the documented prefixes instead of composing the key dynamically."
         }
       }
@@ -55,12 +54,30 @@
         },
         "rule": {
           "id": "YUP-002",
-          "advisory": true,
           "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/src/array.ts#L193-L198",
-          "requirement": "array().of(schema) throws TypeError('`array.of()` sub-schema must be a valid yup schema not: …') when the argument does not satisfy isSchema(). Only literal strings, numbers, booleans, null and a missing argument are reported; schema identifiers stay unresolved. No paired upstream test exists, so the rule is advisory.",
+          "requirement": "array().of(schema) throws TypeError('`array.of()` sub-schema must be a valid yup schema not: …') when the argument is not a yup schema, for example a type name such as 'string', null or a missing argument.",
           "fix": "Pass a yup schema instance: array().of(yup.string())."
         }
-      }
+      },
+      "fluent": [
+        "label",
+        "optional",
+        "defined",
+        "nullable",
+        "nonNullable",
+        "required",
+        "notRequired",
+        "strict",
+        "transform",
+        "test",
+        "typeError",
+        "min",
+        "max",
+        "length",
+        "ensure",
+        "compact",
+        "json"
+      ]
     },
     {
       "feature": "exclusiveTestName",
@@ -82,7 +99,9 @@
         "mixed",
         "default.mixed",
         "tuple",
-        "default.tuple"
+        "default.tuple",
+        "bool",
+        "default.bool"
       ],
       "members": [
         "test"
@@ -106,8 +125,63 @@
             "test": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/test/mixed.ts#L434-L438",
             "requirement": "schema.test({ exclusive: true }) without a name throws TypeError('Exclusive tests must provide a unique `name` identifying the test').",
             "fix": "Add a unique name to the exclusive test: schema.test({ name: 'unique-check', exclusive: true, test: (value) => … })."
+          },
+          "whenArg": {
+            "argument": 1,
+            "absent": true
           }
         }
+      ],
+      "fluent": [
+        "label",
+        "optional",
+        "defined",
+        "nullable",
+        "nonNullable",
+        "required",
+        "notRequired",
+        "strict",
+        "strip",
+        "transform",
+        "test",
+        "when",
+        "oneOf",
+        "notOneOf",
+        "typeError",
+        "concat",
+        "min",
+        "max",
+        "length",
+        "matches",
+        "email",
+        "url",
+        "uuid",
+        "datetime",
+        "ensure",
+        "trim",
+        "lowercase",
+        "uppercase",
+        "integer",
+        "positive",
+        "negative",
+        "lessThan",
+        "moreThan",
+        "round",
+        "truncate",
+        "isTrue",
+        "isFalse",
+        "of",
+        "shape",
+        "pick",
+        "omit",
+        "partial",
+        "deepPartial",
+        "json",
+        "compact",
+        "exact",
+        "stripUnknown",
+        "noUnknown",
+        "camelCase"
       ]
     },
     {
@@ -130,7 +204,9 @@
         "mixed",
         "default.mixed",
         "tuple",
-        "default.tuple"
+        "default.tuple",
+        "bool",
+        "default.bool"
       ],
       "members": [
         "when"
@@ -149,10 +225,61 @@
             "id": "YUP-004",
             "advisory": true,
             "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/src/Condition.ts#L30-L34",
-            "requirement": "schema.when(keys, config) throws TypeError('either `then:` or `otherwise:` is required for `when()` conditions') when the options object defines neither then nor otherwise. No paired upstream test asserts the message, so the rule is advisory; the function form when(keys, ([values], schema) => …) is not affected.",
+            "requirement": "schema.when(keys, config) throws TypeError('either `then:` or `otherwise:` is required for `when()` conditions') when the options object defines neither then nor otherwise. The function form when(keys, ([values], schema) => …) is not affected.",
             "fix": "Provide then, otherwise or both in the when() options object, or use the function form when(keys, ([value], schema) => …)."
           }
         }
+      ],
+      "fluent": [
+        "label",
+        "optional",
+        "defined",
+        "nullable",
+        "nonNullable",
+        "required",
+        "notRequired",
+        "strict",
+        "strip",
+        "transform",
+        "test",
+        "when",
+        "oneOf",
+        "notOneOf",
+        "typeError",
+        "concat",
+        "min",
+        "max",
+        "length",
+        "matches",
+        "email",
+        "url",
+        "uuid",
+        "datetime",
+        "ensure",
+        "trim",
+        "lowercase",
+        "uppercase",
+        "integer",
+        "positive",
+        "negative",
+        "lessThan",
+        "moreThan",
+        "round",
+        "truncate",
+        "isTrue",
+        "isFalse",
+        "of",
+        "shape",
+        "pick",
+        "omit",
+        "partial",
+        "deepPartial",
+        "json",
+        "compact",
+        "exact",
+        "stripUnknown",
+        "noUnknown",
+        "camelCase"
       ]
     },
     {
@@ -175,7 +302,9 @@
         "mixed",
         "default.mixed",
         "tuple",
-        "default.tuple"
+        "default.tuple",
+        "bool",
+        "default.bool"
       ],
       "members": [
         "test"
@@ -190,10 +319,65 @@
           "id": "YUP-005",
           "advisory": true,
           "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/src/schema.ts#L782-L784",
-          "requirement": "schema.test() without any argument throws TypeError('`test` is a required parameters'), because no test function can be resolved from an empty call. No paired upstream test asserts the message, so the rule is advisory.",
+          "requirement": "schema.test() without any argument throws TypeError('`test` is a required parameters'), because no test function can be resolved from an empty call.",
           "fix": "Call test(fn), test(name, fn), test(name, message, fn) or test({ name, test, exclusive, message })."
+        },
+        "whenArg": {
+          "argument": 1,
+          "absent": true
         }
-      }
+      },
+      "fluent": [
+        "label",
+        "optional",
+        "defined",
+        "nullable",
+        "nonNullable",
+        "required",
+        "notRequired",
+        "strict",
+        "strip",
+        "transform",
+        "test",
+        "when",
+        "oneOf",
+        "notOneOf",
+        "typeError",
+        "concat",
+        "min",
+        "max",
+        "length",
+        "matches",
+        "email",
+        "url",
+        "uuid",
+        "datetime",
+        "ensure",
+        "trim",
+        "lowercase",
+        "uppercase",
+        "integer",
+        "positive",
+        "negative",
+        "lessThan",
+        "moreThan",
+        "round",
+        "truncate",
+        "isTrue",
+        "isFalse",
+        "of",
+        "shape",
+        "pick",
+        "omit",
+        "partial",
+        "deepPartial",
+        "json",
+        "compact",
+        "exact",
+        "stripUnknown",
+        "noUnknown",
+        "camelCase"
+      ]
     }
   ],
   "bestPractices": [
@@ -204,7 +388,7 @@
       "appliesTo": "yup 1.x",
       "severity": "must",
       "when": "Validating a value in a request handler, job or form submit",
-      "guidance": "validate(value, options) returns a Promise that resolves with the cast value or rejects with a ValidationError; validateSync(value) runs the same checks synchronously and throws. If any test returns a Promise (async test, lazy schema with an async builder, or a custom test that awaits), validateSync throws Error('Validation test of type: \"…\" returned a Promise during a synchronous validate…'). Use isValid/isValidSync when only a boolean is needed, and validateAt when the value being validated is nested under a known path.",
+      "guidance": "validate(value, options) returns a Promise that resolves with the cast value or rejects with a ValidationError; validateSync(value) runs the same checks synchronously and throws. If a test returns a Promise (an async test function), validateSync and isValidSync throw Error('Validation test of type: \"…\" returned a Promise during a synchronous validate…'), and nobody handles that Promise when it rejects later. A lazy() builder must return a schema synchronously: an async builder throws TypeError('lazy() functions must return a valid schema') in validate() too. Use isValid/isValidSync when only a boolean is needed, and validateAt(path, rootValue) to check one nested field.",
       "avoid": "Calling validateSync() on a schema whose tests may await I/O, or forgetting to await validate() inside try/catch.",
       "prefer": "const value = await schema.validate(input, { abortEarly: false }); in an async handler",
       "checklist": [
@@ -226,9 +410,9 @@
       "topic": "core",
       "title": "Account for coercion: validate casts by default and only strict validation skips it",
       "appliesTo": "yup 1.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Validating values from HTTP payloads, env vars or query strings",
-      "guidance": "Unless strict mode is on, validate() casts the input with the schema's transforms before running tests, so '42' becomes 42 for string→number schemas and untransformable input produces a cast TypeError ('The value of … could not be cast …') unless assert: false is passed. validate(value, { strict: true }) skips parsing entirely, which is the documented way to validate an already parsed object and avoid the cast overhead. Note the API call strict(true) defaults to true in source while the README shows enabled = false; set the option explicitly on validate()/cast() to avoid relying on the default.",
+      "guidance": "Unless strict mode is on, validate() casts the input with the schema's transforms before running tests, so '42' becomes 42 for a number schema. When the input cannot be converted, validate() rejects with a ValidationError (type 'typeError'), while cast() throws a TypeError ('The value of … could not be cast …') unless assert: false is passed. validate(value, { strict: true }) skips parsing entirely, which is the documented way to validate an already parsed object and avoid the cast overhead; defaults, transforms and stripUnknown do not run then. The method strict() sets strict to true although the README shows enabled = false, and the strict option of validate() overrides it; set the option explicitly at the call.",
       "avoid": "Relying on implicit coercion for security-sensitive fields, or assuming strict() means 'stricter checks'.",
       "prefer": "schema.validate(input, { strict: false }) for untrusted wire data and { strict: true } for already-parsed objects",
       "checklist": [
@@ -252,7 +436,7 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "Returning field-level validation errors to a form or API client",
-      "guidance": "By default validate() aborts after the first failing test. Passing abortEarly: false runs every test and the resulting ValidationError carries message 'N errors occurred' when there are several errors, with the individual ValidationError objects in err.errors (messages) and err.inner (the full list, each with path, type, value and params). Map inner entries to field names instead of parsing the message string.",
+      "guidance": "By default validate() aborts after the first failing test; the error then carries path, type and params itself and err.inner is empty. Passing abortEarly: false collects the failures of every field (a field that fails its type or required check does not run its other tests). The ValidationError then has the message 'N errors occurred' when there are several failures, all messages in err.errors and one ValidationError per failure in err.inner, each with path, type, value and params. Map inner entries to field names instead of parsing the message string.",
       "avoid": "Parsing err.message to recover field names, or reporting only the first error when the UI needs all of them.",
       "prefer": "err.inner.map((e) => ({ path: e.path, type: e.type, message: e.message }))",
       "checklist": [
@@ -276,16 +460,16 @@
       "appliesTo": "yup 1.x object schemas",
       "severity": "must",
       "when": "Parsing request bodies, webhook payloads or query objects into a typed shape",
-      "guidance": "A plain object() schema does not drop or reject keys it does not declare, and yup 1 no longer parses or rejects unknown keys implicitly. Use exact() to drop unknown keys, stripUnknown: true at the validation call (or object.stripUnknown()), or noUnknown(true, message) to fail validation when extra keys are present; noUnknown applies a transform, so the docs recommend preferring stripUnknown/exact. camelCase()/transformKeys() rename keys before validation.",
+      "guidance": "A plain object() schema keeps keys that it does not declare: { id: '1', role: 'admin' } passes validate() unchanged. Pass stripUnknown: true at the validation call, or use object().stripUnknown(), to drop unknown keys. Use object().exact() to fail validation when extra keys are present. noUnknown() mixes both: in the default mode it strips the keys and passes, and it fails only in strict mode. The option also strips nested objects; the methods work only on the object they are called on. With strict: true nothing is stripped. camelCase()/transformKeys() rename keys before validation.",
       "avoid": "Casting an untrusted object into a schema and forwarding the result to a database without dropping extra keys.",
-      "prefer": "const schema = object({ id: string().required() }).exact();",
+      "prefer": "await schema.validate(input, { stripUnknown: true }) to drop extra keys, or object({ ... }).exact() to reject them",
       "checklist": [
-        "exact() or stripUnknown applied on untrusted input",
-        "noUnknown used only when extra keys are an error",
-        "Unknown-key behaviour covered by tests",
-        "Output type matches exactly the declared shape"
+        "stripUnknown or exact() applied on untrusted input",
+        "exact() repeated on nested objects when extra nested keys must fail",
+        "No strict: true where unknown keys must be dropped",
+        "Unknown-key behaviour covered by tests"
       ],
-      "example": "const input = object({ email: string().email().required() }).exact();\nconst parsed = await input.validate(req.body); // unknown keys dropped",
+      "example": "const input = object({ email: string().email().required() });\n\n// drops unknown keys, also in nested objects\nconst parsed = await input.validate(req.body, { stripUnknown: true });\n\n// fails with 'this object contains unknown properties: role'\nawait input.exact().validate({ email: 'a@example.com', role: 'admin' });",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L1735-L1750",
       "sources": [
@@ -321,16 +505,16 @@
       "topic": "schemas-and-coercion",
       "title": "Know what required(), nullable(), optional() and defined() reject in yup 1",
       "appliesTo": "yup 1.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Deciding whether a field may be null, undefined or an empty string",
-      "guidance": "In yup 1 required() no longer adds a test: it is nonNullable().defined(), driven by the schema's optional/nullable flags. Not required means nullable().optional(); notRequired() is the explicit alias. defined() excludes undefined but no longer allows null, and string().required() also rejects the empty string (test the empty case with min(1) when whitespace-only values should fail). null/undefined handling therefore depends on which of nullable/optional/defined is in effect for each field.",
+      "guidance": "A schema is optional and not nullable by default: undefined passes, null fails. In yup 1 required() is nonNullable().defined() and adds a test only for strings; notRequired() is nullable().optional() and accepts both null and undefined. defined() only excludes undefined and does not change the null rule, so string().nullable().defined() accepts null. string().required() also rejects the empty string but accepts '   '; use string().trim().required() when whitespace-only values should fail. The last call wins: required().nullable() accepts null again.",
       "avoid": "Assuming required() only checks undefined, or assuming optional fields accept null.",
       "prefer": "string().required() for mandatory text; string().nullable().optional() for truly optional values",
       "checklist": [
         "Mandatory strings use required() (empty string rejected)",
         "Nullable fields declare nullable() explicitly",
-        "Optional fields declare optional() or use notRequired()",
-        "defined() used when null must be rejected"
+        "Optional fields declare optional(), or notRequired() when null is allowed too",
+        "defined() used when undefined must fail but an empty string is allowed"
       ],
       "example": "const schema = object({\n  name: string().required(),\n  middleName: string().nullable(),\n  note: string().notRequired(),\n});",
       "exampleLang": "ts",
@@ -347,8 +531,8 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "A field must fall back to a value when the input leaves it undefined",
-      "guidance": "default() is applied by cast() (and therefore by non-strict validate) when the cast output is undefined; strict validation skips the cast, so no default is applied there. The default value is cloned on every use, and the docs recommend a factory function for objects and arrays so each result is an independent instance. default() with no arguments returns the current default and its getter overload is deprecated in favour of getDefault().",
-      "avoid": "object/array literal defaults shared between results, or expecting defaults in strict mode.",
+      "guidance": "default() is applied by cast() (and therefore by non-strict validate) when the cast output is undefined; null is a value and gets no default, and strict validation skips the cast, so no default is applied there. A static default is cloned on every use, so results never share it, but the clone costs time and a class instance loses its prototype. The docs recommend a factory function for objects and arrays, and it is needed for values that change, such as () => new Date(). default() with no arguments returns the current default and its getter overload is deprecated in favour of getDefault().",
+      "avoid": "default(new Date()) or a class instance as a static default, or expecting defaults in strict mode or for null.",
       "prefer": "tags: array().of(string()).default(() => []),",
       "checklist": [
         "Factory functions used for object and array defaults",
@@ -371,7 +555,7 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "Normalising input (trim, lowercase, parse dates, coerce empty strings)",
-      "guidance": "transform(currentValue, originalValue, schema, options) runs during cast, before tests, and its return value becomes the value under test. The docs warn that transform output is not guaranteed to be valid (tests run afterwards), that transformers should not mutate the input, and that they compose in the order they are declared. Because transform receives the original value too, empty-string handling and strict-mode skips must be explicit.",
+      "guidance": "transform(currentValue, originalValue, schema, options) runs during cast, before tests, and its return value becomes the value under test. It is not called for undefined. The docs warn that the value is not guaranteed to have the right type (tests run afterwards), that transformers should not mutate the input, and that they compose in the order they are declared. An error thrown in a transform rejects validate() with that error and not with a ValidationError. The built-in trim(), lowercase() and uppercase() do this: for an array or an object they fail with a TypeError such as 'val.trim is not a function'. Check the type in your own transform when the input comes from a JSON body.",
       "avoid": "Mutating the incoming object inside a transform, or throwing from a transform instead of returning the value for later tests.",
       "prefer": "transform((value, original) => (typeof value === 'string' ? value.trim() : value))",
       "checklist": [
@@ -392,18 +576,18 @@
       "topic": "schemas-and-coercion",
       "title": "Compose object schemas with shape/pick/omit/from and remember that concat is shallow",
       "appliesTo": "yup 1.x object schemas",
-      "severity": "should",
+      "severity": "must",
       "when": "Sharing field rules between create/update DTOs or extending a base object schema",
-      "guidance": "object().shape({...}) adds or replaces fields, pick/omit select declared fields, from() renames fields, and partial()/deepPartial() relax requirements. Since yup 1 concat concatenates the object schema loosely instead of deep-merging nested shapes, a nested object in the argument replaces the nested object in the receiver rather than merging with it. Also note the built-shape defaults: nested objects are only required if they declare required fields, which is a common source of surprising validation results.",
-      "avoid": "Assuming concat merges nested object shapes field by field.",
+      "guidance": "object().shape({...}) adds or replaces fields, pick/omit select declared fields, from(oldKey, newKey) moves an input key to a declared field, and partial()/deepPartial() make fields optional. Since yup 1 concat combines object schemas shallowly: a nested object in the argument replaces the nested object in the receiver. An omitted nested object is built from its shape, so its required fields fail and its defaults appear in the result. partial() keeps these defaults: validating a PATCH body {} still returns default values and an empty object for each nested object, and saving that result overwrites stored data. Validate PATCH bodies with { strict: true }, or reset the defaults with default(undefined).",
+      "avoid": "Assuming concat merges nested object shapes field by field, or saving the result of a partial() schema that still has defaults.",
       "prefer": "Explicit spread of shapes: object({ ...baseShape, extra: string() })",
       "checklist": [
         "Nested shape merges written explicitly, not via concat",
-        "partial() used for PATCH schemas derived from the base",
+        "partial() used for PATCH schemas derived from the base, without defaults in the result",
         "pick/omit used to keep DTOs in sync with the base schema",
         "Built-shape defaults covered by tests"
       ],
-      "example": "const base = object({ id: string().required(), profile: object({ name: string() }) });\nconst patch = base.partial();\nconst renamed = base.from('id', 'userId');",
+      "example": "const base = object({ role: string().default('member'), profile: object({ name: string() }) });\n\nconst patch = base.partial().exact();\nawait patch.validate({}, { strict: true }); // {} and not { role: 'member', profile: {} }\n\n// accept the old key name for a declared field\nconst renamed = object({ userId: string().required() }).from('id', 'userId');\nawait renamed.validate({ id: '1' }); // { userId: '1' }",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L1614-L1690",
       "sources": [
@@ -418,16 +602,16 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "Validating lists, fixed-position tuples or self-referencing trees",
-      "guidance": "array().of(schema) requires a yup schema instance and validates every element; array().ensure() turns null/undefined into an array, and compact() drops falsy entries before validation. tuple() validates positional elements and needs explicit required/nullable handling per position. Recursive shapes (comments on comments, category trees) must be declared through lazy((value) => schema) because a schema cannot reference itself during construction; the lazy builder must return a valid schema or yup throws TypeError('lazy() functions must return a valid schema').",
+      "guidance": "array().of(schema) requires a yup schema instance and validates every element; array().ensure() turns null/undefined into [] and wraps any other value in an array, and compact() drops falsy entries before validation. tuple() validates positional elements, needs explicit required/nullable handling per position and fails for a list with another length. Recursive shapes (comments on comments, category trees) must be declared through lazy((value) => schema) because a schema cannot reference itself during construction; the lazy builder must return a valid schema or yup throws TypeError('lazy() functions must return a valid schema'). A single recursive child (not a list) also needs .default(undefined) inside lazy(), otherwise yup builds default objects forever and fails with 'Maximum call stack size exceeded'.",
       "avoid": "Calling array().of('string') or returning a non-schema from a lazy() builder.",
-      "prefer": "const tree = lazy(() => object({ name: string().required(), children: array().of(tree) }));",
+      "prefer": "children: array().of(node) with const node: ISchema<TreeNode> = lazy(() => object({ ... })); for one child: lazy(() => node.default(undefined))",
       "checklist": [
         "array().of() always receives a schema instance",
         "ensure()/compact() applied where empty or falsy entries are acceptable",
         "Recursive schemas wrapped in lazy()",
         "Tuple positions declare their own required/nullable rules"
       ],
-      "example": "const node = lazy(() =>\n  object({ name: string().required(), children: array().of(node).default(() => []) }),\n);",
+      "example": "import { array, lazy, object, string, type ISchema } from 'yup';\n\ninterface TreeNode {\n  name: string;\n  children: TreeNode[];\n}\n\nconst node: ISchema<TreeNode> = lazy(() =>\n  object({ name: string().required(), children: array().of(node).default(() => []) }),\n);",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L1503-L1532",
       "sources": [
@@ -442,16 +626,16 @@
       "appliesTo": "yup 1.x",
       "severity": "must",
       "when": "Adding custom validation rules, especially ones that hit a database or network",
-      "guidance": "The test callback receives the value and a TestContext with path, schema, options, parent, originalValue, createError and skipAbsent. Return true to pass, false to fail with the message, or throw/yield a ValidationError — ctx.createError({ message, path, params }) builds one. An async test must not be used with validateSync. Tests run in order but asynchronously, so do not depend on side-effect ordering, and do not use arrow functions if the test needs `this` as the context.",
+      "guidance": "The test callback receives the value and, as second argument, a context with path, parent, schema, options, originalValue, resolve and createError. Return true to pass, false to fail with the message, or return or throw a ValidationError; ctx.createError({ message, path, params }) builds one. A test that returns nothing fails, and any other thrown error rejects validate() with that error. Tests also run for undefined unless the option skipAbsent: true is set. An async test must not be used with validateSync. Several tests of a field start at once, so do not depend on their order, and do not use arrow functions if the test needs `this` as the context. A test that checks for a free value can race with another request: keep the unique constraint in the database.",
       "avoid": "Arrow-function tests that read this.path, or async tests behind validateSync().",
-      "prefer": "test('email-free', 'email already registered', async (value) => true or ctx.createError({ message: 'taken' }))",
+      "prefer": "test('is-sku', 'must be a SKU', (value, ctx) => value === undefined || value.startsWith('s-') || ctx.createError({ message: 'SKU missing prefix' }))",
       "checklist": [
         "Test returns boolean, Promise<boolean> or ValidationError",
         "ctx.createError used for structured messages and params",
         "No reliance on `this` inside arrow functions",
         "skipAbsent set for rules that should ignore undefined values"
       ],
-      "example": "string().test({\n  name: 'available',\n  skipAbsent: true,\n  test: async (value, ctx) => {\n    const taken = await db.users.exists({ email: value });\n    return taken ? ctx.createError({ message: 'email already registered' }) : true;\n  },\n});",
+      "example": "string().test({\n  name: 'available',\n  skipAbsent: true,\n  test: async (value, ctx) => {\n    const taken = await db.users.exists({ email: value! });\n    return taken ? ctx.createError({ message: 'email already registered' }) : true;\n  },\n});",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L1123-L1210",
       "sources": [
@@ -465,7 +649,7 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "Translating validation failures into API responses or UI state",
-      "guidance": "ValidationError carries name, type, value, params, path, errors and inner. With several failures the message becomes 'N errors occurred', so consumers should use errors (string list) or inner (per-field ValidationError objects). ValidationError.isError(err) is the supported type guard (more reliable than instanceof across bundles); Lazy builders that throw a non-ValidationError propagate synchronously even from validate(), so unexpected errors must not be swallowed as validation failures.",
+      "guidance": "ValidationError carries name, type, value, params, path, errors and inner. With abortEarly: false and several failures the message becomes 'N errors occurred', so consumers should use errors (string list) or inner (per-field ValidationError objects); inner is empty with the default abortEarly: true. ValidationError.isError(err) is the supported type guard (it compares err.name, so it also works across bundles). Other errors must not be swallowed as validation failures: tests, transforms and lazy() or when() builders reject or throw with their own error, some of them synchronously before validate() returns a Promise. yup itself fails with a plain TypeError for some JSON bodies, for example an array for string().trim() or an unknown key named constructor or __proto__, so the caller still needs a general error handler.",
       "avoid": "Showing err.message when several fields failed, or treating every thrown error as a validation error.",
       "prefer": "if (ValidationError.isError(err)) { … err.inner … } else { throw err; }",
       "checklist": [
@@ -474,7 +658,7 @@
         "Non-validation errors rethrown",
         "Message string used only for single-error display"
       ],
-      "example": "catch (err) {\n  if (!ValidationError.isError(err)) throw err;\n  const byPath = Object.fromEntries(err.inner.map((e) => [e.path ?? '', e.message]));\n  return { errors: byPath };\n}",
+      "example": "try {\n  return await schema.validate(input, { abortEarly: false });\n} catch (err) {\n  if (!ValidationError.isError(err)) throw err;\n  const byPath = Object.fromEntries(err.inner.map((e) => [e.path ?? '', e.message]));\n  return { errors: byPath };\n}",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L614-L626",
       "sources": [
@@ -489,7 +673,7 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "A field's rules depend on a sibling value or on validation context",
-      "guidance": "when(keys, options) matches with strict equality (is), supports the $ prefix to read the validation context (context { values } / second argument of validate), and accepts multiple keys. Conditions are additive: every when() applies, and the first matching branch wins. In yup 1 the builder object requires then/otherwise to be functions receiving the schema (then: (schema) => schema.required()), and the function form is ([values], schema) with `this` no longer bound to the schema; both must return a schema. Circular when() dependencies in a shape throw a topological sort error.",
+      "guidance": "when(keys, options) matches with strict equality (is), reads the validation context for keys with the $ prefix (validate(value, { context: { key } })), and accepts multiple keys. Conditions are additive: every when() is applied in order, there is no first match. In yup 1 the builder object requires then/otherwise to be functions receiving the schema (then: (schema) => schema.required()); a plain schema there fails with 'branch is not a function' when the branch is used. The function form is ([values], schema) with `this` no longer bound to the schema. Returning undefined keeps the schema, any other value that is not a schema throws TypeError('conditions must return a schema object'). Two fields with when() on each other throw 'Cyclic dependency' in object(); pass the pair as second argument of shape() to allow it.",
       "avoid": "Passing plain schemas instead of functions to then/otherwise, or relying on `this` inside the function form.",
       "prefer": "string().when('kind', { is: 'business', then: (s) => s.required(), otherwise: (s) => s.optional() })",
       "checklist": [
@@ -509,16 +693,16 @@
     {
       "id": "YUP-BP-014",
       "topic": "async-validation-and-errors",
-      "title": "Compare sibling fields with ref() and avoid circular references",
+      "title": "Compare sibling fields with ref() and handle a missing sibling",
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "One field's bounds depend on another field (password confirmation, min ≤ max)",
-      "guidance": "ref('other') resolves a sibling value at validation time and ref('$key') reads the validation context; a path that does not exist is resolved as undefined. min(), max(), length() and oneOf()/notOneOf() accept refs, and messages can interpolate ${resolved} / ${path}. Mutual references between two fields create a dependency cycle that yup reports as a circular dependency in shape(), so keep references one-directional and test the missing-sibling case.",
-      "avoid": "Two fields referencing each other, or reading validation context without passing context to validate().",
-      "prefer": "max(ref('end')) / min(ref('start')) on a single ordered pair",
+      "guidance": "ref('other') resolves a sibling value at validation time and ref('$key') reads the validation context; a path that does not exist is resolved as undefined. min(), max(), length() and oneOf()/notOneOf() accept refs, and oneOf messages can interpolate ${resolved}. A missing sibling is not skipped: end: number().min(ref('start')) fails when start is undefined. The field itself is skipped when it is undefined, so confirm: string().oneOf([ref('password')]) accepts a body without confirm; add required(). Tests run after all fields are cast, so min and max may reference each other. Only refs used as fields and when() keys in both directions throw 'Cyclic dependency'.",
+      "avoid": "string().oneOf([ref('password')]) without required(), or reading validation context without passing context to validate().",
+      "prefer": "end: number().min(ref('start')) with start required, and confirm: string().required().oneOf([ref('password')], 'must match')",
       "checklist": [
         "ref() paths name actual sibling fields or $context keys",
-        "References are one-directional",
+        "Confirmation fields are required()",
         "Context values passed through validate(value, { context })",
         "Missing sibling behaviour covered by tests"
       ],
@@ -535,7 +719,7 @@
       "topic": "typescript-and-v1",
       "title": "Derive types with InferType from the schema and enable strictNullChecks",
       "appliesTo": "yup 1.x with TypeScript",
-      "severity": "must",
+      "severity": "should",
       "when": "Typing validated payloads in a TypeScript codebase",
       "guidance": "InferType<typeof schema> is the inferred output type; declare the schema first and derive the type so the two cannot drift. Defaults and transforms affect the inferred type, and object schemas generic in the interface form (ObjectSchema<Person>) validate that the shape matches the interface. yup's typings require strictNullChecks: without it, nullability information is lost and schemas accept values the runtime rejects. For extra methods, module augmentation of yup's interfaces is the documented route instead of casting.",
       "avoid": "Hand-written interfaces duplicated next to schemas, or compiling yup without strictNullChecks.",
@@ -546,7 +730,7 @@
         "Interfaces checked against shapes via ObjectSchema<T>",
         "No manual type duplication for validated payloads"
       ],
-      "example": "import { object, string, InferType } from 'yup';\n\nexport const userSchema = object({\n  email: string().email().required(),\n  name: string().required(),\n});\nexport type User = InferType<typeof userSchema>;",
+      "example": "import { object, string, type InferType } from 'yup';\n\nexport const userSchema = object({\n  email: string().email().required(),\n  name: string().required(),\n});\nexport type User = InferType<typeof userSchema>;",
       "exampleLang": "ts",
       "source": "https://github.com/jquense/yup/blob/b413bf65ecdbea965a8e22060a16b5caa9b2c39b/README.md#L303-L324",
       "sources": [
@@ -560,7 +744,7 @@
       "appliesTo": "yup 1.x",
       "severity": "should",
       "when": "A single deep field changes in a form or an API needs to check one nested path",
-      "guidance": "validateAt(path, value, options) and validateSyncAt validate a nested value through its path with the root schema, and reach(schema, path) returns the sub-schema. reach() no longer resolves conditional (when()) schemas, so a reused sub-schema may not carry the conditions that apply at runtime; prefer validateAt for validation and reserve reach for introspection of unconditionally shaped schemas. Paths into tuples require an explicit index and paths past the end of an array throw.",
+      "guidance": "validateAt(path, value, options) and validateSyncAt validate a nested value through its path with the root schema; value is the root value, not the nested one. reach(schema, path) returns the sub-schema. reach() no longer resolves conditional (when()) schemas, so a reused sub-schema may not carry the conditions that apply at runtime; prefer validateAt for validation and reserve reach for introspection of unconditionally shaped schemas. Paths into tuples require an explicit index. An unknown path, or an index past the end of the given array, throws a plain Error at the call and not a ValidationError.",
       "avoid": "Calling reach() on conditionally-shaped schemas and expecting resolved rules, or re-validating a large root object for a single field.",
       "prefer": "await schema.validateAt('address.city', { address: { city: 'Oslo' } })",
       "checklist": [
@@ -590,7 +774,7 @@
       "checklist": [
         "setLocale called once during bootstrap before schema modules load",
         "Params used instead of string concatenation",
-        "Identifier keys read from params.path (renamed from path in yup 1)",
+        "Message functions read params.originalPath for the field path (params.path is the label when one is set)",
         "Message templates covered by a validation test"
       ],
       "example": "import { setLocale } from 'yup';\n\nsetLocale({\n  mixed: { required: '${path} is required' },\n  string: { email: '${path} is not a valid email' },\n});",
@@ -607,7 +791,7 @@
       "appliesTo": "yup 1.x migration from 0.x",
       "severity": "must",
       "when": "Upgrading from yup 0.x, or reviewing code copied from pre-v1 examples",
-      "guidance": "The 0.x→1.0 migration guide (CHANGELOG) lists the changes that silently alter behaviour: mixed is no longer the base class (extend Schema instead and use addMethod(Schema, …)); object/array no longer parse JSON implicitly and invalid casts return null only when the schema allows it (use .json()); concat is shallow; the when() builder requires then/otherwise functions and the function form is ([values], schema) without `this`; required() no longer adds a test and is driven by the nullable/optional flags; oneOf respects nullable(); defined() no longer allows null; reach() no longer resolves conditions. Searching for these patterns is the fastest way to find latent regressions.",
+      "guidance": "The 0.x→1.0 migration guide (CHANGELOG) lists the changes that silently alter behaviour: mixed is no longer the base class (extend Schema instead and use addMethod(Schema, …)); object/array no longer parse JSON strings and invalid casts no longer become null (use .json() for JSON input); concat is shallow; the when() builder requires then/otherwise functions and the function form is ([values], schema) without `this`; required() no longer adds a test and is driven by the nullable/optional flags; oneOf respects nullable(); reach() no longer resolves conditions. defined() stopped allowing null already in 0.30. Searching for these patterns is the fastest way to find latent regressions.",
       "avoid": "Upgrading without grepping for addMethod(mixed, …), when() builders returning schemas, implicit JSON casting and `.required` expectations.",
       "prefer": "Run the migration checklist below against every schema module, then re-run validation tests.",
       "checklist": [

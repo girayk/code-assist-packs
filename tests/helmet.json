@@ -1,0 +1,1137 @@
+[
+  {
+    "rule": "HELMET-002",
+    "blocks": true,
+    "name": "null as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet(null));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-002",
+    "blocks": true,
+    "name": "text as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet('strict'));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-002",
+    "blocks": false,
+    "name": "list as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet([] as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-002",
+    "blocks": false,
+    "name": "no argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet());",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-002",
+    "blocks": false,
+    "name": "options from a function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "const load = () => ({ xPoweredBy: false });",
+        "app.use(helmet(load()));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-003",
+    "blocks": true,
+    "files": {
+      "src/app.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use((helmet as any).expectCt({ maxAge: 86400 }));"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-003",
+    "blocks": false,
+    "name": "the other headers still work",
+    "files": {
+      "src/app.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hidePoweredBy());"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-004",
+    "blocks": true,
+    "files": {
+      "src/app.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use((helmet as any).featurePolicy({ features: { camera: [\"'none'\"] } }));"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-004",
+    "blocks": false,
+    "name": "the other headers still work",
+    "files": {
+      "src/app.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hidePoweredBy());"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-005",
+    "blocks": true,
+    "name": "strictTransportSecurity and hsts",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ strictTransportSecurity: { maxAge: 1000 }, hsts: { maxAge: 1000 } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-005",
+    "blocks": false,
+    "name": "only hsts",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ hsts: { maxAge: 1000 } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-005",
+    "blocks": false,
+    "name": "alias only for old settings",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ strictTransportSecurity: true, ...(process.env.OLD_HSTS ? { hsts: true } : {}) } as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-006",
+    "blocks": true,
+    "name": "xContentTypeOptions and noSniff",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xContentTypeOptions: true, noSniff: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-006",
+    "blocks": false,
+    "name": "only noSniff",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ noSniff: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-007",
+    "blocks": true,
+    "name": "xDnsPrefetchControl and dnsPrefetchControl",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xDnsPrefetchControl: { allow: true }, dnsPrefetchControl: { allow: true } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-007",
+    "blocks": false,
+    "name": "only dnsPrefetchControl",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ dnsPrefetchControl: { allow: true } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-008",
+    "blocks": true,
+    "name": "xDownloadOptions and ieNoOpen",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xDownloadOptions: true, ieNoOpen: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-008",
+    "blocks": false,
+    "name": "only ieNoOpen",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ ieNoOpen: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-009",
+    "blocks": true,
+    "name": "xFrameOptions and frameguard",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xFrameOptions: { action: 'deny' }, frameguard: { action: 'deny' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-009",
+    "blocks": false,
+    "name": "only frameguard",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ frameguard: { action: 'deny' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-010",
+    "blocks": true,
+    "name": "xPermittedCrossDomainPolicies and permittedCrossDomainPolicies",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xPermittedCrossDomainPolicies: { permittedPolicies: 'none' }, permittedCrossDomainPolicies: { permittedPolicies: 'none' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-010",
+    "blocks": false,
+    "name": "only permittedCrossDomainPolicies",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ permittedCrossDomainPolicies: { permittedPolicies: 'none' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-011",
+    "blocks": true,
+    "name": "xPoweredBy and hidePoweredBy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xPoweredBy: true, hidePoweredBy: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-011",
+    "blocks": false,
+    "name": "only hidePoweredBy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ hidePoweredBy: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-012",
+    "blocks": true,
+    "name": "xXssProtection and xssFilter",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xXssProtection: true, xssFilter: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-012",
+    "blocks": false,
+    "name": "only xssFilter",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xssFilter: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-013",
+    "blocks": true,
+    "name": "xPoweredBy with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xPoweredBy: { setTo: 'PHP 4.2.0' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-013",
+    "blocks": true,
+    "name": "hidePoweredBy with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ hidePoweredBy: { setTo: 'PHP 4.2.0' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-013",
+    "blocks": false,
+    "name": "xPoweredBy false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xPoweredBy: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-013",
+    "blocks": false,
+    "name": "xPoweredBy undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xPoweredBy: undefined }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-014",
+    "blocks": true,
+    "name": "xDownloadOptions with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xDownloadOptions: {} }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-014",
+    "blocks": true,
+    "name": "ieNoOpen with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ ieNoOpen: {} }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-014",
+    "blocks": false,
+    "name": "xDownloadOptions false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xDownloadOptions: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-014",
+    "blocks": false,
+    "name": "xDownloadOptions undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xDownloadOptions: undefined }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-015",
+    "blocks": true,
+    "name": "originAgentCluster with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ originAgentCluster: {} }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-015",
+    "blocks": true,
+    "name": "originAgentCluster null",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ originAgentCluster: null }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-015",
+    "blocks": false,
+    "name": "originAgentCluster false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ originAgentCluster: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-015",
+    "blocks": false,
+    "name": "originAgentCluster undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ originAgentCluster: undefined }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-016",
+    "blocks": true,
+    "name": "xContentTypeOptions with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xContentTypeOptions: {} }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-016",
+    "blocks": true,
+    "name": "noSniff with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ noSniff: {} }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-016",
+    "blocks": false,
+    "name": "xContentTypeOptions false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xContentTypeOptions: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-016",
+    "blocks": false,
+    "name": "xContentTypeOptions undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xContentTypeOptions: undefined }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-017",
+    "blocks": true,
+    "name": "xXssProtection with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xXssProtection: { mode: 'block' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-017",
+    "blocks": true,
+    "name": "xssFilter with an object",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xssFilter: { mode: 'block' } }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-017",
+    "blocks": false,
+    "name": "xXssProtection false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xXssProtection: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-017",
+    "blocks": false,
+    "name": "xXssProtection undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet({ xXssProtection: undefined }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-018",
+    "blocks": true,
+    "name": "maxAge as text",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.strictTransportSecurity({ maxAge: '31536000' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-018",
+    "blocks": true,
+    "name": "maxAge in milliseconds",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { hsts } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(hsts({ maxAge: 31536000000 }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-018",
+    "blocks": false,
+    "name": "true as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hsts(true as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-018",
+    "blocks": false,
+    "name": "fraction",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hsts({ maxAge: 0.5 }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-018",
+    "blocks": false,
+    "name": "computed",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hsts({ maxAge: 60 * 60 * 24 }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-019",
+    "blocks": true,
+    "name": "maxage",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.strictTransportSecurity({ maxage: 31536000 }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-019",
+    "blocks": false,
+    "name": "maxAge",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.strictTransportSecurity({ maxAge: 31536000 }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-020",
+    "blocks": true,
+    "name": "includeSubdomains",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hsts({ maxAge: 31536000, includeSubdomains: true }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-020",
+    "blocks": false,
+    "name": "includeSubDomains",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.hsts({ includeSubDomains: false }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-021",
+    "blocks": true,
+    "name": "unknown policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.referrerPolicy({ policy: 'sameorigin' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-021",
+    "blocks": true,
+    "name": "empty list",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { referrerPolicy } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(referrerPolicy({ policy: [] }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-021",
+    "blocks": false,
+    "name": "policy as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.referrerPolicy('same-origin' as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-021",
+    "blocks": false,
+    "name": "list of policies",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.referrerPolicy({ policy: ['no-referrer', 'strict-origin-when-cross-origin'] }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-021",
+    "blocks": false,
+    "name": "policy from the environment",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.referrerPolicy({ policy: (process.env.REFERRER ?? 'origin') as any }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-022",
+    "blocks": true,
+    "name": "unknown policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginEmbedderPolicy({ policy: 'require-corp-x' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-022",
+    "blocks": true,
+    "name": "policy in upper case",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { crossOriginEmbedderPolicy } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(crossOriginEmbedderPolicy({ policy: 'CREDENTIALLESS' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-022",
+    "blocks": false,
+    "name": "policy as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginEmbedderPolicy('credentialless' as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-022",
+    "blocks": false,
+    "name": "known policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginEmbedderPolicy({ policy: 'credentialless' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-023",
+    "blocks": true,
+    "name": "unknown policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginOpenerPolicy({ policy: 'same-site' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-023",
+    "blocks": true,
+    "name": "policy in upper case",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { crossOriginOpenerPolicy } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(crossOriginOpenerPolicy({ policy: 'UNSAFE-NONE' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-023",
+    "blocks": false,
+    "name": "policy as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginOpenerPolicy('unsafe-none' as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-023",
+    "blocks": false,
+    "name": "known policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginOpenerPolicy({ policy: 'unsafe-none' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-024",
+    "blocks": true,
+    "name": "unknown policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginResourcePolicy({ policy: 'none' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-024",
+    "blocks": true,
+    "name": "policy in upper case",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { crossOriginResourcePolicy } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(crossOriginResourcePolicy({ policy: 'SAME-SITE' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-024",
+    "blocks": false,
+    "name": "policy as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginResourcePolicy('same-site' as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-024",
+    "blocks": false,
+    "name": "known policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.crossOriginResourcePolicy({ policy: 'same-site' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-025",
+    "blocks": true,
+    "name": "unknown policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.xPermittedCrossDomainPolicies({ permittedPolicies: 'master' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-025",
+    "blocks": true,
+    "name": "policy in upper case",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import { xPermittedCrossDomainPolicies } from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(xPermittedCrossDomainPolicies({ permittedPolicies: 'ALL' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-025",
+    "blocks": false,
+    "name": "policy as argument",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.xPermittedCrossDomainPolicies('all' as any));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  },
+  {
+    "rule": "HELMET-025",
+    "blocks": false,
+    "name": "known policy",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "import helmet from 'helmet';",
+        "",
+        "export const app = express();",
+        "app.use(helmet.xPermittedCrossDomainPolicies({ permittedPolicies: 'all' }));",
+        "app.get('/', (req, res) => { res.send('ok'); });"
+      ]
+    }
+  }
+]

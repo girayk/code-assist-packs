@@ -66,7 +66,7 @@
           "absent": true
         },
         "test": {
-          "kind": "nonEmptyString"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "STRIPE-002",
@@ -75,6 +75,11 @@
           "requirement": "new Stripe() requires an API key unless config.authenticator is supplied; omitting both throws 'Neither apiKey nor config.authenticator provided'.",
           "fix": "Pass the secret key as the first argument, for example new Stripe(process.env.STRIPE_SECRET_KEY), or supply config.authenticator instead of a key."
         }
+      },
+      "when": {
+        "missingDependencies": [
+          "@stripe/extensibility-sdk"
+        ]
       }
     },
     {
@@ -103,7 +108,9 @@
             {
               "kind": "oneOf",
               "values": [
-                ""
+                "",
+                0,
+                false
               ],
               "allowMissing": true,
               "allowNull": true
@@ -114,7 +121,7 @@
           "id": "STRIPE-003",
           "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/stripe.core.ts#L1590-L1627",
           "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/stripe.spec.ts#L34-L52",
-          "requirement": "The Stripe constructor config must be an object or an apiVersion string; numbers, booleans and arrays throw 'Config must either be an object or a string'.",
+          "requirement": "The Stripe constructor config must be an object or an apiVersion string; non-zero numbers, true and arrays throw 'Config must either be an object or a string'.",
           "fix": "Pass a config object such as { apiVersion: '2026-12-16.endive' } or an apiVersion string as the second argument."
         }
       }
@@ -150,13 +157,37 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "nonEmptyString"
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "nonEmptyString"
+            },
+            {
+              "kind": "number"
+            },
+            {
+              "kind": "array"
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                true
+              ]
+            },
+            {
+              "kind": "atLeastOnePresent",
+              "fields": [
+                "toString",
+                "valueOf"
+              ]
+            }
+          ]
         },
         "rule": {
           "id": "STRIPE-005",
           "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/Webhooks.ts#L387-L395",
           "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/Webhook.spec.ts#L190-L203",
-          "requirement": "webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Uint8Array; null, undefined and empty payloads throw 'No webhook payload was provided.', and pre-parsed JSON objects fail JSON parsing.",
+          "requirement": "webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Uint8Array; null, undefined and empty payloads throw 'No webhook payload was provided.', and a parsed JSON object throws 'Webhook payload must be provided as a string or a Buffer'.",
           "fix": "Pass the exact raw request body (string or Buffer) as the first argument, never a parsed JSON object."
         }
       }
@@ -202,7 +233,7 @@
       "argumentContract": {
         "argument": 2,
         "test": {
-          "kind": "nonEmptyString"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "STRIPE-007",
@@ -222,24 +253,6 @@
         "default"
       ],
       "checks": [
-        {
-          "argument": 1,
-          "fields": [
-            "authenticator"
-          ],
-          "expect": "absent",
-          "whenArg": {
-            "argument": 0,
-            "present": true
-          },
-          "rule": {
-            "id": "STRIPE-008",
-            "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/stripe.core.ts#L1363-L1365",
-            "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/stripe.spec.ts#L154-L160",
-            "requirement": "new Stripe() cannot specify both apiKey and config.authenticator.",
-            "fix": "Pass either an API key or config.authenticator (with null as the first argument), not both."
-          }
-        },
         {
           "argument": 1,
           "fields": [
@@ -273,18 +286,62 @@
           "fields": [
             "appInfo"
           ],
-          "expect": "plainObject",
+          "expect": "anyOf",
           "allowMissing": true,
           "allowNull": true,
           "rule": {
             "id": "STRIPE-010",
-            "advisory": true,
-            "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/stripe.core.ts#L1378-L1381",
-            "requirement": "config.appInfo must be an object when provided; non-object values throw 'AppInfo must be an object.'.",
+            "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/stripe.core.ts#L1378-L1385",
+            "requirement": "config.appInfo must be an object when provided; true-like non-object values throw 'AppInfo must be an object.' and a list throws 'AppInfo.name is required'.",
             "fix": "Pass an object such as { name: 'MyApp', version: '1.0.0' } for config.appInfo."
-          }
+          },
+          "anyOf": [
+            "plainObject",
+            "oneOf"
+          ],
+          "values": [
+            "",
+            0,
+            false
+          ],
+          "objectOnly": true
         }
       ]
+    },
+    {
+      "feature": "stripeConstructorKeyAndAuthenticator",
+      "kind": "new",
+      "from": "stripe",
+      "names": [
+        "Stripe",
+        "default"
+      ],
+      "argumentContract": {
+        "argument": 0,
+        "whenArg": {
+          "argument": 1,
+          "field": "authenticator",
+          "present": true
+        },
+        "test": {
+          "kind": "oneOf",
+          "values": [
+            "",
+            0,
+            false
+          ],
+          "allowMissing": true,
+          "allowNull": true
+        },
+        "rule": {
+          "id": "STRIPE-008",
+          "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/stripe.core.ts#L1363-L1365",
+          "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/stripe.spec.ts#L154-L160",
+          "requirement": "new Stripe() throws \"Can't specify both apiKey and authenticator\" when both are set.",
+          "fix": "Pass either an API key or config.authenticator (with '' or null as the first argument), not both.",
+          "advisory": true
+        }
+      }
     },
     {
       "feature": "instanceConstructEventPayload",
@@ -302,13 +359,37 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "nonEmptyString"
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "nonEmptyString"
+            },
+            {
+              "kind": "number"
+            },
+            {
+              "kind": "array"
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                true
+              ]
+            },
+            {
+              "kind": "atLeastOnePresent",
+              "fields": [
+                "toString",
+                "valueOf"
+              ]
+            }
+          ]
         },
         "rule": {
           "id": "STRIPE-011",
           "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/Webhooks.ts#L387-L395",
           "test": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/test/Webhook.spec.ts#L190-L203",
-          "requirement": "stripe.webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Buffer; empty/nullish or pre-parsed objects fail.",
+          "requirement": "stripe.webhooks.constructEvent/constructEventAsync require the raw webhook payload as a non-empty string or Buffer; empty and nullish payloads throw 'No webhook payload was provided.', and a parsed JSON object throws 'Webhook payload must be provided as a string or a Buffer'.",
           "fix": "Pass the exact raw request body (string or Buffer) as the first argument."
         }
       }
@@ -356,7 +437,7 @@
       "argumentContract": {
         "argument": 2,
         "test": {
-          "kind": "nonEmptyString"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "STRIPE-013",
@@ -410,26 +491,74 @@
         "default"
       ],
       "members": [
-        "*.create"
+        "accountLinks.create",
+        "accountSessions.create",
+        "accounts.create",
+        "applePayDomains.create",
+        "charges.create",
+        "coupons.create",
+        "creditNotes.create",
+        "customerSessions.create",
+        "customers.create",
+        "ephemeralKeys.create",
+        "fileLinks.create",
+        "files.create",
+        "invoiceItems.create",
+        "invoices.create",
+        "paymentIntents.create",
+        "paymentLinks.create",
+        "paymentMethodConfigurations.create",
+        "paymentMethodDomains.create",
+        "paymentMethods.create",
+        "payouts.create",
+        "plans.create",
+        "prices.create",
+        "products.create",
+        "promotionCodes.create",
+        "quotes.create",
+        "refunds.create",
+        "setupIntents.create",
+        "shippingRates.create",
+        "sources.create",
+        "subscriptionItems.create",
+        "subscriptionSchedules.create",
+        "subscriptions.create",
+        "taxIds.create",
+        "taxRates.create",
+        "tokens.create",
+        "topups.create",
+        "transfers.create",
+        "webhookEndpoints.create",
+        "checkout.sessions.create",
+        "billingPortal.sessions.create",
+        "billingPortal.configurations.create",
+        "billing.meterEvents.create",
+        "billing.meters.create",
+        "billing.creditGrants.create",
+        "identity.verificationSessions.create",
+        "issuing.cards.create",
+        "issuing.cardholders.create",
+        "tax.calculations.create",
+        "terminal.readers.create",
+        "v2.core.accounts.create"
       ],
       "allowDeferred": true,
-      "checks": [
-        {
-          "argument": 1,
+      "argumentContract": {
+        "argument": 1,
+        "test": {
+          "kind": "exclusiveTruthy",
           "fields": [
             "stripeAccount",
             "stripeContext"
-          ],
-          "expect": "exclusiveKeys",
-          "rule": {
-            "id": "STRIPE-015",
-            "advisory": true,
-            "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/utils.ts#L217-L225",
-            "requirement": "Request options cannot specify both stripeAccount and stripeContext.",
-            "fix": "Pass either stripeAccount or stripeContext in request options, not both."
-          }
+          ]
+        },
+        "rule": {
+          "id": "STRIPE-015",
+          "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/utils.ts#L217-L225",
+          "requirement": "Request options with both stripeAccount and stripeContext set throw \"Can't specify both stripeAccount and stripeContext.\" before the request is sent.",
+          "fix": "Pass either stripeAccount or stripeContext in request options, not both."
         }
-      ]
+      }
     },
     {
       "feature": "removedUsageRecords",
@@ -494,7 +623,7 @@
             "advisory": true,
             "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/CHANGELOG.md#L355-L355",
             "requirement": "payment_method_types was removed from Checkout.SessionCreateParams, PaymentIntentCreateParams, and SetupIntentCreateParams in stripe 23.0.0.",
-            "fix": "Enable automatic_payment_methods (or Dashboard payment method configurations / allowed_payment_method_types) instead of payment_method_types."
+            "fix": "For PaymentIntents and SetupIntents use automatic_payment_methods or allowed_payment_method_types; for Checkout Sessions remove the parameter (methods are dynamic by default) or use allowed_payment_method_types."
           }
         }
       ]
@@ -525,7 +654,7 @@
             "advisory": true,
             "source": "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/CHANGELOG.md#L355-L355",
             "requirement": "payment_method_types was removed from PaymentIntentUpdateParams, PaymentIntentConfirmParams, and SetupIntentUpdateParams in stripe 23.0.0.",
-            "fix": "Use automatic_payment_methods or Dashboard payment method configurations instead of payment_method_types."
+            "fix": "Remove payment_method_types; update and confirm do not accept automatic_payment_methods either. Use allowed_payment_method_types or excluded_payment_method_types, or manage the methods in the Dashboard."
           }
         }
       ]
@@ -551,28 +680,30 @@
       "sources": [
         "https://docs.stripe.com/api/plans/object",
         "https://docs.stripe.com/api/prices/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-002",
       "topic": "core",
       "title": "Fulfill from verified webhooks, never from the success_url redirect",
       "when": "Granting access, shipping goods, or provisioning after a payment",
-      "guidance": "A customer may close the tab or never reach success_url, so the redirect is not proof of payment. Fulfill on checkout.session.completed (and checkout.session.async_payment_succeeded for delayed methods like bank debits); for direct PaymentIntents use payment_intent.succeeded. Verify the signature first, then check the session/payment status server-side before provisioning. Use success_url only to render a confirmation page.",
+      "guidance": "A customer may close the tab or never reach success_url, so the redirect is not proof of payment. Fulfill on checkout.session.completed (and checkout.session.async_payment_succeeded for delayed methods like bank debits); for direct PaymentIntents use payment_intent.succeeded. Verify the signature first, then check payment_status before provisioning: fulfill when it is not 'unpaid'. A free order or a trial has the status no_payment_required, not paid. Use success_url only to render a confirmation page.",
       "avoid": "Provisioning inside the success_url landing handler or trusting client-reported payment success",
       "prefer": "A signature-verified webhook handler that fulfills on checkout.session.completed / payment_intent.succeeded",
       "checklist": [
-        "Listen for checkout.session.completed and checkout.session.async_payment_succeeded",
+        "Listen for checkout.session.completed, checkout.session.async_payment_succeeded and checkout.session.async_payment_failed",
         "For PaymentIntents, listen for payment_intent.succeeded",
-        "Re-fetch the Session/PaymentIntent and confirm payment_status === 'paid' before fulfilling",
+        "Fulfill only when payment_status is not 'unpaid' (paid or no_payment_required)",
         "Make fulfillment idempotent on the session/payment ID"
       ],
-      "example": "case 'checkout.session.completed': {\n  const session = event.data.object as Stripe.Checkout.Session;\n  if (session.payment_status === 'paid') await fulfill(session.id);\n  break;\n}",
+      "example": "case 'checkout.session.completed':\ncase 'checkout.session.async_payment_succeeded': {\n  const session = event.data.object as Stripe.Checkout.Session;\n  if (session.payment_status !== 'unpaid') await fulfill(session.id); // idempotent on session.id\n  break;\n}",
       "source": "https://docs.stripe.com/checkout/fulfillment",
       "sources": [
         "https://docs.stripe.com/webhooks",
         "https://docs.stripe.com/api/events/types"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-003",
@@ -588,45 +719,48 @@
         "Return 400 on StripeSignatureVerificationError; return 2xx only after durable enqueue",
         "Use constructEventAsync when your crypto provider only supports async"
       ],
-      "example": "app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {\n  const sig = req.headers['stripe-signature'] as string;\n  const event = stripe.webhooks.constructEvent(req.body, sig, process.env.WHSEC!);\n  enqueue(event); res.sendStatus(200);\n});",
+      "example": "app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {\n  let event: Stripe.Event;\n  try {\n    event = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature']!, process.env.STRIPE_WEBHOOK_SECRET!);\n  } catch {\n    return res.sendStatus(400);\n  }\n  await enqueue(event); // durable, before the 2xx\n  return res.sendStatus(200);\n});",
       "source": "https://docs.stripe.com/events/manage-webhook-endpoints",
       "sources": [
         "https://docs.stripe.com/webhooks"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-004",
       "topic": "core",
-      "title": "Send a deterministic idempotencyKey on every mutating POST",
+      "title": "Send a stable idempotencyKey on every mutating POST that your code may repeat",
       "when": "Creating or updating charges, subscriptions, refunds, customers, or meter events",
-      "guidance": "Retries after network failures can otherwise create duplicate charges/subscriptions. Pass a unique idempotencyKey in RequestOptions on every mutating POST so Stripe replays the original result. Derive the key deterministically from your own operation/order ID (not a fresh random per attempt, and never an email or personal identifier). Stripe removes keys after they are at least 24 hours old; reusing a removed key is treated as a new request, and mismatched params on a live key error.",
+      "guidance": "The SDK adds a random key to every POST and reuses it for its own network retries. A repeat from your code (a job retry, a double click, a redelivered event) gets a new key and can create a second charge or subscription. Pass a unique idempotencyKey in RequestOptions on every mutating POST so Stripe replays the original result. Derive the key deterministically from your own operation/order ID (not a fresh random per attempt, and never an email or personal identifier). For API v1, Stripe removes keys after they are at least 24 hours old; reusing a removed key is treated as a new request, and mismatched params on a live key error.",
       "avoid": "Random key per retry, no key on creates, or using customer emails as idempotency keys",
       "prefer": "stripe.paymentIntents.create(params, { idempotencyKey: `order:${orderId}:create` })",
       "checklist": [
         "Derive keys from your operation ID + action, stable across retries",
-        "Pass idempotencyKey in the second (RequestOptions) argument",
+        "Pass idempotencyKey in the last (RequestOptions) argument, not in the params",
         "Do not reuse a key with different parameters",
-        "Assume keys expire after ~24h; persist your own operation ledger for longer dedupe"
+        "Keys are up to 255 characters and can be removed after 24 hours; persist your own operation ledger for longer dedupe"
       ],
-      "example": "await stripe.refunds.create(\n  { payment_intent: piId, amount: 500 },\n  { idempotencyKey: `refund:${orderId}:${attempt}` }\n);",
-      "source": "https://docs.stripe.com/api/idempotent_requests"
+      "example": "// refundRequestId is one row in your database, created once per refund\nawait stripe.refunds.create(\n  { payment_intent: piId, amount: 500 },\n  { idempotencyKey: `refund:${refundRequestId}` }\n);",
+      "source": "https://docs.stripe.com/api/idempotent_requests",
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-005",
       "topic": "core",
       "title": "Represent money as integer minor units with a per-currency exponent",
       "when": "Persisting prices or sending amount / unit_amount to the API",
-      "guidance": "Stripe amounts are integers in the currency's smallest unit. Never use floating-point dollars or multiply every currency by 100. Zero-decimal currencies (JPY, KRW, VND...) take the major unit directly (exponent 0); three-decimal currencies (BHD, KWD, JOD, OMR, TND) use thousandths and must be multiples of 10 (exponent 3). Store amount + currency together and convert for display using an explicit exponent table.",
+      "guidance": "Stripe amounts are integers in the currency's smallest unit. Never use floating-point dollars or multiply every currency by 100. Zero-decimal currencies (JPY, KRW, VND...) take the major unit directly (exponent 0); three-decimal currencies (BHD, KWD, JOD, OMR, TND) use thousandths; send multiples of 10 (exponent 3). ISK and UGX have no decimals in use, but the API expects them as two-decimal amounts: 5 ISK is 500. Store amount + currency together and convert for display using an explicit exponent table.",
       "avoid": "Floating-point money, amount * 100 applied uniformly, or storing amounts without currency",
       "prefer": "Integer minor units plus a currency exponent lookup (0 / 2 / 3)",
       "checklist": [
         "Store amounts as integers (BIGINT) alongside a 3-letter currency column",
-        "Maintain a zero-decimal and three-decimal currency set",
+        "Maintain a zero-decimal and three-decimal currency set; keep ISK and UGX out of the zero-decimal set",
         "Round three-decimal amounts to a multiple of 10 before sending",
         "Format for display with the correct exponent, never by dividing by 100 blindly"
       ],
       "example": "const EXP: Record<string, number> = { JPY: 0, KRW: 0, BHD: 3, KWD: 3, USD: 2, EUR: 2 };\nfunction toDisplay(minor: number, ccy: string) {\n  const e = EXP[ccy] ?? 2;\n  return (minor / 10 ** e).toFixed(e);\n}",
-      "source": "https://docs.stripe.com/currencies"
+      "source": "https://docs.stripe.com/currencies",
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-006",
@@ -637,39 +771,41 @@
       "avoid": "Charging an amount or unit_price posted directly by the browser",
       "prefer": "Server-side Price lookup and server-computed totals; client sends only IDs/quantities",
       "checklist": [
-        "Accept only price IDs / lookup_keys / quantities from the client",
+        "Accept only plan names or lookup_keys and quantities from the client, and check them against an allow-list",
         "Resolve unit_amount and currency server-side from Stripe",
         "Validate quantity bounds and recompute line totals",
         "Never let the client set amount, currency, or application_fee_amount"
       ],
-      "example": "const price = await stripe.prices.retrieve(req.body.priceId);\nconst session = await stripe.checkout.sessions.create({\n  mode: 'payment',\n  line_items: [{ price: price.id, quantity: clamp(req.body.qty, 1, 10) }],\n  success_url, cancel_url,\n});",
+      "example": "// allow-list the prices that this page may sell\nconst price = PRICES[req.body.plan as keyof typeof PRICES];\nif (!price) return res.sendStatus(400);\nconst quantity = Number(req.body.qty);\nif (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) return res.sendStatus(400);\nconst session = await stripe.checkout.sessions.create({\n  mode: 'payment',\n  line_items: [{ price, quantity }],\n  success_url, cancel_url,\n});",
       "source": "https://docs.stripe.com/payments/accept-a-payment",
       "sources": [
         "https://docs.stripe.com/checkout/fulfillment"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-007",
       "topic": "currencies",
       "title": "Handle zero-decimal currencies without a cents multiplier",
       "when": "Charging or pricing in JPY, KRW, VND, and other zero-decimal currencies",
-      "guidance": "For zero-decimal currencies the API amount is already the major unit: 1000 JPY is ¥1000, not ¥10.00. Branch on the currency exponent before converting internal prices, and never multiply or divide these amounts by 100. Display them with zero decimal places.",
+      "guidance": "For zero-decimal currencies the API amount is already the major unit: 1000 JPY is ¥1000, not ¥10.00. Branch on the currency exponent before converting internal prices, and never multiply or divide these amounts by 100. Display them with zero decimal places. ISK and UGX are exceptions: they have no decimals in use, but the API expects them as two-decimal amounts, so 5 ISK is 500.",
       "avoid": "Treating JPY as cents (dividing by 100) or multiplying JPY prices by 100",
       "prefer": "Exponent 0 for zero-decimal currencies in your conversion table",
       "checklist": [
-        "Maintain the zero-decimal currency set (JPY, KRW, VND, CLP, ...)",
+        "Maintain the zero-decimal currency set (JPY, KRW, VND, CLP, ...) without ISK and UGX",
         "Skip the *100 step for these currencies",
         "Format display with 0 decimal places"
       ],
-      "example": "const zeroDecimal = new Set(['JPY','KRW','VND','CLP','ISK','UGX']);\nconst minor = zeroDecimal.has(ccy) ? majorUnit : Math.round(majorUnit * 100);",
-      "source": "https://docs.stripe.com/currencies#zero-decimal"
+      "example": "const zeroDecimal = new Set(['JPY','KRW','VND','CLP','BIF','DJF','GNF','KMF','MGA','PYG','RWF','VUV','XAF','XOF','XPF']);\n// ISK and UGX are sent as two-decimal amounts: 5 ISK = 500\nconst minor = zeroDecimal.has(ccy) ? Math.round(majorUnit) : Math.round(majorUnit * 100);",
+      "source": "https://docs.stripe.com/currencies#zero-decimal",
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-008",
       "topic": "currencies",
       "title": "Handle three-decimal currencies in multiples of 10",
       "when": "Charging in BHD, KWD, JOD, OMR, TND, and other three-decimal currencies",
-      "guidance": "Three-decimal currencies express amounts in thousandths (1000 = 1.000 BHD), but Stripe requires the final amount to be a multiple of 10. Round computed minor-unit amounts to the nearest 10 before sending and display with three decimal places. Failing to round produces an invalid_amount API error.",
+      "guidance": "Three-decimal currencies express amounts in thousandths (1000 = 1.000 BHD), but Stripe requires the final amount to be a multiple of 10. Round computed minor-unit amounts to the nearest 10 before sending and display with three decimal places. Do not send a last digit other than 0.",
       "avoid": "Sending arbitrary thousandth amounts that are not multiples of 10",
       "prefer": "Round three-decimal minor units to a multiple of 10 before the API call",
       "checklist": [
@@ -678,7 +814,8 @@
         "Display with 3 decimal places"
       ],
       "example": "const threeDecimal = new Set(['BHD','KWD','JOD','OMR','TND']);\nlet minor = Math.round(majorUnit * 1000);\nif (threeDecimal.has(ccy)) minor = Math.round(minor / 10) * 10;",
-      "source": "https://docs.stripe.com/currencies#three-decimal"
+      "source": "https://docs.stripe.com/currencies",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-009",
@@ -697,7 +834,8 @@
       "source": "https://docs.stripe.com/api/prices/create",
       "sources": [
         "https://docs.stripe.com/products-prices/pricing-models"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-010",
@@ -716,7 +854,8 @@
       "source": "https://docs.stripe.com/currencies",
       "sources": [
         "https://docs.stripe.com/payments/currencies/localize-prices"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-011",
@@ -735,7 +874,8 @@
       "source": "https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing",
       "sources": [
         "https://docs.stripe.com/payments/currencies/localize-prices"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-012",
@@ -754,7 +894,8 @@
       "source": "https://docs.stripe.com/api/plans/object",
       "sources": [
         "https://docs.stripe.com/api/products/delete"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-013",
@@ -774,26 +915,28 @@
       "sources": [
         "https://docs.stripe.com/api/prices/object",
         "https://docs.stripe.com/api/metadata"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-014",
       "topic": "catalog",
       "title": "Archive Products and Prices instead of deleting them",
       "when": "Retiring a product or price that has been used in payments or subscriptions",
-      "guidance": "In general you can't delete products or prices, you can only archive them. A price can be deleted only if it has never been used; a product only if it has no prices. Set active:false to archive: archived prices stop new purchases while existing subscriptions and historical transaction records remain intact. Stripe stores archived product/price information indefinitely to preserve transaction history.",
+      "guidance": "In general you can't delete products or prices, you can only archive them. The API has no call that deletes a price; the Dashboard can delete a price that was never used. products.del works only for a product without prices. Set active:false to archive: archived prices stop new purchases while existing subscriptions and historical transaction records remain intact. Stripe stores archived product/price information indefinitely to preserve transaction history.",
       "avoid": "Attempting to delete in-use Prices/Products, or losing history by forcing deletion",
       "prefer": "active:false archival for retired catalog entries",
       "checklist": [
-        "Set active:false on retired Prices and Products",
-        "Migrate active subscriptions off archived Prices before archiving",
+        "Set active:false on retired Prices and Products; if the Price is the default_price of an active Product, set another default first",
+        "Existing subscriptions keep billing on an archived Price; migrate them if they must move",
         "Keep archived IDs for historical invoice/charge references"
       ],
       "example": "await stripe.prices.update(priceId, { active: false });\nawait stripe.products.update(prodId, { active: false });",
       "source": "https://docs.stripe.com/products-prices/how-products-and-prices-work",
       "sources": [
         "https://docs.stripe.com/api/products/delete"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-015",
@@ -804,15 +947,17 @@
       "avoid": "Trying to update unit_amount on an existing Price",
       "prefer": "Create a new Price, archive the old, migrate subscriptions deliberately",
       "checklist": [
-        "Create a new Price with the new unit_amount (and a new lookup_key version)",
+        "Create the new Price with the same lookup_key and transfer_lookup_key:true, so code that resolves by lookup_key gets the new price",
         "Archive the old Price (active:false)",
         "Update subscriptions to the new price with an explicit proration_behavior"
       ],
-      "example": "const next = await stripe.prices.create({ ...oldPriceFields, unit_amount: 1900, lookup_key: 'pro_monthly_v2' });\nawait stripe.prices.update(oldPriceId, { active: false });\nawait stripe.subscriptions.update(subId, { items: [{ id: itemId, price: next.id }], proration_behavior: 'create_prorations' });",
+      "example": "const next = await stripe.prices.create({ ...oldPriceFields, unit_amount: 1900, lookup_key: 'pro_monthly', transfer_lookup_key: true });\nawait stripe.prices.update(oldPriceId, { active: false });\nawait stripe.subscriptions.update(subId, { items: [{ id: itemId, price: next.id }], proration_behavior: 'create_prorations' });",
       "source": "https://docs.stripe.com/products-prices/how-products-and-prices-work",
       "sources": [
-        "https://docs.stripe.com/api/prices/update"
-      ]
+        "https://docs.stripe.com/api/prices/update",
+        "https://docs.stripe.com/api/prices/create"
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-016",
@@ -831,7 +976,8 @@
       "source": "https://docs.stripe.com/products-prices/pricing-models",
       "sources": [
         "https://docs.stripe.com/api/prices/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-017",
@@ -852,7 +998,8 @@
       "sources": [
         "https://docs.stripe.com/api/prices/object",
         "https://docs.stripe.com/api/events/types"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-018",
@@ -873,18 +1020,19 @@
         "https://docs.stripe.com/payments/payment-intents",
         "https://docs.stripe.com/payments/setup-intents",
         "https://docs.stripe.com/payments/payment-element"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-019",
       "topic": "payments",
       "title": "Enable automatic_payment_methods instead of hardcoding types",
       "when": "Creating PaymentIntents, SetupIntents, or Checkout Sessions for diverse methods",
-      "guidance": "Enable automatic_payment_methods:{enabled:true} (or Checkout's dynamic payment methods) so Stripe selects the right mix of methods per customer, currency, and region. Hardcoding payment_method_types:['card'] hides wallets and local methods; stripe 23 removed payment_method_types from PaymentIntent/SetupIntent/Checkout create/update/confirm params entirely, so such code now fails type-checking and should be migrated.",
+      "guidance": "Enable automatic_payment_methods:{enabled:true} when you create a PaymentIntent or SetupIntent. Checkout Sessions have no such parameter and choose methods dynamically by default, so that Stripe selects the right mix of methods per customer, currency, and region. Hardcoding payment_method_types:['card'] hides wallets and local methods; stripe 23 removed payment_method_types from the params of PaymentIntent create/update/confirm, SetupIntent create/update and Checkout Session create, so such code now fails type-checking. To limit the methods use allowed_payment_method_types or excluded_payment_method_types.",
       "avoid": "payment_method_types:['card'] hardcoded on every intent",
       "prefer": "automatic_payment_methods:{enabled:true} + Dashboard-managed method configuration",
       "checklist": [
-        "Set automatic_payment_methods:{enabled:true} on PaymentIntents/SetupIntents",
+        "Set automatic_payment_methods:{enabled:true} on PaymentIntent/SetupIntent create only; update, confirm and Checkout do not accept it",
         "Manage eligible methods in the Dashboard payment method configuration",
         "Remove payment_method_types from create/update/confirm calls (removed in v23)"
       ],
@@ -892,14 +1040,15 @@
       "source": "https://docs.stripe.com/payments/accept-a-payment",
       "sources": [
         "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/CHANGELOG.md#L355-L355"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-020",
       "topic": "payments",
       "title": "Use the Payment Element, not the legacy Card Element",
       "when": "Building a custom payment UI with Stripe Elements",
-      "guidance": "The Payment Element is the modern, multi-method UI that works with PaymentIntents/SetupIntents and automatic_payment_methods, handling wallets, local methods, and SCA. The legacy Card Element only collects cards and requires you to orchestrate more yourself. Migrate new and existing custom UIs to the Payment Element; it reduces PCI scope and keeps you current with method coverage.",
+      "guidance": "The Payment Element is the modern, multi-method UI that works with PaymentIntents/SetupIntents and automatic_payment_methods, handling wallets, local methods, and SCA. The legacy Card Element only collects cards and requires you to orchestrate more yourself. Migrate new and existing custom UIs to the Payment Element to stay current with method coverage.",
       "avoid": "Building new custom UIs on the legacy Card Element",
       "prefer": "Payment Element mounted with a PaymentIntent/SetupIntent clientSecret",
       "checklist": [
@@ -910,16 +1059,17 @@
       "example": "const elements = stripe.elements({ clientSecret });\nconst paymentElement = elements.create('payment');\npaymentElement.mount('#payment-element');",
       "source": "https://docs.stripe.com/payments/payment-element",
       "sources": [
-        "https://docs.stripe.com/payments/elements",
-        "https://docs.stripe.com/payments/cards"
-      ]
+        "https://docs.stripe.com/payments/payment-element/migration",
+        "https://docs.stripe.com/payments/elements"
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-021",
       "topic": "payments",
       "title": "Handle off-session charges and SCA/3DS authentication recovery",
       "when": "Charging saved payment methods later (subscriptions, one-click, usage)",
-      "guidance": "Save methods with a SetupIntent (or setup_future_usage on a PaymentIntent) against a Customer, then charge later with off_session:true. Off-session charges can fail with authentication_required when SCA/3DS is needed; recover by bringing the customer back on-session (confirm with a client secret / return_url) rather than retrying blindly. Handle the error code explicitly and notify the customer to re-authenticate.",
+      "guidance": "Save methods with a SetupIntent (or setup_future_usage on a PaymentIntent) against a Customer, then charge later with off_session:true. Off-session charges can fail with authentication_required when SCA/3DS is needed; recover by bringing the customer back on-session (confirm with a client secret / return_url) rather than retrying blindly. Handle the error code explicitly, notify the customer to re-authenticate, and rethrow every other error.",
       "avoid": "Retrying an authentication_required off-session charge in a loop, or storing raw card data",
       "prefer": "SetupIntent save + off_session charge with an on-session recovery path for authentication_required",
       "checklist": [
@@ -928,59 +1078,62 @@
         "Catch authentication_required and recover on-session (3DS)",
         "Persist payment_method ID and customer ID for reuse"
       ],
-      "example": "try {\n  await stripe.paymentIntents.create({ amount, currency, customer, payment_method: pmId, off_session: true, confirm: true });\n} catch (e) {\n  if (e.code === 'authentication_required') await recoverOnSession(e.payment_intent);\n}",
+      "example": "try {\n  await stripe.paymentIntents.create({ amount, currency, customer, payment_method: pmId, off_session: true, confirm: true }, { idempotencyKey: `charge:${invoiceId}` });\n} catch (e) {\n  if (e instanceof Stripe.errors.StripeCardError && e.code === 'authentication_required') await recoverOnSession(e.payment_intent);\n  else throw e;\n}",
       "source": "https://docs.stripe.com/payments/save-and-reuse",
       "sources": [
         "https://docs.stripe.com/payments/3d-secure",
         "https://docs.stripe.com/payments/setup-intents"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-022",
       "topic": "payments",
       "title": "Use manual capture deliberately and respect authorization windows",
       "when": "Authorizing now and capturing later (auth-and-capture flows)",
-      "guidance": "Set capture_method:'manual' to authorize without capturing, then capture with paymentIntents.capture before the authorization expires. Card authorization windows are short and network-dependent (Visa ~5 days merchant-initiated / 7 days customer-initiated; Mastercard/Amex/Discover ~7 days). Capture within the window or the auth lapses; for delayed fulfillment beyond the window, re-authorize. Use amount_capturable to capture partial amounts.",
+      "guidance": "Set capture_method:'manual' to authorize without capturing, then capture with paymentIntents.capture before the authorization expires. Online card authorization windows are short (Visa 4 days 18 hours merchant-initiated / 7 days customer-initiated; Mastercard/Amex/Discover 7 days; in-person cards 2 to 5 days). Capture within the window or the auth lapses; for delayed fulfillment beyond the window, re-authorize. Pass amount_to_capture (at most amount_capturable) for a partial capture; the rest is released.",
       "avoid": "Assuming an authorization stays valid indefinitely, or capturing after it lapses",
       "prefer": "capture_method:'manual' + timely capture (or re-auth) within the network window",
       "checklist": [
-        "Set capture_method:'manual' on the PaymentIntent/Checkout Session",
+        "Set capture_method:'manual' on the PaymentIntent, or payment_intent_data.capture_method on a Checkout Session",
         "Track authorization time and capture before the network window expires",
-        "Use amount_capturable for partial capture",
+        "Use amount_to_capture for partial capture",
         "Re-authorize if fulfillment exceeds the auth window"
       ],
       "example": "const pi = await stripe.paymentIntents.create({ amount: 5000, currency: 'usd', capture_method: 'manual', automatic_payment_methods: { enabled: true } });\n// later, within the auth window:\nawait stripe.paymentIntents.capture(pi.id, { amount_to_capture: 5000 });",
       "source": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method",
       "sources": [
         "https://docs.stripe.com/payments/payment-intents"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-023",
       "topic": "payments",
       "title": "Issue refunds via refunds.create and reconcile on charge.refunded",
       "when": "Returning funds fully or partially after a payment",
-      "guidance": "Create refunds with stripe.refunds.create against the charge or PaymentIntent, specifying amount for partial refunds (omit for full). Reconcile your ledger from the charge.refunded webhook (sent for full and partial refunds) rather than assuming the synchronous API response is the final state. Never refund more than was captured; track refunded totals per charge.",
+      "guidance": "Create refunds with stripe.refunds.create against the charge or PaymentIntent, specifying amount for partial refunds (omit for full). Reconcile your ledger from the charge.refunded webhook (sent for full and partial refunds) rather than assuming the synchronous API response is the final state. A refund can fail later: handle refund.updated and refund.failed too. Never refund more than was captured; track refunded totals per charge.",
       "avoid": "Marking orders refunded solely from the API response, or refunding more than captured",
       "prefer": "refunds.create with explicit amount + charge.refunded webhook reconciliation",
       "checklist": [
         "Call refunds.create with charge/payment_intent and optional amount",
-        "Listen for charge.refunded to finalize ledger state",
+        "Listen for charge.refunded, refund.updated and refund.failed to finalize ledger state",
         "Track cumulative refunded amount per charge to avoid over-refund",
-        "Use an idempotencyKey on refund creates"
+        "Use one idempotencyKey per refund request, not per order: a second partial refund needs its own key"
       ],
-      "example": "await stripe.refunds.create({ payment_intent: piId, amount: 500 }, { idempotencyKey: `refund:${orderId}` });\n// webhook: case 'charge.refunded': markRefunded(event.data.object.id);",
+      "example": "await stripe.refunds.create({ payment_intent: piId, amount: 500 }, { idempotencyKey: `refund:${refundRequestId}` });\n// webhook: charge.refunded is also sent for partial refunds; charge.refunded is true only for a full refund\n// case 'charge.refunded': await setRefundedTotal(charge.id, charge.amount_refunded);",
       "source": "https://docs.stripe.com/refunds",
       "sources": [
         "https://docs.stripe.com/api/events/types"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-024",
       "topic": "payments",
       "title": "Handle disputes via charge.dispute.created and meet evidence deadlines",
       "when": "A customer chargebacks a payment",
-      "guidance": "Listen for charge.dispute.created (occurs whenever a customer disputes a charge with their bank) and respond by submitting evidence before the deadline (evidence_details.due_by). Track dispute status transitions (charge.dispute.updated/closed) and adjust access/ledger accordingly. Don't ignore disputes or treat them as ordinary refunds; a lost dispute reverses funds plus a dispute fee.",
+      "guidance": "Listen for charge.dispute.created (occurs whenever a customer disputes a charge with their bank) and respond by submitting evidence before the deadline (evidence_details.due_by). Track dispute status transitions (charge.dispute.updated/closed) and adjust access/ledger accordingly. Don't ignore disputes or treat them as ordinary refunds; Stripe debits the amount and a fee when the dispute opens, and returns the amount only if you win.",
       "avoid": "Ignoring dispute webhooks or missing the evidence submission deadline",
       "prefer": "A charge.dispute.created handler that gathers evidence and tracks status to due_by",
       "checklist": [
@@ -993,7 +1146,8 @@
       "source": "https://docs.stripe.com/disputes",
       "sources": [
         "https://docs.stripe.com/api/events/types"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-025",
@@ -1012,7 +1166,8 @@
       "source": "https://docs.stripe.com/payments/charges-api",
       "sources": [
         "https://docs.stripe.com/payments/payment-intents"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-026",
@@ -1031,7 +1186,8 @@
       "source": "https://docs.stripe.com/billing/subscriptions/build-subscriptions",
       "sources": [
         "https://docs.stripe.com/customer-management"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-027",
@@ -1043,11 +1199,12 @@
       "prefer": "billingPortal.sessions.create redirect to the hosted Customer Portal",
       "checklist": [
         "Configure portal features (payment method update, cancel, pause) in Dashboard/API",
-        "Create a portal session with the Customer ID and return_url",
+        "Create a portal session for the customer ID stored on the signed-in user, never for an ID from the request, and set return_url",
         "Redirect the customer to session.url"
       ],
       "example": "const session = await stripe.billingPortal.sessions.create({ customer: customerId, return_url: 'https://app.example.com/account' });\nres.redirect(session.url);",
-      "source": "https://docs.stripe.com/customer-management"
+      "source": "https://docs.stripe.com/customer-management",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-028",
@@ -1062,22 +1219,23 @@
         "Return the client_secret to the frontend and confirm with the Payment Element",
         "Activate access only after invoice.paid / subscription status active"
       ],
-      "example": "const sub = await stripe.subscriptions.create({ customer, items: [{ price: priceId }], payment_behavior: 'default_incomplete', expand: ['latest_invoice.confirmation_secret'] });\nconst clientSecret = sub.latest_invoice.confirmation_secret.client_secret;",
+      "example": "const sub = await stripe.subscriptions.create({ customer, items: [{ price: priceId }], payment_behavior: 'default_incomplete', expand: ['latest_invoice.confirmation_secret'] });\nconst invoice = sub.latest_invoice as Stripe.Invoice; // expanded above\nconst clientSecret = invoice.confirmation_secret?.client_secret;",
       "source": "https://docs.stripe.com/billing/subscriptions/build-subscriptions",
       "sources": [
         "https://docs.stripe.com/api/subscriptions/update"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-029",
       "topic": "subscriptions",
       "title": "Persist the full subscription status enum, not a boolean isPaid",
       "when": "Reflecting subscription state in your database or access control",
-      "guidance": "Mirror the subscription status enum (trialing, active, past_due, unpaid, canceled, incomplete, incomplete_expired, paused) from customer.subscription.updated/deleted webhooks. A boolean isPaid loses the distinction between a failed renewal (past_due), an unstarted first payment (incomplete), and a genuine cancellation, leading to wrong access decisions. Store status, current_period_end, cancel_at_period_end, and the price/quantity for each item.",
+      "guidance": "Mirror the subscription status enum (trialing, active, past_due, unpaid, canceled, incomplete, incomplete_expired, paused) from customer.subscription.updated/deleted webhooks. A boolean isPaid loses the distinction between a failed renewal (past_due), an unstarted first payment (incomplete), and a genuine cancellation, leading to wrong access decisions. Store status, cancel_at_period_end, and for each item the price, quantity and current_period_end. The period fields are on subscription.items.data[], not on the subscription.",
       "avoid": "Collapsing subscription state into a single isPaid/isActive boolean",
       "prefer": "Persist the full status enum + period fields, reconciled from subscription webhooks",
       "checklist": [
-        "Columns: stripe_subscription_id, status, current_period_end, cancel_at_period_end, cancel_at",
+        "Columns: stripe_subscription_id, status, current_period_end (from items.data[].current_period_end), cancel_at_period_end, cancel_at",
         "Store item price_id + quantity (multi-item/seat support)",
         "Apply customer.subscription.updated/deleted to keep status current",
         "Gate access on status (e.g. active/trialing) plus period end"
@@ -1086,19 +1244,20 @@
       "source": "https://docs.stripe.com/billing/subscriptions/overview",
       "sources": [
         "https://docs.stripe.com/billing/subscriptions/webhooks"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-030",
       "topic": "subscriptions",
       "title": "Control upgrade/downgrade billing with proration_behavior and previews",
       "when": "Changing a subscription's price, quantity, or tier mid-cycle",
-      "guidance": "When updating subscription items, set proration_behavior explicitly: create_prorations (default) credits/charges the difference, none skips prorations, always_invoice charges for an upgrade immediately. Preview the financial impact with invoices.create_preview (upcoming) before committing large changes, and choose the behavior that matches your billing policy. Quantity changes for seat-based plans also prorate.",
+      "guidance": "When updating subscription items, set proration_behavior explicitly: create_prorations (default) credits/charges the difference, none skips prorations, always_invoice charges for an upgrade immediately. Preview the financial impact with invoices.createPreview before committing large changes, and choose the behavior that matches your billing policy. Quantity changes for seat-based plans also prorate.",
       "avoid": "Relying on implicit proration defaults for mid-cycle upgrades/downgrades",
-      "prefer": "Explicit proration_behavior + invoices.create_preview before committing",
+      "prefer": "Explicit proration_behavior + invoices.createPreview before committing",
       "checklist": [
         "Choose create_prorations / none / always_invoice per change",
-        "Preview with invoices.create_preview({ subscription, subscription_details })",
+        "Preview with invoices.createPreview({ subscription, subscription_details })",
         "Update items[].price / items[].quantity deliberately"
       ],
       "example": "const preview = await stripe.invoices.createPreview({ subscription: subId, subscription_details: { items: [{ id: itemId, price: newPriceId }], proration_behavior: 'create_prorations' } });\nawait stripe.subscriptions.update(subId, { items: [{ id: itemId, price: newPriceId }], proration_behavior: 'create_prorations' });",
@@ -1107,7 +1266,8 @@
         "https://docs.stripe.com/billing/subscriptions/prorations",
         "https://docs.stripe.com/api/invoices/create_preview",
         "https://docs.stripe.com/api/subscriptions/update"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-031",
@@ -1123,14 +1283,15 @@
         "Handle customer.subscription.trial_will_end to prompt for a payment method"
       ],
       "example": "await stripe.subscriptions.create({ customer, items: [{ price: priceId }], trial_period_days: 14, trial_settings: { end_behavior: { missing_payment_method: 'pause' } } });",
-      "source": "https://docs.stripe.com/billing/subscriptions/trials"
+      "source": "https://docs.stripe.com/billing/subscriptions/trials",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-032",
       "topic": "subscriptions",
       "title": "Drive dunning from invoice.payment_failed and Smart Retries",
       "when": "Handling failed recurring payments and recovery",
-      "guidance": "On invoice.payment_failed, notify the customer and update access according to your retry policy; Stripe retries based on your settings and moves the subscription to past_due then unpaid. Combine customer.subscription.updated/deleted with Revenue Recovery (Smart Retries, automations) rather than canceling immediately on the first failure. Listen for invoice.paid to restore access after a successful retry.",
+      "guidance": "On invoice.payment_failed, notify the customer and update access according to your retry policy; Stripe retries based on your settings and moves the subscription to past_due. After the last retry it stays past_due or becomes unpaid or canceled, depending on your Dashboard settings. Combine customer.subscription.updated/deleted with Revenue Recovery (Smart Retries, automations) rather than canceling immediately on the first failure. Listen for invoice.paid to restore access after a successful retry.",
       "avoid": "Canceling access on the first failed invoice, or ignoring payment_failed events",
       "prefer": "invoice.payment_failed handling + Smart Retries/dunning automations + status sync",
       "checklist": [
@@ -1143,7 +1304,8 @@
       "source": "https://docs.stripe.com/billing/subscriptions/webhooks",
       "sources": [
         "https://docs.stripe.com/billing/revenue-recovery"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-033",
@@ -1154,16 +1316,17 @@
       "avoid": "Cron-driven ad-hoc subscription mutations for planned phase changes",
       "prefer": "subscription_schedules phases for future changes; items[].quantity for seats",
       "checklist": [
-        "Create a schedule from the subscription with phases[] (start_date/end_date/items)",
+        "Create a schedule from the subscription, then update phases[]: the current phase first, with its start_date",
         "Set per-phase proration_behavior and billing_cycle_anchor",
         "Update items[].quantity for seat changes"
       ],
-      "example": "await stripe.subscriptionSchedules.create({ from_subscription: subId });\nawait stripe.subscriptionSchedules.update(scheduleId, { phases: [ { items: [{ price: introPriceId, quantity: 1 }], duration: { interval: 'year', interval_count: 1 } }, { items: [{ price: standardPriceId, quantity: 1 }] } ] });",
+      "example": "const schedule = await stripe.subscriptionSchedules.create({ from_subscription: subId });\nconst current = schedule.phases[0];\nawait stripe.subscriptionSchedules.update(schedule.id, {\n  phases: [\n    { items: [{ price: introPriceId, quantity: 1 }], start_date: current.start_date, end_date: current.end_date },\n    { items: [{ price: standardPriceId, quantity: 1 }] },\n  ],\n});",
       "source": "https://docs.stripe.com/billing/subscriptions/subscription-schedules",
       "sources": [
         "https://docs.stripe.com/api/subscription_schedules",
         "https://docs.stripe.com/billing/subscriptions/quantities"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-034",
@@ -1175,30 +1338,33 @@
       "prefer": "cancel_at_period_end:true for graceful churn; immediate cancel only when required",
       "checklist": [
         "Default to subscriptions.update({ cancel_at_period_end: true })",
-        "Keep access until current_period_end",
+        "Keep access until items.data[].current_period_end",
         "Use subscriptions.cancel only for explicit immediate termination"
       ],
       "example": "await stripe.subscriptions.update(subId, { cancel_at_period_end: true });\n// immediate (irreversible): await stripe.subscriptions.cancel(subId);",
-      "source": "https://docs.stripe.com/billing/subscriptions/cancel"
+      "source": "https://docs.stripe.com/billing/subscriptions/cancel",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-035",
       "topic": "cancellations",
-      "title": "Pause collection with pause_collection instead of canceling",
+      "title": "Pause payment collection with pause_collection instead of canceling",
       "when": "Temporarily suspending billing for a customer who will return",
-      "guidance": "Set pause_collection (e.g. {behavior:'void'}) to temporarily suspend service delivery and invoice generation without canceling the subscription, then resume by clearing it (pause_collection:null or ''). This preserves the subscription, its history, and its payment method for a clean restart, unlike cancel-and-recreate. Behaviors include void, mark_uncollectible, and keep_as_draft.",
+      "guidance": "Set pause_collection (e.g. {behavior:'void'}) to stop collecting payments for a time without canceling the subscription, then resume by clearing it (null or ''). The status stays active and Stripe still creates invoices: behavior decides whether they are voided, marked uncollectible or kept as drafts. Your code decides about access. To stop service and invoices too, use subscriptions.pause, which sets the status to paused, and subscriptions.resume.",
       "avoid": "Canceling and later recreating a subscription for a temporary hold",
-      "prefer": "pause_collection to pause; clear it to resume the same subscription",
+      "prefer": "pause_collection to stop payments; subscriptions.pause/resume to stop service and invoices",
       "checklist": [
         "Set pause_collection:{behavior:'void'|'mark_uncollectible'|'keep_as_draft'}",
         "Optionally set resumes_at for automatic resume",
         "Clear pause_collection to resume"
       ],
       "example": "await stripe.subscriptions.update(subId, { pause_collection: { behavior: 'void' } });\n// resume:\nawait stripe.subscriptions.update(subId, { pause_collection: '' });",
-      "source": "https://docs.stripe.com/billing/subscriptions/pause",
+      "source": "https://docs.stripe.com/billing/subscriptions/pause-payment",
       "sources": [
+        "https://docs.stripe.com/billing/subscriptions/pause",
         "https://docs.stripe.com/api/subscriptions/update"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-036",
@@ -1217,27 +1383,30 @@
       "source": "https://docs.stripe.com/api/subscriptions/update",
       "sources": [
         "https://docs.stripe.com/billing/subscriptions/cancel"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-037",
       "topic": "cancellations",
       "title": "Control prorations, final invoices, and credit notes on immediate cancel",
       "when": "Canceling immediately and deciding what the customer is owed or owes",
-      "guidance": "Immediate cancellation can be done with or without prorating; decide whether to issue prorated credits or a final invoice and configure proration_behavior/invoice_now accordingly. Without prorating the subscription cancels immediately with no adjustment. For finalized invoices, issue credit notes (creditNotes.create) rather than refunds to reverse billed amounts; refunds apply to payments, credit notes to invoices.",
-      "avoid": "Letting default proration silently decide credits, or refunding a finalized invoice instead of a credit note",
-      "prefer": "Explicit proration/invoice_now on cancel; credit notes for finalized invoice adjustments",
+      "guidance": "Immediate cancellation can be done with or without prorating; decide whether to issue prorated credits or a final invoice and set prorate and invoice_now accordingly. Both default to false. Without prorating the subscription cancels immediately with no adjustment. For finalized invoices, issue credit notes (creditNotes.create) rather than refunds to reverse billed amounts; refunds apply to payments, credit notes to invoices.",
+      "avoid": "Expecting a credit or a final invoice without prorate / invoice_now, or refunding a finalized invoice instead of a credit note",
+      "prefer": "Explicit prorate/invoice_now on cancel; credit notes for finalized invoice adjustments",
       "checklist": [
-        "Choose proration_behavior and invoice_now on subscriptions.cancel",
+        "Choose prorate and invoice_now on subscriptions.cancel",
         "Issue credit notes for finalized invoice reversals",
         "Use refunds for captured payment reversals"
       ],
-      "example": "await stripe.subscriptions.cancel(subId, { proration_behavior: 'create_prorations', invoice_now: true });\n// reverse a finalized invoice line:\nawait stripe.creditNotes.create({ invoice: invoiceId, lines: [{ type: 'invoice_line_item', invoice_line_item: lineId, quantity: 1 }] });",
+      "example": "await stripe.subscriptions.cancel(subId, { prorate: true, invoice_now: true });\n// credit one line of a finalized, unpaid invoice (a paid one also needs refund_amount or credit_amount):\nawait stripe.creditNotes.create({ invoice: invoiceId, lines: [{ type: 'invoice_line_item', invoice_line_item: lineId, quantity: 1 }] });",
       "source": "https://docs.stripe.com/billing/subscriptions/cancel",
       "sources": [
+        "https://docs.stripe.com/api/subscriptions/cancel",
         "https://docs.stripe.com/billing/subscriptions/prorations",
         "https://docs.stripe.com/api/credit_notes"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-038",
@@ -1246,7 +1415,7 @@
       "when": "A customer changes their mind after scheduling end-of-period cancellation",
       "guidance": "A subscription with cancel_at_period_end:true can be reactivated by setting cancel_at_period_end:false (or clearing cancel_at) any time before the period ends. Once the period ends and the subscription is canceled, it cannot be restarted — you must create a new subscription. Expose a reactivation path in the Customer Portal or your UI while the subscription is still active.",
       "avoid": "Trying to reactivate an already-canceled subscription",
-      "prefer": "Set cancel_at_period_end:false before current_period_end to reactivate",
+      "prefer": "Set cancel_at_period_end:false before the period ends to reactivate",
       "checklist": [
         "Offer reactivation while status is active and cancel_at_period_end is true",
         "Set cancel_at_period_end:false (or cancel_at:null) to reactivate",
@@ -1256,7 +1425,8 @@
       "source": "https://docs.stripe.com/billing/subscriptions/cancel",
       "sources": [
         "https://docs.stripe.com/api/subscriptions/update"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-039",
@@ -1277,7 +1447,8 @@
       "sources": [
         "https://docs.stripe.com/tax/subscriptions",
         "https://docs.stripe.com/api/checkout/sessions/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-040",
@@ -1297,7 +1468,8 @@
       "sources": [
         "https://docs.stripe.com/api/prices/update",
         "https://docs.stripe.com/tax/how-tax-works"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-041",
@@ -1309,7 +1481,7 @@
       "prefer": "tax_id_collection:{enabled:true} + customer tax ID validation",
       "checklist": [
         "Set tax_id_collection:{enabled:true} on Checkout Sessions",
-        "Persist validated customer tax IDs (customer.tax_ids)",
+        "Persist customer tax IDs (expand customer.tax_ids) and check their verification.status",
         "Reflect reverse-charge treatment on invoices where applicable"
       ],
       "example": "await stripe.checkout.sessions.create({ mode: 'payment', line_items, automatic_tax: { enabled: true }, tax_id_collection: { enabled: true }, success_url, cancel_url });",
@@ -1317,65 +1489,70 @@
       "sources": [
         "https://docs.stripe.com/tax/invoicing",
         "https://docs.stripe.com/api/checkout/sessions/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-042",
       "topic": "tax",
       "title": "Collect customer address with customer_update for accurate tax",
       "when": "Tax calculation depends on the customer's billing/location address",
-      "guidance": "Tax accuracy depends on a complete customer address. Use customer_update:{address:'auto'} (and name:'auto') on Checkout Sessions to persist collected billing details to the Customer, and billing_address_collection:'required' when needed. For subscriptions/invoices, ensure customer_details.address is populated so automatic_tax can determine jurisdiction. Missing address is a common automatic_tax failure.",
+      "guidance": "Tax accuracy depends on a complete customer address. Use customer_update:{address:'auto'} (and name:'auto') on Checkout Sessions to persist collected billing details to the Customer, and billing_address_collection:'required' when needed. For subscriptions/invoices, ensure the address of the Customer (customer.address) is populated so automatic_tax can determine jurisdiction. Missing address is a common automatic_tax failure.",
       "avoid": "Calculating tax without a complete customer address",
       "prefer": "customer_update:{address:'auto'} + billing_address_collection:'required'",
       "checklist": [
-        "Set customer_update:{address:'auto', name:'auto'} on sessions",
+        "Set customer_update:{address:'auto', name:'auto'} on sessions that pass an existing customer",
         "Use billing_address_collection:'required' when tax needs the address",
-        "Persist customer_details.address for subscriptions/invoices"
+        "Persist customer.address for subscriptions/invoices"
       ],
       "example": "await stripe.checkout.sessions.create({ customer: customerId, customer_update: { address: 'auto', name: 'auto' }, billing_address_collection: 'required', automatic_tax: { enabled: true }, line_items, mode: 'payment', success_url, cancel_url });",
       "source": "https://docs.stripe.com/api/checkout/sessions/create",
       "sources": [
         "https://docs.stripe.com/tax/checkout"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-043",
       "topic": "tax",
       "title": "Use the Tax calculation/transaction flow for standalone tax",
       "when": "Computing tax outside Checkout (custom flows, shipping, marketplaces)",
-      "guidance": "For custom flows, use tax.calculations.create to compute tax from line items and customer details, then tax.transactions.create_from_calculation to record the transaction for filing. This decouples calculation from payment and supports shipping/tax-inclusive pricing. Register obligations and set tax codes first; reconcile transactions with your payments so filings match collected tax.",
+      "guidance": "For custom flows, use tax.calculations.create to compute tax from line items and customer details, then tax.transactions.createFromCalculation to record the transaction for filing. This decouples calculation from payment and supports shipping/tax-inclusive pricing. Register obligations and set tax codes first; reconcile transactions with your payments so filings match collected tax.",
       "avoid": "Hand-computing tax for custom flows instead of the Tax APIs",
-      "prefer": "tax.calculations.create + tax.transactions.create_from_calculation",
+      "prefer": "tax.calculations.create + tax.transactions.createFromCalculation",
       "checklist": [
         "Create a calculation with line_items + customer_details",
         "Record a transaction from the calculation after payment",
         "Reconcile tax transactions with payments for filing"
       ],
-      "example": "const calc = await stripe.tax.calculations.create({ currency: 'usd', line_items: [{ amount: 1000, quantity: 1, tax_code: 'txcd_10000000' }], customer_details: { address: { country: 'US', postal_code: '94111' }, address_source: 'billing' } });",
+      "example": "const calc = await stripe.tax.calculations.create({ currency: 'usd', line_items: [{ amount: 1000, quantity: 1, tax_code: 'txcd_10000000' }], customer_details: { address: { country: 'US', postal_code: '94111' }, address_source: 'billing' } });\n// after the payment succeeded:\nawait stripe.tax.transactions.createFromCalculation({ calculation: calc.id!, reference: orderId });",
       "source": "https://docs.stripe.com/tax/how-tax-works",
       "sources": [
-        "https://docs.stripe.com/tax"
-      ]
+        "https://docs.stripe.com/tax",
+        "https://docs.stripe.com/api/tax/transactions/create_from_calculation"
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-044",
       "topic": "discounts",
       "title": "Distinguish Coupons (templates) from Promotion Codes (redeemable)",
       "when": "Designing discounts and customer-facing promo campaigns",
-      "guidance": "A Coupon defines the discount (percent_off or amount_off, duration, currency); a Promotion Code is a customer-redeemable code backed by a coupon. Create coupons for the discount terms and promotion codes for campaigns you distribute. Apply coupons directly via discounts, or let customers enter promotion codes via allow_promotion_codes. Track redemption limits (max_redemptions, redeem_by) on promotion codes.",
+      "guidance": "A Coupon defines the discount (percent_off or amount_off, duration, currency); a Promotion Code is a customer-redeemable code backed by a coupon. Create coupons for the discount terms and promotion codes for campaigns you distribute. Apply coupons directly via discounts, or let customers enter promotion codes via allow_promotion_codes. Limit a promotion code with max_redemptions and expires_at, and a coupon with max_redemptions and redeem_by.",
       "avoid": "Conflating coupon IDs with customer-facing promotion codes",
       "prefer": "Coupon for terms + Promotion Code for distribution; apply via discounts or allow_promotion_codes",
       "checklist": [
         "Create coupons with percent_off/amount_off and duration",
-        "Create promotion codes (code, coupon, max_redemptions, redeem_by) for campaigns",
+        "Create promotion codes (promotion:{type:'coupon', coupon}, code, max_redemptions, expires_at) for campaigns",
         "Apply via discounts[] or enable allow_promotion_codes"
       ],
-      "example": "const coupon = await stripe.coupons.create({ percent_off: 20, duration: 'repeating', duration_in_months: 3 });\nawait stripe.promotionCodes.create({ coupon: coupon.id, code: 'SAVE20', max_redemptions: 100 });",
+      "example": "const coupon = await stripe.coupons.create({ percent_off: 20, duration: 'repeating', duration_in_months: 3 });\nawait stripe.promotionCodes.create({ promotion: { type: 'coupon', coupon: coupon.id }, code: 'SAVE20', max_redemptions: 100 });",
       "source": "https://docs.stripe.com/billing/subscriptions/coupons",
       "sources": [
         "https://docs.stripe.com/api/coupons/object",
         "https://docs.stripe.com/api/promotion_codes/object"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-045",
@@ -1394,7 +1571,8 @@
       "source": "https://docs.stripe.com/billing/subscriptions/coupons",
       "sources": [
         "https://docs.stripe.com/api/checkout/sessions/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-046",
@@ -1413,7 +1591,8 @@
       "source": "https://docs.stripe.com/api/coupons/object",
       "sources": [
         "https://docs.stripe.com/billing/subscriptions/coupons"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-047",
@@ -1432,7 +1611,8 @@
       "source": "https://docs.stripe.com/billing/subscriptions/coupons",
       "sources": [
         "https://docs.stripe.com/api/checkout/sessions/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-048",
@@ -1451,26 +1631,28 @@
       "source": "https://docs.stripe.com/api/invoices/object",
       "sources": [
         "https://docs.stripe.com/invoicing"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-049",
       "topic": "invoicing",
       "title": "Control billing timing with billing_cycle_anchor",
       "when": "Aligning subscription billing to a specific day or proration start",
-      "guidance": "billing_cycle_anchor sets the timestamp of the next billing cycle; use it to align billing to a calendar day or a contract start. Combined with proration_behavior it controls whether the first period is prorated. On updates, billing_cycle_anchor:'now' resets the cycle. Choose anchors deliberately so invoices land when customers expect, and preview the first invoice with invoices.create_preview.",
+      "guidance": "billing_cycle_anchor sets the timestamp of the next billing cycle; use it to align billing to a calendar day or a contract start. Combined with proration_behavior it controls whether the first period is prorated. On updates, billing_cycle_anchor:'now' resets the cycle. Choose anchors deliberately so invoices land when customers expect, and preview the first invoice with invoices.createPreview.",
       "avoid": "Letting billing dates drift from the agreed contract start",
       "prefer": "Explicit billing_cycle_anchor + proration_behavior; preview the first invoice",
       "checklist": [
         "Set billing_cycle_anchor to the desired next-cycle timestamp",
         "Choose proration_behavior for the first partial period",
-        "Preview with invoices.create_preview"
+        "Preview with invoices.createPreview"
       ],
       "example": "await stripe.subscriptions.create({ customer, items: [{ price: priceId }], billing_cycle_anchor: Math.floor(Date.now()/1000) + 86400, proration_behavior: 'create_prorations' });",
-      "source": "https://docs.stripe.com/api/invoices/object",
+      "source": "https://docs.stripe.com/billing/subscriptions/billing-cycle",
       "sources": [
         "https://docs.stripe.com/api/subscriptions/update"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-050",
@@ -1489,14 +1671,15 @@
       "source": "https://docs.stripe.com/api/invoices/object",
       "sources": [
         "https://docs.stripe.com/invoicing"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-051",
       "topic": "invoicing",
       "title": "Use credit notes for finalized invoices, refunds for payments",
       "when": "Reversing billed amounts after an invoice is finalized",
-      "guidance": "For finalized invoices, issue credit notes (creditNotes.create) to reverse line items or amounts; credit notes can refund the payment or leave a credit balance. Refunds (refunds.create) reverse captured payments directly. Don't refund a finalized invoice as if it were a charge — use a credit note so the invoice ledger and tax stay consistent. Credit notes support partial line-item reversals and tax adjustments.",
+      "guidance": "For finalized invoices, issue credit notes (creditNotes.create) to reverse line items or amounts; for a paid invoice, refund_amount, credit_amount and out_of_band_amount together must equal the part that is credited after the payment. Refunds (refunds.create) reverse captured payments directly. Don't refund a finalized invoice as if it were a charge — use a credit note so the invoice ledger and tax stay consistent. Credit notes support partial line-item reversals and tax adjustments.",
       "avoid": "Refunding a finalized invoice instead of issuing a credit note",
       "prefer": "creditNotes.create for invoice reversals; refunds.create for payment reversals",
       "checklist": [
@@ -1504,19 +1687,21 @@
         "Choose refund_amount vs credit balance on the credit note",
         "Use refunds for direct payment reversals"
       ],
-      "example": "await stripe.creditNotes.create({ invoice: invoiceId, lines: [{ type: 'invoice_line_item', invoice_line_item: lineId, quantity: 1 }], refund_amount: 500 });",
+      "example": "// paid invoice: credit 5.00 and refund it to the payment method\nawait stripe.creditNotes.create({ invoice: invoiceId, amount: 500, refund_amount: 500 });\n// open invoice: credit one line\nawait stripe.creditNotes.create({ invoice: invoiceId, lines: [{ type: 'invoice_line_item', invoice_line_item: lineId, quantity: 1 }] });",
       "source": "https://docs.stripe.com/api/credit_notes",
       "sources": [
+        "https://docs.stripe.com/api/credit_notes/create",
         "https://docs.stripe.com/refunds",
         "https://docs.stripe.com/tax/invoicing"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-052",
       "topic": "invoicing",
       "title": "Finalize draft invoices explicitly before payment",
       "when": "Creating invoices via the API that must become payable",
-      "guidance": "API-created invoices start as draft and are not payable or sent until finalized. Call invoices.finalizeInvoice (or set auto_advance) to transition draft -> open, which assigns a number, locks edits, and makes the hosted invoice page available. Edit line items while draft; after finalization use credit notes for changes. Don't expect payment on an unfinalized draft.",
+      "guidance": "API-created invoices start as draft and are not payable or sent until finalized. Call invoices.finalizeInvoice (or set auto_advance:true, which finalizes about one hour later) to transition draft -> open, which assigns a number, locks edits, and makes the hosted invoice page available. Edit line items while draft; after finalization use credit notes for changes. Don't expect payment on an unfinalized draft.",
       "avoid": "Expecting payment or sending an invoice that is still draft",
       "prefer": "Edit while draft, then finalizeInvoice (or auto_advance) to open",
       "checklist": [
@@ -1528,7 +1713,8 @@
       "source": "https://docs.stripe.com/api/invoices/object",
       "sources": [
         "https://docs.stripe.com/invoicing"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-053",
@@ -1548,14 +1734,15 @@
       "sources": [
         "https://docs.stripe.com/api/billing/meter",
         "https://docs.stripe.com/billing/subscriptions/usage-based"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-054",
       "topic": "usage-billing",
       "title": "Use a deterministic identifier for meter-event idempotency",
       "when": "Reporting meter events that may be retried",
-      "guidance": "meterEvents.create accepts an identifier (unique, UUID-like recommended). Stripe enforces uniqueness within a rolling period, so reusing the same identifier deduplicates retried events. Derive the identifier deterministically from your own usage record ID so at-least-once delivery from your pipeline doesn't double-count usage. If omitted, Stripe generates one (no dedupe guarantee on your retries).",
+      "guidance": "meterEvents.create accepts an identifier (unique, UUID-like recommended). Stripe enforces uniqueness within a rolling period of at least 24 hours, so a retry with the same identifier in that time is not counted twice. Keep your own record for later retries. Derive the identifier deterministically from your own usage record ID so at-least-once delivery from your pipeline doesn't double-count usage. If omitted, Stripe generates one (no dedupe guarantee on your retries).",
       "avoid": "Omitting identifier on retried events, or using a random identifier per attempt",
       "prefer": "identifier derived from your usage record ID for idempotent reporting",
       "checklist": [
@@ -1567,14 +1754,15 @@
       "source": "https://docs.stripe.com/api/billing/meter-event/create",
       "sources": [
         "https://docs.stripe.com/api/billing/meter"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-055",
       "topic": "usage-billing",
       "title": "Map meter event payload to customer and value keys; respect timestamp window",
       "when": "Constructing meter event payloads",
-      "guidance": "The payload must contain the meter's customer_mapping.event_payload_key (default stripe_customer_id) and value_settings.event_payload_key (default value). event_name must match the meter (max 100 chars). timestamp must be within the past 35 calendar days or up to 5 minutes in the future; out-of-window events are rejected. Validate these before sending to avoid dropped usage.",
+      "guidance": "The payload must contain the meter's customer_mapping.event_payload_key (default stripe_customer_id) and value_settings.event_payload_key (default value). event_name must match the meter (max 100 chars). timestamp must be within the past 35 calendar days or up to 5 minutes in the future; out-of-window events are rejected. Validate these before sending to avoid dropped usage. Meter events are processed asynchronously: listen for the thin event v1.billing.meter.error_report_triggered to see events that failed later.",
       "avoid": "Missing customer/value payload keys, or timestamps outside the 35-day/5-min window",
       "prefer": "Payload with stripe_customer_id + value; timestamp within the allowed window",
       "checklist": [
@@ -1587,7 +1775,8 @@
       "source": "https://docs.stripe.com/api/billing/meter-event/create",
       "sources": [
         "https://docs.stripe.com/api/billing/meter"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-056",
@@ -1607,26 +1796,28 @@
       "sources": [
         "https://docs.stripe.com/api/billing/meter-event/create",
         "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/CHANGELOG.md#L1414-L1416"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-057",
       "topic": "webhooks",
       "title": "Verify raw-body signatures and rotate secrets with zero downtime",
       "when": "Securing webhook endpoints and rotating signing secrets",
-      "guidance": "Verify each delivery against the raw body with the endpoint's whsec_ secret; never manipulate the body before verification. When rolling a secret, Stripe supports a transition where both old and new secrets verify (the signature header can carry multiple v1 signatures); accept both during the overlap, then retire the old secret. This avoids rejecting in-flight deliveries during rotation.",
+      "guidance": "Verify each delivery against the raw body with the endpoint's whsec_ secret; never manipulate the body before verification. When rolling a secret, Stripe supports a transition where both old and new secrets verify (the signature header can carry multiple v1 signatures); constructEvent accepts the event when one of them matches its secret. So deploy the new secret while both are active (up to 7 days), then let the old one expire. If the old secret leaked, expire it at once. This avoids rejecting in-flight deliveries during rotation.",
       "avoid": "Parsing/re-serializing the body before verification, or hard-cutting a secret rotation",
-      "prefer": "Raw-body constructEvent + dual-secret overlap window during rotation",
+      "prefer": "Raw-body constructEvent + new secret deployed in the overlap window during rotation",
       "checklist": [
         "Verify against the exact raw body with the whsec_ secret",
-        "During rotation, accept both old and new secrets",
-        "Retire the old secret only after the overlap window"
+        "During rotation, choose a delayed expiry and deploy the new secret before the old one expires",
+        "No code for two secrets is needed: each delivery is signed with every active secret"
       ],
-      "example": "// constructEvent verifies all v1 signatures in the header against the secret;\n// during rotation configure the endpoint to roll the secret and accept both.\nconst event = stripe.webhooks.constructEvent(rawBody, sig, currentWhsec);",
+      "example": "// During a roll the header has one v1 signature per active secret,\n// so this works with the old secret and, after the deploy, with the new one.\nconst event = stripe.webhooks.constructEvent(rawBody, sig, process.env.STRIPE_WEBHOOK_SECRET!);",
       "source": "https://docs.stripe.com/events/manage-webhook-endpoints",
       "sources": [
         "https://docs.stripe.com/webhooks"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-058",
@@ -1641,27 +1832,29 @@
         "Return 2xx immediately after enqueue",
         "Process events asynchronously with retries and dead-letter handling"
       ],
-      "example": "app.post('/webhook', express.raw({type:'application/json'}), async (req,res)=>{\n  const event = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature'], whsec);\n  await queue.add('stripe-event', event);\n  res.sendStatus(200);\n});",
-      "source": "https://docs.stripe.com/webhooks"
+      "example": "app.post('/webhook', express.raw({ type: 'application/json' }), async (req, res) => {\n  let event: Stripe.Event;\n  try {\n    event = stripe.webhooks.constructEvent(req.body, req.headers['stripe-signature']!, process.env.STRIPE_WEBHOOK_SECRET!);\n  } catch {\n    return res.sendStatus(400);\n  }\n  await queue.add('stripe-event', event, { jobId: event.id });\n  return res.sendStatus(200);\n});",
+      "source": "https://docs.stripe.com/webhooks",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-059",
       "topic": "webhooks",
       "title": "Deduplicate on event.id and make handlers resource-idempotent",
       "when": "Processing webhook events that may be delivered more than once",
-      "guidance": "Webhook endpoints can receive the same event more than once. Log processed event IDs and skip already-logged ones. Two separate Event objects can also represent the same underlying change, so make handlers idempotent at the resource level (upsert by resource ID + reconcile state), not just event ID. Combine an event.id processed-set with resource-level upserts for robust dedupe.",
+      "guidance": "Webhook endpoints can receive the same event more than once. Log processed event IDs and skip already-logged ones. Store the ID in the same transaction as the work, with a unique constraint: an ID stored first loses the event when the work fails, and a separate check lets two parallel deliveries through. Two separate Event objects can also represent the same underlying change, so make handlers idempotent at the resource level (upsert by resource ID + reconcile state), not just event ID. Combine an event.id processed-set with resource-level upserts for robust dedupe.",
       "avoid": "Processing every delivery unconditionally and double-fulfilling orders",
       "prefer": "Persisted event.id processed-set + resource-level idempotent upserts",
       "checklist": [
-        "Persist processed event.id and skip duplicates",
+        "Insert event.id under a unique constraint in the same transaction as the work",
         "Upsert resources by Stripe ID (idempotent writes)",
         "Reconcile to authoritative state rather than applying deltas blindly"
       ],
-      "example": "if (await db.processedEvents.has(event.id)) return;\nawait db.processedEvents.add(event.id);\nawait db.subscriptions.upsert({ id: sub.id, status: sub.status }); // resource-idempotent",
+      "example": "await db.transaction(async (tx) => {\n  const isNew = await tx.processedEvents.insertIfAbsent(event.id); // unique constraint on event.id\n  if (!isNew) return;\n  await tx.subscriptions.upsert({ id: sub.id, status: sub.status });\n}); // a failure rolls back the ID too, so the retry works",
       "source": "https://docs.stripe.com/webhooks",
       "sources": [
         "https://docs.stripe.com/api/idempotent_requests"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-060",
@@ -1680,28 +1873,30 @@
       "source": "https://docs.stripe.com/webhooks",
       "sources": [
         "https://docs.stripe.com/api/events/object"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-061",
       "topic": "webhooks",
       "title": "Subscribe to the minimal event matrix per flow",
       "when": "Configuring webhook endpoints for specific integration flows",
-      "guidance": "Subscribe only to the events each flow needs. Checkout: checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.expired. PaymentIntents: payment_intent.succeeded, payment_intent.payment_failed. Subscriptions: customer.subscription.created/updated/deleted, invoice.paid, invoice.payment_failed. Refunds/disputes: charge.refunded, charge.dispute.created/updated/closed. Connect: account.updated. A minimal matrix reduces noise and processing load.",
+      "guidance": "Subscribe only to the events each flow needs. Checkout: checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired. PaymentIntents: payment_intent.succeeded, payment_intent.payment_failed. Subscriptions: customer.subscription.created/updated/deleted, invoice.paid, invoice.payment_failed. Refunds/disputes: charge.refunded, refund.failed, charge.dispute.created/updated/closed. Connect: account.updated. A minimal matrix reduces noise and processing load.",
       "avoid": "Subscribing to all events (*) and filtering everything in code",
       "prefer": "Per-flow minimal event selection on each endpoint",
       "checklist": [
-        "Checkout: checkout.session.completed / async_payment_succeeded / expired",
+        "Checkout: checkout.session.completed / async_payment_succeeded / async_payment_failed / expired",
         "Subscriptions: customer.subscription.* + invoice.paid / payment_failed",
-        "Refunds/disputes: charge.refunded + charge.dispute.*",
+        "Refunds/disputes: charge.refunded + refund.failed + charge.dispute.*",
         "Connect: account.updated"
       ],
-      "example": "await stripe.webhookEndpoints.create({ url: 'https://app.example.com/webhook', enabled_events: ['checkout.session.completed','checkout.session.async_payment_succeeded','invoice.paid','invoice.payment_failed','customer.subscription.updated','customer.subscription.deleted'] });",
+      "example": "await stripe.webhookEndpoints.create({\n  url: 'https://app.example.com/webhook',\n  api_version: '2026-12-16.endive', // same version as the SDK\n  enabled_events: ['checkout.session.completed','checkout.session.async_payment_succeeded','checkout.session.async_payment_failed','invoice.paid','invoice.payment_failed','customer.subscription.updated','customer.subscription.deleted'],\n});",
       "source": "https://docs.stripe.com/checkout/fulfillment",
       "sources": [
         "https://docs.stripe.com/billing/subscriptions/webhooks",
         "https://docs.stripe.com/api/events/types"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-062",
@@ -1714,32 +1909,35 @@
       "checklist": [
         "Know whether your endpoint/destination emits thin or snapshot",
         "For thin events, fetch the related object via the API",
-        "Use the matching parsing method (constructEvent vs EventNotification handler)"
+        "Use the matching parsing method: webhooks.constructEvent for snapshot events, stripe.parseEventNotification for thin ones"
       ],
-      "example": "// snapshot: event.data.object is the full resource\n// thin: fetch it\nconst obj = event.data?.object ?? await stripe.subscriptions.retrieve(event.related_object.id);",
+      "example": "// snapshot destination\nconst event = stripe.webhooks.constructEvent(rawBody, sig, snapshotSecret); // event.data.object is embedded\n// thin destination\nconst note = stripe.parseEventNotification(rawBody, sig, thinSecret);\nif (note.type === 'v2.core.account.updated') {\n  const account = await note.fetchRelatedObject();\n}",
       "source": "https://docs.stripe.com/events/how-events-work",
       "sources": [
         "https://docs.stripe.com/api/events/object"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-063",
       "topic": "connect",
-      "title": "Choose Express, Standard, or Custom connected account types",
+      "title": "Use Accounts v2 for new Connect platforms; Standard, Express and Custom are legacy types",
       "when": "Designing a Connect platform's onboarding and account model",
-      "guidance": "Standard accounts use Stripe-hosted onboarding and the Stripe Dashboard (least platform control); Express lets Stripe handle onboarding/identity while the platform sets charge types and payout settings programmatically; Custom gives the platform full control over onboarding and UI (most responsibility). Choose based on how much onboarding/UI control you need vs. how much you want Stripe to handle. New integrations should consider v2 accounts.",
+      "guidance": "For a new platform create connected accounts with the Accounts v2 API: you choose the dashboard, the configurations and who pays fees and losses instead of a fixed type. If you stay on v1, use controller properties. The types are for platforms that already use them: Standard accounts use Stripe onboarding and the full Dashboard, Express lets Stripe handle onboarding with an Express Dashboard, Custom gives the platform all onboarding and UI work.",
       "avoid": "Picking Custom without capacity to own onboarding/compliance UI",
-      "prefer": "Express for managed onboarding with programmatic control; Standard for least effort",
+      "prefer": "Accounts v2 for new platforms; keep the existing type for existing accounts",
       "checklist": [
-        "Match account type to your desired onboarding/UI control",
-        "Express: Stripe handles onboarding/identity; platform sets charges/payouts",
+        "New platform: stripe.v2.core.accounts.create with dashboard, configuration and defaults.responsibilities",
+        "Existing v1 platform: keep the type or move to controller properties",
         "Custom: platform owns onboarding and requirements collection"
       ],
-      "example": "const account = await stripe.accounts.create({ type: 'express', country: 'US', capabilities: { card_payments: { requested: true }, transfers: { requested: true } } });",
-      "source": "https://docs.stripe.com/connect/accounts",
+      "example": "const account = await stripe.v2.core.accounts.create({\n  contact_email: email,\n  dashboard: 'express',\n  identity: { country: 'us' },\n  defaults: { responsibilities: { fees_collector: 'application', losses_collector: 'application' } },\n  configuration: { recipient: { capabilities: { stripe_balance: { stripe_transfers: { requested: true } } } } },\n});",
+      "source": "https://docs.stripe.com/connect/accounts-v2",
       "sources": [
-        "https://docs.stripe.com/api/accounts/object"
-      ]
+        "https://docs.stripe.com/connect/accounts",
+        "https://docs.stripe.com/connect/migrate-to-controller-properties"
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-064",
@@ -1758,7 +1956,8 @@
       "source": "https://docs.stripe.com/connect/charges",
       "sources": [
         "https://docs.stripe.com/api/charges/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-065",
@@ -1778,7 +1977,8 @@
       "sources": [
         "https://docs.stripe.com/connect/charges",
         "https://docs.stripe.com/api/transfers/create"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-066",
@@ -1799,7 +1999,8 @@
       "sources": [
         "https://docs.stripe.com/api/accounts/object",
         "https://docs.stripe.com/connect/onboarding"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-067",
@@ -1818,7 +2019,8 @@
       "source": "https://docs.stripe.com/api/accounts/object",
       "sources": [
         "https://docs.stripe.com/connect/onboarding"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-068",
@@ -1837,7 +2039,8 @@
       "source": "https://docs.stripe.com/connect/webhooks",
       "sources": [
         "https://docs.stripe.com/connect/accounts"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-069",
@@ -1857,14 +2060,15 @@
       "sources": [
         "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/README.md#L248-L250",
         "https://docs.stripe.com/upgrades"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-070",
       "topic": "sdk-and-security",
       "title": "Paginate list calls; never assume a single page",
       "when": "Reading collections (customers, invoices, subscriptions, events)",
-      "guidance": "List endpoints return one page (limit, has_more, starting_after). Use autoPagingEach / autoPagingToArray or async iteration to traverse all pages, or pass starting_after manually. autoPagingToArray requires a limit option (max 10000) to bound memory and throws without it; never treat the first page as the complete result set. For large exports prefer streaming with autoPagingEach.",
+      "guidance": "List endpoints return one page (limit, has_more, starting_after). Use autoPagingEach / autoPagingToArray or async iteration to traverse all pages, or pass starting_after manually. autoPagingToArray requires a limit option (max 10000) to bound memory and throws without it. It stops at limit without an error, so a result of exactly limit items can be incomplete; never treat the first page as the complete result set. For large exports prefer streaming with autoPagingEach.",
       "avoid": "Processing only the first page, or autoPagingToArray without a limit",
       "prefer": "autoPagingEach for streaming; autoPagingToArray({limit}) for bounded batches",
       "checklist": [
@@ -1872,12 +2076,13 @@
         "Always pass limit to autoPagingToArray (<=10000)",
         "For manual paging, loop with starting_after until has_more is false"
       ],
-      "example": "const all = await stripe.customers.list({ limit: 100 }).autoPagingToArray({ limit: 10000 });\n// or stream:\nawait stripe.customers.list().autoPagingEach(async (c) => { await sync(c); });",
+      "example": "// stream every page\nawait stripe.customers.list({ limit: 100 }).autoPagingEach(async (c) => { await sync(c); });\n// or a bounded list\nconst recent = await stripe.customers.list({ limit: 100 }).autoPagingToArray({ limit: 1000 });\nif (recent.length === 1000) console.warn('more customers may exist');",
       "source": "https://docs.stripe.com/api/pagination",
       "sources": [
         "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/README.md#L514-L545",
         "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/README.md#L547-L560"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-071",
@@ -1888,20 +2093,21 @@
       "avoid": "Random keys per retry, keys from PII, or reusing a key with changed params",
       "prefer": "Deterministic operation-scoped keys + your own long-lived dedupe ledger",
       "checklist": [
-        "Derive keys from operation ID + action",
+        "Derive keys from the ID of one operation (order, signup, refund request), not from user + plan",
         "Don't reuse a key with different parameters",
         "Keep your own ledger for dedupe beyond the ~24h window",
         "Never use emails/PII as keys"
       ],
-      "example": "const key = `sub:${userId}:create:${planId}`;\nawait stripe.subscriptions.create(params, { idempotencyKey: key });",
-      "source": "https://docs.stripe.com/api/idempotent_requests"
+      "example": "// signupId: one row per purchase attempt that the user starts\nawait stripe.subscriptions.create(params, { idempotencyKey: `sub:${signupId}:create` });",
+      "source": "https://docs.stripe.com/api/idempotent_requests",
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-072",
       "topic": "sdk-and-security",
       "title": "Configure maxNetworkRetries and handle 429 rate limits with backoff",
       "when": "Making high-volume or concurrent API calls",
-      "guidance": "Set maxNetworkRetries on the client to retry transient network failures. Rate-limited requests return 429 Too Many Requests; limits are measured in requests per second per account (global plus per-endpoint). On 429 or concurrency limits, reduce simultaneous requests and retry with exponential backoff and jitter. Don't hammer the API in tight loops; confirm effective limits for high-volume integrations.",
+      "guidance": "The client retries connection errors, 409 and 5xx answers up to maxNetworkRetries times (default 2). It does not retry 429 unless Stripe sends stripe-should-retry: true, so your code must. Rate-limited requests return 429 Too Many Requests; limits are measured in requests per second per account (global plus per-endpoint). On 429 or concurrency limits, reduce simultaneous requests and retry with exponential backoff and jitter. Don't hammer the API in tight loops; confirm effective limits for high-volume integrations.",
       "avoid": "Tight retry loops on 429, or no retry/backoff strategy",
       "prefer": "maxNetworkRetries + exponential backoff with jitter on 429",
       "checklist": [
@@ -1910,12 +2116,14 @@
         "Reduce concurrency on global/endpoint concurrency limits",
         "Batch/paginate instead of tight per-item loops"
       ],
-      "example": "const stripe = new Stripe(key, { maxNetworkRetries: 3 });\n// on 429: await sleep(base * 2**attempt + jitter); retry;",
+      "example": "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { maxNetworkRetries: 3 });\nasync function withBackoff<T>(call: () => Promise<T>): Promise<T> {\n  for (let attempt = 0; ; attempt++) {\n    try { return await call(); } catch (e) {\n      if (!(e instanceof Stripe.errors.StripeRateLimitError) || attempt === 5) throw e;\n      await new Promise((r) => setTimeout(r, 2 ** attempt * 500 + Math.random() * 500));\n    }\n  }\n}",
       "source": "https://docs.stripe.com/rate-limits",
       "sources": [
-        "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/README.md#L251-L251",
+        "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/platform/PlatformFunctions.ts#L93-L95",
+        "https://github.com/stripe/stripe-node/blob/56bd3cdbdfb4ea89d9f178735d931888844fcc90/src/RequestSender.ts#L356-L409",
         "https://docs.stripe.com/api/errors"
-      ]
+      ],
+      "severity": "should"
     },
     {
       "id": "STRIPE-BP-073",
@@ -1935,7 +2143,8 @@
       "source": "https://docs.stripe.com/api/metadata",
       "sources": [
         "https://docs.stripe.com/keys"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-074",
@@ -1955,27 +2164,30 @@
       "source": "https://docs.stripe.com/keys",
       "sources": [
         "https://docs.stripe.com/security/guide"
-      ]
+      ],
+      "severity": "must"
     },
     {
       "id": "STRIPE-BP-075",
       "topic": "sdk-and-security",
       "title": "Isolate test mode from live mode strictly",
       "when": "Developing, testing, and deploying Stripe integrations",
-      "guidance": "Test mode (sk_test/pk_test) and live mode (sk_live/pk_live) are completely separate: objects, customers, and webhooks don't cross between them. Use test keys and test card numbers in development/CI, and live keys only in production. Keep separate webhook endpoints/secrets per mode, and never submit real PII in test requests. Gate key selection by environment so test data never leaks into live and vice versa.",
+      "guidance": "Test mode (sk_test/pk_test) and live mode (sk_live/pk_live) are completely separate: objects, customers, and webhooks don't cross between them. Use test keys and test card numbers in development/CI, and live keys only in production. Keep separate webhook endpoints/secrets per mode, and never submit real PII in test requests. Stripe recommends sandboxes for new test setups; they work the same way. Give each deployment its own key in the same variable, so that test data never leaks into live and vice versa.",
       "avoid": "Mixing test and live keys/objects, or using live keys in CI",
-      "prefer": "Environment-gated key selection; separate endpoints/secrets per mode",
+      "prefer": "One STRIPE_SECRET_KEY per deployment; separate endpoints/secrets per mode",
       "checklist": [
         "Use sk_test/pk_test in dev/CI; sk_live/pk_live only in prod",
         "Separate webhook endpoints and whsec_ secrets per mode",
         "Never submit real PII with test keys",
-        "Select keys by environment, not hardcoded"
+        "Set the key per deployment; do not derive it from NODE_ENV, which is production on staging and preview builds too"
       ],
-      "example": "const key = process.env.NODE_ENV === 'production' ? process.env.STRIPE_LIVE_KEY : process.env.STRIPE_TEST_KEY;\nconst stripe = new Stripe(key!);",
+      "example": "const key = process.env.STRIPE_SECRET_KEY!;\nif (process.env.APP_ENV !== 'production' && !/^(sk|rk)_test_/.test(key)) throw new Error('Use a test key outside production');\nconst stripe = new Stripe(key);",
       "source": "https://docs.stripe.com/testing",
       "sources": [
-        "https://docs.stripe.com/keys"
-      ]
+        "https://docs.stripe.com/keys",
+        "https://docs.stripe.com/sandboxes"
+      ],
+      "severity": "must"
     }
   ]
 }

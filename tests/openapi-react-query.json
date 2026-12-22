@@ -1,0 +1,49 @@
+[
+  {
+    "rule": "OPENAPI-RQ-007",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import createClient from 'openapi-fetch';",
+        "import createQ from 'openapi-react-query';",
+        "const $api: any = createQ(createClient<any>({})); export function C() { $api.useInfiniteQuery('get', '/a', {}); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-RQ-007",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import createClient from 'openapi-fetch';",
+        "import createQ from 'openapi-react-query';",
+        "const $api = createQ(createClient<any>({})); export function C() { $api.useInfiniteQuery('get', '/a', {}, { initialPageParam: 0, getNextPageParam: () => 1 }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-RQ-001",
+    "blocks": true,
+    "name": "no client",
+    "files": {
+      "src/a.tsx": [
+        "import createClient from 'openapi-react-query';",
+        "const $api = createClient();",
+        "export function Users() { const { data } = $api.useSuspenseQuery('get', '/users'); return <p>{String(data)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-RQ-001",
+    "blocks": false,
+    "name": "client",
+    "files": {
+      "src/a.tsx": [
+        "import createFetchClient from 'openapi-fetch';",
+        "import createClient from 'openapi-react-query';",
+        "const $api = createClient(createFetchClient<any>({ baseUrl: 'http://127.0.0.1:1' }));",
+        "export function Users() { const { status } = $api.useQuery('get', '/users'); return <p>{status}</p>; }"
+      ]
+    }
+  }
+]

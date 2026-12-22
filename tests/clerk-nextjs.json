@@ -1,0 +1,145 @@
+[
+  {
+    "rule": "CLERK-NEXT-002",
+    "blocks": true,
+    "name": "auth from the package root",
+    "files": {
+      "app/dashboard/page.tsx": [
+        "import { auth } from \"@clerk/nextjs\";",
+        "export default async function Page() {",
+        "  const { userId } = await auth();",
+        "  return <p>{userId}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-002",
+    "blocks": true,
+    "name": "auth.protect from the package root",
+    "files": {
+      "app/dashboard/page.tsx": [
+        "import { auth } from \"@clerk/nextjs\";",
+        "export default async function Page() {",
+        "  await auth.protect();",
+        "  return <p>Dashboard</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-002",
+    "blocks": false,
+    "name": "auth from the server path",
+    "files": {
+      "app/dashboard/page.tsx": [
+        "import { auth } from \"@clerk/nextjs/server\";",
+        "export default async function Page() {",
+        "  const { userId } = await auth.protect();",
+        "  return <p>{userId}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-002",
+    "blocks": false,
+    "name": "useAuth from the package root",
+    "files": {
+      "components/user-id.tsx": [
+        "\"use client\";",
+        "import { useAuth } from \"@clerk/nextjs\";",
+        "export function UserId() {",
+        "  const { userId } = useAuth();",
+        "  return <p>{userId}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-003",
+    "blocks": true,
+    "name": "removed authMiddleware",
+    "files": {
+      "middleware.ts": [
+        "import { authMiddleware } from \"@clerk/nextjs/server\";",
+        "export default authMiddleware({ publicRoutes: [\"/\"] });"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-003",
+    "blocks": true,
+    "name": "removed withClerkMiddleware",
+    "files": {
+      "middleware.ts": [
+        "import { withClerkMiddleware } from \"@clerk/nextjs/server\";",
+        "import { NextResponse } from \"next/server\";",
+        "export default withClerkMiddleware(() => NextResponse.next());"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-003",
+    "blocks": false,
+    "name": "clerkMiddleware",
+    "files": {
+      "proxy.ts": [
+        "import { clerkMiddleware } from \"@clerk/nextjs/server\";",
+        "export default clerkMiddleware();"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-004",
+    "blocks": true,
+    "name": "removed SignedIn and SignedOut",
+    "files": {
+      "components/nav.tsx": [
+        "import { SignedIn, SignedOut, SignInButton, UserButton } from \"@clerk/nextjs\";",
+        "export function Nav() {",
+        "  return <nav><SignedIn><UserButton /></SignedIn><SignedOut><SignInButton /></SignedOut></nav>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-004",
+    "blocks": true,
+    "name": "removed Protect",
+    "files": {
+      "app/admin/page.tsx": [
+        "import { Protect } from \"@clerk/nextjs\";",
+        "export default function Page() {",
+        "  return <Protect role=\"org:admin\"><p>Admin</p></Protect>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-004",
+    "blocks": false,
+    "name": "Show",
+    "files": {
+      "components/nav.tsx": [
+        "import { Show, UserButton } from \"@clerk/nextjs\";",
+        "export function Nav() {",
+        "  return <Show when=\"signed-in\"><UserButton /></Show>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "CLERK-NEXT-004",
+    "blocks": false,
+    "name": "own component with that name",
+    "files": {
+      "components/nav.tsx": [
+        "import { SignedIn } from \"./signed-in\";",
+        "export function Nav() {",
+        "  return <SignedIn>Hello</SignedIn>;",
+        "}"
+      ]
+    }
+  }
+]

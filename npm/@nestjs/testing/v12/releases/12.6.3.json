@@ -1,0 +1,17 @@
+{
+  "version": "12.6.3",
+  "requires": {
+    "@nestjs/core": "12.6.3",
+    "@nestjs/common": "12.6.3"
+  },
+  "rules": {
+    "NEST-TEST-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/abstract-instance-resolver.ts#L29-L36",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/nest-application-context.spec.ts#L760-L803"
+    },
+    "NEST-TEST-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/testing/test.ts#L11-L16",
+      "contract": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/decorators/modules/module.decorator.ts#L18-L20"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+[
+  {
+    "rule": "TQ-QUERY-001",
+    "blocks": true,
+    "name": "v4 arguments",
+    "files": {
+      "src/a.tsx": [
+        "import { useQuery } from '@tanstack/react-query';",
+        "const fetchTodos = async () => [1];",
+        "export function Todos() { const { data } = useQuery(['todos'], fetchTodos, { staleTime: 5000 }); return <p>{String(data)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-001",
+    "blocks": false,
+    "name": "object or factory",
+    "files": {
+      "src/a.tsx": [
+        "import { queryOptions, useQuery } from '@tanstack/react-query';",
+        "const todos = (id: string) => queryOptions({ queryKey: ['todos', id], queryFn: () => 1 });",
+        "export function Todos() { const a = useQuery({ queryKey: ['a'], queryFn: () => 1 }); const b = useQuery(todos('1')); return <p>{a.status}{b.status}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-002",
+    "blocks": true,
+    "name": "no client",
+    "files": {
+      "src/a.tsx": [
+        "import { QueryClientProvider } from '@tanstack/react-query';",
+        "export function App() { return <QueryClientProvider><main>hi</main></QueryClientProvider>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-002",
+    "blocks": false,
+    "name": "client in props",
+    "files": {
+      "src/a.tsx": [
+        "import { QueryClient, QueryClientProvider } from '@tanstack/react-query';",
+        "const props = { client: new QueryClient() };",
+        "export function App() { return <QueryClientProvider {...props}><main>hi</main></QueryClientProvider>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-007",
+    "blocks": true,
+    "name": "no queries",
+    "files": {
+      "src/a.tsx": [
+        "import { useQueries } from '@tanstack/react-query';",
+        "export function List() { const result = useQueries({ combine: (r: any) => r } as any); return <p>{String(result)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-007",
+    "blocks": false,
+    "name": "mapped queries",
+    "files": {
+      "src/a.tsx": [
+        "import { useQueries } from '@tanstack/react-query';",
+        "export function List({ ids = [1] }: { ids?: number[] }) { const result = useQueries({ queries: ids.map((id) => ({ queryKey: [id], queryFn: () => id })) }); return <p>{result.length}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-009",
+    "blocks": true,
+    "name": "hashQueryKey",
+    "files": {
+      "src/a.tsx": [
+        "import { hashQueryKey } from '@tanstack/react-query';",
+        "export const id = () => hashQueryKey(['a']);"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-009",
+    "blocks": false,
+    "name": "hashKey",
+    "files": {
+      "src/a.tsx": [
+        "import { hashKey } from '@tanstack/react-query';",
+        "function hashQueryKey(key: readonly unknown[]) { return hashKey(key as any); }",
+        "export const id = () => hashQueryKey(['a']);"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-011",
+    "blocks": true,
+    "name": "array",
+    "files": {
+      "src/a.tsx": [
+        "import { useQueries } from '@tanstack/react-query';",
+        "export function List() { const [a] = useQueries([{ queryKey: ['a'], queryFn: () => 1 }] as any); return <p>{(a as any).status}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-011",
+    "blocks": false,
+    "name": "object from a function",
+    "files": {
+      "src/a.tsx": [
+        "import { useQueries } from '@tanstack/react-query';",
+        "const build = (ids: number[]) => ({ queries: ids.map((id) => ({ queryKey: [id], queryFn: () => id })) });",
+        "export function List() { const result = useQueries(build([1])); return <p>{result.length}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-012",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { useQuery } from '@tanstack/react-query';",
+        "export function Me() { const q = useQuery({ queryKey: ['me'], queryFn: () => 1, enabled: null as any }); return <p>{q.status}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-QUERY-012",
+    "blocks": false,
+    "name": "boolean, callback or undefined",
+    "files": {
+      "src/a.tsx": [
+        "import { useQuery } from '@tanstack/react-query';",
+        "export function Me({ id }: { id?: string }) { const a = useQuery({ queryKey: ['a'], queryFn: () => 1, enabled: !!id }); const b = useQuery({ queryKey: ['b'], queryFn: () => 1, enabled: () => false }); const c = useQuery({ queryKey: ['c'], queryFn: () => 1, enabled: undefined }); return <p>{a.status}{b.status}{c.status}</p>; }"
+      ]
+    }
+  }
+]

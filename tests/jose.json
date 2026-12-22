@@ -1,0 +1,482 @@
+[
+  {
+    "rule": "JOSE-001",
+    "blocks": true,
+    "name": "errors from the internal path",
+    "files": {
+      "src/app.ts": [
+        "import { JOSEError } from 'jose/util/errors';",
+        "",
+        "export const isJoseError = (error: unknown) => error instanceof JOSEError;"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-001",
+    "blocks": true,
+    "name": "base64url loaded on demand",
+    "files": {
+      "src/app.ts": [
+        "export async function encodeId(id: string) {",
+        "  const { encode } = await import('jose/util/base64url');",
+        "  return encode(id);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-001",
+    "blocks": false,
+    "name": "published subpaths",
+    "files": {
+      "src/app.ts": [
+        "import { encode } from 'jose/base64url';",
+        "import { JOSEError } from 'jose/errors';",
+        "",
+        "export const isJoseError = (error: unknown) => error instanceof JOSEError;",
+        "export const encodeId = (id: string) => encode(id);"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-002",
+    "blocks": true,
+    "name": "JWK as JSON text",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function loadKey() {",
+        "  return importJWK('{\"kty\":\"oct\",\"k\":\"c2VjcmV0\"}' as any, 'HS256');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-002",
+    "blocks": false,
+    "name": "JWK object",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function loadKey(k: string) {",
+        "  return importJWK({ kty: 'oct', k }, 'HS256');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-002",
+    "blocks": false,
+    "name": "parsed JSON text",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function loadKey(json: string) {",
+        "  return importJWK(JSON.parse(json), 'HS256');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-003",
+    "blocks": true,
+    "name": "text payload",
+    "files": {
+      "src/app.ts": [
+        "import { CompactSign } from 'jose';",
+        "",
+        "export async function signMessage(key: Uint8Array) {",
+        "  return new CompactSign('ping' as any).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-003",
+    "blocks": false,
+    "name": "encoded payload",
+    "files": {
+      "src/app.ts": [
+        "import { CompactSign, FlattenedSign } from 'jose';",
+        "",
+        "export async function signMessage(key: Uint8Array) {",
+        "  await new FlattenedSign(Buffer.from('ping')).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "  return new CompactSign(new TextEncoder().encode('ping')).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-004",
+    "blocks": true,
+    "name": "text plaintext",
+    "files": {
+      "src/app.ts": [
+        "import { CompactEncrypt } from 'jose';",
+        "",
+        "export async function seal(key: Uint8Array) {",
+        "  return new CompactEncrypt('ping' as any).setProtectedHeader({ alg: 'dir', enc: 'A256GCM' }).encrypt(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-004",
+    "blocks": false,
+    "name": "encoded plaintext",
+    "files": {
+      "src/app.ts": [
+        "import { CompactEncrypt } from 'jose';",
+        "",
+        "export async function seal(key: Uint8Array) {",
+        "  return new CompactEncrypt(new TextEncoder().encode('ping')).setProtectedHeader({ alg: 'dir', enc: 'A256GCM' }).encrypt(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-005",
+    "blocks": true,
+    "name": "empty token",
+    "files": {
+      "src/app.ts": [
+        "import { decodeJwt } from 'jose';",
+        "",
+        "export function anonymousClaims() {",
+        "  return decodeJwt('');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-005",
+    "blocks": true,
+    "name": "null token",
+    "files": {
+      "src/app.ts": [
+        "import * as jose from 'jose';",
+        "",
+        "export function anonymousClaims() {",
+        "  return jose.decodeJwt(null as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-005",
+    "blocks": false,
+    "name": "token of the caller, may be empty",
+    "files": {
+      "src/app.ts": [
+        "import { decodeJwt } from 'jose';",
+        "",
+        "export function claims(token?: string) {",
+        "  return token ? decodeJwt(token) : null;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-006",
+    "blocks": true,
+    "name": "single JWK instead of a set",
+    "files": {
+      "src/app.ts": [
+        "import { createLocalJWKSet } from 'jose';",
+        "",
+        "export function keySet(n: string) {",
+        "  return createLocalJWKSet({ kty: 'RSA', n, e: 'AQAB', alg: 'RS256' } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-006",
+    "blocks": true,
+    "name": "keys is one object",
+    "files": {
+      "src/app.ts": [
+        "import { createLocalJWKSet } from 'jose';",
+        "",
+        "export function keySet(n: string) {",
+        "  return createLocalJWKSet({ keys: { kty: 'RSA', n, e: 'AQAB' } } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-006",
+    "blocks": false,
+    "name": "empty and computed key sets",
+    "files": {
+      "src/app.ts": [
+        "import { createLocalJWKSet } from 'jose';",
+        "",
+        "const member = 'keys';",
+        "",
+        "export const none = createLocalJWKSet({ keys: [] });",
+        "export const computed = createLocalJWKSet({ [member]: [] } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-006",
+    "blocks": false,
+    "name": "keys from a loader",
+    "files": {
+      "src/app.ts": [
+        "import { createLocalJWKSet, type JWK } from 'jose';",
+        "",
+        "export function keySet(keys: JWK[]) {",
+        "  return createLocalJWKSet({ keys: keys.map((key) => ({ ...key, use: 'sig' })) });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-007",
+    "blocks": true,
+    "name": "timeout in seconds as a fraction",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "export function remoteKeys(url: string) {",
+        "  return createRemoteJWKSet(new URL(url), { timeoutDuration: 0.5 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-007",
+    "blocks": true,
+    "name": "-1 for no timeout",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "export function remoteKeys(url: string) {",
+        "  return createRemoteJWKSet(new URL(url), { timeoutDuration: -1 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-007",
+    "blocks": false,
+    "name": "zero and whole numbers",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "const url = new URL('https://as.example.com/jwks');",
+        "",
+        "export const keySets = [",
+        "  createRemoteJWKSet(url, { timeoutDuration: 0 }),",
+        "  createRemoteJWKSet(url, { timeoutDuration: 5_000 }),",
+        "  createRemoteJWKSet(url, { cooldownDuration: 10_000 }),",
+        "];"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-007",
+    "blocks": false,
+    "name": "values that are not numbers are ignored",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "const url = new URL('https://as.example.com/jwks');",
+        "",
+        "export const keySets = [",
+        "  createRemoteJWKSet(url, { timeoutDuration: '5000' } as any),",
+        "  createRemoteJWKSet(url, { timeoutDuration: null } as any),",
+        "  createRemoteJWKSet(url, { timeoutDuration: false } as any),",
+        "  createRemoteJWKSet(url, { timeoutDuration: [5000] } as any),",
+        "  createRemoteJWKSet(url, null as any),",
+        "];"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-008",
+    "blocks": true,
+    "name": "digest that is not supported",
+    "files": {
+      "src/app.ts": [
+        "import { calculateJwkThumbprint, type JWK } from 'jose';",
+        "",
+        "export async function keyId(jwk: JWK) {",
+        "  return calculateJwkThumbprint(jwk, 'sha1' as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-008",
+    "blocks": true,
+    "name": "digest in Web Crypto spelling",
+    "files": {
+      "src/app.ts": [
+        "import { calculateJwkThumbprintUri, type JWK } from 'jose';",
+        "",
+        "export async function keyUri(jwk: JWK) {",
+        "  return calculateJwkThumbprintUri(jwk, 'SHA-256' as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-008",
+    "blocks": false,
+    "name": "supported digests and the default",
+    "files": {
+      "src/app.ts": [
+        "import { calculateJwkThumbprint, type JWK } from 'jose';",
+        "",
+        "export async function keyIds(jwk: JWK) {",
+        "  return Promise.all([",
+        "    calculateJwkThumbprint(jwk),",
+        "    calculateJwkThumbprint(jwk, undefined),",
+        "    calculateJwkThumbprint(jwk, null as any),",
+        "    calculateJwkThumbprint(jwk, 'sha512'),",
+        "  ]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-009",
+    "blocks": true,
+    "name": "URL as text",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "export const keySet = createRemoteJWKSet('https://as.example.com/jwks' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-009",
+    "blocks": true,
+    "name": "URL as template text",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "export function tenantKeys(tenant: string) {",
+        "  return createRemoteJWKSet(`https://${tenant}.example.com/jwks` as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-009",
+    "blocks": false,
+    "name": "URL instance",
+    "files": {
+      "src/app.ts": [
+        "import { createRemoteJWKSet } from 'jose';",
+        "",
+        "export function tenantKeys(tenant: string) {",
+        "  return createRemoteJWKSet(new URL(`https://${tenant}.example.com/jwks`));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-010",
+    "blocks": true,
+    "name": "RSA key without alg",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function publicKey(n: string) {",
+        "  return importJWK({ kty: 'RSA', n, e: 'AQAB' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-010",
+    "blocks": true,
+    "name": "EC key with options but no alg",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function publicKey(x: string, y: string) {",
+        "  return importJWK({ kty: 'EC', crv: 'P-256', x, y }, undefined, { extractable: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-010",
+    "blocks": false,
+    "name": "alg in the key, alg as argument, oct key",
+    "files": {
+      "src/app.ts": [
+        "import { importJWK } from 'jose';",
+        "",
+        "export async function keys(x: string, y: string, k: string) {",
+        "  return Promise.all([",
+        "    importJWK({ kty: 'EC', crv: 'P-256', x, y, alg: 'ES256' }),",
+        "    importJWK({ kty: 'EC', crv: 'P-256', x, y }, 'ES256'),",
+        "    importJWK({ kty: 'oct', k }),",
+        "  ]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-011",
+    "blocks": true,
+    "name": "claims as text",
+    "files": {
+      "src/app.ts": [
+        "import { SignJWT } from 'jose';",
+        "",
+        "export async function issue(key: Uint8Array) {",
+        "  return new SignJWT('user-1' as any).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-011",
+    "blocks": true,
+    "name": "null claims",
+    "files": {
+      "src/app.ts": [
+        "import { EncryptJWT } from 'jose';",
+        "",
+        "export async function issue(key: Uint8Array) {",
+        "  return new EncryptJWT(null as any).setProtectedHeader({ alg: 'dir', enc: 'A256GCM' }).encrypt(key);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JOSE-011",
+    "blocks": false,
+    "name": "claims object, no claims, undefined",
+    "files": {
+      "src/app.ts": [
+        "import { SignJWT } from 'jose';",
+        "",
+        "export async function issue(key: Uint8Array, claims: object) {",
+        "  await new SignJWT().setSubject('user-1').setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "  await new SignJWT(undefined).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "  return new SignJWT({ ...claims }).setProtectedHeader({ alg: 'HS256' }).sign(key);",
+        "}"
+      ]
+    }
+  }
+]

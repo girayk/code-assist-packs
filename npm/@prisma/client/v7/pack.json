@@ -36,21 +36,32 @@
       "feature": "transactionInput",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$transaction"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$transaction"
+      ],
       "argumentContract": {
         "member": "$transaction",
         "argument": 0,
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "function" },
-            { "kind": "array" }
+            {
+              "kind": "function"
+            },
+            {
+              "kind": "array"
+            },
+            {
+              "kind": "plainObject",
+              "nonEmpty": true
+            }
           ]
         },
         "rule": {
           "id": "PRISMA-001",
-          "advisory": true,
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L927-L951",
           "requirement": "$transaction() requires an array of promises or an interactive transaction callback.",
           "fix": "Pass an array such as prisma.$transaction([a, b]) or a callback such as prisma.$transaction((tx) => tx.user.create({ ... }))."
@@ -61,15 +72,20 @@
       "feature": "queryRawArgument",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$queryRaw"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$queryRaw"
+      ],
       "argumentContract": {
         "member": "$queryRaw",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PRISMA-002",
-          "advisory": true,
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735",
           "requirement": "$queryRaw is a tag function and requires the SQL template.",
           "fix": "Use prisma.$queryRaw`SELECT ...` or prisma.$queryRaw(Prisma.sql`SELECT ...`)."
@@ -80,15 +96,20 @@
       "feature": "executeRawArgument",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$executeRaw"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$executeRaw"
+      ],
       "argumentContract": {
         "member": "$executeRaw",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PRISMA-003",
-          "advisory": true,
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
           "requirement": "$executeRaw is a tag function and requires the SQL template.",
           "fix": "Use prisma.$executeRaw`UPDATE ...` or prisma.$executeRaw(Prisma.sql`UPDATE ...`)."
@@ -99,12 +120,18 @@
       "feature": "queryRawUnsafeArgument",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$queryRawUnsafe"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$queryRawUnsafe"
+      ],
       "argumentContract": {
         "member": "$queryRawUnsafe",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PRISMA-004",
           "advisory": true,
@@ -118,12 +145,18 @@
       "feature": "executeRawUnsafeArgument",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$executeRawUnsafe"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$executeRawUnsafe"
+      ],
       "argumentContract": {
         "member": "$executeRawUnsafe",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PRISMA-005",
           "advisory": true,
@@ -137,15 +170,20 @@
       "feature": "queryRawString",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$queryRaw"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$queryRaw"
+      ],
       "argumentContract": {
         "member": "$queryRaw",
         "argument": 0,
-        "test": { "kind": "notString" },
+        "test": {
+          "kind": "notString"
+        },
         "rule": {
           "id": "PRISMA-007",
-          "advisory": true,
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L719-L735",
           "requirement": "$queryRaw is a tag function: it accepts a template array or Prisma.sql, not a plain string.",
           "fix": "Use prisma.$queryRaw`SELECT ...` or prisma.$queryRaw(Prisma.sql`SELECT ...`)."
@@ -156,15 +194,20 @@
       "feature": "executeRawString",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$executeRaw"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$executeRaw"
+      ],
       "argumentContract": {
         "member": "$executeRaw",
         "argument": 0,
-        "test": { "kind": "notString" },
+        "test": {
+          "kind": "notString"
+        },
         "rule": {
           "id": "PRISMA-008",
-          "advisory": true,
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L620-L643",
           "requirement": "$executeRaw is a tag function: it accepts a template array or Prisma.sql, not a plain string.",
           "fix": "Use prisma.$executeRaw`UPDATE ...` or prisma.$executeRaw(Prisma.sql`UPDATE ...`)."
@@ -175,12 +218,18 @@
       "feature": "queryRawUnsafeInterpolation",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$queryRawUnsafe"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$queryRawUnsafe"
+      ],
       "argumentContract": {
         "member": "$queryRawUnsafe",
         "argument": 0,
-        "test": { "kind": "noInterpolatedString" },
+        "test": {
+          "kind": "noInterpolatedString"
+        },
         "rule": {
           "id": "PRISMA-009",
           "advisory": true,
@@ -194,12 +243,18 @@
       "feature": "executeRawUnsafeInterpolation",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$executeRawUnsafe"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$executeRawUnsafe"
+      ],
       "argumentContract": {
         "member": "$executeRawUnsafe",
         "argument": 0,
-        "test": { "kind": "noInterpolatedString" },
+        "test": {
+          "kind": "noInterpolatedString"
+        },
         "rule": {
           "id": "PRISMA-010",
           "advisory": true,
@@ -213,10 +268,18 @@
       "feature": "constructorAdapterOrAccelerate",
       "kind": "new",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
+      "names": [
+        "PrismaClient"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "exactlyOneTruthy", "fields": ["adapter", "accelerateUrl"] },
+        "test": {
+          "kind": "exactlyOneTruthy",
+          "fields": [
+            "adapter",
+            "accelerateUrl"
+          ]
+        },
         "rule": {
           "id": "PRISMA-011",
           "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L239-L266",
@@ -230,15 +293,19 @@
       "feature": "constructorRemovedOptions",
       "kind": "new",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
+      "names": [
+        "PrismaClient"
+      ],
       "checks": [
         {
           "argument": 0,
-          "fields": ["datasourceUrl", "datasources"],
+          "fields": [
+            "datasourceUrl",
+            "datasources"
+          ],
           "expect": "absent",
           "rule": {
             "id": "PRISMA-012",
-            "advisory": true,
             "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L268-L280",
             "requirement": "datasourceUrl and datasources were removed in v7; any unknown constructor property throws.",
             "fix": "Remove datasourceUrl/datasources and pass a driver adapter or accelerateUrl instead."
@@ -250,11 +317,14 @@
       "feature": "removedUseMiddleware",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$use"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$use"
+      ],
       "prohibit": {
         "id": "PRISMA-013",
-        "advisory": true,
         "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/types/exported/itxClientDenyList.ts#L1",
         "requirement": "$use middleware was removed in v7; calling it is a TypeError.",
         "fix": "Migrate middleware to Prisma Client extensions ($extends)."
@@ -264,17 +334,23 @@
       "feature": "rawMethodAwait",
       "kind": "instance",
       "from": "@prisma/client",
-      "names": ["PrismaClient"],
-      "members": ["$queryRaw", "$executeRaw", "$queryRawUnsafe", "$executeRawUnsafe"],
+      "names": [
+        "PrismaClient"
+      ],
+      "members": [
+        "$queryRaw",
+        "$executeRaw",
+        "$queryRawUnsafe",
+        "$executeRawUnsafe"
+      ],
       "requireAwait": {
         "id": "PRISMA-014",
         "advisory": true,
         "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/core/request/createPrismaPromise.ts#L24-L74",
         "requirement": "Raw query methods return lazy PrismaPromises: a bare statement never sends the query.",
-        "fix": "Await, return or assign the result, for example await prisma.$executeRawUnsafe('UPDATE ...')."
+        "fix": "Await or return the result, for example await prisma.$executeRawUnsafe('UPDATE ...'). Assigning it does not send the query."
       }
-    }
-,
+    },
     {
       "feature": "constructorUnknownOptions",
       "kind": "new",
@@ -376,10 +452,9 @@
           "allowMissing": true,
           "rule": {
             "id": "PRISMA-018",
-            "advisory": true,
             "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L39-L55",
             "requirement": "When provided, accelerateUrl must be a non-empty string; non-string values and blank strings throw an Invalid value error for accelerateUrl.",
-            "fix": "Pass the Accelerate connection string, for example new PrismaClient({ accelerateUrl: process.env.DATABASE_URL })."
+            "fix": "Pass a non-empty Accelerate connection string, for example new PrismaClient({ accelerateUrl: 'prisma://...' }), read from a checked environment variable."
           }
         }
       ]
@@ -397,13 +472,16 @@
           "fields": [
             "omit"
           ],
-          "expect": "plainObject",
+          "expect": "anyOf",
           "allowMissing": true,
+          "anyOf": [
+            "plainObject",
+            "array"
+          ],
           "rule": {
             "id": "PRISMA-019",
-            "advisory": true,
             "source": "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/utils/validatePrismaClientOptions.ts#L143-L150",
-            "requirement": "The omit option must be a plain object: non-object values throw that the omit option is expected to be an object, and null throws that the omit option cannot be null.",
+            "requirement": "The omit option must be an object: a string, number, boolean or function throws that the omit option is expected to be an object, and null throws that the omit option cannot be null.",
             "fix": "Pass an object keyed by model, for example new PrismaClient({ adapter, omit: { user: { password: true } } }), or omit the option."
           }
         }
@@ -413,14 +491,19 @@
   "rawSql": [
     {
       "from": "@prisma/client",
-      "receivers": ["PrismaClient"],
+      "receivers": [
+        "PrismaClient"
+      ],
       "methods": [
         "$queryRaw",
         "$queryRawUnsafe",
         "$executeRaw",
         "$executeRawUnsafe"
       ],
-      "templates": ["$queryRaw", "$executeRaw"]
+      "templates": [
+        "$queryRaw",
+        "$executeRaw"
+      ]
     }
   ],
   "manifest": {
@@ -442,7 +525,7 @@
       }
     ]
   },
-  "bestPractices":   [
+  "bestPractices": [
     {
       "id": "PRISMA-BP-001",
       "topic": "core",
@@ -450,7 +533,7 @@
       "title": "Construct PrismaClient with a driver adapter from one shared module",
       "appliesTo": "Prisma ORM 7, Node.js 20.19+",
       "when": "Creating the PrismaClient that application code uses",
-      "guidance": "Prisma ORM 7 ships no bundled Rust query engine, so the PrismaClient constructor requires exactly one of the adapter or accelerateUrl options: passing neither, passing both, or passing any unknown property throws a PrismaClientConstructorValidationError (the adapter and accelerateUrl options are mutually exclusive; there is a driver adapter requirement; and unknown properties are reported as Unknown property ... provided to PrismaClient constructor). Instantiate the adapter once with the driver's own options (for PostgreSQL: new PrismaPg({ connectionString: process.env.DATABASE_URL })) and export a single PrismaClient from one module that the rest of the app imports. The prisma-client generator writes the client to your configured output directory, so import PrismaClient from that generated path rather than from @prisma/client, and make sure adapter.provider matches the datasource provider in schema.prisma (a mismatch throws PrismaClientInitializationError at construction).",
+      "guidance": "Prisma ORM 7 ships no bundled Rust query engine, so the PrismaClient constructor requires exactly one of the adapter or accelerateUrl options: a call without an argument throws PrismaClientInitializationError, and passing neither, both or any unknown property throws PrismaClientConstructorValidationError (the adapter and accelerateUrl options are mutually exclusive; there is a driver adapter requirement; and unknown properties are reported as Unknown property ... provided to PrismaClient constructor). Instantiate the adapter once with the driver's own options (for PostgreSQL: new PrismaPg({ connectionString: process.env.DATABASE_URL })) and export a single PrismaClient from one module that the rest of the app imports. The prisma-client generator writes the client to your configured output directory, so import PrismaClient from that generated path rather than from @prisma/client, and make sure adapter.provider matches the datasource provider in schema.prisma (a mismatch throws PrismaClientInitializationError at construction).",
       "avoid": "new PrismaClient() with no adapter, or new PrismaClient({ datasources: {...} }) / datasourceUrl (both removed in v7 and rejected as unknown properties)",
       "prefer": "One module exporting const prisma = new PrismaClient({ adapter }), imported everywhere instead of constructing clients",
       "checklist": [
@@ -474,7 +557,7 @@
       "title": "Load environment variables explicitly, because the v7 client never reads .env",
       "appliesTo": "prisma.config.ts, app entrypoints, seeds, tests",
       "when": "Any process that builds a driver adapter from process.env or runs the Prisma CLI",
-      "guidance": "In Prisma ORM 7 environment variables are not loaded by default. The Prisma CLI reads them only through the config file, whose first line is import \"dotenv/config\" (prisma init writes prisma7.config.ts in Prisma ORM 7.10 and later, prisma.config.ts before that). Your application must load .env itself before the driver adapter reads DATABASE_URL, otherwise the adapter receives undefined and the connection fails. Inside the config file use the type-safe env() helper from prisma/config. Bun loads .env automatically, so skip dotenv there. Duplicate variables across .env locations are an error, and dotenv never replaces a variable that is already set, which is useful for overriding DATABASE_URL for a single test command.",
+      "guidance": "In Prisma ORM 7 environment variables are not loaded by default. The Prisma CLI reads them only through the config file, whose first line is import \"dotenv/config\" (prisma init writes prisma7.config.ts in Prisma ORM 7.10 and later, prisma.config.ts before that). Your application must load .env itself before the driver adapter reads DATABASE_URL, otherwise the adapter receives undefined and the connection fails. Inside the config file use the type-safe env() helper from prisma/config. Bun loads .env automatically, so skip dotenv there. env() throws when the variable is not set, also for prisma generate, so set it in CI or use process.env.DATABASE_URL there. dotenv never replaces a variable that is already set, which is useful for overriding DATABASE_URL for a single test command.",
       "avoid": "Assuming DATABASE_URL from .env is defined at runtime, or importing the adapter module before dotenv has run",
       "prefer": "import \"dotenv/config\" as the first statement of the entry file, the seed script and prisma.config.ts",
       "checklist": [
@@ -507,7 +590,7 @@
         "Import PrismaClient and model types from the generated path",
         "Regenerate whenever schema.prisma, previewFeatures or typed SQL files change"
       ],
-      "example": "generator client {\n  provider = \"prisma-client\"\n  output   = \"./generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}",
+      "example": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\" // relative to this schema file\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}",
       "exampleLang": "prisma",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7",
       "sources": [
@@ -521,7 +604,7 @@
       "severity": "must",
       "title": "Apply migrations in production only with prisma migrate deploy",
       "when": "Deploying schema changes to staging, testing or production",
-      "guidance": "prisma migrate dev is a development command: it can prompt to reset the database and, in v7, no longer delegates seeding or generation. Production and shared environments must replay the committed prisma/migrations folder with npx prisma migrate deploy, which is non-interactive, takes an advisory lock to prevent concurrent runs and never resets data. prisma db push writes the schema without recording a migration, so a database created that way silently stays empty when you later switch to migrate deploy (it prints \"All migrations have been successfully applied\" and migrate status still reports \"Database schema is up to date!\"). Platforms that prune devDependencies during build, such as Vercel, need the prisma package moved to dependencies for the release step to find the CLI. A failed migration surfaces as P3018 and blocks further migrations until it is resolved.",
+      "guidance": "prisma migrate dev is a development command: it can prompt to reset the database and, in v7, no longer delegates seeding or generation. Production and shared environments must replay the committed prisma/migrations folder with npx prisma migrate deploy, which is non-interactive, takes an advisory lock to prevent concurrent runs and never resets the database. prisma db push writes the schema without recording a migration, so migrate deploy fails with P3005 on a database that was created that way, and a new environment misses every table that never had a migration. Platforms that prune devDependencies during build, such as Vercel, need the prisma package moved to dependencies for the release step to find the CLI. A failed migration surfaces as P3018 and blocks further migrations until it is resolved.",
       "avoid": "prisma db push or prisma migrate dev against production or any shared database",
       "prefer": "npx prisma migrate deploy in the CI/CD release step with prisma/migrations committed to version control",
       "checklist": [
@@ -535,7 +618,8 @@
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/deployment/deploy-database-changes-with-prisma-migrate",
       "sources": [
         "https://www.prisma.io/docs/orm/v7/more/best-practices",
-        "https://www.prisma.io/docs/orm/v7/reference/error-reference"
+        "https://www.prisma.io/docs/orm/v7/reference/error-reference",
+        "https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/baselining"
       ]
     },
     {
@@ -544,7 +628,7 @@
       "severity": "must",
       "title": "Never build SQL from user input",
       "when": "Writing raw SQL with $queryRaw/$executeRaw or the *Unsafe variants",
-      "guidance": "The Prisma query API parameterizes values, and the tagged-template raw methods ($queryRaw, $executeRaw) do the same: Prisma escapes every interpolated value and the legacy query builder path sends a prepared statement. Both accept only a template strings array or Prisma.sql — a plain string throws \"$queryRaw is a tag function\" / \"$executeRaw is a tag function\". The unsafe variants accept an arbitrary string, so template interpolation or + concatenation of request data sends it verbatim and a single quote in the input changes the statement. When you need those variants, keep the SQL a static literal and bind values as $1 (PostgreSQL) or ? (MySQL) parameters. Identifiers such as table and column names cannot be bound at all — pick them from a fixed whitelist.",
+      "guidance": "The Prisma query API parameterizes values, and the tagged-template raw methods ($queryRaw, $executeRaw) do the same: Prisma sends every interpolated value as a bound parameter. Both accept only a template strings array or Prisma.sql — a plain string throws \"$queryRaw is a tag function\" / \"$executeRaw is a tag function\". The unsafe variants accept an arbitrary string, so template interpolation or + concatenation of request data sends it verbatim and a single quote in the input changes the statement. When you need those variants, keep the SQL a static literal and bind values as $1 (PostgreSQL) or ? (MySQL) parameters. Identifiers such as table and column names cannot be bound at all — pick them from a fixed whitelist.",
       "avoid": "String interpolation or concatenation of request data inside $queryRawUnsafe/$executeRawUnsafe",
       "prefer": "prisma.$queryRaw with ${value} placeholders, or $queryRawUnsafe(\"... WHERE id = $1\", id) with static SQL",
       "checklist": [
@@ -553,7 +637,7 @@
         "Whitelist any dynamic identifier instead of interpolating it",
         "Validate request input (for example with zod) before it reaches any query"
       ],
-      "example": "// safe: tagged template (Prisma escapes the value)\nconst users = await prisma.$queryRaw`SELECT * FROM \"User\" WHERE email = ${email}`;\n\n// safe: static SQL plus a bound parameter\nconst rows = await prisma.$queryRawUnsafe('SELECT * FROM \"User\" WHERE email = $1', email);\n\n// unsafe: never do this — the value is spliced into the statement text\nconst bad = `SELECT * FROM \"User\" WHERE email = '${email}'`;\nawait prisma.$queryRawUnsafe(bad);",
+      "example": "// safe: tagged template (Prisma escapes the value)\nconst users = await prisma.$queryRaw`SELECT * FROM \"User\" WHERE email = ${email}`;\n\n// safe: static SQL plus a bound parameter\nconst rows = await prisma.$queryRawUnsafe('SELECT * FROM \"User\" WHERE email = $1', email);\n\n// unsafe: never do this — the value is spliced into the statement text\n// const bad = `SELECT * FROM \"User\" WHERE email = '${email}'`;\n// await prisma.$queryRawUnsafe(bad);",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries",
       "sources": [
@@ -588,38 +672,39 @@
       "severity": "should",
       "title": "Declare both sides of every relation and its referential action",
       "when": "Modelling any one-to-many, one-to-one or many-to-many relation",
-      "guidance": "Always define both relation fields so the schema stays readable and the generated client exposes both navigation directions. On relational databases the annotated side owns the foreign key: author User @relation(fields: [authorId], references: [id]) with a matching authorId scalar, which should be indexed. When two models are related more than once (for example a blog post with an author and an editor), disambiguate with the name argument of @relation on both sides. Choose onDelete and onUpdate explicitly when the database default is not what you want: the attribute accepts referential actions such as Cascade and NoAction. relationMode in the datasource block selects whether referential integrity is enforced by foreign keys (\"foreignKeys\", the default) or emulated by Prisma (\"prisma\").",
+      "guidance": "Always define both relation fields so the schema stays readable and the generated client exposes both navigation directions. On relational databases the annotated side owns the foreign key: author User @relation(fields: [authorId], references: [id]) with a matching authorId scalar, which should be indexed. When two models are related more than once (for example a blog post with an author and an editor), disambiguate with the name argument of @relation on both sides. Choose onDelete and onUpdate explicitly when the Prisma default is not what you want (onDelete is Restrict for a required and SetNull for an optional relation, onUpdate is Cascade): the attribute accepts referential actions such as Cascade and NoAction. relationMode in the datasource block selects whether referential integrity is enforced by foreign keys (\"foreignKeys\", the default) or emulated by Prisma (\"prisma\").",
       "avoid": "A single-sided relation field, or two relation fields between the same models without a relation name",
       "prefer": "Both sides declared, an explicit fields/references pair on the FK side, and onDelete set deliberately",
       "checklist": [
         "Declare the relation field on both models",
         "Add fields: [...], references: [...] and the scalar FK field on the owning side",
         "Name the relation when more than one relation connects the same pair of models",
-        "Set onDelete/onUpdate explicitly on relations whose database default is unacceptable"
+        "Set onDelete/onUpdate explicitly on relations whose Prisma default is unacceptable"
       ],
       "example": "model User {\n  id      Int    @id @default(autoincrement())\n  written Post[] @relation(\"Written\")\n  edited  Post[] @relation(\"Edited\")\n}\n\nmodel Post {\n  id         Int  @id @default(autoincrement())\n  authorId   Int\n  editorId   Int?\n  author     User @relation(\"Written\", fields: [authorId], references: [id], onDelete: Cascade)\n  editor     User? @relation(\"Edited\", fields: [editorId], references: [id], onDelete: SetNull)\n\n  @@index([authorId])\n  @@index([editorId])\n}",
       "exampleLang": "prisma",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/relations",
       "sources": [
-        "https://www.prisma.io/docs/orm/v7/reference/prisma-schema-reference"
+        "https://www.prisma.io/docs/orm/v7/reference/prisma-schema-reference",
+        "https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/relations/referential-actions"
       ]
     },
     {
       "id": "PRISMA-BP-008",
       "topic": "schema-modeling",
-      "severity": "must",
-      "title": "Index every column used in where, orderBy or relations",
+      "severity": "should",
+      "title": "Index the columns that your queries filter, sort and join on",
       "when": "Adding a field that filters, sorts or joins, or adopting a database without enforced foreign keys",
-      "guidance": "Without an index the database scans every row to find matches in where clause and orderBy usage, which degrades as tables grow. Declare @@index([postId]), @@index([status]) or a composite @@index([authorId, createdAt]) on the fields your hot queries actually filter and sort by. For databases that do not enforce foreign keys, or with relationMode = \"prisma\" in the datasource block, Prisma emulates relations in the client and you must add an index on every relation scalar field manually, otherwise relation filters and includes turn into full table scans. Indexes cost write throughput and disk space, so index the query shapes you have rather than every column.",
+      "guidance": "Without an index the database scans every row to find matches in where clause and orderBy usage, which degrades as tables grow. Declare @@index([postId]), @@index([status]) or a composite @@index([authorId, createdAt]) on the fields your hot queries actually filter and sort by. PostgreSQL does not index a foreign key column by itself, and Prisma adds no index for it. For databases that do not enforce foreign keys, or with relationMode = \"prisma\" in the datasource block, Prisma emulates relations in the client and you must add an index on every relation scalar field manually, otherwise relation filters and includes turn into full table scans. Indexes cost write throughput and disk space, so index the query shapes you have rather than every column.",
       "avoid": "Shipping a schema whose where/orderBy columns and relation scalar fields have no @@index",
       "prefer": "Composite @@index on the leading filter columns plus @@index on each relation scalar field",
       "checklist": [
         "List the where and orderBy fields of your hot queries and add @@index for each leading combination",
-        "Add @@index([fkId]) for every relation scalar field when FKs are not enforced or relationMode is \"prisma\"",
+        "Add @@index([fkId]) for every relation scalar field that your database does not index itself (PostgreSQL does not)",
         "Prefer a composite index over several single-column indexes for multi-column filters",
         "Confirm plans with EXPLAIN before and after adding an index"
       ],
-      "example": "model Comment {\n  id     Int    @id @default(autoincrement())\n  postId Int\n  status String\n  post   Post   @relation(fields: [postId], references: [id])\n\n  @@index([postId])\n  @@index([status])\n}",
+      "example": "model Comment {\n  id     Int    @id @default(autoincrement())\n  postId Int\n  status String\n  post   Post   @relation(fields: [postId], references: [id])\n\n  @@index([postId])\n  @@index([status])\n}\n\nmodel Post {\n  id       Int       @id @default(autoincrement())\n  comments Comment[]\n}",
       "exampleLang": "prisma",
       "source": "https://www.prisma.io/docs/orm/v7/more/best-practices",
       "sources": [
@@ -654,11 +739,11 @@
       "severity": "info",
       "title": "Tune index access method, operator class and constraint names explicitly",
       "when": "Indexing JSONB, geospatial, text-prefix or non-BTree access patterns",
-      "guidance": "The @@index attribute accepts extra arguments beyond the field list. type: selects a PostgreSQL access method other than the default BTree — Hash, Gist, Gin, SpGist or Brin — and Hash serves only = and <> lookups, so range predicates stay slow on it. ops: picks the operator class for a Gin or Gist index (for example JsonbPathOps on a JSONB column). length: bounds the indexed prefix of a String column and sort: Desc fixes the stored sort direction (both mainly MySQL). map: sets the physical index or constraint name so the migration does not rename it. CockroachDB supports only Gin and BTree and does not accept ops:.",
+      "guidance": "The @@index attribute accepts extra arguments beyond the field list. type: selects a PostgreSQL access method other than the default BTree — Hash, Gist, Gin, SpGist or Brin — and Hash serves only = lookups, so <> and range predicates do not use it. ops: picks the operator class for a Gin or Gist index (for example JsonbPathOps on a JSONB column). length: bounds the indexed prefix of a String column (MySQL only) and sort: Desc fixes the stored sort direction. map: sets the physical index or constraint name so the migration does not rename it. CockroachDB supports only Gin and BTree and accepts only the operator classes that it supports (ArrayOps, JsonbOps).",
       "avoid": "A default BTree index on a JSONB or full-text style column, or letting index names drift between migrations",
       "prefer": "type: Gin with ops: JsonbPathOps for JSONB containment queries, and map: for stable names",
       "checklist": [
-        "Choose the access method from the query predicate (=/<>, containment, geo, ranges)",
+        "Choose the access method from the query predicate (=, containment, geo, ranges)",
         "Add ops: for Gin/Gist indexes on JSONB, arrays or inet columns",
         "Set sort: Desc or length: where the database supports index modifiers",
         "Pin index names with map: when other tooling references them"
@@ -673,7 +758,7 @@
       "severity": "info",
       "title": "Split large schemas into multiple .prisma files",
       "when": "A schema.prisma has grown past a few hundred lines or several teams edit it",
-      "guidance": "Multi-file Prisma schemas (available since v6.7.0) keep one main schema.prisma with the generator and datasource blocks and put models in sibling files such as prisma/user.prisma, prisma/product.prisma and prisma/order.prisma, optionally grouped under a subdirectory like prisma/models/. The schema.prisma that contains the generator block must live at the same level as the migrations directory, otherwise the CLI cannot find the migration history. Splitting reduces merge conflicts and keeps ownership boundaries visible; run prisma validate or prisma format after moving blocks.",
+      "guidance": "Multi-file Prisma schemas (available since v6.7.0) keep one main schema.prisma with the generator and datasource blocks and put models in sibling files such as prisma/user.prisma, prisma/product.prisma and prisma/order.prisma, optionally grouped under a subdirectory like prisma/models/. Set schema to the folder (schema: \"prisma\") in the Prisma config: with schema: \"prisma/schema.prisma\" the CLI ignores the other files without an error. The schema.prisma that contains the generator block must live at the same level as the migrations directory, otherwise the CLI cannot find the migration history. Splitting reduces merge conflicts and keeps ownership boundaries visible; run prisma validate or prisma format after moving blocks.",
       "avoid": "A single monolithic schema.prisma edited by several people at once",
       "prefer": "schema.prisma for generator/datasource plus one file per domain or aggregate",
       "checklist": [
@@ -682,9 +767,12 @@
         "Point the Prisma config or CLI at the folder that contains the schema files",
         "Run prisma validate after each move"
       ],
-      "example": "prisma/\n  schema.prisma      # generator + datasource\n  migrations/        # migration history, same level as schema.prisma\n  user.prisma        # User, Session\n  product.prisma     # Product, Price\n  order.prisma       # Order, OrderItem",
+      "example": "prisma.config.ts     # schema: \"prisma\" (the folder, not the file)\nprisma/\n  schema.prisma      # generator + datasource\n  migrations/        # migration history, same level as schema.prisma\n  user.prisma        # User, Session\n  product.prisma     # Product, Price\n  order.prisma       # Order, OrderItem",
       "exampleLang": "txt",
-      "source": "https://www.prisma.io/docs/orm/v7/more/best-practices"
+      "source": "https://www.prisma.io/docs/orm/v7/more/best-practices",
+      "sources": [
+        "https://www.prisma.io/docs/orm/v7/prisma-schema/overview/location"
+      ]
     },
     {
       "id": "PRISMA-BP-012",
@@ -692,7 +780,7 @@
       "severity": "info",
       "title": "Assign models to database schemas with @@schema and the schemas datasource field",
       "when": "A PostgreSQL or SQL Server database keeps tables in several named schemas",
-      "guidance": "Multi-schema support is driven by two declarations: list the schemas in the datasource block with schemas = [\"base\", \"shop\"], and tag each model and enum with @@schema(\"base\") or @@schema(\"shop\"). The datasource also needs the multiSchema capability for the provider. Once every model and enum carries @@schema, migrate dev generates cross-schema migrations, and Prisma Client still exposes models by name. The datasource block no longer accepts url, directUrl or shadowDatabaseUrl in v7 — those move to prisma.config.ts and are separate from the schemas list.",
+      "guidance": "Multi-schema support is driven by two declarations: list the schemas in the datasource block with schemas = [\"base\", \"shop\"], and tag each model and enum with @@schema(\"base\") or @@schema(\"shop\"). No preview feature is needed; PostgreSQL, CockroachDB and SQL Server support it. Once every model and enum carries @@schema, migrate dev generates cross-schema migrations, and Prisma Client still exposes models by name. The datasource block no longer accepts url, directUrl or shadowDatabaseUrl in v7 — those move to prisma.config.ts and are separate from the schemas list.",
       "avoid": "Qualifying table names by hand in @@map instead of using @@schema, or omitting @@schema on one enum",
       "prefer": "schemas = [...] in the datasource plus @@schema on every model and enum",
       "checklist": [
@@ -723,7 +811,7 @@
         "Mark it applied with npx prisma migrate resolve --applied <migration_name>",
         "Verify every table is represented in a migration before the first deploy"
       ],
-      "example": "# 1. introspect the existing database into schema.prisma\nnpx prisma db pull\n\n# 2. create an initial migration folder and mark it as already applied\nnpx prisma migrate resolve --applied 0_init\n\n# 3. from now on, deploy only new migrations\nnpx prisma migrate deploy",
+      "example": "# 1. introspect the existing database into schema.prisma\nnpx prisma db pull\n\n# 2. write the baseline migration and compare it with production\nmkdir -p prisma/migrations/0_init\nnpx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script \\\n  > prisma/migrations/0_init/migration.sql\n\n# 3. mark it as already applied, only on databases that have these tables\nnpx prisma migrate resolve --applied 0_init\n\n# 4. from now on, deploy only new migrations\nnpx prisma migrate deploy",
       "exampleLang": "bash",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/baselining",
       "sources": [
@@ -734,7 +822,7 @@
     {
       "id": "PRISMA-BP-014",
       "topic": "migrations",
-      "severity": "must",
+      "severity": "should",
       "title": "Seed explicitly through migrations.seed and prisma db seed",
       "when": "Populating a development or test database with reference data",
       "guidance": "In Prisma ORM 7 automatic seeding during prisma migrate dev and prisma migrate reset has been removed; seeding happens only when you run npx prisma db seed. Declare the command in the migrations object of prisma.config.ts (seed: \"tsx prisma/seed.ts\") — the old prisma.seed key in package.json is gone and the --skip-seed flag was removed. The seed script needs the same adapter and dotenv bootstrap as the application, because it constructs its own PrismaClient. Custom arguments are passed after a -- delimiter, for example npx prisma db seed -- --environment development.",
@@ -760,16 +848,16 @@
       "severity": "should",
       "title": "Never edit or delete a migration that has already been applied",
       "when": "Fixing a migration, resolving drift, or squashing a long history",
-      "guidance": "Applied migrations are the contract between your migrations folder and the _prisma_migrations table. Editing or deleting one creates a migration history conflict that migrate dev resolves only by resetting the database — a reset that must never happen in production. Schema drift (manual changes or db push) is detected only in development, because drift detection needs the shadow database. When you must compress history, squash before the migrations reach production: generate one migration, add it as 000000000000_squashed_migrations so it sorts first, and mark the later ones applied with migrate resolve. Manual SQL added by hand (views, triggers) is not preserved by squashing, so re-add it afterwards.",
-      "avoid": "Editing an applied migration.sql, deleting a migration folder, or squashing after the history has shipped",
-      "prefer": "Add a new corrective migration; squash only unshipped migrations and re-add hand-written SQL",
+      "guidance": "Applied migrations are the contract between your migrations folder and the _prisma_migrations table. Editing or deleting one creates a migration history conflict that migrate dev resolves only by resetting the database — a reset that must never happen in production — while migrate deploy ignores an edited file and never runs the change. Schema drift (manual changes or db push) is detected only in development, because drift detection needs the shadow database. When you must compress history, replace the old folders with one migration, name it 000000000000_squashed_migrations so it sorts first, and mark it as applied with migrate resolve on every database that already has these changes. Manual SQL added by hand (views, triggers) is not preserved by squashing, so re-add it afterwards.",
+      "avoid": "Editing an applied migration.sql, or deleting a migration folder without a squashed migration that replaces it",
+      "prefer": "Add a new corrective migration; when you squash, run migrate resolve on existing databases and re-add hand-written SQL",
       "checklist": [
         "Treat applied migrations as immutable; fix forward with a new migration",
         "Use migrate resolve --applied for squash baselines named to sort first",
         "Re-add custom SQL (views, triggers) after squashing",
         "Never run migrate reset or migrate dev against a shared database"
       ],
-      "example": "# squash unshipped migrations into one file that sorts first\nmkdir -p prisma/migrations/000000000000_squashed_migrations\ntouch prisma/migrations/000000000000_squashed_migrations/migration.sql\nnpx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script \\\n  > prisma/migrations/000000000000_squashed_migrations/migration.sql",
+      "example": "# 1. delete the folders that you squash, then write one migration that sorts first\nmkdir -p prisma/migrations/000000000000_squashed_migrations\nnpx prisma migrate diff --from-empty --to-schema prisma/schema.prisma --script \\\n  > prisma/migrations/000000000000_squashed_migrations/migration.sql\n\n# 2. on every database that already has these changes\nnpx prisma migrate resolve --applied 000000000000_squashed_migrations",
       "exampleLang": "bash",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/squashing-migrations",
       "sources": [
@@ -779,19 +867,19 @@
     {
       "id": "PRISMA-BP-016",
       "topic": "migrations",
-      "severity": "should",
+      "severity": "must",
       "title": "Use expand-and-contract for destructive or renaming changes",
       "when": "Replacing a column, changing its type, or renaming a field in a deployed table",
-      "guidance": "A migration that drops or renames a column in one step breaks the running application version during a rolling deploy. Expand and contract splits the change into three deployable phases: 1) expand — add the new column or table as nullable and generate the migration; 2) migrate — backfill existing rows with a data migration script, then make the new column required once every row is populated; 3) contract — remove the old column in a later migration, after no deployed code reads it. Each phase is its own commit, its own migration and its own migrate deploy, so the database is always compatible with the version currently serving traffic.",
+      "guidance": "Renaming a field in schema.prisma without @map produces DROP COLUMN plus ADD COLUMN, which deletes the data. A migration that drops or renames a column in one step also breaks the running application version during a rolling deploy. Expand and contract splits the change into three deployable phases: 1) expand — add the new column or table as nullable and generate the migration; 2) migrate — deploy code that writes both columns, copy the old values with a data migration script, then make the new column required once every row is populated; 3) contract — remove the old column in a later migration, after no deployed code reads it. Each phase is its own commit, its own migration and its own migrate deploy, so the database is always compatible with the version currently serving traffic.",
       "avoid": "A single migration that renames or drops a column while the previous app version is still live",
       "prefer": "Add nullable column, backfill, tighten constraints, then drop the old column in a later deploy",
       "checklist": [
         "Phase 1: add the new column as optional and deploy the migration",
-        "Phase 2: backfill rows with a script and only then make the column required",
-        "Deploy code that writes and reads the new column while the old one still exists",
+        "Phase 2: copy the old values with a script and only then make the column required",
+        "Deploy code that writes both columns before the backfill",
         "Phase 3: drop the old column in a later migration after traffic no longer uses it"
       ],
-      "example": "-- phase 1 (expand): additive only\nALTER TABLE \"User\" ADD COLUMN \"status_new\" TEXT;\n\n-- phase 2 (backfill), then tighten\nUPDATE \"User\" SET \"status_new\" = 'ACTIVE' WHERE \"status_new\" IS NULL;\nALTER TABLE \"User\" ALTER COLUMN \"status_new\" SET NOT NULL;\n\n-- phase 3 (contract), a later deploy\nALTER TABLE \"User\" DROP COLUMN \"status\";",
+      "example": "-- phase 1 (expand): additive only, then deploy code that writes both columns\nALTER TABLE \"User\" ADD COLUMN \"status_new\" TEXT;\n\n-- phase 2 (backfill): copy the old value, then tighten\nUPDATE \"User\" SET \"status_new\" = \"status\" WHERE \"status_new\" IS NULL;\nALTER TABLE \"User\" ALTER COLUMN \"status_new\" SET NOT NULL;\n\n-- phase 3 (contract), a later deploy: no running version reads \"status\"\nALTER TABLE \"User\" DROP COLUMN \"status\";",
       "exampleLang": "sql",
       "source": "https://www.prisma.io/docs/guides/v7/database/data-migration"
     },
@@ -801,7 +889,7 @@
       "severity": "info",
       "title": "Configure a shadow database in prisma.config.ts when the CLI cannot create one",
       "when": "Migrating against a database where Prisma may not create a temporary shadow database, or on Azure SQL",
-      "guidance": "Prisma Migrate uses a shadow database in development to detect drift and to verify generated migrations. Where that temporary database cannot be created (for example Azure SQL, which fails with P3020) you must point the CLI at one. In v7 the shadowDatabaseUrl has moved out of the datasource block: set it under datasource in prisma.config.ts. Keep the order of operations — set SHADOW_DATABASE_URL first, because the CLI refuses to load a config file that reads an environment variable that is not set. A local shadow database is available from npx prisma dev --detach --name shadow, and a provider mismatch with migration_lock.toml surfaces as P3019.",
+      "guidance": "Prisma Migrate uses a shadow database in development to detect drift and to verify generated migrations. Where that temporary database cannot be created (for example Azure SQL, which fails with P3020) you must point the CLI at one. In v7 the shadowDatabaseUrl has moved out of the datasource block: set it under datasource in prisma.config.ts. Keep the order of operations — set SHADOW_DATABASE_URL first, because the CLI refuses to load a config file that reads an environment variable that is not set. Never point it at a database with data: Prisma Migrate resets the shadow database. A local shadow database is available from npx prisma dev --detach --name shadow, and a provider mismatch with migration_lock.toml surfaces as P3019.",
       "avoid": "Putting shadowDatabaseUrl in schema.prisma (rejected in v7) or reading an unset env var in prisma.config.ts",
       "prefer": "shadowDatabaseUrl: env(\"SHADOW_DATABASE_URL\") under datasource in prisma.config.ts",
       "checklist": [
@@ -812,7 +900,7 @@
       ],
       "example": "// prisma.config.ts\nimport \"dotenv/config\";\nimport { defineConfig, env } from \"prisma/config\";\n\nexport default defineConfig({\n  schema: \"prisma/schema.prisma\",\n  migrations: { path: \"prisma/migrations\" },\n  datasource: {\n    url: env(\"DATABASE_URL\"),\n    shadowDatabaseUrl: env(\"SHADOW_DATABASE_URL\"),\n  },\n});",
       "exampleLang": "ts",
-      "source": "https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/baselining",
+      "source": "https://www.prisma.io/docs/orm/v7/prisma-migrate/understanding-prisma-migrate/shadow-database",
       "sources": [
         "https://www.prisma.io/docs/orm/v7/reference/prisma-config-reference"
       ]
@@ -843,24 +931,25 @@
     {
       "id": "PRISMA-BP-019",
       "topic": "connections-and-serverless",
-      "severity": "must",
+      "severity": "should",
       "title": "Do not $disconnect() between requests or at the end of every serverless invocation",
       "when": "Running in a long-running server or a FaaS runtime that reuses warm containers",
-      "guidance": "Prisma Client opens connections lazily through the adapter's pool and reuses them. Calling $disconnect() after each query throws the pool away and forces a fresh connection on the next call, which adds latency and multiplies connection churn under load; in serverless the container is likely to be reused, so disconnecting at the end of every invocation defeats warm-start reuse. Reserve $disconnect() for process shutdown paths (a CLI script, a test teardown, a SIGTERM handler). $connect() and $disconnect() both return promises, so await them, and note that $on/$connect/$disconnect are client methods that are not guaranteed to exist on an extended client.",
+      "guidance": "Prisma Client opens connections lazily through the adapter's pool and reuses them. Calling $disconnect() after each query throws the pool away and forces a fresh connection on the next call, which adds latency and multiplies connection churn under load; in serverless the container is likely to be reused, so disconnecting at the end of every invocation defeats warm-start reuse. Reserve $disconnect() for process shutdown paths (a CLI script, a test teardown, a SIGTERM handler). $connect() and $disconnect() both return promises, so await them, and note that $on does not exist on an extended client. On Cloudflare Workers create the client in the request and close it with ctx.waitUntil(prisma.$disconnect()).",
       "avoid": "await prisma.$disconnect() at the end of each request handler or each serverless invocation",
       "prefer": "Leave the pool open for the process lifetime and disconnect only on shutdown or in script teardown",
       "checklist": [
         "Remove $disconnect() calls from request handlers and serverless handlers",
         "Keep one $disconnect() in a shutdown hook or script finally block",
         "Await $connect()/$disconnect() anywhere they are used",
-        "Call $on() and $connect()/ $disconnect() before $extends, not on the extended client"
+        "Call $on() before $extends; it does not exist on the extended client"
       ],
-      "example": "// long-running server: keep the pool open\nconst server = app.listen(3000);\n\nasync function shutdown() {\n  server.close();\n  await prisma.$disconnect(); // process shutdown only\n}\nprocess.on(\"SIGTERM\", shutdown);",
+      "example": "// long-running server: keep the pool open\nconst server = app.listen(3000);\n\nprocess.on(\"SIGTERM\", () => {\n  // wait for the running requests, then close the pool\n  server.close(async () => {\n    await prisma.$disconnect();\n  });\n});",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/databases-connections",
       "sources": [
         "https://www.prisma.io/docs/orm/v7/more/best-practices",
-        "https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference"
+        "https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference",
+        "https://www.prisma.io/docs/orm/v7/prisma-client/deployment/edge/deploy-to-cloudflare"
       ]
     },
     {
@@ -869,20 +958,21 @@
       "severity": "must",
       "title": "Instantiate the client outside the handler and pool connections in serverless runtimes",
       "when": "Deploying to AWS Lambda, Vercel Functions, Cloudflare Workers or similar FaaS platforms",
-      "guidance": "A serverless container is frozen between invocations and thawed again, so a client created at module scope is reused across warm invocations while a client created inside the handler builds a new pool on every cold start. Instantiate PrismaClient outside the handler, do not call $disconnect() per invocation, and size the pool for the number of concurrent containers: each concurrent function holds its own connections, which quickly exhausts a database with a low connection limit. For high concurrency use an external pooler such as PgBouncer or a pooled connection string, and prefer the serverless driver adapters (Neon, PlanetScale, Cloudflare D1, the Prisma Postgres serverless driver) where TCP is unavailable.",
+      "guidance": "A serverless container is frozen between invocations and thawed again, so a client created at module scope is reused across warm invocations while a client created inside the handler builds a new pool on every invocation. Cloudflare Workers are the exception: create the client inside fetch and close it with ctx.waitUntil(prisma.$disconnect()). Elsewhere instantiate PrismaClient outside the handler, do not call $disconnect() per invocation, and size the pool for the number of concurrent containers: each concurrent function holds its own connections, which quickly exhausts a database with a low connection limit. For high concurrency use an external pooler such as PgBouncer or a pooled connection string, and prefer the serverless driver adapters (Neon, PlanetScale, Cloudflare D1, the Prisma Postgres serverless driver) where TCP is unavailable.",
       "avoid": "new PrismaClient({ adapter }) inside the handler body, or one pool per invocation with no pooler in front of the database",
       "prefer": "Module-scope client plus a pooler or serverless driver adapter for the database",
       "checklist": [
-        "Create the adapter and client at module scope, outside the handler",
-        "Keep $disconnect() out of the handler",
+        "Create the adapter and client at module scope, outside the handler (inside fetch on Cloudflare Workers)",
+        "Keep $disconnect() out of the handler (except on Cloudflare Workers)",
         "Point the adapter at a pooled connection string or an external pooler for high concurrency",
         "Use the serverless driver adapter (Neon/PlanetScale/D1/Prisma Postgres) on edge runtimes without TCP"
       ],
-      "example": "import { PrismaClient } from \"./generated/prisma/client\";\nimport { PrismaPg } from \"@prisma/adapter-pg\";\n\nconst adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });\nconst prisma = new PrismaClient({ adapter }); // module scope, reused when warm\n\nexport async function handler() {\n  const users = await prisma.user.findMany();\n  return { statusCode: 200, body: JSON.stringify(users) };\n}",
+      "example": "import { PrismaClient } from \"./generated/prisma/client\";\nimport { PrismaPg } from \"@prisma/adapter-pg\";\n\nconst adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });\nconst prisma = new PrismaClient({ adapter }); // module scope, reused when warm\n\nexport async function handler() {\n  const users = await prisma.user.findMany({\n    select: { id: true, name: true },\n    take: 50,\n  });\n  return { statusCode: 200, body: JSON.stringify(users) };\n}",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/more/best-practices",
       "sources": [
-        "https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/database-drivers"
+        "https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/database-drivers",
+        "https://www.prisma.io/docs/orm/v7/prisma-client/deployment/edge/deploy-to-cloudflare"
       ]
     },
     {
@@ -892,12 +982,12 @@
       "title": "Size and time out the pool on the driver adapter, whose v7 defaults differ from v6",
       "when": "After upgrading to v7 or tuning concurrency",
       "guidance": "In v7 the connection pool belongs to the JavaScript driver behind the adapter, not to the old Rust query engine, so pool size and timeouts are adapter/driver options and their defaults can differ significantly from Prisma ORM 6. The pg driver, for example, has no connection timeout by default (0) while v6 used a 5-second timeout, so an upgrade can surface new hangs or timeouts. Configure the pool where you construct the adapter (connection limit, idle timeout, connection timeout), match the limit to the database's max_connections divided by the number of app instances, and keep the setting close to the client module so every entrypoint uses the same numbers.",
-      "avoid": "Assuming v6 pool defaults still apply, or leaving the driver pool unbounded in a multi-instance deployment",
+      "avoid": "Assuming v6 pool defaults still apply, or forgetting that every app instance opens its own pool",
       "prefer": "Explicit pool options on the adapter constructor, sized against the database connection limit",
       "checklist": [
         "Read the default pool settings of your driver adapter and compare them with v6 behavior",
         "Set an explicit connection limit on the adapter, below the database max_connections",
-        "Add connection and idle timeouts so stuck connections are recycled",
+        "Add a connection timeout so requests do not wait forever, and an idle timeout to close unused connections",
         "Reuse the same adapter factory in the app, scripts, seeds and tests"
       ],
       "example": "import { PrismaPg } from \"@prisma/adapter-pg\";\n\nconst adapter = new PrismaPg({\n  connectionString: process.env.DATABASE_URL,\n  max: 10,                       // pool size, keep below the database limit\n  connectionTimeoutMillis: 5000, // v6 used a 5s connection timeout\n  idleTimeoutMillis: 30000,\n});",
@@ -911,18 +1001,18 @@
       "id": "PRISMA-BP-022",
       "topic": "connections-and-serverless",
       "severity": "should",
-      "title": "Expect P1010 SSL errors from node-pg certificate validation after upgrading to v7",
+      "title": "Expect TLS certificate errors from node-pg after upgrading to v7",
       "when": "Connecting to a database with a self-signed or privately issued TLS certificate",
-      "guidance": "Prisma ORM 7 connects through node-pg instead of the Rust query engine, so TLS certificates are validated the way node-pg validates them. Invalid certificates that were previously ignored now fail the connection with Error: P1010: User was denied access on the database <database>. Fix the trust chain properly by pointing Node at your CA bundle (NODE_EXTRA_CA_CERTS) or running with node --use-openssl-ca; only as a deliberate, documented trade-off restore the old behavior with ssl: { rejectUnauthorized: false } on the adapter. Do not disable validation against production databases exposed to untrusted networks.",
-      "avoid": "Blindly setting rejectUnauthorized: false everywhere to silence P1010",
-      "prefer": "NODE_EXTRA_CA_CERTS or --use-openssl-ca with a valid CA, and the override only where the risk is accepted",
+      "guidance": "Prisma ORM 7 connects through node-pg instead of the Rust query engine, so TLS certificates are validated the way node-pg validates them. Invalid certificates that were previously ignored now fail the connection with P1011 \"Error opening a TLS connection\" (the upgrade guide shows P1010). Fix the trust chain properly by pointing Node at your CA bundle (NODE_EXTRA_CA_CERTS), passing ssl: { ca } to the adapter, or running with node --use-openssl-ca. An sslmode in the connection string overrides the ssl option. Only as a deliberate, documented trade-off restore the old behavior with ssl: { rejectUnauthorized: false } on the adapter. Do not disable validation against production databases exposed to untrusted networks.",
+      "avoid": "Blindly setting rejectUnauthorized: false everywhere to silence the error",
+      "prefer": "NODE_EXTRA_CA_CERTS or ssl: { ca } with a valid CA, and the override only where the risk is accepted",
       "checklist": [
         "Reproduce the connection with the DB certificate chain installed",
         "Set NODE_EXTRA_CA_CERTS to the CA bundle in the deploy environment",
         "Only if the chain cannot be fixed, pass ssl: { rejectUnauthorized: false } to the adapter",
         "Document any TLS relaxation and scope it to the affected environment"
       ],
-      "example": "import { PrismaPg } from \"@prisma/adapter-pg\";\n\nconst adapter = new PrismaPg({\n  connectionString: process.env.DATABASE_URL,\n  // last resort only: keeps v6 behavior for an untrusted internal CA\n  ssl: { rejectUnauthorized: false },\n});",
+      "example": "import { readFileSync } from \"node:fs\";\nimport { PrismaPg } from \"@prisma/adapter-pg\";\n\nconst adapter = new PrismaPg({\n  // no sslmode in the URL: it overrides the ssl option\n  connectionString: process.env.DATABASE_URL,\n  ssl: { ca: readFileSync(\"certs/database-ca.pem\", \"utf8\") },\n});",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7"
     },
@@ -932,7 +1022,7 @@
       "severity": "should",
       "title": "Use a driver adapter rather than accelerateUrl, and never hand a prisma:// URL to an adapter",
       "when": "Choosing how the client connects, or migrating a project that still uses Prisma Accelerate",
-      "guidance": "accelerateUrl and adapter are mutually exclusive constructor options, and Accelerate for your own databases was retired on December 8, 2026 (hosted Prisma Postgres connections keep working for now). New code should pass a driver adapter with a direct or pooled connection string, and existing code that still passes accelerateUrl strings should be switched deliberately rather than left in place. An Accelerate URL (prisma:// or prisma+postgres://) is not a database connection string: passing it to a driver adapter such as PrismaPg makes the connection fail, because the adapter expects a native URL. For Prisma Postgres, use the pooled connection string with @prisma/adapter-pg for application traffic and the direct connection string for CLI and migration work.",
+      "guidance": "accelerateUrl and adapter are mutually exclusive constructor options, and Accelerate for your own databases was retired on December 8, 2026 (hosted Prisma Postgres connections keep working for now). New code should pass a driver adapter with a direct or pooled connection string, and existing code that passes a prisma:// URL for your own database no longer works and must be switched. An Accelerate URL (prisma:// or prisma+postgres://) is not a database connection string: passing it to a driver adapter such as PrismaPg makes the connection fail, because the adapter expects a native URL. For Prisma Postgres, use the pooled connection string with @prisma/adapter-pg for application traffic and the direct connection string for CLI and migration work.",
       "avoid": "Passing a prisma:// or prisma+postgres:// URL to PrismaPg, or introducing accelerateUrl in new code",
       "prefer": "A driver adapter with a native connection string; keep any Accelerate setup temporary and explicitly planned",
       "checklist": [
@@ -951,7 +1041,7 @@
     {
       "id": "PRISMA-BP-024",
       "topic": "queries-and-performance",
-      "severity": "must",
+      "severity": "should",
       "title": "Eliminate N+1 queries with include or a batched in filter",
       "when": "Looping over a list of records and querying a relation for each item",
       "guidance": "The N+1 problem runs one query for the list and one more query per row. Prisma Client does not lazy-load relations: a relation field is only populated when the query asks for it, so a loop that calls findMany per parent produces N extra round-trips. Fetch the relation in the parent query with include (or a nested select), or collect the parent ids and issue a single findMany with where: { authorId: { in: ids } }. Prisma Client's dataloader also batches findUnique calls that share the same select and where parameters. Reserve hand-written joins for shapes the query API cannot express.",
@@ -963,7 +1053,7 @@
         "Batch the second lookup by collecting ids and filtering with { in: ids }",
         "Count the queries a request issues using log: [{ level: 'query', emit: 'event' }]"
       ],
-      "example": "// bad: 1 query for users + 1 query per user\nconst users = await prisma.user.findMany();\nfor (const user of users) {\n  const posts = await prisma.post.findMany({ where: { authorId: user.id } });\n}\n\n// good: a single query with the relation included\nconst withPosts = await prisma.user.findMany({ include: { posts: true } });\n\n// good: batch with an IN filter\nconst posts = await prisma.post.findMany({\n  where: { authorId: { in: users.map((u) => u.id) } },\n});",
+      "example": "// bad: 1 query for users + 1 query per user\nconst users = await prisma.user.findMany();\nfor (const user of users) {\n  const posts = await prisma.post.findMany({ where: { authorId: user.id } });\n}\n\n// good: one call; Prisma loads the relation with one extra query, not one per user\nconst withPosts = await prisma.user.findMany({ include: { posts: true } });\n\n// good: batch with an IN filter\nconst posts = await prisma.post.findMany({\n  where: { authorId: { in: users.map((u) => u.id) } },\n});",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/more/best-practices",
       "sources": [
@@ -976,7 +1066,7 @@
       "severity": "must",
       "title": "Read only the fields you need and omit sensitive columns globally",
       "when": "Returning rows to an API response, or querying a model that stores secrets",
-      "guidance": "Without select, include or omit, Prisma Client returns every scalar field and no relations, so a User row carrying a password hash lands in the response payload. Use select to whitelist the fields a screen needs (smaller payload, less I/O) and omit to blacklist the few fields that must never be returned. A global omit on the constructor applies to every query for that model — new PrismaClient({ adapter, omit: { user: { passwordHash: true } } }) — and a per-query omit can drop more fields for one call. select and omit serve opposite purposes and cannot be combined at the same query level. The omit validator rejects unknown model names, unknown fields, relation fields (relations are already excluded by default) and non-boolean values at construction time.",
+      "guidance": "Without select, include or omit, Prisma Client returns every scalar field and no relations, so a User row carrying a password hash lands in the response payload. Use select to whitelist the fields a screen needs (smaller payload, less I/O) and omit to leave out a few fields. A global omit on the constructor applies to every query for that model — new PrismaClient({ adapter, omit: { user: { passwordHash: true } } }) — and a per-query omit can drop more fields for one call. A global omit is a default, not a lock: an explicit select and raw SQL still return the field. select and omit serve opposite purposes and cannot be combined at the same query level. The omit validator rejects unknown model names, unknown fields, relation fields (relations are already excluded by default) and non-boolean values at construction time.",
       "avoid": "Calling findMany() with no select/omit on a model that stores secrets and spreading the rows into a JSON response",
       "prefer": "select for narrow screens; omit for a few secret fields, set globally in the constructor for sensitive models",
       "checklist": [
@@ -999,7 +1089,7 @@
       "severity": "should",
       "title": "Page large datasets with cursor + take and reserve skip/take for shallow pages",
       "when": "Listing feeds, search results, audit logs or any table that grows without bound",
-      "guidance": "Offset pagination (skip/take) is convenient for page numbers but the database must still traverse the skipped rows, so deep pages get slower and rows shift between pages when new records are inserted. Cursor pagination seeks from an indexed unique value: pass cursor: { id: lastPost.id } with skip: 1 (to exclude the cursor row itself), a bounded take and an explicit orderBy so the traversal order is total and deterministic. Prisma ORM recommends cursor-based pagination when performance and consistency as the dataset grows matter, and offset pagination when users need to jump to an arbitrary page or the dataset is small.",
+      "guidance": "Offset pagination (skip/take) is convenient for page numbers but the database must still traverse the skipped rows, so deep pages get slower and rows shift between pages when new records are inserted. Cursor pagination seeks from an indexed unique value: pass cursor: { id: lastPost.id } with skip: 1 (to exclude the cursor row itself), a bounded take and an explicit orderBy so the traversal order is total and deterministic. If the cursor row no longer exists, the result is an empty page. Prisma ORM recommends cursor-based pagination when performance and consistency as the dataset grows matter, and offset pagination when users need to jump to an arbitrary page or the dataset is small.",
       "avoid": "take: 1000 without ordering, or skip: 100000 on a large table",
       "prefer": "cursor: { id: lastId }, skip: 1, take: 10, orderBy: { id: 'asc' }",
       "checklist": [
@@ -1008,7 +1098,7 @@
         "Return a nextCursor and fetch the next page with cursor + skip: 1",
         "Keep skip/take only for shallow pages or page-number UI"
       ],
-      "example": "const posts = await prisma.post.findMany({\n  take: 10,\n  skip: 1, // skip the cursor row itself\n  cursor: { id: lastPost.id },\n  orderBy: { id: \"asc\" },\n});",
+      "example": "const posts = await prisma.post.findMany({\n  take: 10,\n  // first page: no cursor; next pages: skip the cursor row itself\n  ...(lastId ? { skip: 1, cursor: { id: lastId } } : {}),\n  orderBy: { id: \"asc\" },\n});\nconst nextCursor = posts.at(-1)?.id;",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/queries/pagination"
     },
@@ -1093,7 +1183,7 @@
         "Add @prisma/sqlcommenter-trace-context so queries join the distributed trace",
         "Never emit secrets or personal data as comment values"
       ],
-      "example": "import { PrismaClient } from \"../prisma/generated/client\";\nimport { PrismaPg } from \"@prisma/adapter-pg\";\nimport { queryTags } from \"@prisma/sqlcommenter-query-tags\";\nimport { traceContext } from \"@prisma/sqlcommenter-trace-context\";\n\nconst adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });\nconst prisma = new PrismaClient({\n  adapter,\n  comments: [queryTags(), traceContext()],\n});",
+      "example": "import { PrismaClient } from \"./generated/prisma/client\";\nimport { PrismaPg } from \"@prisma/adapter-pg\";\nimport { queryTags } from \"@prisma/sqlcommenter-query-tags\";\nimport { traceContext } from \"@prisma/sqlcommenter-trace-context\";\n\nconst adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });\nconst prisma = new PrismaClient({\n  adapter,\n  comments: [queryTags(), traceContext()],\n});",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference"
     },
@@ -1147,16 +1237,16 @@
       "severity": "should",
       "title": "Retry P2034 conflicts under Serializable isolation with a bounded loop",
       "when": "Concurrent transactions delete and insert overlapping rows, or read-modify-write contends on the same rows",
-      "guidance": "Under ReadCommitted, the default in PostgreSQL and Microsoft SQL Server, two concurrent transactions can still conflict — for example one deletes and inserts rows another transaction just created. Raising the transaction to isolationLevel: Prisma.TransactionIsolationLevel.Serializable makes concurrent transactions commit as if they ran serially, and a conflicting transaction fails with P2034 (\"Transaction failed due to a write conflict or a deadlock. Please retry your transaction\"). Catch error.code === \"P2034\" in a bounded retry loop (the documented example uses MAX_RETRIES = 5) and rethrow anything else. Supported isolation levels differ per database (ReadUncommitted, ReadCommitted, RepeatableRead, Snapshot, Serializable); MongoDB has no isolation levels and SQLite/CockroachDB only support Serializable, so the retry only matters where the level changes behavior.",
+      "guidance": "Under ReadCommitted, the default in PostgreSQL and Microsoft SQL Server, two concurrent transactions can still conflict — for example one deletes and inserts rows another transaction just created. Raising the transaction to isolationLevel: Prisma.TransactionIsolationLevel.Serializable makes concurrent transactions commit as if they ran serially, and a conflicting transaction fails with P2034 (\"Transaction failed due to a write conflict or a deadlock. Please retry your transaction\"). Catch error.code === \"P2034\" in a bounded retry loop (the documented example uses MAX_RETRIES = 5) and rethrow anything else, also the last P2034: a loop that only ends loses the write silently. A conflict in raw SQL arrives as P2010 with the database code 40001. Supported isolation levels differ per database (ReadUncommitted, ReadCommitted, RepeatableRead, Snapshot, Serializable); MongoDB has no isolation levels and SQLite/CockroachDB only support Serializable; CockroachDB still needs the retry.",
       "avoid": "Retrying every error, or retrying without an upper bound",
       "prefer": "Serializable isolation (or RepeatableRead) plus a bounded retry on error.code === \"P2034\"",
       "checklist": [
         "Set isolationLevel: Prisma.TransactionIsolationLevel.Serializable on the transaction",
         "Catch error.code === \"P2034\" and retry a fixed number of times",
-        "Rethrow any other error immediately",
-        "Skip the retry on MongoDB and on SQLite/CockroachDB, where isolation levels do not vary"
+        "Rethrow any other error, and the last P2034 when the attempts are used up",
+        "Keep the retry on CockroachDB, which always runs Serializable"
       ],
-      "example": "const MAX_RETRIES = 5;\nlet retries = 0;\nlet result;\nwhile (retries < MAX_RETRIES) {\n  try {\n    result = await prisma.$transaction(\n      [prisma.user.deleteMany({ where: { inactive: true } }), prisma.post.createMany({ data })],\n      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },\n    );\n    break;\n  } catch (error) {\n    if (error.code === \"P2034\") {\n      retries++;\n      continue;\n    }\n    throw error;\n  }\n}",
+      "example": "async function withRetry<T>(run: () => Promise<T>, maxAttempts = 5): Promise<T> {\n  for (let attempt = 1; ; attempt++) {\n    try {\n      return await run();\n    } catch (error) {\n      const conflict =\n        error instanceof Prisma.PrismaClientKnownRequestError && error.code === \"P2034\";\n      if (!conflict || attempt >= maxAttempts) throw error;\n    }\n  }\n}\n\nconst result = await withRetry(() =>\n  prisma.$transaction(\n    [prisma.user.deleteMany({ where: { inactive: true } }), prisma.post.createMany({ data })],\n    { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },\n  ),\n);",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/queries/transactions",
       "sources": [
@@ -1191,11 +1281,11 @@
       "severity": "should",
       "title": "Design read-modify-write paths as idempotent or version-checked",
       "when": "Updating a counter, booking a resource, or upgrading a plan after an external call",
-      "guidance": "A read-modify-write (read a value, run logic that may call an external service, write the value back) must not leave partial state, but it does not always need a database transaction. Two documented patterns: make the operation idempotent — an upsert on a uniquely constrained key has the same effect run once or a thousand times, whereas the same upsert without a unique constraint creates duplicates; or use optimistic concurrency control — add a version or timestamp concurrency token to the row, filter the update by the token you read, and treat zero affected rows as a conflict to retry or surface. Interactive transactions remain an escape hatch for existing flows that cannot be restructured.",
-      "avoid": "Upserting on a non-unique column and assuming it is idempotent, or read-then-write with no concurrency token",
+      "guidance": "A read-modify-write (read a value, run logic that may call an external service, write the value back) must not leave partial state, but it does not always need a database transaction. Two documented patterns: make the operation idempotent — an upsert on a uniquely constrained key has the same effect run once or a thousand times, whereas a create without a unique constraint adds a duplicate on every repeat (upsert itself accepts only a unique field in where); or use optimistic concurrency control — add a version or timestamp concurrency token to the row, filter the update by the token you read, and treat zero affected rows as a conflict to retry or surface. Interactive transactions remain an escape hatch for existing flows that cannot be restructured.",
+      "avoid": "A create that can run twice on a key without a unique constraint, or read-then-write with no concurrency token",
       "prefer": "A unique constraint plus upsert, or a version column checked in the update's where clause",
       "checklist": [
-        "Put a unique constraint on the key the upsert matches, or the upsert is not idempotent",
+        "Put a unique constraint on the key that identifies the operation, and upsert on it",
         "Add a version (Int) or updatedAt concurrency token to rows that are read-modify-written",
         "Filter the update by the previously read token and check the affected row count",
         "Retry or report a conflict when zero rows were updated"
@@ -1228,14 +1318,13 @@
       "topic": "transactions",
       "severity": "info",
       "title": "Use batch transactions on Cloudflare D1, which rejects interactive ones",
-      "when": "Running with @prisma/adapter-d1 or nesting transactions on MongoDB",
-      "guidance": "The Cloudflare D1 adapter does not support interactive transactions: with @prisma/adapter-d1 the client throws as soon as the $transaction argument is a function — \"Cloudflare D1 does not support interactive transactions. We recommend you to refactor your queries with that limitation in mind, and use batch transactions with `prisma.$transactions([])` where applicable.\" Refactor the work into an array of independent statements or into a single bulk statement (for example one updateMany) instead of a callback. The guard keys on adapter.adapterName, so it only fires with the D1 adapter; separately, on MongoDB a nested interactive transaction throws a PrismaClientValidationError saying the provider does not support nested transactions.",
-      "avoid": "prisma.$transaction(async (tx) => ...) on Cloudflare D1, or nested interactive transactions on MongoDB",
+      "when": "Running with @prisma/adapter-d1",
+      "guidance": "The Cloudflare D1 adapter does not support interactive transactions: with @prisma/adapter-d1 the client throws as soon as the $transaction argument is a function — \"Cloudflare D1 does not support interactive transactions. We recommend you to refactor your queries with that limitation in mind, and use batch transactions with `prisma.$transactions([])` where applicable.\" Refactor the work into an array of independent statements or into a single bulk statement (for example one updateMany) instead of a callback. The guard keys on adapter.adapterName, so it only fires with the D1 adapter.",
+      "avoid": "prisma.$transaction(async (tx) => ...) on Cloudflare D1",
       "prefer": "Batch arrays or single bulk statements on D1",
       "checklist": [
         "Replace callback transactions with a batch array or one bulk statement on D1",
         "Keep each batch element a lazy PrismaPromise (no awaits inside the array)",
-        "Avoid nested interactive transactions on MongoDB",
         "Test the transaction path against the real adapter, not a local Postgres"
       ],
       "example": "// Cloudflare D1: batch transaction instead of a callback\nawait prisma.$transaction([\n  prisma.user.deleteMany({ where: { inactive: true } }),\n  prisma.audit.create({ data: { action: \"cleanup\" } }),\n]);",
@@ -1282,7 +1371,7 @@
         "Choose dynamic identifiers from a hard-coded allowlist, never from input",
         "Put ILIKE wildcards inside the parameter value"
       ],
-      "example": "const userName = \"Sarah\";\nconst email = \"sarah@prisma.io\";\n\nconst rows = await prisma.$queryRawUnsafe(\n  \"SELECT * FROM User WHERE (name = $1 OR email = $2)\",\n  userName,\n  email,\n);\n\n// ILIKE: the wildcard belongs in the parameter, not in the SQL text\nconst matches = await prisma.$queryRawUnsafe(\n  'SELECT * FROM \"User\" WHERE email ILIKE $1',\n  `%${\"prisma.io\"}`,\n);",
+      "example": "const userName = \"Sarah\";\nconst email = \"sarah@prisma.io\";\nconst domain = \"prisma.io\";\n\nconst rows = await prisma.$queryRawUnsafe(\n  'SELECT * FROM \"User\" WHERE (name = $1 OR email = $2)',\n  userName,\n  email,\n);\n\n// ILIKE: the wildcard belongs in the parameter, not in the SQL text\nconst matches = await prisma.$queryRawUnsafe(\n  'SELECT * FROM \"User\" WHERE email ILIKE $1',\n  `%${domain}`,\n);",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries"
     },
@@ -1292,16 +1381,17 @@
       "severity": "should",
       "title": "Compose lists and conditional fragments with Prisma.join, Prisma.sql and Prisma.empty",
       "when": "A tagged-template query needs an IN list or an optional WHERE clause",
-      "guidance": "Prisma re-exports the sql-template-tag helpers through Prisma. Prisma.join(ids) expands an array into a placeholder list, so prisma.$queryRaw`SELECT * FROM User WHERE id IN (${Prisma.join(ids)})` stays parameterized instead of being string-joined. Prisma.sql`...` nests a fragment inside another template, and Prisma.empty is the fragment to use when a condition is false — the documented pattern is ${userName ? Prisma.sql`WHERE name = ${userName}` : Prisma.empty}, with the explicit warning that an empty string or NULL cannot be used in its place. Keeping composition inside the tagged template means every value is still escaped by Prisma Client.",
+      "guidance": "Prisma re-exports the sql-template-tag helpers through Prisma. Prisma.join(ids) expands an array into a placeholder list, so prisma.$queryRaw`SELECT * FROM \"User\" WHERE id IN (${Prisma.join(ids)})` stays parameterized instead of being string-joined. Prisma.join([]) throws, so return early for an empty list. Prisma.sql`...` nests a fragment inside another template, and Prisma.empty is the fragment to use when a condition is false — the documented pattern is ${userName ? Prisma.sql`WHERE name = ${userName}` : Prisma.empty}, with the explicit warning that an empty string or NULL cannot be used in its place. Keeping composition inside the tagged template means every value is still escaped by Prisma Client.",
       "avoid": "ids.join(',') spliced into the SQL text, or interpolating an empty string as a missing WHERE clause",
       "prefer": "Prisma.join for lists, Prisma.sql for nested fragments, Prisma.empty for an absent fragment",
       "checklist": [
         "Use Prisma.join(ids) instead of ids.join(\",\") inside IN (...)",
         "Nest conditional clauses with Prisma.sql`...`",
         "Use Prisma.empty for the false branch, never \"\" or NULL",
-        "Import the helpers from the generated Prisma namespace"
+        "Import the helpers from the generated Prisma namespace",
+        "Return early when the list is empty; Prisma.join([]) throws"
       ],
-      "example": "import { Prisma } from \"./generated/prisma/client\";\n\nconst ids = [1, 3, 5, 10, 20];\nconst byIds = await prisma.$queryRaw`SELECT * FROM \"User\" WHERE id IN (${Prisma.join(ids)})`;\n\nconst userName = \"\";\nconst filtered = await prisma.$queryRaw`SELECT * FROM \"User\" ${\n  userName ? Prisma.sql`WHERE name = ${userName}` : Prisma.empty\n}`;",
+      "example": "import { Prisma } from \"./generated/prisma/client\";\n\nconst ids = [1, 3, 5, 10, 20];\nconst byIds = ids.length\n  ? await prisma.$queryRaw`SELECT * FROM \"User\" WHERE id IN (${Prisma.join(ids)})`\n  : []; // Prisma.join([]) throws\n\nconst userName = \"\";\nconst filtered = await prisma.$queryRaw`SELECT * FROM \"User\" ${\n  userName ? Prisma.sql`WHERE name = ${userName}` : Prisma.empty\n}`;",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries"
     },
@@ -1311,16 +1401,16 @@
       "severity": "should",
       "title": "Respect the limits of the raw API: row counts, one statement, no bound identifiers",
       "when": "Writing UPDATE/DELETE through $executeRaw, or DDL such as ALTER",
-      "guidance": "$executeRaw returns a number — the count of affected rows — and never returns records. It does not support several statements in one string (for example ALTER TABLE and CREATE TABLE together), so split them into separate calls. A table or column name cannot be passed as a placeholder in a tagged template or a parameterized query, so a dynamic identifier either fails or is sent as a literal value. PostgreSQL cannot run ALTER statements inside a prepared statement, which is why prisma.$executeRaw`ALTER USER prisma WITH PASSWORD ${password}` does not work; the documented workaround is $executeRawUnsafe with a $1 placeholder, which the docs flag as unsafe because the value is not escaped the same way.",
+      "guidance": "$executeRaw returns a number — the count of affected rows — and never returns records. It does not support several statements in one string (for example ALTER TABLE and CREATE TABLE together), so split them into separate calls. A table or column name cannot be passed as a placeholder in a tagged template or a parameterized query, so a dynamic identifier either fails or is sent as a literal value. PostgreSQL cannot run ALTER statements inside a prepared statement, which is why prisma.$executeRaw`ALTER USER prisma WITH PASSWORD ${password}` does not work; a $1 placeholder in $executeRawUnsafe fails too. Let PostgreSQL quote the values with format('%I ... %L') in a normal query, then run the returned statement.",
       "avoid": "Expecting rows back from $executeRaw, chaining two DDL statements in one call, or interpolating a table name",
       "prefer": "One statement per call, identifiers from an allowlist, and $queryRaw when you need rows",
       "checklist": [
         "Use $executeRaw only when you need the affected row count",
         "Split multi-statement DDL into separate calls",
         "Never pass table or column names as placeholders",
-        "For PostgreSQL ALTER with a runtime value, decide explicitly whether the documented unsafe workaround is acceptable"
+        "For PostgreSQL ALTER with runtime values, build the statement with format() and %I / %L, never by string concatenation"
       ],
-      "example": "// returns a count of affected rows, not records\nconst count = await prisma.$executeRaw`UPDATE \"User\" SET active = true WHERE emailValidated = true`;\n\n// PostgreSQL cannot prepare ALTER: the documented workaround binds $1 via the unsafe API\nawait prisma.$executeRawUnsafe('ALTER USER prisma WITH PASSWORD \"$1\"', password);",
+      "example": "// returns a count of affected rows, not records\nconst count = await prisma.$executeRaw`UPDATE \"User\" SET active = true WHERE \"emailValidated\" = true`;\n\n// ALTER cannot take bound parameters: PostgreSQL quotes the values, then the statement runs\nconst [{ statement }] = await prisma.$queryRaw<{ statement: string }[]>`\n  SELECT format('ALTER USER %I WITH PASSWORD %L', ${user}::text, ${password}::text) AS statement`;\nawait prisma.$executeRawUnsafe(statement);",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/prisma-client/using-raw-sql/raw-queries"
     },
@@ -1330,7 +1420,7 @@
       "severity": "should",
       "title": "Prefer TypedSQL when raw SQL results must be typed",
       "when": "You have complex SQL that returns rows the query API cannot type",
-      "guidance": "TypedSQL compiles .sql files into typed functions. Add previewFeatures = [\"typedSql\"] to the generator, keep the queries in prisma/sql/*.sql (a custom location can be set with typedSql.path in the config file), run prisma generate --sql, and call the generated function inside $queryRawTyped, for example prisma.$queryRawTyped(getUsersByAge(minAge, maxAge)); arguments become parameters. Calling $queryRawTyped without the preview feature throws \"typedSql preview feature must be enabled in order to access $queryRawTyped API\". The SQL file stays static and parameterized, so TypedSQL avoids both the untyped result problem and the string-building temptation.",
+      "guidance": "TypedSQL compiles .sql files into typed functions. Add previewFeatures = [\"typedSql\"] to the generator, keep the queries in prisma/sql/*.sql (a custom location can be set with typedSql.path in the config file), run prisma generate --sql (it needs a reachable database), and call the generated function inside $queryRawTyped, for example prisma.$queryRawTyped(getUsersByAge(minAge, maxAge)); arguments become parameters. Calling $queryRawTyped without the preview feature throws \"typedSql preview feature must be enabled in order to access $queryRawTyped API\". The SQL file stays static and parameterized, so TypedSQL avoids both the untyped result problem and the string-building temptation.",
       "avoid": "Casting the unknown result of $queryRaw by hand, or building the same SQL as a string",
       "prefer": "A .sql file, prisma generate --sql, and prisma.$queryRawTyped(generatedFn(args))",
       "checklist": [
@@ -1358,10 +1448,10 @@
       "checklist": [
         "Map P2010 to a sanitized error and log the database code server-side",
         "Use tx.$queryRaw / tx.$executeRaw inside an interactive transaction",
-        "Await, return or assign every raw query result",
+        "Await or return every raw query; an assigned call does not run",
         "Use the tagged template form inside the transaction as well"
       ],
-      "example": "try {\n  await prisma.$transaction(async (tx) => {\n    await tx.$executeRaw`UPDATE \"Account\" SET balance = balance - ${amount} WHERE id = ${fromId}`;\n    await tx.$executeRaw`UPDATE \"Account\" SET balance = balance + ${amount} WHERE id = ${toId}`;\n  });\n} catch (error) {\n  if (error.code === \"P2010\") logger.error({ dbCode: error.meta?.code });\n  throw new Error(\"transfer failed\");\n}",
+      "example": "try {\n  await prisma.$transaction(async (tx) => {\n    const debited = await tx.$executeRaw`\n      UPDATE \"Account\" SET balance = balance - ${amount} WHERE id = ${fromId} AND balance >= ${amount}`;\n    const credited = await tx.$executeRaw`\n      UPDATE \"Account\" SET balance = balance + ${amount} WHERE id = ${toId}`;\n    if (debited !== 1 || credited !== 1) throw new Error(\"account missing or balance too low\");\n  });\n} catch (error) {\n  if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === \"P2010\") {\n    const failure = error.meta?.driverAdapterError as { cause?: { originalCode?: string } } | undefined;\n    logger.error({ dbCode: failure?.cause?.originalCode });\n  }\n  throw new Error(\"transfer failed\", { cause: error });\n}",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/orm/v7/reference/error-reference",
       "sources": [
@@ -1371,19 +1461,19 @@
     {
       "id": "PRISMA-BP-044",
       "topic": "v7-upgrades",
-      "severity": "must",
+      "severity": "should",
       "title": "Move the generator to prisma-client with an explicit output and new imports",
       "when": "Upgrading a schema from prisma-client-js to Prisma ORM 7",
-      "guidance": "Prisma ORM 7 replaces the prisma-client-js provider with the Rust-free prisma-client generator, and the provider will be removed in future releases. The output field is now required: the client is no longer generated into node_modules, you choose the directory (for example output = \"./generated/prisma\"), and after npx prisma generate every import moves from \"@prisma/client\" to the generated path such as \"./generated/prisma/client\". Drop the engineType attribute and the previewFeatures = [\"driverAdapters\"] flag — driver adapters are the default and no longer a preview feature. Keep the output path stable across the app, scripts, seeds and tests, and regenerate in CI.",
+      "guidance": "Prisma ORM 7 replaces the prisma-client-js provider with the Rust-free prisma-client generator, and the old provider is deprecated. The output field is now required: the client is no longer generated into node_modules, you choose the directory (for example output = \"../generated/prisma\", relative to the schema file), and after npx prisma generate every import moves from \"@prisma/client\" to the generated path such as \"./generated/prisma/client\". Drop the engineType attribute and the previewFeatures = [\"driverAdapters\"] flag — driver adapters are the default and no longer a preview feature. Keep the output path stable across the app, scripts, seeds and tests, and regenerate in CI.",
       "avoid": "Keeping provider = \"prisma-client-js\" or omitting output, or leaving imports on @prisma/client",
-      "prefer": "generator client { provider = \"prisma-client\"; output = \"./generated/prisma\" } plus imports from that path",
+      "prefer": "generator client { provider = \"prisma-client\"; output = \"../generated/prisma\" } plus imports from that path",
       "checklist": [
         "Switch provider from prisma-client-js to prisma-client",
         "Add an explicit output path and commit the choice",
         "Remove engineType and previewFeatures = [\"driverAdapters\"]",
         "Update every import to the generated client path and run prisma generate"
       ],
-      "example": "generator client {\n  provider = \"prisma-client\"\n  output   = \"./generated/prisma\"\n}",
+      "example": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../generated/prisma\" // relative to this schema file\n}",
       "exampleLang": "prisma",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7",
       "sources": [
@@ -1438,17 +1528,16 @@
     {
       "id": "PRISMA-BP-047",
       "topic": "v7-upgrades",
-      "severity": "must",
-      "title": "Switch the project to ESM and respect the v7 Node and TypeScript floors",
+      "severity": "should",
+      "title": "Prefer ESM and respect the v7 Node and TypeScript floors",
       "when": "Upgrading package.json and tsconfig.json for Prisma ORM 7",
-      "guidance": "Prisma ORM now ships as an ES module, so set \"type\": \"module\" in package.json and compile TypeScript with module: ESNext, moduleResolution: bundler and target: ES2023 (strict and esModuleInterop on), avoiding CommonJS require. The minimum runtime versions are Node.js 20.19.0 and TypeScript 5.4.0, and the published @prisma/client package declares engines.node as ^20.19 || ^22.12 || >=24.0; the system requirements page lists the same ranges and recommends LTS releases, with 22.x and TypeScript 5.9.x as the upgrade guide's recommendations. Run CI on Node >= 20.19 and TS >= 5.4 before merging the upgrade.",
-      "avoid": "Shipping a CommonJS build or running on Node 18, where module resolution and the engine floor fail",
+      "guidance": "Prisma ORM now ships as an ES module, so the upgrade guide sets \"type\": \"module\" in package.json and compiles TypeScript with module: ESNext, moduleResolution: bundler and target: ES2023 (strict and esModuleInterop on). A CommonJS app still works: require() loads the packages on these Node versions, and the prisma-client generator writes CommonJS output (moduleFormat = \"cjs\"). The minimum runtime versions are Node.js 20.19.0 and TypeScript 5.4.0, and the published @prisma/client package declares engines.node as ^20.19 || ^22.12 || >=24.0; the system requirements page lists the same ranges and recommends LTS releases, with 22.x and TypeScript 5.9.x as the upgrade guide's recommendations. Run CI on Node >= 20.19 and TS >= 5.4 before merging the upgrade.",
+      "avoid": "Running on Node 18, which is below the engine floor",
       "prefer": "\"type\": \"module\" plus module ESNext / moduleResolution bundler / target ES2023, on Node >= 20.19",
       "checklist": [
-        "Set \"type\": \"module\" in package.json",
+        "Set \"type\": \"module\" in package.json, or moduleFormat = \"cjs\" for a CommonJS app",
         "Configure tsconfig module ESNext, moduleResolution bundler, target ES2023",
-        "Raise the CI Node version to at least 20.19 and TypeScript to at least 5.4",
-        "Remove CommonJS require calls from entrypoints"
+        "Raise the CI Node version to at least 20.19 and TypeScript to at least 5.4"
       ],
       "example": "// package.json\n{ \"type\": \"module\" }\n\n// tsconfig.json\n{\n  \"compilerOptions\": {\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"target\": \"ES2023\",\n    \"strict\": true,\n    \"esModuleInterop\": true\n  }\n}",
       "exampleLang": "json",
@@ -1464,7 +1553,7 @@
       "severity": "must",
       "title": "Rewrite prisma.$use middleware as client extensions",
       "when": "A codebase still registers middleware with prisma.$use",
-      "guidance": "The client middleware API was removed in v7: there is no $use method left on the client, so calling prisma.$use(...) fails with a TypeError. Port each middleware to a client extension passed to $extends — a query extension wraps operations per model or for $allModels with an $allOperations({ args, query }) hook, model extensions add custom methods to a model, result extensions add computed fields, and client extensions add $ methods. Two gotchas from the client reference: $on and $use do not exist on an extended client, so subscribe to log events before calling $extends, and other client methods are not guaranteed to exist on an extended client, so check for $transaction/$connect before using them. The Metrics preview feature was removed in 7.0.0 as well; the guide replaces it with a counter kept in a query extension.",
+      "guidance": "The client middleware API was removed in v7: there is no $use method left on the client, so calling prisma.$use(...) fails with a TypeError. Port each middleware to a client extension passed to $extends — a query extension wraps operations per model or for $allModels with an $allOperations({ args, query }) hook. $allModels does not see raw queries, which middleware did; use a top-level $allOperations for them. Model extensions add custom methods to a model, result extensions add computed fields, and client extensions add $ methods. Two gotchas from the client reference: $on and $use do not exist on an extended client, so subscribe to log events before calling $extends, and other client methods are not guaranteed to exist on an extended client, so check for $transaction/$connect before using them. The Metrics preview feature was removed in 7.0.0 as well; the guide replaces it with a counter kept in a query extension.",
       "avoid": "prisma.$use(async (params, next) => ...) left in the codebase, or calling $on on the extended client",
       "prefer": "new PrismaClient({ adapter }).$extends({ query: { $allModels: { async $allOperations({ args, query }) {...} } } })",
       "checklist": [
@@ -1473,7 +1562,7 @@
         "Check that client methods such as $transaction exist on an extended client before calling them",
         "Re-implement the removed Metrics feature as a counter inside a query extension"
       ],
-      "example": "// before (removed in v7)\n// prisma.$use(async (params, next) => next(params));\n\nconst prisma = new PrismaClient({ adapter }).$extends({\n  query: {\n    $allModels: {\n      async $allOperations({ args, query }) {\n        total += 1; // replaces the removed Metrics preview feature\n        return query(args);\n      },\n    },\n  },\n});",
+      "example": "// before (removed in v7)\n// prisma.$use(async (params, next) => next(params));\n\nlet total = 0;\n\nconst prisma = new PrismaClient({ adapter }).$extends({\n  query: {\n    $allModels: {\n      async $allOperations({ args, query }) {\n        total += 1; // replaces the removed Metrics preview feature\n        return query(args);\n      },\n    },\n  },\n});",
       "exampleLang": "ts",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7",
       "sources": [
@@ -1487,7 +1576,7 @@
       "severity": "should",
       "title": "Update scripts and CI for the removed v7 CLI flags and environment variables",
       "when": "Auditing shell scripts, npm scripts and CI steps that call the Prisma CLI",
-      "guidance": "Prisma ORM 7 removed the --schema and --url flags from prisma db execute — the connection now comes from prisma.config.ts. prisma migrate diff replaced --from-url, --to-url, --from-schema-datasource and --to-schema-datasource with --from-config-datasource and --to-config-datasource, and --shadow-database-url moved into the config file. --skip-generate was removed from migrate dev and db push and --skip-seed from migrate dev, and because those commands no longer run generation or seeding, scripts must call npx prisma generate and npx prisma db seed explicitly. A list of Prisma environment variables is gone too: PRISMA_CLI_QUERY_ENGINE_TYPE, PRISMA_CLIENT_ENGINE_TYPE, PRISMA_QUERY_ENGINE_BINARY, PRISMA_QUERY_ENGINE_LIBRARY, PRISMA_GENERATE_SKIP_AUTOINSTALL, PRISMA_SKIP_POSTINSTALL_GENERATE, PRISMA_GENERATE_IN_POSTINSTALL, PRISMA_GENERATE_DATAPROXY, PRISMA_GENERATE_NO_ENGINE, PRISMA_CLIENT_NO_RETRY, PRISMA_MIGRATE_SKIP_GENERATE and PRISMA_MIGRATE_SKIP_SEED.",
+      "guidance": "Prisma ORM 7 removed the --schema and --url flags from prisma db execute — the connection now comes from prisma.config.ts. prisma migrate diff replaced --from-url, --to-url, --from-schema-datasource and --to-schema-datasource with --from-config-datasource and --to-config-datasource, --to-schema-datamodel is now --to-schema, and --shadow-database-url moved into the config file. --skip-generate was removed from migrate dev and db push and --skip-seed from migrate dev, and because those commands no longer run generation or seeding, scripts must call npx prisma generate and npx prisma db seed explicitly. A list of Prisma environment variables is gone too: PRISMA_CLI_QUERY_ENGINE_TYPE, PRISMA_CLIENT_ENGINE_TYPE, PRISMA_QUERY_ENGINE_BINARY, PRISMA_QUERY_ENGINE_LIBRARY, PRISMA_GENERATE_SKIP_AUTOINSTALL, PRISMA_SKIP_POSTINSTALL_GENERATE, PRISMA_GENERATE_IN_POSTINSTALL, PRISMA_GENERATE_DATAPROXY, PRISMA_GENERATE_NO_ENGINE, PRISMA_CLIENT_NO_RETRY, PRISMA_MIGRATE_SKIP_GENERATE and PRISMA_MIGRATE_SKIP_SEED.",
       "avoid": "prisma db execute --file ./script.sql --schema prisma/schema.prisma, or relying on --skip-generate / --skip-seed",
       "prefer": "--from-config-datasource / --to-config-datasource, explicit prisma generate and prisma db seed steps",
       "checklist": [
@@ -1496,7 +1585,7 @@
         "Remove --skip-generate and --skip-seed and add explicit generate/seed steps",
         "Grep CI configuration for the removed PRISMA_* environment variables"
       ],
-      "example": "# before (v6)\n# prisma db execute --file ./script.sql --url \"$DATABASE_URL\"\n# prisma migrate diff --from-url \"$DATABASE_URL\" --to-schema schema.prisma --script\n\n# after (v7)\nprisma db execute --file ./script.sql\nprisma migrate diff --from-config-datasource --to-schema schema.prisma --script\nnpx prisma generate\nnpx prisma db seed",
+      "example": "# before (v6)\n# prisma db execute --file ./script.sql --url \"$DATABASE_URL\"\n# prisma migrate diff --from-url \"$DATABASE_URL\" --to-schema schema.prisma --script\n\n# after (v7)\nnpx prisma db execute --file ./script.sql\nnpx prisma migrate diff --from-config-datasource --to-schema schema.prisma --script\nnpx prisma generate\nnpx prisma db seed",
       "exampleLang": "bash",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7",
       "sources": [
@@ -1509,7 +1598,7 @@
       "severity": "must",
       "title": "Do not run Prisma ORM 7 against MongoDB",
       "when": "The datasource provider in schema.prisma is mongodb",
-      "guidance": "Prisma ORM 7 has no MongoDB support. The v7 upgrade guide tells MongoDB projects not to upgrade to 7 and to take a different upgrade path instead, so read the datasource provider before starting the migration — a mongodb provider means staying on the 6.x line rather than applying the v7 steps. Two related v7 facts: Prisma Migrate does not apply to MongoDB either (db push is used there instead of migrate dev and migrate deploy), and $runCommandRaw is MongoDB-only — on any other provider the client throws a PrismaClientValidationError saying the provider does not support $runCommandRaw. Check the provider first, then decide which upgrade path the project takes.",
+      "guidance": "Prisma ORM 7 has no MongoDB support. The v7 upgrade guide tells MongoDB projects not to upgrade to 7 and to take a different upgrade path instead, so read the datasource provider before starting the migration — a mongodb provider means staying on 6.x or moving to Prisma ORM 8, where MongoDB is in early access. prisma validate and prisma generate still succeed with this provider in v7, so nothing warns you. Two related v7 facts: Prisma Migrate does not apply to MongoDB either (db push is used there instead of migrate dev and migrate deploy), and $runCommandRaw is MongoDB-only — on any other provider the client throws a PrismaClientValidationError saying the provider does not support $runCommandRaw. Check the provider first, then decide which upgrade path the project takes.",
       "avoid": "Running the v7 upgrade steps on a project whose datasource provider is mongodb",
       "prefer": "Confirm the provider, and stop the v7 migration for mongodb projects",
       "checklist": [
@@ -1518,12 +1607,13 @@
         "Remember Prisma Migrate is not used with MongoDB (db push instead)",
         "Do not gate MongoDB access on $runCommandRaw in a v7 codebase"
       ],
-      "example": "datasource db {\n  provider = \"mongodb\" // no MongoDB support in Prisma ORM 7 — stay on 6.x\n}",
+      "example": "datasource db {\n  provider = \"mongodb\" // no MongoDB support in Prisma ORM 7 — stay on 6.x or see the Prisma ORM 8 guide\n}",
       "exampleLang": "prisma",
       "source": "https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7",
       "sources": [
         "https://www.prisma.io/docs/orm/v7/prisma-migrate",
-        "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L667-L673"
+        "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/runtime/getPrismaClient.ts#L667-L673",
+        "https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb"
       ]
     }
   ]

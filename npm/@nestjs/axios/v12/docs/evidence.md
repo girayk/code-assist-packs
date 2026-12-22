@@ -6,9 +6,9 @@ Pinned release: `@nestjs/axios` `12.0.2` (commit `9cb7ec4`).
 
 | Rule | Upstream source | Counterexample |
 | --- | --- | --- |
-| `NEST-AXIOS-001` | [http.module.ts](https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L33-L41) | `HttpModule.register()` reads `config.global`. |
-| `NEST-AXIOS-002` | [http.module.ts](https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.module.ts#L50-L55) | `HttpModule.registerAsync()` reads `options.global` and `options.imports`. |
-| `NEST-AXIOS-003` | [http.service.ts](https://github.com/nestjs/axios/blob/9cb7ec434e114609bf4a542a7eb264bc6e0c49cf/lib/http.service.ts#L22-L27) | `HttpService.get()` sends a request without a URL. |
+| `NEST-AXIOS-001` | [http.module.ts](https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.module.ts#L33-L41) | `HttpModule.register()` reads `config.global`. |
+| `NEST-AXIOS-002` | [http.module.ts](https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.module.ts#L50-L55) | `HttpModule.registerAsync()` reads `options.global` and `options.imports`. |
+| `NEST-AXIOS-003` | [http.service.ts](https://github.com/nestjs/axios/blob/4ec94683bd10f07587488e8cf61ba18891934a7d/lib/http.service.ts#L22-L27) | `HttpService.get()` sends a request without a URL. |
 
 ## Deferred
 

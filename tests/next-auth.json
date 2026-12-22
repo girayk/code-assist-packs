@@ -1,0 +1,173 @@
+[
+  {
+    "rule": "NEXTAUTH-001",
+    "blocks": true,
+    "name": "signIn from the version 3 path",
+    "files": {
+      "components/login.tsx": [
+        "'use client';",
+        "import { signIn } from 'next-auth/client';",
+        "export function Login() {",
+        "  return <button onClick={() => signIn('github')}>Sign in</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-001",
+    "blocks": false,
+    "name": "signIn from next-auth/react",
+    "files": {
+      "components/login.tsx": [
+        "'use client';",
+        "import { signIn } from 'next-auth/react';",
+        "export function Login() {",
+        "  return <button onClick={() => signIn('github')}>Sign in</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-002",
+    "blocks": true,
+    "name": "options without providers",
+    "files": {
+      "app/api/auth/[...nextauth]/route.ts": [
+        "import NextAuth from 'next-auth';",
+        "const handler = NextAuth({ secret: process.env.NEXTAUTH_SECRET, callbacks: {} });",
+        "export { handler as GET, handler as POST };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-002",
+    "blocks": false,
+    "name": "providers array",
+    "files": {
+      "app/api/auth/[...nextauth]/route.ts": [
+        "import NextAuth from 'next-auth';",
+        "import GitHubProvider from 'next-auth/providers/github';",
+        "const handler = NextAuth({ providers: [GitHubProvider({ clientId: process.env.GITHUB_ID!, clientSecret: process.env.GITHUB_SECRET! })] });",
+        "export { handler as GET, handler as POST };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-002",
+    "blocks": false,
+    "name": "empty providers array",
+    "files": {
+      "app/api/auth/[...nextauth]/route.ts": [
+        "import NextAuth from 'next-auth';",
+        "const handler = NextAuth({ secret: process.env.NEXTAUTH_SECRET, providers: [] });",
+        "export { handler as GET, handler as POST };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-002",
+    "blocks": false,
+    "name": "providers added before the call",
+    "files": {
+      "app/api/auth/[...nextauth]/route.ts": [
+        "import NextAuth, { type NextAuthOptions } from 'next-auth';",
+        "const options = { secret: process.env.NEXTAUTH_SECRET } as NextAuthOptions;",
+        "options.providers = [];",
+        "const handler = NextAuth(options);",
+        "export { handler as GET, handler as POST };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-003",
+    "blocks": true,
+    "name": "getToken without the request",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { getToken } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const token = await getToken({ secret: process.env.NEXTAUTH_SECRET });",
+        "  return Response.json({ url: req.url, token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-003",
+    "blocks": false,
+    "name": "getToken with the request",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { getToken } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const token = await getToken({ req });",
+        "  return Response.json({ token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-003",
+    "blocks": false,
+    "name": "params object that gets req later",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { getToken } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const params: Record<string, unknown> = { secret: process.env.NEXTAUTH_SECRET };",
+        "  params.req = req;",
+        "  const token = await getToken(params as never);",
+        "  return Response.json({ token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-007",
+    "blocks": true,
+    "name": "encode without a secret",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { encode } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const token = await encode({ token: { sub: 'user-1' } } as never);",
+        "  return Response.json({ url: req.url, token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-007",
+    "blocks": false,
+    "name": "encode with a secret",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { encode } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const token = await encode({ token: { sub: 'user-1' }, secret: process.env.NEXTAUTH_SECRET! });",
+        "  return Response.json({ url: req.url, token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXTAUTH-007",
+    "blocks": false,
+    "name": "decode without a token and secret",
+    "files": {
+      "app/api/x/route.ts": [
+        "import { NextRequest } from 'next/server';",
+        "import { decode } from 'next-auth/jwt';",
+        "export async function GET(req: NextRequest) {",
+        "  const token = await decode({ token: req.cookies.get('missing')?.value } as never);",
+        "  return Response.json({ token });",
+        "}"
+      ]
+    }
+  }
+]

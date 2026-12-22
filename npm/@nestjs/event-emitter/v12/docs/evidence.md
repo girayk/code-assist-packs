@@ -6,7 +6,7 @@ Upstream pinned at `nestjs/event-emitter@0da6eeabe239abfdf2724034b543857ad4027ff
 
 | ID | API | kind | blocking/advisory | why |
 |----|-----|------|-------------------|-----|
-| NEST-EVENT-001 | `@OnEvent` | decoratorTarget | advisory | The decorator reads `descriptor.value` as its metadata target, so it only works on methods ([on-event.decorator.ts#L38-L51](https://github.com/nestjs/event-emitter/blob/0da6eeabe239abfdf2724034b543857ad4027ff2/lib/decorators/on-event.decorator.ts#L38-L51)). |
+| NEST-EVENT-001 | `@OnEvent` | decoratorTarget | advisory | The decorator reads `descriptor.value` as its metadata target, so it only works on methods ([on-event.decorator.ts#L38-L51](https://github.com/nestjs/event-emitter/blob/57ccfc93d42a8b059559e095202f8f10b1f57f42/lib/decorators/on-event.decorator.ts#L38-L51)). |
 
 ## Deferred
 

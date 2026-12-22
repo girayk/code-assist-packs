@@ -67,7 +67,11 @@
       ],
       "argumentContract": {
         "argument": 1,
-        "whenArg": { "argument": 2, "field": "algorithm", "notEquals": "none" },
+        "whenArg": {
+          "argument": 2,
+          "field": "algorithm",
+          "notEquals": "none"
+        },
         "test": {
           "kind": "requiredTruthy"
         },
@@ -95,10 +99,9 @@
         },
         "rule": {
           "id": "JWT-003",
-          "advisory": true,
           "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L59-L65",
           "test": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/test/jwt.hs.tests.js#L90-L96",
-          "requirement": "jsonwebtoken verify() requires a non-empty token string.",
+          "requirement": "jsonwebtoken verify() requires a non-empty token string: an empty or missing token gives JsonWebTokenError jwt must be provided, another type jwt must be a string.",
           "fix": "Pass the JWT string to verify as the first argument."
         }
       }
@@ -113,9 +116,13 @@
       ],
       "argumentContract": {
         "argument": 1,
-        "whenArg": { "argument": 2, "field": "algorithms", "notEquals": "none" },
+        "whenArg": {
+          "argument": 2,
+          "field": "algorithms",
+          "absent": true
+        },
         "test": {
-          "kind": "present"
+          "kind": "requiredTruthy"
         },
         "rule": {
           "id": "JWT-004",
@@ -160,7 +167,6 @@
           "expect": "absent",
           "rule": {
             "id": "JWT-007",
-            "advisory": true,
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L46-L58",
             "requirement": "jsonwebtoken sign() rejects unknown option keys such as the removed expiresInMinutes, notBeforeInMinutes, notBeforeInSeconds and headers.",
             "fix": "Use expiresIn for lifetimes and header for JOSE header overrides."
@@ -199,6 +205,7 @@
             "ES512"
           ],
           "allowMissing": true,
+          "objectOnly": true,
           "rule": {
             "id": "JWT-008",
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L14-L17",
@@ -270,6 +277,7 @@
             "field": "nonce",
             "present": true
           },
+          "objectOnly": true,
           "rule": {
             "id": "JWT-010",
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L49-L51",
@@ -284,11 +292,16 @@
       "feature": "signNoTimestamp",
       "kind": "call",
       "from": "jsonwebtoken",
-      "names": ["sign", "default.sign"],
+      "names": [
+        "sign",
+        "default.sign"
+      ],
       "checks": [
         {
           "argument": 2,
-          "fields": ["noTimestamp"],
+          "fields": [
+            "noTimestamp"
+          ],
           "expect": "boolean",
           "allowMissing": true,
           "objectOnly": true,
@@ -306,17 +319,23 @@
       "feature": "signBooleanOptions",
       "kind": "call",
       "from": "jsonwebtoken",
-      "names": ["sign", "default.sign"],
+      "names": [
+        "sign",
+        "default.sign"
+      ],
       "checks": [
         {
           "argument": 2,
-          "fields": ["mutatePayload", "allowInsecureKeySizes", "allowInvalidAsymmetricKeyTypes"],
+          "fields": [
+            "mutatePayload",
+            "allowInsecureKeySizes",
+            "allowInvalidAsymmetricKeyTypes"
+          ],
           "expect": "boolean",
           "allowMissing": true,
           "objectOnly": true,
           "rule": {
             "id": "JWT-012",
-            "advisory": true,
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L31-L33",
             "requirement": "jsonwebtoken sign() requires mutatePayload, allowInsecureKeySizes and allowInvalidAsymmetricKeyTypes to be booleans when provided.",
             "fix": "Set these options to true or false, or omit them."
@@ -328,14 +347,25 @@
       "feature": "verifyClockTimestamp",
       "kind": "call",
       "from": "jsonwebtoken",
-      "names": ["verify", "default.verify"],
+      "names": [
+        "verify",
+        "default.verify"
+      ],
       "checks": [
         {
           "argument": 2,
-          "fields": ["clockTimestamp"],
+          "fields": [
+            "clockTimestamp"
+          ],
           "expect": "anyOf",
-          "anyOf": ["number", "oneOf"],
-          "values": [false, ""],
+          "anyOf": [
+            "number",
+            "oneOf"
+          ],
+          "values": [
+            false,
+            ""
+          ],
           "allowMissing": true,
           "allowNull": true,
           "objectOnly": true,
@@ -353,17 +383,21 @@
       "feature": "verifyAllowInvalidAsymmetricKeyTypes",
       "kind": "call",
       "from": "jsonwebtoken",
-      "names": ["verify", "default.verify"],
+      "names": [
+        "verify",
+        "default.verify"
+      ],
       "checks": [
         {
           "argument": 2,
-          "fields": ["allowInvalidAsymmetricKeyTypes"],
+          "fields": [
+            "allowInvalidAsymmetricKeyTypes"
+          ],
           "expect": "boolean",
           "allowMissing": true,
           "objectOnly": true,
           "rule": {
             "id": "JWT-014",
-            "advisory": true,
             "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L53-L55",
             "requirement": "jsonwebtoken verify() requires allowInvalidAsymmetricKeyTypes to be a boolean when provided; null is rejected.",
             "fix": "Set allowInvalidAsymmetricKeyTypes to true or false, or omit it."
@@ -502,9 +536,9 @@
       "topic": "core",
       "title": "Always pin the accepted algorithms on verify()",
       "appliesTo": "jsonwebtoken 9.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Calling jwt.verify() on any token",
-      "guidance": "When options.algorithms is omitted, jsonwebtoken derives the list from the key type (secret → HS*, RSA/rsa-pss → RS/PS, ec → ES, other public keys → RS/PS/ES combined). That implicit list is broader than any single issuer should accept. Pass algorithms explicitly and keep it an array (a string is substring-matched). Since 9.0.0 unsigned tokens are rejected unless 'none' is listed explicitly, so never list 'none' in production.",
+      "guidance": "When options.algorithms is omitted, jsonwebtoken derives the list from the key type (secret → HS*, RSA/rsa-pss → RS*/PS*, ec → ES*, other public keys → RS*/PS*, which then fails). That list is safe against a swapped key type, but broader than what one issuer should accept. Pass algorithms explicitly and keep it an array (a string is substring-matched). Since 9.0.0 unsigned tokens are rejected unless 'none' is listed explicitly, so never list 'none' in production.",
       "avoid": "jwt.verify(token, key) without an algorithms option, or algorithms: 'RS256' (string).",
       "prefer": "jwt.verify(token, publicKey, { algorithms: ['RS256'] })",
       "checklist": [
@@ -528,8 +562,8 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Verifying tokens with either a symmetric secret or an asymmetric key pair",
-      "guidance": "HS* algorithms require a secret (string, Buffer or KeyObject of type secret), while RS*/PS*/ES* require a public/private key. Since 9.0.0 both sign() and verify() reject mismatches: verify() reports 'secretOrPublicKey must be a symmetric key when using HS256' (or 'must be an asymmetric key…') and sign() throws the same family of errors. Select the key from your own configuration based on the algorithm you intend, never from the token's header.alg, and pin algorithms accordingly.",
-      "avoid": "Using a PEM public key as an HMAC secret, or picking a key by reading header.alg/header.kid from the token.",
+      "guidance": "HS* algorithms require a secret (string, Buffer or KeyObject of type secret), while RS*/PS*/ES* require a public/private key. Since 9.0.0 both sign() and verify() reject mismatches: verify() reports 'secretOrPublicKey must be a symmetric key when using HS256' (or 'must be an asymmetric key…') and sign() throws the same family of errors. Take the algorithm from your own configuration, never from the token's header.alg, and pin algorithms accordingly. header.kid may select one key of a fixed set that belongs to the expected issuer.",
+      "avoid": "Using a PEM public key as an HMAC secret, or picking the key or the algorithm by reading header.alg from the token.",
       "prefer": "Key and algorithm chosen by the verifier; header.alg only checked against the pinned list",
       "checklist": [
         "Symmetric and asymmetric keys stored separately",
@@ -537,7 +571,7 @@
         "header.alg never used to select key material",
         "Key-type mismatch errors surfaced as auth failures"
       ],
-      "example": "const algorithms = ['RS256'];\nconst key = await getSigningKeyByIssuer(issuer); // fixed per issuer, not per token\njwt.verify(token, key, { algorithms });",
+      "example": "const algorithms: jwt.Algorithm[] = ['RS256'];\nconst key = await getSigningKeyByIssuer(issuer); // fixed per issuer, not per token\njwt.verify(token, key, { algorithms });",
       "exampleLang": "ts",
       "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/verify.js#L148-L152",
       "sources": [
@@ -550,16 +584,16 @@
       "topic": "core",
       "title": "Handle the three error classes explicitly and return generic auth failures",
       "appliesTo": "jsonwebtoken 9.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Mapping verification failures onto HTTP responses or retry decisions",
-      "guidance": "Verification reports TokenExpiredError ('jwt expired', with expiredAt), NotBeforeError ('jwt not active', with date) and JsonWebTokenError for malformed tokens, bad signatures, invalid algorithm and invalid issuer/audience. Distinguish expired tokens (so a client may refresh) from every other failure (401 without detail), and never echo the raw error message back to the caller, because messages such as 'invalid algorithm' or 'jwt malformed' leak implementation details.",
-      "avoid": "catch (e) { res.status(500).send(e.message) }",
+      "guidance": "Verification reports TokenExpiredError ('jwt expired', with expiredAt), NotBeforeError ('jwt not active', with date) and JsonWebTokenError, the base class of both, for malformed tokens, bad signatures, invalid algorithm and invalid issuer/audience. A forged token can also raise another error: a payload that is not JSON gives a SyntaxError. So answer 401 for every error of verify(), distinguish only expired tokens (so a client may refresh), and never echo the raw error message back to the caller, because messages such as 'invalid algorithm' or 'jwt malformed' leak implementation details.",
+      "avoid": "catch (e) { res.status(500).send(e.message) }, or a 500 for every error that is not a JsonWebTokenError",
       "prefer": "catch (e) { if (e instanceof TokenExpiredError) → refresh path; otherwise → 401 'invalid token' }",
       "checklist": [
         "TokenExpiredError handled separately from other failures",
         "NotBeforeError mapped to 401/403 as appropriate",
         "Response body never includes raw error text",
-        "Unknown errors logged server-side and rethrown"
+        "Errors that are not a JsonWebTokenError are logged and still answered with 401; only verify() is inside the try block"
       ],
       "example": "try {\n  return jwt.verify(token, key, { algorithms: ['RS256'] });\n} catch (err) {\n  if (err instanceof jwt.TokenExpiredError) return { status: 401, code: 'token_expired' };\n  if (err instanceof jwt.NotBeforeError) return { status: 401, code: 'token_not_active' };\n  return { status: 401, code: 'invalid_token' };\n}",
       "exampleLang": "ts",
@@ -577,14 +611,14 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Accepting tokens signed by a shared auth service or across environments",
-      "guidance": "jsonwebtoken has no default values for expiresIn, notBefore, audience, subject or issuer. verify() checks issuer (string or array), audience (string, RegExp or array), subject and jwtid only when you supply them, so two services sharing a signing key will accept each other's tokens unless each pins its own issuer/audience. Validation failures are reported as JsonWebTokenError. Note that malformed option types (for example an issuer that is a number or a RegExp) silently disable the check.",
+      "guidance": "jsonwebtoken has no default values for expiresIn, notBefore, audience, subject or issuer. verify() checks issuer (string or array), audience (string, RegExp or array), subject and jwtid only when you supply them, so two services sharing a signing key will accept each other's tokens unless each pins its own issuer/audience. Validation failures are reported as JsonWebTokenError. An undefined, null or empty value turns a check off without an error, for example issuer: process.env.JWT_ISSUER when the variable is not set; an issuer of another type (a number or a RegExp) does the same. Validate these values at startup.",
       "avoid": "verify(token, key, { algorithms }) with no issuer/audience, or passing non-string/non-array issuer values.",
       "prefer": "verify(token, key, { algorithms: ['RS256'], issuer: 'https://auth.example', audience: 'api://orders', subject: expectedSub })",
       "checklist": [
         "issuer pinned to the expected value(s)",
         "audience pinned to this API's identifier",
         "subject/jwtid checked when the token identifies a session",
-        "Option types are strings or arrays of strings"
+        "Option values come from validated configuration: strings or arrays of strings, never undefined"
       ],
       "example": "jwt.verify(token, key, {\n  algorithms: ['RS256'],\n  issuer: ['https://auth.example', 'https://auth.example/'],\n  audience: 'api://orders',\n  jwtid: expectedJti,\n});",
       "exampleLang": "ts",
@@ -601,7 +635,7 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Calling jwt.sign()",
-      "guidance": "There is no default expiry: a token signed without expiresIn/exp is valid until the verifier rejects it, so an unrecoverable leaked token stays valid forever. expiresIn is expressed in seconds when numeric; a string is parsed by vercel/ms and a string without a unit is milliseconds ('120' means 120 ms, not 120 seconds). notBefore delays activation and iat is added automatically unless noTimestamp is set. Pair short access tokens with a separately validated refresh mechanism rather than long-lived JWTs.",
+      "guidance": "There is no default expiry: a token signed without expiresIn/exp is valid as long as the key is accepted, so a leaked token stays valid forever. expiresIn is expressed in seconds when numeric; a string is parsed by vercel/ms and a string without a unit is milliseconds ('120' means 120 ms, not 120 seconds, so the token is expired at once). An expiresIn of undefined throws. notBefore delays activation and iat is added automatically unless noTimestamp is set. Pair short access tokens with a separately validated refresh mechanism rather than long-lived JWTs.",
       "avoid": "jwt.sign({ sub: userId }, secret) with no expiresIn, or expiresIn: '120' expecting two minutes.",
       "prefer": "jwt.sign({ sub: userId }, privateKey, { algorithm: 'RS256', expiresIn: '15m', issuer, audience })",
       "checklist": [
@@ -623,9 +657,9 @@
       "topic": "signing-and-verification",
       "title": "Pass clockTolerance as a small number of seconds",
       "appliesTo": "jsonwebtoken 9.x",
-      "severity": "should",
+      "severity": "must",
       "when": "Services with mild clock skew between issuer and verifier",
-      "guidance": "clockTolerance is documented as the number of seconds to tolerate when checking the nbf and exp claims and is added to the timestamp in numeric arithmetic (payload.nbf > clockTimestamp + (options.clockTolerance || 0)). A numeric value of a few seconds covers normal skew; a string value is concatenated instead of added, which effectively disables the comparison, so keep it numeric and small. Prefer clock tolerance over ignoreExpiration.",
+      "guidance": "clockTolerance is documented as the number of seconds to tolerate when checking the nbf and exp claims and is added to the timestamp (payload.exp + (options.clockTolerance || 0)). A numeric value of a few seconds covers normal skew. A string is concatenated instead of added: with '30' an expired token verifies forever. Convert a value from the environment with Number() and check it. Prefer clock tolerance over ignoreExpiration.",
       "avoid": "clockTolerance: '30' (string) or a huge tolerance such as 3600.",
       "prefer": "clockTolerance: 30 (number, seconds)",
       "checklist": [
@@ -648,7 +682,7 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "should",
       "when": "Enforcing a maximum session age independent of the exp claim",
-      "guidance": "maxAge (seconds, or an ms timespan string) requires a numeric iat in the payload, otherwise verification fails with 'iat required when maxAge is specified'. When configured, jsonwebtoken computes the deadline from iat and reports TokenExpiredError('maxAge exceeded', …). Because no default iat exists only if noTimestamp is set, leave iat generation enabled and validate maxAge together with expiresIn rather than re-deriving it by hand.",
+      "guidance": "maxAge (seconds, or an ms timespan string) requires a numeric iat in the payload, otherwise verification fails with 'iat required when maxAge is specified'. When configured, jsonwebtoken computes the deadline from iat and reports TokenExpiredError('maxAge exceeded', …). sign() adds iat to an object payload unless noTimestamp is set, so leave that on, and use maxAge together with expiresIn rather than re-deriving it by hand. A string without a unit is milliseconds.",
       "avoid": "notBefore/noTimestamp combinations that strip iat while maxAge is configured, or recomputing iat deltas in application code.",
       "prefer": "verify(token, key, { algorithms: ['RS256'], maxAge: '1h' })",
       "checklist": [
@@ -671,9 +705,9 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "should",
       "when": "Signing keys rotate or several issuers share a verifier",
-      "guidance": "Set a keyid at sign time (options.keyid → header.kid) and look up the corresponding public key in verify(): pass a function as secretOrPublicKey together with a callback. verify() requires the asynchronous form when the key is a function ('verify must be called asynchronous if secret or public key is provided as a callback'); it cannot be combined with the synchronous 3-argument call. Keep candidate keys ordered and bounded so retired keys are dropped promptly.",
+      "guidance": "Set a keyid at sign time (options.keyid → header.kid) and look up the corresponding public key in verify(): pass a function as secretOrPublicKey together with a callback. verify() requires the asynchronous form when the key is a function ('verify must be called asynchronous if secret or public key is provided as a callback'); it cannot be combined with the synchronous 3-argument call. The function must call its callback: a returned Promise is ignored, so with an async function that only returns the key verify() never completes. Keep the key set small and drop retired keys promptly.",
       "avoid": "Passing a key-lookup function to a synchronous verify() call, or returning a key chosen from the token's alg.",
-      "prefer": "verify(token, (header, cb) => cb(null, keys[header.kid]), { algorithms: ['RS256'] }, onVerified)",
+      "prefer": "verify(token, (header, cb) => cb(null, publicKeys.get(header.kid)), { algorithms: ['RS256'] }, onVerified)",
       "checklist": [
         "kid set on every signed token",
         "getKey maps kid to a known key only",
@@ -718,7 +752,7 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Configuring verify() or sign() in production code",
-      "guidance": "'none' produces an unsigned token. jsonwebtoken 9 rejects unsigned tokens unless 'none' is listed explicitly ('please specify \"none\" in \"algorithms\" to verify unsigned tokens'), and sign() only accepts a falsy key when algorithm is 'none'. Listing 'none' in a production allow-list therefore disables the signature check entirely. Keep 'none' in test fixtures only and assert in review that no production verifier includes it.",
+      "guidance": "'none' produces an unsigned token. jsonwebtoken 9 rejects unsigned tokens unless 'none' is listed explicitly ('please specify \"none\" in \"algorithms\" to verify unsigned tokens'), and sign() only accepts a falsy key when algorithm is 'none'. With 'none' in the list, a token without a signature is accepted as soon as the key is missing, for example when an environment variable is not set or a key lookup returns undefined; only a present key still gives 'jwt signature is required'. Keep 'none' in test fixtures only and assert in review that no production verifier includes it.",
       "avoid": "algorithms: ['RS256', 'none'] or a configurable algorithm list that can resolve to 'none'.",
       "prefer": "algorithms pinned to the asymmetric algorithm in use, with no unsigned fallback",
       "checklist": [
@@ -727,7 +761,7 @@
         "Algorithm configuration validated against an allow-list at startup",
         "sign() never called with { algorithm: 'none' } outside fixtures"
       ],
-      "example": "const ALLOWED = ['RS256'];\nif (!ALLOWED.includes(configuredAlg)) throw new Error('unsupported algorithm');\njwt.verify(token, key, { algorithms: ALLOWED });",
+      "example": "const ALLOWED: jwt.Algorithm[] = ['RS256'];\nif (!ALLOWED.includes(configuredAlg as jwt.Algorithm)) throw new Error('unsupported algorithm');\njwt.verify(token, key, { algorithms: ALLOWED });",
       "exampleLang": "ts",
       "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L373-L373",
       "sources": [
@@ -742,7 +776,7 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Accepting tokens in a service that also exposes a public key or JWKS",
-      "guidance": "The 9.0.0 release fixed four CVEs, including an insecure default algorithm in jwt.verify() (CVE-2022-23540) and a key-retrieval flaw that allowed forgeable tokens when an RSA public key could be used as an HMAC secret (CVE-2022-23541), plus unrestricted key types (CVE-2022-23539) and an arbitrary file write (CVE-2022-23529). The library now rejects key-type/algorithm mismatches, but the allow-list is still the verifier's responsibility: pin algorithms, allow only the intended key for each algorithm and upgrade jsonwebtoken so these guards are present.",
+      "guidance": "The 9.0.0 release fixed an insecure default algorithm in jwt.verify() (CVE-2022-23540), a key-retrieval flaw that allowed forgeable tokens when an RSA public key could be used as an HMAC secret (CVE-2022-23541) and unrestricted key types (CVE-2022-23539). 9.0.3 moves to jws 4.0.1, which fixes an HMAC verification flaw in jws (CVE-2025-65945). The library now rejects key-type/algorithm mismatches, but the allow-list is still the verifier's responsibility: pin algorithms, allow only the intended key for each algorithm and keep jsonwebtoken up to date so these guards are present.",
       "avoid": "A verifier that accepts both HS* and RS* for the same key material, or staying on jsonwebtoken < 9.",
       "prefer": "One algorithm family per trust boundary, with algorithms: [...] pinned and jsonwebtoken >= 9.0.3",
       "checklist": [
@@ -751,12 +785,14 @@
         "jsonwebtoken pinned to >= 9.0.3",
         "Dependency audit covers jsonwebtoken advisories"
       ],
-      "example": "// One verifier per trust boundary\nconst verifyServiceToken = (t) => jwt.verify(t, servicePublicKey, { algorithms: ['RS256'] });\nconst verifySessionToken = (t) => jwt.verify(t, sessionSecret, { algorithms: ['HS256'] });",
+      "example": "// One verifier per trust boundary\nconst verifyServiceToken = (t: string) => jwt.verify(t, servicePublicKey, { algorithms: ['RS256'] });\nconst verifySessionToken = (t: string) => jwt.verify(t, sessionSecret, { algorithms: ['HS256'] });",
       "exampleLang": "ts",
       "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/CHANGELOG.md#L20-L36",
       "sources": [
+        "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/CHANGELOG.md#L8-L10",
         "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/CHANGELOG.md#L31-L36",
-        "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L144-L149"
+        "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L144-L149",
+        "https://github.com/advisories/GHSA-869p-cjfg-cm3x"
       ]
     },
     {
@@ -766,7 +802,7 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Signing or verifying with RS*/PS* keys",
-      "guidance": "jsonwebtoken enforces a 2048-bit minimum modulus for RSA signing keys and the README documents allowInsecureKeySizes as the only bypass; 9.0.0 made the 2048-bit minimum a breaking change. allowInvalidAsymmetricKeyTypes is described as intended only for backwards compatibility and should be avoided: with it set, validateAsymmetricKey() is skipped and algorithm/key mismatches (wrong curve for ES*, bad RSA-PSS parameters) are no longer rejected. Rotate out short keys instead of relaxing the checks.",
+      "guidance": "sign() enforces a 2048-bit minimum modulus for RSA keys and the README documents allowInsecureKeySizes as the only bypass; 9.0.0 made the minimum a breaking change. verify() does not check the size, so a short public key is accepted there: check the keys that you import. allowInvalidAsymmetricKeyTypes is described as intended only for backwards compatibility and should be avoided: with it set, validateAsymmetricKey() is skipped, so the curve for ES* and the RSA-PSS parameters are no longer checked. Rotate out short keys instead of relaxing the checks.",
       "avoid": "allowInsecureKeySizes: true, allowInvalidAsymmetricKeyTypes: true, or 1024-bit RSA keys.",
       "prefer": "2048-bit (or larger) RSA keys and default key validation",
       "checklist": [
@@ -791,23 +827,23 @@
       "appliesTo": "jsonwebtoken 9.x",
       "severity": "must",
       "when": "Loading the secretOrPrivateKey/secretOrPublicKey used by sign() or verify()",
-      "guidance": "Keys are plain strings (utf-8 encoded), Buffers, objects { key, passphrase } or KeyObjects; the README shows Buffer.from(secret, 'base64') for HMAC secrets so binary keys are not mangled by encoding. Load them from a secret manager or environment configuration that is never logged, set an explicit algorithm with every sign() call (the default is HS256, which would silently downgrade an asymmetric deployment), and rotate keys on a schedule using kid-based lookup so old tokens remain verifiable during the overlap. Never mutate payloads for logging with mutatePayload: true.",
-      "avoid": "Hard-coded secrets, checking a private key into the repository, or omitting algorithm so RS256 deployments silently sign with HS256.",
+      "guidance": "Keys are plain strings (utf-8 encoded), Buffers, objects { key, passphrase } (sign only) or KeyObjects; the README shows Buffer.from(secret, 'base64') for HMAC secrets so binary keys are not mangled by encoding. jsonwebtoken does not check the length of an HMAC secret: one character and even an empty Buffer are accepted, so check for at least 32 bytes yourself. Load keys from a secret manager or environment configuration that is never logged, set an explicit algorithm with every sign() call (the default is HS256; with a private key sign() then throws), and rotate keys on a schedule using kid-based lookup so old tokens remain verifiable during the overlap. Do not log payloads.",
+      "avoid": "Hard-coded secrets, checking a private key into the repository, or Buffer.from(value, 'base64') without a length check: an empty value gives an empty key that everybody can use.",
       "prefer": "Secrets from a manager, algorithm always explicit, kid + rotation overlap window",
       "checklist": [
         "Secret/key loaded from a secret manager, not source control",
         "algorithm set explicitly on every sign() call",
-        "HMAC secrets handled as Buffers when binary",
+        "HMAC secrets handled as Buffers when binary and checked for at least 32 bytes at startup",
         "Rotation window overlapping with kid lookup",
         "Secrets excluded from logs and error messages"
       ],
-      "example": "const secret = Buffer.from(process.env.SESSION_SECRET_B64!, 'base64');\njwt.sign({ sub }, secret, { algorithm: 'HS256', expiresIn: '1h' });",
+      "example": "const secret = Buffer.from(process.env.SESSION_SECRET_B64 ?? '', 'base64');\nif (secret.length < 32) throw new Error('SESSION_SECRET_B64 needs at least 32 bytes');\njwt.sign({ sub }, secret, { algorithm: 'HS256', expiresIn: '1h' });",
       "exampleLang": "ts",
       "source": "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L36-L38",
       "sources": [
         "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L140-L140",
         "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L42-L54",
-        "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/README.md#L377-L377"
+        "https://github.com/auth0/node-jsonwebtoken/blob/ed59e76ea37a80f54b833668c02a5271984dcba3/sign.js#L110-L131"
       ]
     },
     {
@@ -815,9 +851,9 @@
       "topic": "security-and-algorithms",
       "title": "Remember that JWT payloads are readable and that the X.509 chain is not validated",
       "appliesTo": "jsonwebtoken 9.x",
-      "severity": "should",
+      "severity": "must",
       "when": "Deciding what to put in a token and how tokens are transported",
-      "guidance": "A JWT is signed, not encrypted: anyone holding the token can base64url-decode the payload and header, so secrets, internal identifiers and personal data must stay out of claims (keep claims to sub, iss, aud, exp, iat, jti, roles). Transport tokens only over TLS and in headers or secure cookies. The project also lists 'X.509 certificate chain is not checked' as a known TODO, so do not treat an x5c header as a trusted chain; validate the signing key out of band. Refresh logic should be designed cautiously: the docs warn to think carefully whether auto-refreshing a JWT introduces new vulnerabilities.",
+      "guidance": "A JWT is signed, not encrypted: anyone holding the token can base64url-decode the payload and header, so secrets, internal identifiers and personal data must stay out of claims (keep claims to sub, iss, aud, exp, iat, jti, roles). Transport tokens only over TLS and in headers or secure cookies. The project also lists 'X.509 certificate chain is not checked' as a known TODO, so do not treat an x5c header as a trusted chain; validate the signing key out of band. The README also warns to think carefully whether auto-refreshing a JWT introduces new vulnerabilities.",
       "avoid": "Storing passwords, API keys or PII in claims, and trusting an embedded x5c certificate chain.",
       "prefer": "Minimal claims, TLS-only transport, out-of-band key trust and deliberate refresh rules",
       "checklist": [

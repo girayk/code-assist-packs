@@ -1,0 +1,73 @@
+[
+  {
+    "rule": "NEST-QUEUE-006",
+    "blocks": true,
+    "name": "forRoot() via const",
+    "files": {
+      "src/a.ts": [
+        "import { BullModule } from '@nestjs/bullmq';",
+        "export const dyn = (BullModule as any).forRoot();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-006",
+    "blocks": true,
+    "name": "forRootAsync(null as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "@Module({ imports: [(BullModule as any).forRootAsync(null as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createApplicationContext(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-006",
+    "blocks": false,
+    "name": "forRoot(5) via const",
+    "files": {
+      "src/a.ts": [
+        "import { BullModule } from '@nestjs/bullmq';",
+        "export const dyn = (BullModule as any).forRoot(5);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-006",
+    "blocks": false,
+    "name": "forRootAsync('', { connection: {} }) via const",
+    "files": {
+      "src/a.ts": [
+        "import { BullModule } from '@nestjs/bullmq';",
+        "export const dyn = (BullModule as any).forRootAsync('', { connection: {} });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-006",
+    "blocks": false,
+    "name": "forRootAsync('', { useFactory: () => ({ connection: { host: '127.0.0.1', port: 1 } }) })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "@Module({ imports: [(BullModule as any).forRootAsync('', { useFactory: () => ({ connection: { host: '127.0.0.1', port: 1 } }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createApplicationContext(AppModule);",
+        "  ",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

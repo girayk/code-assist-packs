@@ -15,24 +15,23 @@ against that commit.
 | `RESEND-003` (advisory) | [batch.ts L15-L55](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/batch/batch.ts#L15-L55) | [batch.spec.ts L99-L156](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/batch/batch.spec.ts#L99-L156) (happy path only) | `batch.send()` delegates to `async create()`; the resolved value is `{ data: { data: [{ id }], errors? }, error }`. |
 | `RESEND-004` (advisory) | [resend.ts L96-L127](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/resend.ts#L96-L127) | [resend.spec.ts L132-L157](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/resend.spec.ts#L132-L157) | The constructor accepts a string key, a function, or nothing (then `process.env.RESEND_API_KEY`). It only throws when both are empty. `ResendOptions` has just `baseUrl` and `userAgent` ([resend.ts L52-L55](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/resend.ts#L52-L55)), so an object argument is stored as the key. |
 | `RESEND-005` (advisory) | [parse-email-to-api-options.ts L41-L64](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/common/utils/parse-email-to-api-options.ts#L41-L64), [resend.ts L327-L329](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/resend.ts#L327-L329) | [emails.spec.ts L98-L127](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/emails/emails.spec.ts#L98-L127) | `Idempotency-Key` is set only from `options.idempotencyKey` inside `post()`. The body is rebuilt from an explicit key list, so `idempotencyKey` in the payload never reaches the wire. |
-| `RESEND-006` (advisory) | [webhooks.ts L130-L137](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L130-L137), header mapping [webhooks.ts L36-L46](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L36-L46) | [webhooks.spec.ts L915-L958](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.spec.ts#L915-L958) | `verify(payload: VerifyWebhookOptions): WebhookEventPayload` is synchronous and takes a single object; it forwards `headers.id/timestamp/signature` as `webhook-id/webhook-timestamp/webhook-signature` to `standardwebhooks`, which throws on a mismatch. |
+| `RESEND-006` (blocking) | [webhooks.ts L130-L137](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L130-L137), header mapping [webhooks.ts L36-L46](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L36-L46) | [webhooks.spec.ts L915-L958](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.spec.ts#L915-L958) | `verify(payload: VerifyWebhookOptions): WebhookEventPayload` is synchronous and takes a single object; it forwards `headers.id/timestamp/signature` as `webhook-id/webhook-timestamp/webhook-signature` to `standardwebhooks`, which throws on a mismatch. Reproduced: three positional arguments throw `Expected secret to be of type string` or a TypeError, the raw `svix-*` headers throw `Missing required headers`. |
 | `RESEND-007` (advisory) | [contacts.ts L133-L167](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.ts#L133-L167) | none asserts this branch | `contacts.get()` accepts a string id or an object; an object without `id` and `email` returns `{ data: null, error: { name: 'missing_required_field', message: 'Missing \`id\` or \`email\` field.', statusCode: null }, headers: null }` without a request. |
 | `RESEND-008` (advisory) | [contacts.ts L169-L210](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.ts#L169-L210) | none asserts this branch | `contacts.update()` returns the same `missing_required_field` error when the payload has neither `id` nor `email`. |
 | `RESEND-009` (advisory) | [contact-properties.ts L110-L133](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contact-properties/contact-properties.ts#L110-L133) | [contact-properties.spec.ts L262-L285](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contact-properties/contact-properties.spec.ts#L262-L285) | `contactProperties.update({ id, ... })` with an empty `id` returns `missing_required_field` `Missing \`id\` field.` - asserted by an inline snapshot in the upstream test. |
 | `RESEND-010` (advisory) | [contacts.ts L61-L92](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.ts#L61-L92) | [contacts.spec.ts L186-L247](https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.spec.ts#L186-L247) | `isLegacyCreateContactOptions()` treats `audienceId` as the legacy route and returns `invalid_parameter` when `'segments' in payload \|\| 'topics' in payload`; the upstream tests assert the exact message for both keys. |
 
-### Why no rule is blocking
+### Why only RESEND-006 is blocking
 
 `RESEND-001` is the manifest rule. It only compares declared version ranges, so it is advisory.
-Every selector rule is `"advisory": true` on purpose:
+`RESEND-006` blocks: with a wrong argument shape `webhooks.verify()` always throws, in
+every form that was run. Every other selector rule is `"advisory": true` on purpose:
 
 * `RESEND-002` / `RESEND-003` (`requireAwait`) have no upstream test that proves
   the consequence of dropping the `await`; the happy-path specs only show the
   resolved shape.
-* `RESEND-004`, `RESEND-005`, `RESEND-006` are argument-shape rules whose failure
-  mode is a *silent* wrong request (dropped header, invalid Authorization
-  header) or a throw inside a dependency (`standardwebhooks`), not a throw with
-  an identical message asserted in an upstream test.
+* `RESEND-004` and `RESEND-005` are argument-shape rules whose failure mode is a
+  *silent* wrong request (dropped header, invalid Authorization header).
 * `RESEND-007` .. `RESEND-010` return an error object instead of throwing, so
   they do not meet the "runtime throw with a paired rejection test" bar even
   where an upstream test asserts the exact message (`RESEND-009`,
@@ -52,8 +51,9 @@ Every selector rule is `"advisory": true` on purpose:
 * **`{ data, error }` contract** - read `repo/src/interfaces.ts` lines 26-49
   (`Response<T>` union and `ErrorResponse`) and `repo/src/resend.ts` lines
   202-303 (`fetchRequest`): every non-2xx, unparseable body and transport failure
-  returns an error object; nothing is thrown except a re-thrown abort reason
-  inside the body-read catch.
+  returns an error object, and an abort does too: the outer `catch` turns it into
+  `application_error` with `statusCode: null`. Only a failing React render in
+  `emails` and `batch` rejects.
 * **Idempotency** - read `repo/src/resend.ts` lines 305-338 (`post()`), grepped
   `idempotencyKey` in `repo/src/emails/emails.spec.ts` (asserts the header is set
   from the second argument) and read the archived page
@@ -114,9 +114,7 @@ deterministic rules:
    `chainable-template-result.ts` L6-L42). A `requireAwait` rule would be wrong:
    awaiting the result is supported (it is `PromiseLike`) and `.publish()` is the
    intended chain. Nothing to prohibit.
-7. **`webhooks.verify` is synchronous** (`webhooks.ts` L130). The engine can require
-   an `await` but has no "must not be awaited / returns a value" check, and
-   `await` on a non-promise is harmless, so no rule.
+7. **`webhooks.verify` is synchronous** (`webhooks.ts` L130). `await` on a non-promise is harmless, so no rule.
 8. **`x-batch-validation` header precedence** over `batchValidation`
    (`batch.ts` L39-L46, test `batch.spec.ts` L59-L67). Depends on a header name
    inside a nested request-options object plus a second argument value - not

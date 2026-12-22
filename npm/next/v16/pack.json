@@ -96,9 +96,10 @@
       "checks": [
         {
           "fields": [
-            "href"
+            "href",
+            "as"
           ],
-          "expect": "present",
+          "expect": "atLeastOnePresent",
           "rule": {
             "id": "NEXT-LINK-001",
             "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/link.mdx#L58-L81",
@@ -138,7 +139,8 @@
             "id": "NEXT-IMAGE-001",
             "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/image.mdx#L104-L118",
             "requirement": "A remote image needs both dimensions unless fill is enabled.",
-            "fix": "Supply the intrinsic width and height or use fill with an appropriate parent."
+            "fix": "Supply the intrinsic width and height or use fill with an appropriate parent.",
+            "advisory": true
           }
         }
       ]
@@ -205,9 +207,10 @@
         },
         "rule": {
           "id": "NEXT-REVALIDATE-001",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45",
           "requirement": "revalidateTag requires a cacheLife profile as its second argument in Next.js 16; the single-argument form is deprecated and produces a TypeScript error.",
-          "fix": "Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately."
+          "fix": "Pass a profile, for example revalidateTag('posts', 'max'), or call updateTag(tag) inside a Server Action when the write must be visible immediately.",
+          "advisory": true
         }
       }
     },
@@ -220,15 +223,20 @@
       "from": "next/router",
       "when": {
         "files": [
-          "app/**",
-          "src/app/**",
-          "**/app/**"
+          "app/**/page.[jt]s*",
+          "app/**/layout.[jt]s*",
+          "src/app/**/page.[jt]s*",
+          "src/app/**/layout.[jt]s*",
+          "apps/*/app/**/page.[jt]s*",
+          "apps/*/app/**/layout.[jt]s*",
+          "apps/*/src/app/**/page.[jt]s*",
+          "apps/*/src/app/**/layout.[jt]s*"
         ]
       },
       "prohibit": {
         "id": "NEXT-ROUTER-001",
-        "source": "https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx",
-        "requirement": "useRouter imported from next/router reads the Pages Router context and throws \"NextRouter was not mounted\" when it runs inside the app directory (the check is scoped to app/** files, so pages-directory usage stays valid).",
+        "source": "https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx#L9-L15",
+        "requirement": "useRouter imported from next/router reads the Pages Router context and throws \"NextRouter was not mounted\" when an App Router page or layout renders it (only page and layout files under app/ are checked; a component under app/ can still be used by a pages/ route).",
         "fix": "Import useRouter from next/navigation in App Router Client Components, or use next/compat/router for code shared with the pages directory during a migration."
       }
     }
@@ -306,7 +314,7 @@
           "reserved": "children",
           "groupRule": {
             "id": "NEXT-GROUP-001",
-            "source": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+            "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31",
             "requirement": "Different groups cannot publish the same static page URL.",
             "fix": "Change one public path or keep a single page."
           },
@@ -502,7 +510,7 @@
           "id": "NEXT-REWRITE-001",
           "requirement": "Every rewrite needs a path source and a valid destination prefix.",
           "fix": "Use a source starting with / and a destination starting with /, http:// or https://.",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L272-L293",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/lib/load-custom-routes.ts#L290-L313",
           "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/invalid-custom-routes/invalid-custom-routes.test.ts#L211-L300"
         },
         "phases": [
@@ -583,7 +591,7 @@
         "rule": {
           "id": "NEXT-FILE-001",
           "requirement": "An App Router error boundary must be a Client Component.",
-          "fix": "Place the client directive at the beginning of the boundary module or export a Client Component.",
+          "fix": "Put 'use client' at the top of the error file itself. A re-export or a wrapper around a Client Component from another file fails too.",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L21"
         }
       },
@@ -857,7 +865,7 @@
         "override": "instrumentationInject",
         "rule": {
           "id": "NEXT-INSTRUMENT-001",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/lib/router-utils/instrumentation-globals.external.ts#L156-L167",
           "requirement": "The Node.js server calls a truthy register export during instrumentation startup.",
           "fix": "Export a register function or omit the optional hook."
         }
@@ -914,7 +922,8 @@
           "id": "NEXT-EXPORT-API",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/02-guides/static-exports.mdx#L284-L334",
           "requirement": "Static output cannot serve Pages API routes.",
-          "fix": "Use a server deployment or move the API to a separate service."
+          "fix": "Use a server deployment or move the API to a separate service.",
+          "advisory": true
         }
       },
       {
@@ -967,7 +976,7 @@
         "rule": {
           "id": "NEXT-LOADING-001",
           "advisory": true,
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/app-render/create-component-tree.tsx",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/app-render/create-component-tree.tsx#L444",
           "requirement": "A numeric default export cannot render as the active segment's loading component.",
           "fix": "Export a React component from the loading entry."
         }
@@ -991,7 +1000,7 @@
         "rule": {
           "id": "NEXT-CONFIG-001",
           "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/production/page-extensions/page-extensions.test.ts#L23-L47",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L423-L441",
           "requirement": "An explicit pageExtensions list must be a non-empty array of strings.",
           "fix": "Supply a non-empty array of extension strings or remove pageExtensions."
         }
@@ -1003,7 +1012,7 @@
         "rule": {
           "id": "NEXT-CONFIG-002",
           "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/dist-dir/dist-dir.test.ts#L30-L47",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L406-L419",
           "requirement": "An explicit build output directory must be a non-blank string.",
           "fix": "Use a non-blank directory name or remove distDir."
         }
@@ -1013,8 +1022,7 @@
         "expect": "pathPrefix",
         "rule": {
           "id": "NEXT-CONFIG-003",
-          "advisory": true,
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L755-L778",
           "requirement": "A non-empty basePath must start with a slash and must not end with one.",
           "fix": "Use an empty string or a path such as /shop."
         }
@@ -1024,7 +1032,7 @@
         "truthyEquals": "server",
         "rule": {
           "id": "NEXT-TARGET-001",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/config.ts#L2363-L2367",
           "requirement": "A truthy legacy deployment target other than server is unsupported.",
           "fix": "Remove target and select a supported output mode if needed."
         }
@@ -1092,7 +1100,8 @@
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L141-L147",
           "requirement": "Each root layout must define html and body.",
           "fix": "Render html and body in this root layout.",
-          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/development/app-dir/missing-required-html-tags/index.test.ts#L10-L66"
+          "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/development/app-dir/missing-required-html-tags/index.test.ts#L10-L66",
+          "advisory": true
         }
       },
       "placement": {
@@ -1106,7 +1115,8 @@
           "id": "NEXT-SCRIPT-001",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83",
           "requirement": "Early scripts belong in a root layout or the Pages document.",
-          "fix": "Move beforeInteractive to the root layout or Pages document, or choose an appropriate strategy."
+          "fix": "Move beforeInteractive to the root layout or Pages document, or choose an appropriate strategy.",
+          "advisory": true
         }
       },
       "excludeCall": {
@@ -1134,7 +1144,8 @@
           "id": "NEXT-FETCH-001",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/04-functions/fetch.mdx#L70-L79",
           "requirement": "A server fetch cannot combine no-store with a positive revalidation interval.",
-          "fix": "Choose the intended caching policy and remove the conflicting option."
+          "fix": "Choose the intended caching policy and remove the conflicting option.",
+          "advisory": true
         }
       },
       "document": {
@@ -1147,7 +1158,8 @@
           "id": "NEXT-FILE-002",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L163-L167",
           "requirement": "The global error entry replaces the root document and requires html and body.",
-          "fix": "Render html and body in the global error component."
+          "fix": "Render html and body in the global error component.",
+          "advisory": true
         }
       },
       "boundary": {
@@ -1286,7 +1298,7 @@
         "rejectRule": {
           "id": "NEXT-TEST-001",
           "test": "https://github.com/vercel/next.js/blob/v16.5.2/test/e2e/next-test/next-test.test.ts#L112-L161",
-          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/cli/next-test.ts",
+          "source": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/cli/next-test.ts#L76-L93",
           "requirement": "This Next.js experimental-test command does not support Vitest as its runner.",
           "fix": "Run Vitest directly or select a supported runner for experimental-test."
         }
@@ -1298,7 +1310,7 @@
       "id": "NEXT-BP-001",
       "topic": "core",
       "title": "Keep Server Components the default and move 'use client' to leaf components",
-      "severity": "must",
+      "severity": "should",
       "when": "Deciding where a component renders: a route segment, a layout, or shared UI",
       "guidance": "Layouts and pages are Server Components by default, so they can query databases, call internal services, and keep secrets off the client. Add 'use client' only to the module that needs state, event handlers, lifecycle effects, or browser APIs (window, localStorage, navigator). The directive marks a boundary, not a single component: every module imported from a client file joins the client bundle. Keep the boundary as deep as possible so the rest of the tree still renders and streams on the server.",
       "avoid": "Putting 'use client' at the top of a layout or page so that one button becomes interactive",
@@ -1309,7 +1321,7 @@
         "Pass only serializable props across the boundary",
         "Pass Server Components into client files as children props instead of importing them"
       ],
-      "example": "// app/[id]/page.tsx — Server Component (no directive)\nexport default async function Page({ params }: { params: Promise<{ id: string }> }) {\n  const { id } = await params\n  const post = await getPost(id)\n  return (\n    <main>\n      <h1>{post.title}</h1>\n      <LikeButton likes={post.likes} />\n    </main>\n  )\n}\n\n// app/ui/like-button.tsx\n'use client'\nimport { useState } from 'react'\nexport default function LikeButton({ likes }: { likes: number }) {\n  const [count, setCount] = useState(likes)\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\n}",
+      "example": "// app/[id]/page.tsx — Server Component (no directive)\nimport { getPost } from '@/app/lib/posts'\nimport LikeButton from '@/app/ui/like-button'\n\nexport default async function Page({ params }: { params: Promise<{ id: string }> }) {\n  const { id } = await params\n  const post = await getPost(id)\n  return (\n    <main>\n      <h1>{post.title}</h1>\n      <LikeButton likes={post.likes} />\n    </main>\n  )\n}\n\n// app/ui/like-button.tsx\n'use client'\nimport { useState } from 'react'\nexport default function LikeButton({ likes }: { likes: number }) {\n  const [count, setCount] = useState(likes)\n  return <button onClick={() => setCount(count + 1)}>{count}</button>\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
       "sources": [
@@ -1321,10 +1333,10 @@
       "id": "NEXT-BP-002",
       "topic": "core",
       "title": "Treat caching as opt-in: nothing is cached unless you ask for it",
-      "severity": "must",
+      "severity": "should",
       "when": "Reading data in a Server Component, Route Handler, or cached helper",
       "guidance": "In Next.js 16 `fetch` requests are not cached by default. Without Cache Components, cache a request with `{ cache: 'force-cache' }` or a positive `next.revalidate`, and cache non-fetch work with `unstable_cache`. With `cacheComponents: true`, put the `'use cache'` directive on the async function or component that produces the value and set a lifetime with `cacheLife`. Never assume a repeated fetch is deduplicated across requests: only the React render pass memoizes identical `fetch` calls.",
-      "avoid": "Relying on implicit caching of `fetch` or on a `revalidate` export to make data fresh",
+      "avoid": "Relying on implicit caching of `fetch`",
       "prefer": "Explicit `'use cache'` plus `cacheLife`/`cacheTag`, or `{ cache: 'force-cache' }` on the exact request",
       "checklist": [
         "Decide per data source whether it is cached, and declare it in code",
@@ -1332,7 +1344,7 @@
         "Remove `cache: 'no-store'` where a positive `next.revalidate` is also set",
         "Remember Route Handlers get no fetch memoization"
       ],
-      "example": "import { cacheLife, cacheTag } from 'next/cache'\n\nexport async function getProducts() {\n  'use cache'\n  cacheLife('hours')\n  cacheTag('products')\n  return db.query('SELECT * FROM products')\n}",
+      "example": "import { cacheLife, cacheTag } from 'next/cache'\nimport { db } from '@/lib/db'\n\nexport async function getProducts() {\n  'use cache'\n  cacheLife('hours')\n  cacheTag('products')\n  return db.query('SELECT * FROM products')\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/getting-started/caching",
       "sources": [
@@ -1378,7 +1390,7 @@
         "Await `cookies()`, `headers()`, and `draftMode()` before calling methods on them",
         "Do not await `params` at the top of a layout if the layout should prerender"
       ],
-      "example": "export default async function Page(props: PageProps<'/blog/[slug]'>) {\n  const { slug } = await props.params\n  const query = await props.searchParams\n  const cookieStore = await cookies()\n  const session = cookieStore.get('session')?.value\n  return <Post slug={slug} query={query} session={session} />\n}",
+      "example": "import { cookies } from 'next/headers'\nimport { Post } from '@/app/ui/post'\n\nexport default async function Page(props: PageProps<'/blog/[slug]'>) {\n  const { slug } = await props.params\n  const query = await props.searchParams\n  const cookieStore = await cookies()\n  const session = cookieStore.get('session')?.value\n  return <Post slug={slug} query={query} session={session} />\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/guides/upgrading/version-16",
       "sources": [
@@ -1390,7 +1402,7 @@
       "id": "NEXT-BP-005",
       "topic": "core",
       "title": "Invalidate by tag with a cacheLife profile; never call revalidatePath to clear everything",
-      "severity": "must",
+      "severity": "should",
       "when": "Refreshing cached data after a mutation in a Server Action or Route Handler",
       "guidance": "`revalidateTag` and `updateTag` target the tags you attached with `cacheTag`, while `revalidatePath` invalidates every cached entry under a route and over-invalidates. In Next.js 16 `revalidateTag` requires a second argument, the cacheLife profile that sets how long stale content may be served while fresh content generates; the single-argument form is deprecated and is a TypeScript error. Use `updateTag` when the caller must see its own write immediately.",
       "avoid": "`revalidateTag('posts')` with one argument, or `revalidatePath('/')` after every mutation",
@@ -1401,7 +1413,7 @@
         "Use `updateTag` only inside Server Actions",
         "Reserve `revalidatePath` for routes whose tags you cannot know"
       ],
-      "example": "import { revalidateTag } from 'next/cache'\n\nexport async function updateArticle(articleId: string) {\n  'use server'\n  await db.article.update({ where: { id: articleId }, data: { draft: false } })\n  revalidateTag(`article-${articleId}`, 'max')\n}",
+      "example": "import { revalidateTag } from 'next/cache'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\n\nexport async function publishArticle(articleId: string) {\n  'use server'\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.article.update({\n    where: { id: articleId, authorId: session.user.id },\n    data: { draft: false },\n  })\n  revalidateTag(`article-${articleId}`, 'max')\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/getting-started/revalidating",
       "sources": [
@@ -1447,7 +1459,7 @@
         "Trigger the action from a form or an event handler",
         "Revalidate before `redirect`, since `redirect` throws and ends execution"
       ],
-      "example": "// BAD: mutation during render\nexport default async function Page({ searchParams }) {\n  if ((await searchParams).logout) {\n    const cookieStore = await cookies()\n    cookieStore.delete('AUTH_TOKEN')\n  }\n  return <UserProfile />\n}\n\n// GOOD: mutation in a Server Action\nasync function logout() {\n  'use server'\n  const cookieStore = await cookies()\n  cookieStore.delete('AUTH_TOKEN')\n  redirect('/login')\n}",
+      "example": "import { cookies } from 'next/headers'\nimport { redirect } from 'next/navigation'\n\n// BAD: mutation during render\nexport default async function Page({ searchParams }) {\n  if ((await searchParams).logout) {\n    const cookieStore = await cookies()\n    cookieStore.delete('AUTH_TOKEN')\n  }\n  return <UserProfile />\n}\n\n// GOOD: mutation in a Server Action\nasync function logout() {\n  'use server'\n  const cookieStore = await cookies()\n  cookieStore.delete('AUTH_TOKEN')\n  redirect('/login')\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/guides/data-security",
       "sources": [
@@ -1459,7 +1471,7 @@
       "id": "NEXT-BP-008",
       "topic": "app-router-and-layouts",
       "title": "Render <html> and <body> in the root layout, and only there",
-      "severity": "must",
+      "severity": "should",
       "when": "Creating or refactoring app/layout.tsx or a global-error.tsx",
       "guidance": "The root layout is the outermost element Next.js renders and it must define the `html` and `body` tags. Nested layouts must not repeat them. `global-error.tsx` replaces the root layout while an error is active, so it renders its own `html` and `body` and must be a Client Component. Attach `next/font` variables and the `lang` attribute here so every route inherits them.",
       "avoid": "A root layout that returns a fragment, or a nested layout that adds a second html/body pair",
@@ -1470,11 +1482,11 @@
         "Give global-error.tsx its own html and body plus a client directive",
         "Keep nested layouts free of document-level tags"
       ],
-      "example": "// app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" className={inter.variable}>\n      <body>{children}</body>\n    </html>\n  )\n}",
+      "example": "// app/layout.tsx\nimport { Inter } from 'next/font/google'\n\nconst inter = Inter({ subsets: ['latin'], variable: '--font-inter' })\n\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\" className={inter.variable}>\n      <body>{children}</body>\n    </html>\n  )\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
       "sources": [
-        "https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/docs/01-app/01-getting-started/10-error-handling.mdx",
+        "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/10-error-handling.mdx#L401-L420",
         "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
       ]
     },
@@ -1484,7 +1496,7 @@
       "title": "Use route groups to share layouts without adding a URL segment",
       "severity": "should",
       "when": "Two areas of the app need different layouts or a separate root layout but no path prefix",
-      "guidance": "A folder wrapped in parentheses such as `(marketing)` organizes routes and can hold its own layout, but it adds nothing to the URL. That makes it the tool for per-area shells, and for giving a subsection its own root layout with a different html: put the document tags in the group layout and keep the top-level app/layout.tsx, or make the group the only root. Two groups that publish the same static URL collide and fail the build, so the public path, not the group name, stays the source of truth.",
+      "guidance": "A folder wrapped in parentheses such as `(marketing)` organizes routes and can hold its own layout, but it adds nothing to the URL. That makes it the tool for per-area shells, and for giving a subsection its own root layout with a different html: remove the top-level app/layout.tsx and put the html and body tags in the layout of every group. The home page then has to live inside one of the groups, and moving between two root layouts is a full page load. Two groups that publish the same static URL collide and fail the build, so the public path, not the group name, stays the source of truth.",
       "avoid": "Creating a `(dashboard)` group and a `dashboard` folder for the same public path",
       "prefer": "One group per layout shell, with distinct public paths inside each",
       "checklist": [
@@ -1504,16 +1516,16 @@
       "title": "Give every parallel route slot a default.js",
       "severity": "must",
       "when": "Adding a named slot such as @modal or @sidebar next to a layout",
-      "guidance": "All parallel route slots require an explicit `default.js` in Next.js 16 and the build fails without one. The default is what renders when the slot has no matching child route, so it decides whether an unmatched URL shows a 404 (`notFound()`) or renders nothing (`return null`). The only exceptions are a slot inside a catch-all segment and a slot whose parent segment has no child routes.",
-      "avoid": "Creating app/@modal/page.tsx with no app/@modal/default.tsx",
-      "prefer": "A default.tsx that returns null for dismissing UI, or calls notFound() to reject unmatched routes",
+      "guidance": "A parallel route slot that can be unmatched needs an explicit `default.js` in Next.js 16, and the build fails without one. The default is what renders when the slot has no matching child route: `return null` renders nothing, while `notFound()` turns the whole page into a 404. A slot needs no default when it has a page for every sibling route, when it sits inside a catch-all segment, or when its parent segment has no child routes.",
+      "avoid": "Creating app/@modal/page.tsx next to other routes with no app/@modal/default.tsx",
+      "prefer": "A default.tsx that returns null for a modal or sidebar; notFound() only when an unmatched slot must reject the page",
       "checklist": [
         "Add default.tsx beside every named slot folder",
         "Decide per slot between null and notFound()",
         "Pass the slot as a named prop in the parent layout",
         "Confirm the build no longer reports the missing default"
       ],
-      "example": "// app/@modal/default.tsx\nimport { notFound } from 'next/navigation'\n\nexport default function Default() {\n  notFound()\n}\n\n// app/layout.tsx\nexport default function Layout(props: LayoutProps<'/'>) {\n  return (\n    <div>\n      {props.children}\n      {props.modal}\n    </div>\n  )\n}",
+      "example": "// app/@modal/default.tsx\nexport default function Default() {\n  return null\n}\n\n// app/layout.tsx\nexport default function Layout(props: LayoutProps<'/'>) {\n  return (\n    <html lang=\"en\">\n      <body>\n        {props.children}\n        {props.modal}\n      </body>\n    </html>\n  )\n}\n",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
       "sources": [
@@ -1527,7 +1539,7 @@
       "title": "Keep intercepting routes level with their target and never climb above the route root",
       "severity": "must",
       "when": "Showing a modal over a route with (.), (..), (..)(..), or (...) folder markers",
-      "guidance": "An intercepting marker is relative to the segment that contains it: `(.)` matches one level, `(..)` matches one level up, `(..)(..)` two levels up, and `(...)` matches from the root. Interception cannot climb above the normalized route root, so a marker that escapes the root fails. Count the public parent segments and pick the shallowest marker that reaches the target, and remember intercepting routes are not supported with `output: 'export'`.",
+      "guidance": "An intercepting marker is relative to the segment that contains it: `(.)` matches the same level, `(..)` matches one level up, `(..)(..)` two levels up, and `(...)` matches from the root. Interception cannot climb above the normalized route root, so a marker that escapes the root fails. The markers count route segments, so `@slot` folders and route groups do not count, and the target must also exist as a normal route or the build fails. Count the public parent segments and pick the shallowest marker that reaches the target, and remember intercepting routes are not supported with `output: 'export'`.",
       "avoid": "`(..)(..)` inside a top-level segment, or a marker that points at a sibling of the root",
       "prefer": "The shallowest marker that reaches the target segment, verified by navigating to the intercepted URL",
       "checklist": [
@@ -1575,7 +1587,7 @@
         "Keep at most one of page or route per segment",
         "Export only the HTTP methods the endpoint supports",
         "Return a Response or NextResponse from every handler path",
-        "Call `await updateTag` only from Server Actions, not from a handler"
+        "Call `updateTag` only from Server Actions, not from a handler"
       ],
       "source": "https://nextjs.org/docs/app/getting-started/route-handlers",
       "sources": [
@@ -1588,7 +1600,7 @@
       "title": "Use template.js when a segment must remount on navigation",
       "severity": "should",
       "when": "A layout must reset local state or re-run effects each time the user navigates between its children",
-      "guidance": "A layout keeps its state and does not re-render when the route changes underneath it, which is what preserves UI state across navigation. A `template.js` looks the same but remounts for each child navigations, so client state in it is recreated and effects run again. Reach for a template only for enter/exit animation or a per-navigation reset, and keep the persistent shell in the layout.",
+      "guidance": "A layout keeps its state and does not re-render when the route changes underneath it, which is what preserves UI state across navigation. A `template.js` looks the same but remounts when the segment at its own level changes, so client state in it is recreated and effects run again. A navigation deeper in the tree or a change of the search params does not remount it. Reach for a template only for enter/exit animation or a per-navigation reset, and keep the persistent shell in the layout.",
       "avoid": "Storing per-navigation form or scroll state in a layout and expecting it to reset",
       "prefer": "A layout for the persistent shell, a template for the part that must remount",
       "checklist": [
@@ -1609,7 +1621,7 @@
       "title": "Import navigation hooks from next/navigation in the App Router",
       "severity": "must",
       "when": "A file inside app/ needs the current route, params, or a programmatic navigation",
-      "guidance": "`useRouter` from `next/router` reads the Pages Router context and throws `NextRouter was not mounted` when it runs inside the app directory. Use `useRouter`, `usePathname`, `useSearchParams`, and `useParams` from `next/navigation` in Client Components, and the server functions `redirect`, `permanentRedirect`, `notFound` from the same package in Server Components. `next/compat/router` exists only for code shared with the pages directory during a migration.",
+      "guidance": "`useRouter` from `next/router` reads the Pages Router context and throws `NextRouter was not mounted` when it runs inside the app directory. Use `useRouter`, `usePathname`, `useSearchParams`, and `useParams` from `next/navigation` in Client Components, and the server functions `redirect`, `permanentRedirect`, `notFound` from the same package in Server Components. A static page that renders a `useSearchParams` component outside a Suspense boundary fails the build. `next/compat/router` exists only for code shared with the pages directory during a migration.",
       "avoid": "`import { useRouter } from 'next/router'` in app/**/components",
       "prefer": "`import { useRouter, usePathname } from 'next/navigation'` in Client Components",
       "checklist": [
@@ -1632,7 +1644,7 @@
       "title": "Pass only serializable props across the server/client boundary",
       "severity": "must",
       "when": "A Server Component renders a Client Component or passes data to children",
-      "guidance": "Props that cross into a Client Component are serialized into the RSC payload, so they must be supported types: strings, numbers, booleans, plain objects, arrays, Dates, and React elements. Functions and classes are already blocked by default. Marking an event handler prop without a client boundary, or passing a database row straight through, either fails at build time or ships fields the UI never needs.",
+      "guidance": "Props that cross into a Client Component are serialized into the RSC payload, so they must be supported types: strings, numbers, booleans, plain objects, arrays, Dates, Maps, Sets, promises, Server Functions, and React elements. Other functions and class instances throw. Marking an event handler prop without a client boundary, or passing a database row straight through, either fails at build time or ships fields the UI never needs.",
       "avoid": "Passing `onSelect={handler}` from a Server Component, or spreading a full user record into a client child",
       "prefer": "A plain DTO with the fields the client renders, and client-side handlers defined inside the Client Component",
       "checklist": [
@@ -1641,7 +1653,7 @@
         "Define event handlers inside the Client Component",
         "Wrap browser-only code in useEffect or a client boundary"
       ],
-      "example": "// Server Component\nexport default async function Page() {\n  const user = await getUser()\n  return <ProfileCard name={user.name} avatarUrl={user.avatarUrl} />\n}\n\n// Client Component\n'use client'\nexport function ProfileCard({ name, avatarUrl }: { name: string; avatarUrl: string }) {\n  return (\n    <button onClick={() => navigator.clipboard.writeText(name)}>\n      {name}\n    </button>\n  )\n}",
+      "example": "// Server Component\nimport { getUser } from '@/app/lib/dal'\nimport { ProfileCard } from '@/app/ui/profile-card'\n\nexport default async function Page() {\n  const user = await getUser()\n  return <ProfileCard name={user.name} avatarUrl={user.avatarUrl} />\n}\n\n// Client Component\n'use client'\nexport function ProfileCard({ name, avatarUrl }: { name: string; avatarUrl: string }) {\n  return (\n    <button onClick={() => navigator.clipboard.writeText(name)}>\n      {name}\n    </button>\n  )\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
       "sources": [
@@ -1663,7 +1675,7 @@
         "Never read a secret at module scope in a shared utility",
         "Load .env files from the project root, not from src/"
       ],
-      "example": "// lib/data.ts\nimport 'server-only'\n\nexport async function getBillingAccount(userId: string) {\n  const res = await fetch(`${process.env.BILLING_API}/accounts/${userId}`, {\n    headers: { authorization: `Bearer ${process.env.BILLING_TOKEN}` },\n    cache: 'no-store',\n  })\n  return res.json()\n}",
+      "example": "// lib/data.ts\nimport 'server-only'\n\nexport async function getBillingAccount(userId: string) {\n  const res = await fetch(`${process.env.BILLING_API}/accounts/${encodeURIComponent(userId)}`, {\n    headers: { authorization: `Bearer ${process.env.BILLING_TOKEN}` },\n    cache: 'no-store',\n  })\n  if (!res.ok) throw new Error(`Billing request failed: ${res.status}`)\n  return res.json()\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/data-security",
       "sources": [
@@ -1707,7 +1719,7 @@
         "Wrap the DAL session read in React `cache` to dedupe within a render pass",
         "Do not rely on `cache` for dedupe inside Server Actions or Route Handlers"
       ],
-      "example": "// app/lib/dal.ts\nimport 'server-only'\nimport { cache } from 'react'\nimport { cookies } from 'next/headers'\nimport { redirect } from 'next/navigation'\n\nexport const verifySession = cache(async () => {\n  const cookie = (await cookies()).get('session')?.value\n  const session = await decrypt(cookie)\n  if (!session?.userId) redirect('/login')\n  return { isAuth: true, userId: session.userId }\n})",
+      "example": "// app/lib/dal.ts\nimport 'server-only'\nimport { cache } from 'react'\nimport { cookies } from 'next/headers'\nimport { redirect } from 'next/navigation'\nimport { decrypt } from '@/app/lib/session'\n\nexport const verifySession = cache(async () => {\n  const cookie = (await cookies()).get('session')?.value\n  const session = await decrypt(cookie)\n  if (!session?.userId) redirect('/login')\n  return { isAuth: true, userId: session.userId }\n})",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/authentication",
       "sources": [
@@ -1723,14 +1735,14 @@
       "when": "A Client Component must wrap Server Component content such as a modal, tabs, or a provider",
       "guidance": "A Client Component cannot import a Server Component, but it can receive one as a prop. Pass the server-rendered subtree as `children` (or any React node prop) into the client wrapper, so the wrapper owns state and the subtree still renders on the server. This interleaving keeps data fetching and secrets server-side while the shell stays interactive.",
       "avoid": "Converting a Server Component to a Client Component so that a client wrapper can import it",
-      "prefer": "`<ClientTabs>{serverRenderedTabs}</ClientTabs>` with React nodes passed as children",
+      "prefer": "`<ClientTabs overview={serverRendered}>` or children, with React nodes passed as props",
       "checklist": [
         "Define the interactive shell as a Client Component receiving children",
         "Render the data-dependent subtree in the Server Component parent",
         "Keep providers (theme, intl) as client wrappers around server children",
         "Confirm the subtree is not imported from the client file"
       ],
-      "example": "// Client wrapper\n'use client'\nexport function Tabs({ children }: { children: React.ReactNode }) {\n  const [tab, setTab] = useState('overview')\n  return (\n    <div>\n      <nav onClick={() => setTab('overview')}>Overview</nav>\n      {children}\n    </div>\n  )\n}\n\n// Server Component\nimport Tabs from './tabs'\nexport default async function Page() {\n  const data = await fetchOverview()\n  return (\n    <Tabs>\n      <section>{data.summary}</section>\n    </Tabs>\n  )\n}",
+      "example": "// app/ui/tabs.tsx — client wrapper\n'use client'\nimport { useState } from 'react'\n\nexport function Tabs({ overview, details }: { overview: React.ReactNode; details: React.ReactNode }) {\n  const [tab, setTab] = useState<'overview' | 'details'>('overview')\n  return (\n    <div>\n      <button onClick={() => setTab('overview')}>Overview</button>\n      <button onClick={() => setTab('details')}>Details</button>\n      {tab === 'overview' ? overview : details}\n    </div>\n  )\n}\n\n// app/page.tsx — Server Component\nimport { fetchReport } from '@/app/lib/report'\nimport { Tabs } from '@/app/ui/tabs'\n\nexport default async function Page() {\n  const report = await fetchReport()\n  return <Tabs overview={<section>{report.summary}</section>} details={<section>{report.details}</section>} />\n}\n",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
       "sources": [
@@ -1743,7 +1755,7 @@
       "title": "Keep browser APIs and effects out of the server render path",
       "severity": "must",
       "when": "A component reads window, localStorage, or navigator, or uses useEffect",
-      "guidance": "Server Components cannot use client hooks: calling `useEffect` or reading `window` in a server file fails with a client-hook error. Even in Client Components, the component is prerendered to HTML during `next build`, where `window` and `localStorage` do not exist, so read them inside `useEffect` or after a mount check. Custom hooks and event handlers belong in Client Components only.",
+      "guidance": "Server Components cannot use client hooks: importing `useEffect` in a server file fails the build, and reading `window` there throws `ReferenceError: window is not defined`. Even in Client Components, the component is prerendered to HTML during `next build`, where `window` and `localStorage` do not exist, so read them inside `useEffect` or after a mount check. Custom hooks and event handlers belong in Client Components only.",
       "avoid": "`window.innerHeight` or `useEffect` in a page or a client component's render body",
       "prefer": "A Client Component that reads browser APIs inside useEffect after mount",
       "checklist": [
@@ -1784,16 +1796,16 @@
       "id": "NEXT-BP-023",
       "topic": "caching-and-revalidation",
       "title": "Enable cacheComponents and partialPrefetching together, and say which one you chose",
-      "severity": "must",
+      "severity": "should",
       "when": "Turning on Cache Components or creating a new App Router project",
-      "guidance": "Cache Components is opt-in through `cacheComponents: true` in next.config.ts and it changes the rendering model for every route: routes produce a static shell and anything uncached must be handled explicitly. Set `partialPrefetching` explicitly too. Leaving it unset logs a warning, and `partialPrefetching: true` without `cacheComponents` throws, so enable the pair or neither. New projects created with the recommended create-next-app defaults already have both enabled.",
+      "guidance": "Cache Components is opt-in through `cacheComponents: true` in next.config.ts and it changes the rendering model for every route: routes produce a static shell and anything uncached must be handled explicitly. Set `partialPrefetching` explicitly too. Leaving it unset logs a warning, and `partialPrefetching: true` without `cacheComponents` throws. Enable both, or set `partialPrefetching: false` only while an existing app migrates. New projects created with the recommended create-next-app defaults already have both enabled.",
       "avoid": "Setting `cacheComponents: true` alone and ignoring the partialPrefetching warning, or setting partialPrefetching without cacheComponents",
       "prefer": "`{ cacheComponents: true, partialPrefetching: true }` in the config, set together in one change",
       "checklist": [
         "Add both flags to next.config.ts in the same commit",
         "Run the build and resolve every blocking route insight before shipping",
         "Migrate routes incrementally instead of enabling mid-feature",
-        "Remove `experimental.dynamicIO` and `experimental.ppr`, which are replaced or rejected"
+        "Remove `experimental.dynamicIO` and `experimental.ppr`; both stop the build"
       ],
       "example": "import type { NextConfig } from 'next'\n\nconst nextConfig: NextConfig = {\n  cacheComponents: true,\n  partialPrefetching: true,\n}\n\nexport default nextConfig",
       "exampleLang": "ts",
@@ -1818,7 +1830,7 @@
         "Keep arguments and closed-over values serializable, and URL values as strings",
         "Remember a file-level 'use cache' caches every export in that file"
       ],
-      "example": "import { cacheLife, cacheTag } from 'next/cache'\n\nexport async function BlogPosts() {\n  'use cache'\n  cacheLife('hours')\n  cacheTag('posts')\n  const res = await fetch(`${process.env.CATALOG_API}/blog`)\n  return res.json()\n}",
+      "example": "import { cacheLife, cacheTag } from 'next/cache'\n\nexport async function getBlogPosts() {\n  'use cache'\n  cacheLife('hours')\n  cacheTag('posts')\n  const res = await fetch(`${process.env.CATALOG_API}/blog`)\n  if (!res.ok) throw new Error(`Blog request failed: ${res.status}`)\n  return res.json()\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/directives/use-cache",
       "sources": [
@@ -1830,7 +1842,7 @@
       "id": "NEXT-BP-025",
       "topic": "caching-and-revalidation",
       "title": "Choose updateTag for read-your-own-writes and revalidateTag for background refresh",
-      "severity": "must",
+      "severity": "should",
       "when": "Invalidating cached data from a mutation",
       "guidance": "`updateTag` expires the entry and refreshes it inside the same request, so the user who made the change sees it immediately; it is allowed only in Server Actions and also refreshes the calling route and client cache entries. `revalidateTag(tag, 'max')` serves stale content while fresh content generates in the background, which suits catalogs and posts. Both need the matching `cacheTag`, and `revalidateTag` with a stale-while-revalidate profile does not re-render the current page.",
       "avoid": "`revalidateTag('posts', 'max')` inside a form action when the user must see the new row immediately",
@@ -1839,9 +1851,9 @@
         "Ask whether the caller must see the write in the same response",
         "Use updateTag only in Server Actions and never in Route Handlers",
         "Call revalidate before redirect, because redirect throws",
-        "Omit the profile only when you rely on it resolving to an immediate expiry"
+        "In a Route Handler that needs an immediate expiry, pass `{ expire: 0 }` instead of leaving the profile out"
       ],
-      "example": "'use server'\nimport { updateTag } from 'next/cache'\nimport { redirect } from 'next/navigation'\n\nexport async function createPost(formData: FormData) {\n  const post = await db.post.create({\n    data: { title: String(formData.get('title')) },\n  })\n  updateTag('posts')\n  redirect(`/posts/${post.id}`)\n}",
+      "example": "'use server'\nimport { updateTag } from 'next/cache'\nimport { redirect } from 'next/navigation'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\n\nexport async function createPost(formData: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  const post = await db.post.create({\n    data: { title: String(formData.get('title')), authorId: session.user.id },\n  })\n  updateTag('posts')\n  redirect(`/posts/${post.id}`)\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/functions/updateTag",
       "sources": [
@@ -1876,9 +1888,9 @@
       "id": "NEXT-BP-027",
       "topic": "caching-and-revalidation",
       "title": "Pass runtime values into cached functions as arguments instead of reading cookies inside",
-      "severity": "should",
+      "severity": "must",
       "when": "A cached function needs a session id, locale, or search param",
-      "guidance": "Reading `cookies()`, `headers()`, or `searchParams` directly inside a `'use cache'` scope is not allowed. Extract the value in a non-cached component and pass it as an argument so it becomes part of the cache key. For per-user results that must be cached, `'use cache: private'` gives a function that reads runtime APIs a lifetime and ships it in the prefetch, while `'use cache: remote'` moves the entry to a durable shared store.",
+      "guidance": "Reading `cookies()`, `headers()`, or `searchParams` directly inside a `'use cache'` scope is an error: the build fails, or the request does when the route is dynamic. Extract the value in a non-cached component and pass it as an argument so it becomes part of the cache key. For per-user results that must be cached, `'use cache: private'` gives a function that reads runtime APIs a lifetime and ships it in the prefetch, while `'use cache: remote'` moves the entry to a durable shared store.",
       "avoid": "Calling `await cookies()` inside a function that carries 'use cache'",
       "prefer": "A non-cached component that reads the cookie and passes `sessionId` into the cached component",
       "checklist": [
@@ -1887,7 +1899,7 @@
         "Use 'use cache: private' for per-request data that needs a lifetime",
         "Remember the resulting entry is gated behind request data and is not in the static shell"
       ],
-      "example": "async function ProfileContent() {\n  const session = (await cookies()).get('session')?.value\n  return <CachedContent sessionId={session ?? 'anon'} />\n}\n\nasync function CachedContent({ sessionId }: { sessionId: string }) {\n  'use cache'\n  const data = await fetchUserData(sessionId)\n  return <p>{data.name}</p>\n}",
+      "example": "import { cookies } from 'next/headers'\nimport { fetchUserData } from '@/app/lib/data'\n\nasync function ProfileContent() {\n  const session = (await cookies()).get('session')?.value\n  return <CachedContent sessionId={session ?? 'anon'} />\n}\n\nasync function CachedContent({ sessionId }: { sessionId: string }) {\n  'use cache'\n  const data = await fetchUserData(sessionId)\n  return <p>{data.name}</p>\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/getting-started/caching",
       "sources": [
@@ -1901,7 +1913,7 @@
       "title": "Use 'use cache: remote' plus a cache handler when several instances must share entries",
       "severity": "should",
       "when": "Self-hosting or running serverless functions where more than one instance serves traffic",
-      "guidance": "By default a cached value stays in a per-instance in-memory store that is ephemeral on serverless, and prerendered output is scoped to a single deployment. `'use cache: remote'` moves entries to a durable cache handler shared across instances, which is a network roundtrip that pays off only at a high hit rate. Configure a cache handler through `cacheHandlers`, and expect entries to survive a deploy only while the cached function's code is unchanged, since the cache key derives from that code.",
+      "guidance": "By default a cached value stays in a per-instance in-memory store that is ephemeral on serverless, and prerendered output is scoped to a single deployment. `'use cache: remote'` moves entries to a durable cache handler shared across instances, which is a network roundtrip that pays off only at a high hit rate. Configure a cache handler through `cacheHandlers`, and expect entries to survive a deploy only while the cached function's code, the Next.js version and the environment variables it reads are unchanged. With webpack builds, or when the code reads `process.env[name]` dynamically, every deploy starts with new entries.",
       "avoid": "Assuming an in-memory 'use cache' entry is visible from every instance or survives a deploy",
       "prefer": "'use cache: remote' with a configured cacheHandlers implementation, and a warm-up for hot keys",
       "checklist": [
@@ -1922,7 +1934,7 @@
       "title": "Without Cache Components, opt each fetch in and keep route revalidate statically analyzable",
       "severity": "should",
       "when": "An app still uses the previous caching model (cacheComponents off)",
-      "guidance": "In the previous model `fetch` is not cached by default: caching requires `{ cache: 'force-cache' }` or a positive `next.revalidate`, and non-fetch work needs `unstable_cache`. A route segment `revalidate` export must be a literal, a static `600` works but `60 * 10` does not. The lowest revalidate value across the layouts, pages, and fetches in a route sets the frequency for the whole route, and `{ revalidate: 3600, cache: 'no-store' }` on one fetch is ignored with a development warning.",
+      "guidance": "In the previous model `fetch` is not cached by default: caching requires `{ cache: 'force-cache' }` or a positive `next.revalidate`, and non-fetch work needs `unstable_cache`. A route segment `revalidate` export must be a literal, a static `600` works but `60 * 10` fails the build. The lowest revalidate value across the layouts, pages, and fetches in a route sets the frequency for the whole route, and `{ revalidate: 3600, cache: 'no-store' }` on one fetch is ignored with a development warning.",
       "avoid": "`export const revalidate = 60 * 10` or mixing `cache: 'no-store'` with a positive revalidate",
       "prefer": "`export const revalidate = 600` plus `next: { tags: ['user'] }` on the fetches that need on-demand invalidation",
       "checklist": [
@@ -1931,7 +1943,7 @@
         "Tag fetches with next.tags so revalidateTag can find them",
         "Pick one caching policy per request; never combine no-store with a positive revalidate"
       ],
-      "example": "// app/lib/data.ts\nexport async function getMemberById(id: string) {\n  const res = await fetch(`${process.env.API_BASE}/members/${id}`, {\n    next: { revalidate: 3600, tags: [`member-${id}`] },\n  })\n  return res.json()\n}\n\n// app/members/[id]/page.tsx\nexport const revalidate = 600",
+      "example": "// app/lib/data.ts\nexport async function getMemberById(id: string) {\n  const res = await fetch(`${process.env.API_BASE}/members/${encodeURIComponent(id)}`, {\n    next: { revalidate: 3600, tags: [`member-${id}`] },\n  })\n  if (!res.ok) throw new Error(`Member request failed: ${res.status}`)\n  return res.json()\n}\n\n// app/members/[id]/page.tsx\nexport const revalidate = 600",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/caching-without-cache-components",
       "sources": [
@@ -1954,7 +1966,7 @@
         "Replace updateTag with revalidateTag in handlers",
         "Return a Response or NextResponse from every branch"
       ],
-      "example": "// app/api/products/route.ts\nimport { revalidateTag } from 'next/cache'\n\nexport async function GET() {\n  const products = await getProducts() // carries 'use cache'\n  return Response.json(products)\n}\n\nexport async function POST() {\n  await db.product.create({ data: { name: 'New' } })\n  revalidateTag('products', 'max')\n  return Response.json({ ok: true })\n}",
+      "example": "// app/api/products/route.ts\nimport { revalidateTag } from 'next/cache'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\nimport { getProducts } from '@/lib/products'\n\nexport async function GET() {\n  const products = await getProducts() // carries 'use cache' and cacheTag('products')\n  return Response.json(products)\n}\n\nexport async function POST(request: Request) {\n  const session = await auth()\n  if (session?.user?.role !== 'admin') return new Response(null, { status: 403 })\n  const { name } = await request.json()\n  if (typeof name !== 'string' || !name) return new Response(null, { status: 400 })\n  await db.product.create({ data: { name } })\n  revalidateTag('products', 'max')\n  return Response.json({ ok: true })\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/file-conventions/route",
       "sources": [
@@ -1998,7 +2010,7 @@
         "Never return secrets, tokens, or internal identifiers",
         "Serialize dates and URLs explicitly rather than returning client classes"
       ],
-      "example": "'use server'\n\nexport async function updateUserSafe(data: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.user.update({\n    where: { id: session.user.id },\n    data: { name: String(data.get('name')) },\n  })\n  return { success: true }\n}",
+      "example": "'use server'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\n\nexport async function updateUserSafe(data: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.user.update({\n    where: { id: session.user.id },\n    data: { name: String(data.get('name')) },\n  })\n  return { success: true }\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/data-security",
       "sources": [
@@ -2040,7 +2052,7 @@
         "Remember a stale-while-revalidate revalidateTag does not re-render the page",
         "Catch nothing around redirect; let it propagate"
       ],
-      "example": "'use server'\nimport { revalidatePath } from 'next/cache'\nimport { redirect } from 'next/navigation'\n\nexport async function createPost(formData: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.post.create({ data: { title: String(formData.get('title')) } })\n  revalidatePath('/posts')\n  redirect('/posts')\n}",
+      "example": "'use server'\nimport { revalidatePath } from 'next/cache'\nimport { redirect } from 'next/navigation'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\n\nexport async function createPost(formData: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.post.create({ data: { title: String(formData.get('title')) } })\n  revalidatePath('/posts')\n  redirect('/posts')\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/getting-started/mutating-data",
       "sources": [
@@ -2054,7 +2066,7 @@
       "title": "Drive forms with useActionState so pending and error states come from the action result",
       "severity": "should",
       "when": "A form submits to a Server Action and needs a pending indicator or field errors",
-      "guidance": "`useActionState(action, initialState)` returns the current state, a wrapped action, and a `pending` boolean, so the button can show a spinner without a second piece of state and the action can return field errors the form renders. Pass the action straight to `<form action={...}>` in a Server Component for progressive enhancement; in a Client Component call the wrapped action from `startTransition`. Keep the validation result in the returned state instead of throwing.",
+      "guidance": "`useActionState(action, initialState)` returns the current state, a wrapped action, and a `pending` boolean, so the button can show a spinner without a second piece of state and the action can return field errors the form renders. Pass the wrapped action to `<form action={...}>`; React runs it in a transition. Use `startTransition` only when you call the wrapped action from code, for example in an event handler. Keep the validation result in the returned state instead of throwing.",
       "avoid": "A local `isSubmitting` flag set by hand around an action call",
       "prefer": "`const [state, formAction, pending] = useActionState(savePost, initialState)`",
       "checklist": [
@@ -2086,7 +2098,7 @@
         "Import the action into the Client Component instead of defining it there",
         "Use formAction for buttons and startTransition for programmatic calls"
       ],
-      "example": "// app/actions.ts\n'use server'\nexport async function createPost() {\n  await db.post.create({ data: { title: 'New' } })\n}\n\n// app/ui/button.tsx\n'use client'\nimport { createPost } from '@/app/actions'\nexport function Button() {\n  return <button formAction={createPost}>Create</button>\n}",
+      "example": "// app/actions.ts\n'use server'\nimport { auth } from '@/lib/auth'\nimport { db } from '@/lib/db'\n\nexport async function createPost(formData: FormData) {\n  const session = await auth()\n  if (!session?.user) throw new Error('Unauthorized')\n  await db.post.create({\n    data: { title: String(formData.get('title')), authorId: session.user.id },\n  })\n}\n\n// app/ui/new-post.tsx\n'use client'\nimport { createPost } from '@/app/actions'\n\nexport function NewPost() {\n  return (\n    <form>\n      <input name=\"title\" required />\n      <button formAction={createPost}>Create</button>\n    </form>\n  )\n}\n",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/getting-started/mutating-data",
       "sources": [
@@ -2099,16 +2111,16 @@
       "title": "Configure allowedOrigins, bodySizeLimit, and the action encryption key before deploying",
       "severity": "must",
       "when": "Actions run behind a proxy or CDN, accept large payloads, or are served by more than one instance",
-      "guidance": "Next.js compares the request's Origin with the Host (or X-Forwarded-Host) and aborts mismatches, so add `experimental.serverActions.allowedOrigins` for any proxy or CDN host that forwards requests; the option accepts exact hosts and `*.` wildcards. Action bodies are capped at 1MB by default, so raise `bodySizeLimit` only where a real upload demands it. Set `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (base64, 16/24/32 bytes) so every instance can decrypt the closed-over variables of inline actions.",
-      "avoid": "Shipping behind a CDN without allowedOrigins, or letting each instance generate a different encryption key",
+      "guidance": "Next.js compares the request's Origin with the Host (or X-Forwarded-Host) and aborts mismatches, so a proxy that changes the Host and sends no X-Forwarded-Host breaks every action. Let the proxy forward the public host, or add the public host that browsers send as Origin to `experimental.serverActions.allowedOrigins`; the option accepts exact hosts and `*.` wildcards. Action bodies are capped at 1MB by default, so raise `bodySizeLimit` only where a real upload demands it. Set `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (base64, 16/24/32 bytes) so every instance can decrypt the closed-over variables of inline actions.",
+      "avoid": "Shipping behind a proxy that rewrites the Host header without allowedOrigins, or letting each build generate a different encryption key",
       "prefer": "Explicit allowedOrigins, a deliberate bodySizeLimit, and one shared NEXT_SERVER_ACTIONS_ENCRYPTION_KEY",
       "checklist": [
-        "List every proxy or CDN host that reaches the app and add it to allowedOrigins",
+        "Check that the proxy sends X-Forwarded-Host with the public host, or list the public host in allowedOrigins",
         "Keep the default 1MB limit unless a feature needs more",
         "Generate the encryption key with `openssl rand -base64 32` and share it across instances",
         "Re-check allowedOrigins whenever the domain or proxy changes"
       ],
-      "example": "// next.config.js\nmodule.exports = {\n  experimental: {\n    serverActions: {\n      allowedOrigins: ['my-proxy.com', '*.my-proxy.com'],\n      bodySizeLimit: '2mb',\n    },\n  },\n}",
+      "example": "// next.config.js\nmodule.exports = {\n  experimental: {\n    serverActions: {\n      allowedOrigins: ['shop.example.com'],\n      bodySizeLimit: '2mb',\n    },\n  },\n}",
       "exampleLang": "js",
       "source": "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions",
       "sources": [
@@ -2120,18 +2132,18 @@
       "id": "NEXT-BP-038",
       "topic": "auth-and-proxy-middleware",
       "title": "Rename middleware to proxy and expect the Node.js runtime",
-      "severity": "must",
+      "severity": "should",
       "when": "Upgrading a Next.js 15 project that has middleware.ts, or adding request interception",
       "guidance": "In Next.js 16 the `middleware` file convention is deprecated in favour of `proxy`, and the named export should be `proxy` (a default export still works). The `edge` runtime is not supported in `proxy`: the runtime is `nodejs` and cannot be configured, so a project that needs edge must keep using `middleware`. Config flags were renamed too, for example `skipMiddlewareUrlNormalize` is now `skipProxyUrlNormalize`.",
       "avoid": "`export const runtime = 'edge'` in proxy.ts, or keeping middleware.ts and the old flag names",
       "prefer": "proxy.ts at the project root exporting a `proxy` function, with skipProxyUrlNormalize in next.config.ts",
       "checklist": [
         "Rename middleware.ts to proxy.ts and the named export to proxy",
-        "Remove any runtime export from the proxy file",
+        "Remove any runtime export from the proxy file; it stops the build",
         "Rename middleware-named config flags to their proxy equivalents",
         "Move edge-only dependencies out of the proxy or keep legacy middleware"
       ],
-      "example": "// proxy.ts\nimport { NextResponse, type NextRequest } from 'next/server'\n\nexport function proxy(request: NextRequest) {\n  const url = request.nextUrl.clone()\n  url.pathname = `/app${url.pathname}`\n  return NextResponse.rewrite(url)\n}",
+      "example": "// proxy.ts\nimport { NextResponse, type NextRequest } from 'next/server'\n\nexport function proxy(request: NextRequest) {\n  const url = request.nextUrl.clone()\n  url.pathname = `/app${url.pathname}`\n  return NextResponse.rewrite(url)\n}\n\nexport const config = {\n  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
       "sources": [
@@ -2145,7 +2157,7 @@
       "title": "Write matcher values as static constants and exclude static assets deliberately",
       "severity": "must",
       "when": "A proxy should run on some routes and not others",
-      "guidance": "The `matcher` config must be statically analyzable at build time: string literals and array literals work, variables and computed values are ignored silently. Exclude `_next/static`, `_next/image`, and the favicon so a proxy does not run for assets. Note that proxy still runs for `_next/data` routes even when a negative pattern excludes them, which is intentional so a protected page's data route cannot be reached unprotected.",
+      "guidance": "The `matcher` config must be statically analyzable at build time: string literals and array literals work, variables and computed values stop the build. Exclude `_next/static`, `_next/image`, and the favicon so a proxy does not run for assets. Note that proxy still runs for `_next/data` routes even when a negative pattern excludes them, which is intentional so a protected page's data route cannot be reached unprotected.",
       "avoid": "`matcher: [protectedPath]` built from a variable, or running auth logic on every image request",
       "prefer": "An exported `config` object with literal patterns such as '/dashboard/:path*' and an explicit exclusion list",
       "checklist": [
@@ -2176,7 +2188,7 @@
         "Avoid globals and shared mutable modules in the proxy file",
         "Use waitUntil only for best-effort side effects"
       ],
-      "example": "import { NextResponse, type NextRequest } from 'next/server'\nimport { decrypt } from '@/app/lib/session'\n\nconst protectedRoutes = ['/dashboard']\n\nexport default async function proxy(req: NextRequest) {\n  const isProtected = protectedRoutes.includes(req.nextUrl.pathname)\n  const cookie = req.cookies.get('session')?.value\n  const session = await decrypt(cookie)\n  if (isProtected && !session?.userId) {\n    return NextResponse.redirect(new URL('/login', req.nextUrl))\n  }\n  return NextResponse.next()\n}",
+      "example": "// proxy.ts\nimport { NextResponse, type NextRequest } from 'next/server'\nimport { decrypt } from '@/app/lib/session'\n\nexport default async function proxy(req: NextRequest) {\n  const session = await decrypt(req.cookies.get('session')?.value)\n  if (!session?.userId) {\n    return NextResponse.redirect(new URL('/login', req.nextUrl))\n  }\n  return NextResponse.next()\n}\n\nexport const config = {\n  matcher: ['/dashboard/:path*'],\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/authentication",
       "sources": [
@@ -2187,7 +2199,7 @@
       "id": "NEXT-BP-041",
       "topic": "auth-and-proxy-middleware",
       "title": "Centralize session verification in a Data Access Layer wrapped with React cache",
-      "severity": "must",
+      "severity": "should",
       "when": "Several pages, actions, and handlers need the current user",
       "guidance": "Put the session check in one `verifySession()` function in a server-only module and have every data function call it, so a forgotten check is impossible at the call site. Wrap it with React's `cache` to dedupe within a render pass; note that Server Actions and Route Handlers are not part of a render pass, so the wrapper does nothing there and the function runs each time. Mark the module `import 'server-only'` so a Client Component import fails the build.",
       "avoid": "Copy-pasting a cookie read into each page, or calling the DAL from a Client Component",
@@ -2209,16 +2221,17 @@
       "title": "Set session cookies with httpOnly, secure, sameSite and an expiry, and delete them in an action",
       "severity": "must",
       "when": "Creating, refreshing, or clearing a session cookie",
-      "guidance": "A stateless session is a signed or encrypted value in a cookie, so the cookie flags are the whole security model: `httpOnly` keeps it away from JavaScript, `secure` limits it to HTTPS, `sameSite: 'lax'` blunts cross-site POSTs, and an explicit `expires` bounds its life. `cookies().set` and `.delete` are only allowed in a Server Action or Route Handler, and setting a cookie there re-renders the current page so the UI reflects the new value.",
+      "guidance": "A stateless session is a signed or encrypted value in a cookie, so the cookie flags are the whole security model: `httpOnly` keeps it away from JavaScript, `secure` limits it to HTTPS, `sameSite: 'lax'` blunts cross-site POSTs, and an explicit `expires` bounds its life. `cookies().set` and `.delete` are only allowed in a Server Action or Route Handler, and setting a cookie there re-renders the current page so the UI reflects the new value. Keep the helper that creates a session a plain server-only function: with `'use server'` it becomes an endpoint that anyone can call with any user id.",
       "avoid": "`document.cookie = ...`, or a session cookie without an expiry or sameSite",
       "prefer": "`cookieStore.set('session', session, { httpOnly: true, secure: true, sameSite: 'lax', expires, path: '/' })` inside an action",
       "checklist": [
         "Set the four attributes on every session cookie",
         "Sign or encrypt the payload with a secret from the environment",
         "Refresh the expiry on activity, and delete the cookie on logout",
-        "Never write cookies from a render body"
+        "Never write cookies from a render body",
+        "Never put 'use server' on the function that creates a session"
       ],
-      "example": "export async function createSession(userId: string) {\n  'use server'\n  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)\n  const session = await encrypt({ userId, expiresAt })\n  const cookieStore = await cookies()\n  cookieStore.set('session', session, {\n    httpOnly: true,\n    secure: true,\n    expires: expiresAt,\n    sameSite: 'lax',\n    path: '/',\n  })\n}",
+      "example": "// app/lib/session.ts\nimport 'server-only'\nimport { cookies } from 'next/headers'\nimport { encrypt } from '@/app/lib/crypto'\n\n// Call this from the login action, after the password check.\nexport async function createSession(userId: string) {\n  const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)\n  const session = await encrypt({ userId, expiresAt })\n  const cookieStore = await cookies()\n  cookieStore.set('session', session, {\n    httpOnly: true,\n    secure: true,\n    expires: expiresAt,\n    sameSite: 'lax',\n    path: '/',\n  })\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/authentication",
       "sources": [
@@ -2229,7 +2242,7 @@
       "id": "NEXT-BP-043",
       "topic": "auth-and-proxy-middleware",
       "title": "Protect static pages that share data between users with proxy, not only with the DAL",
-      "severity": "should",
+      "severity": "must",
       "when": "A prerendered page contains content only some visitors should see, such as a paywalled article",
       "guidance": "A DAL protects data fetched at request time. A static route shared between users is fetched at build time, so there is no per-request check to hook into. For those routes, filter in proxy: check the session cookie and rewrite or redirect unauthorized visitors before the cached page is served, and keep any user-specific fragment dynamic behind Suspense.",
       "avoid": "Relying on a build-time DAL call to gate a page that is statically rendered for everyone",
@@ -2253,14 +2266,14 @@
       "when": "Exposing an API endpoint from app/api or route.ts",
       "guidance": "A Route Handler is a public HTTP endpoint with no implicit authentication. Do a two-tier check: verify the session exists and return 401 when it does not, then verify the role or ownership and return 403 when the caller is known but not permitted. Return a plain `Response` with the right status rather than throwing, and do not leak whether a resource exists to an anonymous caller.",
       "avoid": "A GET handler that returns database rows with no session check",
-      "prefer": "`verifySession()` then a role check, returning `new Response(null, { status: 401 })` or 403",
+      "prefer": "A session read that returns null instead of redirecting, then a role check, returning `new Response(null, { status: 401 })` or 403",
       "checklist": [
         "Check the session first and answer 401 when missing",
         "Check role or ownership and answer 403 when insufficient",
         "Validate query and body input before querying",
         "Return a Response from every path, including early exits"
       ],
-      "example": "import { verifySession } from '@/app/lib/dal'\n\nexport async function GET() {\n  const session = await verifySession()\n  if (!session) return new Response(null, { status: 401 })\n  if (session.role !== 'admin') return new Response(null, { status: 403 })\n  return Response.json(await listAdminData())\n}",
+      "example": "import { getSession, listAdminData } from '@/app/lib/dal'\n\n// getSession() returns null without a session; it does not redirect like a page guard.\nexport async function GET() {\n  const session = await getSession()\n  if (!session) return new Response(null, { status: 401 })\n  if (session.role !== 'admin') return new Response(null, { status: 403 })\n  return Response.json(await listAdminData())\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/authentication",
       "sources": [
@@ -2271,7 +2284,7 @@
       "id": "NEXT-BP-045",
       "topic": "streaming-and-suspense",
       "title": "Push dynamic access down instead of awaiting params, cookies, or searchParams at the top",
-      "severity": "must",
+      "severity": "should",
       "when": "A layout or page needs params, searchParams, cookies(), headers(), or a data fetch",
       "guidance": "Awaiting any of these at the top of a layout or page makes everything below that point dynamic and keeps it out of the static shell. Pass the promise down and let the component that actually needs the value resolve it inside a Suspense boundary, so the shell renders immediately and only that subtree streams. The same reasoning applies to generateMetadata: uncached fetches there surface the same insights as in the page.",
       "avoid": "`const { slug } = await params` in the first lines of a layout that wraps a whole section",
@@ -2282,7 +2295,7 @@
         "Keep headers, nav, and static copy outside the boundary",
         "Check the build output to confirm the shell contains the static parts"
       ],
-      "example": "// app/dashboard/layout.tsx\nexport default function Layout({ children, params }: LayoutProps<'/dashboard/[org]'>) {\n  return (\n    <div>\n      <nav>Static nav</nav>\n      <Suspense fallback={<p>Loading…</p>}>\n        <OrgHeader params={params} />\n      </Suspense>\n      {children}\n    </div>\n  )\n}",
+      "example": "// app/dashboard/[org]/layout.tsx\nimport { Suspense } from 'react'\nimport { OrgHeader } from '@/app/ui/org-header'\n\nexport default function Layout({ children, params }: LayoutProps<'/dashboard/[org]'>) {\n  return (\n    <div>\n      <nav>Static nav</nav>\n      <Suspense fallback={<p>Loading…</p>}>\n        <OrgHeader params={params} />\n      </Suspense>\n      {children}\n    </div>\n  )\n}",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/guides/streaming",
       "sources": [
@@ -2361,13 +2374,13 @@
       "prefer": "Per-section error.tsx files that render a retry UI next to the intact rest of the page",
       "checklist": [
         "Add error.tsx next to the segments with fallible async work",
-        "Make the error component a Client Component with a reset handler",
+        "Make the error component a Client Component with a button that calls retry()",
         "Give global-error.tsx its own html and body",
         "Return early 4xx responses from Route Handlers before streaming starts"
       ],
       "source": "https://nextjs.org/docs/app/guides/streaming",
       "sources": [
-        "https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/docs/01-app/01-getting-started/10-error-handling.mdx"
+        "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/01-getting-started/10-error-handling.mdx#L205-L271"
       ]
     },
     {
@@ -2416,7 +2429,7 @@
       "id": "NEXT-BP-052",
       "topic": "metadata-and-seo",
       "title": "Use the static metadata export unless the value depends on request data",
-      "severity": "must",
+      "severity": "should",
       "when": "Adding title, description, or Open Graph fields to a layout or page",
       "guidance": "Export a `metadata` object when the values are known ahead of time, and reach for `generateMetadata` only when a value depends on params, a fetch, or a parent segment. Next.js resolves either form and emits the matching `<head>` tags, and metadata can be defined in both layouts and pages. Both functions run on the server only, so a Client Component cannot export them and duplicate `metadata` plus `generateMetadata` in one segment is not allowed.",
       "avoid": "`export async function generateMetadata()` that returns constants",
@@ -2447,9 +2460,10 @@
         "Define metadataBase in the root layout",
         "Use absolute URLs or rely on the base for every social image",
         "Return strings, not URL instances, from any cached generateMetadata",
-        "Check the rendered head tags for absolute URLs"
+        "Check the rendered head tags for absolute URLs",
+        "Set alternates.canonical per page, not in the root layout"
       ],
-      "example": "const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'\n\nexport const metadata: Metadata = {\n  metadataBase: new URL(siteUrl),\n  openGraph: { images: '/og.png' },\n  alternates: { canonical: '/blog' },\n}",
+      "example": "// app/layout.tsx\nimport type { Metadata } from 'next'\n\nconst siteUrl = process.env.NEXT_PUBLIC_SITE_URL\nif (!siteUrl) throw new Error('NEXT_PUBLIC_SITE_URL is not set')\n\nexport const metadata: Metadata = {\n  metadataBase: new URL(siteUrl),\n  openGraph: { images: '/og.png' },\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
       "sources": [
@@ -2460,7 +2474,7 @@
       "id": "NEXT-BP-054",
       "topic": "metadata-and-seo",
       "title": "Declare title.default whenever you use title.template",
-      "severity": "must",
+      "severity": "should",
       "when": "Setting a title template on a layout for its child routes",
       "guidance": "`title.template` applies to child route segments and not to the segment that defines it, so a layout that sets only a template leaves its own page with no title. `title.default` is required whenever you add a template: the default is used by children that do not define their own title, and it augments the closest parent's template.",
       "avoid": "`metadata = { title: { template: '%s | Acme' } }` without a default",
@@ -2471,7 +2485,7 @@
         "Check the root page title renders the default",
         "Keep one template at the layout that owns the brand"
       ],
-      "example": "export const metadata: Metadata = {\n  title: {\n    default: 'Acme',\n    template: '%s | Acme',\n  },\n}",
+      "example": "import type { Metadata } from 'next'\n\nexport const metadata: Metadata = {\n  title: {\n    default: 'Acme',\n    template: '%s | Acme',\n  },\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
       "sources": [
@@ -2482,9 +2496,9 @@
       "id": "NEXT-BP-055",
       "topic": "metadata-and-seo",
       "title": "Move themeColor, colorScheme, and viewport out of metadata into the viewport export",
-      "severity": "must",
+      "severity": "should",
       "when": "A layout still declares themeColor, colorScheme, or viewport inside the metadata object",
-      "guidance": "Those three `metadata` fields are deprecated since Next.js 14. Use the separate `viewport` object or `generateViewport` function from the same segment; Next.js renders the default viewport meta tag from it, and you can tune it with `width`, `initialScale`, `maximumScale`, `userScalable`, and theme colors. Keeping them in metadata leaves the head tags unmanaged.",
+      "guidance": "Those three `metadata` fields are deprecated since Next.js 14. Use the separate `viewport` object or `generateViewport` function from the same segment; Next.js renders the default viewport meta tag from it, and you can tune it with `width`, `initialScale`, `maximumScale`, `userScalable`, and theme colors. In metadata they are ignored with a build warning, so the tags are missing from the page.",
       "avoid": "`export const metadata = { themeColor: '#000', viewport: 'width=device-width' }`",
       "prefer": "`export const viewport: Viewport = { themeColor: '#000', width: 'device-width', initialScale: 1 }`",
       "checklist": [
@@ -2506,7 +2520,7 @@
       "title": "Use the file-based metadata conventions for sitemap, robots, manifest, and social images",
       "severity": "should",
       "when": "The app needs a sitemap.xml, robots.txt, a web manifest, or Open Graph images",
-      "guidance": "Convention files inside app replace hand-written static files: `sitemap.ts` and `robots.ts` export typed objects or functions, `manifest.ts` produces the web manifest, and `opengraph-image.tsx` with `ImageResponse` generates social cards at request time. For dynamic segments the route params are promises, so `icon`, `apple-icon`, `opengraph-image`, `twitter-image`, and the sitemap `id` must be awaited in Next.js 16. Use `next/script` only for executable JavaScript, not for structured data.",
+      "guidance": "Convention files inside app replace hand-written static files: `sitemap.ts` and `robots.ts` export typed objects or functions, `manifest.ts` produces the web manifest, and `opengraph-image.tsx` with `ImageResponse` generates social cards, at build time unless they read request data. For dynamic segments the route params are promises, so `icon`, `apple-icon`, `opengraph-image`, `twitter-image`, and the sitemap `id` must be awaited in Next.js 16. Use `next/script` only for executable JavaScript, not for structured data.",
       "avoid": "Hand-maintaining public/robots.txt and public/sitemap.xml next to a dynamic site",
       "prefer": "app/robots.ts, app/sitemap.ts, app/manifest.ts, and app/opengraph-image.tsx with awaited params",
       "checklist": [
@@ -2515,7 +2529,7 @@
         "Call generateSitemaps when the sitemap exceeds one file",
         "Keep social images in the route's own segment so metadata resolves automatically"
       ],
-      "example": "// app/sitemap.ts\nimport type { MetadataRoute } from 'next'\n\nexport default function sitemap(): MetadataRoute.Sitemap {\n  const base = process.env.SITE_URL ?? ''\n  return [\n    { url: `${base}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },\n    { url: `${base}/blog`, changeFrequency: 'daily', priority: 0.8 },\n  ]\n}",
+      "example": "// app/sitemap.ts\nimport type { MetadataRoute } from 'next'\n\nexport default function sitemap(): MetadataRoute.Sitemap {\n  const base = process.env.SITE_URL\n  if (!base) throw new Error('SITE_URL is not set')\n  return [\n    { url: `${base}/`, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },\n    { url: `${base}/blog`, changeFrequency: 'daily', priority: 0.8 },\n  ]\n}",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/file-conventions/metadata",
       "sources": [
@@ -2528,7 +2542,7 @@
       "id": "NEXT-BP-057",
       "topic": "metadata-and-seo",
       "title": "Render JSON-LD with a native script tag and escape the payload",
-      "severity": "should",
+      "severity": "must",
       "when": "A page carries schema.org structured data",
       "guidance": "Structured data is not executable code, so render it in a plain `<script type=\"application/ld+json\">` in the layout or page rather than through `next/script`, which is optimized for loading JavaScript. `JSON.stringify` does not sanitize malicious strings, so replace `<` with `\\u003c` before injecting the payload, or use a serializer such as serialize-javascript. Type the object with a package like schema-dts when you want compile-time checks.",
       "avoid": "`<Script type=\"application/ld+json\">` or JSON.stringify injected without escaping `<`",
@@ -2539,7 +2553,7 @@
         "Validate the markup with a rich results or schema validator",
         "Keep the @type definitions in sync with the visible content"
       ],
-      "example": "<script\n  type=\"application/ld+json\"\n  dangerouslySetInnerHTML={{\n    __html: JSON.stringify({\n      '@context': 'http://schema.org',\n      '@type': 'Product',\n      name: product.name,\n      image: product.image,\n    }).replace(/</g, '\\\\u003c'),\n  }}\n/>",
+      "example": "<script\n  type=\"application/ld+json\"\n  dangerouslySetInnerHTML={{\n    __html: JSON.stringify({\n      '@context': 'https://schema.org',\n      '@type': 'Product',\n      name: product.name,\n      image: product.image,\n    }).replace(/</g, '\\\\u003c'),\n  }}\n/>",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/guides/json-ld",
       "sources": [
@@ -2571,9 +2585,9 @@
       "id": "NEXT-BP-059",
       "topic": "performance-and-images",
       "title": "Always give next/image an intrinsic size or an explicit fill",
-      "severity": "must",
+      "severity": "should",
       "when": "Rendering a remote image, or any image whose dimensions are unknown",
-      "guidance": "`next/image` needs `width` and `height` to reserve space and build the `srcset`. A remote source (`http://` or `https://`) requires both dimension props unless `fill` is set, and `fill` positions the image absolutely so the parent must provide the box, usually with `position: relative` and a size. Omitting the dimensions causes the image to fail validation and invites layout shift.",
+      "guidance": "`next/image` needs `width` and `height` to reserve space and build the `srcset`. A remote source (`http://` or `https://`) requires both dimension props unless `fill` is set, and `fill` positions the image absolutely so the parent must provide the box, usually with `position: relative` and a size. Without the dimensions `next dev` throws, while a production build renders the image without reserved space, which causes layout shift.",
       "avoid": "`<Image src={remoteUrl} />` with neither width and height nor fill",
       "prefer": "`<Image src={src} width={1200} height={630} alt=\"...\" />`, or `fill` inside a sized relative parent",
       "checklist": [
@@ -2582,7 +2596,7 @@
         "Set height: 'auto' when overriding width with the style prop",
         "Add alt text that describes the image"
       ],
-      "example": "// heroUrl is a remote URL, for example a CDN asset\n<Image src={heroUrl} width={1200} height={630} alt=\"Mountain range at sunrise\" />",
+      "example": "// heroUrl is a remote URL; its host must be listed in images.remotePatterns\n<Image src={heroUrl} width={1200} height={630} alt=\"Mountain range at sunrise\" />",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/api-reference/components/image",
       "sources": [
@@ -2595,7 +2609,7 @@
       "title": "Describe responsive breakpoints with sizes instead of shipping the largest image",
       "severity": "should",
       "when": "An image fills a fluid container or changes size across breakpoints",
-      "guidance": "`sizes` tells the browser how wide the image will be at each breakpoint so it can pick the right candidate from the generated `srcset`. Without it the browser assumes the full viewport and downloads the largest variant. Next.js discovers every `next/image` usage and serves the matching widths, so the `sizes` attribute is what determines which entry of that set the browser selects.",
+      "guidance": "`sizes` tells the browser how wide the image will be at each breakpoint so it can pick the right candidate from the generated `srcset`. A `fill` image without it is treated as `100vw`, so a small card downloads a file as wide as the screen. An image with `width` and no `sizes` gets only a 1x and a 2x candidate, whatever the layout does with it.",
       "avoid": "A full-width hero image with no sizes attribute",
       "prefer": "`sizes=\"(min-width: 1024px) 512px, 100vw\"` that matches the real CSS layout",
       "checklist": [
@@ -2615,7 +2629,7 @@
       "id": "NEXT-BP-061",
       "topic": "performance-and-images",
       "title": "Replace the deprecated priority prop with preload on the LCP image only",
-      "severity": "must",
+      "severity": "should",
       "when": "An above-the-fold image should load before lazy loading would start it",
       "guidance": "Starting in Next.js 16 the `priority` property is deprecated. Use `preload` to preserve the preload behavior: `preload={true}` inserts a `<link>` in the head, and the default is `false`. If you only need to disable lazy loading, use `loading=\"eager\"`. Preload exactly one image per page, the Largest Contentful Paint candidate; image loading defaults to `loading=\"lazy\"`, so mark each image's role explicitly.",
       "avoid": "`<Image priority />` on every image above the fold",
@@ -2649,7 +2663,7 @@
         "List each quality value the app passes in images.qualities",
         "Remember minimumCacheTTL now defaults to 4 hours and a disallowed quality returns 400"
       ],
-      "example": "const nextConfig: NextConfig = {\n  images: {\n    remotePatterns: [\n      { protocol: 'https', hostname: 'cdn.example.com', pathname: '/products/**' },\n    ],\n    qualities: [50, 75, 100],\n  },\n}",
+      "example": "import type { NextConfig } from 'next'\n\nconst nextConfig: NextConfig = {\n  images: {\n    remotePatterns: [\n      { protocol: 'https', hostname: 'cdn.example.com', pathname: '/products/**' },\n    ],\n    qualities: [50, 75, 100],\n  },\n}\n\nexport default nextConfig\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/config/next-config-js/images",
       "sources": [
@@ -2663,7 +2677,7 @@
       "title": "Self-host fonts with next/font and declare the subsets you preload",
       "severity": "should",
       "when": "The app uses a Google font or a local font file",
-      "guidance": "`next/font` downloads the font at build time and serves it from your own domain, so there is no request to Google at runtime and no layout shift from a late swap. Google Fonts are subset automatically, and failing to declare any `subsets` while `preload` is true produces a warning. Use a variable font where the family offers one, and attach the font to the root html or body through its `className` or `variable` export.",
+      "guidance": "`next/font` downloads the font at build time and serves it from your own domain, so there is no request to Google at runtime and no layout shift from a late swap. Google Fonts are subset automatically, and without `subsets` while `preload` is true a Turbopack build silently skips the preload and a webpack build fails. Use a variable font where the family offers one, and attach the font to the root html or body through its `className` or `variable` export.",
       "avoid": "A `<link>` to fonts.googleapis.com in the document head",
       "prefer": "`Inter({ subsets: ['latin'], variable: '--font-inter' })` applied in the root layout",
       "checklist": [
@@ -2685,7 +2699,7 @@
       "title": "Code-split heavy client components with next/dynamic and keep them out of the initial bundle",
       "severity": "should",
       "when": "A component is large, is a chart or editor, or only renders after an interaction",
-      "guidance": "`next/dynamic` splits a component into its own chunk and loads it on demand. A component that renders only after an interaction or from browser-only state is not part of prerendering, so it stays out of the server render without needing `ssr: false`. Wrap the dynamic import in a transition so a later Suspense or loading.js boundary in the tree cannot replace the UI you already showed with a fallback.",
+      "guidance": "`next/dynamic` splits a component into its own chunk and loads it on demand. A component that renders only after an interaction or from browser-only state is not part of prerendering, so it stays out of the server render without needing `ssr: false`. Wrap the state update that shows the component in a transition so a later Suspense or loading.js boundary in the tree cannot replace the UI you already showed with a fallback.",
       "avoid": "A static import of a charting library in a Client Component used on one page",
       "prefer": "`const Chart = dynamic(() => import('./chart'), { loading: () => <Skeleton /> })`",
       "checklist": [
@@ -2711,12 +2725,12 @@
       "avoid": "`strategy=\"worker\"`, or a raw `<script>` tag for an analytics provider",
       "prefer": "`<Script src={...} strategy=\"afterInteractive\" />` and beforeInteractive only in the root layout",
       "checklist": [
-        "Pick the latest strategy that still works for each script",
+        "Pick the latest-loading strategy that still works for each script",
         "Keep beforeInteractive scripts in the root layout only",
-        "Use onReady rather than onLoad with beforeInteractive",
+        "Pass onLoad and onReady only from a Client Component; onLoad does not work with beforeInteractive",
         "Never use the worker strategy in the App Router"
       ],
-      "example": "import Script from 'next/script'\n\n<Script\n  src={analyticsSrc}\n  strategy=\"afterInteractive\"\n  onReady={() => window.analytics?.init('key')}\n/>",
+      "example": "'use client'\nimport Script from 'next/script'\n\nexport function Analytics({ src }: { src: string }) {\n  return <Script src={src} strategy=\"afterInteractive\" onReady={() => window.analytics?.init('key')} />\n}\n",
       "exampleLang": "tsx",
       "source": "https://nextjs.org/docs/app/api-reference/components/script",
       "sources": [
@@ -2751,7 +2765,7 @@
       "title": "Taint private objects and values so they cannot be serialized to the client",
       "severity": "should",
       "when": "A Server Component passes objects that may contain tokens, passwords, or whole user records",
-      "guidance": "React's taint APIs block secrets from reaching a Client Component: `experimental_taintObjectReference` for an entire object and `experimental_taintUniqueValue` for a specific string such as a token. Enable them with `experimental.taint` in the config. Tainting is a second layer of defence and produces a runtime error rather than a filtered value, so the primary fix is still to trim data in the Data Access Layer and pass a DTO.",
+      "guidance": "React's taint APIs block secrets from reaching a Client Component: `experimental_taintObjectReference` for an entire object and `experimental_taintUniqueValue` for a specific string such as a token. Enable them with `experimental.taint` in the config. A copy or a derived value is not tainted. Tainting is a second layer of defence and produces a runtime error rather than a filtered value, so the primary fix is still to trim data in the Data Access Layer and pass a DTO.",
       "avoid": "Relying on taint alone to sanitize a session object before passing it to a client provider",
       "prefer": "A trimmed DTO from the DAL, with taint on the fields that must never leave the server",
       "checklist": [
@@ -2760,7 +2774,7 @@
         "Still return only the fields the UI renders",
         "Add a test that rendering the tainted value throws"
       ],
-      "example": "import { experimental_taintObjectReference as taintObjectReference } from 'react'\n\n// lib/dal.ts\nexport async function getUser() {\n  const user = await db.user.findFirst()\n  taintObjectReference('Do not pass the whole user to the client', user)\n  return { id: user.id, name: user.name }\n}",
+      "example": "// lib/dal.ts — needs experimental: { taint: true } in next.config\nimport 'server-only'\nimport { experimental_taintObjectReference as taintObjectReference } from 'react'\nimport { db } from '@/lib/db'\n\nexport async function getUser(id: string) {\n  const user = await db.user.findUnique({ where: { id } })\n  if (!user) return null\n  taintObjectReference('Do not pass the whole user to the client', user)\n  return { id: user.id, name: user.name }\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/data-security",
       "sources": [
@@ -2780,9 +2794,10 @@
         "Build the nonce from crypto.randomUUID() in proxy",
         "Attach the CSP header on the response the proxy returns",
         "Gate 'unsafe-eval' on NODE_ENV === 'development'",
-        "Accept that nonce-based CSP opts the route into dynamic rendering"
+        "Accept that nonce-based CSP opts the route into dynamic rendering",
+        "Keep the header value on one line; a line break makes every request fail"
       ],
-      "example": "// proxy.ts\nimport { NextResponse, type NextRequest } from 'next/server'\n\nexport function proxy(request: NextRequest) {\n  const nonce = Buffer.from(crypto.randomUUID()).toString('base64')\n  const isDev = process.env.NODE_ENV === 'development'\n  const csp = `\n    default-src 'self';\n    script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? \" 'unsafe-eval'\" : ''};\n    object-src 'none';\n  `\n  const requestHeaders = new Headers(request.headers)\n  requestHeaders.set('x-nonce', nonce)\n  return NextResponse.next({\n    request: { headers: requestHeaders },\n    headers: { 'content-security-policy': csp },\n  })\n}",
+      "example": "// proxy.ts\nimport { NextResponse, type NextRequest } from 'next/server'\n\nexport function proxy(request: NextRequest) {\n  const nonce = Buffer.from(crypto.randomUUID()).toString('base64')\n  const isDev = process.env.NODE_ENV === 'development'\n  // One line: a header value with a line break throws.\n  const csp = [\n    \"default-src 'self'\",\n    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? \" 'unsafe-eval'\" : ''}`,\n    `style-src 'self' ${isDev ? \"'unsafe-inline'\" : `'nonce-${nonce}'`}`,\n    \"object-src 'none'\",\n    \"base-uri 'self'\",\n    \"frame-ancestors 'none'\",\n  ].join('; ')\n  const requestHeaders = new Headers(request.headers)\n  requestHeaders.set('x-nonce', nonce)\n  requestHeaders.set('content-security-policy', csp)\n  return NextResponse.next({\n    request: { headers: requestHeaders },\n    headers: { 'content-security-policy': csp },\n  })\n}\n\nexport const config = {\n  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],\n}\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/content-security-policy",
       "sources": [
@@ -2804,7 +2819,7 @@
         "Give every header entry a non-empty key/value list",
         "Keep nonce and per-request headers in proxy"
       ],
-      "example": "const nextConfig: NextConfig = {\n  poweredByHeader: false,\n  async headers() {\n    return [\n      {\n        source: '/(.*)',\n        headers: [\n          { key: 'X-Content-Type-Options', value: 'nosniff' },\n          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },\n        ],\n      },\n    ]\n  },\n}",
+      "example": "import type { NextConfig } from 'next'\n\nconst nextConfig: NextConfig = {\n  poweredByHeader: false,\n  async headers() {\n    return [\n      {\n        source: '/(.*)',\n        headers: [\n          { key: 'X-Content-Type-Options', value: 'nosniff' },\n          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },\n        ],\n      },\n    ]\n  },\n}\n\nexport default nextConfig\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/api-reference/config/next-config-js/headers",
       "sources": [
@@ -2838,16 +2853,17 @@
       "title": "Configure standalone output, a shared cache handler, and a deploymentId before self-hosting",
       "severity": "should",
       "when": "Running `next build` and deploying the output yourself, in Docker or across several instances",
-      "guidance": "`output: 'standalone'` copies only the files needed for production into `.next/standalone` with a minimal server.js, which does not copy `public` or `.next/static`, so copy those two yourself. Run more than one instance and you need a shared cache handler for `'use cache: remote'`, one `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` shared by every instance, and a `deploymentId` (or `NEXT_DEPLOYMENT_ID`) so version skew protection keeps clients on matching assets.",
+      "guidance": "`output: 'standalone'` copies only the files needed for production into `.next/standalone` with a minimal server.js, which does not copy `public` or `.next/static`, so copy those two yourself. It does contain copies of `.env` and `.env.production`, so keep secrets out of those files or delete the copies before you build an image. Run more than one instance and you need a shared cache handler for `'use cache: remote'`, one `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` shared by every instance, and a `deploymentId` (or `NEXT_DEPLOYMENT_ID`) so version skew protection keeps clients on matching assets.",
       "avoid": "Scaling standalone builds without a shared cache handler, or letting each build generate its own action key",
       "prefer": "output: 'standalone', a configured cacheHandlers entry, a fixed encryption key, and a per-release deploymentId",
       "checklist": [
         "Set output: 'standalone' and copy public and .next/static into the image",
         "Point cacheHandlers at shared storage",
         "Distribute one NEXT_SERVER_ACTIONS_ENCRYPTION_KEY across instances",
-        "Set deploymentId per release for version skew protection"
+        "Set deploymentId per release for version skew protection",
+        "Delete .env and .env.production from .next/standalone, or keep only non-secret defaults in them"
       ],
-      "example": "const nextConfig: NextConfig = {\n  output: 'standalone',\n  deploymentId: process.env.RELEASE_ID,\n}",
+      "example": "import type { NextConfig } from 'next'\n\nconst nextConfig: NextConfig = {\n  output: 'standalone',\n  deploymentId: process.env.RELEASE_ID,\n}\n\nexport default nextConfig\n",
       "exampleLang": "ts",
       "source": "https://nextjs.org/docs/app/guides/self-hosting",
       "sources": [
@@ -2861,7 +2877,7 @@
       "title": "Know what a static export cannot do before choosing output: export",
       "severity": "must",
       "when": "Building for static hosting with `output: 'export'`",
-      "guidance": "A static export produces HTML, CSS, and JS with no Next.js server at request time, so anything that needs one is unsupported: dynamic routes without `generateStaticParams`, Route Handlers that rely on the request, cookies, rewrites, redirects, headers, Proxy, ISR, Draft Mode, Server Actions, intercepting routes, and Image Optimization through the default loader. Cache Components and Partial Prefetching are not supported with static exports either, and built-in i18n conflicts with `output: 'export'` at build time.",
+      "guidance": "A static export produces HTML, CSS, and JS with no Next.js server at request time, so anything that needs one is unsupported: dynamic routes without `generateStaticParams`, Route Handlers that rely on the request, cookies, rewrites, redirects, headers, Proxy, ISR, Draft Mode, Server Actions, intercepting routes, and Image Optimization through the default loader. Server Actions, intercepting routes, `cookies()` and a dynamic route without params fail the build. Proxy, headers, redirects and rewrites are only dropped with a warning, so an access check in them is gone. Cache Components and Partial Prefetching are not supported with static exports either, and built-in i18n conflicts with `output: 'export'` at build time.",
       "avoid": "Adding a Server Action or a Proxy file to an `output: 'export'` project",
       "prefer": "Static-only features, `generateStaticParams` for every dynamic route, and an image loader or `unoptimized` images",
       "checklist": [

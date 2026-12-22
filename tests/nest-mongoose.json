@@ -1,0 +1,357 @@
+[
+  {
+    "rule": "NEST-MONGOOSE-001",
+    "blocks": true,
+    "name": "deferred: dynamic module only created",
+    "files": {
+      "src/a.ts": [
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "export const dyn = MongooseModule.forFeature({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-001",
+    "blocks": true,
+    "name": "forFeature({ name: 'Cat', schema: CatSchema } as any) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeature({ name: 'Cat', schema: CatSchema } as any);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-001",
+    "blocks": false,
+    "name": "forFeature() in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), (MongooseModule as any).forFeature()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-001",
+    "blocks": false,
+    "name": "forFeature([]) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeature([]);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-001",
+    "blocks": false,
+    "name": "forFeature([{ name: Cat.name, schema: CatSchema }]) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeature([{ name: Cat.name, schema: CatSchema }]);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-003",
+    "blocks": true,
+    "name": "forFeatureAsync(null as any) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), (MongooseModule as any).forFeatureAsync(null as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-003",
+    "blocks": true,
+    "name": "forFeatureAsync({ name: 'Cat', useFactory: () => CatSchema } as any) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeatureAsync({ name: 'Cat', useFactory: () => CatSchema } as any);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-003",
+    "blocks": false,
+    "name": "forFeatureAsync() in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), (MongooseModule as any).forFeatureAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-003",
+    "blocks": false,
+    "name": "forFeatureAsync([]) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeatureAsync([]);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-003",
+    "blocks": false,
+    "name": "forFeatureAsync([{ name: Cat.name, useFactory: () => CatSchema }]) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const CatSchema = SchemaFactory.createForClass(Cat);",
+        "const dyn = (MongooseModule as any).forFeatureAsync([{ name: Cat.name, useFactory: () => CatSchema }]);",
+        "@Module({ imports: [MongooseModule.forRoot('mongodb://127.0.0.1:1/x', { lazyConnection: true }), dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-004",
+    "blocks": true,
+    "name": "forRootAsync() in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "@Module({ imports: [(MongooseModule as any).forRootAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-004",
+    "blocks": true,
+    "name": "forRootAsync(null as any) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "const dyn = (MongooseModule as any).forRootAsync(null as any);",
+        "@Module({ imports: [dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-004",
+    "blocks": false,
+    "name": "deferred: dynamic module only created",
+    "files": {
+      "src/a.ts": [
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "export const dyn = MongooseModule.forRootAsync('x' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-004",
+    "blocks": false,
+    "name": "forRootAsync({ useFactory: () => ({ uri: 'mongodb://127.0.0.1:1/x', lazyConnecti in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "@Module({ imports: [(MongooseModule as any).forRootAsync({ useFactory: () => ({ uri: 'mongodb://127.0.0.1:1/x', lazyConnection: true }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-004",
+    "blocks": false,
+    "name": "forRootAsync({ useFactory: () => ({ uri: 'mongodb://127.0.0.1:1/x', lazyConnecti via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "const dyn = (MongooseModule as any).forRootAsync({ useFactory: () => ({ uri: 'mongodb://127.0.0.1:1/x', lazyConnection: true }) });",
+        "@Module({ imports: [dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-006",
+    "blocks": true,
+    "name": "SchemaFactory.createForClass()",
+    "files": {
+      "src/a.ts": [
+        "import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const s = (SchemaFactory as any).createForClass();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-006",
+    "blocks": true,
+    "name": "DefinitionsFactory.createForClass(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Prop, Schema, DefinitionsFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const s = (DefinitionsFactory as any).createForClass(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-006",
+    "blocks": false,
+    "name": "SchemaFactory.createForClass(Cat)",
+    "files": {
+      "src/a.ts": [
+        "import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const s = (SchemaFactory as any).createForClass(Cat);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-006",
+    "blocks": false,
+    "name": "SchemaFactory.createForClass(class {} as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const s = (SchemaFactory as any).createForClass(class {} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-006",
+    "blocks": false,
+    "name": "DefinitionsFactory.createForClass(class {} as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Prop, Schema, DefinitionsFactory } from '@nestjs/mongoose';",
+        "@Schema() export class Cat { @Prop() name!: string; }",
+        "export const s = (DefinitionsFactory as any).createForClass(class {} as any);"
+      ]
+    }
+  }
+]

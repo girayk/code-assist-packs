@@ -1,0 +1,203 @@
+[
+  {
+    "rule": "RXJS-001",
+    "blocks": true,
+    "name": "no path",
+    "files": {
+      "src/a.tsx": [
+        "import { of, pluck } from 'rxjs';",
+        "export const names$ = () => of({ name: \"a\" }).pipe(pluck());"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-001",
+    "blocks": false,
+    "name": "path",
+    "files": {
+      "src/a.tsx": [
+        "import { of, pluck } from 'rxjs';",
+        "export const names$ = () => of({ user: { name: \"a\" } }).pipe(pluck(\"user\", \"name\"));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-002",
+    "blocks": true,
+    "name": "no limit",
+    "files": {
+      "src/a.tsx": [
+        "import { lastValueFrom, of, timeout } from 'rxjs';",
+        "export const load = () => lastValueFrom(of(1).pipe(timeout()));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-002",
+    "blocks": false,
+    "name": "number or config",
+    "files": {
+      "src/a.tsx": [
+        "import { lastValueFrom, of, timeout } from 'rxjs';",
+        "export const load = () => lastValueFrom(of(1).pipe(timeout(1000), timeout({ first: 1000 })));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-003",
+    "blocks": true,
+    "name": "undefined limit",
+    "files": {
+      "src/a.tsx": [
+        "import { of, timeoutWith } from 'rxjs';",
+        "export const load = () => of(1).pipe(timeoutWith(undefined as any, of(2)));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-003",
+    "blocks": false,
+    "name": "number or date",
+    "files": {
+      "src/a.tsx": [
+        "import { of, timeoutWith } from 'rxjs';",
+        "export const load = () => of(1).pipe(timeoutWith(100, of(2)), timeoutWith(new Date(Date.now() + 1000), of(3)));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-004",
+    "blocks": true,
+    "name": "no fallback",
+    "files": {
+      "src/a.tsx": [
+        "import { of, timeoutWith } from 'rxjs';",
+        "export const load = () => of(1).pipe(timeoutWith(100));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-004",
+    "blocks": false,
+    "name": "observable or promise",
+    "files": {
+      "src/a.tsx": [
+        "import { of, timeoutWith } from 'rxjs';",
+        "export const load = () => of(1).pipe(timeoutWith(100, of(2)), timeoutWith(100, Promise.resolve(3)));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-005",
+    "blocks": true,
+    "name": "no factory",
+    "files": {
+      "src/a.tsx": [
+        "import { defer, firstValueFrom } from 'rxjs';",
+        "export const load = () => firstValueFrom(defer());"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-005",
+    "blocks": false,
+    "name": "factory",
+    "files": {
+      "src/a.tsx": [
+        "import { defer, firstValueFrom, of } from 'rxjs';",
+        "const source = () => of(1);",
+        "export const load = () => firstValueFrom(defer(source));"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-005",
+    "blocks": false,
+    "name": "own function",
+    "files": {
+      "src/a.tsx": [
+        "function defer() { return { promise: Promise.resolve(1) }; }",
+        "export const load = () => defer().promise;"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-006",
+    "blocks": true,
+    "name": "no source",
+    "files": {
+      "src/a.tsx": [
+        "import { firstValueFrom } from 'rxjs';",
+        "export async function load() { return await firstValueFrom(); }"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-006",
+    "blocks": true,
+    "name": "undefined",
+    "files": {
+      "src/a.tsx": [
+        "import { firstValueFrom } from 'rxjs';",
+        "export const load = () => firstValueFrom(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-006",
+    "blocks": false,
+    "name": "fallback source",
+    "files": {
+      "src/a.tsx": [
+        "import { firstValueFrom, of, type Observable } from 'rxjs';",
+        "export const load = (source?: Observable<number>) => firstValueFrom(source ?? of(1), { defaultValue: 0 });"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-007",
+    "blocks": true,
+    "name": "no source",
+    "files": {
+      "src/a.tsx": [
+        "import { lastValueFrom } from 'rxjs';",
+        "export async function load() { return await lastValueFrom(); }"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-007",
+    "blocks": false,
+    "name": "source",
+    "files": {
+      "src/a.tsx": [
+        "import { lastValueFrom, of } from 'rxjs';",
+        "const source$ = of(1, 2);",
+        "export const load = () => lastValueFrom(source$);"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-009",
+    "blocks": true,
+    "name": "removed entry",
+    "files": {
+      "src/a.tsx": [
+        "import { Observable } from 'rxjs/Rx';",
+        "export const make = () => new Observable();"
+      ]
+    }
+  },
+  {
+    "rule": "RXJS-009",
+    "blocks": false,
+    "name": "real entries",
+    "files": {
+      "src/a.tsx": [
+        "import { Observable } from 'rxjs';",
+        "import { TestScheduler } from 'rxjs/testing';",
+        "export const make = () => [new Observable(), new TestScheduler(() => {})];"
+      ]
+    }
+  }
+]

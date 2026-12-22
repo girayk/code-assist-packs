@@ -7,21 +7,21 @@ SDK/API contract inventory for `yup`, pinned to **yup 1.7.1** (upstream
 
 `yup` 1.7.1 publishes no `engines` field in its `package.json`, so this pack has
 no manifest compatibility rule. Every deterministic check is an argument or
-configuration contract verified against the pinned `src/**` sources and, where
-one exists, the paired upstream rejection test. See [evidence.md](evidence.md)
+configuration contract verified against the pinned `src/**` sources and run
+with the published package. A rule blocks only when every reported call throws. See [evidence.md](evidence.md)
 for the rule ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (5: 1 blocking, 4 advisory)
+## Deterministic rules (5: 3 blocking, 2 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| YUP-001 | call `ref(key)` argument 0 | no | `ref()` requires a non-empty string key; a non-string or `''` throws `TypeError`. |
-| YUP-002 | instance `array().of(schema)` argument 0 | no | `array().of()` throws `` `array.of()` sub-schema must be a valid yup schema not: … `` for non-schema literals and a missing argument. |
-| YUP-003 | instance `schema.test(options)` | yes | `test({ exclusive: true })` without `name` throws ``Exclusive tests must provide a unique `name` identifying the test``. |
+| YUP-001 | call `ref(key)` argument 0 | yes | `ref()` requires a non-empty string key; a non-string or `''` throws `TypeError`. |
+| YUP-002 | instance `array().of(schema)` argument 0 | yes | `array().of()` throws `` `array.of()` sub-schema must be a valid yup schema not: … `` for non-schema literals and a missing argument. |
+| YUP-003 | instance `schema.test(options)` | yes | `test({ exclusive: true })` as the only argument and without `name` throws ``Exclusive tests must provide a unique `name` identifying the test``. |
 | YUP-004 | instance `schema.when(keys, config)` argument 1 | no | A `when()` options object without `then` or `otherwise` throws ``either `then:` or `otherwise:` is required for `when()` conditions``. |
-| YUP-005 | instance `schema.test()` argument 0 | no | A zero-argument `test()` throws `` `test` is a required parameters ``. |
+| YUP-005 | instance `schema.test()` argument 0 | no | A `test()` call whose first argument is missing or null throws a `TypeError` when there is no second argument. `test()` gives `` `test` is a required parameters ``, `test(undefined)` a native error. |
 
 The complete, engine-independent inventory of 45 catalogued rows (module surface,
 cast/validate options, runtime throws, conditional schemas and v1 behaviour

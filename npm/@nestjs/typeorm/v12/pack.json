@@ -29,9 +29,8 @@
         },
         "rule": {
           "id": "NEST-TYPEORM-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50",
-          "requirement": "getRepositoryToken requires a non-null entity or repository class.",
+          "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50",
+          "requirement": "getRepositoryToken() throws CircularDependencyException when the entity is undefined or null. The usual cause is a circular import.",
           "fix": "Pass a defined entity or repository class."
         }
       },
@@ -62,9 +61,8 @@
         },
         "rule": {
           "id": "NEST-TYPEORM-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50",
-          "requirement": "InjectRepository requires a non-null entity or repository class.",
+          "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50",
+          "requirement": "@InjectRepository() throws CircularDependencyException while the class is defined when the entity is undefined or null. The usual cause is a circular import.",
           "fix": "Pass a defined entity or repository class."
         }
       },
@@ -101,24 +99,31 @@
         "TypeOrmModule.forRootAsync"
       ],
       "from": "@nestjs/typeorm",
-      "checks": [
-        {
-          "argument": 0,
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "atLeastOnePresent",
           "fields": [
             "useFactory",
             "useClass",
             "useExisting"
-          ],
-          "expect": "atLeastOnePresent",
-          "rule": {
-            "id": "NEST-TYPEORM-005",
-            "advisory": true,
-            "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L170-L206",
-            "requirement": "TypeOrmModule.forRootAsync needs one of useFactory, useClass or useExisting to build the TypeOrmModuleOptions provider.",
-            "fix": "Add useFactory (with inject), useClass, or useExisting to the forRootAsync options object."
-          }
+          ]
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
+        },
+        "rule": {
+          "id": "NEST-TYPEORM-005",
+          "advisory": true,
+          "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L170-L206",
+          "requirement": "TypeOrmModule.forRootAsync needs one of useFactory, useClass or useExisting to build the TypeOrmModuleOptions provider.",
+          "fix": "Add useFactory (with inject), useClass, or useExisting to the forRootAsync options object."
         }
-      ]
+      }
     },
     {
       "feature": "entitySchemaName",
@@ -260,12 +265,12 @@
       "avoid": "Two TypeOrmModule.forRoot() calls without `name`, or `name` returned only from the forRootAsync() useFactory result.",
       "prefer": "TypeOrmModule.forRootAsync({ name: 'albums', useFactory, inject }) for every non-default data source.",
       "checklist": [
-        "Each registration has a distinct `name`; exactly one may stay unnamed (default).",
+        "Each registration has a distinct `name`; at most one may stay unnamed (default).",
         "For forRootAsync(), `name` is a sibling of useFactory/useClass/useExisting.",
         "forFeature(), @InjectRepository(), @InjectDataSource() and @InjectEntityManager() pass the same data source reference.",
         "No `name` is duplicated across forRoot()/forRootAsync() in the same process."
       ],
-      "example": "@Module({\n  imports: [\n    TypeOrmModule.forRootAsync({\n      name: 'albums',            // <- sibling of useFactory\n      useFactory: () => ({ type: 'postgres', url: process.env.ALBUMS_URL! }),\n    }),\n    TypeOrmModule.forFeature([Album], 'albums'),\n  ],\n})\nexport class AppModule {}",
+      "example": "@Module({\n  imports: [\n    TypeOrmModule.forRootAsync({\n      name: 'albums',            // <- sibling of useFactory\n      useFactory: () => ({ type: 'postgres', url: process.env.ALBUMS_URL!, autoLoadEntities: true }),\n    }),\n    TypeOrmModule.forFeature([Album], 'albums'),\n  ],\n})\nexport class AppModule {}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L88-L109",
       "sources": [
@@ -279,10 +284,10 @@
       "topic": "core",
       "title": "Run @nestjs/typeorm 12 on Node.js 20.19.0+ with an ESM build and a compatible TypeORM peer",
       "appliesTo": "@nestjs/typeorm 12.0.3 runtime requirements",
-      "severity": "must",
+      "severity": "should",
       "when": "You install @nestjs/typeorm 12 or pin engines.node / module settings for the application.",
       "guidance": "The published package declares engines.node \">=20.19.0\" and ships as an ES module (`type: module`, exports map with a single `./dist/index.js` for both `import` and `default`), so a CommonJS build cannot require() it without the Node 20.19+/22.12+ require(esm) support. Its peers are @nestjs/common and @nestjs/core ^10 || ^11 || ^12, typeorm ^0.3.0 || ^1.0.0-dev, rxjs ^7.2.0 and reflect-metadata ^0.1.13 || ^0.2.0. Because `Connection` and `AbstractRepository` were removed in TypeORM 1.0, @nestjs/typeorm resolves them lazily through createRequire and they are `undefined` on TypeORM 1.x: the DataSource token is the only supported one, and the Connection alias provider is only registered when that symbol exists.",
-      "avoid": "engines.node: \"18.x\", a CommonJS-only tsconfig (`module: commonjs` with require()) or a static `import { Connection } from 'typeorm'`.",
+      "avoid": "engines.node: \"18.x\", or a static `import { Connection } from 'typeorm'`, which is a SyntaxError on TypeORM 1.x.",
       "prefer": "engines.node \">=20.19.0\", `type: module` in package.json, and DataSource + @InjectDataSource() instead of Connection.",
       "checklist": [
         "package.json engines.node allows 20.19.0 or later.",
@@ -315,7 +320,7 @@
         "A failed destroy() is visible in logs (it is swallowed and logged, not rethrown).",
         "Tests that never connect set manualInitialization: true and close the module ref."
       ],
-      "example": "@Module({\n  imports: [\n    TypeOrmModule.forRoot({\n      type: 'postgres',\n      url: process.env.DATABASE_URL!,\n      manualInitialization: true, // you own initialize()\n    }),\n  ],\n})\nexport class AppModule {}\n\n// bootstrap\nconst app = await NestFactory.create(AppModule, { bufferLogs: true });\napp.enableShutdownHooks(); // onApplicationShutdown -> dataSource.destroy()",
+      "example": "@Module({\n  imports: [\n    TypeOrmModule.forRoot({\n      type: 'postgres',\n      url: process.env.DATABASE_URL!,\n      manualInitialization: true, // you own initialize()\n    }),\n  ],\n})\nexport class AppModule {}\n\n// bootstrap\nconst app = await NestFactory.create(AppModule);\napp.enableShutdownHooks(); // onApplicationShutdown -> dataSource.destroy()\nawait app.get(DataSource).initialize(); // before listen()\nawait app.listen(3000);",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/interfaces/typeorm-options.interface.ts#L39-L46",
       "sources": [
@@ -340,7 +345,7 @@
         "Modules that need a repository they do not own re-export/import the owning module.",
         "No module re-declares the connection options."
       ],
-      "example": "@Global()\n@Module({})\nexport class TypeOrmCoreModule {} // upstream shape: the data source is global\n\n// app.module.ts\n@Module({\n  imports: [TypeOrmModule.forRootAsync({ useFactory: () => ({ type: 'postgres', url: process.env.DATABASE_URL! }) })],\n})\nexport class AppModule {}\n\n// users.module.ts\n@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  exports: [TypeOrmModule],\n})\nexport class UsersModule {}",
+      "example": "// app.module.ts\n@Module({\n  imports: [TypeOrmModule.forRootAsync({ useFactory: () => ({ type: 'postgres', url: process.env.DATABASE_URL!, autoLoadEntities: true }) })],\n})\nexport class AppModule {}\n\n// users.module.ts\n@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  exports: [TypeOrmModule],\n})\nexport class UsersModule {}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L36-L38",
       "sources": [
@@ -360,7 +365,7 @@
       "prefer": "autoLoadEntities: true plus TypeOrmModule.forFeature([User]) in each owning module.",
       "checklist": [
         "autoLoadEntities: true is set in the forRoot()/forRootAsync() options (or the full entities list is explicit).",
-        "Every entity class is listed in exactly one forFeature() call for its data source.",
+        "Every entity class is listed in at least one forFeature() call for its data source.",
         "Entities referenced only through relations are registered with forFeature() too.",
         "The data source name passed to forFeature() matches the registration."
       ],
@@ -378,9 +383,9 @@
       "topic": "datasource-and-repositories",
       "title": "Derive every token through getRepositoryToken, getDataSourceToken and getEntityManagerToken",
       "appliesTo": "@nestjs/typeorm 12 (custom providers, factory providers, tests)",
-      "severity": "must",
+      "severity": "should",
       "when": "You register or inject a repository, data source or entity manager from a factory provider, ModuleRef lookup or testing module.",
-      "guidance": "The token strings are an implementation detail of getDataSourcePrefix(): the default data source yields an empty prefix and the DataSource/EntityManager classes are used directly, while a named data source yields `<name>DataSource`, `<name>EntityManager` and a `<name>_` prefix on repository tokens. getRepositoryToken(entity, dataSource) returns the entity class itself for a custom repository without a prefix, otherwise `<prefix><EntityName>Repository`; getDataSourceToken() returns the DataSource class for the default name. Hand-written strings such as 'UserRepository' break the moment a second, prefixed data source is introduced, and the failure is a silent unresolved provider rather than a type error.",
+      "guidance": "The token strings are an implementation detail of getDataSourcePrefix(): the default data source yields an empty prefix and the DataSource/EntityManager classes are used directly, while a named data source yields `<name>DataSource`, `<name>EntityManager` and a `<name>_` prefix on repository tokens. getRepositoryToken(entity, dataSource) returns the entity class itself for a custom repository without a prefix, `<prefix><ClassName>` for one on a named data source, otherwise `<prefix><EntityName>Repository`; getDataSourceToken() returns the DataSource class for the default name. Hand-written strings such as 'UserRepository' no longer match when the entity moves to a named data source, and the failure is an UnknownDependenciesException at startup rather than a type error.",
       "avoid": "inject: ['UserRepository'] or provide: 'albumsDataSource' as hand-written strings.",
       "prefer": "inject: [getRepositoryToken(User)] / [getDataSourceToken('albums')] / [getEntityManagerToken()] so the token always matches the registration.",
       "checklist": [
@@ -389,7 +394,7 @@
         "Custom providers built in tests use the same helper as production code.",
         "Tokens are computed, not concatenated by hand, for named data sources."
       ],
-      "example": "@Module({\n  providers: [\n    {\n      provide: AlbumsService,\n      useFactory: (repo: Repository<Album>, ds: DataSource) => new AlbumsService(repo, ds),\n      inject: [getRepositoryToken(Album, 'albums'), getDataSourceToken('albums')],\n    },\n  ],\n})\nexport class AlbumsModule {}",
+      "example": "@Module({\n  imports: [TypeOrmModule.forFeature([Album], 'albums')],\n  providers: [\n    {\n      provide: AlbumsService,\n      useFactory: (repo: Repository<Album>, ds: DataSource) => new AlbumsService(repo, ds),\n      inject: [getRepositoryToken(Album, 'albums'), getDataSourceToken('albums')],\n    },\n  ],\n})\nexport class AlbumsModule {}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L75",
       "sources": [
@@ -414,7 +419,7 @@
         "MongoDB and tree entities are only registered through forFeature() (they get the specialised repository).",
         "Repositories are used for CRUD within one entity, not as a gateway to other tables."
       ],
-      "example": "@Injectable()\nexport class AlbumsService {\n  constructor(\n    @InjectRepository(Album) private readonly albums: Repository<Album>,\n    @InjectDataSource('albums') private readonly dataSource: DataSource,\n    @InjectEntityManager('albums') private readonly manager: EntityManager,\n  ) {}\n\n  countAll(): Promise<number> {\n    return this.albums.count();\n  }\n}",
+      "example": "@Injectable()\nexport class AlbumsService {\n  constructor(\n    @InjectRepository(Album, 'albums') private readonly albums: Repository<Album>,\n    @InjectDataSource('albums') private readonly dataSource: DataSource,\n    @InjectEntityManager('albums') private readonly manager: EntityManager,\n  ) {}\n\n  countAll(): Promise<number> {\n    return this.albums.count();\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.providers.ts#L10-L41",
       "sources": [
@@ -463,7 +468,7 @@
         "The data source name used by forFeature() is the one the injector asks for.",
         "No repository token is expected to be globally available."
       ],
-      "example": "@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  providers: [UsersService],\n  exports: [TypeOrmModule],   // re-export the repository providers\n})\nexport class UsersModule {}\n\n@Module({\n  imports: [UsersModule],     // now @InjectRepository(User) resolves here\n  providers: [UsersService],\n  controllers: [UsersController],\n})\nexport class UserHttpModule {}",
+      "example": "@Module({\n  imports: [TypeOrmModule.forFeature([User])],\n  exports: [TypeOrmModule],   // re-export the repository providers\n})\nexport class UsersModule {}\n\n@Module({\n  imports: [UsersModule],     // now @InjectRepository(User) resolves here\n  providers: [UsersService],\n  controllers: [UsersController],\n})\nexport class UserHttpModule {}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.module.ts#L35-L46",
       "sources": [
@@ -476,13 +481,13 @@
       "topic": "datasource-and-repositories",
       "title": "Never return entity instances raw: exclude sensitive columns before serialization",
       "appliesTo": "@nestjs/typeorm 12 + Nest serialization",
-      "severity": "should",
+      "severity": "must",
       "when": "A controller returns a repository result (find(), findOne(), a QueryBuilder result) directly from a handler.",
-      "guidance": "Entity classes are the persistence shape, so they carry password hashes, internal flags, soft-delete timestamps and foreign keys the client must not see. Serialization happens before the object is written to the network response and is the right place to sanitize it: mark columns with @Exclude() and enable ClassSerializerInterceptor (globally or per route), or map the entity to a response object explicitly. Because eager relations and `select: false` interplay with what TypeORM actually loads, an entity returned straight from a repository also leaks whatever the ORM happened to load - including columns added later by someone else.",
+      "guidance": "Entity classes are the persistence shape, so they carry password hashes, internal flags, soft-delete timestamps and foreign keys the client must not see. Serialization happens before the object is written to the network response and is the right place to sanitize it: mark columns with @Exclude() and enable ClassSerializerInterceptor (globally or per route), or map the entity to a response object explicitly. @Exclude() only works on class instances: getRawMany() rows and spread copies are sent with every field, and save() returns a `select: false` value that it was given. Because eager relations and `select: false` interplay with what TypeORM actually loads, an entity returned straight from a repository also leaks whatever the ORM happened to load - including columns added later by someone else.",
       "avoid": "return this.usersRepository.findOneBy({ id }) straight from the handler while User.passwordHash is a plain @Column().",
       "prefer": "@Exclude() on sensitive columns plus ClassSerializerInterceptor, or an explicit DTO mapping layer.",
       "checklist": [
-        "Every credential, token or internal column carries @Exclude() or `select: false`.",
+        "Every credential, token or internal column carries @Exclude(); `select: false` alone only keeps it out of queries.",
         "ClassSerializerInterceptor is registered (globally, per controller or per route) where entities are returned.",
         "Relation fields are not serialized implicitly (@Exclude on the inverse side or map to a DTO).",
         "A test asserts the serialized payload omits the sensitive property."
@@ -508,7 +513,7 @@
         "No injected repository or EntityManager is used inside a transaction callback.",
         "All writes in the transaction use the `manager` parameter (or queryRunner.manager).",
         "Helper methods that run in a transaction accept an EntityManager argument.",
-        "Rollback behaviour is covered by a test that throws mid-transaction."
+        "A test that throws mid-transaction runs on the production database type; SQLite has one connection and hides the mistake."
       ],
       "example": "@Injectable()\nexport class UsersService {\n  constructor(@InjectDataSource() private readonly dataSource: DataSource) {}\n\n  async register(user: User, audit: Audit) {\n    // manager is bound to the transaction; repositories are not\n    return this.dataSource.transaction(async (manager) => {\n      const saved = await manager.save(user);\n      await manager.getRepository(Audit).insert({ ...audit, userId: saved.id });\n      return saved;\n    });\n  }\n}",
       "exampleLang": "ts",
@@ -525,7 +530,7 @@
       "appliesTo": "@nestjs/typeorm 12 + TypeORM 0.3/1.0",
       "severity": "must",
       "when": "You create a transaction with dataSource.createQueryRunner() to control commit and rollback yourself.",
-      "guidance": "A QueryRunner takes a connection out of the pool. Only the callback form of DataSource.transaction() returns it automatically; a runner you created by hand holds its connection until release() is awaited, even after commitTransaction() or rollbackTransaction(). A path that throws before rollback - or a `return` inside try - leaks the connection, and once the pool is exhausted every request blocks until the pool timeout. The documented shape is connect, startTransaction, try { ...commitTransaction() } catch { await rollbackTransaction(); throw } finally { await release() }. Because the runner owns the manager you must route every write through queryRunner.manager. A small QueryRunnerFactory interface makes this testable without mocking the whole DataSource.",
+      "guidance": "A QueryRunner takes a connection out of the pool. Only the callback form of DataSource.transaction() returns it automatically; a runner you created by hand holds its connection until release() is awaited, even after commitTransaction() or rollbackTransaction(). A path that throws before rollback - or a `return` inside try - leaks the connection, and once the pool is exhausted every request waits, with pg forever unless connectTimeoutMS is set. The safe shape is try { connect, startTransaction, ...commitTransaction() } catch { roll back when isTransactionActive; throw } finally { await release() }. Because the runner owns the manager you must route every write through queryRunner.manager. A small QueryRunnerFactory interface makes this testable without mocking the whole DataSource.",
       "avoid": "const qr = ds.createQueryRunner(); await qr.connect(); await qr.startTransaction(); ... without finally { await qr.release(); }.",
       "prefer": "try/catch/finally with await queryRunner.release(), or the callback form DataSource.transaction() which does it for you.",
       "checklist": [
@@ -534,11 +539,12 @@
         "All writes inside the transaction go through queryRunner.manager.",
         "Tests exercise the error path and assert the runner was released."
       ],
-      "example": "const queryRunner = this.dataSource.createQueryRunner();\nawait queryRunner.connect();\nawait queryRunner.startTransaction();\ntry {\n  await queryRunner.manager.save(users[0]);\n  await queryRunner.manager.save(users[1]);\n  await queryRunner.commitTransaction();\n} catch (err) {\n  await queryRunner.rollbackTransaction();\n  throw err;\n} finally {\n  await queryRunner.release(); // always, even when commit threw\n}",
+      "example": "const queryRunner = this.dataSource.createQueryRunner();\ntry {\n  await queryRunner.connect();\n  await queryRunner.startTransaction();\n  await queryRunner.manager.save(users[0]);\n  await queryRunner.manager.save(users[1]);\n  await queryRunner.commitTransaction();\n} catch (err) {\n  if (queryRunner.isTransactionActive) {\n    await queryRunner.rollbackTransaction();\n  }\n  throw err;\n} finally {\n  await queryRunner.release(); // always, even when commit threw\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#typeorm",
       "sources": [
-        "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.providers.ts#L14-L32"
+        "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.providers.ts#L14-L32",
+        "https://node-postgres.com/apis/pool"
       ]
     },
     {
@@ -548,7 +554,7 @@
       "appliesTo": "@nestjs/typeorm 12 + TypeORM 0.3/1.0",
       "severity": "should",
       "when": "A transaction performs a read followed by a write on the same rows (balance, inventory, sequence counter) or calls out to the network inside the transaction.",
-      "guidance": "A transaction holds locks and a pool connection for as long as the callback runs, so HTTP calls, file uploads and slow queries inside dataSource.transaction() turn under load into pool exhaustion and lock waits. Keep the callback to the writes it needs. For read-modify-write, the default isolation level of the database may still allow lost updates; pass the level explicitly (for example `SERIALIZABLE`, `REPEATABLE READ`) via the transaction options or `queryRunner.startTransaction('SERIALIZABLE')`, and retry on serialization failure. Publish side effects (events, jobs, e-mails) after the commit - ideally from a transactional outbox table written in the same transaction - so a rollback never leaves an external effect behind.",
+      "guidance": "A transaction holds locks and a pool connection for as long as the callback runs, so HTTP calls, file uploads and slow queries inside dataSource.transaction() turn under load into pool exhaustion and lock waits. Keep the callback to the writes it needs. For read-modify-write, the default isolation level of the database may still allow lost updates; pass the level explicitly (`SERIALIZABLE`, or `REPEATABLE READ` on PostgreSQL) as the first argument of transaction() or `queryRunner.startTransaction('SERIALIZABLE')`, and retry on serialization failure (error code 40001 on PostgreSQL), or lock the row with `lock: { mode: 'pessimistic_write' }`. Publish side effects (events, jobs, e-mails) after the commit - ideally from a transactional outbox table written in the same transaction - so a rollback never leaves an external effect behind.",
       "avoid": "await dataSource.transaction(async (m) => { await m.save(x); await this.http.post(...); await m.save(y); }) with no isolation level.",
       "prefer": "Short callbacks with an explicit isolation level, retry on serialization failure, and side effects published after the commit.",
       "checklist": [
@@ -557,11 +563,12 @@
         "Domain events/jobs are published after commit (or from an outbox written in the transaction).",
         "The transaction callback holds no locks longer than the writes it needs."
       ],
-      "example": "await this.dataSource.transaction('SERIALIZABLE', async (manager) => {\n  const account = await manager.getRepository(Account).findOneByOrFail({ id });\n  account.balance -= amount;\n  await manager.save(account);\n  await manager.getRepository(Outbox).insert({ topic: 'transfer', payload: { id } });\n});\n// publish the outbox row (or the event) after the commit\nawait this.outbox.publishPending();",
+      "example": "// on error code 40001 run the whole call again\nawait this.dataSource.transaction('SERIALIZABLE', async (manager) => {\n  const account = await manager.getRepository(Account).findOneByOrFail({ id });\n  account.balance -= amount;\n  await manager.save(account);\n  await manager.getRepository(Outbox).insert({ topic: 'transfer', payload: { id } });\n});\n// publish the outbox row (or the event) after the commit\nawait this.outbox.publishPending();",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#typeorm",
       "sources": [
-        "https://docs.nestjs.com/llms-full.txt#transactional-outbox"
+        "https://docs.nestjs.com/llms-full.txt#transactional-outbox",
+        "https://www.postgresql.org/docs/current/transaction-iso.html"
       ]
     },
     {
@@ -571,7 +578,7 @@
       "appliesTo": "@nestjs/typeorm 12 (schema management)",
       "severity": "must",
       "when": "The application talks to a database that holds data you cannot lose (staging or production), or you add/rename a column.",
-      "guidance": "synchronize: true makes TypeORM alter tables to match your entities at every initialization; it drops columns and tables whose entity disappeared, and it runs with the privileges of the application user. The supported path is migrations: point `migrations` at the compiled migration files, keep synchronize off, and either run them with the TypeORM CLI (typeorm migration:run) as a deployment step or set migrationsRun: true to apply pending migrations during data source initialization. With manualInitialization: true neither initialization nor migrations run - you then own both calls.",
+      "guidance": "synchronize: true makes TypeORM alter tables to match your entities at every initialization; it drops columns that the entity no longer has, with their data, and it runs with the privileges of the application user. The supported path is migrations: point `migrations` at the compiled migration files, keep synchronize off, and either run them with the TypeORM CLI (typeorm migration:run) as a deployment step or set migrationsRun: true to apply pending migrations during data source initialization. TypeORM takes no lock for migrations, so use the deployment step when several replicas start together. With manualInitialization: true neither initialization nor migrations run - you then own both calls.",
       "avoid": "synchronize: true in a production or staging configuration, and schema changes made by hand outside a migration.",
       "prefer": "synchronize: false with migrations: ['dist/migrations/*.js'] and migrationsRun: true (or a CLI migration:run deploy step).",
       "checklist": [
@@ -580,12 +587,13 @@
         "Either migrationsRun: true or a CLI migration:run step runs before the new version serves traffic.",
         "Every schema change has a migration with an up and a down path."
       ],
-      "example": "TypeOrmModule.forRoot({\n  type: 'postgres',\n  url: process.env.DATABASE_URL!,\n  entities: [],\n  migrations: ['dist/migrations/*.js'],\n  migrationsRun: true,\n  synchronize: false,\n}),",
+      "example": "TypeOrmModule.forRoot({\n  type: 'postgres',\n  url: process.env.DATABASE_URL!,\n  autoLoadEntities: true,\n  migrations: ['dist/migrations/*.js'],\n  migrationsRun: true,\n  synchronize: false,\n}),",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#typeorm",
       "sources": [
         "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L246-L248",
-        "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/interfaces/typeorm-options.interface.ts#L39-L46"
+        "https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/interfaces/typeorm-options.interface.ts#L39-L46",
+        "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/schema-builder/RdbmsSchemaBuilder.ts#L768-L794"
       ]
     },
     {
@@ -618,7 +626,7 @@
       "appliesTo": "@nestjs/typeorm 12 + transactional outbox",
       "severity": "should",
       "when": "A transaction must both change data and trigger an external effect (queue job, webhook, e-mail, event).",
-      "guidance": "Emitting an event or enqueueing a job inside the transaction callback makes the external effect independent of the commit: if the transaction rolls back the job still exists, and if the process dies after commit before publishing, the effect is lost. The durable pattern is a transactional outbox: insert a row describing the event with the same manager, commit, then let a dispatcher deliver pending rows and delete or mark them. Delivery must be idempotent on the consumer side because the dispatcher can retry after a crash. Nest's durable-workflow guidance applies the same rule to multi-step jobs: persist state in the database inside the transaction, and let the retry loop operate on committed rows.",
+      "guidance": "Emitting an event or enqueueing a job inside the transaction callback makes the external effect independent of the commit: if the transaction rolls back the job still exists, and if the process dies after commit before publishing, the effect is lost. The durable pattern is a transactional outbox: insert a row describing the event with the same manager, commit, then let a dispatcher deliver pending rows and delete or mark them. @nestjs/outbox provides table, relay and inbox for PostgreSQL and MySQL and works with TypeORM. Delivery must be idempotent on the consumer side because the dispatcher can retry after a crash. Nest's durable-workflow guidance applies the same rule to multi-step jobs: persist state in the database inside the transaction, and let the retry loop operate on committed rows.",
       "avoid": "await manager.save(order); await this.queue.add('order.created', order) inside the transaction callback.",
       "prefer": "Insert into an outbox table with manager, commit, then dispatch committed rows with idempotent consumers.",
       "checklist": [
@@ -639,7 +647,7 @@
       "topic": "testing-and-performance",
       "title": "Unit-test services by overriding the repository token, not by connecting to a database",
       "appliesTo": "@nestjs/typeorm 12 + @nestjs/testing",
-      "severity": "must",
+      "severity": "should",
       "when": "A provider under test injects @InjectRepository(Entity) or @InjectDataSource() and the test only needs the wiring.",
       "guidance": "Every registered repository is represented by the token getRepositoryToken(entity, dataSource) - `<prefix><EntityName>Repository` - and @InjectRepository() injects exactly that token. Register a mock under the same token (providers: [{ provide: getRepositoryToken(User), useValue: mockRepository }]) or via Test.createTestingModule(...).overrideProvider(getRepositoryToken(User)).useValue(mock). overrideProvider exists for the case where the real provider comes from an imported module, which is common when the test module imports the feature module. The data source name argument must be identical in the token helper and in the decorator, otherwise the mock silently replaces nothing and Nest fails with an unresolved dependency.",
       "avoid": "Booting a real DataSource in every unit test, or providing the mock under the string 'UserRepository' without the token helper.",
@@ -665,7 +673,7 @@
       "appliesTo": "@nestjs/typeorm 12 + @nestjs/testing",
       "severity": "should",
       "when": "An integration-style test boots a module with a real TypeOrmModule.forRoot()/forRootAsync() but does not run queries.",
-      "guidance": "With manualInitialization: true the data source is constructed and its metadata resolved, but initialize() is never called, so the test neither opens a socket nor pays for the connection retry loop (handleRetry defaults to 10 attempts with a 3000 ms delay, which turns a wrong test host into a 30-second hang). The wiring is still exercised: providers, tokens, autoLoadEntities merging and the shutdown hook all behave as in production. Close the module ref (await moduleRef.close()) so onApplicationShutdown destroys the data source and unregisters its name; leaving names registered across tests makes the duplicate-name warning fire on the next unrelated registration.",
+      "guidance": "With manualInitialization: true the data source is constructed, but initialize() is never called and no entity metadata is built, so the test neither opens a socket nor pays for the connection retry loop (handleRetry defaults to 10 attempts with a 3000 ms delay, which turns a wrong test host into a hang of at least 27 seconds). The wiring is still exercised: providers, tokens, autoLoadEntities merging and the shutdown hook all behave as in production, only repository.metadata and tree repositories do not. Close the module ref (await moduleRef.close()) so onApplicationShutdown destroys the data source and unregisters its name; leaving names registered across tests makes the duplicate-name warning fire on the next unrelated registration.",
       "avoid": "Pointing tests at a real host with retryAttempts left at 10, or leaving module refs open across test cases.",
       "prefer": "manualInitialization: true for wiring tests, and await moduleRef.close() in afterEach.",
       "checklist": [
@@ -687,9 +695,9 @@
       "topic": "testing-and-performance",
       "title": "Load relations deliberately: find() relations or one QueryBuilder join instead of eager relations",
       "appliesTo": "@nestjs/typeorm 12 + TypeORM 0.3/1.0",
-      "severity": "must",
+      "severity": "should",
       "when": "A list endpoint returns entities that have @OneToMany/@ManyToMany relations, or an entity declares eager: true.",
-      "guidance": "Eager relations and per-row relation lookups are where N+1 appears: every row triggers its own query, and the cost is invisible in tests with ten rows. One request should run a fixed, small number of statements. Either list the relations you need on the find call (relations: { photos: true }) or write a QueryBuilder with leftJoinAndSelect, so the SQL is one statement you can read and count. Note that leftJoin on a to-many relation multiplies rows - use the QueryBuilder's take/skip (which paginates with a subquery) rather than limit/offset, or paginate the parent query and load children in a second query keyed by id.",
+      "guidance": "N+1 appears where children are loaded per row: a repository call in a loop, or a lazy (Promise) relation that is read in a loop. An eager relation is joined by every find(), also where nobody needs it, and QueryBuilder ignores it. Both costs are invisible in tests with ten rows. One request should run a fixed, small number of statements. Either list the relations you need on the find call (relations: { photos: true }) or write a QueryBuilder with leftJoinAndSelect. Note that a join on a to-many relation multiplies rows - use take/skip (which reads the parent ids in a first statement) rather than limit/offset, or load the children in separate statements with relationLoadStrategy: 'query'.",
       "avoid": "eager: true on to-many relations, or `for (const user of users) user.photos = await photos.find({ where: { userId: user.id } })`.",
       "prefer": "Explicit relations in find(), or one leftJoinAndSelect QueryBuilder with take/skip.",
       "checklist": [
@@ -698,11 +706,13 @@
         "List endpoints use a single QueryBuilder join (or a fixed number of batched queries).",
         "Query count per request is asserted in a test or a production rule."
       ],
-      "example": "const users = await this.users\n  .createQueryBuilder('user')\n  .leftJoinAndSelect('user.photos', 'photo')\n  .orderBy('user.id')\n  .take(20)          // take/skip paginate joined to-many rows correctly\n  .skip(0)\n  .getMany();\n\n// or, for a single parent query plus one batched child query:\nconst rows = await this.users.find({ relations: { photos: true }, take: 20 });",
+      "example": "const users = await this.users\n  .createQueryBuilder('user')\n  .leftJoinAndSelect('user.photos', 'photo')\n  .orderBy('user.id')\n  .take(20)          // take/skip paginate joined to-many rows correctly\n  .skip(0)\n  .getMany();\n\n// or separate statements for parents and children, without a join:\nconst rows = await this.users.find({\n  relations: { photos: true },\n  relationLoadStrategy: 'query',\n  order: { id: 'ASC' },\n  take: 20,\n});",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#typeorm",
       "sources": [
-        "https://docs.nestjs.com/llms-full.txt#production-rules"
+        "https://docs.nestjs.com/llms-full.txt#production-rules",
+        "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/find-options/FindOneOptions.ts#L32-L39",
+        "https://typeorm.io/docs/relations/eager-and-lazy-relations/"
       ]
     },
     {
@@ -712,20 +722,21 @@
       "appliesTo": "@nestjs/typeorm 12 + TypeORM 0.3/1.0",
       "severity": "should",
       "when": "A repository method is used for a list endpoint, a report, or an existence check, or the entity has wide columns (json, blob, text).",
-      "guidance": "find()/findOne() with no options load every column of every matching row, and find() without take/skip returns the whole table. Both are invisible on a seeded development database and fatal in production. Use select (or `select: false` on the columns that are rarely needed) to project only what the caller uses, use take/skip for pagination, and use count()/exist() when the answer is a number or a boolean. On QueryBuilder the equivalent is .select([...]) / .getRawMany() for flat projections, and getCount() for pagination totals instead of loading the rows to count them.",
+      "guidance": "find() and findOne() without select load every column, and find() without take/skip returns every matching row. Both are invisible on a seeded development database and fatal in production. Use select (or `select: false` on the columns that are rarely needed) to project only what the caller uses, use take/skip for pagination, and use count()/exists() when the answer is a number or a boolean (exist() was removed in TypeORM 1.0). On QueryBuilder the equivalent is .select([...]) / .getRawMany() for flat projections, and getCount() for pagination totals instead of loading the rows to count them.",
       "avoid": "await this.orders.find() on a growing table, or loading a json payload column for a list view that renders only id and status.",
-      "prefer": "find({ select: { id: true, status: true }, take, skip }) plus count()/exist() where sufficient.",
+      "prefer": "find({ select: { id: true, status: true }, take, skip }) plus count()/exists() where sufficient.",
       "checklist": [
         "Every list query has take/skip (or an explicit bound).",
         "Wide columns are excluded with select or marked select: false.",
-        "Existence checks use exist()/count() instead of findOne().",
+        "Existence checks use exists()/count() instead of findOne().",
         "Pagination totals come from getCount()/count(), not from loaded rows."
       ],
-      "example": "const [rows, total] = await this.orders.findAndCount({\n  select: { id: true, status: true, total: true },\n  where: { status },\n  order: { id: 'DESC' },\n  take: 25,\n  skip: 25 * page,\n});\n\nconst exists = await this.orders.exist({ where: { id } }); // no rows loaded",
+      "example": "const [rows, total] = await this.orders.findAndCount({\n  select: { id: true, status: true, total: true },\n  where: { status },\n  order: { id: 'DESC' },\n  take: 25,\n  skip: 25 * page,\n});\n\nconst exists = await this.orders.exists({ where: { id } }); // no rows loaded",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#typeorm",
       "sources": [
-        "https://docs.nestjs.com/llms-full.txt#production-rules"
+        "https://docs.nestjs.com/llms-full.txt#production-rules",
+        "https://github.com/typeorm/typeorm/blob/a68efbacdfceca3f2b76ffcbdf7de7c1ab8b09a5/packages/typeorm/src/repository/Repository.ts#L533-L540"
       ]
     },
     {
@@ -735,7 +746,7 @@
       "appliesTo": "@nestjs/typeorm 12 (retryAttempts, retryDelay, toRetry, verboseRetryLog)",
       "severity": "should",
       "when": "The service starts before the database is reachable (container orchestration, rolling deploys) or you tune startup latency.",
-      "guidance": "createDataSourceFactory wraps the whole creation + initialize step in handleRetry(): retryAttempts defaults to 10 including the first attempt, retryDelay to 3000 ms, verboseRetryLog to false. Each failed attempt logs `Unable to connect to the database (<name>). Retrying (n)...`, and the last error is rethrown once `errorCount + 1 >= retryAttempts`. So the defaults mean up to ~27 s of delay before an unreachable database fails the bootstrap - usually what you want behind a load balancer, rarely what you want in a CLI command or a test. Supply toRetry when only some errors are worth retrying (for example refuse to retry on authentication failures), and remember the options are part of TypeOrmModuleOptions, so they can be computed inside the forRootAsync() factory.",
+      "guidance": "createDataSourceFactory wraps the whole creation + initialize step in handleRetry(): retryAttempts defaults to 10 including the first attempt, retryDelay to 3000 ms, verboseRetryLog to false. Each failed attempt logs `Unable to connect to the database. Retrying (n)...`, with ` (<name>)` for a named data source, and the last error is rethrown once `errorCount + 1 >= retryAttempts`. So the defaults mean up to ~27 s of delay before an unreachable database fails the bootstrap - usually what you want behind a load balancer, rarely what you want in a CLI command or a test. The loop repeats every error, also wrong entity metadata or a failing migration. Supply toRetry when only some errors are worth retrying (for example refuse to retry on authentication failures), and remember the options are part of TypeOrmModuleOptions, so they can be computed inside the forRootAsync() factory.",
       "avoid": "Leaving the 10 x 3000 ms defaults for short-lived processes, or retrying errors that can never succeed (bad password, wrong database name).",
       "prefer": "Explicit retryAttempts/retryDelay per process type, plus toRetry for non-retryable errors.",
       "checklist": [

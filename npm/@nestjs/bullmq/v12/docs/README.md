@@ -34,28 +34,25 @@ same full SHA.
 
 ## What this pack verifies
 
-The pack carries **3 selectors** (1 preserved + 2 appended) and **5 rule IDs**: 2 blocking
-`extends` contracts, 1 advisory feature rule and 2 advisory selector rules. There is no
-`manifest` block and no `manifest` rule, because the published package declares no
-`engines.node` range. Nothing in `format`, `type`, `name`, `dependency`, `version`,
-`requires`, `evidence`, `selectors[0]`, `participants` or `features` was modified in this
-enrichment pass; only `selectors[1]`, `selectors[2]` and the new top-level `bestPractices`
-array were added.
+The pack carries **3 selectors** (1 preserved + 2 appended) and **5 rule IDs**: 1 blocking
+selector rule, 2 advisory `extends` contracts, 1 advisory feature rule and 1 advisory selector
+rule. There is no `manifest` block and no `manifest` rule, because the published package declares
+no `engines.node` range.
 
 ### Rule-ID inventory
 
 | Rule ID | Layer | Status | What it catches |
 | --- | --- | --- | --- |
-| `NEST-QUEUE-001` | `participants.contracts` (kind `extends`) | **blocking** (preserved, intentionally without a `test` permalink) | a provider decorated with `@Processor()` whose class does not extend `WorkerHost` — registration throws `InvalidProcessorClassError` |
-| `NEST-QUEUE-002` | `participants.contracts` (kind `extends`) | **blocking** (preserved, intentionally without a `test` permalink) | a provider decorated with `@QueueEventsListener()` whose class does not extend `QueueEventsHost` — registration throws `InvalidQueueEventsListenerClassError` |
+| `NEST-QUEUE-001` | `participants.contracts` (kind `extends`) | advisory | a provider decorated with `@Processor()` whose class does not extend `WorkerHost` — registration throws `InvalidProcessorClassError` |
+| `NEST-QUEUE-002` | `participants.contracts` (kind `extends`) | advisory | a provider decorated with `@QueueEventsListener()` whose class does not extend `QueueEventsHost` — registration throws `InvalidQueueEventsListenerClassError` |
 | `NEST-QUEUE-004` | `features[0].rule` (queue visibility) | advisory (preserved) | a `@InjectQueue('name')` whose named queue is not registered in, or exported to, the owning module |
 | `NEST-QUEUE-005` | `selectors[1]` — `call` + `argumentContract` (`plainObject`, `allowMissing`) | advisory (new) | `BullModule.registerQueue` / `registerQueueAsync` / `registerFlowProducer` / `registerFlowProducerAsync` called with something that is not an options object (a queue-name string, an array, a number); the implementation reads `option.name`, `option.configKey` and `option.processors` from each entry, so such an argument leaves those reads undefined and the queue options provider is registered under a token no `@InjectQueue('name')` resolves |
-| `NEST-QUEUE-006` | `selectors[2]` — `call` + `argumentContract` (`anyOf` `nonEmptyString` \| `plainObject`) | advisory (new) | `BullModule.forRoot()` / `forRootAsync()` called with no first argument; `forRoot` destructures `sharedBullConfig` and `forRootAsync` reads `.imports` on it, so both throw a `TypeError` while the module file is being evaluated |
+| `NEST-QUEUE-006` | `selectors[2]` — `call` + `argumentContract` (`nonNullish`) | **blocking** | `BullModule.forRoot()` / `forRootAsync()` called with no first argument; `forRoot` destructures `sharedBullConfig` and `forRootAsync` reads `.imports` on it, so both throw a `TypeError` while the module file is being evaluated |
 
-Rule-ID counts: **5 total**, **2 blocking** (`NEST-QUEUE-001`, `NEST-QUEUE-002`), **3
-advisory** (`NEST-QUEUE-004`, `NEST-QUEUE-005`, `NEST-QUEUE-006`), **0 manifest**. Both new
-rules are advisory because neither has an upstream test asserting the same rejection; the
-per-rule evidence and the zero-false-positive reasoning are in [`evidence.md`](./evidence.md).
+Rule-ID counts: **5 total**, **1 blocking** (`NEST-QUEUE-006`), **4 advisory**
+(`NEST-QUEUE-001`, `NEST-QUEUE-002`, `NEST-QUEUE-004`, `NEST-QUEUE-005`), **0 manifest**. The base
+class rules are advisory because the application runs without `registerQueue`, with
+`manualRegistration: true`, in preview mode and before `init()`. The per-rule evidence and the zero-false-positive reasoning are in [`evidence.md`](./evidence.md).
 
 Documentation pages referenced: [queues (llms-full)](https://docs.nestjs.com/llms-full.txt#queues) ·
 [queues](https://docs.nestjs.com/techniques/queues) ·
@@ -87,7 +84,7 @@ GitHub blobs of the commit above with in-range line numbers.
 
 | File | Contents |
 | --- | --- |
-| [`evidence.md`](./evidence.md) | per-rule evidence table for all 5 rule IDs (`NEST-QUEUE-001`, `-002`, `-004`, `-005`, `-006`) with status `Contract (blocking extends)` / `Document (advisory)`, the deliberate zero-false-positive omissions table (candidates evaluated against `lib/` and why each stayed out), and the scope-and-examples table |
+| [`evidence.md`](./evidence.md) | per-rule evidence table for all 5 rule IDs (`NEST-QUEUE-001`, `-002`, `-004`, `-005`, `-006`) with status `Reproduced` / `Document (advisory)`, the deliberate zero-false-positive omissions table (candidates evaluated against `lib/` and why each stayed out), and the scope-and-examples table |
 | [`sdk-contracts.md`](./sdk-contracts.md) | engine-independent contract inventory: throw sites and messages, token derivation (`BullQueue_*`, `BullMQQueueOptions_*`, `BullFlowProducer_*`, `BULLMQ_CONFIG(*)`, `BULLMQ_EXTRA_OPTIONS`, `JOB_REF`), decorator metadata keys and argument contracts, option defaults and merge order, registration and shutdown lifecycle ordering, deprecated/changed APIs, and the behaviours asserted by the upstream e2e tests — every row pinned to the commit above |
 
 This directory is ignored by the runtime loader and is not part of the distributed pack.

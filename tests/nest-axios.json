@@ -1,0 +1,150 @@
+[
+  {
+    "rule": "NEST-AXIOS-001",
+    "blocks": true,
+    "name": "register() plain call",
+    "files": {
+      "src/a.ts": [
+        "import { HttpModule } from '@nestjs/axios';",
+        "export const http = (HttpModule as any).register();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-001",
+    "blocks": true,
+    "name": "register(undefined as any) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [HttpModule.register(undefined as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-001",
+    "blocks": false,
+    "name": "register({})",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [HttpModule.register({})] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-001",
+    "blocks": false,
+    "name": "register({timeout})",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [HttpModule.register({ timeout: 5000, maxRedirects: 5 })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-001",
+    "blocks": false,
+    "name": "register(opts) JSON.parse in other file",
+    "files": {
+      "src/opts.ts": [
+        "export const opts = JSON.parse('{\"timeout\":1}');"
+      ],
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "import { opts } from './opts';",
+        "@Module({ imports: [HttpModule.register(opts)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-002",
+    "blocks": true,
+    "name": "registerAsync() in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [(HttpModule as any).registerAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-002",
+    "blocks": true,
+    "name": "registerAsync(null)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [HttpModule.registerAsync(null as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-AXIOS-002",
+    "blocks": false,
+    "name": "registerAsync({useFactory})",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { HttpModule } from '@nestjs/axios';",
+        "@Module({ imports: [HttpModule.registerAsync({ useFactory: () => ({ timeout: 5000 }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

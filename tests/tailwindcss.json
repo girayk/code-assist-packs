@@ -1,0 +1,75 @@
+[
+  {
+    "rule": "TAILWIND-001",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { compile } from 'tailwindcss';",
+        "export async function t(el: any, o: any, s: any) { await (compile as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-001",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { compile } from 'tailwindcss';",
+        "export async function t(el: any, o: any, s: any) { await compile(''); }"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-001",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { compile } from 'tailwindcss';",
+        "export async function t(el: any, o: any, s: any) { await compile('@tailwind utilities;'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-002",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { __unstable__loadDesignSystem } from 'tailwindcss';",
+        "export async function t(el: any, o: any, s: any) { await (__unstable__loadDesignSystem as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { __unstable__loadDesignSystem } from 'tailwindcss';",
+        "export async function t(el: any, o: any, s: any) { await __unstable__loadDesignSystem(''); }"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-003",
+    "blocks": true,
+    "name": "postcss plugin",
+    "files": {
+      "src/a.tsx": [
+        "import tailwindcss from 'tailwindcss';",
+        "export const config = () => ({ plugins: [tailwindcss()] });"
+      ]
+    }
+  },
+  {
+    "rule": "TAILWIND-003",
+    "blocks": false,
+    "name": "plugin entry",
+    "files": {
+      "src/a.tsx": [
+        "import plugin from 'tailwindcss/plugin';",
+        "import { compile } from 'tailwindcss';",
+        "export const styles = () => { plugin(({ addUtilities }) => { addUtilities({ '.x': { color: 'red' } }); }); return compile(''); };"
+      ]
+    }
+  }
+]

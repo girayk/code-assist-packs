@@ -36,12 +36,19 @@
       "feature": "clientQueryArgument",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "default.Client"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PG-001",
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L673-L675",
@@ -55,12 +62,19 @@
       "feature": "poolQueryArgument",
       "kind": "instance",
       "from": "pg",
-      "names": ["Pool"],
-      "members": ["query"],
+      "names": [
+        "Pool",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "PG-002",
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L467-L483",
@@ -74,12 +88,41 @@
       "feature": "clientQueryCallback",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "default.Client"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 2,
-        "test": { "kind": "function", "allowMissing": true, "allowNull": true },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "function",
+              "allowMissing": true,
+              "allowNull": true
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                "",
+                0,
+                false
+              ],
+              "allowMissing": true,
+              "allowNull": true
+            }
+          ]
+        },
+        "whenArg": {
+          "argument": 0,
+          "field": "submit",
+          "absent": true
+        },
         "rule": {
           "id": "PG-004",
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L668-L698",
@@ -93,12 +136,21 @@
       "feature": "poolQueryCallback",
       "kind": "instance",
       "from": "pg",
-      "names": ["Pool"],
-      "members": ["query"],
+      "names": [
+        "Pool",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 2,
-        "test": { "kind": "function", "allowMissing": true, "allowNull": true },
+        "test": {
+          "kind": "function",
+          "allowMissing": true,
+          "allowNull": true
+        },
         "rule": {
           "id": "PG-005",
           "advisory": true,
@@ -112,12 +164,22 @@
       "feature": "queryInterpolation",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client", "Pool"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "Pool",
+        "default.Client",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 0,
-        "test": { "kind": "noInterpolatedString", "allowObject": true },
+        "test": {
+          "kind": "noInterpolatedString",
+          "allowObject": true
+        },
         "rule": {
           "id": "PG-006",
           "advisory": true,
@@ -131,13 +193,17 @@
       "feature": "escapeIdentifierArgument",
       "kind": "call",
       "from": "pg",
-      "names": ["escapeIdentifier"],
+      "names": [
+        "escapeIdentifier",
+        "default.escapeIdentifier"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "nonNullish" },
+        "test": {
+          "kind": "nonNullish"
+        },
         "rule": {
           "id": "PG-007",
-          "advisory": true,
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L179-L181",
           "requirement": "escapeIdentifier() requires a string; null or undefined throws a TypeError.",
           "fix": "Pass the identifier string, for example escapeIdentifier('users')."
@@ -148,32 +214,57 @@
       "feature": "queryConfigText",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client", "Pool"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "Pool",
+        "default.Client",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "checks": [
         {
           "member": "query",
           "argument": 0,
-          "fields": ["text"],
+          "fields": [
+            "text"
+          ],
           "expect": "present",
-          "unlessTrue": "name",
+          "unlessTrue": "submit",
           "objectOnly": true,
+          "whenArg": {
+            "argument": 0,
+            "field": "name",
+            "absent": true
+          },
           "rule": {
             "id": "PG-008",
-            "advisory": true,
             "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L152-L155",
-            "requirement": "A query config object must supply text or a prepared-statement name; supplying neither rejects with \"A query must have either text or a name\".",
+            "requirement": "A query config object must have a text or the name of a prepared statement; with neither the query rejects with \"A query must have either text or a name\".",
             "fix": "Pass the SQL text, for example client.query({ text: 'SELECT 1' }), or a prepared name with values."
           }
         }
-      ]
+      ],
+      "when": {
+        "missingDependencies": [
+          "pg-native"
+        ]
+      }
     },
     {
       "feature": "queryAwait",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client", "Pool"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "Pool",
+        "default.Client",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "requireAwait": {
         "id": "PG-009",
         "advisory": true,
@@ -187,23 +278,51 @@
       "feature": "queryValuesUnion",
       "kind": "instance",
       "from": "pg",
-      "names": ["Client", "Pool"],
-      "members": ["query"],
+      "names": [
+        "Client",
+        "Pool",
+        "default.Client",
+        "default.Pool"
+      ],
+      "members": [
+        "query"
+      ],
       "argumentContract": {
         "member": "query",
         "argument": 1,
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "array", "allowMissing": true, "allowNull": true },
-            { "kind": "function", "allowMissing": true, "allowNull": true },
-            { "kind": "oneOf", "values": ["", 0, false], "allowMissing": true, "allowNull": true }
+            {
+              "kind": "array",
+              "allowMissing": true,
+              "allowNull": true
+            },
+            {
+              "kind": "function",
+              "allowMissing": true,
+              "allowNull": true
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                "",
+                0,
+                false
+              ],
+              "allowMissing": true,
+              "allowNull": true
+            }
           ]
+        },
+        "whenArg": {
+          "argument": 0,
+          "field": "submit",
+          "absent": true
         },
         "rule": {
           "id": "PG-010",
-          "advisory": true,
-          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/utils.js#L154-L168",
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/query.js#L160-L162",
           "requirement": "The second query argument must be a values array, a callback function or a falsy placeholder; a truthy non-array values rejects with \"Query values must be an array\".",
           "fix": "Pass an array of bound values, for example client.query('SELECT $1', [id]), or a callback."
         }
@@ -213,20 +332,33 @@
       "feature": "clientSslNegotiation",
       "kind": "new",
       "from": "pg",
-      "names": ["Client"],
+      "names": [
+        "Client",
+        "default.Client"
+      ],
       "checks": [
         {
           "argument": 0,
-          "fields": ["sslnegotiation"],
+          "fields": [
+            "sslnegotiation"
+          ],
           "expect": "oneOf",
-          "values": ["postgres", "direct"],
+          "values": [
+            "postgres",
+            "direct",
+            "",
+            0,
+            false
+          ],
           "allowMissing": true,
+          "allowNull": true,
           "objectOnly": true,
+          "unlessTrue": "connectionString",
           "rule": {
             "id": "PG-011",
             "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L104-L113",
             "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/connection-parameters/creation-tests.js#L376-L378",
-            "requirement": "sslnegotiation must be \"postgres\" or \"direct\"; any other value throws at client construction.",
+            "requirement": "sslnegotiation must be \"postgres\" or \"direct\"; any other non-empty value throws at client construction.",
             "fix": "Set sslnegotiation to 'postgres' or 'direct', or omit it to use the default."
           }
         }
@@ -236,11 +368,20 @@
       "feature": "poolClientRelease",
       "kind": "instance",
       "from": "pg",
-      "names": ["Pool"],
-      "members": ["connect"],
+      "names": [
+        "Pool",
+        "default.Pool"
+      ],
+      "members": [
+        "connect"
+      ],
       "requireChain": {
-        "after": ["connect"],
-        "mustCall": ["release"],
+        "after": [
+          "connect"
+        ],
+        "mustCall": [
+          "release"
+        ],
         "awaitedResult": true,
         "rule": {
           "id": "PG-012",
@@ -265,16 +406,17 @@
       "prohibit": {
         "id": "PG-013",
         "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/index.js#L21-L35",
-        "requirement": "pg 8.x has no module-level pg.connect()/pg.end() singleton pool API; the module exports Client, Pool, Query, types, escapeIdentifier, escapeLiteral, utils, Result, Connection, DatabaseError, TypeOverrides and a lazy native getter only.",
+        "requirement": "pg 8.x has no module-level pg.connect()/pg.end() singleton pool API; the module exports Client, Pool, Query, defaults, types, escapeIdentifier, escapeLiteral, utils, Result, Connection, DatabaseError, TypeOverrides and a lazy native getter only.",
         "fix": "Create and own a pool instead: const pool = new Pool(); pool.connect(); pool.end()."
       }
     },
-        {
+    {
       "feature": "directSslRequiresSsl",
       "kind": "new",
       "from": "pg",
       "names": [
-        "Client"
+        "Client",
+        "default.Client"
       ],
       "checks": [
         {
@@ -294,6 +436,7 @@
             "field": "sslnegotiation",
             "equals": "direct"
           },
+          "unlessTrue": "connectionString",
           "rule": {
             "id": "PG-014",
             "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/connection-parameters.js#L110-L112",
@@ -304,12 +447,13 @@
         }
       ]
     },
-        {
+    {
       "feature": "clientConnectAwait",
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Client"
+        "Client",
+        "default.Client"
       ],
       "members": [
         "connect"
@@ -323,12 +467,13 @@
       },
       "requireAwaitUnlessCallback": true
     },
-        {
+    {
       "feature": "clientEndAwait",
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Client"
+        "Client",
+        "default.Client"
       ],
       "members": [
         "end"
@@ -342,12 +487,13 @@
       },
       "requireAwaitUnlessCallback": true
     },
-        {
+    {
       "feature": "poolConnectAwait",
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Pool"
+        "Pool",
+        "default.Pool"
       ],
       "members": [
         "connect"
@@ -361,12 +507,13 @@
       },
       "requireAwaitUnlessCallback": true
     },
-        {
+    {
       "feature": "poolEndAwait",
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Pool"
+        "Pool",
+        "default.Pool"
       ],
       "members": [
         "end"
@@ -380,12 +527,13 @@
       },
       "requireAwaitUnlessCallback": true
     },
-        {
+    {
       "feature": "poolQueryFunctionText",
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Pool"
+        "Pool",
+        "default.Pool"
       ],
       "members": [
         "query"
@@ -400,9 +548,8 @@
         },
         "rule": {
           "id": "PG-019",
-          "advisory": true,
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L439",
-          "requirement": "A function passed as the first argument to pool.query() is not supported; the call rejects with 'Passing a function as the first parameter to pool.query is not supported'.",
+          "requirement": "A function as the first argument of pool.query() is not supported: no query is sent, and the function is called with the error 'Passing a function as the first parameter to pool.query is not supported'.",
           "fix": "Pass the SQL text and put the callback last: pool.query('SELECT 1', (err, res) => {}) instead of pool.query((err, res) => {})."
         }
       }
@@ -412,7 +559,8 @@
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Client"
+        "Client",
+        "default.Client"
       ],
       "members": [
         "end",
@@ -441,7 +589,8 @@
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Pool"
+        "Pool",
+        "default.Pool"
       ],
       "members": [
         "end",
@@ -479,7 +628,8 @@
       "kind": "instance",
       "from": "pg",
       "names": [
-        "Pool"
+        "Pool",
+        "default.Pool"
       ],
       "members": [
         "release"
@@ -495,8 +645,9 @@
           "id": "PG-023",
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L369-L380",
           "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L53-L63",
-          "requirement": "A client checked out with pool.connect() must be released exactly once; a second release() throws.",
-          "fix": "Release the client in one place, for example a single finally block."
+          "requirement": "A client checked out with pool.connect() must be released exactly once; a second release() throws, or frees the client of another caller when the pool has already handed it out again.",
+          "fix": "Release the client in one place, for example a single finally block.",
+          "advisory": true
         }
       }
     }
@@ -536,7 +687,7 @@
         "Handlers and services import the shared helper, not new Pool()",
         "No pool construction inside request or query paths"
       ],
-      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool({\n  connectionString: process.env.DATABASE_URL,\n  max: 10,\n})\n\nexport const query = (text: string, params?: unknown[]) =>\n  pool.query(text, params)",
+      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool({\n  connectionString: process.env.DATABASE_URL,\n  max: 10,\n})\n\n// without this listener a lost idle connection ends the process\npool.on('error', (err) => console.error('idle client error', err))\n\nexport const query = (text: string, params?: unknown[]) =>\n  pool.query(text, params)",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/pooling",
       "sources": [
@@ -551,7 +702,7 @@
       "appliesTo": "pg 8.x",
       "severity": "should",
       "when": "Deciding where host, port, user, password and database come from",
-      "guidance": "new Client() and new Pool() read the same libpq environment variables as psql whenever a field is missing from the config: PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE and PGSSLNEGOTIATION. The documented defaults are PGUSER=process.env.USER, PGPASSWORD=null, PGHOST=localhost, PGPORT=5432 and PGDATABASE=process.env.USER. Pass one explicit config object or a connectionString when you need concrete values, and keep credentials out of call sites. pg-pool defines password and ssl.key as non-enumerable so they stay out of inspected or logged options objects, but every other field remains visible.",
+      "guidance": "new Client() and new Pool() read the same libpq environment variables as psql whenever a field is missing from the config: PGUSER, PGPASSWORD, PGHOST, PGPORT, PGDATABASE and PGSSLNEGOTIATION. The documented defaults are PGUSER=process.env.USER, PGPASSWORD=null, PGHOST=localhost, PGPORT=5432 and PGDATABASE=process.env.USER. Pass one explicit config object or a connectionString when you need concrete values, and keep credentials out of call sites. pg-pool hides only password and ssl.key from inspected or logged options objects: a connectionString stays visible with its password, so never log pool.options.",
       "avoid": "Hard-coded user and password strings repeated across modules",
       "prefer": "Environment variables, or one connection config read once at startup",
       "checklist": [
@@ -582,7 +733,7 @@
         "Callback-style calls are never awaited",
         "The callback is always the last argument"
       ],
-      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\n// promise style\nconst { rows } = await pool.query('SELECT NOW() AS now')\n\n// callback style: returns undefined, do not await\npool.query('SELECT NOW() AS now', (err, res) => {\n  if (err) throw err\n  console.log(res.rows[0].now)\n})",
+      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\n// promise style\nconst { rows } = await pool.query('SELECT NOW() AS now')\n\n// callback style: returns undefined, do not await\npool.query('SELECT NOW() AS now', (err, res) => {\n  if (err) {\n    // a throw here is an uncaught exception and ends the process\n    console.error(err)\n    return\n  }\n  console.log(res.rows[0].now)\n})",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/callbacks",
       "sources": [
@@ -617,7 +768,7 @@
       "topic": "pools-and-client-release",
       "title": "Use pool.query() for a single statement and pool.connect() only when one client must be reused",
       "appliesTo": "pg 8.x (pg-pool)",
-      "severity": "must",
+      "severity": "should",
       "when": "Running a statement that is not part of a transaction or a session",
       "guidance": "pool.query() checks out an idle client, runs the statement and releases that client internally, so it cannot leak a handle; the documentation calls it the preferred way to query when you can. Use pool.connect() only when the same client must run several statements: transactions, SET, temp tables, LISTEN/NOTIFY, advisory locks or pipelining. Because pool.query() dispatches each call on whichever idle client is available, it must never be used to run a transaction.",
       "avoid": "await pool.connect() then one client.query() then client.release()",
@@ -642,7 +793,7 @@
       "appliesTo": "pg 8.x (pg-pool)",
       "severity": "must",
       "when": "After const client = await pool.connect()",
-      "guidance": "A checked-out client stays out of the pool until client.release() runs. If an exception skips the release, the pool loses that slot; once max clients are leaked, every later pool.connect() waits in the FIFO queue forever when connectionTimeoutMillis is 0, or rejects with 'timeout exceeded when trying to connect'. Call client.release() from a finally block so it runs on the success and the error path alike. Release exactly once: pg-pool wraps the release in a once-guard, and a second call throws 'Release called on client which has already been released to the pool.'",
+      "guidance": "A checked-out client stays out of the pool until client.release() runs. If an exception skips the release, the pool loses that slot; once max clients are leaked, every later pool.connect() waits in the FIFO queue forever when connectionTimeoutMillis is 0, or rejects with 'timeout exceeded when trying to connect'. Call client.release() from a finally block so it runs on the success and the error path alike. Release exactly once: pg-pool wraps the release in a once-guard, and a second call throws 'Release called on client which has already been released to the pool.' - or, when the pool has already handed the client to another caller, silently frees that caller's client.",
       "avoid": "client.release() only on the happy path or after an early return",
       "prefer": "try { ... } finally { client.release() }",
       "checklist": [
@@ -683,19 +834,20 @@
     {
       "id": "PG-BP-008",
       "topic": "pools-and-client-release",
-      "title": "Attach a pool 'error' listener so background failures cannot crash the process",
+      "title": "Attach 'error' listeners to the pool and its clients so background failures cannot crash the process",
       "appliesTo": "pg 8.x (pg-pool)",
       "severity": "must",
       "when": "Whenever a Pool is created in a long-lived process",
-      "guidance": "Idle clients stay connected, so a backend restart or a network partition makes each idle client emit an error, which pg-pool forwards to the pool's 'error' event together with the client. The pool has already removed the broken client from its idle list when the event fires. Like every Node.js EventEmitter, an 'error' event with no listener is thrown instead of being delivered and can take the process down. Register pool.on('error', ...) once, right after constructing the pool.",
+      "guidance": "Idle clients stay connected, so a backend restart or a network partition makes each idle client emit an error, which pg-pool forwards to the pool's 'error' event together with the client. The pool has already removed the broken client from its idle list when the event fires. Like every Node.js EventEmitter, an 'error' event with no listener is thrown instead of being delivered and can take the process down. Register pool.on('error', ...) once, right after constructing the pool. That listener covers idle clients only: a checked-out client that loses its connection emits 'error' on itself, and pool.on('error') does not see it. Add a listener to every client through the pool's 'connect' event, which fires once per new client.",
       "avoid": "A pool created without any pool.on('error', ...) handler",
       "prefer": "pool.on('error', (err, client) => { logger.error(...) })",
       "checklist": [
         "pool.on('error', ...) is registered at creation",
+        "Every client gets an 'error' listener through pool.on('connect', ...)",
         "The handler logs and reports rather than swallowing the error",
         "The handler does not try to reuse the removed client"
       ],
-      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool()\n\npool.on('error', (err, client) => {\n  console.error('Unexpected error on idle client', err)\n})",
+      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool()\n\n// a client that fails while it is idle in the pool\npool.on('error', (err) => {\n  console.error('Unexpected error on idle client', err)\n})\n\n// a client that fails while it is checked out\npool.on('connect', (client) => {\n  client.on('error', (err) => {\n    console.error('Unexpected error on client', err)\n  })\n})",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/apis/pool",
       "sources": [
@@ -710,7 +862,7 @@
       "appliesTo": "pg 8.x (pg-pool)",
       "severity": "should",
       "when": "Tuning how many connections a service keeps open and how it recycles them",
-      "guidance": "pg-pool defaults are max 10, min 0, idleTimeoutMillis 10000, maxUses Infinity, maxLifetimeSeconds 0 (disabled), allowExitOnIdle false and connectionTimeoutMillis 0 (no timeout). Size max from the server's connection limit divided across all replicas of every service, leaving headroom for migrations and admin access. The pool-sizing guide recommends keeping the default 10 until you measure a bottleneck, and notes that min only stops idle clients from being evicted - the pool does not pre-create clients up to min. maxLifetimeSeconds rotates connections, which helps behind a pooler or proxy.",
+      "guidance": "pg-pool defaults are max 10, min 0, idleTimeoutMillis 10000, maxUses Infinity, maxLifetimeSeconds 0 (disabled), allowExitOnIdle false and connectionTimeoutMillis 0 (no timeout). Size max from the server's connection limit divided across all replicas of every service, leaving headroom for migrations and admin access. The pool-sizing guide recommends keeping the default 10 until you measure a bottleneck. min only stops idle clients from being evicted - the pool does not pre-create clients up to min. maxLifetimeSeconds rotates connections, which helps behind a pooler or proxy.",
       "avoid": "A large max per replica chosen without looking at the server connection limit",
       "prefer": "max sized from the server limit, defaults kept until measured",
       "checklist": [
@@ -733,15 +885,15 @@
       "appliesTo": "pg 8.x (pg-pool)",
       "severity": "should",
       "when": "Process shutdown, tests, or the end of a serverless invocation",
-      "guidance": "pool.end() drains the pool: it waits for checked-out clients to be returned, disconnects them and shuts down the pool's internal timers. Until then a connected idle client keeps a socket referenced on the event loop. After pool.end() the pool is finished - pool.connect() rejects with 'Cannot use a pool after calling end on the pool' and a second pool.end() rejects with 'Called end on pool more than once'. The pool-sizing guide also asks serverless handlers to close and dispose of the pool when the handler is done.",
+      "guidance": "pool.end() drains the pool: it waits for checked-out clients to be returned, disconnects them and shuts down the pool's internal timers. Until then a connected idle client keeps a socket referenced on the event loop. After pool.end() the pool is finished - pool.connect() rejects with 'Cannot use a pool after calling end on the pool' and a second pool.end() rejects with 'Called end on pool more than once'. For stateless platforms such as Cloudflare Workers the pool-sizing guide asks you to end the pool when the handler is done. Create the pool inside that handler: a module-scope pool that a handler has ended fails on the next warm invocation. Where instances stay warm (containers, Vercel fluid compute), keep one pool and end it only on shutdown.",
       "avoid": "Leaving the pool open at process exit, or querying a pool after end()",
       "prefer": "await pool.end() in shutdown handlers and serverless teardown",
       "checklist": [
         "pool.end() runs on SIGTERM/SIGINT or process exit",
-        "Serverless handlers end the pool when they finish",
+        "A serverless handler that ends its pool also creates it",
         "No queries are issued against a pool after end()"
       ],
-      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\nprocess.once('SIGTERM', async () => {\n  await pool.end()\n  process.exit(0)\n})",
+      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\nprocess.once('SIGTERM', async () => {\n  // stop accepting requests first: a query after end() rejects\n  await pool.end()\n  process.exit(0)\n})",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/pooling",
       "sources": [
@@ -757,7 +909,7 @@
       "appliesTo": "pg 8.x (pg-pool)",
       "severity": "should",
       "when": "Running setup SQL or a session hook on every new connection",
-      "guidance": "The pool config accepts onConnect(client), called once when a new client has connected and before that client is handed to the caller. It may be a regular or an async function; if it throws or rejects, the client is ended and the error is returned to the caller requesting the connection. The pool 'connect' event is not a substitute: the documentation warns that event listeners do not wait for promises or async functions, so setup SQL started there races the first query. Use onConnect for SET statements, search_path, instrumentation or other per-connection state.",
+      "guidance": "The pool config accepts onConnect(client), called once when a new client has connected and before that client is handed to the caller. It may be a regular or an async function; if it throws or rejects, the client is ended and the error is returned to the caller requesting the connection. The pool 'connect' event is not a substitute: the documentation warns that event listeners do not wait for promises or async functions, so only a statement that the listener sends before its first await runs ahead of the caller's query. Later statements run too late, and a failed one is an unhandled rejection that ends the process instead of a failed checkout. Use onConnect for SET statements, search_path, instrumentation or other per-connection state.",
       "avoid": "pool.on('connect', async (client) => { await client.query('SET ...') })",
       "prefer": "new Pool({ onConnect: async (client) => { await client.query(...) } })",
       "checklist": [
@@ -845,17 +997,18 @@
       "topic": "parameterized-queries-and-sql",
       "title": "Know how parameter values are converted before they reach PostgreSQL",
       "appliesTo": "pg 8.x",
-      "severity": "info",
+      "severity": "must",
       "when": "Binding values of nontrivial types - dates, buffers, arrays, objects, null",
-      "guidance": "Values in the values argument are converted to raw data types before they are sent. null and undefined both become null; a Buffer passes through unchanged; an Array is rendered as a PostgreSQL array literal with each element converted recursively; an object with a toPostgres(prepareValue) method has that method called and its result converted; any other object goes through JSON.stringify; anything else uses value.toString(). Date objects become an ISO-8601 timestamp string carrying the local UTC offset, and defaults.parseInputDatesAsUTC switches that to a +00:00 string. When a column receives an unexpected shape, check which rule applied before stringifying by hand.",
-      "avoid": "Hand-building array literals or pre-stringifying jsonb parameters",
-      "prefer": "Pass the object, array or Date as a parameter and let pg convert it",
+      "guidance": "Values in the values argument are converted to raw data types before they are sent. null and undefined both become null; a Buffer passes through unchanged; an Array is rendered as a PostgreSQL array literal with each element converted recursively; an object with a toPostgres(prepareValue) method has that method called and its result converted; any other object goes through JSON.stringify; anything else uses value.toString(). Date objects become an ISO-8601 timestamp string carrying the local UTC offset, and defaults.parseInputDatesAsUTC switches that to a +00:00 string. The column type is not known at this point: a JavaScript array bound to a json or jsonb column becomes a PostgreSQL array literal, so [1, 2] fails with 'invalid input syntax for type json' and [] is stored as {}. Pass JSON.stringify(value) for arrays and strings that go into json or jsonb.",
+      "avoid": "Hand-building array literals, or binding a JavaScript array or string directly to a json/jsonb column",
+      "prefer": "Pass objects, Dates and PostgreSQL arrays as they are; JSON.stringify arrays and strings for json/jsonb",
       "checklist": [
-        "Objects bound to jsonb rely on the built-in JSON.stringify path",
-        "Arrays are passed as arrays, not as comma-joined strings",
+        "Plain objects bound to jsonb rely on the built-in JSON.stringify path",
+        "Arrays and strings for json/jsonb columns go through JSON.stringify",
+        "Arrays for PostgreSQL array columns are passed as arrays, not as comma-joined strings",
         "Invalid Date values are rejected before they are bound"
       ],
-      "example": "const newUser = { email: 'brianc@example.com' }\n// object -> JSON string for a jsonb column\nawait client.query('INSERT INTO users (data) VALUES ($1)', [newUser])\n\nconst now = new Date()\n// Date -> ISO-8601 string with the local UTC offset\nawait client.query('INSERT INTO dates (timestamptz_col) VALUES ($1)', [now])",
+      "example": "const newUser = { email: 'brianc@example.com' }\n// object -> JSON string for a jsonb column\nawait client.query('INSERT INTO users (data) VALUES ($1)', [newUser])\n\n// array -> stringify it for a jsonb column\nawait client.query('INSERT INTO users (data) VALUES ($1)', [JSON.stringify(['a', 'b'])])\n\nconst now = new Date()\n// Date -> ISO-8601 string with the local UTC offset\nawait client.query('INSERT INTO dates (timestamptz_col) VALUES ($1)', [now])",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/queries",
       "sources": [
@@ -877,7 +1030,7 @@
         "No pool.query() call inside the transaction",
         "The client is released after COMMIT or ROLLBACK"
       ],
-      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\nconst client = await pool.connect()\ntry {\n  await client.query('BEGIN')\n  const { rows } = await client.query(\n    'INSERT INTO users (name) VALUES ($1) RETURNING id',\n    ['brianc']\n  )\n  await client.query(\n    'INSERT INTO photos (user_id, url) VALUES ($1, $2)',\n    [rows[0].id, 's3.bucket.foo']\n  )\n  await client.query('COMMIT')\n} catch (e) {\n  await client.query('ROLLBACK')\n  throw e\n} finally {\n  client.release()\n}",
+      "example": "import { Pool } from 'pg'\nconst pool = new Pool()\n\nconst client = await pool.connect()\nlet failed: Error | undefined\ntry {\n  await client.query('BEGIN')\n  const { rows } = await client.query(\n    'INSERT INTO users (name) VALUES ($1) RETURNING id',\n    ['brianc']\n  )\n  await client.query(\n    'INSERT INTO photos (user_id, url) VALUES ($1, $2)',\n    [rows[0].id, 's3.bucket.foo']\n  )\n  await client.query('COMMIT')\n} catch (e) {\n  // a failed ROLLBACK must not hide e, and its client must not be reused\n  await client.query('ROLLBACK').catch((err: Error) => {\n    failed = err\n  })\n  throw e\n} finally {\n  client.release(failed)\n}",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/transactions",
       "sources": [
@@ -891,7 +1044,7 @@
       "appliesTo": "pg 8.x",
       "severity": "must",
       "when": "Wrapping a transaction in async/await code",
-      "guidance": "A rejected statement inside a transaction leaves that connection in an aborted transaction state until ROLLBACK is sent, and every later statement on the same client fails until the transaction ends. Put the statements in try, send ROLLBACK in catch and rethrow the original error, and release the client in finally so the connection always returns to the pool. If the connection itself is unusable, release(true) removes it instead of returning it (PG-BP-007). Rule PG-012 tracks the checkout-and-release chain for pool.connect().",
+      "guidance": "A rejected statement inside a transaction leaves that connection in an aborted transaction state until ROLLBACK is sent, and every later statement on the same client fails until the transaction ends. Put the statements in try, send ROLLBACK in catch and rethrow the original error, and release the client in finally so the connection always returns to the pool. ROLLBACK itself rejects when the connection is lost: catch that, or it replaces the original error, and pass it to release() so the pool drops the client (PG-BP-007). Do not swallow a failed statement and continue: COMMIT on a failed transaction does not reject, it resolves with command 'ROLLBACK' and nothing is saved. Rule PG-012 tracks the checkout-and-release chain for pool.connect().",
       "avoid": "Catching the error without ROLLBACK, or releasing only on the success path",
       "prefer": "try { BEGIN ... COMMIT } catch { ROLLBACK; throw } finally { client.release() }",
       "checklist": [
@@ -899,7 +1052,7 @@
         "client.release() runs in finally",
         "The original error is rethrown, never swallowed"
       ],
-      "example": "const client = await pool.connect()\ntry {\n  await client.query('BEGIN')\n  await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [amount, from])\n  await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [amount, to])\n  await client.query('COMMIT')\n} catch (err) {\n  await client.query('ROLLBACK')\n  throw err\n} finally {\n  client.release()\n}",
+      "example": "const client = await pool.connect()\nlet failed: Error | undefined\ntry {\n  await client.query('BEGIN')\n  await client.query('UPDATE accounts SET balance = balance - $1 WHERE id = $2', [amount, from])\n  await client.query('UPDATE accounts SET balance = balance + $1 WHERE id = $2', [amount, to])\n  await client.query('COMMIT')\n} catch (err) {\n  await client.query('ROLLBACK').catch((e: Error) => {\n    failed = e\n  })\n  throw err\n} finally {\n  client.release(failed)\n}",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/transactions",
       "sources": [
@@ -914,7 +1067,7 @@
       "appliesTo": "pg 8.x",
       "severity": "should",
       "when": "A transaction holds a client while awaiting HTTP calls, queues or user input",
-      "guidance": "An open transaction holds locks on the server and pins the checked-out client, so the pool slot stays unavailable and rows stay locked. Set idle_in_transaction_session_timeout (milliseconds; the default is false, meaning unlimited) on the client or pool config so PostgreSQL terminates a session that sits idle inside a transaction, and use client.getTransactionStatus() while debugging to read the transaction status of the connection. Keep external calls outside the BEGIN/COMMIT block wherever you can.",
+      "guidance": "An open transaction holds locks on the server and pins the checked-out client, so the pool slot stays unavailable and rows stay locked. Set idle_in_transaction_session_timeout (milliseconds; the default is false, meaning unlimited) on the client or pool config so PostgreSQL terminates a session that sits idle inside a transaction. The checked-out client then emits 'error', which ends the process when that client has no listener (PG-BP-008). Use client.getTransactionStatus() while debugging to read the transaction status of the connection. Keep external calls outside the BEGIN/COMMIT block wherever you can.",
       "avoid": "Awaiting an external API call between BEGIN and COMMIT on a pooled client",
       "prefer": "Short database-only transactions; external calls outside BEGIN/COMMIT",
       "checklist": [
@@ -922,7 +1075,7 @@
         "idle_in_transaction_session_timeout set for production pools",
         "getTransactionStatus() used to inspect suspicious sessions"
       ],
-      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool({\n  idle_in_transaction_session_timeout: 10000, // milliseconds\n})\n\nconst client = await pool.connect()\ntry {\n  await client.query('BEGIN')\n  console.log(client.getTransactionStatus()) // 'T' inside a transaction\n  await client.query('COMMIT')\n} finally {\n  client.release()\n}",
+      "example": "import { Pool } from 'pg'\n\nconst pool = new Pool({\n  idle_in_transaction_session_timeout: 10000, // milliseconds\n})\npool.on('connect', (client) => {\n  client.on('error', (err) => console.error('client error', err))\n})\n\nconst label = await createLabel(orderId) // external call before BEGIN\n\nconst client = await pool.connect()\ntry {\n  await client.query('BEGIN')\n  await client.query('UPDATE orders SET label = $1 WHERE id = $2', [label, orderId])\n  await client.query('INSERT INTO shipments (order_id) VALUES ($1)', [orderId])\n  await client.query('COMMIT')\n  client.release()\n} catch (err) {\n  client.release(true) // closing the connection rolls back\n  throw err\n}",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/apis/client",
       "sources": [
@@ -945,7 +1098,7 @@
         "LISTEN uses a client that stays checked out",
         "Per-connection SETs are applied through onConnect where possible"
       ],
-      "example": "const listener = await pool.connect()\nawait listener.query('LISTEN new_user')\nlistener.on('notification', (msg) => {\n  console.log(msg.channel, msg.payload)\n})\n// keep the client checked out; release() it when the subscription ends",
+      "example": "const listener = await pool.connect()\nlistener.on('error', (err) => {\n  console.error('connection lost: connect and LISTEN again', err)\n})\nlistener.on('notification', (msg) => {\n  console.log(msg.channel, msg.payload)\n})\nawait listener.query('LISTEN new_user')\n// keep the client checked out; end the subscription with release(true),\n// because release() returns a client that is still listening",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/pooling",
       "sources": [
@@ -960,7 +1113,7 @@
       "appliesTo": "pg 8.x",
       "severity": "avoid",
       "when": "Porting code written for pg 6.x, or reading older examples",
-      "guidance": "Since pg 7.0 the return value of client.query() depends on the arguments: a Promise when no callback is given (not a query instance, and not an event emitter), undefined when a callback is passed, and the object itself when you pass a Submittable - an object with a submit method. Constructing new Query(...) explicitly still returns the query instance so query.on('row') and query.on('end') work, and Query is documented as public API handled that way indefinitely. For streaming results the upgrade guide recommends pg-cursor or pg-query-stream instead of the query object as an event emitter, because the row event has no back-pressure.",
+      "guidance": "Since pg 7.0 the return value of client.query() depends on the arguments: a Promise when no callback is given (not a query instance, and not an event emitter), undefined when a callback is passed, and the object itself when you pass a Submittable - an object with a submit method. Constructing new Query(...) explicitly still returns the query instance so query.on('row') and query.on('end') work - add query.on('error') too, because a failed query without that listener ends the process - and Query is documented as public API handled that way indefinitely. For streaming results the upgrade guide recommends pg-cursor or pg-query-stream instead of the query object as an event emitter, because the row event has no back-pressure.",
       "avoid": "client.query('SELECT NOW()').on('row', handler)",
       "prefer": "await client.query(...), or client.query(new Query(...)) when events are required",
       "checklist": [
@@ -968,7 +1121,7 @@
         "Submittable usage constructs new Query(...) explicitly",
         "Streaming uses pg-cursor or pg-query-stream"
       ],
-      "example": "import pg from 'pg'\nconst { Client, Query } = pg\nconst client = new Client()\nawait client.connect()\n\n// 8.x promise API\nconst res = await client.query('SELECT NOW()')\n\n// event emitter API requires an explicit Submittable\nconst query = client.query(new Query('SELECT NOW()'))\nquery.on('row', (row) => console.log(row))\nquery.on('end', () => client.end())",
+      "example": "import pg from 'pg'\nconst { Client, Query } = pg\nconst client = new Client()\nawait client.connect()\n\n// 8.x promise API\nconst res = await client.query('SELECT NOW()')\n\n// event emitter API requires an explicit Submittable\nconst query = client.query(new Query('SELECT NOW()'))\nquery.on('row', (row) => console.log(row))\nquery.on('error', (err) => {\n  console.error(err)\n  client.end()\n})\nquery.on('end', () => client.end())",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/guides/upgrading",
       "sources": [
@@ -1006,7 +1159,7 @@
       "appliesTo": "pg 8.x",
       "severity": "should",
       "when": "A statement can block and you want the wait bounded",
-      "guidance": "statement_timeout is the server-side limit in milliseconds for a single statement, lock_timeout limits how long a statement may wait for a lock, and idle_in_transaction_session_timeout terminates a session whose transaction sits idle - all three default to false (unlimited) and are sent to the server. query_timeout is client-side: pg starts a timer for the query call and fails it with 'Query read timeout' when it fires. All four are accepted in the Client or Pool config, and per-query fields override the client value where documented. Server-side timeouts also release the backend, so prefer them for blocking statements.",
+      "guidance": "statement_timeout is the server-side limit in milliseconds for a single statement, lock_timeout limits how long a statement may wait for a lock, and idle_in_transaction_session_timeout terminates a session whose transaction sits idle. All three default to false: pg then sends nothing and the setting of the server applies. query_timeout is client-side: pg starts a timer for the query call and fails it with 'Query read timeout' when it fires. All four are accepted in the Client or Pool config as numbers ('5s' is read as 5 ms); a query config object can set only query_timeout. After a query_timeout the statement keeps running and the connection stays busy, so release a checked-out client with release(true). Server-side timeouts also free the backend, so prefer them and set query_timeout higher, or the server error is never seen.",
       "avoid": "No timeout on any statement against a busy production table",
       "prefer": "statement_timeout and lock_timeout on the server, query_timeout as a client backstop",
       "checklist": [
@@ -1014,7 +1167,7 @@
         "lock_timeout set for DDL or contention-prone writes",
         "Timeouts are logged together with the statement that hit them"
       ],
-      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool({\n  statement_timeout: 5000,                 // server-side, per statement\n  lock_timeout: 2000,                      // wait for a lock\n  query_timeout: 5000,                     // client-side read timeout\n  idle_in_transaction_session_timeout: 10000,\n})",
+      "example": "import { Pool } from 'pg'\n\nexport const pool = new Pool({\n  statement_timeout: 5000,                 // server-side, per statement\n  lock_timeout: 2000,                      // wait for a lock\n  query_timeout: 6000,                     // client-side backstop, above statement_timeout\n  idle_in_transaction_session_timeout: 10000,\n})",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/apis/client",
       "sources": [
@@ -1030,11 +1183,11 @@
       "appliesTo": "pg 8.x",
       "severity": "should",
       "when": "Connecting over TLS, especially to a server with a private or self-signed certificate",
-      "guidance": "The ssl config value is handed to node's TLSSocket constructor, so it accepts any tls.connect option - ca, key, cert, rejectUnauthorized. Since pg 8.0 a plain ssl: true against a self-signed certificate fails; pass { rejectUnauthorized: false } only when you cannot supply the CA. If the connection string carries sslcert, sslkey, sslrootcert or sslmode, the parsed connection string replaces the ssl object entirely, so options set on the ssl object are lost - do not combine the two styles. enableChannelBinding: true opts into SCRAM-SHA-256-PLUS when the server offers it.",
+      "guidance": "The ssl config value is passed to node's tls.connect, so it accepts any of its options - ca, key, cert, rejectUnauthorized. Since pg 8.0 a plain ssl: true against a self-signed certificate fails: supply the ca. { rejectUnauthorized: false } accepts every certificate, also one of an attacker, so keep it out of production. If the connection string carries sslcert, sslkey, sslrootcert or sslmode, the parsed connection string replaces the ssl object entirely, so options set on the ssl object are lost, and sslmode=disable turns TLS off without an error - do not combine the two styles. In this release sslmode=require, prefer and verify-ca all verify like verify-full and print a warning; write verify-full. enableChannelBinding: true opts into SCRAM-SHA-256-PLUS when the server offers it.",
       "avoid": "connectionString: '...?sslmode=require' together with ssl: { ca }",
       "prefer": "One ssl options object, or TLS settings entirely inside the connection string",
       "checklist": [
-        "Self-signed servers get an explicit ca or rejectUnauthorized setting",
+        "Self-signed servers get an explicit ca; rejectUnauthorized: false is not used in production",
         "sslmode is absent from the connection string when ssl is also set",
         "enableChannelBinding enabled where channel binding is required"
       ],
@@ -1061,7 +1214,7 @@
         "ssl is enabled whenever sslnegotiation is 'direct'",
         "A configuration switch can fall back to the default handshake"
       ],
-      "example": "import { Client } from 'pg'\n\nconst client = new Client({\n  connectionString:\n    'postgres://user:password@host:5432/db?sslmode=require',\n  sslnegotiation: 'direct',\n})\nawait client.connect()",
+      "example": "import { Client } from 'pg'\n\nconst client = new Client({\n  // postgres://...:5432/app?sslmode=verify-full\n  connectionString: process.env.DATABASE_URL,\n  sslnegotiation: 'direct',\n})\nawait client.connect()",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/ssl",
       "sources": [
@@ -1076,7 +1229,7 @@
       "appliesTo": "pg 8.x",
       "severity": "info",
       "when": "A column arrives as a string, or as the wrong JavaScript type",
-      "guidance": "node-postgres converts a database type to a JavaScript string when no type parser is registered for that type OID: uuid arrives as a string, json/jsonb arrives as an object, date/timestamp/timestamptz arrive as Date instances, and integer types wider than int4 are parsed as strings by default (pg.defaults.parseInt8 = true switches int8 to numbers). You can bypass parsing for one query with a ::text cast, override parsers for a single query through the types field of a config object (getTypeParser), or configure parsers globally through pg.types. Types pg-types does not know stay strings, so parse them at the edge of your data layer.",
+      "guidance": "node-postgres converts a database type to a JavaScript string when no type parser is registered for that type OID: uuid arrives as a string, json/jsonb arrives as an object, date/timestamp/timestamptz arrive as Date instances, and int8 (also count(*)) and numeric arrive as strings. pg.defaults.parseInt8 = true switches int8 to numbers, but rounds values above 2^53. You can bypass parsing for one query with a ::text cast, override parsers for a single query through the types field of a config object (getTypeParser), or configure parsers globally through pg.types. Types pg-types does not know stay strings, so parse them at the edge of your data layer.",
       "avoid": "Calling JSON.parse on json/jsonb columns pg has already parsed",
       "prefer": "Explicit ::text casts for text, and a per-query types override for custom OIDs",
       "checklist": [
@@ -1084,7 +1237,7 @@
         "Per-query types getTypeParser used for one-off shapes",
         "Global type overrides are registered once at startup"
       ],
-      "example": "import { Client } from 'pg'\nconst client = new Client()\n\nconst { rows } = await client.query(\n  'SELECT int_col::text, json_col FROM my_table'\n)\nconsole.log(rows[0].int_col)  // string, because of ::text\nconsole.log(rows[0].json_col) // already an object\n\nconst allStrings = await client.query({\n  text: 'SELECT * FROM my_table',\n  types: { getTypeParser: () => (val: string) => val },\n})",
+      "example": "import { Client } from 'pg'\nconst client = new Client()\nawait client.connect()\n\nconst { rows } = await client.query(\n  'SELECT int_col::text, json_col FROM my_table'\n)\nconsole.log(rows[0].int_col)  // string, because of ::text\nconsole.log(rows[0].json_col) // already an object\n\nconst allStrings = await client.query({\n  text: 'SELECT * FROM my_table',\n  types: { getTypeParser: () => (val: string) => val },\n})",
       "exampleLang": "ts",
       "source": "https://node-postgres.com/features/types",
       "sources": [

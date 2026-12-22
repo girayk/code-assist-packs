@@ -1,0 +1,248 @@
+[
+  {
+    "rule": "TQ-ROUTER-003",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { createRoute, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRoute({ id: 'a', path: 'b', getParentRoute: () => root } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-003",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRoute, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRoute({ path: 'b', getParentRoute: () => root });"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-003",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRoute, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRoute({ id: 'a', path: '', getParentRoute: () => root } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-005",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { createRootRoute, RouterProvider } from '@tanstack/react-router';",
+        "export const A = () => { return <RouterProvider />; };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-005",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRouter, createRootRoute, RouterProvider } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "const router = createRouter({ routeTree: root }); export const A = () => <RouterProvider router={router} />;"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-018",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { createRouter, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRouter({ routeTree: root, parseSearch: 'x' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-018",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRouter, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRouter({ routeTree: root });"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-018",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRouter, createRootRoute } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "createRouter({ routeTree: root, parseSearch: s => ({}) });"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-020",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { createRootRoute, useParams } from '@tanstack/react-router';",
+        "export function A() { const { id } = (useParams as any)(); return id; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-020",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRootRoute, useParams } from '@tanstack/react-router';",
+        "export function A() { const { id } = useParams({ strict: false }) as any; return id; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-020",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { createRoute, createRootRoute, useParams } from '@tanstack/react-router';",
+        "const root = createRootRoute();",
+        "const r = createRoute({ path: 'b', getParentRoute: () => root }); export function A() { const p = r.useParams(); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-001",
+    "blocks": true,
+    "name": "no parent",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const aboutRoute = createRoute({ path: '/about' } as any);",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([aboutRoute] as any) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-001",
+    "blocks": false,
+    "name": "parent function",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const parent = () => rootRoute;",
+        "const a = createRoute({ getParentRoute: parent, path: '/a' });",
+        "const b = createRoute({ getParentRoute: () => rootRoute, path: '/b' });",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([a, b]) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-002",
+    "blocks": true,
+    "name": "no parent",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const layout = createRoute({ id: '_auth' } as any);",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([layout] as any) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-002",
+    "blocks": false,
+    "name": "parent function",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const options = { getParentRoute: () => rootRoute, id: '_auth' };",
+        "const layout = createRoute(options);",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([layout]) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-008",
+    "blocks": false,
+    "name": "target",
+    "files": {
+      "src/a.tsx": [
+        "import { redirect } from '@tanstack/react-router';",
+        "export function guard(admin = true) { return [redirect({ to: '/login' }), redirect(admin ? { to: '/a' } : { to: '/b' }), redirect({ href: 'https://example.com' })]; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-010",
+    "blocks": true,
+    "name": "no options",
+    "files": {
+      "src/a.tsx": [
+        "import { createRouter } from '@tanstack/react-router';",
+        "export const start = () => { createRouter(); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-010",
+    "blocks": false,
+    "name": "options",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const options = (routeTree: any) => ({ routeTree });",
+        "export const start = () => { createRouter(options(rootRoute)); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-011",
+    "blocks": true,
+    "name": "path string",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const about = createRoute('/about' as any);",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([about] as any) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-011",
+    "blocks": false,
+    "name": "options",
+    "files": {
+      "src/a.tsx": [
+        "import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';",
+        "const rootRoute = createRootRoute();",
+        "const options = (path: string) => ({ getParentRoute: () => rootRoute, path });",
+        "const about = createRoute(options('/about'));",
+        "export const start = () => { createRouter({ routeTree: rootRoute.addChildren([about]) }); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-008",
+    "blocks": true,
+    "name": "no target",
+    "files": {
+      "src/a.tsx": [
+        "import { redirect } from '@tanstack/react-router';",
+        "export function guard() { throw redirect(); }"
+      ]
+    }
+  }
+]

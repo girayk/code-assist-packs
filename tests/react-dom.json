@@ -1,0 +1,283 @@
+[
+  {
+    "rule": "REACT-DOM-001",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { createRoot } from 'react-dom/client';",
+        "export const start = () => { createRoot(null as any).render(<p>a</p>); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-001",
+    "blocks": false,
+    "name": "element set later",
+    "files": {
+      "src/a.tsx": [
+        "import { createRoot } from 'react-dom/client';",
+        "let box: HTMLElement | null = null;",
+        "box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { createRoot(box!); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-002",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { hydrateRoot } from 'react-dom/client';",
+        "export const start = () => { hydrateRoot(null as any, <p>a</p>); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-002",
+    "blocks": false,
+    "name": "element",
+    "files": {
+      "src/a.tsx": [
+        "import { hydrateRoot } from 'react-dom/client';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "box.innerHTML = '<p>a</p>';",
+        "export const start = () => { hydrateRoot(box, <p>a</p>); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-003",
+    "blocks": true,
+    "name": "no container",
+    "files": {
+      "src/a.tsx": [
+        "import { createPortal } from 'react-dom';",
+        "export function Modal() { return createPortal(<p>a</p>, null as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-003",
+    "blocks": false,
+    "name": "body",
+    "files": {
+      "src/a.tsx": [
+        "import { createPortal } from 'react-dom';",
+        "export function Modal({ target }: { target?: Element }) { return createPortal(<p>a</p>, target ?? document.body); }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-004",
+    "blocks": true,
+    "name": "render",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.render(<p>a</p>, box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-004",
+    "blocks": false,
+    "name": "root api",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "import { createRoot } from 'react-dom/client';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.flushSync(() => {}); createRoot(box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-005",
+    "blocks": true,
+    "name": "hydrate",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.hydrate(<p>a</p>, box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-005",
+    "blocks": false,
+    "name": "root api",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "import { createRoot } from 'react-dom/client';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.flushSync(() => {}); createRoot(box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-006",
+    "blocks": true,
+    "name": "unmountComponentAtNode",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.unmountComponentAtNode(box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-006",
+    "blocks": false,
+    "name": "root api",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOM from 'react-dom';",
+        "import { createRoot } from 'react-dom/client';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const start = () => { ReactDOM.flushSync(() => {}); createRoot(box).unmount(); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-007",
+    "blocks": true,
+    "name": "findDOMNode",
+    "files": {
+      "src/a.tsx": [
+        "import { Component } from 'react';",
+        "import ReactDOM from 'react-dom';",
+        "export class Panel extends Component { componentDidMount() { ReactDOM.findDOMNode(this); } render() { return <p>a</p>; } }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-007",
+    "blocks": false,
+    "name": "ref",
+    "files": {
+      "src/a.tsx": [
+        "import { Component, createRef } from 'react';",
+        "export class Panel extends Component { box = createRef<HTMLParagraphElement>(); componentDidMount() { this.box.current!.focus(); } render() { return <p ref={this.box}>a</p>; } }"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-008",
+    "blocks": true,
+    "name": "renderToNodeStream",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOMServer from 'react-dom/server';",
+        "export const page = () => ReactDOMServer.renderToNodeStream(<p>a</p>);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-008",
+    "blocks": false,
+    "name": "renderToString",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOMServer from 'react-dom/server';",
+        "export const page = () => ReactDOMServer.renderToString(<p>a</p>);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-009",
+    "blocks": true,
+    "name": "renderToStaticNodeStream",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOMServer from 'react-dom/server';",
+        "export const page = () => ReactDOMServer.renderToStaticNodeStream(<p>a</p>);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-009",
+    "blocks": false,
+    "name": "renderToStaticMarkup",
+    "files": {
+      "src/a.tsx": [
+        "import ReactDOMServer from 'react-dom/server';",
+        "export const page = () => ReactDOMServer.renderToStaticMarkup(<p>a</p>);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-011",
+    "blocks": true,
+    "name": "renderIntoDocument",
+    "files": {
+      "src/a.tsx": [
+        "import TestUtils from 'react-dom/test-utils';",
+        "export const show = () => { TestUtils.renderIntoDocument(<p>a</p>); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-011",
+    "blocks": false,
+    "name": "act",
+    "files": {
+      "src/a.tsx": [
+        "import { act } from 'react';",
+        "export const show = async () => { await act(async () => {}); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-012",
+    "blocks": true,
+    "name": "Simulate",
+    "files": {
+      "src/a.tsx": [
+        "import { Simulate } from 'react-dom/test-utils';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const press = () => { Simulate.click(box); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-012",
+    "blocks": false,
+    "name": "dom event",
+    "files": {
+      "src/a.tsx": [
+        "import { act } from 'react';",
+        "const box = document.body.appendChild(document.createElement('div'));",
+        "export const press = () => { act(() => { box.click(); }); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-021",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.tsx": [
+        "import { requestFormReset } from 'react-dom';",
+        "export const reset = () => { requestFormReset(null as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-DOM-021",
+    "blocks": false,
+    "name": "ref",
+    "files": {
+      "src/a.tsx": [
+        "import { startTransition, useEffect, useRef } from 'react';",
+        "import { requestFormReset } from 'react-dom';",
+        "export function Form() { const form = useRef<HTMLFormElement>(null); useEffect(() => { startTransition(() => { requestFormReset(form.current!); }); }, []); return <form ref={form}><input /></form>; }"
+      ]
+    }
+  }
+]

@@ -1,0 +1,230 @@
+[
+  {
+    "rule": "BETTER-AUTH-001",
+    "blocks": true,
+    "name": "removed oidcProvider plugin",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { jwt, oidcProvider } from \"better-auth/plugins\";",
+        "export const auth = betterAuth({ plugins: [jwt(), oidcProvider({ loginPage: \"/sign-in\" })] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-001",
+    "blocks": false,
+    "name": "oauthProvider package",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { jwt } from \"better-auth/plugins\";",
+        "import { oauthProvider } from \"@better-auth/oauth-provider\";",
+        "export const auth = betterAuth({ plugins: [jwt(), oauthProvider({ loginPage: \"/sign-in\", consentPage: \"/consent\" })] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-001",
+    "blocks": false,
+    "name": "own function with that name",
+    "files": {
+      "src/auth.ts": [
+        "import { oidcProvider } from \"./oidc\";",
+        "export const provider = oidcProvider({ loginPage: \"/sign-in\" });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-002",
+    "blocks": true,
+    "name": "removed mcp plugin",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { mcp } from \"better-auth/plugins\";",
+        "export const auth = betterAuth({ plugins: [mcp({ loginPage: \"/sign-in\" })] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-002",
+    "blocks": false,
+    "name": "mcp package",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { jwt } from \"better-auth/plugins\";",
+        "import { mcp } from \"@better-auth/mcp\";",
+        "export const auth = betterAuth({ plugins: [jwt(), mcp({ loginPage: \"/sign-in\", consentPage: \"/consent\", resource: \"https://api.example.com/mcp\" })] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-003",
+    "blocks": true,
+    "name": "no options",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth();"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-003",
+    "blocks": true,
+    "name": "null in minimal",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth/minimal\";",
+        "export const auth = betterAuth(null as never);"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-003",
+    "blocks": false,
+    "name": "empty options",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth({});"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-003",
+    "blocks": false,
+    "name": "list runs like empty options",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth([] as never);"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-003",
+    "blocks": false,
+    "name": "imported options",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { options } from \"./options\";",
+        "export const auth = betterAuth(options);"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-005",
+    "blocks": true,
+    "name": "empty secrets list",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth({",
+        "  baseURL: \"https://app.example.com\",",
+        "  secret: process.env.BETTER_AUTH_SECRET,",
+        "  secrets: [],",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-005",
+    "blocks": false,
+    "name": "secrets null",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth({ secret: process.env.BETTER_AUTH_SECRET, secrets: null as never });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-005",
+    "blocks": false,
+    "name": "secrets empty text",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth({ secret: process.env.BETTER_AUTH_SECRET, secrets: \"\" as never });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-005",
+    "blocks": false,
+    "name": "text instead of options",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth(\"production\" as never);"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-005",
+    "blocks": false,
+    "name": "one entry with a text version",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "export const auth = betterAuth({ secrets: [{ version: \"2\" as never, value: process.env.AUTH_SECRET_V2! }] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-006",
+    "blocks": true,
+    "name": "removed generic OAuth client plugin",
+    "files": {
+      "src/auth-client.ts": [
+        "import { createAuthClient } from \"better-auth/react\";",
+        "import { genericOAuthClient } from \"better-auth/client/plugins\";",
+        "export const authClient = createAuthClient({ plugins: [genericOAuthClient()] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-006",
+    "blocks": false,
+    "name": "server genericOAuth plugin",
+    "files": {
+      "src/auth.ts": [
+        "import { betterAuth } from \"better-auth\";",
+        "import { genericOAuth } from \"better-auth/plugins\";",
+        "export const auth = betterAuth({ plugins: [genericOAuth({ config: [] })] });"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-007",
+    "blocks": true,
+    "name": "renamed getIp",
+    "files": {
+      "src/ip.ts": [
+        "import { getIp } from \"better-auth/api\";",
+        "import { auth } from \"./auth\";",
+        "export function clientAddress(request: Request) {",
+        "  return getIp(request, auth.options);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "BETTER-AUTH-007",
+    "blocks": false,
+    "name": "getIP",
+    "files": {
+      "src/ip.ts": [
+        "import { getIP } from \"better-auth/api\";",
+        "import { auth } from \"./auth\";",
+        "export function clientAddress(request: Request) {",
+        "  return getIP(request, auth.options);",
+        "}"
+      ]
+    }
+  }
+]

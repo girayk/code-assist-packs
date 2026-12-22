@@ -29,14 +29,22 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject",
-          "allowMissing": true
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "allowMissing": true
+            },
+            {
+              "kind": "array"
+            }
+          ]
         },
         "rule": {
           "id": "MULTER-002",
           "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L236-L246",
           "test": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/test/error-handling.js#L650-L664",
-          "requirement": "multer() accepts an options object or no argument; any other first argument (null, a string, a number) throws TypeError('Expected object for argument options').",
+          "requirement": "multer() accepts an options object or no argument; null, a string, a number, a boolean or a function throws TypeError('Expected object for argument options').",
           "fix": "Call multer() with no argument or with an options object: multer({ dest: \"uploads/\" }), multer({ storage: multer.memoryStorage() })."
         }
       }
@@ -56,6 +64,7 @@
           ],
           "expect": "function",
           "allowMissing": true,
+          "objectOnly": true,
           "rule": {
             "id": "MULTER-003",
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L101-L105",
@@ -120,6 +129,7 @@
           "integer": true,
           "allowMissing": true,
           "allowNull": true,
+          "objectOnly": true,
           "rule": {
             "id": "MULTER-005",
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L3-L12",
@@ -138,6 +148,7 @@
           "integer": true,
           "allowMissing": true,
           "allowNull": true,
+          "objectOnly": true,
           "rule": {
             "id": "MULTER-006",
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L3-L12",
@@ -156,6 +167,7 @@
           "integer": true,
           "allowMissing": true,
           "allowNull": true,
+          "objectOnly": true,
           "rule": {
             "id": "MULTER-007",
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L3-L12",
@@ -174,6 +186,7 @@
           "integer": true,
           "allowMissing": true,
           "allowNull": true,
+          "objectOnly": true,
           "rule": {
             "id": "MULTER-004",
             "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L3-L12",
@@ -212,14 +225,14 @@
       "appliesTo": "multer 2.5.0 options",
       "severity": "must",
       "when": "Mounting an upload route",
-      "guidance": "Multer passes `limits` straight to busboy and reads every value as a non-negative integer or Infinity (2.5.0 rejects anything else at construction). The README's Security section recommends fileSize, files, fields, fieldNestingDepth and fieldArrayIndexLimit for most applications; parts and fieldSize bound the rest of the multipart body. Without limits an unauthenticated client can stream gigabytes into memory or disk and send thousands of fields, which the README calls out as a denial-of-service risk.",
+      "guidance": "Multer passes `limits` straight to busboy and reads every value as a non-negative integer or Infinity (2.5.0 rejects anything else at construction). The README's Security section recommends fileSize, files, fields, fieldNestingDepth and fieldArrayIndexLimit for most applications; parts and fieldSize bound the rest of the multipart body. A value of undefined or null means no limit and gives no error, for example a missing configuration value. Without limits an unauthenticated client can stream gigabytes into memory or disk and send thousands of fields, which the README calls out as a denial-of-service risk.",
       "avoid": "multer({ dest: 'uploads/' }) with no limits on a public route",
       "prefer": "limits: { fileSize, files, fields, fieldNestingDepth, fieldArrayIndexLimit } sized to the route",
       "checklist": [
         "Set fileSize to the largest upload the route accepts",
         "Set files and fields counts",
         "Set fieldNestingDepth and fieldArrayIndexLimit to the depth and index the form needs",
-        "Keep every value a non-negative integer or Infinity"
+        "Keep every value a non-negative integer, and check that it is set: undefined and null switch the limit off"
       ],
       "example": "const upload = multer({\n  dest: \"uploads/\",\n  limits: {\n    fileSize: 5 * 1024 * 1024,\n    files: 4,\n    fields: 20,\n    fieldNestingDepth: 2,\n    fieldArrayIndexLimit: 100,\n  },\n});",
       "exampleLang": "ts",
@@ -232,15 +245,15 @@
     {
       "id": "MULTER-BP-002",
       "topic": "core",
-      "title": "Remember that limits are per request, not per file",
+      "title": "Know which limits count per file and which per request",
       "appliesTo": "multer 2.5.0 limits and maxCount",
-      "severity": "must",
+      "severity": "should",
       "when": "Restricting one field while other fields may also carry files",
-      "guidance": "The README is explicit: \"Limits apply to the whole request; there is no per-file limit.\" A single `fileSize` therefore bounds every file in the request with the same number, and `files` bounds the total count. To restrict individual files by type or name, use `fileFilter`, the per-field `maxCount` of `.array()`/`.fields()`, or a custom storage engine. Since 2.4.0 files skipped by `fileFilter` do not count towards `maxCount`, so use `limits.files` to bound how many files are actually read from a request.",
-      "avoid": "Assuming limits.fileSize applies per file while .fields() accepts many files",
-      "prefer": "limits for the request budget, fileFilter and maxCount for per-field rules",
+      "guidance": "fileSize is checked for every file on its own: with fileSize 2 MB and files 4 a request can still carry 8 MB of files. files, fields and parts count over the whole request. The README sentence \"Limits apply to the whole request; there is no per-file limit.\" means that one set of limits is used for all fields, so you cannot give one field a different fileSize. To restrict individual files by type or name, use `fileFilter`, the per-field `maxCount` of `.array()`/`.fields()`, or a custom storage engine. Since 2.4.0 files skipped by `fileFilter` do not count towards `maxCount`, so use `limits.files` to bound how many files are actually read from a request.",
+      "avoid": "Reading limits.fileSize as the total size of a request while .fields() accepts many files",
+      "prefer": "fileSize × files as the budget of a request, fileFilter and maxCount for per-field rules",
       "checklist": [
-        "Treat limits.fileSize as the total budget per file across the request",
+        "Plan memory and disk space for fileSize × files bytes per request",
         "Use maxCount per field name",
         "Add limits.files when fileFilter may skip files"
       ],
@@ -249,7 +262,8 @@
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L299-L300",
       "sources": [
         "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L171-L172",
-        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L25-L25"
+        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L25-L25",
+        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/make-middleware.js#L104-L124"
       ]
     },
     {
@@ -281,15 +295,15 @@
       "appliesTo": "multer 2.5.0 file metadata",
       "severity": "must",
       "when": "Using the client-supplied file name in storage, headers or logs",
-      "guidance": "Multer documents `originalname` as the name on the user's computer and, since 2.4.0, as untrusted client input: with `preservePath: true` it also carries whatever path segments the client sent. Multer does not sanitise it, does not create directories for it and does not change the destination folder. `err.filename` on LIMIT_FILE_SIZE and LIMIT_UNEXPECTED_FILE errors carries the same client-supplied name. Normalise or reject `file.originalname` before you use it in a `filename` function, a storage engine, a Content-Disposition header or a log line.",
+      "guidance": "Multer documents `originalname` as the name on the user's computer and, since 2.4.0, as untrusted client input: with `preservePath: true` it also carries whatever path segments the client sent. Multer does not sanitise it, does not create directories for it and does not change the destination folder. `err.filename` on LIMIT_FILE_SIZE and LIMIT_UNEXPECTED_FILE errors carries the same client-supplied name. A file stored under its originalname replaces an earlier upload with the same name. `file.mimetype` is also sent by the client, so take the extension from your own list and never from the name: a stored .html or .svg file that you serve can run scripts. Normalise or reject `file.originalname` before you use it in a `filename` function, a storage engine, a Content-Disposition header or a log line.",
       "avoid": "cb(null, file.originalname) inside a diskStorage filename function",
-      "prefer": "A generated name (crypto.randomBytes) plus a validated extension from the detected MIME type",
+      "prefer": "A generated name (crypto.randomBytes) plus an extension from your own list of accepted types",
       "checklist": [
         "Never use file.originalname as the destination path",
         "Strip path separators and control characters",
         "Do not echo err.filename back to the client unescaped"
       ],
-      "example": "filename(_req, file, cb) {\n  const ext = path.extname(file.originalname).slice(0, 8).replace(/[^.a-z0-9]/gi, \"\");\n  crypto.randomBytes(16, (err, raw) => (err ? cb(err) : cb(null, raw.toString(\"hex\") + ext)));\n}",
+      "example": "const EXTENSIONS: Record<string, string> = { 'image/png': '.png', 'image/jpeg': '.jpg' };\nconst storage = multer.diskStorage({\n  destination: '/var/app/uploads',\n  filename(_req, file, cb) {\n    const ext = EXTENSIONS[file.mimetype] ?? '.bin';\n    crypto.randomBytes(16, (err, raw) => (err ? cb(err, '') : cb(null, raw.toString('hex') + ext)));\n  },\n});",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L148-L154",
       "sources": [
@@ -303,7 +317,7 @@
       "topic": "core",
       "title": "Branch on MulterError.code, not on the error message",
       "appliesTo": "multer 2.5.0 error handling",
-      "severity": "must",
+      "severity": "should",
       "when": "Writing the error handler for an upload route",
       "guidance": "Multer hands its errors to Express: a limit breach or a rejected field arrives as a MulterError with a `code` (LIMIT_FILE_SIZE, LIMIT_FILE_COUNT, LIMIT_PART_COUNT, LIMIT_FIELD_KEY, LIMIT_FIELD_VALUE, LIMIT_FIELD_COUNT, LIMIT_UNEXPECTED_FILE, MISSING_FIELD_NAME, LIMIT_FIELD_NESTING, LIMIT_FIELD_ARRAY_INDEX, INVALID_FIELD_NAME, STREAM_DESTROYED), an optional `field` and, for file errors, the client-supplied `filename`. The library says to check `err.code` rather than the message, and 2.4.0 changed the LIMIT_UNEXPECTED_FILE message to \"Unexpected file field\", so matching on message text breaks on upgrade. Use `err instanceof multer.MulterError` to separate Multer errors from application errors.",
       "avoid": "if (err.message === 'File too large')",
@@ -313,7 +327,7 @@
         "Map err.code to the client-facing status",
         "Never echo err.filename or err.field unescaped"
       ],
-      "example": "app.use((err, _req, res, _next) => {\n  if (err instanceof multer.MulterError) {\n    if (err.code === \"LIMIT_FILE_SIZE\") return res.status(413).json({ code: err.code });\n    return res.status(400).json({ code: err.code, field: err.field });\n  }\n  next(err);\n});",
+      "example": "import type { NextFunction, Request, Response } from 'express';\n\napp.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {\n  if (err instanceof multer.MulterError) {\n    if (err.code === \"LIMIT_FILE_SIZE\") return res.status(413).json({ code: err.code });\n    return res.status(400).json({ code: err.code, field: err.field });\n  }\n  next(err);\n});",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/multer-error.js#L18-L42",
       "sources": [
@@ -351,15 +365,15 @@
       "appliesTo": "multer 2.5.0 DiskStorage",
       "severity": "should",
       "when": "Configuring multer.diskStorage({ destination, filename })",
-      "guidance": "DiskStorage accepts destination, filename and flush. If `destination` is a string, Multer creates that directory recursively; if it is a function, you are responsible for creating the directory before calling back. If `filename` is omitted, each file gets a random hex name with no extension, and Multer will never append an extension for you. The destination and filename functions run per file and may see `req.body` before it is fully populated, because it depends on the order the client transmits fields and files.",
+      "guidance": "DiskStorage accepts destination, filename and flush. If `destination` is a string, Multer creates that directory recursively; if it is a function, you are responsible for creating the directory before calling back. If `filename` is omitted, each file gets a random hex name with no extension, and Multer will never append an extension for you. Take the extension from your own list, not from file.originalname (see MULTER-BP-004). The destination and filename functions run per file and may see `req.body` before it is fully populated, because it depends on the order the client transmits fields and files.",
       "avoid": "destination: (req, file, cb) => cb(null, '/missing/dir') with no mkdir",
-      "prefer": "A string destination (auto-created) plus a filename function that appends a validated extension",
+      "prefer": "A string destination (auto-created) plus a filename function that appends an extension from your own list",
       "checklist": [
         "Create the directory when destination is a function",
         "Append the extension inside filename",
         "Do not depend on req.body inside destination/filename"
       ],
-      "example": "const storage = multer.diskStorage({\n  destination: \"/var/app/uploads\", // created recursively by multer\n  filename: (_req, file, cb) => cb(null, `${crypto.randomUUID()}${path.extname(file.originalname)}`),\n});",
+      "example": "const EXTENSIONS: Record<string, string> = { 'image/png': '.png', 'image/jpeg': '.jpg' };\nconst storage = multer.diskStorage({\n  destination: \"/var/app/uploads\", // created recursively by multer\n  filename: (_req, file, cb) => cb(null, `${crypto.randomUUID()}${EXTENSIONS[file.mimetype] ?? '.bin'}`),\n});",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L228-L246",
       "sources": [
@@ -374,15 +388,15 @@
       "appliesTo": "multer 2.5.0 .single/.array/.fields/.none/.any",
       "severity": "should",
       "when": "Declaring which file fields a route accepts",
-      "guidance": ".single(name) stores one file in req.file and rejects a second one. .array(name, maxCount) stores files in req.files and errors with LIMIT_UNEXPECTED_FILE when more than maxCount are accepted; omit maxCount and the field is unbounded. .fields([{ name, maxCount }]) fills req.files keyed by field name. .none() accepts text fields only and errors on any file, and .any() accepts everything. A file that exceeds maxCount fails with LIMIT_UNEXPECTED_FILE, so the client-facing error distinguishes it from a size problem.",
+      "guidance": ".single(name) stores one file in req.file and rejects a second one. .array(name, maxCount) stores files in req.files and errors with LIMIT_UNEXPECTED_FILE when more than maxCount are accepted; omit maxCount and the field is unbounded. maxCount must be a number: a string such as '8' is ignored. .fields([{ name, maxCount }]) fills req.files keyed by field name. .none() accepts text fields only and errors on any file, and .any() accepts everything. A file that exceeds maxCount fails with LIMIT_UNEXPECTED_FILE, so the client-facing error distinguishes it from a size problem.",
       "avoid": "upload.array('photos') with no maxCount, or .any() on a public route",
       "prefer": "upload.array('photos', 8) or upload.fields([{ name: 'photos', maxCount: 8 }])",
       "checklist": [
         "Pick the strategy that matches the form",
-        "Always pass maxCount to .array()",
+        "Always pass maxCount to .array() as a number",
         "Use .none() on endpoints that must reject file uploads"
       ],
-      "example": "app.post(\"/gallery\", upload.array(\"photos\", 8), (req, res) => {\n  res.json({ count: req.files.length });\n});\napp.post(\"/note\", upload.none(), (req, res) => res.json(req.body));",
+      "example": "app.post(\"/avatar\", upload.single(\"avatar\"), (req, res) => {\n  if (!req.file) return res.status(400).json({ error: \"avatar is missing\" });\n  res.json({ size: req.file.size });\n});\napp.post(\"/gallery\", upload.array(\"photos\", 8), (req, res) => {\n  res.json({ count: Array.isArray(req.files) ? req.files.length : 0 });\n});\napp.post(\"/note\", upload.none(), (req, res) => res.json(req.body));",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L161-L201",
       "sources": [
@@ -395,22 +409,23 @@
       "topic": "core",
       "title": "Keep limits integral, or compute them per request with a function",
       "appliesTo": "multer 2.5.0 limits option",
-      "severity": "info",
+      "severity": "should",
       "when": "Reading limits from configuration or from the authenticated user",
-      "guidance": "2.5.0 validates every limits value at construction because busboy compares limits with strict equality: a float limit would never match and would silently disable the check. Anything that is not a non-negative integer or Infinity now throws TypeError('Expected limits.<key> to be a non-negative integer or Infinity'), so a limit read from a query string must be converted first. Since 2.4.0 `limits` may also be a function of the request, which is called once per request before parsing starts - useful for per-plan limits such as { fileSize: req.user.maxUploadSize }.",
+      "guidance": "2.5.0 validates every limits value at construction because busboy compares limits with strict equality: a float limit would never match and would silently disable the check. Anything that is not a non-negative integer or Infinity throws TypeError('Expected limits.<key> to be a non-negative integer or Infinity'), so convert a value from the environment first. undefined and null are accepted and mean no limit. Since 2.4.0 `limits` may also be a function of the request, which is called once per request before parsing starts - useful for per-plan limits such as { fileSize: req.user.maxUploadSize }. Its result is checked in the same way and an error goes to next(err), but a user without that value uploads without a limit, so give a default. Never take a limit from the query or the body: the client would choose it.",
       "avoid": "limits: { fileSize: Number(process.env.MAX_UPLOAD) } without checking the result",
-      "prefer": "A validated integer, or limits: (req) => ({ fileSize: req.user.maxUploadSize })",
+      "prefer": "A validated integer, or limits: (req) => ({ fileSize: req.user?.maxUploadSize ?? DEFAULT_MAX })",
       "checklist": [
-        "Coerce environment and query values to integers before passing them",
+        "Convert environment values to integers and check them before passing them",
         "Use the function form for per-request limits",
         "Keep Infinity only where the value is really unbounded"
       ],
-      "example": "const upload = multer({\n  limits: (req) => ({ fileSize: req.user.maxUploadSize, files: 4 }),\n});",
+      "example": "import type { Request } from 'express';\n\nconst DEFAULT_MAX = 1024 * 1024;\nconst limits = (req: Request) => ({ fileSize: req.user?.maxUploadSize ?? DEFAULT_MAX, files: 4 });\n// @types/multer 2.3.0 does not declare the function form\nconst upload = multer({ limits: limits as multer.Options['limits'] });",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L1-L12",
       "sources": [
         "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L287-L297",
-        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L16-L23"
+        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L16-L23",
+        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/make-middleware.js#L85-L95"
       ]
     },
     {
@@ -420,12 +435,12 @@
       "appliesTo": "multer 2.5.0 fileFilter option",
       "severity": "should",
       "when": "Rejecting files by MIME type, extension or field",
-      "guidance": "fileFilter receives (req, file, cb) and must call the callback exactly once: cb(null, true) accepts, cb(null, false) skips the file silently (it never reaches storage and, since 2.4.0, does not count towards maxCount), cb(err) aborts the request with that error. The file object at this point carries fieldname, originalname, encoding and mimetype, but not size, stream, path or buffer, because nothing has been stored yet - so a size rule belongs in limits and a content rule needs to inspect the file after storage. Since 2.3.0 a repeated callback no longer crashes the request, but it is still a bug.",
+      "guidance": "fileFilter receives (req, file, cb) and must call the callback exactly once: cb(null, true) accepts, cb(null, false) skips the file silently (it never reaches storage, req.file stays undefined and, since 2.4.0, it does not count towards maxCount), cb(err) aborts the request with that error. Without a call, or when a file is accepted twice, the request never gets an answer. Multer does not wait for an async filter: catch its errors and pass them to cb, otherwise Node.js exits with an unhandled rejection. The file object at this point carries fieldname, originalname, encoding and mimetype, but not size, stream, path or buffer, because nothing has been stored yet - so a size rule belongs in limits. mimetype and originalname are what the client sent, so a check of the real content needs to inspect the file after storage.",
       "avoid": "Inspecting file.size inside fileFilter to enforce a size limit",
       "prefer": "cb(null, ALLOWED_MIME.has(file.mimetype)) for type checks and limits.fileSize for size",
       "checklist": [
         "Call the callback exactly once on every path",
-        "Use limits.fileSize for size, fileFilter for type",
+        "Use limits.fileSize for size, fileFilter for the declared type, and check the content after storage",
         "Reject with cb(err) only for real errors"
       ],
       "example": "const ALLOWED = new Set([\"image/png\", \"image/jpeg\"]);\nconst upload = multer({\n  limits: { fileSize: 2 * 1024 * 1024 },\n  fileFilter: (_req, file, cb) => cb(null, ALLOWED.has(file.mimetype)),\n});",
@@ -433,8 +448,7 @@
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L318-L339",
       "sources": [
         "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L39-L47",
-        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L25-L25",
-        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L44-L44"
+        "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L25-L25"
       ]
     },
     {
@@ -452,7 +466,7 @@
         "Set flush: true on that storage",
         "Fsync the directory too if the entry itself must survive"
       ],
-      "example": "const storage = multer.diskStorage({ destination: \"/var/data\", filename: generateName, flush: true });\nconst upload = multer({ storage });",
+      "example": "// @types/multer 2.3.0 does not declare flush\nconst storage = multer.diskStorage({ destination: \"/var/data\", filename: generateName, flush: true } as multer.DiskStorageOptions);\nconst upload = multer({ storage });",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L258-L264",
       "sources": [
@@ -476,7 +490,7 @@
         "End busboy after writing",
         "Keep req.pipe(busboy) as the fallback branch"
       ],
-      "example": "const upload = multer({\n  storage: multer.memoryStorage(),\n  streamHandler: (req, busboy) => {\n    if (req.rawBody) busboy.end(req.rawBody);\n    else req.pipe(busboy);\n  },\n});",
+      "example": "import type { Request } from 'express';\n\n// @types/multer 2.3.0 does not declare streamHandler\nconst upload = multer({\n  storage: multer.memoryStorage(),\n  streamHandler: (req: Request & { rawBody?: Buffer }, busboy: NodeJS.WritableStream) => {\n    if (req.rawBody) busboy.end(req.rawBody);\n    else req.pipe(busboy);\n  },\n} as multer.Options);",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L341-L363",
       "sources": [

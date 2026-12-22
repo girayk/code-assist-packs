@@ -1,0 +1,144 @@
+[
+  {
+    "rule": "TQ-FORM-002",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A() { (useField as any)(); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-002",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A({ form }: any) { useField({ form, name: 'a' }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-002",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A({ o }: any) { useField(o); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-003",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A() { useField({ name: 'a' } as any); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-003",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useField, useForm } from '@tanstack/react-form';",
+        "export function A() { const form = useForm({ defaultValues: { a: '' } }); useField({ form, name: 'a' }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-003",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A(p: any) { useField({ ...p, mode: 'array' }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-003",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useField } from '@tanstack/react-form';",
+        "export function A({ form }: any) { useField({ form, name: 'a' }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-004",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { Field } from '@tanstack/react-form';",
+        "export function A() { return <Field name=\"a\">{() => null}</Field>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-004",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { Field, useForm } from '@tanstack/react-form';",
+        "export function A() { const form = useForm({ defaultValues: { a: '' } }); return <Field form={form} name=\"a\">{() => null}</Field>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-004",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { Field } from '@tanstack/react-form';",
+        "export function A(p: any) { return <Field {...p}>{() => null}</Field>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-004",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { Field } from '@tanstack/react-form';",
+        "export function A({ form }: any) { return <Field form={form} name=\"a\">{() => null}</Field>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-004",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useForm, Field } from '@tanstack/react-form';",
+        "export function A() { const form = useForm({ defaultValues: { a: 1 } }); return <form.Field name=\"a\">{() => null}</form.Field>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-008",
+    "blocks": true,
+    "name": "object",
+    "files": {
+      "src/a.tsx": [
+        "import { makePathArray } from '@tanstack/react-form';",
+        "export const path = () => makePathArray({ name: 'a' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-FORM-008",
+    "blocks": false,
+    "name": "string or array",
+    "files": {
+      "src/a.tsx": [
+        "import { makePathArray } from '@tanstack/react-form';",
+        "export const path = () => [makePathArray('a.b[0]'), makePathArray(['a', 0]), makePathArray('')];"
+      ]
+    }
+  }
+]

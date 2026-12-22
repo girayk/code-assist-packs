@@ -1,0 +1,564 @@
+[
+  {
+    "rule": "DRIZZLE-001",
+    "blocks": true,
+    "name": "pgTable without columns",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable } from 'drizzle-orm/pg-core';",
+        "export const users = pgTable('users');"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-001",
+    "blocks": false,
+    "name": "pgTable with a columns callback",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable } from 'drizzle-orm/pg-core';",
+        "export const users = pgTable('users', (t) => ({ id: t.integer() }));"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-001",
+    "blocks": false,
+    "name": "pgTable without any column",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable } from 'drizzle-orm/pg-core';",
+        "export const users = pgTable('users', {});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-002",
+    "blocks": true,
+    "name": "mysqlTable without columns",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users');"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-002",
+    "blocks": false,
+    "name": "mysqlTable with a columns callback",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', (t) => ({ id: t.int() }));"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-002",
+    "blocks": false,
+    "name": "mysqlTable without any column",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', {});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-003",
+    "blocks": true,
+    "name": "sqliteTable without columns",
+    "files": {
+      "src/db.ts": [
+        "import { sqliteTable } from 'drizzle-orm/sqlite-core';",
+        "export const users = sqliteTable('users');"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-003",
+    "blocks": false,
+    "name": "sqliteTable with a columns callback",
+    "files": {
+      "src/db.ts": [
+        "import { sqliteTable } from 'drizzle-orm/sqlite-core';",
+        "export const users = sqliteTable('users', (t) => ({ id: t.integer() }));"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-003",
+    "blocks": false,
+    "name": "sqliteTable without any column",
+    "files": {
+      "src/db.ts": [
+        "import { sqliteTable } from 'drizzle-orm/sqlite-core';",
+        "export const users = sqliteTable('users', {});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-005",
+    "blocks": true,
+    "name": "sql.join without a list",
+    "files": {
+      "src/db.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const list = sql.join(undefined as never, sql`, `);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-005",
+    "blocks": false,
+    "name": "sql.join with an empty list",
+    "files": {
+      "src/db.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const list = sql.join([], sql`, `);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-005",
+    "blocks": false,
+    "name": "sql.join with chunks",
+    "files": {
+      "src/db.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const list = sql.join([sql`a`, sql`b`], sql`, `);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-006",
+    "blocks": true,
+    "name": "update with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const rename = () => db.update(users).set({});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-006",
+    "blocks": false,
+    "name": "update with a value",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const rename = () => db.update(users).set({ name: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-006",
+    "blocks": false,
+    "name": "update with a set filled later",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const rename = () => {",
+        "  const patch: { name?: string } = {};",
+        "  patch.name = 'x';",
+        "  return db.update(users).set(patch);",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-014",
+    "blocks": true,
+    "name": "update with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/postgres-js';",
+        "import postgres from 'postgres';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(postgres());",
+        "export const rename = () => db.update(users).set({});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-014",
+    "blocks": false,
+    "name": "update with a value",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/postgres-js';",
+        "import postgres from 'postgres';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(postgres());",
+        "export const rename = () => db.update(users).set({ name: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-014",
+    "blocks": false,
+    "name": "update with a set filled later",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/postgres-js';",
+        "import postgres from 'postgres';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(postgres());",
+        "export const rename = () => {",
+        "  const patch: { name?: string } = {};",
+        "  patch.name = 'x';",
+        "  return db.update(users).set(patch);",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-016",
+    "blocks": true,
+    "name": "update with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const rename = () => db.update(users).set({});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-016",
+    "blocks": false,
+    "name": "update with a value",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const rename = () => db.update(users).set({ name: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-016",
+    "blocks": false,
+    "name": "update with a set filled later",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const rename = () => {",
+        "  const patch: { name?: string } = {};",
+        "  patch.name = 'x';",
+        "  return db.update(users).set(patch);",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-007",
+    "blocks": true,
+    "name": "transaction with a list",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.transaction([db.insert(users).values({ id: 1 })] as never);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-007",
+    "blocks": false,
+    "name": "transaction with a callback",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.transaction(async (tx) => { await tx.select().from(users); });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-015",
+    "blocks": true,
+    "name": "transaction with a list",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/postgres-js';",
+        "import postgres from 'postgres';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(postgres());",
+        "export const save = () => db.transaction([db.insert(users).values({ id: 1 })] as never);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-015",
+    "blocks": false,
+    "name": "transaction with a callback",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/postgres-js';",
+        "import postgres from 'postgres';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(postgres());",
+        "export const save = () => db.transaction(async (tx) => { await tx.select().from(users); });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-017",
+    "blocks": true,
+    "name": "transaction with a list",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const save = () => db.transaction([db.insert(users).values({ id: 1 })] as never);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-017",
+    "blocks": false,
+    "name": "transaction with a callback",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const save = () => db.transaction(async (tx) => { await tx.select().from(users); });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-009",
+    "blocks": true,
+    "name": "upsert without target",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ set: { name: 'x' } } as never);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-009",
+    "blocks": false,
+    "name": "upsert with target and set",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ target: users.id, set: { name: 'x' } });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-018",
+    "blocks": true,
+    "name": "insert of an empty list",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values([]);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-018",
+    "blocks": false,
+    "name": "insert of a default row",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, serial, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: serial().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values({});"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-018",
+    "blocks": false,
+    "name": "insert of a list filled later",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => {",
+        "  const rows: { id: number }[] = [];",
+        "  rows.push({ id: 1 });",
+        "  return db.insert(users).values(rows);",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-020",
+    "blocks": true,
+    "name": "upsert with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ target: users.id, set: {} });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-020",
+    "blocks": false,
+    "name": "upsert with a value",
+    "files": {
+      "src/db.ts": [
+        "import { pgTable, integer, text } from 'drizzle-orm/pg-core';",
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "import { Pool } from 'pg';",
+        "const users = pgTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle(new Pool());",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ target: users.id, set: { name: 'x' } });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-021",
+    "blocks": true,
+    "name": "upsert with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const save = () => db.insert(users).values({ id: 1 }).onDuplicateKeyUpdate({ set: {} });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-021",
+    "blocks": false,
+    "name": "upsert with a value",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlTable, int, text } from 'drizzle-orm/mysql-core';",
+        "import { drizzle } from 'drizzle-orm/mysql2';",
+        "const users = mysqlTable('users', { id: int().primaryKey(), name: text() });",
+        "const db = drizzle('mysql://127.0.0.1/app');",
+        "export const save = () => db.insert(users).values({ id: 1 }).onDuplicateKeyUpdate({ set: { name: 'x' } });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-022",
+    "blocks": true,
+    "name": "upsert with an empty set",
+    "files": {
+      "src/db.ts": [
+        "import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';",
+        "import { drizzle } from 'drizzle-orm/better-sqlite3';",
+        "const users = sqliteTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle('app.db');",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ target: users.id, set: {} });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-022",
+    "blocks": false,
+    "name": "upsert with a value",
+    "files": {
+      "src/db.ts": [
+        "import { sqliteTable, integer, text } from 'drizzle-orm/sqlite-core';",
+        "import { drizzle } from 'drizzle-orm/better-sqlite3';",
+        "const users = sqliteTable('users', { id: integer().primaryKey(), name: text() });",
+        "const db = drizzle('app.db');",
+        "export const save = () => db.insert(users).values({ id: 1 }).onConflictDoUpdate({ target: users.id, set: { name: 'x' } });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-023",
+    "blocks": true,
+    "name": "enum with an empty list",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlEnum, mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', { role: mysqlEnum([] as never) });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-023",
+    "blocks": false,
+    "name": "enum with values",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlEnum, mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', { role: mysqlEnum(['admin', 'user']) });"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-023",
+    "blocks": false,
+    "name": "enum with a name and values",
+    "files": {
+      "src/db.ts": [
+        "import { mysqlEnum, mysqlTable } from 'drizzle-orm/mysql-core';",
+        "export const users = mysqlTable('users', { role: mysqlEnum('role', ['admin', 'user']) });"
+      ]
+    }
+  }
+]

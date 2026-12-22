@@ -1,0 +1,427 @@
+[
+  {
+    "rule": "HONO-002",
+    "blocks": true,
+    "name": "verify without an algorithm in a route",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { verify } from 'hono/jwt';",
+        "const app = new Hono<{ Bindings: { SECRET: string } }>();",
+        "app.get('/me', async (c) => c.json(await verify(c.req.query('t') ?? '', c.env.SECRET)));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-002",
+    "blocks": false,
+    "name": "verify with an algorithm name",
+    "files": {
+      "src/a.ts": [
+        "import { verify } from 'hono/jwt';",
+        "export const read = (token: string, secret: string) => verify(token, secret, 'HS256');"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-002",
+    "blocks": false,
+    "name": "verify with an algorithm from the caller",
+    "files": {
+      "src/a.ts": [
+        "import { verify } from 'hono/jwt';",
+        "export const read = (token: string, secret: string, alg: 'HS256' | 'HS512') => verify(token, secret, alg);"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-003",
+    "blocks": true,
+    "name": "validator with a plain object instead of a callback",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { validator } from 'hono/validator';",
+        "const app = new Hono();",
+        "app.post('/items', validator('json', { name: 'string' } as any), (c) => c.text('ok'));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-003",
+    "blocks": true,
+    "name": "validator without a callback",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { validator } from 'hono/validator';",
+        "const app = new Hono();",
+        "app.post('/items', validator('json'), (c) => c.text('ok'));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-003",
+    "blocks": false,
+    "name": "validator with an inline callback",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { validator } from 'hono/validator';",
+        "const app = new Hono();",
+        "app.post('/items', validator('json', (value) => value), (c) => c.json(c.req.valid('json')));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-003",
+    "blocks": false,
+    "name": "validator with an imported callback",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { validator } from 'hono/validator';",
+        "import { checkItem } from './check';",
+        "export const app = new Hono().post('/items', validator('json', checkItem), (c) => c.text('ok'));"
+      ],
+      "src/check.ts": [
+        "export const checkItem = (value: unknown) => ({ value });"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-004",
+    "blocks": true,
+    "name": "app.mount on an instance",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "const app = new Hono();",
+        "app.get('/', (c) => c.text('ok'));",
+        "app.mount('/old', (req: Request) => new Response(req.url));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-004",
+    "blocks": true,
+    "name": "app.fire at the end of the module",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "const app = new Hono();",
+        "app.get('/', (c) => c.text('ok'));",
+        "app.fire();"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-004",
+    "blocks": false,
+    "name": "mount from hono/mount",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { mount } from 'hono/mount';",
+        "const app = new Hono();",
+        "app.all('/old/*', mount((req: Request) => new Response(req.url)));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-004",
+    "blocks": false,
+    "name": "subclass with its own mount",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "class App extends Hono {",
+        "  mount(path: string) {",
+        "    return this.get(path, (c) => c.text('ok'));",
+        "  }",
+        "}",
+        "export default new App().mount('/old');"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-006",
+    "blocks": true,
+    "name": "jwt without alg",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwt } from 'hono/jwt';",
+        "const app = new Hono<{ Bindings: { JWT_SECRET: string } }>();",
+        "app.use('/api/*', (c, next) => jwt({ secret: c.env.JWT_SECRET })(c, next));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-006",
+    "blocks": false,
+    "name": "jwt with secret and alg",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwt } from 'hono/jwt';",
+        "const app = new Hono<{ Bindings: { JWT_SECRET: string } }>();",
+        "app.use('/api/*', (c, next) => jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })(c, next));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-007",
+    "blocks": true,
+    "name": "jwt without secret",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwt } from 'hono/jwt';",
+        "const app = new Hono();",
+        "app.use('/api/*', jwt({ alg: 'HS256' }));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-007",
+    "blocks": false,
+    "name": "jwt with the secret from the environment",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwt } from 'hono/jwt';",
+        "const app = new Hono();",
+        "app.use('/api/*', jwt({ secret: process.env.JWT_SECRET!, alg: 'HS256' }));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-008",
+    "blocks": true,
+    "name": "removed getColorEnabledAsync",
+    "files": {
+      "src/a.ts": [
+        "import { getColorEnabledAsync } from 'hono/utils/color';",
+        "export const colors = async () => (await getColorEnabledAsync()) ? 'on' : 'off';"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-008",
+    "blocks": false,
+    "name": "getColorEnabled",
+    "files": {
+      "src/a.ts": [
+        "import { getColorEnabled } from 'hono/utils/color';",
+        "export const colors = () => (getColorEnabled() ? 'on' : 'off');"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-009",
+    "blocks": true,
+    "name": "removed checkOptionalParameter export",
+    "files": {
+      "src/a.ts": [
+        "import { checkOptionalParameter } from 'hono/utils/url';",
+        "export const paths = (path: string) => checkOptionalParameter(path) ?? [path];"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-009",
+    "blocks": false,
+    "name": "local checkOptionalParameter",
+    "files": {
+      "src/a.ts": [
+        "const checkOptionalParameter = (path: string) => (path.endsWith('?') ? [path.slice(0, -1)] : null);",
+        "export const paths = (path: string) => checkOptionalParameter(path) ?? [path];"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-010",
+    "blocks": true,
+    "name": "removed getQueryStrings export",
+    "files": {
+      "src/a.ts": [
+        "import { getQueryStrings } from 'hono/utils/url';",
+        "export const search = (url: string) => new URLSearchParams(getQueryStrings(url));"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-010",
+    "blocks": false,
+    "name": "getQueryParam",
+    "files": {
+      "src/a.ts": [
+        "import { getQueryParam } from 'hono/utils/url';",
+        "export const search = (url: string) => getQueryParam(url, 'q');"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-014",
+    "blocks": true,
+    "name": "verify options without alg",
+    "files": {
+      "src/a.ts": [
+        "import { verify } from 'hono/jwt';",
+        "export const read = (token: string, secret: string) =>",
+        "  verify(token, secret, { iss: 'https://issuer.example' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-014",
+    "blocks": false,
+    "name": "verify options with alg",
+    "files": {
+      "src/a.ts": [
+        "import { verify } from 'hono/jwt';",
+        "export const read = (token: string, secret: string) =>",
+        "  verify(token, secret, { alg: 'HS256', iss: 'https://issuer.example' });"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-014",
+    "blocks": false,
+    "name": "verify options from a spread",
+    "files": {
+      "src/a.ts": [
+        "import { verify } from 'hono/jwt';",
+        "export const read = (token: string, secret: string, options: { alg: 'HS256' }) =>",
+        "  verify(token, secret, { ...options, iss: 'https://issuer.example' });"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-016",
+    "blocks": true,
+    "name": "partitioned cookie without secure",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { setCookie } from 'hono/cookie';",
+        "const app = new Hono();",
+        "app.post('/login', (c) => {",
+        "  setCookie(c, 'session', crypto.randomUUID(), { httpOnly: true, partitioned: true });",
+        "  return c.text('ok');",
+        "});",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-016",
+    "blocks": false,
+    "name": "partitioned cookie with secure",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { setCookie } from 'hono/cookie';",
+        "const app = new Hono();",
+        "app.post('/login', (c) => {",
+        "  setCookie(c, 'session', crypto.randomUUID(), { httpOnly: true, partitioned: true, secure: true });",
+        "  return c.text('ok');",
+        "});",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-016",
+    "blocks": false,
+    "name": "partitioned cookie with the secure prefix",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { setCookie } from 'hono/cookie';",
+        "const app = new Hono();",
+        "app.post('/login', (c) => {",
+        "  setCookie(c, 'session', crypto.randomUUID(), { partitioned: true, prefix: 'secure' });",
+        "  return c.text('ok');",
+        "});",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-018",
+    "blocks": true,
+    "name": "jwk without keys",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwk } from 'hono/jwk';",
+        "const app = new Hono();",
+        "app.use('/auth/*', jwk({ alg: ['RS256'] }));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-018",
+    "blocks": false,
+    "name": "jwk with an empty key list",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwk } from 'hono/jwk';",
+        "const app = new Hono();",
+        "app.use('/auth/*', jwk({ keys: [], alg: ['RS256'] }));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-018",
+    "blocks": false,
+    "name": "jwk with a key set address from the environment",
+    "files": {
+      "src/a.ts": [
+        "import { Hono } from 'hono';",
+        "import { jwk } from 'hono/jwk';",
+        "const app = new Hono();",
+        "app.use('/auth/*', jwk({ jwks_uri: process.env.JWKS_URI, alg: ['RS256'] }));",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-019",
+    "blocks": true,
+    "name": "verifyWithJwks without keys",
+    "files": {
+      "src/a.ts": [
+        "import { verifyWithJwks } from 'hono/jwt';",
+        "export const read = (token: string) => verifyWithJwks(token, { allowedAlgorithms: ['RS256'] });"
+      ]
+    }
+  },
+  {
+    "rule": "HONO-019",
+    "blocks": false,
+    "name": "verifyWithJwks with a key set address",
+    "files": {
+      "src/a.ts": [
+        "import { verifyWithJwks } from 'hono/jwt';",
+        "export const read = (token: string, uri: string) =>",
+        "  verifyWithJwks(token, { jwks_uri: uri, allowedAlgorithms: ['RS256'] });"
+      ]
+    }
+  }
+]

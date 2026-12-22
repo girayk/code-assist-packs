@@ -20,14 +20,17 @@ the synthetic smoke examples, the missing `engines` declaration, and Engine
 Gaps, and [sdk-contracts.md](sdk-contracts.md) for the full engine-independent
 contract inventory.
 
-## Deterministic rules (4: 2 blocking, 2 advisory)
+## Deterministic rules (7: 6 blocking, 1 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | BETTER-AUTH-001 | `better-auth/plugins` call prohibition | yes | `oidcProvider()` was removed from `better-auth/plugins` in 1.7 (absent from `src/plugins/index.ts`); replace it with `oauthProvider()` from `@better-auth/oauth-provider`. |
 | BETTER-AUTH-002 | `better-auth/plugins` call prohibition | yes | `mcp()` moved out of `better-auth` to `@better-auth/mcp` in 1.7 and now composes with the `jwt()` plugin and `@better-auth/cimd`. |
-| BETTER-AUTH-003 | call argument contract (arg 0 must be a plain object) | advisory | `betterAuth(options)` dereferences `options.plugins` immediately, so calling `betterAuth()` with no options object throws a `TypeError`. |
-| BETTER-AUTH-004 | call field check (`secret` must not equal the built-in literal) | advisory | The bundled `DEFAULT_SECRET` literal (`better-auth-secret-12345678901234567890`) throws `You are using the default secret…` in production; `validateSecret` skips the throw only in test environments. |
+| BETTER-AUTH-003 | call argument contract (arg 0 must not be missing or null) | yes | `betterAuth()`, `betterAuth(undefined)` and `betterAuth(null)` throw a `TypeError` at the call. |
+| BETTER-AUTH-004 | call field check (`secret` must not equal the built-in literal) | advisory | The bundled `DEFAULT_SECRET` literal (`better-auth-secret-12345678901234567890`) throws `You are using the default secret…` when `NODE_ENV` is `production`; everywhere else the app runs with it. |
+| BETTER-AUTH-005 | call field check (`secrets` must not be an empty list) | yes | `secrets: []` rejects with `` `secrets` array must contain at least one entry. ``. Missing and false-like values are valid. |
+| BETTER-AUTH-006 | `better-auth/client/plugins` call prohibition | yes | `genericOAuthClient()` was removed in 1.7; use `signIn.social()` and `linkSocial()`. |
+| BETTER-AUTH-007 | `better-auth/api` call prohibition | yes | `getIp` was renamed to `getIP` in 1.7. |
 
 There is deliberately **no manifest `engines.node` rule**: neither the package
 `manifest.json` nor `packages/better-auth/package.json` declares `engines.node`
@@ -49,7 +52,7 @@ and a short `example`.
 | --- | --- | --- |
 | core | 6 | Passing a complete options object to `betterAuth()`, keeping the server instance out of client bundles, lockstep `@better-auth/*` upgrades, the `emailAndPassword.enabled` gate, schema regeneration, deriving the acting user from the session. |
 | configuration-and-env | 6 | `baseURL` as the server identity, the dynamic `baseURL` object plus `trustedProxyHeaders`, versioned secret rotation (`secrets` / `BETTER_AUTH_SECRETS`), generating the secret with `npx auth secret`, `logger`/`onAPIError`/`telemetry`, keeping `appName`/`basePath`/`cookiePrefix`/client `baseURL` consistent. |
-| database-and-adapters | 6 | `better-auth/minimal` vs `better-auth` (Kysely), the four core tables plus `additionalFields` with `input: false`, the full `SecondaryStorage` interface (`increment`, `getAndDelete`), `advanced.database.joins` and Drizzle relations, ID strategy and timestamp column types, recommended indexes and `defaultFindManyLimit`. |
+| database-and-adapters | 6 | `better-auth/minimal` vs `better-auth` (Kysely), the four core tables plus `additionalFields` with `input: false`, the full `SecondaryStorage` interface (`increment`, `getAndDelete`), `advanced.database.joins` and Drizzle relations, ID strategy and timestamp column types, generated indexes and `defaultFindManyLimit`. |
 | sessions-and-cookies | 6 | `expiresIn`/`updateAge`/`freshAge`/`deferSessionRefresh`, cookie-cache strategies and the revocation window, `jwt({ sessionCookieCache: true })` requiring `strategy: "jwt"`, secondary-storage session placement, cross-subdomain scope and Safari ITP, stateless sessions. |
 | oauth-and-providers | 6 | The `…/callback/<provider>` URL contract, `(providerId, accountId)` identity and the `accountId`/`useAccountCookie` selectors, `user.validateUserInfo` before sign-in completes, account linking and `encryptOAuthTokens`, PKCE and the state cookie, providers without email and implicit sign-up gating. |
 | plugins | 7 | Server+client plugin pairing (`nextCookies()` last), the split `@better-auth/*` plugin packages, `jwt()` startup throws and key rotation, two-factor enrolment (`enableTwoFactor` discriminated response, `trustDevice`, `ACCOUNT_TEMPORARILY_LOCKED`), organizations (`organizationHooks`, `createAccessControl`, teams), OTP/magic-link transports and `storeIdentifier`, captcha full-path matching. |

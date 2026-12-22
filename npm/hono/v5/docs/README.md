@@ -10,23 +10,23 @@ every finding is a static, false-positive-reviewed statement about the call site
 
 | Rule | What it catches |
 | --- | --- |
-| HONO-001 (manifest) | The consumer `engines.node` declaration must overlap Hono's `>=22.12.0`. |
+| HONO-001 (manifest) | The consumer `engines.node` declaration must overlap Hono's `>=22.12.0` (advisory). |
 | HONO-002 | `verify()` from `hono/jwt` called without an algorithm. |
-| HONO-003 | `validator()` from `hono/validator` called without a validation callback (advisory). |
-| HONO-004 | Removed `app.fire()` / `app.mount()` instance methods (advisory). |
+| HONO-003 | `validator()` from `hono/validator` called without a validation callback. |
+| HONO-004 | Removed `app.fire()` / `app.mount()` instance methods. |
 | HONO-005 | `sign()` given an algorithm outside the 13 documented JWS algorithms (advisory). |
 | HONO-006 | `jwt()` middleware options missing `alg`. |
-| HONO-007 | `jwt()` middleware options missing `secret` (advisory). |
-| HONO-008 | Removed `getColorEnabledAsync()` from `hono/utils/color` (advisory). |
-| HONO-009 | Removed `checkOptionalParameter()` export (advisory). |
-| HONO-010 | Removed `getQueryStrings()` export (advisory). |
+| HONO-007 | `jwt()` middleware options missing `secret`. |
+| HONO-008 | Removed `getColorEnabledAsync()` from `hono/utils/color`. |
+| HONO-009 | Removed `checkOptionalParameter()` export. |
+| HONO-010 | Removed `getQueryStrings()` export. |
 | HONO-011 | Removed flat `bearerAuth` message options (advisory, silently ignored in v5). |
 | HONO-012 | Removed `serveStatic` `pathResolve` option (advisory). |
 | HONO-013 | Removed flat `toSSG()` hook options (advisory, moved to `plugins`). |
 | HONO-014 | `verify()` options object without an explicit `alg`. |
 | HONO-015 | Removed `c.jsonT()` / `c.stream()` / `c.streamText()` Context methods (advisory). |
-| HONO-016 | `serialize()` with `partitioned` but without `secure`. |
-| HONO-017 | `bearerAuth()` without `token` or `verifyToken` — throws at construction. |
+| HONO-016 | `setCookie()` with `partitioned` but without `secure`. |
+| HONO-017 | `bearerAuth()` without a `token` or `verifyToken` value (advisory). |
 | HONO-018 | `jwk()` without `keys` or `jwks_uri` — throws at construction. |
 | HONO-019 | `verifyWithJwks()` without `keys` or `jwks_uri` — rejects. |
 
@@ -34,7 +34,8 @@ every finding is a static, false-positive-reviewed statement about the call site
 
 - **HONO-017** — `bearerAuth({})` throws `bearer auth middleware requires options for "token" or
   "verifyToken"`. The guard is a key-presence check (`'token' in options || 'verifyToken' in
-  options`), so the rule flags an options object that has neither key.
+  options`), but the rule tests the value. `bearerAuth({ token: undefined })` starts and answers every
+  request with 401, so the rule is advisory.
 - **HONO-018** — `jwk({})` throws `JWK auth middleware requires options for either "keys" or
   "jwks_uri" or both`, so the rule flags a `jwk()` options object with neither `keys` nor `jwks_uri`.
 - **HONO-019** — `verifyWithJwks(token, { allowedAlgorithms })` rejects unless its options object

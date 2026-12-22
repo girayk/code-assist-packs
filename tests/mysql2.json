@@ -1,0 +1,112 @@
+[
+  {
+    "rule": "MYSQL2-002",
+    "blocks": true,
+    "name": "ssl: true",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ host: 'db.example.com', ssl: true as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": true,
+    "name": "ssl: true on a callback connection",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2';",
+        "export const connection = mysql.createConnection({ host: 'db.example.com', ssl: true as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": false,
+    "name": "ssl: 0 turns TLS off",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ ssl: 0 as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": false,
+    "name": "an array is an object",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ ssl: [] as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": false,
+    "name": "empty TLS object",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ ssl: {} });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-003",
+    "blocks": true,
+    "name": "zero",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ maxPreparedStatements: 0 });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-003",
+    "blocks": true,
+    "name": "number as text",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ maxPreparedStatements: '100' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-003",
+    "blocks": false,
+    "name": "the URL replaces zero",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ uri: 'mysql://localhost/app?maxPreparedStatements=100', maxPreparedStatements: 0 });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-003",
+    "blocks": false,
+    "name": "undefined uses the default",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ maxPreparedStatements: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-003",
+    "blocks": false,
+    "name": "smallest value",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ maxPreparedStatements: 1 });"
+      ]
+    }
+  }
+]

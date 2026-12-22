@@ -1,0 +1,114 @@
+[
+  {
+    "rule": "AWS-S3-005",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { GetObjectCommand } from '@aws-sdk/client-s3';",
+        "export const c = new GetObjectCommand({ Bucket: 'b' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-005",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { GetObjectCommand } from '@aws-sdk/client-s3';",
+        "export const c = new GetObjectCommand({ Bucket: 'b', Key: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-005",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { GetObjectCommand } from '@aws-sdk/client-s3';",
+        "export const c = new GetObjectCommand({ Bucket: 'b', Key: 'k' });"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-005",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { GetObjectCommand } from '@aws-sdk/client-s3';",
+        "export const f = (o: any) => new GetObjectCommand({ Bucket: 'b', ...o });"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-002",
+    "blocks": true,
+    "name": "v2 upload",
+    "files": {
+      "src/a.tsx": [
+        "import { S3Client } from '@aws-sdk/client-s3';",
+        "const client = new S3Client({ region: \"eu-west-1\", endpoint: \"http://127.0.0.1:1\", maxAttempts: 1, credentials: { accessKeyId: \"a\", secretAccessKey: \"b\" } });",
+        "export async function save(key: string) { await client.upload({ Bucket: \"files\", Key: key, Body: \"x\" }).promise(); }"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-002",
+    "blocks": false,
+    "name": "own subclass",
+    "files": {
+      "src/a.tsx": [
+        "import { S3Client } from '@aws-sdk/client-s3';",
+        "class Files extends S3Client { upload(key: string) { return key; } }",
+        "const client = new Files({ region: \"eu-west-1\" });",
+        "export const save = () => client.upload(\"a\");"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-003",
+    "blocks": true,
+    "name": "v2 waitFor",
+    "files": {
+      "src/a.tsx": [
+        "import { S3Client } from '@aws-sdk/client-s3';",
+        "const client = new S3Client({ region: \"eu-west-1\", endpoint: \"http://127.0.0.1:1\", maxAttempts: 1, credentials: { accessKeyId: \"a\", secretAccessKey: \"b\" } });",
+        "export async function ready() { await client.waitFor(\"bucketExists\", { Bucket: \"files\" }); }"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-003",
+    "blocks": false,
+    "name": "waiter function",
+    "files": {
+      "src/a.tsx": [
+        "import { waitUntilObjectExists } from '@aws-sdk/client-s3';",
+        "export const ready = (client?: any) => client && waitUntilObjectExists({ client, maxWaitTime: 60 }, { Bucket: \"files\", Key: \"a\" });"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-004",
+    "blocks": true,
+    "name": "no bucket",
+    "files": {
+      "src/a.tsx": [
+        "import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';",
+        "const client = new S3Client({ region: \"eu-west-1\", endpoint: \"http://127.0.0.1:1\", maxAttempts: 1, credentials: { accessKeyId: \"a\", secretAccessKey: \"b\" } });",
+        "export async function read(key = \"a\") { return await client.send(new GetObjectCommand({ Key: key } as any)); }"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-004",
+    "blocks": false,
+    "name": "bucket from env",
+    "files": {
+      "src/a.tsx": [
+        "import { GetObjectCommand } from '@aws-sdk/client-s3';",
+        "const Bucket = process.env.S3_BUCKET ?? \"\";",
+        "export const command = () => new GetObjectCommand({ Bucket, Key: \"a\" });"
+      ]
+    }
+  }
+]

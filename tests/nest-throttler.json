@@ -1,0 +1,157 @@
+[
+  {
+    "rule": "NEST-THROTTLE-002",
+    "blocks": true,
+    "name": "forRootAsync()",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule } from '@nestjs/throttler';",
+        "@Module({ imports: [(ThrottlerModule as any).forRootAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-002",
+    "blocks": true,
+    "name": "forRootAsync(null as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule } from '@nestjs/throttler';",
+        "@Module({ imports: [(ThrottlerModule as any).forRootAsync(null as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-002",
+    "blocks": false,
+    "name": "forRootAsync({ useFactory: () => [{ ttl: 1, limit: 1 }] })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule } from '@nestjs/throttler';",
+        "@Module({ imports: [(ThrottlerModule as any).forRootAsync({ useFactory: () => [{ ttl: 1, limit: 1 }] })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-001",
+    "blocks": true,
+    "name": "method guard: module ttl '1m'",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Controller, Get, UseGuards } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';",
+        "",
+        "",
+        "@Controller('cats') export class CatsController { @UseGuards(ThrottlerGuard)  @Get() find() { return 'ok'; } }",
+        "@Module({ imports: [ThrottlerModule.forRoot([{ ttl: '1m' as any, limit: 10 }])], controllers: [CatsController] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-001",
+    "blocks": true,
+    "name": "method guard: controller in a module without the throttler",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Controller, Get, UseGuards } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';",
+        "@Controller('dogs') export class Dogs { @UseGuards(ThrottlerGuard) @Get() find() { return 'ok'; } }",
+        "@Module({ controllers: [Dogs] }) export class F {}",
+        "",
+        "",
+        "@Controller('cats') export class CatsController { @UseGuards(ThrottlerGuard)  @Get() find() { return 'ok'; } }",
+        "@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: 'abc' as any }]), F], controllers: [CatsController] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-001",
+    "blocks": false,
+    "name": "method guard: module limit: '10'",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Controller, Get, UseGuards } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';",
+        "",
+        "",
+        "@Controller('cats') export class CatsController { @UseGuards(ThrottlerGuard)  @Get() find() { return 'ok'; } }",
+        "@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: '10' } as any])], controllers: [CatsController] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-001",
+    "blocks": false,
+    "name": "module limit \"10\"",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Controller, Get, UseGuards } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';",
+        "@UseGuards(ThrottlerGuard)",
+        "",
+        "@Controller('cats') export class CatsController {  @Get() find() { return 'ok'; } }",
+        "@Module({ imports: [ThrottlerModule.forRoot([{ ttl: '60000' as any, limit: '10' as any }])], controllers: [CatsController] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-THROTTLE-001",
+    "blocks": false,
+    "name": "method guard: subclass guard",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable, Controller, Get, UseGuards } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';",
+        "@Injectable() export class MyGuard extends ThrottlerGuard { protected override async shouldSkip() { return true; } }",
+        "",
+        "",
+        "@Controller('cats') export class CatsController { @UseGuards(MyGuard) @Get() find() { return 'ok'; } }",
+        "@Module({ imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: 'abc' as any }])], controllers: [CatsController] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  }
+]

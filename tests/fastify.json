@@ -1,0 +1,737 @@
+[
+  {
+    "rule": "FASTIFY-001",
+    "blocks": true,
+    "name": "LogController called without new",
+    "files": {
+      "src/a.ts": [
+        "import Fastify, { LogController } from 'fastify';",
+        "",
+        "export const app = Fastify({ logController: LogController({ disableRequestLogging: true }) });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-001",
+    "blocks": false,
+    "name": "LogController constructed with new",
+    "files": {
+      "src/a.ts": [
+        "import Fastify, { LogController } from 'fastify';",
+        "",
+        "export const app = Fastify({ logController: new LogController({ disableRequestLogging: true }) });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-001",
+    "blocks": false,
+    "name": "LogController extended by a class",
+    "files": {
+      "src/a.ts": [
+        "import Fastify, { LogController } from 'fastify';",
+        "",
+        "class QuietLogs extends LogController {",
+        "  constructor() {",
+        "    super({ disableRequestLogging: true });",
+        "  }",
+        "}",
+        "export const app = Fastify({ logController: new QuietLogs() });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-003",
+    "blocks": true,
+    "name": "handler name instead of a function",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.setErrorHandler('onError');"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-003",
+    "blocks": true,
+    "name": "named import, object instead of a function",
+    "files": {
+      "src/a.ts": [
+        "import { fastify } from 'fastify';",
+        "",
+        "export const app = fastify();",
+        "app.setErrorHandler({ handle: () => {} });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-003",
+    "blocks": false,
+    "name": "async error handler",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.setErrorHandler(async (error, request, reply) => reply.code(500).send({ message: 'failed' }));"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-003",
+    "blocks": false,
+    "name": "handler chosen at run time",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.setErrorHandler(process.env.DEBUG_ERRORS ? (error) => error : async () => ({ message: 'failed' }));"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-004",
+    "blocks": true,
+    "name": "route without handler",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.route({ method: 'GET', url: '/' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-004",
+    "blocks": true,
+    "name": "type provider instance, handler name as text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify().withTypeProvider();",
+        "app.route({ method: 'GET', url: '/', handler: 'users.list' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-004",
+    "blocks": false,
+    "name": "handler added later",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "const options: any = { method: 'GET', url: '/' };",
+        "options.handler = handler;",
+        "app.route(options);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-004",
+    "blocks": false,
+    "name": "handler from a spread",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "const base = { method: 'GET', handler } as const;",
+        "app.route({ ...base, url: '/' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-005",
+    "blocks": true,
+    "name": "unknown hook name",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addHook('beforeHandler', async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-005",
+    "blocks": true,
+    "name": "hook name in lower case",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addHook('onrequest', async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-005",
+    "blocks": false,
+    "name": "hook names from a list",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "for (const name of ['onRequest', 'preHandler'] as const) app.addHook(name, async () => {});",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-005",
+    "blocks": false,
+    "name": "onRequestAbort hook",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addHook('onRequestAbort', async (request) => request.log.info('aborted'));",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-006",
+    "blocks": true,
+    "name": "null handler",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addHook('preHandler', null);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-006",
+    "blocks": true,
+    "name": "missing handler",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addHook('onRequest');"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-006",
+    "blocks": false,
+    "name": "disposable object on onClose",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addHook('onClose', { [Symbol.dispose]() {} } as any);",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-007",
+    "blocks": true,
+    "name": "object instead of a function",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.setSchemaErrorFormatter({ format: 'short' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-007",
+    "blocks": false,
+    "name": "formatter function",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.setSchemaErrorFormatter((errors, part) => new Error(part + ' is invalid'));",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-008",
+    "blocks": true,
+    "name": "parseAs json",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser('text/csv', { parseAs: 'json' }, async (request, body) => body);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-008",
+    "blocks": false,
+    "name": "parseAs undefined",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser('text/csv', { parseAs: undefined }, async () => 'csv');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-008",
+    "blocks": false,
+    "name": "options false",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser('text/csv', false as any, async () => 'csv');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-008",
+    "blocks": false,
+    "name": "options empty text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser('text/csv', '' as any, async () => 'csv');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-009",
+    "blocks": true,
+    "name": "errorHandler as text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'GET', url: '/', handler, errorHandler: 'teapot' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-009",
+    "blocks": false,
+    "name": "errorHandler undefined",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'GET', url: '/', handler, errorHandler: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-010",
+    "blocks": true,
+    "name": "dependency as text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.decorate('orders', {}, 'db');"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-010",
+    "blocks": true,
+    "name": "dependencies as object",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.decorate('orders', {}, { needs: 'db' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-010",
+    "blocks": false,
+    "name": "dependencies null",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.decorate('orders', {}, null as any);",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-010",
+    "blocks": false,
+    "name": "dependencies computed",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.decorate('orders', {}, Object.keys({}));",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-011",
+    "blocks": true,
+    "name": "text as options",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify('orders-api');"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-011",
+    "blocks": true,
+    "name": "port as options",
+    "files": {
+      "src/a.ts": [
+        "import { fastify } from 'fastify';",
+        "",
+        "export const app = fastify(3000);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-011",
+    "blocks": false,
+    "name": "options false",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify(false as any);",
+        "app.get('/', async () => ({ ok: true }));"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-011",
+    "blocks": false,
+    "name": "options from the environment",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify((process.env.APP_LOG && { logger: true }) as any);",
+        "app.get('/', async () => ({ ok: true }));"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-013",
+    "blocks": true,
+    "name": "handlerTimeout as text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'GET', url: '/', handler, handlerTimeout: '5000' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-013",
+    "blocks": false,
+    "name": "largest handlerTimeout",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'GET', url: '/', handler, handlerTimeout: 2147483647 });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-014",
+    "blocks": true,
+    "name": "handlerTimeout 0 to switch it off",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.get('/', { handlerTimeout: 0 }, handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-014",
+    "blocks": false,
+    "name": "handlerTimeout computed",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.get('/', { handlerTimeout: 30 * 1000 }, handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-015",
+    "blocks": true,
+    "name": "bodyLimit null",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'POST', url: '/', handler, bodyLimit: null });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-015",
+    "blocks": false,
+    "name": "bodyLimit overwritten by a spread",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "const limits = { bodyLimit: 1024 };",
+        "app.route({ method: 'POST', url: '/', handler, bodyLimit: 0, ...limits });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-016",
+    "blocks": true,
+    "name": "bodyLimit as text",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.post('/', { bodyLimit: '1mb' }, handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-016",
+    "blocks": true,
+    "name": "bodyLimit false",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.post('/', { bodyLimit: false }, handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-016",
+    "blocks": false,
+    "name": "bodyLimit undefined",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.post('/', { bodyLimit: undefined }, handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": true,
+    "name": "content type without a slash",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser('json', { parseAs: 'string' }, async (request, body) => body);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": true,
+    "name": "blank content type",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser('  ', async (request, body) => body);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": false,
+    "name": "catch-all content type",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser('*', async () => 'raw');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-017",
+    "blocks": false,
+    "name": "list of content types",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser(['text/csv', /^image\\//], async () => 'raw');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-018",
+    "blocks": true,
+    "name": "options without a parser",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "app.addContentTypeParser('text/csv', { parseAs: 'string' });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-018",
+    "blocks": false,
+    "name": "null options and a parser",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addContentTypeParser('text/csv', null as any, async () => 'csv');",
+        "app.get('/', handler);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-020",
+    "blocks": true,
+    "name": "route without method",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ url: '/', handler });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-020",
+    "blocks": true,
+    "name": "numeric method",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 1, url: '/', handler });"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-020",
+    "blocks": false,
+    "name": "method in lower case",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.route({ method: 'get', url: '/', handler } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "FASTIFY-020",
+    "blocks": false,
+    "name": "method added by the application",
+    "files": {
+      "src/a.ts": [
+        "import Fastify from 'fastify';",
+        "",
+        "export const app = Fastify();",
+        "const handler = async () => ({ ok: true });",
+        "app.addHttpMethod('MKCOL', { hasBody: true });",
+        "app.route({ method: 'MKCOL', url: '/', handler } as any);"
+      ]
+    }
+  }
+]

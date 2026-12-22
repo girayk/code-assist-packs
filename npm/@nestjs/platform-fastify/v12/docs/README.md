@@ -13,7 +13,7 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 | Rule | API | Check | Severity |
 | --- | --- | --- | --- |
-| `NEST-UPLOAD-001` | `MultipartModule.registerAsync(options)` | Options argument is non-nullish | advisory |
+| `NEST-UPLOAD-001` | `MultipartModule.registerAsync(options)` | Options argument is non-nullish | blocking |
 | `NEST-UPLOAD-002` | `FastifyAdapter.listen(port)` | Listen argument is supplied | blocking |
 | `NEST-UPLOAD-003` | `FastifyAdapter.register(plugin)` | Plugin argument is a function | advisory |
 

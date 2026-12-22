@@ -1,0 +1,401 @@
+[
+  {
+    "rule": "APOLLO-002",
+    "blocks": true,
+    "name": "express middleware from the old subpath",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express'",
+        "import { ApolloServer } from '@apollo/server'",
+        "import { expressMiddleware } from '@apollo/server/express4'",
+        "",
+        "export async function createApp(server: ApolloServer) {",
+        "  const app = express()",
+        "  await server.start()",
+        "  app.use('/graphql', express.json(), expressMiddleware(server))",
+        "  return app",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-002",
+    "blocks": true,
+    "name": "required express5 subpath",
+    "files": {
+      "src/graphql.cjs": [
+        "const { expressMiddleware } = require('@apollo/server/express5')",
+        "",
+        "module.exports = (server) => expressMiddleware(server)"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-002",
+    "blocks": false,
+    "name": "integration package",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express'",
+        "import { ApolloServer } from '@apollo/server'",
+        "import { expressMiddleware } from '@as-integrations/express5'",
+        "",
+        "export async function createApp(server: ApolloServer) {",
+        "  const app = express()",
+        "  await server.start()",
+        "  app.use('/graphql', express.json(), expressMiddleware(server))",
+        "  return app",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-002",
+    "blocks": false,
+    "name": "type import only",
+    "files": {
+      "src/a.ts": [
+        "import type { ExpressContextFunctionArgument } from '@apollo/server/express4'",
+        "",
+        "export const readToken = ({ req }: ExpressContextFunctionArgument) => req.headers.authorization"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-004",
+    "blocks": true,
+    "name": "option from v5",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export const server = new ApolloServer({ typeDefs, resolvers, hideSchemaDetailsFromClientErrors: true })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-004",
+    "blocks": true,
+    "name": "option set to false in a factory",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export function createServer() {",
+        "  return new ApolloServer({",
+        "    typeDefs,",
+        "    resolvers,",
+        "    hideSchemaDetailsFromClientErrors: false,",
+        "  })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-004",
+    "blocks": false,
+    "name": "validationOptions",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export const server = new ApolloServer({ typeDefs, resolvers, validationOptions: { hideSuggestions: true } })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-004",
+    "blocks": false,
+    "name": "options from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export const createServer = (options: object) => new ApolloServer({ typeDefs, resolvers, ...options })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-005",
+    "blocks": true,
+    "name": "thrown in a resolver",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloError } from '@apollo/server'",
+        "",
+        "export const resolvers = {",
+        "  Query: {",
+        "    order: () => {",
+        "      throw new ApolloError('Order not found', 'NOT_FOUND')",
+        "    },",
+        "  },",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-005",
+    "blocks": true,
+    "name": "namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as apollo from '@apollo/server'",
+        "",
+        "export function fail(message: string): never {",
+        "  throw new apollo.ApolloError(message)",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-005",
+    "blocks": false,
+    "name": "GraphQLError",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLError } from 'graphql'",
+        "",
+        "export function fail(message: string): never {",
+        "  throw new GraphQLError(message, { extensions: { code: 'NOT_FOUND' } })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-006",
+    "blocks": true,
+    "name": "authentication check",
+    "files": {
+      "src/a.ts": [
+        "import { AuthenticationError } from '@apollo/server'",
+        "",
+        "export function requireUser(user: { id: string } | null) {",
+        "  if (!user) throw new AuthenticationError('Sign in first')",
+        "  return user",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-006",
+    "blocks": true,
+    "name": "renamed import",
+    "files": {
+      "src/a.ts": [
+        "import { UserInputError as InputError } from '@apollo/server'",
+        "",
+        "export function requireName(name: string) {",
+        "  if (!name) throw new InputError('Name is required')",
+        "  return name",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-006",
+    "blocks": false,
+    "name": "own error class",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLError } from 'graphql'",
+        "",
+        "class AuthenticationError extends GraphQLError {",
+        "  constructor(message: string) {",
+        "    super(message, { extensions: { code: 'UNAUTHENTICATED' } })",
+        "  }",
+        "}",
+        "",
+        "export function requireUser(user: { id: string } | null) {",
+        "  if (!user) throw new AuthenticationError('Sign in first')",
+        "  return user",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-007",
+    "blocks": true,
+    "name": "imported from the root",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer, startStandaloneServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export async function main() {",
+        "  const server = new ApolloServer({ typeDefs, resolvers })",
+        "  const { url } = await startStandaloneServer(server, { listen: { port: 4000 } })",
+        "  return url",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-007",
+    "blocks": false,
+    "name": "imported from standalone",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "import { startStandaloneServer } from '@apollo/server/standalone'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export async function main() {",
+        "  const server = new ApolloServer({ typeDefs, resolvers })",
+        "  const { url } = await startStandaloneServer(server, { listen: { port: 0 } })",
+        "  await server.stop()",
+        "  return url",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-008",
+    "blocks": true,
+    "name": "only resolvers",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export const server = new ApolloServer({ resolvers, introspection: true })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-008",
+    "blocks": true,
+    "name": "modules option from v2",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export function createServer() {",
+        "  return new ApolloServer({ modules: [{ typeDefs, resolvers }] } as never)",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-008",
+    "blocks": false,
+    "name": "typeDefs without resolvers",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "",
+        "export const server = new ApolloServer({ typeDefs: 'type Query { hello: String }' })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-008",
+    "blocks": false,
+    "name": "prebuilt schema",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "import { buildSchema } from 'graphql'",
+        "",
+        "const schema = buildSchema('type Query { hello: String }')",
+        "",
+        "export const server = new ApolloServer({ schema })"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-008",
+    "blocks": false,
+    "name": "typeDefs assigned after the literal",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServer } from '@apollo/server'",
+        "",
+        "const config: any = { introspection: true }",
+        "config.typeDefs = 'type Query { hello: String }'",
+        "",
+        "export const server = new ApolloServer(config)"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-026",
+    "blocks": true,
+    "name": "server under the wrong name",
+    "files": {
+      "src/a.ts": [
+        "import http from 'node:http'",
+        "import { ApolloServer } from '@apollo/server'",
+        "import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export function createServer(listener: http.RequestListener) {",
+        "  const server = http.createServer(listener)",
+        "  return new ApolloServer({ typeDefs, resolvers, plugins: [ApolloServerPluginDrainHttpServer({ server } as never)] })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-026",
+    "blocks": true,
+    "name": "only a grace period",
+    "files": {
+      "src/a.ts": [
+        "import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer'",
+        "",
+        "export const plugins = [ApolloServerPluginDrainHttpServer({ stopGracePeriodMillis: 5000 } as never)]"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-026",
+    "blocks": false,
+    "name": "httpServer given",
+    "files": {
+      "src/a.ts": [
+        "import http from 'node:http'",
+        "import { ApolloServer } from '@apollo/server'",
+        "import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer'",
+        "const typeDefs = 'type Query { hello: String }'",
+        "const resolvers = { Query: { hello: () => 'world' } }",
+        "",
+        "export function createServer(listener: http.RequestListener) {",
+        "  const httpServer = http.createServer(listener)",
+        "  return new ApolloServer({ typeDefs, resolvers, plugins: [ApolloServerPluginDrainHttpServer({ httpServer })] })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "APOLLO-026",
+    "blocks": false,
+    "name": "httpServer assigned before the call",
+    "files": {
+      "src/a.ts": [
+        "import http from 'node:http'",
+        "import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer'",
+        "",
+        "let httpServer: http.Server | undefined",
+        "",
+        "export function drainPlugin() {",
+        "  httpServer = http.createServer()",
+        "  return ApolloServerPluginDrainHttpServer({ httpServer })",
+        "}"
+      ]
+    }
+  }
+]

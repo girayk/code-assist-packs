@@ -5,9 +5,8 @@ Deterministic rules and reviewed best practices for **`@nestjs/jwt` 12.0.5**
 derived from the pinned checkout and the archived official NestJS documentation; every citation is
 a pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
 
-- Rules: **6** unique ids, prefix `NEST-JWT-` — **1 blocking** (`NEST-JWT-001`), **5 advisory**
-  (`NEST-JWT-002` … `NEST-JWT-006`). `NEST-JWT-001` … `NEST-JWT-003` are the pre-existing rules and
-  are preserved unchanged; `NEST-JWT-004` … `NEST-JWT-006` were appended.
+- Rules: **6** unique ids, prefix `NEST-JWT-` — **3 blocking** (`NEST-JWT-001` …
+  `NEST-JWT-003`), **3 advisory** (`NEST-JWT-004` … `NEST-JWT-006`).
 - Best practices: **21** entries, prefix `NEST-JWT-BP-`, across the 4 pack topics
   (`core` 5, `signing-and-keys` 6, `verification-and-guards` 5, `async-config-and-security` 5).
 - Engine-independent contract inventory: **40** numbered rows in
@@ -19,8 +18,8 @@ a pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | NEST-JWT-001 | `payloadOptions` (instance `sign`/`signAsync`) | yes | A string payload cannot be combined with object-only sign options (`expiresIn`, `notBefore`, `noTimestamp`, `audience`, `issuer`, `subject`, `jwtid`) from the call or from the module `signOptions`; the service throws `Payload as string is not allowed with the following sign options: …`. Paired upstream test. |
-| NEST-JWT-002 | `argumentContract` present (arg 0) | no | `JwtModule.register()` reads `options.global` immediately, so calling it without an options object throws while the module is built. |
-| NEST-JWT-003 | `argumentContract` present (arg 0) | no | `JwtModule.registerAsync()` reads `options.global`, `options.imports` and `options.extraProviders`, so calling it without an options object throws. |
+| NEST-JWT-002 | `argumentContract` present (arg 0) | yes | `JwtModule.register()` reads `options.global` immediately, so calling it without an options object throws while the module is built. |
+| NEST-JWT-003 | `argumentContract` present (arg 0) | yes | `JwtModule.registerAsync()` reads `options.global`, `options.imports` and `options.extraProviders`, so calling it without an options object throws. |
 | NEST-JWT-004 | `requireAwait` (instance `signAsync`/`verifyAsync`) | no | `JwtService.signAsync` and `verifyAsync` return a Promise (`Promise<string>` / `Promise<T>`); a statement-level call that is neither awaited nor returned discards the token or the payload and hides rejections. |
 | NEST-JWT-005 | `checks` `atLeastOnePresent` (`useFactory`, `useClass`, `useExisting`) | no | `JwtModule.registerAsync` builds its `JWT_MODULE_OPTIONS` provider from one of those three keys; with none of them the options provider injects a token that resolves to nothing, so Nest cannot resolve the options at startup. |
 | NEST-JWT-006 | `checks` `function` (`secretOrKeyProvider`, `allowMissing`) | no | `secretOrKeyProvider` is invoked as a function on every sign and verify, so a truthy non-function value makes the first token operation throw a `TypeError`. Absent or `undefined` values stay inactive. |
@@ -44,11 +43,10 @@ a pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
 
 ## Zero-false-positive notes
 
-- Only `NEST-JWT-001` is blocking: it is a runtime throw with a paired upstream rejection test
-  (`jwt.service.spec.ts`). Every rule added in this enrichment is `advisory: true`, because the
-  remaining contracts are either an argument-presence check (`NEST-JWT-002`/`NEST-JWT-003`), an
-  un-awaited-Promise check without an upstream test (`NEST-JWT-004`) or a shape check on an
-  option field (`NEST-JWT-005`, `NEST-JWT-006`).
+- `NEST-JWT-001` blocks with a paired upstream rejection test (`jwt.service.spec.ts`).
+  `NEST-JWT-002` and `NEST-JWT-003` block because the call throws a `TypeError`, reproduced with the
+  pinned release. The other rules are advisory: an un-awaited Promise (`NEST-JWT-004`) and the shape
+  of an option field (`NEST-JWT-005`, `NEST-JWT-006`).
 - `NEST-JWT-005` uses `atLeastOnePresent`, which the engine leaves unresolved when the options
   object is opaque (spread from an unresolved binding, variable, factory call) or when any of the
   three keys is merely *maybe* present. Only an object literal that provably carries none of the
@@ -59,9 +57,8 @@ a pinned `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
   JwtService`) are outside the engine's instance resolution, so `NEST-JWT-004` reports only
   receivers it can prove (`new JwtService(...)` bound to a `const`); optional-chain calls
   (`jwtService?.signAsync(...)`) are explicitly inapplicable.
-- Call sites nested inside a decorator (`@Module({ imports: [JwtModule.register(...)] })`) are not
-  evaluated by the engine and surface as `unknown` rather than as a finding, for the pre-existing
-  rules and the new ones alike. The smoke cases therefore place the calls at module scope.
+- `NEST-JWT-002`, `NEST-JWT-003` and `NEST-JWT-005` also check the call inside
+  `@Module({ imports: [JwtModule.register(...)] })`.
 
 ## Verification summary
 

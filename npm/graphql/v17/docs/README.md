@@ -12,8 +12,8 @@
 
 | File | What it gives you |
 | --- | --- |
-| `pack.json` | 1 manifest declaration + 27 selectors = **28 rules** (12 blocking, 16 advisory) and **34 best practices** across 7 topics |
-| `docs/evidence.md` | one row per rule id: status (Block / Document), why it is safe, source + test permalinks |
+| `pack.json` | 1 manifest declaration + 27 selectors = **28 rules** (13 blocking, 15 advisory) and **34 best practices** across 7 topics |
+| `docs/evidence.md` | one row per rule id: status (Blocking / Document), why it is safe, source + test permalinks |
 | `docs/sdk-contracts.md` | 60-row engine-independent inventory of the v17 API contracts (including the ones deliberately left advisory or unencoded) |
 
 ## Rule table
@@ -33,17 +33,17 @@ rules that ship without `advisory: true`.
 | GRAPHQL-008 | call (prohibit) | yes | `printError()` was removed |
 | GRAPHQL-009 | call (prohibit) | yes | `assertValidExecutionArguments()` was removed |
 | GRAPHQL-010 | call (prohibit) | yes | `getOperationRootType()` was removed |
-| GRAPHQL-011 | call (prohibit) | yes | `isValidNameError()` was removed |
+| GRAPHQL-011 | call (prohibit) | yes | `assertValidName()` and `isValidNameError()` were removed |
 | GRAPHQL-012 | call (prohibit) | yes | `getVisitFn()` was removed (use `getEnterLeaveForKind()`) |
 | GRAPHQL-013 | call (check) | yes | `createSourceEventStream()` only accepts `ValidatedSubscriptionArgs` (runtime throw + upstream test) |
 | GRAPHQL-014 | new (argument) | no | `new GraphQLError(message, options)` — second argument must be an options object |
 | GRAPHQL-015 | new (check) | no | `GraphQLErrorOptions.originalError` is deprecated; pass `cause` |
 | GRAPHQL-016 | call (check) | no | `parse(source, { maxTokens })` — deprecated alias, use `maxLexicalTokens` |
 | GRAPHQL-017 | call (check) | no | `parse(source, { noLocation })` must be a boolean (`noLocation !== true` ignores it) |
-| GRAPHQL-018 | call (check) | no | `allowEmptySelectionSets` parser option is deprecated |
+| GRAPHQL-018 | call (check) | no | `allowEmptySelectionSets` parser option is deprecated (`false` still rejects empty sets) |
 | GRAPHQL-019 | call (check) | no | `allowEmptySelectionSets` validation option is deprecated |
 | GRAPHQL-020 | call (argument) | no | `validate(schema, document, rules)` — the third argument must be an array |
-| GRAPHQL-021 | call (check) | no | `execute`/`executeSync`/`subscribe` args object needs `schema` and `document` |
+| GRAPHQL-021 | call (check) | yes | `execute`/`executeSync`/`subscribe` args object needs `schema` and `document` |
 | GRAPHQL-022 | call (check) | no | `execute`/`executeSync`/`subscribe` args object must not carry `source` |
 | GRAPHQL-023 | call (check) | no | `graphql`/`graphqlSync` args object needs `schema` and `source` |
 | GRAPHQL-024 | call (prohibit) | no | `valueFromAST()` deprecated — use `coerceInputLiteral()` |
@@ -72,16 +72,15 @@ links (graphql.org learn pages, pinned repo docs and pinned `src/` permalinks).
 
 ## How the rules are classified
 
-* **Blocking** (12) — only two cases:
+* **Blocking** (13) — only code whose failure was reproduced with the published release:
   1. `prohibit` rules for symbols and subpaths verified absent in the pinned tree
      (GRAPHQL-002 … GRAPHQL-012) — the source is genuinely unresolvable in v17, so a hit can
      only be on dead v16 code;
-  2. a runtime `throw` with a matching upstream rejection test (GRAPHQL-013, whose `test`
-     permalink asserts the exact same message for the exact same argument shape).
-* **Advisory** (16) — the `manifest.declarations` `engines.node` rule (GRAPHQL-001), which only
+  2. a runtime `throw` for every reported input: GRAPHQL-013 (with an upstream rejection test) and
+     GRAPHQL-021 (missing `schema` or `document`).
+* **Advisory** (15) — the `manifest.declarations` `engines.node` rule (GRAPHQL-001), which only
   compares declared ranges, and everything whose violation is a documented-type or deprecation contract
-  rather than a proven throw: option-object shapes, deprecations slated for v18, and missing
-  object keys that only fail inside a later library call. They are still deterministic; the
+  or an input that still runs: option-object shapes and deprecations slated for v18. They are still deterministic; the
   engine reports `unknown` (never a violation) when an argument cannot be resolved statically.
 
 ## Verified engine behaviour worth knowing

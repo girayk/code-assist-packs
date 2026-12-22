@@ -35,8 +35,8 @@
         "rule": {
           "id": "PASSPORT-002",
           "advisory": true,
-          "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L171-L173",
-          "requirement": "passport.authenticate(strategy, options?, callback?) forwards its first argument to the framework adapter; calling it without a strategy or options object produces middleware that can only fail with 'Unknown authentication strategy \"undefined\"' at request time.",
+          "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L180-L183",
+          "requirement": "passport.authenticate(strategy, options?, callback?) needs a strategy. Without one no strategy runs and every request fails: with 401 Unauthorized, with the failureRedirect, or with a TypeError when a callback is given.",
           "fix": "Pass a strategy name, an array of names or a Strategy instance as the first argument, for example passport.authenticate('local', { failureRedirect: '/login' })."
         }
       }
@@ -56,9 +56,8 @@
         },
         "rule": {
           "id": "PASSPORT-003",
-          "advisory": true,
           "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L57-L66",
-          "requirement": "passport.use(name?, strategy) reads strategy.name when only one argument is supplied; calling passport.use() with no argument throws TypeError while reading 'name' of undefined.",
+          "requirement": "passport.use(name?, strategy) needs a strategy. Without an argument or with null it throws a TypeError while reading 'name'; with undefined or null as the name of a strategy it throws Error: Authentication strategies must have a name.",
           "fix": "Register a configured strategy instance: passport.use(new LocalStrategy(verify)) or passport.use('local', new LocalStrategy(verify))."
         }
       }
@@ -87,8 +86,8 @@
           "rule": {
             "id": "PASSPORT-004",
             "advisory": true,
-            "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L70-L92",
-            "requirement": "passport.authenticate options are read by truthiness, so a non-boolean session/keepSessionInfo/failWithError/authInfo value such as the string 'false' is truthy and silently keeps the opposite behaviour (for example session: 'false' still establishes a login session).",
+            "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/http/request.js#L32-L35",
+            "requirement": "passport.authenticate options are read by truthiness, so a text such as session: 'false' still establishes a login session. authInfo is different: only false switches it off, so authInfo: 0 or null still sets req.authInfo.",
             "fix": "Pass real booleans: session: false for stateless API routes, authInfo: false to disable req.authInfo assignment, keepSessionInfo: true only when session data must survive the session regeneration."
           }
         }
@@ -114,8 +113,8 @@
           "rule": {
             "id": "PASSPORT-005",
             "advisory": true,
-            "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L94-L178",
-            "requirement": "successRedirect and failureRedirect are passed straight to res.redirect(); an empty string or non-string literal is truthy-checked but cannot name a location, so the middleware redirects to the current URL or throws.",
+            "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L147-L149",
+            "requirement": "successRedirect and failureRedirect are passed to res.redirect() when they are truthy. An empty string is ignored: a failure is answered with 401 and a success calls next(). A number or true becomes a relative URL such as 5.",
             "fix": "Use a non-empty relative path or absolute URL such as failureRedirect: '/login' or successRedirect: '/~' + req.user.username."
           }
         }
@@ -175,7 +174,7 @@
       "appliesTo": "Express/Connect application bootstrap",
       "severity": "must",
       "when": "Wiring Passport into an Express or Connect application",
-      "guidance": "Passport is a singleton authenticator: configure every strategy, serializeUser and deserializeUser once while the process starts, then mount the middleware in a fixed order. Session middleware (express-session or cookie-session) must run before passport.session(); passport.session() is an alias for passport.authenticate('session') and restores req.user from the login session. Without session middleware the session strategy responds with 'Login sessions require session support. Did you forget to use `express-session` middleware?' instead of authenticating. Stateless API services can skip sessions entirely and use passport.authenticate(strategy, { session: false }).",
+      "guidance": "Passport is a singleton authenticator: configure every strategy, serializeUser and deserializeUser once while the process starts, then mount the middleware in a fixed order. express-session must run before passport.session(); passport.session() is an alias for passport.authenticate('session') and restores req.user from the login session. Without session middleware every request ends with the error 'Login sessions require session support. Did you forget to use `express-session` middleware?'. cookie-session does not work for logins since 0.6.0, because its session has no regenerate() and save(). passport.initialize() is needed for userProperty and for strategies written for Passport 0.4; authenticate() adds req.login and req.logout too. Stateless API services can skip sessions entirely and use passport.authenticate(strategy, { session: false }).",
       "avoid": "Calling passport.use(new Strategy()) or passport.serializeUser() inside a route handler or per request",
       "prefer": "app.use(session(...)); app.use(passport.initialize()); app.use(passport.session());",
       "checklist": [
@@ -184,9 +183,9 @@
         "initialize() runs before session() and before protected routes",
         "Stateless routes pass { session: false }"
       ],
-      "example": "const app = express();\napp.use(session({ secret: process.env.SESSION_SECRET!, resave: false, saveUninitialized: false, cookie: { secure: true } }));\napp.use(passport.initialize());\napp.use(passport.session());\npassport.use(new LocalStrategy(verify));\npassport.serializeUser((user, cb) => cb(null, user.id));\npassport.deserializeUser((id, cb) => User.findById(id, (err, user) => cb(err, user)));",
+      "example": "const app = express();\napp.use(session({ secret: process.env.SESSION_SECRET!, resave: false, saveUninitialized: false, cookie: { secure: true } }));\napp.use(passport.initialize());\napp.use(passport.session());\npassport.use(new LocalStrategy(verify));\npassport.serializeUser((user, cb) => cb(null, user.id));\npassport.deserializeUser<number>((id, cb) => findUserById(id).then((user) => cb(null, user ?? false), cb));",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/",
+      "source": "https://www.passportjs.org/tutorials/password/session/",
       "sources": [
         "https://www.passportjs.org/concepts/authentication/middleware/",
         "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/initialize.js#L48-L60",
@@ -200,7 +199,7 @@
       "appliesTo": "Every passport-* strategy verify function",
       "severity": "must",
       "when": "Writing the verify function passed to a strategy constructor",
-      "guidance": "A strategy's verify function reports exactly one of three outcomes to its callback: cb(null, user) on success, cb(null, false, { message }) when the credential does not match a user or is invalid, and cb(err) for infrastructure errors. Never mix the two: passing cb(null, false) with an Error, throwing inside an async verify, or returning a rejected promise leaves Passport unable to distinguish invalid credentials from server failures. A success object becomes the value handed to serializeUser and req.user.",
+      "guidance": "A strategy's verify function reports exactly one of three outcomes to its callback: cb(null, user) on success, cb(null, false, { message }) when the credential does not match a user or is invalid, and cb(err) for infrastructure errors. Any truthy second argument counts as the user, so cb(null, new Error('bad password')) authenticates the request. Passport ignores a returned promise: when an async verify function throws, the request gets no answer and Node.js exits with an unhandled rejection, so catch errors and pass them to cb. The same holds for a throw inside a database callback. A success object becomes the value handed to serializeUser and req.user.",
       "avoid": "throw new Error('db down') inside verify, or cb(null, new Error('bad password'))",
       "prefer": "if (!user) return cb(null, false, { message: 'Incorrect username or password.' }); return cb(null, user);",
       "checklist": [
@@ -224,7 +223,7 @@
       "appliesTo": "passport.use(name, strategy)",
       "severity": "must",
       "when": "Registering strategies, especially several instances of the same strategy family",
-      "guidance": "passport.use(strategy) registers the instance under strategy.name; when that name is missing it throws Error('Authentication strategies must have a name'). To register two instances of the same strategy family (multiple OAuth providers, two local forms) call passport.use('provider-a', new OAuthStrategy(...)) and passport.use('provider-b', new OAuthStrategy(...)), and reference those exact names in passport.authenticate('provider-a'). Names are also the lookup key for the 'Unknown authentication strategy' error, so keep them unique and constant.",
+      "guidance": "passport.use(strategy) registers the instance under strategy.name; when that name is missing it throws Error('Authentication strategies must have a name'). To register two instances of the same strategy family (multiple OAuth providers, two local forms) call passport.use('provider-a', new OAuthStrategy(...)) and passport.use('provider-b', new OAuthStrategy(...)), and reference those exact names in passport.authenticate('provider-a'). A second strategy with the same name silently replaces the first. Names are also the lookup key for the 'Unknown authentication strategy' error, so keep them unique and constant.",
       "avoid": "passport.use(new CustomStrategy(...)) where CustomStrategy does not set this.name",
       "prefer": "passport.use('local', new LocalStrategy(verify)); passport.use('google', new GoogleStrategy(opts, verify));",
       "checklist": [
@@ -233,7 +232,7 @@
         "authenticate() calls use the same literal names as registration",
         "Strategy names are shared constants rather than duplicated strings"
       ],
-      "example": "passport.use('local', new LocalStrategy(verifyLocal));\npassport.use('google', new GoogleStrategy(googleOptions, verifyGoogle));\n\napp.post('/login/password', passport.authenticate('local', { failureRedirect: '/login' }));\napp.get('/login/google', passport.authenticate('google', { scope: ['profile', 'email'] }));",
+      "example": "passport.use('local', new LocalStrategy(verifyLocal));\npassport.use('google', new GoogleStrategy({ ...googleOptions, state: true }, verifyGoogle));\n\napp.post('/login/password', passport.authenticate('local', { failureRedirect: '/login' }));\napp.get('/login/google', passport.authenticate('google', { scope: ['profile', 'email'] }));",
       "exampleLang": "ts",
       "source": "https://www.passportjs.org/concepts/authentication/strategies/",
       "sources": [
@@ -257,11 +256,10 @@
         "No test relies on strategy registration order of another test",
         "The singleton is configured once in a dedicated auth module"
       ],
-      "example": "const passport = require('passport');\n\ntest('local strategy', async () => {\n  const authenticator = new passport.Passport();\n  authenticator.use(new LocalStrategy(verify));\n  // assert against authenticator._strategies.local\n});",
+      "example": "import assert from 'node:assert/strict';\nimport { test } from 'node:test';\n\ntest('rejects a wrong password', async () => {\n  const authenticator = new passport.Passport();\n  authenticator.use(new LocalStrategy(verify));\n  const user = await new Promise((resolve, reject) => {\n    const middleware = authenticator.authenticate('local', (err: unknown, user: unknown) => (err ? reject(err) : resolve(user)));\n    middleware({ body: { username: 'ada', password: 'wrong' } }, {}, reject);\n  });\n  assert.equal(user, false);\n});",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/features/",
+      "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/index.js#L11-L24",
       "sources": [
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/index.js#L11-L24",
         "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L12-L37"
       ]
     },
@@ -296,21 +294,22 @@
       "appliesTo": "passport-local and other credential strategies",
       "severity": "must",
       "when": "Verifying passwords, API keys or signed assertions",
-      "guidance": "Passport delegates all credential checking to the verify function supplied by the application; the strategy only parses the credential out of the request. Hash and compare passwords inside verify with a slow KDF (PBKDF2 at 310000 iterations or argon2/bcrypt via their libraries), compare derived bytes with a constant-time comparison, and return cb(null, false, { message }) for both unknown users and wrong passwords so the response does not reveal which one failed.",
+      "guidance": "Passport delegates all credential checking to the verify function supplied by the application; the strategy only parses the credential out of the request. Hash and compare passwords inside verify with a slow KDF (argon2id or bcrypt via their libraries, or PBKDF2-HMAC-SHA256 with at least 600000 iterations; keep the count that existing hashes were made with), compare derived bytes with a constant-time comparison, and return cb(null, false, { message }) for both unknown users and wrong passwords so the response does not reveal which one failed. Handle accounts without a password hash first: pbkdf2 with a null salt and timingSafeEqual with buffers of different length throw inside the callback, which stops the process.",
       "avoid": "Comparing plaintext or unsalted hashes, or returning different messages for unknown user and wrong password",
       "prefer": "Derive with pbkdf2/argon2, compare with timingSafeEqual, and return one generic failure message",
       "checklist": [
         "Passwords are verified against a salted slow hash",
-        "Comparison is constant-time (timingSafeEqual)",
+        "Comparison is constant-time (timingSafeEqual) on buffers of equal length",
         "Unknown user and wrong password produce the same failure message",
         "verify resolves the user from the database by normalized identifier"
       ],
-      "example": "passport.use(new LocalStrategy(function verify(username, password, cb) {\n  db.get('SELECT * FROM users WHERE username = ?', [username], function (err, user) {\n    if (err) return cb(err);\n    if (!user) return cb(null, false, { message: 'Incorrect username or password.' });\n    crypto.pbkdf2(password, user.salt, 310000, 32, 'sha256', function (err, hashed) {\n      if (err) return cb(err);\n      if (!crypto.timingSafeEqual(user.hashed_password, hashed)) return cb(null, false, { message: 'Incorrect username or password.' });\n      return cb(null, user);\n    });\n  });\n}));",
+      "example": "passport.use(new LocalStrategy(function verify(username, password, cb) {\n  db.get('SELECT * FROM users WHERE username = ?', [username], function (err, user) {\n    if (err) return cb(err);\n    // accounts from an OAuth sign-up have no password\n    if (!user?.hashed_password) return cb(null, false, { message: 'Incorrect username or password.' });\n    crypto.pbkdf2(password, user.salt, 600000, 32, 'sha256', function (err, hashed) {\n      if (err) return cb(err);\n      if (hashed.length !== user.hashed_password.length || !crypto.timingSafeEqual(user.hashed_password, hashed)) return cb(null, false, { message: 'Incorrect username or password.' });\n      return cb(null, user);\n    });\n  });\n}));",
       "exampleLang": "ts",
       "source": "https://www.passportjs.org/concepts/authentication/password/",
       "sources": [
         "https://www.passportjs.org/tutorials/password/verify/",
-        "https://www.passportjs.org/concepts/authentication/strategies/"
+        "https://www.passportjs.org/concepts/authentication/strategies/",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
       ]
     },
     {
@@ -318,7 +317,7 @@
       "topic": "strategies-and-verify",
       "title": "Normalize the external identity before you look the user up",
       "appliesTo": "OAuth 1/2, OpenID, OpenID Connect and profile-based strategies",
-      "severity": "should",
+      "severity": "must",
       "when": "Linking a provider profile to an application user",
       "guidance": "Provider profiles are not user records: map them onto your own normalized profile shape (identifier, display name, emails, photos) and key the account link on provider + provider user id rather than on email alone. Decide explicitly whether an unlinked email auto-links to an existing account or requires the user to sign in and link; auto-linking on a provider-supplied unverified email enables account takeover.",
       "avoid": "Looking users up by profile email and auto-linking them on first OAuth callback",
@@ -344,19 +343,20 @@
       "appliesTo": "passport-oauth2, passport-google-oauth20, passport-openidconnect and friends",
       "severity": "must",
       "when": "Mounting redirect-based delegated authentication",
-      "guidance": "Redirect-based strategies must carry an unguessable per-request state value through the authorization redirect and verify it on the callback; the Passport OAuth 2.0 strategies accept a `state` option on authenticate, and providers that ship state support (Google, Auth0 tutorials) validate it for you. Keep the callback URL exactly equal to the URL registered with the provider, store the flow state in the session (or signed cookie), and mount the callback route with the same strategy name used to start the redirect.",
-      "avoid": "passport.authenticate('google') without state, or a callback URL that differs by host, scheme or trailing slash from the registered one",
-      "prefer": "passport.authenticate('google', { scope: ['profile', 'email'], state: true }) plus a verified redirect-back handler",
+      "guidance": "Redirect-based strategies must carry an unguessable per-request state value through the authorization redirect and verify it on the callback. For strategies built on passport-oauth2, such as passport-google-oauth20, this is an option of the strategy: new GoogleStrategy({ ..., state: true }, verify). It stores the value in the session, so express-session must be mounted. state: true passed to passport.authenticate() does nothing, and a string passed there is sent but never verified; in both cases a forged callback logs the visitor in to the account of the attacker. passport-google-oidc validates state automatically. Keep the callback URL exactly equal to the URL registered with the provider, and mount the callback route with the same strategy name used to start the redirect.",
+      "avoid": "passport.authenticate('google', { state: true }) with a strategy that was created without state: true, or a callback URL that differs by host, scheme or trailing slash from the registered one",
+      "prefer": "new GoogleStrategy({ clientID, clientSecret, callbackURL, state: true }, verify) plus a failureRedirect on the callback route",
       "checklist": [
-        "State is enabled and verified on the redirect back",
+        "state: true is set in the strategy constructor, and a callback without the right state is rejected",
         "Callback URL matches the provider registration exactly",
         "The start and callback routes use the same strategy name",
         "redirect_uri/state failures redirect to an error page instead of crashing"
       ],
-      "example": "app.get('/login/google', passport.authenticate('google', { scope: ['profile', 'email'], state: true }));\napp.get('/oauth2/redirect/google', passport.authenticate('google', { failureRedirect: '/login' }), function (req, res) {\n  res.redirect('/');\n});",
+      "example": "passport.use(new GoogleStrategy({ clientID, clientSecret, callbackURL: 'https://app.example/oauth2/redirect/google', state: true }, verify));\n\napp.get('/login/google', passport.authenticate('google', { scope: ['profile', 'email'] }));\napp.get('/oauth2/redirect/google', passport.authenticate('google', { failureRedirect: '/login' }), function (req, res) {\n  res.redirect('/');\n});",
       "exampleLang": "ts",
       "source": "https://www.passportjs.org/concepts/authentication/google/",
       "sources": [
+        "https://github.com/jaredhanson/passport-oauth2/blob/v1.8.0/lib/strategy.js#L105-L114",
         "https://www.passportjs.org/tutorials/auth0/state/",
         "https://www.passportjs.org/tutorials/google/state/",
         "https://www.passportjs.org/concepts/authentication/oauth/"
@@ -369,7 +369,7 @@
       "appliesTo": "passport-http-bearer, passport-http, API endpoints",
       "severity": "must",
       "when": "Protecting REST/JSON endpoints that receive credentials on every request",
-      "guidance": "API schemes authenticate every request from an Authorization header, so they do not need a login session. Mount them per route with { session: false } to keep express-session from creating a session per token, and return 401 challenge responses instead of redirects. For bearer tokens, verify the token inside the strategy verify function (signature, issuer, audience, expiry) and yield the principal; never place a bearer token in a URL query string.",
+      "guidance": "API schemes authenticate every request from an Authorization header, so they do not need a login session. Mount them per route with { session: false } to keep express-session from creating a session per token, and return 401 challenge responses instead of redirects. For bearer tokens, verify the token inside the strategy verify function (signature, issuer, audience, expiry) and yield the principal; never place a bearer token in a URL query string. passport-http-bearer also accepts ?access_token= and a body field, so refuse such requests if clients must not use them.",
       "avoid": "app.use(passport.authenticate('bearer')) with sessions enabled, or ?access_token= in URLs",
       "prefer": "router.get('/api/resource', passport.authenticate('bearer', { session: false }), handler)",
       "checklist": [
@@ -394,7 +394,7 @@
       "appliesTo": "passport.serializeUser / passport.deserializeUser",
       "severity": "must",
       "when": "Sessions are enabled for a stateful web application",
-      "guidance": "serializeUser decides what is written into the session (req.session.passport.user); deserializeUser receives that value on every authenticated request and must restore the user object on req.user. Store the minimal identifier or the small set of fields read on every request, and keep the session under cookie-size limits. serializeUser/deserializeUser must call back exactly once; the 'pass' error value skips a serializer in a chain, and failing to produce a user makes deserializeUser fail with 'Failed to deserialize user out of session'.",
+      "guidance": "serializeUser decides what is written into the session (req.session.passport.user); deserializeUser receives that value on every request with a login session and must restore the user object on req.user. Store the minimal identifier or the small set of fields read on every request; a copy of the whole record also keeps old roles and permissions until the next login. serializeUser/deserializeUser must call back exactly once, otherwise the request never gets an answer. For a user that no longer exists call cb(null, false) or cb(null, null): the login is removed. cb(null, undefined) makes every request fail with 'Failed to deserialize user out of session'; an undefined, null or empty id fails at login with 'Failed to serialize user into session'. In TypeScript declare the id field on Express.User.",
       "avoid": "Storing the full user record (password hash, tokens) in the session, or never calling cb",
       "prefer": "serializeUser: cb(null, user.id); deserializeUser: load by id and cb(err, user)",
       "checklist": [
@@ -405,10 +405,10 @@
       ],
       "example": "passport.serializeUser(function (user, cb) {\n  cb(null, user.id);\n});\npassport.deserializeUser(function (id, cb) {\n  db.get('SELECT * FROM users WHERE id = ?', [id], function (err, user) {\n    if (err) return cb(err);\n    return cb(null, user || false);\n  });\n});",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/",
+      "source": "https://www.passportjs.org/tutorials/password/session/",
       "sources": [
-        "https://www.passportjs.org/tutorials/password/session/",
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L270-L378"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L270-L378",
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/strategies/session.js#L106-L127"
       ]
     },
     {
@@ -418,21 +418,21 @@
       "appliesTo": "express-session configuration",
       "severity": "must",
       "when": "Deploying a stateful Passport application",
-      "guidance": "Passport does not implement sessions; it relies on express-session or cookie-session mounted before passport.session(). Configure a strong secret from the environment, resave: false and saveUninitialized: false so anonymous traffic does not create sessions, and a server-side store for production with cookie: { secure: true, httpOnly: true, sameSite: 'lax' } behind HTTPS. Without session support the session strategy fails with 'Login sessions require session support. Did you forget to use `express-session` middleware?'.",
+      "guidance": "Passport does not implement sessions; it relies on express-session mounted before passport.session() (cookie-session fails at login, see PASSPORT-BP-001). Configure a strong secret from the environment, resave: false and saveUninitialized: false so anonymous traffic does not create sessions, and a server-side store for production with cookie: { secure: true, httpOnly: true, sameSite: 'lax' } behind HTTPS. Behind a proxy that ends TLS also set app.set('trust proxy', 1): without it express-session does not send the secure cookie, and the login is lost without an error. Without session support the session strategy fails with 'Login sessions require session support. Did you forget to use `express-session` middleware?'.",
       "avoid": "MemoryStore in production, saveUninitialized: true, or a hardcoded session secret",
       "prefer": "session({ secret: env.SESSION_SECRET, resave: false, saveUninitialized: false, store, cookie: { secure: true, httpOnly: true, sameSite: 'lax' } })",
       "checklist": [
         "Session secret and store are configured from the environment",
         "saveUninitialized is false",
-        "Cookie is secure, httpOnly and sameSite in production",
+        "Cookie is secure, httpOnly and sameSite in production, and 'trust proxy' is set behind a TLS proxy",
         "Session middleware is mounted before passport.session()"
       ],
       "example": "app.use(session({\n  secret: process.env.SESSION_SECRET!,\n  resave: false,\n  saveUninitialized: false,\n  store: new RedisStore({ client: redis }),\n  cookie: { secure: true, httpOnly: true, sameSite: 'lax' },\n}));\napp.use(passport.initialize());\napp.use(passport.session());",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/",
+      "source": "https://www.passportjs.org/tutorials/auth0/session/",
       "sources": [
-        "https://www.passportjs.org/tutorials/auth0/session/",
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/strategies/session.js#L96-L98"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/strategies/session.js#L96-L98",
+        "https://github.com/expressjs/session/blob/v1.19.0/README.md#cookiesecure"
       ]
     },
     {
@@ -442,7 +442,7 @@
       "appliesTo": "req.login / req.logout and authenticate() with sessions",
       "severity": "must",
       "when": "Completing a login or logout with session support enabled",
-      "guidance": "Since 0.6.0 req.login() and req.logout() regenerate the session before writing or clearing the login, which guards against session fixation, and they clear other session data in the process. Pass { keepSessionInfo: true } to merge the previous session data back only when data such as a post-login redirect target must survive; the same option is accepted by passport.authenticate().",
+      "guidance": "Since 0.6.0 req.login() and req.logout() regenerate the session before writing or after clearing the login, which guards against session fixation, and they clear other session data in the process. Pass { keepSessionInfo: true } to merge the previous session data back only when data such as a post-login redirect target must survive; the same option is accepted by passport.authenticate(). successReturnToOrRedirect reads req.session.returnTo after the regeneration, so without keepSessionInfo: true it always uses its own URL.",
       "avoid": "Taking keepSessionInfo: true everywhere to avoid losing flash messages, which also keeps attacker-planted session state",
       "prefer": "Default regeneration with keepSessionInfo: false; copy only the specific key you need",
       "checklist": [
@@ -451,12 +451,12 @@
         "Post-login redirect targets are carried in a dedicated signed value",
         "Session cookie is re-issued after privilege change"
       ],
-      "example": "app.post('/login/password', passport.authenticate('local', { failureRedirect: '/login' }), function (req, res) {\n  res.redirect('/~' + req.user.username);\n});\n\n// keep one pre-login value only when necessary\nreq.login(user, { keepSessionInfo: true }, function (err) { /* ... */ });",
+      "example": "app.post('/login/password', passport.authenticate('local', { failureRedirect: '/login' }), function (req, res) {\n  res.redirect('/~' + req.user!.username);\n});\n\n// keep one pre-login value only when necessary\nreq.login(user, { session: true, keepSessionInfo: true }, function (err) { /* ... */ });",
       "exampleLang": "ts",
       "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/CHANGELOG.md#L15-L27",
       "sources": [
         "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/sessionmanager.js#L26-L54",
-        "https://www.passportjs.org/concepts/authentication/"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L265-L276"
       ]
     },
     {
@@ -464,7 +464,7 @@
       "topic": "sessions-and-serialization",
       "title": "Call req.login() explicitly after custom sign-up flows",
       "appliesTo": "req.login / req.logIn",
-      "severity": "should",
+      "severity": "must",
       "when": "Registering a new user or logging in a user outside passport.authenticate()",
       "guidance": "passport.authenticate() logs the user in automatically, but routes that create an account or finish a custom flow must call req.login(user, cb) themselves. With sessions enabled and a session manager present, calling req.login(user) without a callback throws Error('req#login requires a callback function'); pass { session: false } to only set req.user for a stateless response. The callback runs after the session is saved, so redirect only inside it.",
       "avoid": "res.redirect() before req.login's callback runs, or req.login(user) without a callback",
@@ -473,14 +473,14 @@
         "req.login is given a callback (or { session: false })",
         "Redirect happens inside the callback after the session save",
         "Errors from req.login go to next(err)",
-        "Logged-in user is the same object stored by serializeUser"
+        "The user passed to req.login has the field that serializeUser stores"
       ],
       "example": "app.post('/signup', function (req, res, next) {\n  createUser(req.body, function (err, user) {\n    if (err) return next(err);\n    req.login(user, function (err) {\n      if (err) return next(err);\n      res.redirect('/');\n    });\n  });\n});",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/",
+      "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/http/request.js#L23-L46",
       "sources": [
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/http/request.js#L23-L46",
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L94-L102"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L94-L102",
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/sessionmanager.js#L14-L55"
       ]
     },
     {
@@ -551,9 +551,9 @@
       ],
       "example": "app.get('/account', function (req, res) {\n  if (!req.isAuthenticated()) return res.redirect('/login');\n  res.render('account', { user: req.user });\n});",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/",
+      "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/http/request.js#L73-L92",
       "sources": [
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/http/request.js#L73-L92",
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/strategies/session.js#L106-L127",
         "https://www.passportjs.org/concepts/authentication/middleware/"
       ]
     },
@@ -588,8 +588,8 @@
       "appliesTo": "passport.authenticate(strategy, options?, callback?)",
       "severity": "must",
       "when": "Deciding how an authenticated route responds to success and failure",
-      "guidance": "Without a callback, passport.authenticate() answers failures itself: it responds 401 Unauthorized, or redirects to failureRedirect when provided (optionally with failureMessage/failureFlash), and on success it logs the user in, sets req.user, and calls next(). With a callback you take over: the callback receives (err, user, info, status) and becomes responsible for calling req.logIn() and sending the response. Pick one style per route; mixing failureRedirect with a callback that also responds causes double sends.",
-      "avoid": "passport.authenticate('local', { failureRedirect: '/login' }, customCallback) where the callback also redirects",
+      "guidance": "Without a callback, passport.authenticate() answers failures itself: it responds 401 Unauthorized, or redirects to failureRedirect when provided (optionally with failureMessage/failureFlash), and on success it logs the user in, sets req.user, and calls next(). With a callback you take over: the callback receives (err, user, info, status) and becomes responsible for calling req.logIn() and sending the response. Passport then ignores successRedirect, failureRedirect, failureMessage and failWithError and does not call next(), so every path of the callback must answer. With a list of strategies info and status are lists too. Pick one style per route.",
+      "avoid": "passport.authenticate('local', { failureRedirect: '/login' }, customCallback) in the belief that the redirect still happens",
       "prefer": "Default options with failureRedirect for HTML forms; a custom callback for JSON APIs with specific status codes",
       "checklist": [
         "Each route uses either option-driven handling or a custom callback, not both",
@@ -597,12 +597,12 @@
         "info/challenge data is mapped to the API response deliberately",
         "status from the strategy is honoured for challenge responses"
       ],
-      "example": "app.post('/api/login', function (req, res, next) {\n  passport.authenticate('local', function (err, user, info) {\n    if (err) return next(err);\n    if (!user) return res.status(401).json({ error: info?.message ?? 'invalid credentials' });\n    req.logIn(user, function (err) {\n      if (err) return next(err);\n      res.json({ user });\n    });\n  })(req, res, next);\n});",
+      "example": "app.post('/api/login', function (req, res, next) {\n  passport.authenticate('local', function (err: unknown, user: Express.User | false, info?: { message?: string }) {\n    if (err) return next(err);\n    if (!user) return res.status(401).json({ error: info?.message ?? 'invalid credentials' });\n    req.logIn(user, function (err) {\n      if (err) return next(err);\n      res.json({ id: user.id });\n    });\n  })(req, res, next);\n});",
       "exampleLang": "ts",
       "source": "https://www.passportjs.org/concepts/authentication/middleware/",
       "sources": [
         "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L70-L178",
-        "https://www.passportjs.org/concepts/authentication/"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L215-L219"
       ]
     },
     {
@@ -610,23 +610,23 @@
       "topic": "middleware-and-errors",
       "title": "Forward authenticate errors to Express instead of swallowing them",
       "appliesTo": "Error handling around authenticate() and verify callbacks",
-      "severity": "must",
-      "when": "verify callbacks return errors or a strategy raises AuthenticationError",
-      "guidance": "Errors produced inside a verify callback (cb(err)) or by a strategy's error() action flow to next(err) from the authenticate middleware, so an Express error handler must translate them into responses. Strategy-raised authentication errors carry a status (default 401) and are instances of the internal AuthenticationError; when you use a custom callback, err is handed to you directly and you must not call next(err) twice. Configure a terminal error handler that renders a generic message and logs the cause.",
+      "severity": "should",
+      "when": "verify callbacks return errors or authenticate() is used with failWithError: true",
+      "guidance": "Errors produced inside a verify callback (cb(err)) or by a strategy's error() action flow to next(err) from the authenticate middleware, so an Express error handler must translate them into responses. A failed authentication is not an error: Passport answers 401 (or the status of the strategy) itself. Only with failWithError: true it calls next() with an AuthenticationError that has this status. When you use a custom callback, err is handed to you directly: pass it to next(err) once instead of treating it as wrong credentials. Configure a terminal error handler that renders a generic message and logs the cause.",
       "avoid": "Treating next(err) as an unauthenticated request, or throwing inside the Express error handler",
       "prefer": "app.use(function (err, req, res, next) { log(err); res.status(err.status || 500).end(); })",
       "checklist": [
         "Express has a four-argument error handler after the auth routes",
         "verify infrastructure errors propagate with cb(err)",
-        "AuthenticationError status is preserved in the response",
+        "With failWithError: true the status of the AuthenticationError is used in the response",
         "Error responses never include stack traces or secrets"
       ],
-      "example": "app.use(function (err, req, res, next) {\n  if (err && err.name === 'AuthenticationError') return res.status(err.status).end();\n  console.error(err);\n  res.status(500).json({ error: 'internal_error' });\n});",
+      "example": "import type { NextFunction, Request, Response } from 'express';\n\napp.use(function (err: any, req: Request, res: Response, next: NextFunction) {\n  if (err && err.name === 'AuthenticationError') return res.status(err.status).end();\n  console.error(err);\n  res.status(500).json({ error: 'internal_error' });\n});",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/middleware/",
+      "source": "https://www.passportjs.org/concepts/authentication/strategies/",
       "sources": [
         "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/errors/authenticationerror.js#L7-L13",
-        "https://www.passportjs.org/concepts/authentication/strategies/"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L170-L177"
       ]
     },
     {
@@ -636,20 +636,19 @@
       "appliesTo": "Strategy name mismatches",
       "severity": "should",
       "when": "Refactoring strategy registration names or mounting authenticate middleware",
-      "guidance": "passport.authenticate('name') does not look the strategy up when the middleware is created; it resolves the registered strategy for each request and passes next(new Error('Unknown authentication strategy \"name\"')) when no registration matches. A typo, a missing strategy module import or a registration that only runs under a feature flag therefore surfaces as a 500 on the first request to that route. Keep strategy names in one shared constant module and assert at boot that every name referenced by a route is registered.",
+      "guidance": "passport.authenticate('name') does not look the strategy up when the middleware is created; it resolves the registered strategy for each request and passes next(new Error('Unknown authentication strategy \"name\"')) when no registration matches. A typo, a missing strategy module import or a registration that only runs under a feature flag therefore surfaces as a 500 on the first request to that route. Keep strategy names in one shared constant module. Passport has no public method that lists the registered names, so request every login route once in a smoke test.",
       "avoid": "Duplicated string literals for strategy names across routes and registration",
       "prefer": "export const STRATEGIES = { local: 'local', google: 'google' } as const used by both use() and authenticate()",
       "checklist": [
         "Strategy names are defined once and imported by routes",
-        "Boot-time assertion verifies each mounted strategy name is registered",
-        "Unknown strategy errors are covered by a smoke test",
+        "The module that registers strategies is imported by every entry point",
+        "A smoke test requests every login route and fails on Unknown authentication strategy",
         "Registration happens before route mounting in every entry point"
       ],
-      "example": "export const STRATEGIES = { local: 'local', google: 'google' } as const;\npassport.use(STRATEGIES.google, new GoogleStrategy(options, verify));\napp.get('/login/google', passport.authenticate(STRATEGIES.google, { state: true }));",
+      "example": "export const STRATEGIES = { local: 'local', google: 'google' } as const;\npassport.use(STRATEGIES.google, new GoogleStrategy({ ...options, state: true }, verify));\napp.get('/login/google', passport.authenticate(STRATEGIES.google));",
       "exampleLang": "ts",
-      "source": "https://www.passportjs.org/concepts/authentication/middleware/",
+      "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L181-L193",
       "sources": [
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/middleware/authenticate.js#L181-L193",
         "https://www.passportjs.org/concepts/authentication/strategies/"
       ]
     },
@@ -669,12 +668,12 @@
         "req.account and req.authInfo are persisted against the signed-in user",
         "Linking requires an authenticated session first"
       ],
-      "example": "app.get('/connect/google', passport.authorize('google', { scope: ['profile'] }));\napp.get('/connect/google/callback', passport.authorize('google', { failureRedirect: '/login' }), function (req, res) {\n  Account.create({ userId: req.user.id, provider: 'google', providerUserId: req.account.id });\n  res.redirect('/settings');\n});",
+      "example": "app.get('/connect/google', requireLogin, passport.authorize('google', { scope: ['profile'] }));\napp.get('/connect/google/callback', requireLogin, passport.authorize('google', { failureRedirect: '/login' }), function (req, res, next) {\n  Account.create({ userId: req.user!.id, provider: 'google', providerUserId: req.account.id })\n    .then(() => res.redirect('/settings'), next);\n});",
       "exampleLang": "ts",
       "source": "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/lib/authenticator.js#L203-L209",
       "sources": [
-        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/CHANGELOG.md#L7-L11",
-        "https://www.passportjs.org/concepts/authentication/google/"
+        "https://github.com/jaredhanson/passport/blob/33b92f96616642864844753a481df7c5b823e047/CHANGELOG.md#L9-L13",
+        "https://www.passportjs.org/concepts/delegated-authorization/"
       ]
     },
     {

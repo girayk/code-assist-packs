@@ -37,7 +37,7 @@
             "id": "NEST-WS-004",
             "advisory": true,
             "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L32",
-            "requirement": "WebSocketGateway reads the port from its first argument only. A port property inside the options object is stored as an option but never used, so the gateway listens on the default port.",
+            "requirement": "@WebSocketGateway() reads the port only from its first argument. A port inside the options is ignored, and the gateway shares the port of the HTTP server.",
             "fix": "Pass the port as the first argument, for example @WebSocketGateway(3000, { path: '/socket' })."
           }
         }
@@ -87,7 +87,7 @@
           "rule": {
             "id": "NEST-WS-005",
             "advisory": true,
-            "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L38",
+            "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L38",
             "requirement": "WebSocketGateway reads the port from its first argument only. In the two-argument call @WebSocketGateway(port, options) the options object is stored as-is, so a port property inside it is never used and the gateway keeps listening on the first-argument port.",
             "fix": "Pass the port as the first argument and drop the port property from the options object."
           }
@@ -113,8 +113,8 @@
         "rule": {
           "id": "NEST-WS-006",
           "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17",
-          "requirement": "SubscribeMessage stores its argument verbatim as the message metadata of the handler and never validates it. An empty string or a non-string literal becomes the handler's event key, so no well-formed client event name selects the handler.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17",
+          "requirement": "@SubscribeMessage() does not check its argument. An empty text, a number or an object becomes the event key, so only a client that sends exactly the same value reaches the handler. With WsAdapter an object never matches.",
           "fix": "Pass a non-empty string event name, for example @SubscribeMessage('events')."
         }
       }
@@ -145,8 +145,8 @@
         "rule": {
           "id": "NEST-WS-002",
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/web-sockets-controller.ts#L116-L126",
-          "requirement": "The effective socket port must be an integer. Omitted and options-only calls select the default.",
-          "fix": "Pass an integer port or supply the gateway options alone.",
+          "requirement": "Nest throws InvalidSocketPortException at startup when the first argument of @WebSocketGateway() is not an integer. null, no argument and options alone are fine.",
+          "fix": "Pass an integer such as 3001, or Number(process.env.WS_PORT) when the variable is always set.",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/test/web-sockets-controller.spec.ts#L98-L152"
         }
       }
@@ -182,14 +182,14 @@
       "checklist": [
         "Each @WebSocketGateway() class appears in exactly one module's `providers` array.",
         "Business logic lives in injected services, not in handler bodies.",
-        "A gateway is never listed in `imports`, `controllers` or `exports`."
+        "A gateway is never listed in `imports` or `controllers`; `exports` is fine when another module injects it."
       ],
       "example": "@WebSocketGateway(3001, { cors: { origin: process.env.WEB_ORIGIN } })\nexport class EventsGateway {\n  constructor(private readonly events: EventsService) {}\n\n  @SubscribeMessage('events')\n  onEvent(@MessageBody() data: unknown) {\n    return this.events.handle(data);\n  }\n}\n\n@Module({ providers: [EventsGateway, EventsService] })\nexport class EventsModule {}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/gateways.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L97-L107",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L109-L129"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L97-L107",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L109-L129"
       ]
     },
     {
@@ -199,7 +199,7 @@
       "title": "Choose the port once: decorator argument, never an options property",
       "severity": "must",
       "when": "Writing @WebSocketGateway(...) for a gateway that shares the HTTP server or listens on its own port.",
-      "guidance": "The decorator separates the two forms by the type of the first argument: an object becomes the options and the port stays 0 (share the HTTP server); anything else becomes the port and the optional second argument becomes the options. A `port` property inside the options object is stored but never read, so the gateway silently listens on the default. The resolved port is then validated with `Number.isInteger` when the gateway is connected and a non-integer — for example `Number(process.env.PORT)` while the variable is unset — throws `InvalidSocketPortException` and the application fails to start. Prefer omitting the port so the gateway shares the HTTP server, and pass a literal integer only when the socket must listen on its own port.",
+      "guidance": "The decorator separates the two forms by the type of the first argument: an object becomes the options and the port stays 0 (share the HTTP server); anything else becomes the port and the optional second argument becomes the options. A `port` property inside the options object is never used as the port: with socket.io the gateway silently shares the HTTP server, with WsAdapter the application does not start (`One and only one of the \"port\", \"server\", or \"noServer\" options must be specified`). The resolved port is then validated with `Number.isInteger` when the gateway is connected and a non-integer — for example `Number(process.env.PORT)` while the variable is unset — throws `InvalidSocketPortException` and the application fails to start. Prefer omitting the port so the gateway shares the HTTP server, and pass a literal integer only when the socket must listen on its own port.",
       "avoid": "`@WebSocketGateway({ port: 3001 })` or `@WebSocketGateway(Number(process.env.PORT) || '3001')`.",
       "prefer": "`@WebSocketGateway()` to share the HTTP server, or `@WebSocketGateway(3001, { path: '/ws' })` for a dedicated port.",
       "checklist": [
@@ -210,9 +210,9 @@
       ],
       "example": "// share the HTTP server (port 0)\n@WebSocketGateway({ path: '/socket', cors: { origin: process.env.WEB_ORIGIN } })\nexport class ChatGateway {}\n\n// dedicated port, options second\n@WebSocketGateway(3001, { path: '/socket' })\nexport class AdminGateway {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/socket-gateway.decorator.ts#L22-L40",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/decorators/socket-gateway.decorator.ts#L22-L40",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L116-L126",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L116-L126",
         "https://docs.nestjs.com/websockets/gateways.md"
       ]
     },
@@ -223,20 +223,20 @@
       "title": "Give gateways that share a server the same connection-check options",
       "severity": "must",
       "when": "Two or more gateways declare the same port and path (including the default port 0 and default path) and one of them sets verifyClient or allowRequest.",
-      "guidance": "Gateways are matched to a server by port and normalized path; the first gateway declared for that pair creates the server with its own options and every later gateway joins it. `verifyClient` and `allowRequest` decide whether a client may connect at all, so a later gateway with a different value would silently serve clients it meant to refuse: Nest logs the mismatch and throws, and the application does not start. Every other option a later gateway sets differently is not applied at all and only produces a warning that names the dropped keys. Decide the connection checks once, on the gateway declared first, or give the gateway its own port or path.",
+      "guidance": "Gateways are matched to a server by port and normalized path; the first gateway declared for that pair creates the server with its own options and every later gateway joins it. `verifyClient` (WsAdapter only) and `allowRequest` (socket.io only) decide whether a client may connect at all, so a later gateway with a different value would silently serve clients it meant to refuse: Nest logs the mismatch and throws, and the application does not start. Every other option a later gateway sets differently is not applied at all and only produces a warning that names the dropped keys. Functions are compared by reference, so two inline copies of one check do not match. Decide the connection checks once, on the gateway declared first, or give the gateway its own port or path.",
       "avoid": "Setting `verifyClient` or `allowRequest` on a gateway that shares its port and path with an earlier gateway that sets a different value.",
       "prefer": "One gateway per port+path carries the connection check, or set the same `verifyClient`/`allowRequest` on the first-declared gateway of that server.",
       "checklist": [
-        "Gateways sharing a port and path declare identical `verifyClient` and `allowRequest`.",
+        "Gateways sharing a port and path pass the same `verifyClient` or `allowRequest` function, or only the first one sets it.",
         "Shared-server options (`cors`, `transports`, `pingInterval`, …) are set on the gateway declared first.",
         "Each gateway's options are reviewed against the other gateways on the same port and path."
       ],
-      "example": "// one server, one connection check\n@WebSocketGateway({ path: '/live', verifyClient: (info, cb) => cb(true) })\nexport class LiveGateway {}\n\n// same port+path: do not contradict the check above\n@WebSocketGateway({ path: '/live' })\nexport class LiveAdminGateway {}",
+      "example": "// WsAdapter: one server, one connection check\nconst checkOrigin = (info: { origin: string }, cb: (ok: boolean) => void) =>\n  cb(info.origin === 'https://app.example.com');\n\n@WebSocketGateway({ path: '/live', verifyClient: checkOrigin })\nexport class LiveGateway {}\n\n// same port+path: pass the same function or leave it out\n@WebSocketGateway({ path: '/live', verifyClient: checkOrigin })\nexport class LiveAdminGateway {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L121-L159",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L121-L159",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L37-L59",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/test/socket-server-provider.spec.ts#L199-L228"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L37-L59",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/test/socket-server-provider.spec.ts#L199-L228"
       ]
     },
     {
@@ -246,7 +246,7 @@
       "title": "Treat handleConnection and afterInit as notifications, not gates",
       "severity": "must",
       "when": "Authenticating a client in handleConnection, initializing gateway state in afterInit, or using a request-scoped/transient gateway.",
-      "guidance": "Nest does not await an async `handleConnection()`, so messages that arrive while it is still running are already handled: it cannot refuse a client. Bind guards to the message handlers to vet each message, and reject a connection before any message is handled with a connection-level check — socket.io's `server.use()` inside `afterInit()`, or `verifyClient` in the gateway options for the ws adapter. `afterInit()` is not awaited either: register connection checks synchronously in it and do asynchronous setup in `onModuleInit()`/`onApplicationBootstrap()`, which Nest awaits before it accepts clients (clients that connect before the hooks finish are dropped). For a request-scoped or transient gateway `afterInit()` runs before any instance exists, so it may only use its `server` argument.",
+      "guidance": "Nest does not await an async `handleConnection()`, so messages that arrive while it is still running are already handled: it cannot refuse a client. Bind guards to the message handlers to vet each message, and reject a connection before any message is handled with a connection-level check — socket.io's `server.use()` inside `afterInit()`, or `verifyClient` in the gateway options for the ws adapter. `server.use()` covers only the namespace of its gateway. `afterInit()` is not awaited either: register connection checks synchronously in it and do asynchronous setup in `onModuleInit()`/`onApplicationBootstrap()`, which Nest awaits before it accepts clients (clients that connect before the hooks finish are dropped). For a request-scoped or transient gateway `afterInit()` runs before any instance exists, so it may only use its `server` argument.",
       "avoid": "Deciding in `handleConnection()` whether a client may stay, or awaiting database work inside `afterInit()` before registering the connection check.",
       "prefer": "Guards on @SubscribeMessage handlers plus a synchronous `server.use()` check registered in `afterInit()`; async warm-up in `onModuleInit()`.",
       "checklist": [
@@ -259,8 +259,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/gateways.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L131-L146",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L270-L287"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L131-L146",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L270-L287"
       ]
     },
     {
@@ -270,19 +270,19 @@
       "title": "Reach the native server through @WebSocketServer() after initialization",
       "severity": "should",
       "when": "Broadcasting to all clients, joining rooms or using adapter-specific server APIs from a gateway.",
-      "guidance": "`@WebSocketServer()` marks a property and seeds it with `null`; Nest assigns the native server of the gateway once the server exists, before the connection hooks run. Read the property from `afterInit(server)`, `handleConnection()` or a message handler — never from the constructor or a field initializer, where it is still `null`. The value is the adapter's own object (a socket.io `Server`, a `ws` `WebSocketServer`, or the namespace), so keep it typed as `Server`/`WebSocketServer` rather than `any`, and prefer the `server` argument of `afterInit` when one is available so the code also works for request-scoped gateways.",
-      "avoid": "Reading a `@WebSocketServer()` property in the constructor, in a field initializer, or inside `onModuleInit()` before the server is created.",
+      "guidance": "`@WebSocketServer()` marks a property and seeds it with `null`; Nest assigns the native server of the gateway once the server exists, before the connection hooks run. Read the property from `afterInit(server)`, `onModuleInit()`, `handleConnection()` or a message handler — never from the constructor or a field initializer, where it is still `null`. The value is the adapter's own object (a socket.io `Server`, a `ws` `WebSocketServer`, or the namespace), so keep it typed as `Server`/`WebSocketServer` rather than `any`, and prefer the `server` argument of `afterInit` when one is available so the code also works for request-scoped gateways.",
+      "avoid": "Reading a `@WebSocketServer()` property in the constructor or in a field initializer.",
       "prefer": "Assign in `afterInit(server)` / read inside handlers, with an explicit `Server` type.",
       "checklist": [
         "The property is declared with `@WebSocketServer()` and a concrete server type.",
-        "No initialization-time read of the property outside `afterInit` and handlers.",
+        "No read of the property in the constructor or a field initializer.",
         "Broadcasts go through the server (or a small injected broadcaster), not through module-level globals."
       ],
-      "example": "@WebSocketGateway({ path: '/live' })\nexport class LiveGateway implements OnGatewayInit {\n  @WebSocketServer() server!: Server;\n\n  afterInit(server: Server) {\n    this.broadcaster.attach(server);\n  }\n\n  @SubscribeMessage('room:join')\n  async join(@ConnectedSocket() client: Socket, @MessageBody('room') room: string) {\n    await client.join(room);\n    this.server.to(room).emit('room:joined', { room });\n  }\n}",
+      "example": "@WebSocketGateway({ path: '/live' })\nexport class LiveGateway implements OnGatewayInit {\n  @WebSocketServer() server!: Server;\n\n  afterInit(server: Server) {\n    this.broadcaster.attach(server);\n  }\n\n  // called by a service, not by a client\n  publish(news: unknown) {\n    this.server.emit('news', news);\n  }\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/gateway-server.decorator.ts#L8-L12",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/decorators/gateway-server.decorator.ts#L8-L12",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L801-L810",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L801-L810",
         "https://docs.nestjs.com/websockets/gateways.md"
       ]
     },
@@ -293,7 +293,7 @@
       "title": "Keep gateways singleton-scoped; scope them only for per-connection state",
       "severity": "info",
       "when": "A gateway stores per-client state in instance fields, or a gateway injects a request-scoped provider.",
-      "guidance": "A singleton gateway (the default) shares one instance across every connected client, so a field set for one client is visible to all of them. Store per-client state on the client (`client.data`, a room name, a map keyed by client id) instead. When the gateway itself must hold per-connection state, declare it request-scoped (`@Injectable({ scope: Scope.REQUEST })`): Nest then resolves a fresh gateway instance per connection and runs its hooks per connection, at the cost of per-connection instantiation, a dynamic `handleConnection`/`handleDisconnect` resolution, and the `afterInit` restriction described in the previous practice. A gateway that injects any request-scoped provider becomes request-scoped itself.",
+      "guidance": "A singleton gateway (the default) shares one instance across every connected client, so a field set for one client is visible to all of them. Store per-client state on the client (`client.data`, a room name, a map keyed by client id) instead. When the gateway itself must hold per-connection state, declare it request-scoped (`@Injectable({ scope: Scope.REQUEST })`): Nest then resolves a fresh gateway instance per connection and runs its hooks per connection, at the cost of per-connection instantiation, a dynamic `handleConnection`/`handleDisconnect` resolution, and an `afterInit` that can only use its `server` argument. A gateway that injects any request-scoped provider becomes request-scoped itself.",
       "avoid": "Storing the current client, its user or its subscriptions in a singleton gateway field.",
       "prefer": "`client.data` or a `Map<clientId, State>` on the singleton; request scope only when the instance itself is the state.",
       "checklist": [
@@ -301,11 +301,11 @@
         "Per-client state is keyed by the client or kept on `client.data`.",
         "A request-scoped gateway's `afterInit` uses only its `server` argument."
       ],
-      "example": "@Injectable({ scope: Scope.REQUEST })\n@WebSocketGateway({ path: '/live' })\nexport class SessionGateway {\n  private readonly rooms = new Set<string>(); // one instance per connection\n\n  @SubscribeMessage('room:join')\n  join(@ConnectedSocket() client: Socket, @MessageBody('room') room: string) {\n    this.rooms.add(room);\n    return client.join(room);\n  }\n}",
+      "example": "@Injectable({ scope: Scope.REQUEST })\n@WebSocketGateway({ path: '/live' })\nexport class SessionGateway {\n  private received = 0; // one instance per connection\n\n  @SubscribeMessage('count')\n  count() {\n    return { event: 'count', data: ++this.received };\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/gateways.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L507-L560"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L507-L560"
       ]
     },
     {
@@ -313,9 +313,9 @@
       "id": "NEST-WS-BP-007",
       "topic": "gateways-and-adapters",
       "title": "Register the WebSocket adapter explicitly instead of relying on the implicit socket.io default",
-      "severity": "must",
+      "severity": "should",
       "when": "The application must run on the ws library, on a customized socket.io adapter, or in a standalone context without an HTTP server.",
-      "guidance": "When no adapter is registered, Nest loads `IoAdapter` from `@nestjs/platform-socket.io` on first use and wraps the HTTP server; that package is an optional peer dependency and its absence fails at bootstrap. Call `app.useWebSocketAdapter(...)` (typically `new WsAdapter(app)` from `@nestjs/platform-ws`, or an `IoAdapter` subclass configured with limits) before `app.listen()`. The adapter instance carries `forceCloseConnections` from the application options and is the single object through which every server is created, bound and closed, so registering it once is what makes custom transports, limits and shutdown behaviour consistent across gateways.",
+      "guidance": "When no adapter is registered, Nest loads `IoAdapter` from `@nestjs/platform-socket.io` on first use and wraps the HTTP server; that package is an optional peer dependency and without it the process exits at bootstrap. Call `app.useWebSocketAdapter(...)` (typically `new WsAdapter(app)` from `@nestjs/platform-ws`, or an `IoAdapter` subclass configured with limits) before `app.listen()`. The adapter instance carries `forceCloseConnections` from the application options and is the single object through which every server is created, bound and closed, so registering it once is what makes custom transports, limits and shutdown behaviour consistent across gateways.",
       "avoid": "Leaving the adapter implicit and letting the transport depend on which optional package happens to be installed.",
       "prefer": "`app.useWebSocketAdapter(new WsAdapter(app, { maxPayload: 1 << 20 }))` or a configured `IoAdapter` registered at bootstrap.",
       "checklist": [
@@ -323,11 +323,11 @@
         "The transport choice (socket.io vs ws) is explicit in code, not inferred from installed packages.",
         "Adapter limits (`maxConcurrentMessages`, `maxPayload`, …) are set deliberately."
       ],
-      "example": "import { NestFactory } from '@nestjs/core';\nimport { WsAdapter } from '@nestjs/platform-ws';\nimport { AppModule } from './app.module';\n\nconst app = await NestFactory.create(AppModule);\napp.useWebSocketAdapter(new WsAdapter(app, { maxPayload: 1 << 20 }));\nawait app.listen(3000);",
+      "example": "import { NestFactory } from '@nestjs/core';\nimport { WsAdapter } from '@nestjs/platform-ws';\nimport { AppModule } from './app.module.js';\n\nconst app = await NestFactory.create(AppModule);\napp.useWebSocketAdapter(new WsAdapter(app, { maxPayload: 1 << 20 }));\nawait app.listen(3000);",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/adapter.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L168-L185"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L168-L185"
       ]
     },
     {
@@ -335,20 +335,20 @@
       "id": "NEST-WS-BP-008",
       "topic": "gateways-and-adapters",
       "title": "Extend AbstractWsAdapter and implement create and bindMessageHandlers",
-      "severity": "must",
+      "severity": "should",
       "when": "Writing a custom adapter for another transport, or wrapping a third-party WebSocket server library.",
-      "guidance": "A custom adapter extends `AbstractWsAdapter` and implements `create(port, options)` and `bindMessageHandlers(client, handlers, transform)`; `bindClientConnect`, `bindClientDisconnect`, `closeClient`, `close` and `dispose` already have working defaults. `bindMessageHandlers` receives the gateway's handlers and a `transform(data)` function that runs the handler through guards, interceptors, pipes and exception filters and returns an Observable, so the adapter must subscribe to it rather than call the handler directly; otherwise Nest's enhancers and error filtering are bypassed. Implement `createWithoutListener(options)` when gateways without a port should still broadcast from a standalone application (a microservice), and override `close(server)` to release the listener in the adapter's own way — Nest awaits it during shutdown, then calls `dispose()`.",
-      "avoid": "Calling `handler.callback(...)` directly in an adapter, or overriding `create` without honouring `options`.",
+      "guidance": "A custom adapter extends `AbstractWsAdapter` and implements `create(port, options)` and `bindMessageHandlers(client, handlers, transform)`; `bindClientConnect`, `bindClientDisconnect`, `closeClient`, `close` and `dispose` already have working defaults (override `bindClientDisconnect` when the clients emit `close` instead of `disconnect`). `handler.callback(data)` runs the handler with its guards, interceptors, pipes and exception filters and returns a promise; `transform(promise)` turns it into an Observable of the replies, also when the handler returned an Observable, so the adapter must subscribe to it. Port 0 means the HTTP server of the application (`this.httpServer`). Parse client data inside try/catch: an error in an async listener ends the process. Implement `createWithoutListener(options)` when gateways without a port should still broadcast from a standalone application (a microservice), and override `close(server)` to release the listener in the adapter's own way — Nest awaits it during shutdown, then calls `dispose()`.",
+      "avoid": "Sending the result of `handler.callback(...)` without `transform(...)`, parsing client data without try/catch, or overriding `create` without honouring `options`.",
       "prefer": "A subclass of AbstractWsAdapter that pipes every message through `transform(...)` and implements `close(server)`.",
       "checklist": [
         "`create` and `bindMessageHandlers` are implemented and typed.",
-        "Every message goes through the `transform` callback's Observable.",
+        "Every message goes through the `transform` callback's Observable, and malformed client data is dropped.",
         "`close(server)` releases the transport; `dispose()` releases adapter-wide resources.",
         "`createWithoutListener` is implemented if the app runs without an HTTP server."
       ],
-      "example": "export class CustomWsAdapter extends AbstractWsAdapter {\n  create(port: number, options: Record<string, unknown> = {}) {\n    return new MyServer({ port, ...options });\n  }\n\n  bindMessageHandlers(client: any, handlers: WsMessageHandler[], transform: (data: any) => Observable<any>) {\n    client.on('message', async (raw: string) => {\n      const { event, data } = JSON.parse(raw);\n      const handler = handlers.find((h) => (h as any).message === event);\n      if (!handler) return;\n      transform(handler.callback(data)).subscribe((reply) => client.send(JSON.stringify(reply)));\n    });\n  }\n}",
+      "example": "export class CustomWsAdapter extends AbstractWsAdapter {\n  private readonly logger = new Logger(CustomWsAdapter.name);\n\n  create(port: number, options: Record<string, unknown> = {}) {\n    const target = port === 0 ? { server: this.httpServer } : { port };\n    return new MyServer({ ...target, ...options });\n  }\n\n  bindMessageHandlers(client: any, handlers: WsMessageHandler[], transform: (data: any) => Observable<any>) {\n    client.on('message', (raw: Buffer) => {\n      let message: { event?: string; data?: unknown } | null;\n      try {\n        message = JSON.parse(raw.toString());\n      } catch {\n        return; // malformed client data\n      }\n      const handler = handlers.find((h) => h.message === message?.event);\n      if (!handler) return;\n      transform(handler.callback(message?.data))\n        .pipe(filter((reply) => reply != null))\n        .subscribe({\n          next: (reply) => client.send(JSON.stringify(reply)),\n          error: (err) => this.logger.error(err),\n        });\n    });\n  }\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/adapters/ws-adapter.ts#L40-L93",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/adapters/ws-adapter.ts#L40-L93",
       "sources": [
         "https://docs.nestjs.com/websockets/adapter.md"
       ]
@@ -358,7 +358,7 @@
       "id": "NEST-WS-BP-009",
       "topic": "gateways-and-adapters",
       "title": "Do not use namespaces with the ws adapter; mount separate paths instead",
-      "severity": "should",
+      "severity": "must",
       "when": "The application registers WsAdapter (the ws library) and a gateway declares `namespace` in its options.",
       "guidance": "Socket.IO namespaces are a socket.io-only concept: the ws library has no channels, and `WsAdapter` throws when a gateway sets `namespace`. With the ws adapter, model a logical channel as its own path — `@WebSocketGateway({ path: '/chat' })`, `@WebSocketGateway({ path: '/admin' })` — which creates one server per path and is what the adapter can bind. With socket.io, keep using `namespace` (or rooms for finer-grained groups): a namespace is validated with a leading slash and gateways on the same `port`+`path`+`namespace` share one host and one connection/disconnection stream, while a `RegExp` namespace is served from its first matching parent, so a second one would never receive a connection.",
       "avoid": "`@WebSocketGateway({ namespace: 'chat' })` on an application that uses WsAdapter.",
@@ -372,8 +372,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/adapter.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L161-L201",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L225-L230"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L161-L201",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L225-L230"
       ]
     },
     {
@@ -393,9 +393,9 @@
       ],
       "example": "// gateway\n@WebSocketGateway({ path: '/socket' })\nexport class EventsGateway {}\n\n// client\nconst socket = io('http://localhost:3000', { path: '/socket' });",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L215-L223",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L215-L223",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L61-L102"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L61-L102"
       ]
     },
     {
@@ -405,43 +405,44 @@
       "title": "Configure CORS and transport options in the gateway options",
       "severity": "should",
       "when": "A browser client on another origin connects, or the deployment must restrict transports or ping/timeout budgets.",
-      "guidance": "The options object of `@WebSocketGateway()` is handed to the adapter when the server is created (minus `namespace`, `server` and the normalized `path`), so `cors`, `transports`, `allowUpgrades`, `pingInterval`, `pingTimeout`, `maxHttpBufferSize` and `cookie` belong there — and, because the first gateway on a port+path owns the server, they must be declared on that gateway. `cors` must list the exact origins when credentials are used, because a wildcard origin cannot carry cookies. Options differ per adapter: `transports` and `cookie` are socket.io concepts, while the ws adapter reads `verifyClient` and `maxPayload`. Decide values from configuration and pass immutable objects, never a mutated shared literal.",
+      "guidance": "The options object of `@WebSocketGateway()` is handed to the adapter when the server is created (without `namespace` and `server`, and with the normalized `path`), so `cors`, `transports`, `allowUpgrades`, `pingInterval`, `pingTimeout`, `maxHttpBufferSize` and `cookie` belong there — and, because the first gateway on a port+path owns the server, they must be declared on that gateway. `cors` must list the exact origins when credentials are used, because a wildcard origin cannot carry cookies. CORS only covers HTTP polling: a browser page on any origin can open a WebSocket with the user's cookies, so check the `Origin` header in `allowRequest` (socket.io) or `verifyClient` (WsAdapter). Options differ per adapter: `transports` and `cookie` are socket.io concepts, while the ws adapter reads `verifyClient` and `maxPayload`. Decide values from configuration and pass immutable objects, never a mutated shared literal.",
       "avoid": "Patching the underlying server's CORS or ping settings after `listen()`, or relying on defaults for a cross-origin deployment.",
       "prefer": "Declare `cors`/`transports`/timeouts in the options of the first gateway on the server, fed from validated configuration.",
       "checklist": [
-        "`cors.origin` lists explicit origins when `credentials: true`.",
+        "`cors.origin` lists explicit origins when `credentials: true`, and the handshake checks the `Origin` header.",
         "Server-wide options are declared on the first-declared gateway for that port+path.",
         "Adapter-specific options match the registered adapter (socket.io vs ws).",
         "Ping/timeout and buffer values come from configuration, not hardcoded constants scattered in gateways."
       ],
-      "example": "@WebSocketGateway({\n  path: '/socket',\n  cors: { origin: [process.env.WEB_ORIGIN!], credentials: true },\n  transports: ['websocket'],\n  pingInterval: 25_000,\n  pingTimeout: 20_000,\n})\nexport class EventsGateway {}",
+      "example": "@WebSocketGateway({\n  path: '/socket',\n  cors: { origin: ['https://app.example.com'], credentials: true },\n  // CORS does not cover WebSocket connections\n  allowRequest: (req, cb) => cb(null, req.headers.origin === 'https://app.example.com'),\n  pingInterval: 25_000,\n  pingTimeout: 20_000,\n})\nexport class EventsGateway {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/interfaces/gateway-metadata.interface.ts#L96-L124",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/interfaces/gateway-metadata.interface.ts#L96-L124",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L61-L102",
-        "https://docs.nestjs.com/websockets/adapter.md"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L61-L102",
+        "https://docs.nestjs.com/websockets/adapter.md",
+        "https://socket.io/docs/v4/handling-cors/"
       ]
     },
     {
       "appliesTo": "NestJS 12 (@nestjs/websockets 12.7.x)",
       "id": "NEST-WS-BP-012",
       "topic": "gateways-and-adapters",
-      "title": "Understand that allowRequest is socket.io-only and verifyClient is the connection check",
-      "severity": "info",
+      "title": "Use allowRequest with socket.io and verifyClient with WsAdapter",
+      "severity": "must",
       "when": "Choosing how to reject a client during the handshake, or sharing a server between gateways that use different adapters.",
-      "guidance": "`allowRequest(req, fn)` is an Engine.IO/socket.io handshake hook: `WsAdapter` never calls it, and it refuses a gateway that sets `allowRequest` without also setting `verifyClient`, its own check of a client. On socket.io, both hooks exist and both are compared when a gateway joins an existing server — a conflicting value on a later gateway stops the application from starting. Pick one mechanism per server: `verifyClient` when the same gateway options must work on either adapter, socket.io's `server.use()` middleware registered in `afterInit()` when the check needs the socket.io `Socket` (cookies, auth header, rooms), or a guard for per-message authorization.",
-      "avoid": "Setting `allowRequest` alone, expecting it to run under the ws adapter.",
-      "prefer": "`verifyClient` in the gateway options, or socket.io middleware in `afterInit()`.",
+      "guidance": "`allowRequest(req, fn)` is an Engine.IO/socket.io handshake hook: `WsAdapter` never calls it, and it refuses a gateway that sets `allowRequest` without also setting `verifyClient`, its own check of a client. The other way round there is no error: socket.io ignores `verifyClient`, so a gateway that relies on it admits every client. A conflicting value of either option on a later gateway of the same server stops the application from starting. Pick the mechanism of the registered adapter: `verifyClient` for WsAdapter, `allowRequest` for socket.io, socket.io's `server.use()` middleware registered in `afterInit()` when the check needs the socket.io `Socket` (auth payload, `socket.data`), or a guard for per-message authorization. An `Origin` check only stops browsers, it is not authentication.",
+      "avoid": "Setting `verifyClient` alone on a socket.io application, where it never runs, or `allowRequest` alone under the ws adapter.",
+      "prefer": "`verifyClient` with WsAdapter; `allowRequest` or `server.use()` in `afterInit()` with socket.io.",
       "checklist": [
         "The handshake check matches the adapter actually registered.",
-        "`allowRequest` is never used without `verifyClient`.",
+        "A test shows that a refused client cannot connect with the registered adapter.",
         "Shared servers set the check on the first-declared gateway."
       ],
-      "example": "@WebSocketGateway({\n  path: '/live',\n  verifyClient: (info: { origin: string }, cb: (ok: boolean) => void) => cb(info.origin === process.env.WEB_ORIGIN),\n})\nexport class LiveGateway {}",
+      "example": "// WsAdapter\n@WebSocketGateway({\n  path: '/live',\n  verifyClient: (info: { origin: string }, cb: (ok: boolean) => void) => cb(info.origin === 'https://app.example.com'),\n})\nexport class LiveGateway {}\n\n// socket.io\n@WebSocketGateway({\n  path: '/live',\n  allowRequest: (req, cb) => cb(null, req.headers.origin === 'https://app.example.com'),\n})\nexport class LiveIoGateway {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/interfaces/gateway-metadata.interface.ts#L58-L69",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/interfaces/gateway-metadata.interface.ts#L58-L69",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-server-provider.ts#L121-L147",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-server-provider.ts#L121-L147",
         "https://docs.nestjs.com/websockets/adapter.md"
       ]
     },
@@ -465,8 +466,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/guards.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/context/ws-context-creator.ts#L186-L205",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L321-L336"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/context/ws-context-creator.ts#L186-L205",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L321-L336"
       ]
     },
     {
@@ -474,7 +475,7 @@
       "id": "NEST-WS-BP-014",
       "topic": "guards-pipes-filters",
       "title": "Throw WsException so the client sees the message; anything else becomes 'Internal server error'",
-      "severity": "must",
+      "severity": "should",
       "when": "A guard, pipe, interceptor or handler rejects a message and the client needs to know why.",
       "guidance": "Only a `WsException` reaches the client with its own message. `new WsException('Invalid credentials.')` produces the payload `{ status: 'error', message, cause: { pattern, data } }`; an object passed to the constructor is emitted as-is. Any other exception — including `HttpException`, `BadRequestException` from a built-in validation pipe, or a `TypeError` — is reported with `status: 'error'` and the message `Internal server error`, so a rejected validation error looks identical to a crash. Pass `exceptionFactory: (errors) => new WsException(errors)` to `ValidationPipe` (or to `StandardSchemaValidationPipe`) and throw `WsException` from guards and handlers.",
       "avoid": "`throw new BadRequestException('email is required')` inside a gateway handler, or a default `ValidationPipe` that throws `BadRequestException`.",
@@ -488,8 +489,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/errors/ws-exception.ts#L3-L27",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/base-ws-exception-filter.ts#L107-L150"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/errors/ws-exception.ts#L3-L27",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/base-ws-exception-filter.ts#L107-L150"
       ]
     },
     {
@@ -497,9 +498,9 @@
       "id": "NEST-WS-BP-015",
       "topic": "guards-pipes-filters",
       "title": "Bind WebSocket exception filters with @UseFilters — global filters do not apply to gateways",
-      "severity": "must",
+      "severity": "should",
       "when": "A custom exception filter (logging, error mapping, redaction) must run for gateway handlers.",
-      "guidance": "Global exception filters registered with `app.useGlobalFilters()` or the `APP_FILTER` token do not apply to gateways. Bind a filter at the gateway or handler level with `@UseFilters(new MyWsFilter())`, or register it as a provider-scoped filter, and let the class implement `WsExceptionFilter` with `catch(exception, host)`. Filters run in order: a matching custom filter handles the exception, otherwise the built-in `BaseWsExceptionFilter` shapes the payload. Extend `BaseWsExceptionFilter` and call the inherited `catch()` to delegate the wire format, and note that `WsExceptionsHandler` awaits an asynchronous filter — the adapter counts the message as handled until the returned promise settles.",
+      "guidance": "Global exception filters registered with `app.useGlobalFilters()` or the `APP_FILTER` token do not apply to gateways. Bind a filter at the gateway or handler level with `@UseFilters(new MyWsFilter())`, or pass the class so that Nest creates it with its dependencies, and let the class implement `WsExceptionFilter` with `catch(exception, host)`. Filters run in order: a matching custom filter handles the exception, otherwise the built-in `BaseWsExceptionFilter` shapes the payload. Extend `BaseWsExceptionFilter` and call the inherited `catch()` to delegate the wire format, and note that `WsExceptionsHandler` awaits an asynchronous filter — the adapter counts the message as handled until the returned promise settles.",
       "avoid": "Relying on `app.useGlobalFilters()` to log or redact gateway errors.",
       "prefer": "`@UseFilters(WsLoggingFilter)` on the gateway class (or method), with the filter extending `BaseWsExceptionFilter`.",
       "checklist": [
@@ -507,12 +508,12 @@
         "The filter implements `catch(exception, host)` and maps to `WsException`/`BaseWsExceptionFilter`.",
         "Global HTTP filters are not assumed to run for sockets."
       ],
-      "example": "@Catch(WsException, Error)\nexport class WsLoggingFilter extends BaseWsExceptionFilter {\n  catch(exception: unknown, host: ArgumentsHost) {\n    const client = host.switchToWs().getClient<{ id: string }>();\n    this.logger.error(`message failed for ${client.id}`, exception as Error);\n    super.catch(exception, host);\n  }\n}\n\n@UseFilters(WsLoggingFilter)\n@WebSocketGateway({ path: '/live' })\nexport class LiveGateway {}",
+      "example": "@Catch(WsException, Error)\nexport class WsLoggingFilter extends BaseWsExceptionFilter {\n  private readonly log = new Logger(WsLoggingFilter.name);\n\n  catch(exception: unknown, host: ArgumentsHost) {\n    const client = host.switchToWs().getClient<{ id: string }>();\n    this.log.error(`message failed for ${client.id}`, exception as Error);\n    super.catch(exception, host);\n  }\n}\n\n@UseFilters(WsLoggingFilter)\n@WebSocketGateway({ path: '/live' })\nexport class LiveGateway {}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/exception-filters.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/ws-exceptions-handler.ts#L28-L66",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/ws-exceptions-handler.ts#L44-L49"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/ws-exceptions-handler.ts#L28-L66",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/ws-exceptions-handler.ts#L44-L49"
       ]
     },
     {
@@ -522,7 +523,7 @@
       "title": "Stop the default error payload from echoing the client's message",
       "severity": "should",
       "when": "Handlers mutate the incoming payload (adding user data, tokens, documents) or clients send large/nested objects.",
-      "guidance": "`BaseWsExceptionFilter` defaults to `includeCause: true`, so every error payload carries `cause: { pattern, data }` where `data` is the message object as it is when the error is handled — including anything a guard, interceptor, pipe or the handler wrote onto it. The default `causeFactory` drops the data only when it holds binary values (Buffer, ArrayBuffer, views, Blob). Register the filter with `{ includeCause: false }` (or a `causeFactory` that returns only `{ pattern }`) when the payload may hold personal data, and note that a cause that cannot be serialized is re-sent without the cause (`emitErrorPayload`). An error thrown by an Observable a handler returned has no cause at all, since the stream may outlive the message.",
+      "guidance": "`BaseWsExceptionFilter` defaults to `includeCause: true`, so every error payload carries `cause: { pattern, data }` where `data` is the message object as it is when the error is handled — including anything a guard, interceptor, pipe or the handler wrote onto it. The default `causeFactory` drops the data only when it holds binary values (Buffer, ArrayBuffer, views, Blob). Register the filter with `{ includeCause: false }` (or a `causeFactory` that returns only `{ pattern }`) when the payload may hold personal data, and note that a cause that cannot be serialized is re-sent without the cause (`emitErrorPayload`). An error thrown by an Observable a handler returned has a cause with only the pattern, since the stream may outlive the message.",
       "avoid": "Attaching the authenticated user, tokens or fetched entities to the payload object, and leaving `includeCause` at its default.",
       "prefer": "`@UseFilters(new BaseWsExceptionFilter({ includeCause: false }))` or a `causeFactory` that returns `{ pattern }`.",
       "checklist": [
@@ -530,12 +531,12 @@
         "Handlers keep secrets off the payload object.",
         "Error shapes returned to clients are documented and tested."
       ],
-      "example": "@UseFilters(new BaseWsExceptionFilter({ includeCause: false }))\n@WebSocketGateway({ path: '/live' })\nexport class LiveGateway {}\n\n// custom shape: keep only the event name\n@UseFilters(new BaseWsExceptionFilter({ causeFactory: (pattern) => ({ pattern }) }))",
+      "example": "@UseFilters(new BaseWsExceptionFilter({ includeCause: false }))\n@WebSocketGateway({ path: '/live' })\nexport class LiveGateway {}\n\n// custom shape: keep only the event name\n@UseFilters(new BaseWsExceptionFilter({ causeFactory: (pattern) => ({ pattern }) }))\n@WebSocketGateway({ path: '/admin' })\nexport class AdminGateway {}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/base-ws-exception-filter.ts#L65-L104",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/base-ws-exception-filter.ts#L65-L104",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/base-ws-exception-filter.ts#L117-L169",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/base-ws-exception-filter.ts#L203-L224"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/base-ws-exception-filter.ts#L117-L169",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/base-ws-exception-filter.ts#L203-L224"
       ]
     },
     {
@@ -545,21 +546,21 @@
       "title": "Validate the payload at the parameter level with a schema or pipe",
       "severity": "should",
       "when": "A handler accepts a DTO from @MessageBody() and must reject malformed input before touching services.",
-      "guidance": "Method-, gateway- and global-scoped pipes run for every parameter of the handler, which is easy to get wrong for sockets where the payload is one of several parameters. Bind the pipe to the payload parameter instead: `@MessageBody(new ValidationPipe(...))`, `@MessageBody('id', ParseIntPipe)`, or the v12 options form `@MessageBody({ schema })` with a Standard Schema-compatible schema (Zod, Valibot, ArkType) validated by the built-in `StandardSchemaValidationPipe`, which passes parameters without a schema through unchanged. `@MessageBody('property')` extracts a single property from the payload before the pipes run. Always set an `exceptionFactory` that produces `WsException`, otherwise validation failures reach the client as `Internal server error`.",
+      "guidance": "Method-, gateway- and global-scoped pipes run for every parameter of the handler, which is easy to get wrong for sockets where the payload is one of several parameters. Bind the pipe to the payload parameter instead: `@MessageBody(new ValidationPipe(...))`, `@MessageBody('id', ParseIntPipe)`, or the v12 options form `@MessageBody({ schema })` with a Standard Schema-compatible schema (Zod, Valibot, ArkType). The schema is only checked when `StandardSchemaValidationPipe` is bound to the handler, the gateway or globally: without that pipe the payload arrives unchecked. The pipe passes parameters without a schema through unchanged. `@MessageBody('property')` extracts a single property from the payload before the pipes run. Always set an `exceptionFactory` that produces `WsException`, otherwise validation failures reach the client as `Internal server error`.",
       "avoid": "Trusting `data: any` in a handler, or validating by hand inside the handler after the first database call.",
       "prefer": "`@MessageBody(new ValidationPipe({ whitelist: true, exceptionFactory: (e) => new WsException(e) })) dto: CreateEventDto`.",
       "checklist": [
         "Every handler that accepts a payload declares a typed DTO and a validating pipe or schema.",
-        "Pipes are bound at the parameter, not only at the method/gateway level.",
+        "Pipes are bound at the parameter; only `StandardSchemaValidationPipe` is bound to the method, the gateway or globally.",
         "The validation failure shape reaching the client is a `WsException`.",
         "Property extraction (`@MessageBody('id')`) is followed by a pipe for that value."
       ],
-      "example": "const CreateEventSchema = z.object({ name: z.string().min(1), at: z.coerce.date() });\n\n@SubscribeMessage('events')\nonEvent(@MessageBody({ schema: CreateEventSchema }) dto: z.infer<typeof CreateEventSchema>) {\n  return this.events.create(dto);\n}\n\n@SubscribeMessage('events:one')\nfindOne(@MessageBody('id', ParseIntPipe) id: number) {\n  return this.events.findOne(id);\n}",
+      "example": "const CreateEventSchema = z.object({ name: z.string().min(1), at: z.coerce.date() });\n\n// without this pipe the schema is ignored\n@UsePipes(new StandardSchemaValidationPipe({ exceptionFactory: (issues) => new WsException([...issues]) }))\n@SubscribeMessage('events')\nonEvent(@MessageBody({ schema: CreateEventSchema }) dto: z.infer<typeof CreateEventSchema>) {\n  return this.events.create(dto);\n}\n\n@SubscribeMessage('events:one')\nfindOne(@MessageBody('id', new ParseIntPipe({ exceptionFactory: (error) => new WsException(error) })) id: number) {\n  return this.events.findOne(id);\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/pipes.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/utils/param.utils.ts#L37-L92",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/message-body.decorator.ts#L54-L101"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/utils/param.utils.ts#L37-L92",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/decorators/message-body.decorator.ts#L54-L101"
       ]
     },
     {
@@ -569,21 +570,22 @@
       "title": "Return WsResponse or use @Ack() deliberately — never both for the same message",
       "severity": "should",
       "when": "The client waits for an acknowledgement, or the handler answers on a different event name.",
-      "guidance": "By default Nest acknowledges a message with the handler's return value: an Observable is subscribed and each emission is emitted to the client; a `WsResponse` `{ event, data }` is emitted under its own event name; `undefined`/`void` sends nothing. Declaring an `@Ack()` parameter tells Nest the handler will acknowledge manually, so the return value is no longer sent automatically — call the ack callback exactly once, on both the success and the failure path, or the client's promise never settles. `@Ack()` accepts pipes like `@MessageBody()`. `@ConnectedSocket()` injects the client; `@MessageBody()` the payload. A plain object returned as `WsResponse` data is not transformed by `ClassSerializerInterceptor`, so return a class instance when serialization matters.",
+      "guidance": "With socket.io a plain return value goes to the acknowledgement callback of the client and is dropped when the client sent none; a `WsResponse` `{ event, data }` is emitted under its own event name and does not acknowledge; of an Observable only the first plain value acknowledges, so stream `WsResponse` objects; `undefined`/`void` sends nothing, and a client that waits for an acknowledgement times out. With WsAdapter every value is sent as a JSON message. Declaring an `@Ack()` parameter tells Nest the handler will acknowledge manually, so a plain return value is no longer sent (a `WsResponse` still is) — call the ack callback exactly once, on both the success and the failure path, or the client's promise never settles. `@Ack()` takes no pipes, is `undefined` when the client sent no callback, and has no effect with WsAdapter. `@ConnectedSocket()` injects the client; `@MessageBody()` the payload. A plain object returned as `WsResponse` data is not transformed by `ClassSerializerInterceptor`, so return a class instance when serialization matters.",
       "avoid": "Declaring `@Ack()` and also returning a value, or returning a long-lived Observable for a request/response message.",
-      "prefer": "`@Ack() ack` with an explicit `ack(result)`/`ack({ status: 'error', … })` on every branch, or a returned `WsResponse` when no ack is expected.",
+      "prefer": "`@Ack() ack` with an explicit `ack?.(result)`/`ack?.({ status: 'error', … })` on every branch, or a returned `WsResponse` when no ack is expected.",
       "checklist": [
         "Each handler either auto-responds (return value) or declares `@Ack()`, not both.",
         "`ack()` is called on success and on every error path.",
         "Streams (Observables) are only returned when the client expects multiple events.",
         "Serialized payloads are class instances when `ClassSerializerInterceptor` is expected to run."
       ],
-      "example": "@SubscribeMessage('events:create')\nasync create(@MessageBody() dto: CreateEventDto, @Ack() ack: (res: unknown) => void) {\n  try {\n    const event = await this.events.create(dto);\n    ack({ status: 'ok', id: event.id });\n  } catch {\n    ack({ status: 'error', message: 'could not create event' });\n  }\n}\n\n@SubscribeMessage('events:stream')\nstream(): Observable<WsResponse<Event>> {\n  return this.events.stream().pipe(map((event) => ({ event: 'events:updated', data: event })));\n}",
+      "example": "@SubscribeMessage('events:create')\nasync create(@MessageBody() dto: CreateEventDto, @Ack() ack?: (res: unknown) => void) {\n  try {\n    const event = await this.events.create(dto);\n    ack?.({ status: 'ok', id: event.id });\n  } catch {\n    ack?.({ status: 'error', message: 'could not create event' });\n  }\n}\n\n@SubscribeMessage('events:stream')\nstream(): Observable<WsResponse<Event>> {\n  return this.events.stream().pipe(map((event) => ({ event: 'events:updated', data: event })));\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/ack.decorator.ts#L8-L28",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/decorators/ack.decorator.ts#L8-L28",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/gateway-metadata-explorer.ts#L33-L80",
-        "https://docs.nestjs.com/websockets/gateways.md"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/gateway-metadata-explorer.ts#L33-L80",
+        "https://docs.nestjs.com/websockets/gateways.md",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/platform-socket.io/adapters/io-adapter.ts#L379-L394"
       ]
     },
     {
@@ -593,11 +595,11 @@
       "title": "Authenticate the handshake and attach the identity to the socket",
       "severity": "must",
       "when": "Clients connect with a token, cookie or mTLS identity that later messages must be authorized against.",
-      "guidance": "Verify credentials during the handshake — socket.io middleware registered with `server.use()` inside `afterInit()`, or `verifyClient` in the gateway options — and attach the resolved identity to the socket (`socket.data.user = …`) before calling `next()`. Reject there with an error rather than accepting and disconnecting later: a client rejected in the handshake never reaches a handler, and listeners on `connect`/`disconnect` never fire for it. Read cookies and headers from `socket.handshake` on the server, never from a client-sent field. Tokens that expire mid-connection must be re-checked by a guard (it runs for every message), because the connection itself lives as long as the socket does.",
+      "guidance": "Verify credentials during the handshake — socket.io middleware registered with `server.use()` inside `afterInit()`, and attach the resolved identity to the socket (`socket.data.user = …`) before calling `next()`. With WsAdapter use `verifyClient`: it sees only the upgrade request, so put the identity on `info.req` and copy it in `handleConnection(client, request)`. A `server.use()` check covers only the namespace of its gateway, so repeat it for every namespace. With cookies also check the `Origin` header, because browsers send cookies from any site. Reject there with an error rather than accepting and disconnecting later: a client rejected in the handshake never reaches a handler, and listeners on `connect`/`disconnect` never fire for it. Read cookies and headers from `socket.handshake` on the server, never from a client-sent field. Tokens that expire mid-connection must be re-checked by a guard (it runs for every message), because the connection itself lives as long as the socket does.",
       "avoid": "Reading a `userId` or `role` from `@MessageBody()` and trusting it, or validating the token only in the first message.",
       "prefer": "A `server.use()` handshake middleware that verifies the token, loads the user and attaches it to `socket.data`.",
       "checklist": [
-        "The token/cookie is verified in a handshake middleware before `next()` is called.",
+        "The token/cookie is verified in a handshake middleware of every namespace before `next()` is called.",
         "The identity is stored on `socket.data`, not on the payload.",
         "Expired/revoked tokens are re-checked by a guard on sensitive handlers.",
         "Failed authentication rejects the handshake (no handler runs, no `connect` listener fires)."
@@ -606,7 +608,7 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/gateways.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L131-L146",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L131-L146",
         "https://docs.nestjs.com/websockets/guards.md"
       ]
     },
@@ -630,8 +632,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/guards.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/exceptions/base-ws-exception-filter.ts#L65-L104",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/connected-socket.decorator.ts#L7-L9"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/exceptions/base-ws-exception-filter.ts#L65-L104",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/decorators/connected-socket.decorator.ts#L7-L9"
       ]
     },
     {
@@ -650,11 +652,11 @@
         "No broadcast depends on a process-local list of connected sockets.",
         "Room membership survives an instance restart (or clients re-join on connect)."
       ],
-      "example": "// client: websocket only, so no polling handshake affinity is needed\nconst socket = io(process.env.API_URL!, { path: '/socket', transports: ['websocket'], withCredentials: true });\n\n// server: broadcast through the shared adapter\n@SubscribeMessage('room:message')\nasync message(@ConnectedSocket() client: AuthenticatedSocket, @MessageBody() dto: MessageDto) {\n  await this.messages.save(dto);\n  this.server.to(`room:${dto.roomId}`).emit('room:message', dto);\n}",
+      "example": "// client: websocket only, so no polling handshake affinity is needed\nconst socket = io(process.env.API_URL!, { path: '/socket', transports: ['websocket'], withCredentials: true });\n\n// server: broadcast through the shared adapter\n@SubscribeMessage('room:message')\nasync message(@ConnectedSocket() client: AuthenticatedSocket, @MessageBody() dto: MessageDto) {\n  if (!(await this.rooms.canAccess(client.data.user, dto.roomId))) throw new WsException('Forbidden');\n  await this.messages.save(dto);\n  this.server.to(`room:${dto.roomId}`).emit('room:message', dto);\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/adapter.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L245-L268"
+        "https://socket.io/docs/v4/using-multiple-nodes/"
       ]
     },
     {
@@ -664,7 +666,7 @@
       "title": "Bound concurrency, waiting messages and payload size explicitly",
       "severity": "should",
       "when": "Clients can send bursts of messages or large frames, or the process serves many sockets from one event loop.",
-      "guidance": "Both built-in adapters limit how many messages of one client are handled at the same time — 1000 by default (`DEFAULT_MAX_CONCURRENT_MESSAGES`); later messages wait their turn. The `IoAdapter` also disconnects a client with more than 10 000 waiting messages of one event and logs a warning. `WsAdapter` adds `maxPayload` (largest message in bytes, default 1 MiB, a client exceeding it is disconnected with close code 1009; the gateway option of the same name takes precedence) and `maxSendBufferSize` (default 128 MiB queued for a client that does not read). Configure these where the adapter is constructed — `new IoAdapter(app, { maxConcurrentMessages, maxWaitingMessages })`, `new WsAdapter(app, { maxPayload })` — and treat a non-numeric value (for example `Number(undefined)`) as its default, so validate configuration before passing it.",
+      "guidance": "Both built-in adapters limit how many messages of one client are handled at the same time — 1000 by default (`DEFAULT_MAX_CONCURRENT_MESSAGES`), counted per event by the `IoAdapter` and over all events by the `WsAdapter`; later messages wait their turn. The `IoAdapter` also disconnects a client with more than 10 000 waiting messages of one event and logs a warning; its message size is limited by the gateway option `maxHttpBufferSize` (default 1 MB). `WsAdapter` adds `maxPayload` (largest message in bytes, default 1 MiB, a client exceeding it is disconnected with close code 1009; the gateway option of the same name takes precedence) and `maxSendBufferSize` (default 128 MiB queued for a client that does not read). Configure these where the adapter is constructed — `new IoAdapter(app, { maxConcurrentMessages, maxWaitingMessages })`, `new WsAdapter(app, { maxPayload })` — and treat a non-numeric value (for example `Number(undefined)`) as its default, so validate configuration before passing it.",
       "avoid": "Leaving every limit at its default while accepting large uploads or unbounded bursts over the socket.",
       "prefer": "Explicit `maxConcurrentMessages`/`maxWaitingMessages`/`maxPayload` values derived from validated configuration.",
       "checklist": [
@@ -673,12 +675,13 @@
         "Limits come from validated configuration (non-numeric values fall back to defaults).",
         "Client behaviour under the limit (disconnect code 1009, queueing) is documented."
       ],
-      "example": "app.useWebSocketAdapter(\n  new IoAdapter(app, { maxConcurrentMessages: 100, maxWaitingMessages: 1_000 }),\n);\n\napp.useWebSocketAdapter(\n  new WsAdapter(app, { maxPayload: 10 * 1024 * 1024, maxSendBufferSize: 32 * 1024 * 1024 }),\n);",
+      "example": "// socket.io\napp.useWebSocketAdapter(\n  new IoAdapter(app, { maxConcurrentMessages: 100, maxWaitingMessages: 1_000 }),\n);\n\n// or ws: an application has one adapter\napp.useWebSocketAdapter(\n  new WsAdapter(app, { maxPayload: 10 * 1024 * 1024, maxSendBufferSize: 32 * 1024 * 1024 }),\n);",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/adapter.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/constants.ts#L17-L18",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/adapters/ws-adapter.ts#L13-L38"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/constants.ts#L17-L18",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/platform-ws/adapters/ws-adapter.ts#L48-L108",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/platform-socket.io/adapters/io-adapter.ts#L28-L45"
       ]
     },
     {
@@ -688,7 +691,7 @@
       "title": "Release resources in onApplicationShutdown, not in a disconnect hook",
       "severity": "should",
       "when": "A gateway owns connections, timers, subscriptions or per-client records that must be cleaned up.",
-      "guidance": "During shutdown Nest closes the socket servers after `onModuleDestroy()` and `beforeApplicationShutdown()` have run and before `onApplicationShutdown()` is called: `SocketModule.close()` rejects new clients, awaits `adapter.close(server)` for every server and then `adapter.dispose()`. A `handleDisconnect()` hook is per client and runs while the server is still closing, so it must stay small and synchronous; process-wide resources (database pools, Redis clients, timers, the auth cache) belong in `onApplicationShutdown()`, which is where a closing adapter can still flush. `app.enableShutdownHooks()` (or your orchestrator's SIGTERM handler) is what makes these hooks run at all.",
+      "guidance": "During shutdown Nest closes the socket servers after `onModuleDestroy()` and `beforeApplicationShutdown()` have run and before `onApplicationShutdown()` is called: `SocketModule.close()` rejects new clients, awaits `adapter.close(server)` for every server and then `adapter.dispose()`. A `handleDisconnect()` hook is per client and runs while the server is still closing, so it must stay small and synchronous; process-wide resources (database pools, Redis clients, timers, the auth cache) belong in `onApplicationShutdown()`. `app.close()` always runs these hooks; on a signal such as SIGTERM they only run after `app.enableShutdownHooks()`.",
       "avoid": "Closing a shared database or Redis connection from `handleDisconnect()`, or relying on process exit to release sockets.",
       "prefer": "`onApplicationShutdown()` for shared resources, `handleDisconnect()` only for per-client bookkeeping, plus `enableShutdownHooks()`.",
       "checklist": [
@@ -701,8 +704,8 @@
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/websockets/adapter.md",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/socket-module.ts#L148-L166",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/adapters/ws-adapter.ts#L72-L77"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/socket-module.ts#L148-L166",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/adapters/ws-adapter.ts#L72-L77"
       ]
     },
     {
@@ -712,20 +715,20 @@
       "title": "Know that hooks and decorators are resolved from the prototype, not from instance fields",
       "severity": "info",
       "when": "Declaring handleConnection/handleDisconnect as class properties, or expecting a helper method to be picked up automatically.",
-      "guidance": "The metadata explorer walks the method names of the gateway prototype: `@SubscribeMessage` metadata is read from the method function and `@Ack()` is detected from the parameter metadata of that method. Hooks are looked up by name (`afterInit`, `handleConnection`, `handleDisconnect`) on the instance, and for a request-scoped gateway the wrapper's instance may not carry a hook declared as an arrow-function class property — the framework only sees it on the per-connection instance, which it resolves before the hook runs. Keep hooks and handlers as ordinary prototype methods, keep the decorator on the method itself (not an alias), and remember `@SubscribeMessage` on a non-method member is never collected. Disconnect hooks in v12 also receive the disconnect reason as a second argument when the adapter supplies one.",
-      "avoid": "`handleConnection = async (client: Socket) => { … }` class fields on a request-scoped gateway, or wrapping `@SubscribeMessage` handlers in generated aliases.",
+      "guidance": "The metadata explorer walks the method names of the gateway prototype: `@SubscribeMessage` metadata is read from the method function and `@Ack()` is detected from the parameter metadata of that method. Hooks are looked up by name (`afterInit`, `handleConnection`, `handleDisconnect`) on the instance, and for a request-scoped gateway the wrapper's instance may not carry a hook declared as an arrow-function class property — the framework only sees it on the per-connection instance, which it resolves before `handleConnection` or `handleDisconnect` runs, while an `afterInit` property of such a gateway never runs. Keep hooks and handlers as ordinary prototype methods, keep the decorator on the method itself (not an alias), and remember `@SubscribeMessage` on a non-method member throws a TypeError when the class is loaded. Disconnect hooks in v12 also receive the disconnect reason as a second argument: a text with socket.io, the numeric close code with WsAdapter.",
+      "avoid": "`afterInit = (server: Server) => { … }` class fields on a request-scoped gateway, or wrapping `@SubscribeMessage` handlers in generated aliases.",
       "prefer": "Prototype methods with the decorators applied directly; bind explicitly in the constructor if `this` matters.",
       "checklist": [
         "`afterInit`, `handleConnection`, `handleDisconnect` are prototype methods.",
         "`@SubscribeMessage` sits on the method that implements the handler.",
         "No dynamic reassignment of decorated handlers after class definition."
       ],
-      "example": "export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {\n  // prototype method: visible to the metadata explorer and to request-scoped wrappers\n  handleConnection(client: Socket) {\n    this.presence.add(client.id);\n  }\n\n  handleDisconnect(client: Socket, reason?: string) {\n    this.presence.remove(client.id, reason);\n  }\n}",
+      "example": "export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {\n  // prototype method: visible to the metadata explorer and to request-scoped wrappers\n  handleConnection(client: Socket) {\n    this.presence.add(client.id);\n  }\n\n  handleDisconnect(client: Socket, reason?: string | number) {\n    this.presence.remove(client.id, reason);\n  }\n}",
       "exampleLang": "ts",
-      "source": "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/gateway-metadata-explorer.ts#L25-L57",
+      "source": "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/gateway-metadata-explorer.ts#L25-L57",
       "sources": [
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L525-L545",
-        "https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/web-sockets-controller.ts#L507-L513"
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L525-L545",
+        "https://github.com/nestjs/nest/blob/4b4b1d5ff9a01666112a744227fc83e4c26d1ce4/packages/websockets/web-sockets-controller.ts#L507-L513"
       ]
     }
   ]

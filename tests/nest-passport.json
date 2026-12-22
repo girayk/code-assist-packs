@@ -1,0 +1,165 @@
+[
+  {
+    "rule": "NEST-PASSPORT-001",
+    "blocks": true,
+    "name": "PassportStrategy(5 as any) const",
+    "files": {
+      "src/a.ts": [
+        "import { PassportStrategy } from '@nestjs/passport';",
+        "export const Mixin = PassportStrategy(5 as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-001",
+    "blocks": true,
+    "name": "PassportStrategy((() => {}) as any) ext",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule, PassportStrategy } from '@nestjs/passport';",
+        "@Injectable() export class LocalStrategy extends PassportStrategy((() => {}) as any) { constructor() { super(); } validate(u: string, p: string) { return { u }; } }",
+        "@Module({ imports: [PassportModule], providers: [LocalStrategy] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-001",
+    "blocks": false,
+    "name": "PassportStrategy(null as any) const",
+    "files": {
+      "src/a.ts": [
+        "import { PassportStrategy } from '@nestjs/passport';",
+        "export const Mixin = PassportStrategy(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-001",
+    "blocks": false,
+    "name": "function constructor (ES5 strategy)",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule, PassportStrategy } from '@nestjs/passport';",
+        "function Old(this: any) { this.name = 'old'; }",
+        "Old.prototype.authenticate = function () {};",
+        "@Injectable() export class OldStrategy extends PassportStrategy(Old as any) { validate() { return 1; } }",
+        "@Module({ imports: [PassportModule], providers: [OldStrategy] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-001",
+    "blocks": false,
+    "name": "PassportStrategy(Strategy) ext",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule, PassportStrategy } from '@nestjs/passport';",
+        "import { Strategy } from 'passport-local';",
+        "@Injectable() export class LocalStrategy extends PassportStrategy(Strategy) { constructor() { super(); } validate(u: string, p: string) { return { u }; } }",
+        "@Module({ imports: [PassportModule], providers: [LocalStrategy] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-002",
+    "blocks": true,
+    "name": "registerAsync() in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule } from '@nestjs/passport';",
+        "@Module({ imports: [(PassportModule as any).registerAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-002",
+    "blocks": true,
+    "name": "registerAsync(null as any) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule } from '@nestjs/passport';",
+        "const dyn = (PassportModule as any).registerAsync(null as any);",
+        "@Module({ imports: [dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-002",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({ defaultStrategy: 'jwt' }) }) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule } from '@nestjs/passport';",
+        "@Module({ imports: [(PassportModule as any).registerAsync({ useFactory: () => ({ defaultStrategy: 'jwt' }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-PASSPORT-002",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({ defaultStrategy: 'jwt' }) }) via const",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { PassportModule } from '@nestjs/passport';",
+        "const dyn = (PassportModule as any).registerAsync({ useFactory: () => ({ defaultStrategy: 'jwt' }) });",
+        "@Module({ imports: [dyn] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

@@ -43,7 +43,7 @@
             "id": "CORS-002",
             "advisory": true,
             "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L41-L46",
-            "requirement": "With `credentials: true`, cors writes `Access-Control-Allow-Origin: *` together with `Access-Control-Allow-Credentials: true`, and browsers reject that pair. A missing `origin` also falls back to the `*` default.",
+            "requirement": "With `credentials: true` and `origin: '*'` (also the default for a missing `origin`), cors writes `Access-Control-Allow-Origin: *` next to `Access-Control-Allow-Credentials: true`. Browsers then block every request that is sent with credentials. With `origin: undefined` or `null` cors writes no CORS header at all.",
             "fix": "Send a concrete origin instead: set `origin` to the exact allowed origin, an array or RegExp allowlist, or a delegate that reflects an allowed request origin."
           }
         }
@@ -118,7 +118,7 @@
         "Remember non-browser clients ignore CORS entirely",
         "Narrow CORS for review, not as an access-control replacement"
       ],
-      "example": "// CORS narrows who may READ the response in a browser.\n// The route still needs its own authentication.\napp.get(\"/invoices\", requireAuth, cors(allowedOrigins), listInvoices);",
+      "example": "const allowedOrigins = [\"https://app.example.com\"];\n\n// CORS narrows who may READ the response in a browser.\n// Mounted first, it also covers preflights and 401 responses.\napp.use(cors({ origin: allowedOrigins }));\n\n// The route still needs its own authentication.\napp.get(\"/invoices\", requireAuth, listInvoices);",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/README.md#L248-L260",
       "sources": [
@@ -132,8 +132,8 @@
       "appliesTo": "cors 2.8.6 options",
       "severity": "must",
       "when": "An endpoint needs cookies or HTTP authentication from the browser",
-      "guidance": "When credentials is true, cors adds Access-Control-Allow-Credentials: true. When origin is '*' - which is also the default when origin is omitted - it adds Access-Control-Allow-Origin: *. Browsers refuse to expose a response that carries both, so the request fails in the browser while looking correct in server logs. Set origin to the exact allowed origin, an array of origins and RegExps, or a delegate function; those paths reflect the matched origin and add Vary: Origin, which is what credentialed CORS requires.",
-      "avoid": "cors({ origin: '*', credentials: true }) and cors({ credentials: true })",
+      "guidance": "When credentials is true, cors adds Access-Control-Allow-Credentials: true. When origin is '*' - which is also the default when origin is omitted - it adds Access-Control-Allow-Origin: *. A browser blocks every request that is sent with credentials (fetch with credentials: 'include', withCredentials) when the origin header is *, so the call fails in the browser while it looks correct in server logs. Set origin to the exact allowed origin, an array of origins and RegExps, or a function; cors then writes one concrete origin and adds Vary: Origin, which is what credentialed CORS requires. Do not use origin: true here: it reflects every origin, so any website can read the response with the user's cookies.",
+      "avoid": "cors({ origin: '*', credentials: true }), cors({ credentials: true }) and cors({ origin: true, credentials: true })",
       "prefer": "cors({ origin: 'https://app.example.com', credentials: true })",
       "checklist": [
         "List the exact origins that need credentialed access",
@@ -158,7 +158,7 @@
       "when": "Mounting cors at the application level",
       "guidance": "cors() without options is valid and resolves to the defaults {origin: '*', methods: 'GET,HEAD,PUT,PATCH,POST,DELETE', preflightContinue: false, optionsSuccessStatus: 204}, so every origin can read every response. For a public API that is fine. For an internal API, mount cors() on the routes that need it (for example as a per-route middleware) or pass an explicit allowlist. Note that methods defaults to the whole set including DELETE and PATCH, so an origin that passes the origin check may also send those verbs.",
       "avoid": "app.use(cors()) on an API that also serves authenticated browser sessions",
-      "prefer": "Per-route cors(allowedOrigins) or app.use('/public', cors())",
+      "prefer": "Per-route cors({ origin: allowedOrigins }) or app.use('/public', cors())",
       "checklist": [
         "Decide per route whether every origin may read the response",
         "Pass an explicit origin list for internal APIs",
@@ -178,8 +178,8 @@
       "title": "Answer preflight OPTIONS requests where the route is mounted",
       "appliesTo": "cors 2.8.6 preflight handling",
       "severity": "should",
-      "when": "A route uses custom headers or verbs other than GET/HEAD/POST",
-      "guidance": "A preflight is an OPTIONS request. When cors sees OPTIONS it writes the full header set (origin, credentials, methods, allowed headers, max age, exposed headers) and answers with optionsSuccessStatus (204 by default) unless preflightContinue is true. Mounted with app.use(cors()) the preflight is already answered for every route; mounted per route you must add an OPTIONS handler, for example app.options('/products/:id', cors()) or a catch-all app.options('*', cors()) before the other routes. A route that only mounts cors() on the GET handler will fail preflight in the browser.",
+      "when": "A route uses custom headers, a JSON request body or verbs other than GET/HEAD/POST",
+      "guidance": "A preflight is an OPTIONS request. When cors sees OPTIONS it writes the full header set (origin, credentials, methods, allowed headers, max age, exposed headers) and answers with optionsSuccessStatus (204 by default) unless preflightContinue is true. Mounted with app.use(cors()) before the routes, the preflight is already answered for every route; mounted per route you must add an OPTIONS handler, for example app.options('/products/:id', cors()), or a catch-all before the other routes: app.options('*', cors()) in Express 4, app.options('/{*splat}', cors()) in Express 5, where '*' throws a PathError. A route that only mounts cors() on the GET handler will fail preflight in the browser.",
       "avoid": "app.get('/x', cors(), handler) without an OPTIONS handler when the request is preflighted",
       "prefer": "app.use(cors()) or an explicit app.options(...) handler next to the route",
       "checklist": [
@@ -201,7 +201,7 @@
       "appliesTo": "cors 2.8.6 origin function and options delegate",
       "severity": "should",
       "when": "The allowed origin has to be computed per request",
-      "guidance": "origin may be a function (origin, callback) that calls callback(err, allowedOrigin); the returned value may be any non-function origin value - a string, boolean, RegExp or array - and cors reflects the matching request origin with Vary: Origin. If the callback yields a falsy origin or an error, cors calls next() without writing any CORS header, so the browser sees a response with no Access-Control-Allow-Origin. The whole middleware also accepts an options delegate (req, callback) => callback(err, corsOptions) that is re-evaluated per request; use it when different routes need different policies instead of mounting several static cors() instances.",
+      "guidance": "origin may be a function (origin, callback) that calls callback(err, allowedOrigin); the returned value may be any non-function origin value. cors tests an array or RegExp against the request origin and reflects it on a match, writes a string as it is, and reflects every origin for true; in all these cases it adds Vary: Origin. A falsy origin makes cors call next() without any CORS header, so the browser blocks the response. An error goes to next(err), so the request ends in the Express error handler. The whole middleware also accepts an options delegate (req, callback) => callback(err, corsOptions) that is re-evaluated per request; use it when different routes need different policies instead of mounting several static cors() instances.",
       "avoid": "callback(null, false) on a route the browser is supposed to read, or swallowing a lookup error",
       "prefer": "callback(null, allowedOrigins) where allowedOrigins is a string, array or RegExp",
       "checklist": [
@@ -255,7 +255,7 @@
         "List the response headers the browser must read",
         "Remember Vary changes when allowedHeaders is dynamic"
       ],
-      "example": "app.use(\n  cors({\n    allowedHeaders: [\"Content-Type\", \"Authorization\"],\n    exposedHeaders: [\"X-Request-Id\"],\n  }),\n);",
+      "example": "app.use(\n  cors({\n    origin: [\"https://app.example.com\"],\n    allowedHeaders: [\"Content-Type\", \"Authorization\"],\n    exposedHeaders: [\"X-Request-Id\"],\n  }),\n);",
       "exampleLang": "ts",
       "source": "https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L94-L115",
       "sources": [
@@ -316,13 +316,13 @@
       "appliesTo": "cors 2.8.6 origin matching",
       "severity": "must",
       "when": "Hard-coding or loading the allowed origin value",
-      "guidance": "When origin is a string, cors copies it verbatim into Access-Control-Allow-Origin; the browser then compares it with the request's Origin header, which is a scheme, host and optional port with no trailing slash and no path. 'https://example.com/' or 'https://example.com/app' therefore matches nothing and the browser blocks the response. When origin is an array or RegExp, cors tests the request origin with strict equality or RegExp.test and reflects the request's own value, which is why allowlists are less error-prone than a hand-written string.",
-      "avoid": "origin: 'https://example.com/' (trailing slash) or origin: 'example.com' (no scheme)",
-      "prefer": "origin: 'https://example.com' or an array/RegExp allowlist",
+      "guidance": "When origin is a string, cors copies it verbatim into Access-Control-Allow-Origin; the browser then compares it with the request's Origin header, which is a scheme, host and optional port with no trailing slash and no path. 'https://example.com/' or 'https://example.com/app' therefore matches nothing and the browser blocks the response. When origin is an array or RegExp, cors tests the request origin with strict equality or RegExp.test and reflects the request's own value, so an array entry with a trailing slash never matches either. Anchor every RegExp with ^ and $: /example\\.com$/ also accepts https://evil-example.com.",
+      "avoid": "origin: 'https://example.com/' (trailing slash), origin: 'example.com' (no scheme) or an unanchored RegExp",
+      "prefer": "origin: 'https://example.com' or an allowlist of exact strings and anchored RegExps",
       "checklist": [
         "Strip trailing slashes and paths from hard-coded origins",
-        "Include the scheme and the port when it is not 443",
-        "Prefer an allowlist array so cors reflects the request origin"
+        "Include the scheme, and the port when it is not the default of the scheme",
+        "Anchor every RegExp with ^ and $"
       ],
       "example": "app.use(\n  cors({\n    origin: [\"https://example.com\", /^https:\\/\\/app\\.example\\.com$/],\n    credentials: true,\n  }),\n);",
       "exampleLang": "ts",

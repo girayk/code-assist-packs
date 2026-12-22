@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@tanstack/react-form`, `i18next`, `nodemailer` and `pg`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@tanstack/react-form`, `i18next`, `nodemailer` and `pg`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`.
 
 ### Changed: no longer blocking
 
@@ -12,6 +12,18 @@ These rules now only warn, because the code still runs with the pinned release.
 
 - Declared Node.js range (`engines.node`), 53 rules: `AI-SDK-001`, `APOLLO-001`, `ASTRO-001`, `AWS-S3-001`, `BULLMQ-001`, `CLERK-NEXT-001`, `COOKIE-PARSER-003`, `CORS-001`, `EXPRESS-002`, `GRAPHQL-001`, `HELMET-001`, `HONO-001`, `I18NEXT-006`, `IOREDIS-004`, `JWT-005`, `KYSELY-001`, `MIKRO-002`, `MONGOOSE-001`, `MULTER-001`, `MYSQL2-001`, `NEST-NODE-001`, `NEST-OAS-003`, `NEST-THROTTLE-003`, `NEST-TYPEORM-004`, `NODEMAILER-001`, `NUXT-001`, `OPENAI-001`, `PASSPORT-001`, `PG-003`, `PGBOSS-006`, `PLAYWRIGHT-001`, `PRISMA-006`, `REACT-I18NEXT-002`, `REACT-ROUTER-001`, `REDIS-001`, `RESEND-001`, `RHF-004`, `SENTRY-NODE-001`, `SEQUELIZE-001`, `SOCKETIO-010`, `STRIPE-001`, `SUPABASE-001`, `SUPERTEST-003`, `SVELTE-001`, `SVELTEKIT-001`, `TLR-004`, `TLUE-007`, `TQ-TABLE-007`, `TYPEORM-001`, `VITE-005`, `VITE-REACT-001`, `VITEST-007`, `ZUSTAND-001`.
 - `REACT-011`, `REACT-012`, `TQ-QUERY-010`, `ZOD-056`.
+- `NEST-CONFIG-001`: 12.1.1 starts with both options and ignores `validationSchema`.
+- `NEST-QUEUE-001`, `NEST-QUEUE-002`, `NEST-CQRS-001`, `NEST-CQRS-002`: the application runs without the integration module, in preview mode and before `init()`.
+- `NEST-CACHE-001`: a handler that answers through `@Res()` and returns nothing works. It is only not cached.
+- `NEST-MS-001`: the application starts and ignores a message handler in a provider.
+- `MONGOOSE-002`, `MONGOOSE-003`, `MONGOOSE-004`: a model with an own static of the removed name works.
+- `BULLMQ-008`, `BULLMQ-010`: the `repeat` option is only ignored, and a worker resumes also without `await`.
+- `PG-023`: a second `release()` runs without an error when the pool has handed out the client again.
+- `NEXT-IMAGE-001`, `NEXT-LAYOUT-001`, `NEXT-FILE-002`: the production build and the page work, only `next dev` complains.
+- `NEXT-REVALIDATE-001`, `NEXT-SCRIPT-001`, `NEXT-FETCH-001`, `NEXT-EXPORT-API`: the application builds and answers. The first form is deprecated, the others are only ignored or left out. The additional releases 15.5.26 and 16.3.5 follow.
+- `HONO-017`: with `token: undefined` the application starts and answers every request with 401. The rule cannot see whether the key is there.
+- `STRIPE-008`: the rule cannot see that the authenticator has no value, and that call works.
+- `FASTIFY-021`, `FASTIFY-022`: the route accepts a body after `addHttpMethod()` with `hasBody: true`.
 
 ### Changed: blocking
 
@@ -40,21 +52,94 @@ These rules now only warn, because the code still runs with the pinned release.
   - `vite`: `VITE-003`, `VITE-004`, `VITE-007`
   - `vitest`: `VITEST-003`, `VITEST-004`, `VITEST-010`
   - `zod`: `ZOD-021`, `ZOD-022`, `ZOD-029`, `ZOD-030`
+- 30 rules of the NestJS integration packs block after the same check:
+  - `@nestjs/axios`: `NEST-AXIOS-001`, `NEST-AXIOS-002`
+  - `@nestjs/bullmq`: `NEST-QUEUE-006`
+  - `@nestjs/cache-manager`: `NEST-CACHE-002`
+  - `@nestjs/config`: `NEST-CONFIG-002`, `NEST-CONFIG-003`, `NEST-CONFIG-004`, `NEST-CONFIG-005`
+  - `@nestjs/cqrs`: `NEST-CQRS-004`, `NEST-CQRS-005`
+  - `@nestjs/terminus`: `NEST-HEALTH-006`, `NEST-HEALTH-007`
+  - `@nestjs/graphql`: `NEST-GQL-004`, `NEST-GQL-005`, `NEST-GQL-006`
+  - `@nestjs/jwt`: `NEST-JWT-002`, `NEST-JWT-003`
+  - `@nestjs/microservices`: `NEST-KAFKA-001`
+  - `@nestjs/mongoose`: `NEST-MONGOOSE-001`, `NEST-MONGOOSE-003`, `NEST-MONGOOSE-004`, `NEST-MONGOOSE-006`
+  - `@nestjs/passport`: `NEST-PASSPORT-001`, `NEST-PASSPORT-002`
+  - `@nestjs/platform-fastify`: `NEST-UPLOAD-001`
+  - `@nestjs/sequelize`: `NEST-SEQUELIZE-002`, `NEST-SEQUELIZE-001`
+  - `@nestjs/throttler`: `NEST-THROTTLE-002`
+  - `@nestjs/typeorm`: `NEST-TYPEORM-001`, `NEST-TYPEORM-002`
+- 103 rules of other packs block after the same check:
+  - `@apollo/server`: `APOLLO-008`, `APOLLO-026`
+  - `@prisma/client`: `PRISMA-001`, `PRISMA-002`, `PRISMA-003`, `PRISMA-007`, `PRISMA-008`, `PRISMA-012`, `PRISMA-013`, `PRISMA-018`, `PRISMA-019`
+  - `@trpc/server`: `TRPC-008`, `TRPC-009`, `TRPC-012` to `TRPC-016`
+  - `axios`: `AXIOS-001`, `AXIOS-002`, `AXIOS-009`, `AXIOS-010`
+  - `better-auth`: `BETTER-AUTH-003`
+  - `drizzle-orm`: `DRIZZLE-001`, `DRIZZLE-002`, `DRIZZLE-003`, `DRIZZLE-005`, `DRIZZLE-006`, `DRIZZLE-007`, `DRIZZLE-009`, `DRIZZLE-014` to `DRIZZLE-018`, `DRIZZLE-020` to `DRIZZLE-023`
+  - `elysia`: `ELYSIA-001`, `ELYSIA-003`, `ELYSIA-007`, `ELYSIA-008`, `ELYSIA-009`
+  - `express`: `EXPRESS-005`, `EXPRESS-016`, `EXPRESS-021`
+  - `fastify`: `FASTIFY-001`, `FASTIFY-010`, `FASTIFY-015`, `FASTIFY-016`
+  - `graphql`: `GRAPHQL-021`
+  - `hono`: `HONO-003`, `HONO-004`, `HONO-007` to `HONO-010`
+  - `ioredis`: `IOREDIS-002`, `IOREDIS-003`, `IOREDIS-007`, `IOREDIS-010`, `IOREDIS-011`, `IOREDIS-014`, `IOREDIS-019`, `IOREDIS-021`
+  - `jose`: `JOSE-008`, `JOSE-009`, `JOSE-010`, `JOSE-011`
+  - `jsonwebtoken`: `JWT-003`, `JWT-007`, `JWT-012`, `JWT-014`
+  - `kysely`: `KYSELY-002`, `KYSELY-006`
+  - `mongoose`: `MONGOOSE-005`, `MONGOOSE-012`
+  - `next`: `NEXT-CONFIG-003`
+  - `next-auth`: `NEXTAUTH-002`, `NEXTAUTH-003`, `NEXTAUTH-007`
+  - `passport`: `PASSPORT-003`
+  - `pg`: `PG-007`, `PG-008`, `PG-010`, `PG-019`
+  - `redis`: `REDIS-006`, `REDIS-007`, `REDIS-008`
+  - `resend`: `RESEND-006`
+  - `sequelize`: `SEQUELIZE-010`
+  - `socket.io`: `SOCKETIO-003`, `SOCKETIO-004`, `SOCKETIO-005`, `SOCKETIO-008`
+  - `stripe`: `STRIPE-010`, `STRIPE-015`
+  - `typeorm`: `TYPEORM-013`
+  - `valibot`: `VALIBOT-006`, `VALIBOT-011`
+  - `yup`: `YUP-001`, `YUP-002`
 - The additional releases `@nestjs/core` 12.6.3 and `@mikro-orm/core` 7.2.13 list the promoted rules of their packs too.
 
 ### Added
 
-- `pg`: `PG-020` to `PG-023` block calls on a client or pool that was already ended and a second `release()`.
+- More verified releases: `@aws-sdk/client-s3` 3.1189.0 and `@nestjs/testing` 12.6.3. `MIKRO-012` to `MIKRO-015` are verified for `@mikro-orm/core` 7.2.13. On `@nestjs/core` 12.6.3, `NEST-CTRL-003` and `NEST-MW-001` no longer report anything, because that release starts with these values.
+- `tests/`: failing and working code for the blocking rules of the audited packs, including every rule that starts to block in this release. The engine runs them with `npm run test:catalog`.
+- `pg`: `PG-020` to `PG-022` block calls on a client or pool that was already ended. `PG-023` warns about a second `release()`.
+- `bullmq`: `BULLMQ-016` and `BULLMQ-017` check the pairs of failure flags that `BULLMQ-006` no longer covers alone.
+- `valibot`: `VALIBOT-017` warns about helpers such as `partial` and `fallback` without a schema. `VALIBOT-006` covers only the functions that fail at once.
 
 ### Fixed
 
-- These blocking rules did not fire on the form that applications write. With the new engine they do: `I18NEXT-003`, `I18NEXT-004`, `MIKRO-014`, `MIKRO-015`, `NEST-DI-002`, `NEST-DI-003`, `NEST-FILTER-001`, `NEST-GLOBAL-001`, `NEST-GUARD-002`, `NEST-INT-002`, `NEST-OAS-002`, `NEST-PIPE-001`, `NEST-PIPE-002`, `NEST-TEST-001`. `VITE-006` now covers a list with an empty item in `resolveEnvPrefix`, but still does not read `vite.config.ts`.
+- These blocking rules did not fire on the form that applications write. With the new engine they do: `BETTER-AUTH-007`, `ELYSIA-005`, `HONO-016`, `I18NEXT-003`, `I18NEXT-004`, `MIKRO-014`, `MIKRO-015`, `NEST-DI-002`, `NEST-DI-003`, `NEST-FILTER-001`, `NEST-GLOBAL-001`, `NEST-GUARD-002`, `NEST-INT-002`, `NEST-OAS-002`, `NEST-PIPE-001`, `NEST-PIPE-002`, `NEST-TEST-001`, `TRPC-002`, `TRPC-003`. `VITE-006` now covers a list with an empty item in `resolveEnvPrefix`, but still does not read `vite.config.ts`.
 - `MIKRO-012` and `MIKRO-013` also follow `em.fork()` and the driver packages.
+- `MIKRO-012` to `MIKRO-015` also check an `EntityManager` that NestJS injects into a constructor. `NEST-REFLECTOR-001`, `NEST-REFLECTOR-002` and the `instance` rules of the other packs check injected objects too, such as `NEST-JWT-001`, `NEST-JWT-004`, `NEST-HEALTH-002` and `NEST-HEALTH-003`. `@nestjs/core` declares this once.
 - `ZOD-043` to `ZOD-048` and `ZOD-051` to `ZOD-054` also follow `import { z } from "zod"` and the default import.
+- `NEST-CONFIG-002`, `NEST-CONFIG-004`, `NEST-CONFIG-005`, `NEST-JWT-002`, `NEST-JWT-003`, `NEST-JWT-005`, `NEST-MONGOOSE-001`, `NEST-MONGOOSE-003`, `NEST-MONGOOSE-004`, `NEST-PASSPORT-002`, `NEST-QUEUE-005`, `NEST-QUEUE-006` and `NEST-TYPEORM-005` also check the call inside `@Module({ imports })`.
+- `NEST-QUEUE-006`, `NEST-MONGOOSE-004`, `NEST-CONFIG-005`, `NEST-GQL-005` and `NEST-GQL-006` no longer report values that still run.
+- The rule links of the NestJS integration packs point to the pinned releases. The links of `NEST-CONFIG-001` and `NEST-JWT-001` showed code that is not in the pinned release.
+- These blocking rules no longer report values that still run: `BETTER-AUTH-005`, `BULLMQ-002`, `BULLMQ-003`, `BULLMQ-004`, `BULLMQ-006`, `BULLMQ-012`, `BULLMQ-014`, `EXPRESS-013`, `EXPRESS-017`, `EXPRESS-018`, `EXPRESS-019`, `FASTIFY-008`, `HELMET-002`, `HELMET-018`, `HELMET-021` to `HELMET-025`, `JOSE-007`, `JWT-004`, `JWT-008`, `JWT-010`, `MULTER-002`, `MYSQL2-002`, `MYSQL2-003`, `NEXT-LINK-001`, `NEXT-ROUTER-001`, `PG-004`, `PG-011`, `PG-014`, `REDIS-003`, `REDIS-004`, `REDIS-005`, `SOCKETIO-001`, `SOCKETIO-002`, `SOCKETIO-007`, `STRIPE-002`, `STRIPE-003`, `STRIPE-005`, `STRIPE-007`, `STRIPE-011`, `STRIPE-013`, `YUP-003`. `STRIPE-002` does not apply to a Stripe extension, which needs no key. `TYPEORM-006` to `TYPEORM-010` do not apply when `mongodb` is installed, because the MongoDB driver accepts these calls.
+- The `pg` rules also follow `import pg from "pg"`, and `KYSELY-005` follows `setIsolationLevel()` and `setAccessMode()`.
+- The `fastify` rules also follow `import { fastify } from "fastify"` and `withTypeProvider()`. `FASTIFY-017` reports a content type without a slash, `FASTIFY-020` a missing method, and `HELMET-013`, `HELMET-014`, `HELMET-016` and `HELMET-017` the old option names.
 - `TLR-001` no longer warns about `render(null, { wrapper })`.
 - `NEST-OAS-006` no longer warns about an option that is switched off.
-- Wrong or imprecise requirement and fix texts: `COOKIE-PARSER-005`, `MIKRO-009`, `MIKRO-011`, `NEST-FILTER-001`, `NEST-GLOBAL-003`, `NEST-OAS-006`, `NEST-PIPE-001`, `NEST-ROUTE-002`, `NODEMAILER-004`, `NODEMAILER-007`, `RXJS-006`, `RXJS-007`, `SUPERTEST-006`, `SUPERTEST-007`, `TAILWIND-002`, `TAILWIND-005`, `TAILWIND-006`, `TLR-001`, `TLUE-008`, `TLUE-009`, `TLUE-010`, `VITE-001`, `VITE-002`, `VITE-REACT-007`, `VITEST-002`.
+- `AXIOS-008` and `AXIOS-011` to `AXIOS-013` no longer warn about a call without a config object, `ELYSIA-006` about `as()`, `TRPC-006` and `TRPC-007` about `errorFormatter: null`, and `YUP-004` and `YUP-005` about a call with a second argument that works.
+- `CLERK-NEXT-002` also finds `auth.protect()` with `auth` from the package root.
+- `GRAPHQL-002` to `GRAPHQL-006` also find the file form with an extension, `GRAPHQL-011` also `assertValidName`, and `SOCKETIO-006` also `io.sockets.clients()`.
+- `ELYSIA-001` also covers the default import, and the `yup` and `@trpc/server` rules follow a chain of calls.
+- Wrong or imprecise requirement and fix texts: `APOLLO-014`, `APOLLO-015`, `APOLLO-022`, `APOLLO-023`, `APOLLO-027`, `AXIOS-011` to `AXIOS-013`, `BETTER-AUTH-004`, `COOKIE-PARSER-005`, `CORS-002`, `DRIZZLE-012`, `ELYSIA-006`, `GRAPHQL-011`, `GRAPHQL-018` to `GRAPHQL-020`, `GRAPHQL-024`, `JOSE-001`, `MIKRO-009`, `MIKRO-011`, `NEST-FILTER-001`, `NEST-GLOBAL-003`, `NEST-OAS-006`, `NEST-PIPE-001`, `NEST-ROUTE-002`, `NEXT-FILE-001`, `NEXTAUTH-005`, `NODEMAILER-004`, `NODEMAILER-007`, `PASSPORT-002`, `PASSPORT-004`, `PASSPORT-005`, `PRISMA-014`, `RESEND-007`, `RXJS-006`, `RXJS-007`, `SOCKETIO-006`, `SOCKETIO-007`, `STRIPE-018`, `STRIPE-019`, `SUPERTEST-006`, `SUPERTEST-007`, `TAILWIND-002`, `TAILWIND-005`, `TAILWIND-006`, `TLR-001`, `TLUE-008`, `TLUE-009`, `TLUE-010`, `TRPC-001`, `TRPC-006`, `TRPC-007`, `TRPC-010`, `TRPC-018`, `VALIBOT-001`, `VALIBOT-009`, `VALIBOT-010`, `VALIBOT-012`, `VALIBOT-013`, `VALIBOT-015`, `VALIBOT-016`, `VITE-001`, `VITE-002`, `VITE-REACT-007`, `VITEST-002`.
 - Best practices of the audited packs were run against the real packages. 567 texts changed: wrong defaults, option names, error messages, examples and links. 91 of them went from `must` to `should`, because the program still works without the advice. `AWS-S3-BP-019`, `MIKROORM-BP-027`, `NEST-BP-031`, `REACT-DOM-BP-002` and `RXJS-BP-008` are now `must`: the upload fails, the call throws, the program does not start, or one user gets the identity of another.
+- Best practices of `@nestjs/bullmq`, `@nestjs/config`, `@nestjs/graphql`, `@nestjs/jwt`, `@nestjs/mongoose`, `@nestjs/throttler`, `@nestjs/typeorm` and `@nestjs/websockets` were run in the same way. 148 of 187 texts changed, 32 of them from `must` to `should`. `NEST-BULLMQ-BP-004`, `NEST-GQL-BP-008`, `NEST-JWT-BP-021`, `NEST-TYPEORM-BP-011`, `NEST-WS-BP-009`, `NEST-WS-BP-012` are now `must`.
+- Unsafe examples in these practices are corrected: `clockTolerance: '30s'` accepted expired tokens (`NEST-JWT-BP-014`), a password reset token worked as an access token (`NEST-JWT-BP-004`, `NEST-JWT-BP-021`), `verifyClient` admitted every client on socket.io (`NEST-WS-BP-003`, `NEST-WS-BP-012`), `cors` did not stop a foreign origin on the websocket transport (`NEST-WS-BP-011`), and a made-up `x-api-key` avoided the rate limit (`NEST-THROTTLE-BP-018`).
+- Best practices of `bullmq`, `express`, `fastify`, `helmet`, `ioredis`, `kysely`, `mongoose`, `mysql2`, `pg`, `redis`, `sequelize` and `typeorm` were run in the same way. 282 of 384 texts changed. Unsafe examples are corrected: the nonce was the same for every visitor (`HELMET-BP-007`), the error handler sent internal messages to the client (`EXPRESS-BP-008`, `FASTIFY-BP-023`), passwords went into the log (`FASTIFY-BP-028`), and a stream error ended the process (`FASTIFY-BP-026`).
+- Examples that lost data are corrected: the BullMQ migration deleted every schedule (`BULLMQ-BP-006`), an open transaction went back to the pool (`MYSQL2-BP-020`), ten parallel `WATCH` runs overwrote each other (`REDIS-BP-018`), and an abandoned `blpop` removed the next item (`IOREDIS-BP-009`).
+- Best practices of `@apollo/server`, `@clerk/nextjs`, `@prisma/client`, `@trpc/server`, `axios`, `better-auth`, `cors`, `drizzle-orm`, `elysia`, `graphql`, `hono`, `jose`, `jsonwebtoken`, `multer`, `next`, `next-auth`, `passport`, `resend`, `socket.io`, `stripe`, `valibot` and `yup` were run in the same way. 563 of 778 texts changed, 56 of them from `must` to `should`, and the practices of `stripe` now have a severity. `BETTER-AUTH-BP-028`, `BETTER-AUTH-BP-034`, `BETTER-AUTH-BP-046`, `CLERK-NEXT-BP-010`, `CLERK-NEXT-BP-021`, `CLERK-NEXT-BP-026`, `GRAPHQL-BP-034`, `JWT-BP-007`, `JWT-BP-015`, `NEXT-BP-027`, `NEXT-BP-043`, `NEXT-BP-057`, `NEXTAUTH-BP-004`, `NEXTAUTH-BP-012`, `NEXTAUTH-BP-013`, `NEXTAUTH-BP-018`, `NEXTAUTH-BP-039`, `PASSPORT-BP-007`, `PASSPORT-BP-013`, `PRISMA-BP-016`, `SOCKETIO-BP-009`, `SOCKETIO-BP-019`, `VALIBOT-BP-014`, `VALIBOT-BP-036` and `YUP-BP-009` are now `must`. Unsafe examples are corrected: anyone could call `createSession` and get the session of any user (`NEXT-BP-042`), the example logger wrote access tokens in production (`NEXTAUTH-BP-009`), a forged callback signed the visitor in to the account of the attacker (`PASSPORT-BP-008`), an empty key signed tokens (`JWT-BP-014`), `cors(list)` allowed every origin (`CORS-BP-001`, `CORS-BP-003`), and the connection did not check the certificate of the database (`PRISMA-BP-022`).
+- More unsafe examples are corrected: a client that sent `Host: localhost` needed no token (`HONO-BP-002`, `HONO-BP-016`), the role came from a request header (`ELYSIA-BP-018`), any `Authorization` header was accepted (`ELYSIA-BP-009`), a cookie without a signature was accepted (`ELYSIA-BP-032`), the response contained the password (`ELYSIA-BP-004`), the id `..` left the allowed path (`AXIOS-BP-025`), internal error messages went to the client (`TRPC-BP-026`, `TRPC-BP-027`), whole inputs went into the log (`TRPC-BP-038`), and a client that disconnected left its listener behind (`TRPC-BP-034`).
+- The `socket.io` practices now authorize every client: a wrong token was accepted when another client had already opened the namespace (`SOCKETIO-BP-019`), the example that revokes access disconnected nobody (`SOCKETIO-BP-026`), and one bad event from a client ended the server (`SOCKETIO-BP-001`, `SOCKETIO-BP-016`).
+- `APOLLO-BP-027` now warns that a `defaultMaxAge` above 0 makes personal answers `public`. The error examples of `APOLLO-BP-015` and `APOLLO-BP-034` sent internal messages to the client, and an explicit `null` avoided the list limit of `GRAPHQL-BP-027`.
+- Unsafe `better-auth` practices are corrected: `*.vercel.app` in `allowedHosts` trusted the sites of every other customer (`BETTER-AUTH-BP-008`), a provider in `trustedProviders` could take over an account with an unverified address (`BETTER-AUTH-BP-028`), the domain check did not cover email and password (`BETTER-AUTH-BP-027`), and the text now says that a magic link, OAuth or a passkey skips the second factor (`BETTER-AUTH-BP-034`). A new first entry in `secrets` signs every user out (`BETTER-AUTH-BP-009`), and the roles of `BETTER-AUTH-BP-035` left the owner without any right.
+- `CLERK-NEXT-BP-010` built the sign-in URL from the `Host` header, so a forged header redirected to a foreign site. `CLERK-NEXT-BP-026` lost an event when its write failed, the example of `CLERK-NEXT-BP-021` crashed, and `CLERK-NEXT-BP-037` called the `__session` cookie HttpOnly although scripts can read it. `CLERK-NEXT-BP-012` now says that `auth.protect()` redirects in a Route Handler and a Server Action too.
+- `YUP-BP-004` said that `exact()` drops unknown keys, but it rejects them. `VALIBOT-BP-018` now warns that an async schema in a sync parent skips the check and reports success, and the example of `VALIBOT-BP-033` accepted an invalid date.
+- `NEXTAUTH-BP-007` now warns that a path in `NEXTAUTH_URL` which is not the auth path opens the pages below it without a login. The policy of `NEXT-BP-068` made every request fail, and the page in `NEXTAUTH-BP-032` redirected to itself forever.
+- Examples that lost data or money are corrected: a failed `POST` was sent up to four times (`AXIOS-BP-019`), a write replaced every status (`PRISMA-BP-016`), a transfer to a missing account lost the money without an error (`PRISMA-BP-043`), each run of a migration multiplied the amounts again (`DRIZZLE-BP-009`), a second attempt had a new idempotency key and refunded twice (`STRIPE-BP-004`), amounts in ISK and UGX were 100 times too small (`STRIPE-BP-007`), and an event was lost when its handler failed (`STRIPE-BP-059`).
 - `NEST-BP-031` advised to keep the signed-in user in a durable provider. With a per-tenant context, every user of the tenant then got the identity of the first one. The advice is now the opposite.
 - The `@tanstack/react-query` documents said that a throwing `select` leaves the query successful. The observer goes into the error state.
 - The `i18next` pack cites the pinned release 27.2.12 instead of 27.2.15.

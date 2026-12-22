@@ -1,0 +1,109 @@
+[
+  {
+    "rule": "OPENAPI-FETCH-010",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { createPathBasedClient } from 'openapi-fetch';",
+        "const c: any = createPathBasedClient<any>({}); c.use({ onRequest() {} });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-010",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import createClient from 'openapi-fetch';",
+        "const c = createClient<any>({}); c.use({ onRequest() {} });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-011",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { serializePrimitiveParam } from 'openapi-fetch';",
+        "serializePrimitiveParam('a', { b: 1 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-011",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { serializePrimitiveParam } from 'openapi-fetch';",
+        "serializePrimitiveParam('a', 'x');"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-001",
+    "blocks": true,
+    "name": "no client",
+    "files": {
+      "src/a.tsx": [
+        "import { wrapAsPathBasedClient } from 'openapi-fetch';",
+        "export const api = () => wrapAsPathBasedClient();"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-001",
+    "blocks": false,
+    "name": "client",
+    "files": {
+      "src/a.tsx": [
+        "import createClient, { wrapAsPathBasedClient } from 'openapi-fetch';",
+        "const client = createClient<any>({ baseUrl: 'https://api.example.com' });",
+        "export const api = () => { wrapAsPathBasedClient(client); };"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-002",
+    "blocks": true,
+    "name": "no options",
+    "files": {
+      "src/a.tsx": [
+        "import { createFinalURL } from 'openapi-fetch';",
+        "export const url = (id = '1') => createFinalURL('/users/' + id);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-002",
+    "blocks": false,
+    "name": "options",
+    "files": {
+      "src/a.tsx": [
+        "import { createFinalURL, createQuerySerializer, defaultPathSerializer } from 'openapi-fetch';",
+        "export const url = () => createFinalURL('/users', { baseUrl: '', params: { query: { page: 1 } }, querySerializer: createQuerySerializer(), pathSerializer: defaultPathSerializer } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-003",
+    "blocks": true,
+    "name": "no url",
+    "files": {
+      "src/a.tsx": [
+        "import { removeTrailingSlash } from 'openapi-fetch';",
+        "export const base = () => removeTrailingSlash(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAPI-FETCH-003",
+    "blocks": false,
+    "name": "empty or env",
+    "files": {
+      "src/a.tsx": [
+        "import { removeTrailingSlash } from 'openapi-fetch';",
+        "export const base = () => [removeTrailingSlash(''), removeTrailingSlash(process.env.API_URL ?? 'http://localhost/')];"
+      ]
+    }
+  }
+]

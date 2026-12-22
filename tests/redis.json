@@ -1,0 +1,262 @@
+[
+  {
+    "rule": "REDIS-003",
+    "blocks": true,
+    "name": "client-side cache with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({",
+        "  url: process.env.REDIS_URL,",
+        "  RESP: 2,",
+        "  clientSideCache: { ttl: 60000, maxEntries: 1000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-003",
+    "blocks": false,
+    "name": "RESP null means the default",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: null as any, clientSideCache: { ttl: 0 } });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-003",
+    "blocks": false,
+    "name": "cache disabled with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, clientSideCache: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-003",
+    "blocks": false,
+    "name": "RESP from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const make = (RESP: 2 | 3) => createClient({ RESP, clientSideCache: { ttl: 0 } });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-004",
+    "blocks": true,
+    "name": "cluster cache with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createCluster } from 'redis';",
+        "export const cluster = createCluster({",
+        "  rootNodes: [{ url: 'redis://localhost:7000' }],",
+        "  RESP: 2,",
+        "  clientSideCache: { ttl: 60000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-004",
+    "blocks": false,
+    "name": "RESP null on a cluster",
+    "files": {
+      "src/a.ts": [
+        "import { createCluster } from 'redis';",
+        "export const cluster = createCluster({",
+        "  rootNodes: [{ url: 'redis://localhost:7000' }],",
+        "  RESP: null as any,",
+        "  clientSideCache: { ttl: 60000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-004",
+    "blocks": false,
+    "name": "default RESP on a cluster",
+    "files": {
+      "src/a.ts": [
+        "import { createCluster } from 'redis';",
+        "export const cluster = createCluster({",
+        "  rootNodes: [{ url: 'redis://localhost:7000' }],",
+        "  clientSideCache: { ttl: 60000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-005",
+    "blocks": true,
+    "name": "sentinel cache with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createSentinel } from 'redis';",
+        "export const sentinel = createSentinel({",
+        "  name: 'mymaster',",
+        "  sentinelRootNodes: [{ host: 'localhost', port: 26379 }],",
+        "  RESP: 2,",
+        "  clientSideCache: { ttl: 60000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-005",
+    "blocks": false,
+    "name": "RESP null on a sentinel",
+    "files": {
+      "src/a.ts": [
+        "import { createSentinel } from 'redis';",
+        "export const sentinel = createSentinel({",
+        "  name: 'mymaster',",
+        "  sentinelRootNodes: [{ host: 'localhost', port: 26379 }],",
+        "  RESP: null as any,",
+        "  clientSideCache: { ttl: 60000 },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-005",
+    "blocks": false,
+    "name": "RESP 2 without a cache",
+    "files": {
+      "src/a.ts": [
+        "import { createSentinel } from 'redis';",
+        "export const sentinel = createSentinel({",
+        "  name: 'mymaster',",
+        "  sentinelRootNodes: [{ host: 'localhost', port: 26379 }],",
+        "  RESP: 2,",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-006",
+    "blocks": true,
+    "name": "invalidation events with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, emitInvalidate: true });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-006",
+    "blocks": false,
+    "name": "emitInvalidate false",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, emitInvalidate: false });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-006",
+    "blocks": false,
+    "name": "RESP undefined",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: undefined, emitInvalidate: true });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-006",
+    "blocks": false,
+    "name": "RESP null",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: null as any, emitInvalidate: true });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-007",
+    "blocks": true,
+    "name": "cache and invalidation events",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ clientSideCache: { ttl: 0 }, emitInvalidate: true });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-007",
+    "blocks": false,
+    "name": "emitInvalidate false",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ clientSideCache: { ttl: 0 }, emitInvalidate: false });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-007",
+    "blocks": false,
+    "name": "cache disabled",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ clientSideCache: undefined, emitInvalidate: true });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-008",
+    "blocks": true,
+    "name": "maintenance notifications with RESP 2",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, maintNotifications: 'auto' });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-008",
+    "blocks": false,
+    "name": "disabled",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, maintNotifications: 'disabled' });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-008",
+    "blocks": false,
+    "name": "not set",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: 2, maintNotifications: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "REDIS-008",
+    "blocks": false,
+    "name": "RESP null",
+    "files": {
+      "src/a.ts": [
+        "import { createClient } from 'redis';",
+        "export const client = createClient({ RESP: null as any, maintNotifications: 'auto' });"
+      ]
+    }
+  }
+]

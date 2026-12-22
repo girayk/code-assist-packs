@@ -1,0 +1,227 @@
+[
+  {
+    "rule": "KYSELY-002",
+    "blocks": true,
+    "name": "config without a dialect",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "export const db = new Kysely({})"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-002",
+    "blocks": true,
+    "name": "only plugins",
+    "files": {
+      "src/a.ts": [
+        "import { CamelCasePlugin, Kysely } from 'kysely'",
+        "export const db = new Kysely({ plugins: [new CamelCasePlugin()] })"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-002",
+    "blocks": false,
+    "name": "dialect instance",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export const f = () => sql`select 1`.execute(db)"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-002",
+    "blocks": false,
+    "name": "dialect set later",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const config: any = {}",
+        "config.dialect = new PostgresDialect({ pool: new Pool() })",
+        "export const db = new Kysely<any>(config)"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-002",
+    "blocks": false,
+    "name": "dialect from a spread config",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const base = { dialect: new PostgresDialect({ pool: new Pool() }) }",
+        "export const make = (extra: any = {}) => new Kysely<any>({ ...base, ...extra })"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-005",
+    "blocks": true,
+    "name": "nested transaction on trx",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().execute(async (trx) => {",
+        "    await trx.transaction().execute(async (inner: any) => { await sql`select 1`.execute(inner) })",
+        "  })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-005",
+    "blocks": true,
+    "name": "destroy on trx after an isolation level",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().setIsolationLevel('serializable').execute(async (trx) => {",
+        "    await sql`select 1`.execute(trx)",
+        "    await trx.destroy()",
+        "  })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-005",
+    "blocks": false,
+    "name": "transaction on a dedicated connection",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.connection().execute(async (conn) => {",
+        "    await conn.transaction().execute(async (trx) => { await sql`select 1`.execute(trx) })",
+        "  })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-005",
+    "blocks": false,
+    "name": "savepoint on a controlled transaction",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  const trx = await db.startTransaction().execute()",
+        "  const sp = await trx.savepoint('a').execute()",
+        "  await sp.rollbackToSavepoint('a').execute()",
+        "  await sp.commit().execute()",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-005",
+    "blocks": false,
+    "name": "destroy on the root instance",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().execute(async (trx) => { await sql`select 1`.execute(trx) })",
+        "  await db.destroy()",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-006",
+    "blocks": true,
+    "name": "execute without a callback",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().execute(undefined as any)",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-006",
+    "blocks": true,
+    "name": "array of queries",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().execute([sql`select 1`, sql`select 2`] as any)",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-006",
+    "blocks": false,
+    "name": "async callback",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  await db.transaction().execute(async (trx) => { await sql`select 1`.execute(trx) })",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-006",
+    "blocks": false,
+    "name": "bound method",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "const service = { n: 1, async work(trx: any) { await sql`select ${this.n}::int`.execute(trx) } }",
+        "export async function f() {",
+        "  await db.transaction().execute(service.work.bind(service))",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "KYSELY-006",
+    "blocks": false,
+    "name": "controlled transaction has no callback",
+    "files": {
+      "src/a.ts": [
+        "import { Kysely, PostgresDialect, sql } from 'kysely'",
+        "import { Pool } from 'pg'",
+        "const db = new Kysely<any>({ dialect: new PostgresDialect({ pool: new Pool() }) })",
+        "export async function f() {",
+        "  const trx = await db.startTransaction().execute()",
+        "  await trx.commit().execute()",
+        "}"
+      ]
+    }
+  }
+]

@@ -69,10 +69,10 @@
         "argument": 1,
         "rule": {
           "id": "NEST-SCHED-001",
-          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
-          "requirement": "Explicit Cron names must be unique in the same active registry.",
+          "source": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Two active @Cron jobs with the same name stop the startup with \"Cron Job with the given name (...) already exists\".",
           "fix": "Rename one of the Cron jobs or register it only once.",
-          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/cron-jobs.spec.ts#L400-L425"
+          "test": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/tests/e2e/cron-jobs.spec.ts#L400-L425"
         },
         "field": "name"
       },
@@ -95,10 +95,10 @@
         "argument": 0,
         "rule": {
           "id": "NEST-SCHED-002",
-          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
-          "requirement": "Explicit Interval names must be unique in the same active registry.",
+          "source": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Two active @Interval jobs with the same name stop the startup with \"Interval with the given name (...) already exists\".",
           "fix": "Rename one of the Interval jobs or register it only once.",
-          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/interval.spec.ts#L214-L240"
+          "test": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/tests/e2e/interval.spec.ts#L214-L240"
         }
       },
       {
@@ -120,10 +120,10 @@
         "argument": 0,
         "rule": {
           "id": "NEST-SCHED-003",
-          "source": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/lib/scheduler.orchestrator.ts#L133-L165",
-          "requirement": "Explicit Timeout names must be unique in the same active registry.",
+          "source": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/lib/scheduler.orchestrator.ts#L133-L165",
+          "requirement": "Two active @Timeout jobs with the same name stop the startup with \"Timeout with the given name (...) already exists\".",
           "fix": "Rename one of the Timeout jobs or register it only once.",
-          "test": "https://github.com/nestjs/schedule/blob/7ed2e323edd7e6eb167d89b61b4e99dc14b50334/tests/e2e/timeout.spec.ts#L174-L200"
+          "test": "https://github.com/nestjs/schedule/blob/3c29c582c4ce17a080d0e9451f64a91c4ccb7cc1/tests/e2e/timeout.spec.ts#L174-L200"
         }
       }
     ],

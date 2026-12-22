@@ -6,7 +6,7 @@ monorepo packages `packages/graphql`, `packages/apollo`, `packages/mercurius`, p
 checkout and the archived official documentation; every citation is a pinned
 `blob/<sha>/...#Lx-Ly` permalink or an archived docs URL.
 
-- Rules: **6** unique ids, prefix `NEST-GQL-` — **3 blocking**, **3 advisory**.
+- Rules: **6** unique ids, prefix `NEST-GQL-` — **6 blocking**, **0 advisory**.
 - Best practices: **24** entries, prefix `NEST-GQL-BP-`, across the 5 required topics.
 - Engine-independent contract inventory: **48** numbered rows in [`sdk-contracts.md`](sdk-contracts.md).
 - Per-rule status and justification: [`evidence.md`](evidence.md).
@@ -18,9 +18,9 @@ checkout and the archived official documentation; every citation is a pinned
 | NEST-GQL-001 | `checks` `nonEmptyString` on `registerEnumType` argument 1 `name` | yes | `registerEnumType` throws unless the options object carries a non-empty string `name`. |
 | NEST-GQL-002 | `checks` `nonEmptyString` on `createUnionType` argument 0 `name` | yes | `createUnionType` throws unless the options object carries a non-empty string `name`. |
 | NEST-GQL-003 | `checks` `function` on `createUnionType` argument 0 `types` | yes | Union member types must be supplied as a thunk (`() => [A, B]`), never as an array. |
-| NEST-GQL-004 | `argumentContract` `decoratorTarget` rejecting `accessor` | no | `@ResolveField()` only installs resolver metadata for methods; a getter is silently ignored. |
-| NEST-GQL-005 | `argumentContract` `function` on path `driver` of `GraphQLModule.forRoot` argument 0 | no | `forRoot` requires a driver class: `assertDriver` throws `Missing "driver" option...` and the class is bound with `useClass`. |
-| NEST-GQL-006 | `argumentContract` `function` on path `driver` of `GraphQLModule.forRootAsync` argument 0 | no | `forRootAsync` reads the driver from the async options object itself; the factory result is `Omit<T, 'driver'>`. |
+| NEST-GQL-004 | `argumentContract` `decoratorTarget` rejecting `accessor` | yes | `@ResolveField()` only installs resolver metadata for methods; on a getter the metadata decorator throws a `TypeError`. |
+| NEST-GQL-005 | `argumentContract` `function` on path `driver` of `GraphQLModule.forRoot` argument 0 | yes | `forRoot` requires a driver class: `assertDriver` throws `Missing "driver" option...` and the class is bound with `useClass`. |
+| NEST-GQL-006 | `argumentContract` `function` on path `driver` of `GraphQLModule.forRootAsync` argument 0 | yes | `forRootAsync` reads the driver from the async options object itself; the factory result is `Omit<T, 'driver'>`. |
 
 NEST-GQL-005 and NEST-GQL-006 are located with `within: { decorator: Module, field: imports }` so they
 also fire where GraphQL modules are actually registered (`@Module({ imports: [...] })`) and not only
@@ -56,8 +56,8 @@ Related research notes kept for this pack line:
   have paired upstream rejection tests in `tests/type-factories/enum-union-options-validation.spec.ts`
   (NEST-GQL-001 … NEST-GQL-003). No `manifest` declaration is added: `manifest.json` records
   `"engines": null` for 14.2.2, so there is no published `engines.node` range to compare against.
-- Every other rule (NEST-GQL-004, NEST-GQL-005, NEST-GQL-006) is `advisory`. NEST-GQL-005/006 detect
-  the `assertDriver` throw, which has no paired upstream test, so they may not fail a build.
+- NEST-GQL-004, NEST-GQL-005 and NEST-GQL-006 block without a paired upstream test: the failure
+  follows from the cited source and was reproduced with the pinned package.
 - NEST-GQL-005/006 only report when the options object is a literal. Options passed as a variable,
   built by a call, or spread from another object stay `unknown`, and so does a `driver` given as an
   imported class (the engine cannot resolve a constructor from another package), so a canonical

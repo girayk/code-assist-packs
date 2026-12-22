@@ -1,0 +1,100 @@
+[
+  {
+    "rule": "TQ-TABLE-013",
+    "blocks": true,
+    "files": {
+      "src/b.tsx": [
+        "import { useTable, tableFeatures } from '@tanstack/react-table';",
+        "export function A() { useTable({ features: tableFeatures({}), columns: [], data: [] }, 'x' as any); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-013",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useTable, tableFeatures } from '@tanstack/react-table';",
+        "export function A() { useTable({ features: tableFeatures({}), columns: [], data: [] }); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-013",
+    "blocks": false,
+    "files": {
+      "src/b.tsx": [
+        "import { useTable, tableFeatures } from '@tanstack/react-table';",
+        "export function A() { useTable({ features: tableFeatures({}), columns: [], data: [] }, s => s); return null; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-005",
+    "blocks": true,
+    "name": "v8 hook",
+    "files": {
+      "src/a.tsx": [
+        "import { useReactTable } from '@tanstack/react-table';",
+        "export function Table() { const table = useReactTable({ data: [], columns: [] } as any); return <p>{String(table)}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-005",
+    "blocks": false,
+    "name": "legacy entry",
+    "files": {
+      "src/a.tsx": [
+        "import { getCoreRowModel, useLegacyTable as useReactTable } from '@tanstack/react-table/legacy';",
+        "const data: any[] = [];",
+        "const columns: any[] = [];",
+        "export function Table() { const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() } as any); return <p>{table.getRowModel().rows.length}</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-006",
+    "blocks": true,
+    "name": "v8 row models",
+    "files": {
+      "src/a.tsx": [
+        "import { getPaginationRowModel, getSortedRowModel } from '@tanstack/react-table';",
+        "export const options = () => ({ getSortedRowModel: getSortedRowModel(), getPaginationRowModel: getPaginationRowModel() });"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-006",
+    "blocks": false,
+    "name": "v9 row models",
+    "files": {
+      "src/a.tsx": [
+        "import { createPaginatedRowModel, tableFeatures } from '@tanstack/react-table';",
+        "export const features = () => { tableFeatures({ paginatedRowModel: createPaginatedRowModel() } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-012",
+    "blocks": true,
+    "name": "legacy from the main entry",
+    "files": {
+      "src/a.tsx": [
+        "import { legacyCreateColumnHelper } from '@tanstack/react-table';",
+        "export const helper = () => legacyCreateColumnHelper();"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-TABLE-012",
+    "blocks": false,
+    "name": "legacy entry",
+    "files": {
+      "src/a.tsx": [
+        "import { legacyCreateColumnHelper } from '@tanstack/react-table/legacy';",
+        "export const helper = () => { legacyCreateColumnHelper<any>(); };"
+      ]
+    }
+  }
+]

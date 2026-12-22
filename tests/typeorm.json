@@ -1,0 +1,521 @@
+[
+  {
+    "rule": "TYPEORM-002",
+    "blocks": true,
+    "name": "getRepository in a function",
+    "files": {
+      "src/a.ts": [
+        "import { getRepository } from 'typeorm';",
+        "export async function list(entity: string) {",
+        "  return getRepository(entity).find();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-002",
+    "blocks": true,
+    "name": "namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as orm from 'typeorm';",
+        "export async function boot() {",
+        "  return orm.createConnection();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-002",
+    "blocks": false,
+    "name": "method of the DataSource",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const list = () => ds.getRepository(User).find();"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-002",
+    "blocks": false,
+    "name": "own helper with the same name",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column, type EntityTarget, type ObjectLiteral } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "function getRepository<T extends ObjectLiteral>(entity: EntityTarget<T>) { return ds.getRepository(entity); }",
+        "export const list = () => getRepository(User).find();"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-003",
+    "blocks": true,
+    "name": "useContainer at startup",
+    "files": {
+      "src/a.ts": [
+        "import { useContainer } from 'typeorm';",
+        "const container = { get: (type: new () => object) => new type() };",
+        "export function boot() { useContainer(container); }"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-003",
+    "blocks": false,
+    "name": "own container helper",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "const registry = new Map<string, unknown>();",
+        "function useContainer(key: string, value: unknown) { registry.set(key, value); }",
+        "export function boot() { useContainer('ds', ds); return registry.size; }"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-004",
+    "blocks": true,
+    "name": "new Connection",
+    "files": {
+      "src/a.ts": [
+        "import { Connection } from 'typeorm';",
+        "export const connect = () => new Connection({ type: 'postgres' });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-004",
+    "blocks": true,
+    "name": "new ConnectionManager",
+    "files": {
+      "src/a.ts": [
+        "import { ConnectionManager } from 'typeorm';",
+        "export const connections = new ConnectionManager();"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-004",
+    "blocks": false,
+    "name": "new DataSource",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-004",
+    "blocks": false,
+    "name": "own class with the same name",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "class ConnectionManager { all = [ds]; }",
+        "export const count = () => new ConnectionManager().all.length;"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-005",
+    "blocks": true,
+    "name": "EntityRepository",
+    "files": {
+      "src/a.ts": [
+        "import { EntityRepository, Repository } from 'typeorm';",
+        "class User { id!: number; }",
+        "@EntityRepository(User) export class UserRepository extends Repository<User> {}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-005",
+    "blocks": false,
+    "name": "extend()",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const users = ds.getRepository(User).extend({ byName(name: string) { return this.findOneBy({ name }); } });",
+        "export const find = () => users.byName('a');"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": true,
+    "name": "findByIds on a repository",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export async function load() {",
+        "  return ds.getRepository(User).findByIds([1, 2]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": true,
+    "name": "exist on a repository constant",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "const users = ds.getRepository(User);",
+        "export async function taken(name: string) {",
+        "  return users.exist({ where: { name } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": true,
+    "name": "findOneById on the manager",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export async function load() {",
+        "  return ds.manager.findOneById(User, 1);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": false,
+    "name": "method added with extend()",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column, In } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const users = ds.getRepository(User).extend({ findByIds(ids: number[]) { return this.findBy({ id: In(ids) }); } });",
+        "export const load = () => users.findByIds([1]);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": false,
+    "name": "method added to the prototype",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column, Repository } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "(Repository.prototype as any).exist = Repository.prototype.exists;",
+        "export const any = () => (ds.getRepository(User) as any).exist();"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-006",
+    "blocks": false,
+    "name": "MongoRepository keeps findByIds",
+    "files": {
+      "package.json": [
+        "{ \"name\": \"case\", \"type\": \"module\", \"dependencies\": { \"typeorm\": \"1.1.4\", \"mongodb\": \"7.0.0\" } }"
+      ],
+      "src/a.ts": [
+        "import { DataSource, Entity, ObjectIdColumn, Column } from 'typeorm';",
+        "import { ObjectId } from 'mongodb';",
+        "@Entity() export class User { @ObjectIdColumn() id!: ObjectId; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'mongodb', url: process.env.MONGO_URL, entities: [User] });",
+        "export const load = () => (ds.getRepository(User) as any).findByIds(['6b2a9627e686f4770bf79db7']);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-007",
+    "blocks": true,
+    "name": "only order",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "const users = ds.getRepository(User);",
+        "export async function latest() {",
+        "  return users.findOne({ order: { id: 'DESC' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-007",
+    "blocks": true,
+    "name": "where: undefined",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const first = () => ds.getRepository(User).findOne({ where: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-007",
+    "blocks": false,
+    "name": "empty where",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const latest = () => ds.getRepository(User).findOne({ where: {}, order: { id: 'DESC' } });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-007",
+    "blocks": false,
+    "name": "where from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column, type FindOneOptions } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const one = (options: FindOneOptions<User> = { where: { id: 1 } }) => ds.getRepository(User).findOne({ order: { id: 'ASC' }, ...options });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-007",
+    "blocks": false,
+    "name": "MongoRepository needs no where",
+    "files": {
+      "package.json": [
+        "{ \"name\": \"case\", \"type\": \"module\", \"dependencies\": { \"typeorm\": \"1.1.4\", \"mongodb\": \"7.0.0\" } }"
+      ],
+      "src/a.ts": [
+        "import { DataSource, Entity, ObjectIdColumn, Column } from 'typeorm';",
+        "import { ObjectId } from 'mongodb';",
+        "@Entity() export class User { @ObjectIdColumn() id!: ObjectId; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'mongodb', url: process.env.MONGO_URL, entities: [User] });",
+        "export const latest = () => ds.getRepository(User).findOne({ order: { id: 'DESC' } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-008",
+    "blocks": true,
+    "name": "only order",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export async function latest() {",
+        "  return ds.manager.findOne(User, { order: { id: 'DESC' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-008",
+    "blocks": false,
+    "name": "with where",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const byId = (id: number) => ds.manager.findOne(User, { where: { id } });"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-008",
+    "blocks": false,
+    "name": "MongoEntityManager needs no where",
+    "files": {
+      "package.json": [
+        "{ \"name\": \"case\", \"type\": \"module\", \"dependencies\": { \"typeorm\": \"1.1.4\", \"mongodb\": \"7.0.0\" } }"
+      ],
+      "src/a.ts": [
+        "import { DataSource, Entity, ObjectIdColumn, Column } from 'typeorm';",
+        "import { ObjectId } from 'mongodb';",
+        "@Entity() export class User { @ObjectIdColumn() id!: ObjectId; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'mongodb', url: process.env.MONGO_URL, entities: [User] });",
+        "export const latest = () => ds.manager.findOne(User, { order: { id: 'DESC' } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-009",
+    "blocks": true,
+    "name": "update with {}",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export async function reset() {",
+        "  await ds.getRepository(User).update({}, { name: '' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-009",
+    "blocks": true,
+    "name": "delete with an empty list",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "const users = ds.getRepository(User);",
+        "export async function wipe() {",
+        "  await users.delete([]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-009",
+    "blocks": false,
+    "name": "id 0",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const remove = () => ds.getRepository(User).delete(0);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-009",
+    "blocks": false,
+    "name": "criteria filled later",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const remove = (id: number) => {",
+        "  const where: { id?: number } = {};",
+        "  where.id = id;",
+        "  return ds.getRepository(User).delete(where);",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-009",
+    "blocks": false,
+    "name": "MongoRepository accepts {}",
+    "files": {
+      "package.json": [
+        "{ \"name\": \"case\", \"type\": \"module\", \"dependencies\": { \"typeorm\": \"1.1.4\", \"mongodb\": \"7.0.0\" } }"
+      ],
+      "src/a.ts": [
+        "import { DataSource, Entity, ObjectIdColumn, Column } from 'typeorm';",
+        "import { ObjectId } from 'mongodb';",
+        "@Entity() export class User { @ObjectIdColumn() id!: ObjectId; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'mongodb', url: process.env.MONGO_URL, entities: [User] });",
+        "export const wipe = () => ds.getRepository(User).delete({});"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-010",
+    "blocks": true,
+    "name": "delete with {}",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export async function wipe() {",
+        "  await ds.manager.delete(User, {});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-010",
+    "blocks": false,
+    "name": "delete by id list",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, Entity, PrimaryGeneratedColumn, Column } from 'typeorm';",
+        "@Entity() export class User { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'postgres', url: process.env.DATABASE_URL, entities: [User] });",
+        "export const remove = () => ds.manager.delete(User, [1, 2]);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-010",
+    "blocks": false,
+    "name": "MongoEntityManager accepts {}",
+    "files": {
+      "package.json": [
+        "{ \"name\": \"case\", \"type\": \"module\", \"dependencies\": { \"typeorm\": \"1.1.4\", \"mongodb\": \"7.0.0\" } }"
+      ],
+      "src/a.ts": [
+        "import { DataSource, Entity, ObjectIdColumn, Column } from 'typeorm';",
+        "import { ObjectId } from 'mongodb';",
+        "@Entity() export class User { @ObjectIdColumn() id!: ObjectId; @Column({ type: 'varchar' }) name!: string; }",
+        "export const ds = new DataSource({ type: 'mongodb', url: process.env.MONGO_URL, entities: [User] });",
+        "export const wipe = () => ds.manager.delete(User, {} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-013",
+    "blocks": true,
+    "name": "no options",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource } from 'typeorm';",
+        "export const ds = new DataSource();"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-013",
+    "blocks": true,
+    "name": "a URL instead of options",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource } from 'typeorm';",
+        "export const connect = () => new DataSource('postgres://localhost/app' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TYPEORM-013",
+    "blocks": false,
+    "name": "options from a function",
+    "files": {
+      "src/a.ts": [
+        "import { DataSource, type DataSourceOptions } from 'typeorm';",
+        "const options = (): DataSourceOptions => ({ type: 'postgres', url: process.env.DATABASE_URL });",
+        "export const ds = new DataSource(options());"
+      ]
+    }
+  }
+]

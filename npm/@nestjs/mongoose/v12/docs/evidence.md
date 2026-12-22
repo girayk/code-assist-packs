@@ -19,27 +19,25 @@ Full commit of the archive checkout (new rules, best practices, all documents he
 
 - **Document (advisory)** — the selector only reports an explicit, provable literal misuse and never a
   shape the engine cannot resolve; the evidence is the documented runtime contract (source line + the
-  guard / token derivation it relies on). No rule in this pack is blocking, so no rule needs a paired
-  upstream rejection test.
+  guard / token derivation it relies on).
+- **Reproduced** — the rule blocks: the failure follows from the cited source and was reproduced with
+  the pinned package.
 
 ## Per-rule evidence (6 rules)
 
 | Rule | Layer | Status | Evidence | Source | Test |
 | --- | --- | --- | --- | --- | --- |
-| `NEST-MONGOOSE-001` | `MongooseModule.forFeature(models)` argument 0 | Document (advisory) | `forFeature` expects an array of model definitions and reduces over it; a missing argument is allowed by the rule (`allowMissing: true`). | https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose.providers.ts#L78-L87 | — |
+| `NEST-MONGOOSE-001` | `MongooseModule.forFeature(models)` argument 0 | Reproduced | `forFeature` expects an array of model definitions and reduces over it; a missing argument is allowed by the rule (`allowMissing: true`). | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.providers.ts#L78-L87 | — |
 | `NEST-MONGOOSE-002` | module graph: model visibility per connection | Document (advisory) | A model injected with `@InjectModel(name, connection)` must be registered with `forFeature` for that connection in a module visible to the owner. | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.module.ts#L35-L44 | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/tests/e2e/mongoose.spec.ts#L12-L32 |
-| `NEST-MONGOOSE-003` | `MongooseModule.forFeatureAsync(factories)` argument 0 | Document (advisory) — **new** | `createMongooseAsyncProviders` reduces over `modelFactories` (default `[]`), so a nullish or non-array value is not iterable; the rule uses the `array` test with `allowMissing: true` so an omitted argument stays valid. | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L124 | — |
-| `NEST-MONGOOSE-004` | `MongooseModule.forRootAsync(options)` argument 0 | Document (advisory) — **new** | `forRootAsync` reads `options.connectionName` on its first line and builds providers from `options`, so a missing, nullish or non-object argument fails before any connection is created; the `plainObject` test reports only provable non-object literals (identifiers and calls stay unresolved). | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L105-L111 | — |
-| `NEST-MONGOOSE-005` | `@InjectModel(model, connection?)` argument 0 | Document (advisory) — **new** | `getModelToken` builds `` `${model}Model` `` (or `` `${connectionToken}/${model}Model` ``), while `forFeature`/`forFeatureAsync` register providers under the same formula from their `name`; an empty-string name can never match a registered token. Identifier and member-expression names (`Cat.name`) stay unresolved. | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L14 | — |
-| `NEST-MONGOOSE-006` | `SchemaFactory.createForClass` / `DefinitionsFactory.createForClass` argument 0 | Document (advisory) — **new** | `DefinitionsFactory.createForClass` throws `Target class "undefined" passed in to the "DefinitionsFactory#createForClass()" method is "undefined".` for a falsy target; `SchemaFactory.createForClass` delegates to it. The `nonNullish` test reports only a provable nullish literal. | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L18-L23 | — |
+| `NEST-MONGOOSE-003` | `MongooseModule.forFeatureAsync(factories)` argument 0 | Reproduced | `createMongooseAsyncProviders` reduces over `modelFactories` (default `[]`), so a nullish or non-array value is not iterable; the rule uses the `array` test with `allowMissing: true` so an omitted argument stays valid. | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.providers.ts#L116-L124 | — |
+| `NEST-MONGOOSE-004` | `MongooseModule.forRootAsync(options)` argument 0 | Reproduced | `forRootAsync` reads `options.connectionName` on its first line and builds providers from `options`, so a missing, nullish or non-object argument fails before any connection is created; the `plainObject` test reports only provable non-object literals (identifiers and calls stay unresolved). | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose-core.module.ts#L105-L111 | — |
+| `NEST-MONGOOSE-005` | `@InjectModel(model, connection?)` argument 0 | Document (advisory) — **new** | `getModelToken` builds `` `${model}Model` `` (or `` `${connectionToken}/${model}Model` ``), while `forFeature`/`forFeatureAsync` register providers under the same formula from their `name`; an empty-string name can never match a registered token. Identifier and member-expression names (`Cat.name`) stay unresolved. | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/common/mongoose.utils.ts#L9-L14 | — |
+| `NEST-MONGOOSE-006` | `SchemaFactory.createForClass` / `DefinitionsFactory.createForClass` argument 0 | Reproduced | `DefinitionsFactory.createForClass` throws `Target class "undefined" passed in to the "DefinitionsFactory#createForClass()" method is "undefined".` for a falsy target; `SchemaFactory.createForClass` delegates to it. The `nonNullish` test reports only a provable nullish literal. | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/factories/definitions.factory.ts#L18-L23 | — |
 
-### Why no rule in this pack is blocking
+### Why two rules stay advisory
 
-`NEST-MONGOOSE-003` … `NEST-MONGOOSE-006` each surface as a runtime `TypeError` or thrown `Error`, but
-the upstream test suite contains no paired rejection test asserting the same error for the same
-argument condition (`tests/e2e/**` covers wiring and token resolution, not argument guards). Under the
-pack's blocking bar (manifest range, removed symbol, or a runtime throw with a paired upstream
-rejection test) they therefore stay `"advisory": true`.
+An injected model can come from a module the engine cannot see (`NEST-MONGOOSE-002`), and an
+empty model name works when a provider with the same token exists (`NEST-MONGOOSE-005`).
 
 ## Deliberate zero-false-positive omissions
 

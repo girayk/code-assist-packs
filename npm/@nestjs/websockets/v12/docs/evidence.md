@@ -1,23 +1,8 @@
 # Evidence — `@nestjs/websockets` 12.7.2 (pack line `nest-websockets`)
 
-Pinned pack version: `12.7.2`. Offline archive release: `12.7.3`.
-Full pinned commit of the archive checkout: `5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf`
-(`nestjs/nest`, directory `packages/websockets`).
-
-## Archive delta (12.7.2 → 12.7.3)
-
-The pack stays on `12.7.2`, and the baseline rules (`NEST-WS-002`, `-003`, `-004`) keep the
-`v12.7.2` tag URLs they were published with. The offline research archive is the next patch
-release, `12.7.3`, so every citation added in this pass — the two new selectors, every
-`bestPractices` source and every line range in this directory — uses the full 40-character commit
-above and was verified line by line against that checkout. The three preserved rule sites exist
-unchanged at the archive commit:
-
-| Preserved rule | Tag citation (kept verbatim) | Same site at `5c944cee…` |
-| --- | --- | --- |
-| `NEST-WS-002` | `packages/websockets/web-sockets-controller.ts#L116-L126` | port resolution `web-sockets-controller.ts#L116-L122`, throw at `#L120-L122` |
-| `NEST-WS-003` | `packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17` | identical `#L8-L17` |
-| `NEST-WS-004` | `packages/websockets/decorators/socket-gateway.decorator.ts#L24-L32` | identical `#L24-L40` implementation, `isOptions` at `#L28`, metadata writes at `#L34-L38` |
+Pinned pack version: `12.7.2`, commit `4b4b1d5ff9a01666112a744227fc83e4c26d1ce4`
+(`nestjs/nest`, directory `packages/websockets`). All links use this commit. In `12.7.3` only the
+`package.json` of the package differs.
 
 The mechanism behind `NEST-WS-004` is also what makes `NEST-WS-005` true: `WebSocketGateway` decides
 by `isObject(portOrOptions)` whether the first argument is options (`L28`), reads the port from the
@@ -41,8 +26,8 @@ controller reads the port from `PORT_METADATA` and validates it with `Number.isI
 | `NEST-WS-002` | participant contract — gateway port | Test | The effective port must be an integer; omitted calls and options-only calls select the default 0. | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/web-sockets-controller.ts#L116-L126 | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/test/web-sockets-controller.spec.ts#L98-L152 |
 | `NEST-WS-003` | `@SubscribeMessage(name)` argument 0 | Document (advisory) | `SubscribeMessage` stores its argument as the handler's message metadata; a call without an argument registers the handler under `undefined`. | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17 | — |
 | `NEST-WS-004` | `@WebSocketGateway({ port })` argument 0 field `port` | Document (advisory) | `WebSocketGateway` reads the port from its first argument only; a `port` property inside the options object is stored but never read. | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L32 | — |
-| `NEST-WS-005` | `@WebSocketGateway(port, { port })` argument 1 field `port` | Document (advisory) | New in this pass. In the two-argument call `options` is the second argument and is stored as-is (`L30-L38`); `port` is taken from `portOrOptions` only, so a `port` property in the options object is never read and the gateway keeps the first-argument port. | https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L38 | — |
-| `NEST-WS-006` | `@SubscribeMessage('')` argument 0 | Document (advisory) | New in this pass. `SubscribeMessage` never validates its argument: it defines `MESSAGE_METADATA` with whatever was passed, and the metadata explorer copies that value into `message` for the handler binding. An empty-string or non-string literal becomes the handler's event key. `allowMissing: true` keeps a missing argument with `NEST-WS-003` so the two rules never report the same call. | https://github.com/nestjs/nest/blob/5c944ceeb8eda6a2753b09dee5e712dd0cca1bdf/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17 | — |
+| `NEST-WS-005` | `@WebSocketGateway(port, { port })` argument 1 field `port` | Document (advisory) | New in this pass. In the two-argument call `options` is the second argument and is stored as-is (`L30-L38`); `port` is taken from `portOrOptions` only, so a `port` property in the options object is never read and the gateway keeps the first-argument port. | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/socket-gateway.decorator.ts#L24-L38 | — |
+| `NEST-WS-006` | `@SubscribeMessage('')` argument 0 | Document (advisory) | New in this pass. `SubscribeMessage` never validates its argument: it defines `MESSAGE_METADATA` with whatever was passed, and the metadata explorer copies that value into `message` for the handler binding. An empty-string or non-string literal becomes the handler's event key. `allowMissing: true` keeps a missing argument with `NEST-WS-003` so the two rules never report the same call. | https://github.com/nestjs/nest/blob/v12.7.2/packages/websockets/decorators/subscribe-message.decorator.ts#L8-L17 | — |
 
 ### Why the two new rules are advisory
 

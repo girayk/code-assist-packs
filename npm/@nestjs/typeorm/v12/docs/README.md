@@ -26,21 +26,17 @@ Companion Nest packages are not asserted by any rule or best practice in this pa
 
 ## What this pack verifies
 
-The pack carries 5 selectors, one `manifest` declaration and 6 rule IDs, all
-advisory; no rule blocks (`NEST-TYPEORM-004` is the manifest `engines.node` rule added in this pass):
+The pack carries 5 selectors, one `manifest` declaration and 6 rule IDs: 2 blocking,
+4 advisory (`NEST-TYPEORM-004` is the manifest `engines.node` rule):
 
 | Rule | Layer | Status | What it catches | Source |
 | --- | --- | --- | --- | --- |
-| `NEST-TYPEORM-001` | `getRepositoryToken(entity, dataSource?)` | advisory | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 |
-| `NEST-TYPEORM-002` | `@InjectRepository(entity, dataSource?)` | advisory | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/6c21d6b64fec5227b28ae903ab25ecbddb5b17c8/lib/common/typeorm.utils.ts#L44-L50 |
+| `NEST-TYPEORM-001` | `getRepositoryToken(entity, dataSource?)` | **blocking** | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50 |
+| `NEST-TYPEORM-002` | `@InjectRepository(entity, dataSource?)` | **blocking** | a nullish entity/repository argument | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L44-L50 |
 | `NEST-TYPEORM-003` | module graph (`forFeature` ↔ `@InjectRepository`, per data source) | advisory | a repository injected for an entity the owning module never registered on that data source | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm.module.ts#L35-L46 |
 | `NEST-TYPEORM-004` | `manifest` `engines.node` | advisory, manifest (new) | a consumer `engines.node` range with no overlap with `>=20.19.0` | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/package.json#L30-L32 |
 | `NEST-TYPEORM-005` | `TypeOrmModule.forRootAsync(options)` | advisory (new) | an options object with none of `useFactory`, `useClass`, `useExisting` | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/typeorm-core.module.ts#L170-L206 |
 | `NEST-TYPEORM-006` | `new EntitySchema(options)` | advisory (new, paired test) | an `EntitySchema` that declares neither `target` nor `name` → `getRepositoryToken()` throws | https://github.com/nestjs/typeorm/blob/2e3a2d932d27ad1ff76e5fa914b09bb2f89c45b3/lib/common/typeorm.utils.ts#L63-L74 |
-
-The 3 baseline selectors and the `features` block are preserved from `HEAD`; `NEST-TYPEORM-005` and
-`NEST-TYPEORM-006` are appended after them, and the new `manifest` block carries `NEST-TYPEORM-004`
-(the pack had no `manifest` before this pass).
 
 ## Best-practice topics
 
@@ -66,7 +62,7 @@ holds the NestJS chapter text for `#typeorm`, `#modules`, `#custom-providers`, `
 
 | File | Contents |
 | --- | --- |
-| [`evidence.md`](./evidence.md) | per-rule evidence for all 6 rule IDs (status `Manifest` / `Document (advisory)` / `Test`), the version note, the deliberate zero-false-positive omission list, and the scope-and-examples table |
+| [`evidence.md`](./evidence.md) | per-rule evidence for all 6 rule IDs (status `Manifest` / `Reproduced` / `Document (advisory)` / `Test`), the version note, the deliberate zero-false-positive omission list, and the scope-and-examples table |
 | [`sdk-contracts.md`](./sdk-contracts.md) | engine-independent contract inventory: throw sites and messages, token derivation, `forRoot`/`forRootAsync`/`forFeature` provider construction, options and defaults, lifecycle ordering, package metadata — every row pinned to the commit above |
 
 This directory is ignored by the runtime loader and is not part of the distributed pack.

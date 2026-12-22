@@ -10,7 +10,7 @@ code pattern, the failure it produces, and a permalink pinned to `expressjs/mult
 | Term | Meaning |
 | --- | --- |
 | `throws` | synchronous exception while the middleware or storage is being constructed |
-| `next(err)` | the error reaches the Express error handler as a `MulterError` |
+| `next(err)` | the error reaches the Express error handler, as a `MulterError` when a code is named |
 | `silent` | no error; a limit, file or option is ignored |
 | `insecure` | no error; client-supplied data is trusted or persisted |
 
@@ -27,9 +27,9 @@ documented 2.4/2.5 boundaries.
 | 4 | `dest` is ignored when `storage` is present | `multer({ storage, dest: "uploads/" })` | `silent` | [index.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L83-L89) |
 | 5 | Limits are validated at construction | `multer({ limits: { fileSize: 1024.5 } })` | `throws` `TypeError: Expected limits.fileSize to be a non-negative integer or Infinity` | [lib/validate-limits.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/validate-limits.js#L1-L12), [test/error-handling.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/test/error-handling.js#L618-L639) |
 | 6 | Integers, `Infinity`, `null` and unset limits are accepted | `multer({ limits: { parts: Infinity, fileSize2: null } })` | works | [test/error-handling.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/test/error-handling.js#L641-L648) |
-| 7 | `limits` may be a function of the request | `multer({ limits: (req) => ({ fileSize: req.user.maxUploadSize }) })` | `silent`; validation is skipped for the function form | [index.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L91-L93), [README.md](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L287-L297) |
+| 7 | `limits` may be a function of the request | `multer({ limits: (req) => ({ fileSize: req.user.maxUploadSize }) })` | works; the result is validated for every request, a wrong value goes to `next(err)` as a `TypeError`, and `undefined` means no limit | [lib/make-middleware.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/make-middleware.js#L85-L95), [README.md](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L287-L297) |
 | 8 | A non-function `streamHandler` throws | `multer({ streamHandler: "nope" })` | `throws` `TypeError: Expected streamHandler to be a function` | [index.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L101-L105), [test/stream-handler.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/test/stream-handler.js#L127-L131) |
-| 9 | `fileFilter` is never validated | `multer({ fileFilter: "allow all" })` | `throws` `TypeError` at request time, not at construction; a falsy value falls back to allow-all | [index.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L73-L75) |
+| 9 | `fileFilter` is never validated | `multer({ fileFilter: "allow all" })` | `next(err)` `TypeError: fileFilter is not a function` when a file is sent; a falsy value falls back to allow-all | [index.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/index.js#L99-L99) |
 
 ## Field strategies
 
@@ -51,7 +51,7 @@ documented 2.4/2.5 boundaries.
 | 18 | Twelve codes are mapped | `LIMIT_PART_COUNT`, `LIMIT_FILE_SIZE`, `LIMIT_FILE_COUNT`, `LIMIT_FIELD_KEY`, `LIMIT_FIELD_VALUE`, `LIMIT_FIELD_COUNT`, `LIMIT_UNEXPECTED_FILE`, `MISSING_FIELD_NAME`, `LIMIT_FIELD_NESTING`, `LIMIT_FIELD_ARRAY_INDEX`, `STREAM_DESTROYED`, `INVALID_FIELD_NAME` | `silent`; an unmapped code gets `Unknown error: <code>` | [lib/multer-error.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/multer-error.js#L3-L16) |
 | 19 | `MulterError` exposes `code`, `field` and `filename` | `err instanceof multer.MulterError` | `silent`; `filename` is client-supplied and untrusted | [lib/multer-error.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/lib/multer-error.js#L35-L42), [README.md](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/README.md#L383-L386) |
 | 20 | `LIMIT_UNEXPECTED_FILE` message changed in 2.4.0 | matching on `'Unexpected field'` | `silent`; the message is now `Unexpected file field` | [CHANGELOG.md](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/CHANGELOG.md#L26-L26) |
-| 21 | A destroyed file stream aborts with `STREAM_DESTROYED` | client aborts mid-upload | `next(err)` `STREAM_DESTROYED` | [storage/disk.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/storage/disk.js#L71-L71) |
+| 21 | DiskStorage reports `STREAM_DESTROYED` when the file stream is destroyed before the file is opened | client aborts while `destination` or `filename` is still working | `STREAM_DESTROYED` from the storage engine; a client that aborts during the upload gives `Error: Request aborted` in `next(err)` | [storage/disk.js](https://github.com/expressjs/multer/blob/2c380d06cdaacc68bbef8b36244493a3d33d6b88/storage/disk.js#L71-L71) |
 
 ## Storage
 

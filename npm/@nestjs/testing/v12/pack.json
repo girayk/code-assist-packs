@@ -52,7 +52,7 @@
         ],
         "rule": {
           "id": "NEST-TEST-001",
-          "source": "https://docs.nestjs.com/fundamentals/testing",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L26-L33",
           "requirement": "A compiled test context can retrieve only static providers with get.",
           "fix": "Use resolve for a scoped provider or supply a static test value before compilation."
         },

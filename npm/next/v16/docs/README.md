@@ -1,6 +1,6 @@
 # nextjs (`next` v16)
 
-Primary verified release: `16.5.2`.
+Primary verified release: `16.5.2`. 38 of the 47 rules block. The other 9 are advisory: `NEXT-IMAGE-001`, `NEXT-REVALIDATE-001`, `NEXT-EXPORT-API`, `NEXT-SCRIPT-001`, `NEXT-FETCH-001`, `NEXT-LAYOUT-001`, `NEXT-FILE-002`, `NEXT-LOADING-001` and `NEXT-MIG-001`.
 
 Additional pinned releases in `../releases/`: [`15.5.26`](../releases/15.5.26.json), [`16.3.5`](../releases/16.3.5.json).
 
@@ -19,7 +19,7 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 72 entries across 10 topics (`NEXT-BP-001`–`NEXT-BP-072`). `core` renders inline
 in the main guide; the other topics render as per-topic guides. Each entry gives
 the exact Next.js 16 App Router API names, the concrete trigger, the trade-off,
-a checklist, and — on about half of them — a short code example.
+a checklist, and — on 51 of them — a short code example.
 
 | Topic | Entries | Range |
 | --- | --- | --- |
@@ -38,8 +38,8 @@ a checklist, and — on about half of them — a short code example.
 
 | ID | requirement |
 | --- | --- |
-| NEXT-REVALIDATE-001 | `revalidateTag` from `next/cache` requires a cacheLife profile as its second argument; the single-argument form is deprecated and is a TypeScript error. |
-| NEXT-ROUTER-001 | `useRouter` imported from `next/router` throws `NextRouter was not mounted` inside the `app` directory (check scoped to `app/**` files, so `pages/` usage stays valid); use `next/navigation` instead. |
+| NEXT-REVALIDATE-001 (advisory) | `revalidateTag` from `next/cache` takes a cacheLife profile as its second argument; the single-argument form still works, but it is deprecated and is a TypeScript error. |
+| NEXT-ROUTER-001 | `useRouter` imported from `next/router` throws `NextRouter was not mounted` in an App Router page or layout (only page and layout files under `app/` are checked, because a `pages/` route can use a component from `app/`); use `next/navigation` instead. |
 
 The engine-independent contract inventory lives in [sdk-contracts.md](sdk-contracts.md)
 (40 numbered rows plus the patch-drift and deferred sections); the evidence

@@ -1,0 +1,286 @@
+[
+  {
+    "rule": "NEST-HEALTH-006",
+    "blocks": true,
+    "name": "chained check().down({ status })",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "export const r = (his.check('db') as any).down({ status: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-006",
+    "blocks": true,
+    "name": "injected service, common form",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { TerminusModule, HealthIndicatorService } from '@nestjs/terminus';",
+        "@Injectable() export class Db { constructor(private readonly his: HealthIndicatorService) {} ping() { const indicator = this.his.check('db'); return (indicator as any).down({ status: 'timeout' }); } }",
+        "@Module({ imports: [TerminusModule], providers: [Db] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "  await app.get(Db).ping();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-006",
+    "blocks": false,
+    "name": "down()",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const session = his.check('db');",
+        "export const r = (session as any).down();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-006",
+    "blocks": false,
+    "name": "down('timeout')",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const session = his.check('db');",
+        "export const r = (session as any).down('timeout');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-006",
+    "blocks": false,
+    "name": "replaced: node:test mock.method",
+    "files": {
+      "src/a.ts": [
+        "import { mock } from 'node:test';",
+        "import { HealthIndicatorService } from '@nestjs/terminus';",
+        "const s = new HealthIndicatorService().check('db');",
+        "mock.method(s as any, 'down', () => 1);",
+        "export const r = (s as any).down({ status: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-007",
+    "blocks": true,
+    "name": "checkHeap().cacheFor()",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = (ind.checkHeap('memory', 1024 * 1024 * 1024 * 8) as any).cacheFor();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-007",
+    "blocks": true,
+    "name": "checkHeap().cacheFor(undefined)",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = (ind.checkHeap('memory', 1024 * 1024 * 1024 * 8) as any).cacheFor(undefined);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-007",
+    "blocks": false,
+    "name": "checkHeap().cacheFor(0)",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = (ind.checkHeap('memory', 1024 * 1024 * 1024 * 8) as any).cacheFor(0);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-007",
+    "blocks": false,
+    "name": "replaced: assignment",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "const a: any = ind.checkHeap('memory', 1024 * 1024 * 1024 * 8);",
+        "a.cacheFor = (() => 1) as any;",
+        "export const r = a.cacheFor();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-007",
+    "blocks": false,
+    "name": "replaced: node:test mock.method",
+    "files": {
+      "src/a.ts": [
+        "import { mock } from 'node:test';",
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "const a: any = ind.checkHeap('memory', 1024 * 1024 * 1024 * 8);",
+        "mock.method(a as any, 'cacheFor', () => 1);",
+        "export const r = a.cacheFor();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-002",
+    "blocks": true,
+    "name": "checkRSS('memory', '')",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = ind.checkRSS('memory', '');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-002",
+    "blocks": true,
+    "name": "injected, inside health.check([...])",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { TerminusModule, HealthCheckService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "@Injectable() export class H { constructor(private readonly health: HealthCheckService, private readonly memory: MemoryHealthIndicator) {} check() { return this.health.check([() => this.memory.checkHeap('heap', '150MB' as any)]); } }",
+        "@Module({ imports: [TerminusModule], providers: [H] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "  console.log(\"=> \" + JSON.stringify(await app.get(H).check()));",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-002",
+    "blocks": false,
+    "name": "checkRSS('memory', '1.5tb')",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = ind.checkRSS('memory', '1.5tb');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-002",
+    "blocks": false,
+    "name": "checkHeap('memory', 150 * 1024 * 1024 * 1024)",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export const r = ind.checkHeap('memory', 150 * 1024 * 1024 * 1024);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-002",
+    "blocks": false,
+    "name": "try/catch",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, MemoryHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new MemoryHealthIndicator(his);",
+        "export async function f() { try { return await ind.checkHeap('memory', '150MB' as any); } catch { return null; } }",
+        "console.log('=> ' + await f());"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-003",
+    "blocks": true,
+    "name": "checkStorage('disk', { path: '/', threshold: '' })",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new DiskHealthIndicator((async () => ({ free: 50, size: 100 })) as any, his);",
+        "export const r = ind.checkStorage('disk', { path: '/', threshold: '' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-003",
+    "blocks": true,
+    "name": "checkStorage('disk', { path: '/', threshold: '50GB', thresholdPercent: 0.9 })",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new DiskHealthIndicator((async () => ({ free: 50, size: 100 })) as any, his);",
+        "export const r = ind.checkStorage('disk', { path: '/', threshold: '50GB', thresholdPercent: 0.9 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-003",
+    "blocks": false,
+    "name": "checkStorage('disk', { path: '/', threshold: '50gb' })",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new DiskHealthIndicator((async () => ({ free: 50, size: 100 })) as any, his);",
+        "export const r = ind.checkStorage('disk', { path: '/', threshold: '50gb' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-003",
+    "blocks": false,
+    "name": "replaced: assignment",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new DiskHealthIndicator((async () => ({ free: 50, size: 100 })) as any, his);",
+        "ind.checkStorage = (() => 1) as any;",
+        "export const r = ind.checkStorage('disk', { path: '/', threshold: '50GB' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-HEALTH-003",
+    "blocks": false,
+    "name": "try/catch",
+    "files": {
+      "src/a.ts": [
+        "import { HealthIndicatorService, DiskHealthIndicator } from '@nestjs/terminus';",
+        "const his = new HealthIndicatorService();",
+        "const ind = new DiskHealthIndicator((async () => ({ free: 50, size: 100 })) as any, his);",
+        "export async function f() { try { return await ind.checkStorage('disk', { path: '/', threshold: '50GB' } as any); } catch { return null; } }",
+        "console.log('=> ' + await f());"
+      ]
+    }
+  }
+]

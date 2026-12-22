@@ -18,7 +18,7 @@ from the pinned source or the versioned documentation; nothing is inferred from 
 
 | Rule | Contract | Kind |
 | --- | --- | --- |
-| FASTIFY-001 | `LogController` is a class and must be constructed with `new` | advisory |
+| FASTIFY-001 | `LogController` is a class and must be constructed with `new` | blocking |
 | FASTIFY-002 | `getDefaultRoute()` / `setDefaultRoute()` were removed in v5 | advisory |
 | FASTIFY-003 | `setErrorHandler(fn)` requires a function | blocking |
 | FASTIFY-004 | `route({ …, handler })` requires a handler function | blocking |
@@ -27,19 +27,19 @@ from the pinned source or the versioned documentation; nothing is inferred from 
 | FASTIFY-007 | `setSchemaErrorFormatter(fn)` requires a synchronous function | blocking |
 | FASTIFY-008 | `addContentTypeParser(…, { parseAs })` accepts only `'string'` or `'buffer'` | blocking |
 | FASTIFY-009 | A route-level `errorHandler`, when present, must be a function | blocking |
-| FASTIFY-010 | `decorate(name, value, deps)` accepts only an array of dependencies | advisory |
+| FASTIFY-010 | `decorate(name, value, deps)` accepts only an array of dependencies | blocking |
 | FASTIFY-011 | `fastify(options)` rejects a truthy non-object options argument | blocking |
 | FASTIFY-012 | `reply.getResponseTime()` was removed; read `reply.elapsedTime` | advisory |
 | FASTIFY-013 | Route options `handlerTimeout` must be an integer in `1..2147483647` | blocking |
 | FASTIFY-014 | Shorthand route options `handlerTimeout` must be an integer in `1..2147483647` | blocking |
-| FASTIFY-015 | Route options `bodyLimit` must be a positive integer | advisory |
-| FASTIFY-016 | Shorthand route options `bodyLimit` must be a positive integer | advisory |
-| FASTIFY-017 | `addContentTypeParser('')` — an empty or whitespace-only content type throws `FST_ERR_CTP_EMPTY_TYPE` after trimming | blocking |
-| FASTIFY-018 | Two-argument `addContentTypeParser(contentType, handler)` requires a function handler, else `FST_ERR_CTP_INVALID_HANDLER` | blocking |
-| FASTIFY-019 | Three-argument `addContentTypeParser(contentType, options, handler)` requires a function third argument, else `FST_ERR_CTP_INVALID_HANDLER` | advisory |
-| FASTIFY-020 | `fastify.route({ method })` requires a string or an array of strings, else `FST_ERR_ROUTE_METHOD_INVALID` | blocking |
-| FASTIFY-021 | `fastify.get(path, { schema: { body } }, handler)` throws `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED` | blocking |
-| FASTIFY-022 | `fastify.head(path, { schema: { body } }, handler)` throws `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED` | blocking |
+| FASTIFY-015 | Route options `bodyLimit` must be a positive integer | blocking |
+| FASTIFY-016 | Shorthand route options `bodyLimit` must be a positive integer | blocking |
+| FASTIFY-017 | `addContentTypeParser(contentType)` — an empty or whitespace-only string throws `FST_ERR_CTP_EMPTY_TYPE` after trimming; a string without a slash, except `'*'`, throws `FST_ERR_CTP_INVALID_TYPE` | blocking |
+| FASTIFY-018 | Two-argument `addContentTypeParser(contentType, handler)` requires a function handler, else `FST_ERR_CTP_INVALID_HANDLER` (a `TypeError` for a string, a number or `true`) | blocking |
+| FASTIFY-019 | Three-argument `addContentTypeParser(contentType, options, handler)` expects a function third argument, else `FST_ERR_CTP_INVALID_HANDLER`; when the handler is the second argument, the options in third place are ignored | advisory |
+| FASTIFY-020 | `fastify.route({ method })` requires a string or an array of strings; a missing or other value throws `FST_ERR_ROUTE_METHOD_INVALID`, an empty string `FST_ERR_ROUTE_METHOD_NOT_SUPPORTED` | blocking |
+| FASTIFY-021 | `fastify.get(path, { schema: { body } }, handler)` throws `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED`, unless `addHttpMethod()` allows a body for `GET` and the automatic `HEAD` route is switched off or changed in the same way | advisory |
+| FASTIFY-022 | `fastify.head(path, { schema: { body } }, handler)` throws `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED`, unless `addHttpMethod()` allows a body for `HEAD` | advisory |
 | FASTIFY-023 | The top-level route option `version` was removed in v5 and is no longer read; use `constraints.version` | advisory |
 
 ### New rules in this revision (FASTIFY-017 … FASTIFY-023)
@@ -48,18 +48,23 @@ from the pinned source or the versioned documentation; nothing is inferred from 
   surface. `addContentTypeParser` normalises a string content type with
   `trim().toLowerCase()` and throws `FST_ERR_CTP_EMPTY_TYPE` for an empty result, then requires
   the parser function (argument 1 in the two-argument form, argument 2 in the three-argument
-  form) and throws `FST_ERR_CTP_INVALID_HANDLER` otherwise. Together with FASTIFY-008
-  (`parseAs`) the whole registration call is gated. FASTIFY-019 is advisory because no upstream
-  test exercises a non-function third argument.
-- **FASTIFY-020** covers `route()` and the shorthand methods: `method` must be a string or an
+  form) and throws `FST_ERR_CTP_INVALID_HANDLER` otherwise. A string without a slash throws
+  `FST_ERR_CTP_INVALID_TYPE`. FASTIFY-008 covers `parseAs`. FASTIFY-019 is advisory because
+  `addContentTypeParser('text/csv', handler, { parseAs: 'string' })` registers the handler and
+  ignores the options without an error.
+- **FASTIFY-020** covers `route()`: `method` must be a non-empty string or an
   array (an unsupported-but-string verb is a different error, `FST_ERR_ROUTE_METHOD_NOT_SUPPORTED`,
-  and the verb set is extensible via `addHttpMethod`, so only the type is gated).
-- **FASTIFY-021 / FASTIFY-022** cover the body-schema contract for bodyless methods. Declaring
+  and the verb set is extensible via `addHttpMethod`, so only the type is gated). A missing
+  `method` throws too and is reported.
+- **FASTIFY-021 / FASTIFY-022** (advisory) cover the body-schema contract for bodyless methods. Declaring
   `schema.body` on a `GET` or `HEAD` route throws
-  `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED` at registration.
+  `FST_ERR_ROUTE_BODY_VALIDATION_SCHEMA_NOT_SUPPORTED` at registration. The exception is
+  `addHttpMethod('GET', { hasBody: true, overrideExisting: true })`. Alone it still
+  throws for the automatic `HEAD` route: switch that route off (`exposeHeadRoutes: false` on the
+  server or `exposeHeadRoute: false` on the route) or change `HEAD` in the same way.
 - **FASTIFY-023** flags the removed top-level route option `version` (v4 `FSTDEP008`). Fastify 5
   reads versioning exclusively from `constraints.version`; the option is not validated, so it
-  fails silently as a never-matching route — hence advisory.
+  is ignored and the route answers every request — hence advisory.
 
 See [evidence.md](evidence.md) for the per-rule evidence table, the deferred engine gaps and the
 deliberate zero-false-positive omissions.

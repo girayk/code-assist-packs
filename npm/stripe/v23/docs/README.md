@@ -12,29 +12,29 @@ claim). See [evidence.md](evidence.md) for the rule ledger and Engine Gaps, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (19: 13 blocking, 6 advisory)
+## Deterministic rules (19: 14 blocking, 5 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | STRIPE-001 | manifest `engines.node` | advisory | Consumer Node engine range must overlap `>=20` (Node 18 dropped in 23.0.0). |
-| STRIPE-002 | `new Stripe(key)` arg 0 | yes | API key required when `config.authenticator` is absent (`whenArg.absent`). |
-| STRIPE-003 | `new Stripe(key, config)` arg 1 | yes | Config must be an object or an apiVersion string; numbers/booleans/arrays throw. |
+| STRIPE-002 | `new Stripe(key)` arg 0 | yes | A key that is not empty is required when `config.authenticator` is absent (`whenArg.absent`). Not checked in projects that list `@stripe/extensibility-sdk`. |
+| STRIPE-003 | `new Stripe(key, config)` arg 1 | yes | Config must be an object or an apiVersion string; non-zero numbers, `true` and arrays throw. |
 | STRIPE-004 | removed static call | yes | `Stripe.constructEventWithoutVerification()` was removed in 23.0.0; calling it throws a TypeError. |
-| STRIPE-005 | static `webhooks.constructEvent[Async]` arg 0 | yes | Raw payload must be a non-empty string/Uint8Array; falsy or pre-parsed JSON payloads reject. |
+| STRIPE-005 | static `webhooks.constructEvent[Async]` arg 0 | yes | Raw payload must be a non-empty string/Uint8Array; empty payloads and parsed JSON objects throw. |
 | STRIPE-006 | static `webhooks.constructEvent[Async]` arg 1 | yes | `stripe-signature` header must be a non-empty string/Uint8Array; arrays and null/empty headers reject. |
-| STRIPE-007 | static `webhooks.constructEvent[Async]` arg 2 | yes | Signing secret must be non-empty; blank/nullish secrets reject. |
-| STRIPE-008 | `new Stripe(key, config)` arg 1 | yes | Cannot specify both `apiKey` and `config.authenticator` (`whenArg.present` + `absent`). |
+| STRIPE-007 | static `webhooks.constructEvent[Async]` arg 2 | yes | Signing secret must not be empty or missing. |
+| STRIPE-008 | `new Stripe(key, config)` arg 0 | advisory | Cannot specify both `apiKey` and `config.authenticator`. Advisory: an authenticator that is undefined at run time still works. |
 | STRIPE-009 | `new Stripe(key, config)` arg 1 | yes | Unknown keys in the config object are rejected at runtime (`allowedKeys`). |
-| STRIPE-010 | `new Stripe(key, config)` arg 1 | advisory | `config.appInfo` must be a plain object when provided. |
-| STRIPE-011 | instance `webhooks.constructEvent[Async]` arg 0 | yes | Instance webhook raw payload must be non-empty string/Buffer (covers aliases & destructuring). |
+| STRIPE-010 | `new Stripe(key, config)` arg 1 | yes | `config.appInfo` must be an object when provided. |
+| STRIPE-011 | instance `webhooks.constructEvent[Async]` arg 0 | yes | Instance webhook raw payload must be a non-empty string/Buffer; parsed JSON objects throw (covers aliases & destructuring). |
 | STRIPE-012 | instance `webhooks.constructEvent[Async]` arg 1 | yes | Instance `stripe-signature` header must be non-empty string/Buffer. |
-| STRIPE-013 | instance `webhooks.constructEvent[Async]` arg 2 | yes | Instance webhook signing secret must be non-empty. |
+| STRIPE-013 | instance `webhooks.constructEvent[Async]` arg 2 | yes | Instance webhook signing secret must not be empty or missing. |
 | STRIPE-014 | `*.list().autoPagingToArray(opts)` arg 0 | advisory | `limit` must be a number between 1 and 10000. |
-| STRIPE-015 | `*.create(params, opts)` arg 1 | advisory | Request options cannot combine `stripeAccount` and `stripeContext` (`exclusiveKeys`). |
+| STRIPE-015 | `*.create(params, opts)` arg 1 | yes | Request options cannot combine `stripeAccount` and `stripeContext` (`exclusiveTruthy`). |
 | STRIPE-016 | instance `subscriptionItems.createUsageRecord` | yes | Removed in v18; migrate to `stripe.billing.meterEvents.create(...)`. |
 | STRIPE-017 | instance `invoices.retrieveUpcoming` / `listUpcomingLines` | yes | Removed in v18; use `stripe.invoices.createPreview(...)`. |
-| STRIPE-018 | `checkout.sessions`/`paymentIntents`/`setupIntents.create` arg 0 | advisory | `payment_method_types` removed from v23 create params; use `automatic_payment_methods`. |
-| STRIPE-019 | `paymentIntents.update`/`confirm`, `setupIntents.update` arg 1 | advisory | `payment_method_types` removed from v23 update/confirm params. |
+| STRIPE-018 | `checkout.sessions`/`paymentIntents`/`setupIntents.create` arg 0 | advisory | `payment_method_types` removed from v23 create params; use `automatic_payment_methods` for intents and leave it out for Checkout Sessions. |
+| STRIPE-019 | `paymentIntents.update`/`confirm`, `setupIntents.update` arg 1 | advisory | `payment_method_types` removed from v23 update/confirm params; `automatic_payment_methods` is not accepted there either. |
 
 The full engine-independent set of 40 SDK/API contracts is catalogued in [sdk-contracts.md](sdk-contracts.md).
 
@@ -58,7 +58,7 @@ concrete local DB fields, edge cases, a `checklist`, and a short `example`.
 | invoicing | 5 | `collection_method`, `billing_cycle_anchor`, invoice lifecycle, credit notes vs refunds, draft finalization. |
 | usage-billing | 4 | Billing Meters `billing.meterEvents.create`, `identifier` idempotency, payload mapping + timestamp window, legacy Usage Records removal. |
 | webhooks | 6 | Raw-body + dual-secret rotation, fast 2xx + async queue, `event.id` + resource idempotency, out-of-order re-fetch, minimal event matrix, thin vs snapshot. |
-| connect | 6 | Express/Standard/Custom, direct/destination/separate charges, `application_fee_amount`/`on_behalf_of`/`transfer_group`, `account.updated` gating, capabilities/requirements, Connect webhooks. |
+| connect | 6 | Accounts v2 instead of the legacy Express/Standard/Custom types, direct/destination/separate charges, `application_fee_amount`/`on_behalf_of`/`transfer_group`, `account.updated` gating, capabilities/requirements, Connect webhooks. |
 | sdk-and-security | 7 | `apiVersion` pinning, pagination, idempotency 24h, `maxNetworkRetries`/429, metadata limits/no PII, `pk_`/`sk_`/`rk_` keys, test/live isolation. |
 
 ## SDK & API contract inventory

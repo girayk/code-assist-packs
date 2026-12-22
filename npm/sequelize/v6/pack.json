@@ -277,7 +277,6 @@
           },
           "rule": {
             "id": "SEQUELIZE-010",
-            "advisory": true,
             "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L307-L309",
             "requirement": "A sqlite instance whose timezone is anything other than the default '+00:00' throws \"Setting a custom timezone is not supported by SQLite, dates are always returned as UTC. Please remove the custom timezone parameter.\"",
             "fix": "Remove the timezone option for the sqlite dialect, or set it to '+00:00'."
@@ -298,7 +297,7 @@
       ],
       "prohibit": {
         "id": "SEQUELIZE-011",
-        "source": "https://sequelize.org/docs/v6/other-topics/upgrade/",
+        "source": "https://github.com/sequelize/website/blob/de671652f74396ccea1dca4834a78b096e50def5/versioned_docs/version-6.x.x/other-topics/upgrade.md#L33",
         "requirement": "sequelize.import() was removed in v6: the upgrade guide lists it under breaking changes and points CLI users at sequelize-cli@6.",
         "fix": "Replace sequelize.import('./models/user') with an explicit import of the model module and Model.init(..., { sequelize })."
       }
@@ -354,12 +353,12 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "You want every query inside a transaction callback to receive the transaction automatically",
-      "guidance": "v6 has no built-in CLS: the upgrade guide says to use cls-hooked. Create a namespace, hand it to the static Sequelize.useCLS(namespace) before constructing your instances, and Sequelize stores the transaction on that namespace whenever a transaction is created. The method validates its argument and throws \"Must provide CLS namespace\" when ns.bind or ns.run is missing. Because useCLS writes to the constructor, CLS is all-or-nothing for every instance in the process. When a query must run outside the ambient transaction, pass { transaction: null } explicitly.",
-      "avoid": "threading { transaction: t } through every helper while a CLS namespace is also active, or calling useCLS after instances exist",
-      "prefer": "const namespace = cls.createNamespace('app'); Sequelize.useCLS(namespace); before new Sequelize(...)",
+      "guidance": "v6 has no built-in CLS: the upgrade guide says to use cls-hooked. Create a namespace and hand it to the static Sequelize.useCLS(namespace) at startup. Sequelize then stores the transaction of the callback form sequelize.transaction(async (t) => ...) on that namespace. A transaction opened without a callback is not stored, so its queries still need { transaction: t }. The method throws \"Must provide CLS namespace\" when ns.bind or ns.run is missing. CLS is all-or-nothing for every instance in the process: inside the callback a query of a second Sequelize instance also runs on the connection of the first one. When a query must run outside the ambient transaction, pass { transaction: null } explicitly.",
+      "avoid": "relying on CLS for a transaction that was opened without a callback, or creating a second Sequelize instance for another database while CLS is active",
+      "prefer": "const namespace = cls.createNamespace('app'); Sequelize.useCLS(namespace); once at startup",
       "checklist": [
         "cls-hooked installed and a namespace created",
-        "Sequelize.useCLS(namespace) called before constructing instances",
+        "Sequelize.useCLS(namespace) called once at startup, before the first transaction",
         "{ transaction: null } used to opt a query out of the ambient transaction"
       ],
       "example": "import cls from 'cls-hooked';\nimport { Sequelize } from 'sequelize';\n\nconst namespace = cls.createNamespace('app');\nSequelize.useCLS(namespace);\n\nexport const sequelize = new Sequelize(process.env.DATABASE_URL!);",
@@ -400,7 +399,7 @@
       "appliesTo": "sequelize 6.x (postgres)",
       "severity": "must",
       "when": "Passing PostgreSQL-specific options to the Sequelize constructor",
-      "guidance": "quoteIdentifiers defaults to true; the constructor JSDoc warns that setting it to false makes table and attribute names case-insensitive on Postgres and skips double-quoting them. standardConformingStrings defaults to true and the JSDoc warns that setting it to false \"may expose vulnerabilities\". Both flags only relax the SQL that Sequelize generates for you, so leave them alone unless a legacy schema forces the issue - and if you really must disable quoting, never concatenate identifiers into raw SQL anywhere in the code base.",
+      "guidance": "quoteIdentifiers defaults to true; the constructor JSDoc warns that setting it to false makes table and attribute names case-insensitive on Postgres and skips double-quoting them. standardConformingStrings defaults to true and the JSDoc warns that setting it to false \"may expose vulnerabilities\". Both flags only relax the SQL that Sequelize generates for you, so leave them alone. Without quoting even the model API is open to SQL injection: a column name from a request in order or attributes reaches the database as SQL. If a legacy schema forces quoteIdentifiers: false, take every column name from a fixed list.",
       "avoid": "new Sequelize({ dialect: 'postgres', quoteIdentifiers: false, standardConformingStrings: false })",
       "prefer": "keep both flags at their true defaults and control naming with define: { underscored: true } or explicit tableName",
       "checklist": [
@@ -475,7 +474,7 @@
         "every Model.init / sequelize.define call receives that instance",
         "sequelize.models contains all models at boot"
       ],
-      "example": "// db.ts\nexport const sequelize = new Sequelize({ dialect: 'postgres' });\n\n// models/user.ts\nimport { Model, DataTypes } from 'sequelize';\nimport { sequelize } from '../db';\n\nexport class User extends Model {}\nUser.init({ email: { type: DataTypes.STRING, allowNull: false } }, { sequelize, modelName: 'User' });",
+      "example": "// db.ts\nimport { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({ dialect: 'postgres' });\n\n// models/user.ts\nimport { Model, DataTypes } from 'sequelize';\nimport { sequelize } from '../db';\n\nexport class User extends Model {}\nUser.init({ email: { type: DataTypes.STRING, allowNull: false } }, { sequelize, modelName: 'User' });",
       "exampleLang": "ts",
       "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L383-L386",
       "sources": [
@@ -489,14 +488,14 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Defining a model class for an existing table",
-      "guidance": "A model is a class extending Model plus a static init(attributes, options) call: init requires options.sequelize (it throws \"No Sequelize instance passed\" otherwise), takes the class name as modelName when you omit it, merges the constructor's define options, and then freezes the attribute table. Call it once, after the class body, and export the initialized class. sequelize.define(name, attributes, options) is the equivalent shortcut when you do not need to subclass. With TypeScript, declare the attributes with InferAttributes/InferCreationAttributes and CreationOptional so init stays type-checked.",
+      "guidance": "A model is a class extending Model plus a static init(attributes, options) call: init requires options.sequelize (it throws \"No Sequelize instance passed\" otherwise), takes the class name as modelName when you omit it, and merges the constructor's define options. Call it once, after the class body (a second init replaces the attributes), and export the initialized class. sequelize.define(name, attributes, options) is the equivalent shortcut when you do not need to subclass. With TypeScript, declare the attributes with InferAttributes/InferCreationAttributes and CreationOptional so init stays type-checked.",
       "avoid": "calling Model.init inside a constructor or before the class body, or forgetting options.sequelize",
       "prefer": "class User extends Model {} then User.init({ ... }, { sequelize, modelName: 'User', tableName: 'users' })",
       "checklist": [
         "options.sequelize passed to Model.init",
         "modelName (or the class name) matches every association reference",
         "init called once, after the class body",
-        "TypeScript attributes declared with InferAttributes/CreationOptional"
+        "TypeScript attributes declared with declare, otherwise the class field hides the attribute"
       ],
       "example": "import { Model, InferAttributes, InferCreationAttributes, CreationOptional, DataTypes } from 'sequelize';\nimport { sequelize } from './db';\n\nexport class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {\n  declare id: CreationOptional<number>;\n  declare email: string;\n}\n\nUser.init(\n  {\n    id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n    email: { type: DataTypes.STRING, allowNull: false, unique: true },\n  },\n  { sequelize, modelName: 'User', tableName: 'users' },\n);",
       "exampleLang": "ts",
@@ -555,22 +554,23 @@
     {
       "id": "SEQUELIZE-BP-011",
       "topic": "models-and-associations",
-      "title": "Declare associations in one module and set onDelete/onUpdate (or foreignKeyConstraint) explicitly",
+      "title": "Declare associations in one module and set onDelete/onUpdate explicitly",
       "appliesTo": "sequelize 6.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Defining hasOne, belongsTo, hasMany or belongsToMany between models",
-      "guidance": "Foreign key constraints are opt-in: src/associations/helpers.js only attaches references/onDelete/onUpdate to the generated foreign key column when the association sets foreignKeyConstraint, onDelete or onUpdate - otherwise the column is created without any database-level constraint. The docs add that the foreign key name is inferred from the model name (Foo.hasOne(Bar) creates fooId), that the one-to-one defaults are SET NULL for ON DELETE and CASCADE for ON UPDATE, that the choices are RESTRICT, CASCADE, NO ACTION, SET DEFAULT and SET NULL, and that the generated constraint changes when you flip allowNull. State foreignKey, as and onDelete/onUpdate on every association, mirror them in the migration, and define both sides so include uses the same alias.",
-      "avoid": "associations with no foreignKeyConstraint/onDelete/onUpdate (no FK constraint is created), or implicit names",
+      "guidance": "sync() creates a foreign key constraint for every association unless it has constraints: false, and the default action is easy to miss: a nullable foreign key gets ON DELETE SET NULL, a hasMany or hasOne with allowNull: false gets ON DELETE CASCADE, belongsToMany gets CASCADE, and a belongsTo alone with allowNull: false gets NO ACTION. ON UPDATE is CASCADE. Migrations do not read the associations, so the constraint must be written there too. State foreignKey, as and onDelete/onUpdate on every association (RESTRICT, CASCADE, NO ACTION, SET DEFAULT or SET NULL), mirror them in the migration, and define both sides so include uses the same alias.",
+      "avoid": "relying on the default ON DELETE action, or on implicit foreign key names",
       "prefer": "explicit foreignKey, as, onDelete and onUpdate on both sides of the association",
       "checklist": [
-        "foreignKeyConstraint/onDelete/onUpdate declared where the database must enforce the relation",
+        "onDelete/onUpdate declared on every association, constraints: false only on purpose",
         "foreignKey and as named explicitly",
         "migration emits the same FK and actions"
       ],
       "example": "User.hasMany(Post, { as: 'posts', foreignKey: 'authorId', onDelete: 'CASCADE', onUpdate: 'CASCADE' });\nPost.belongsTo(User, { as: 'author', foreignKey: 'authorId' });",
       "exampleLang": "ts",
-      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/associations/helpers.js#L14-L34",
+      "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/associations/has-many.js#L126-L129",
       "sources": [
+        "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/associations/belongs-to.js#L90-L93",
         "https://sequelize.org/docs/v6/core-concepts/assocs/"
       ]
     },
@@ -589,7 +589,7 @@
         "changed() checked when a save seems to be a no-op",
         "instance.changed('field', true) used as the explicit escape hatch"
       ],
-      "example": "const instance = await MyModel.findOne();\ninstance.settings = { ...instance.settings, theme: 'dark' };\nconsole.log(instance.changed()); // true\nawait instance.save();",
+      "example": "const instance = await MyModel.findByPk(id, { rejectOnEmpty: true });\ninstance.settings = { ...instance.settings, theme: 'dark' };\nconsole.log(instance.changed()); // ['settings']\nawait instance.save();",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/upgrade/",
       "sources": [
@@ -603,13 +603,13 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "Upgrading from v5, or writing code that destructures upsert()/bulkCreate() results",
-      "guidance": "Three v6 contracts break v5 code. Model.upsert() resolves to an array of two elements: the record and a boolean telling whether it was created - except on Postgres and SQLite, which cannot detect this and always return null. Model.bulkCreate() rejects with Sequelize.AggregateError instead of Bluebird's aggregate error (the individual errors are under errors). And returning: true no longer returns attributes that are not defined on the model; the upgrade guide points at returning: ['*'] for the old behaviour.",
+      "guidance": "Three v6 contracts break v5 code. Model.upsert() resolves to an array of two elements: the record and a boolean telling whether it was created - except on Postgres and SQLite, which cannot detect this and always return null. Model.bulkCreate() runs the validators only with validate: true and then rejects with Sequelize.AggregateError (the individual errors are under errors); a duplicate key rejects with UniqueConstraintError. And returning: true no longer returns attributes that are not defined on the model; the upgrade guide points at returning: ['*'] for the old behaviour.",
       "avoid": "const user = await User.upsert(values) and assuming one record, or returning: true expecting unknown columns",
       "prefer": "const [record, created] = await User.upsert(values) and tolerate created === null on Postgres/SQLite",
       "checklist": [
         "upsert() result destructured as [record, created]",
         "created === null handled for Postgres/SQLite",
-        "bulkCreate() failures caught as Sequelize.AggregateError and read through .errors",
+        "bulkCreate() called with validate: true, AggregateError and UniqueConstraintError handled",
         "returning: ['*'] used where extra columns are required"
       ],
       "example": "const [record, created] = await User.upsert({ id: 1, email: 'a@example.com' });\nif (created === true) {\n  /* inserted */\n} else if (created === false) {\n  /* updated */\n} else {\n  /* Postgres/SQLite: not reportable */\n}",
@@ -658,7 +658,7 @@
         "all runtime values passed via replacements or bind",
         "identifiers chosen from a fixed whitelist"
       ],
-      "example": "import { QueryTypes } from 'sequelize';\n\nconst [rows] = await sequelize.query(\n  'SELECT id, email FROM users WHERE email = :email',\n  { replacements: { email: input.email }, type: QueryTypes.SELECT },\n);",
+      "example": "import { QueryTypes } from 'sequelize';\n\nconst rows = await sequelize.query(\n  'SELECT id, email FROM users WHERE email = :email',\n  { replacements: { email: input.email }, type: QueryTypes.SELECT },\n);",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/core-concepts/raw-queries/",
       "sources": [
@@ -672,13 +672,13 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "Calling sequelize.query() without a type, or destructuring its result",
-      "guidance": "Without options.type, query() returns the raw tuple [results, metadata]. Pass type: QueryTypes.SELECT to receive the rows directly, or { type: QueryTypes.SELECT, plain: true } for a single row; the metadata object is dialect specific, so only destructure the tuple form when you actually need the affected-row count. When no instance or model is given Sequelize forces raw = true, and when no type is given it defaults to QueryTypes.RAW; with model, nest or plain it defaults to QueryTypes.SELECT. Model instances come from passing model plus mapToModel: true.",
+      "guidance": "Without options.type, query() returns the raw tuple [results, metadata]. Pass type: QueryTypes.SELECT to receive the rows directly, or { type: QueryTypes.SELECT, plain: true } for a single row; the metadata object is dialect specific, so only destructure the tuple form when you actually need the affected-row count. When no instance or model is given Sequelize forces raw = true, and when no type is given it defaults to QueryTypes.RAW; with model, nest or plain it defaults to QueryTypes.SELECT. Model instances come from passing model; add mapToModel: true when the column names differ from the attribute names.",
       "avoid": "const rows = await sequelize.query('SELECT ...') and using rows as an array of records",
       "prefer": "type: QueryTypes.SELECT (and plain: true for one row); the tuple form only when metadata is needed",
       "checklist": [
         "type passed on every SELECT",
         "tuple destructuring only where metadata is used",
-        "model + mapToModel: true when instances are wanted"
+        "model passed when instances are wanted, mapToModel: true when column names differ"
       ],
       "example": "import { QueryTypes } from 'sequelize';\n\n// tuple form: [rows, metadata]\nconst [rows, meta] = await sequelize.query('UPDATE users SET active = 0 WHERE id = 7');\n\n// typed form: rows only\nconst projects = await sequelize.query('SELECT * FROM projects', { type: QueryTypes.SELECT });\nconst one = await sequelize.query('SELECT * FROM users LIMIT 1', { type: QueryTypes.SELECT, plain: true });",
       "exampleLang": "ts",
@@ -695,7 +695,7 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Writing a where clause with comparison operators",
-      "guidance": "String operator aliases ($gt, $in) existed for the v2 migration and are deprecated in v6: passing a plain object to options.operatorsAliases calls the SEQUELIZE0003 deprecation (\"String based operators are deprecated. Please use Symbol based operators for better security\") and a boolean value calls SEQUELIZE0004 (\"A boolean value was passed to options.operatorsAliases. This is a no-op with v5 and should be removed.\"). Use the symbol operators from Sequelize.Op instead - { age: { [Op.gt]: 6 } } - which is what the docs' Deprecated: Operator Aliases section recommends, and combine them with Op.and/Op.or/Op.not.",
+      "guidance": "String operator aliases ($gt, $in) existed for the v2 migration and are deprecated in v6: passing a plain object to options.operatorsAliases calls the SEQUELIZE0003 deprecation (\"String based operators are deprecated. Please use Symbol based operators for better security\") and a boolean value calls SEQUELIZE0004 (\"A boolean value was passed to options.operatorsAliases. This is a no-op with v5 and should be removed.\"). With aliases a JSON request body can inject an operator; without them { $gt: 6 } is taken as a plain value and the query fails. Use the symbol operators from Sequelize.Op instead - { age: { [Op.gt]: 6 } } - which is what the docs' Deprecated: Operator Aliases section recommends, and combine them with Op.and/Op.or/Op.not.",
       "avoid": "new Sequelize({ operatorsAliases: { $gt: Op.gt } }) and where: { $gt: 6 }",
       "prefer": "import { Op } from 'sequelize' and where: { age: { [Op.gt]: 6 } }",
       "checklist": [
@@ -718,12 +718,12 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Updating or deleting more than one row through the model API",
-      "guidance": "The static bulk helpers refuse to run unfiltered. Model.destroy() throws \"Missing where or truncate attribute in the options parameter of model.destroy.\" when neither where nor truncate is supplied, and Model.update(), increment() and decrement() go through _optionsMustContainWhere, which asserts \"Missing where attribute in the options parameter\" and also requires where to be a plain object, an array or a sequelize method. Pass the intended filter explicitly (where: {} is still a where), and use truncate: true only when you really mean to empty the table.",
+      "guidance": "The static bulk helpers refuse to run unfiltered. Model.destroy() throws \"Missing where or truncate attribute in the options parameter of model.destroy.\" when neither where nor truncate is supplied, and Model.update(), increment() and decrement() go through _optionsMustContainWhere, which asserts \"Missing where attribute in the options parameter\" and also requires where to be a plain object, an array or a sequelize method. Pass the intended filter explicitly: where: {} is accepted and changes or deletes every row, so check that a filter built from input is not empty. Use truncate: true only when you really mean to empty the table.",
       "avoid": "await User.destroy() and await User.update({ active: false })",
       "prefer": "await User.update({ active: false }, { where: { id } }) and await User.destroy({ where: { id } })",
       "checklist": [
         "where passed to every update/destroy/increment/decrement",
-        "where is a plain object, array or sequelize method",
+        "where is a plain object, array or sequelize method, and not empty",
         "truncate used deliberately and only on tables you own"
       ],
       "example": "import { Op } from 'sequelize';\n\nawait User.update({ active: false }, { where: { lastSeenAt: { [Op.lt]: cutoff } } });\nawait User.destroy({ where: { id: 42 } });",
@@ -763,7 +763,7 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "Querying rows that map to a model",
-      "guidance": "findAll, findByPk, findOne, findOrCreate, findAndCountAll, count, increment and decrement generate the SQL with the dialect's escaping, run model hooks and validations, and honour scopes and paranoid soft-delete - none of which a raw string gets. They also give you pagination (limit/offset), ordering and eager loading through include without hand-written joins, and findAndCountAll returns the total together with the page of rows. Keep sequelize.query for dialect-specific SQL that the query generator cannot express.",
+      "guidance": "findAll, findByPk, findOne, findOrCreate, findAndCountAll and count generate the SQL with the dialect's escaping, run the find and count hooks, and honour scopes and paranoid soft-delete - none of which a raw string gets. They also give you pagination (limit/offset), ordering and eager loading through include without hand-written joins. findAndCountAll returns the total together with the page of rows; with an include of a hasMany association pass distinct: true, otherwise it counts the joined rows. increment and decrement run no hooks and no validators. Keep sequelize.query for dialect-specific SQL that the query generator cannot express.",
       "avoid": "sequelize.query('SELECT * FROM users WHERE ...') in application code paths that already have a model",
       "prefer": "User.findAll({ where, limit, offset, order, include }) and User.findAndCountAll(...)",
       "checklist": [
@@ -771,7 +771,7 @@
         "pagination through limit/offset rather than string concatenation",
         "raw SQL reserved for dialect-specific statements"
       ],
-      "example": "const { rows, count } = await User.findAndCountAll({\n  where: { status: 'active' },\n  limit: 20,\n  offset: page * 20,\n  order: [['createdAt', 'DESC']],\n});",
+      "example": "const { rows, count } = await User.findAndCountAll({\n  where: { status: 'active' },\n  limit: 20,\n  offset: page * 20,\n  order: [['createdAt', 'DESC'], ['id', 'DESC']],\n  distinct: true, // count users, not joined rows, once you add an include\n});",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/core-concepts/model-querying-finders/",
       "sources": [
@@ -786,15 +786,15 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Wrapping several writes in one atomic unit",
-      "guidance": "sequelize.transaction(autoCallback) - or sequelize.transaction(options, autoCallback) - starts the transaction, calls your callback with the transaction object, commits when the returned promise resolves and rolls back when it rejects. The callback may also be the only argument when you have no options. With the callback form you must not call t.commit() or t.rollback(): to abort a successful-looking unit of work, throw an error and let Sequelize roll back. Without a callback, sequelize.transaction() resolves to an unmanaged transaction that you must commit or roll back on every path, and the docs show that pattern wrapped in try/catch.",
-      "avoid": "const t = await sequelize.transaction(); ... await t.commit(); inside a managed callback",
+      "guidance": "sequelize.transaction(autoCallback) - or sequelize.transaction(options, autoCallback) - starts the transaction, calls your callback with the transaction object, commits when the returned promise resolves and rolls back when it rejects. The callback may also be the only argument when you have no options. With the callback form you must not call t.commit() or t.rollback(): the later automatic commit then rejects although the data is already committed. To abort a successful-looking unit of work, throw an error and let Sequelize roll back. Without a callback, sequelize.transaction() resolves to an unmanaged transaction that you must commit or roll back on every path, and the docs show that pattern wrapped in try/catch.",
+      "avoid": "t.commit() or t.rollback() inside the callback of a managed transaction",
       "prefer": "await sequelize.transaction(async (t) => { ... }) and throw to trigger a rollback",
       "checklist": [
         "callback form wraps the whole unit of work",
         "no manual commit/rollback inside the managed callback",
         "the returned promise is awaited"
       ],
-      "example": "await sequelize.transaction(async (t) => {\n  const user = await User.create({ email }, { transaction: t });\n  await Audit.create({ userId: user.id, action: 'signup' }, { transaction: t });\n  if (!user.emailVerified) throw new Error('rollback');\n});",
+      "example": "await sequelize.transaction(async (t) => {\n  const user = await User.create({ email }, { transaction: t });\n  const [updated] = await Invite.update({ userId: user.id }, { where: { code, userId: null }, transaction: t });\n  if (updated !== 1) throw new Error('invite already used'); // rolls back the user\n});",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
       "sources": [
@@ -831,15 +831,15 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "Sending mail, publishing an event or invalidating a cache because of a write inside a transaction",
-      "guidance": "Work done inside the transaction is undone by a rollback, so side effects registered there can fire for a write that never committed. A transaction object exposes afterCommit(callback): the callback runs only after a successful commit, is never raised on rollback, and an async callback is awaited before the transaction call settles (the docs). Register it from inside the transaction block, or from inside a model hook when options.transaction is present, as the docs' afterSave example does.",
+      "guidance": "Work done inside the transaction is undone by a rollback, so side effects registered there can fire for a write that never committed. A transaction object exposes afterCommit(callback): the callback runs only after a successful commit, is never raised on rollback, and an async callback is awaited before the transaction call settles. When it throws, sequelize.transaction() rejects although the data is committed, so catch errors inside the callback. Register it from inside the transaction block, or from inside a model hook when options.transaction is present, as the docs' afterSave example does.",
       "avoid": "await mailer.send(orderId) inside the transaction before commit()",
       "prefer": "t.afterCommit(async () => { await mailer.send(orderId); })",
       "checklist": [
         "side effects registered with afterCommit, not executed inline",
         "hooks use options.transaction.afterCommit when a transaction is present",
-        "no expectation that afterCommit changes the transaction result"
+        "errors caught inside the afterCommit callback"
       ],
-      "example": "await sequelize.transaction(async (t) => {\n  const order = await Order.create(payload, { transaction: t });\n  t.afterCommit(async () => {\n    await mailer.sendConfirmation(order.id);\n  });\n});",
+      "example": "await sequelize.transaction(async (t) => {\n  const order = await Order.create(payload, { transaction: t });\n  t.afterCommit(async () => {\n    try {\n      await mailer.sendConfirmation(order.id);\n    } catch (error) {\n      logger.error({ error, orderId: order.id }, 'confirmation mail failed');\n    }\n  });\n});",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/transactions/",
       "sources": [
@@ -861,7 +861,7 @@
         "commit/rollback called exactly once",
         "no query issued with a finished transaction"
       ],
-      "example": "const t = await sequelize.transaction();\ntry {\n  await User.create({ email }, { transaction: t });\n  await t.commit();\n} catch (error) {\n  if (!t.finished) await t.rollback();\n  throw error;\n}",
+      "example": "const t = await sequelize.transaction();\ntry {\n  await User.create({ email }, { transaction: t });\n} catch (error) {\n  await t.rollback();\n  throw error;\n}\nawait t.commit(); // outside the try, so a failed commit is never rolled back",
       "exampleLang": "ts",
       "source": "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L621-L627",
       "sources": [
@@ -876,7 +876,7 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Adding beforeValidate/afterCreate/... logic to models or to the whole instance",
-      "guidance": "Hooks can be attached through Model.init({ hooks: { ... } }), through User.addHook('beforeValidate', [name,] fn) or the direct User.beforeValidate(...) form - a named hook is the only kind removeHook can drop. Global hooks come in two flavours: the constructor's define.hooks option (a default that a model's own hook replaces) and sequelize.addHook / constructor hooks (permanent, always run, model hooks first). Connection hooks (beforeConnect, afterConnect, beforeDisconnect, afterDisconnect, beforePoolAcquire, afterPoolAcquire) are useful for rotating credentials. Bulk operations only fire bulk hooks unless you pass individualHooks: true, and raw queries and QueryInterface calls never fire model hooks.",
+      "guidance": "Hooks can be attached through Model.init({ hooks: { ... } }), through User.addHook('beforeValidate', [name,] fn) or the direct User.beforeValidate(...) form - a named hook is the only kind removeHook can drop. Global hooks come in two flavours: the constructor's define.hooks option (a default that a model's own hook replaces) and sequelize.addHook / constructor hooks (permanent, always run, model hooks first). Connection hooks (beforeConnect, afterConnect, beforeDisconnect, afterDisconnect, beforePoolAcquire, afterPoolAcquire) are useful for rotating credentials. Bulk operations only fire bulk hooks unless you pass individualHooks: true, upsert() fires beforeUpsert and afterUpsert but not beforeSave, and raw queries and QueryInterface calls never fire model hooks.",
       "avoid": "relying on an instance hook that Model.update()/Model.destroy() never fires",
       "prefer": "Model.addHook / init hooks with individualHooks: true when per-row hooks are required",
       "checklist": [
@@ -885,7 +885,7 @@
         "named hooks registered so removeHook can remove them",
         "raw SQL paths handled by database triggers, not model hooks"
       ],
-      "example": "User.addHook('beforeCreate', 'hashPassword', async (user) => {\n  user.password = await hashPassword(user.password);\n});\n\nawait User.bulkCreate(rows, { individualHooks: true });",
+      "example": "User.beforeSave('hashPassword', async (user) => {\n  if (user.changed('password')) user.password = await hashPassword(user.password);\n});\n\nawait User.bulkCreate(rows, { individualHooks: true });\nawait User.update({ password }, { where: { id }, individualHooks: true });",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/hooks/",
       "sources": [
@@ -908,7 +908,7 @@
         "hooks that must be visible outside the write use afterCommit",
         "no assumption that the row already exists when the transaction is open"
       ],
-      "example": "User.addHook('afterCreate', async (user, options) => {\n  await User.update(\n    { mood: 'sad' },\n    { where: { id: user.id }, transaction: options.transaction },\n  );\n});",
+      "example": "User.afterCreate(async (user, options) => {\n  await User.update(\n    { mood: 'sad' },\n    { where: { id: user.id }, transaction: options.transaction },\n  );\n});",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/hooks/",
       "sources": [
@@ -922,13 +922,13 @@
       "appliesTo": "sequelize 6.x",
       "severity": "must",
       "when": "Deploying a schema change to a shared or production database",
-      "guidance": "sequelize-cli is the migration tool that ships alongside v6: `npx sequelize-cli init` creates config/, models/, migrations/ and seeders/, and `db:migrate` / `db:migrate:undo` apply and revert them, recording every executed migration in a SequelizeMeta table (migrationStorage default 'sequelize') so a second run does nothing. Model.sync() only creates tables from the current model definitions and cannot express renames, backfills or data migrations - keep it for tests and prototypes. Run migrations from your deploy pipeline before the new application version starts, one process at a time.",
+      "guidance": "sequelize-cli is the migration tool that ships alongside v6: `npx sequelize-cli init` creates config/, models/, migrations/ and seeders/, and `db:migrate` / `db:migrate:undo` apply and revert them, recording every executed migration in a SequelizeMeta table (migrationStorage default 'sequelize') so a second run does nothing. Model.sync() creates tables from the current model definitions and cannot express renames, backfills or data migrations: sync({ alter: true }) drops a renamed column with its data and sync({ force: true }) drops the whole table - keep it for tests and prototypes. Run migrations from your deploy pipeline before the new application version starts, one process at a time.",
       "avoid": "await sequelize.sync({ alter: true }) or sync({ force: true }) in a production deploy",
       "prefer": "npx sequelize-cli db:migrate in the pipeline, with sync() confined to tests",
       "checklist": [
         "sequelize-cli installed as a dev dependency",
         "db:migrate run in the deploy pipeline",
-        "no sync({ force: true }) outside tests",
+        "no sync({ alter: true }) or sync({ force: true }) outside tests",
         "SequelizeMeta table kept (migrationStorage 'sequelize')"
       ],
       "example": "npx sequelize-cli init\nnpx sequelize-cli db:migrate\nnpx sequelize-cli db:migrate:undo",
@@ -963,9 +963,9 @@
       "topic": "migrations-and-pooling",
       "title": "Write reversible migrations: async up/down that use the injected queryInterface and Sequelize",
       "appliesTo": "sequelize 6.x",
-      "severity": "must",
+      "severity": "should",
       "when": "Creating a migration file",
-      "guidance": "A migration exports up(queryInterface, Sequelize) and down(queryInterface, Sequelize); the CLI passes the queryInterface that can alter the schema and the Sequelize namespace that carries the data types. Return or await the promise - the docs use both promise-returning and async/await styles - and wrap multi-statement changes in queryInterface.sequelize.transaction(t => ...) so a failure rolls the whole migration back. Always implement down with the exact inverse of up, and pass { transaction: t } to every queryInterface call inside the transaction. Note also the v6 breaking change for addConstraint: it takes two parameters, with the column list now in options.fields.",
+      "guidance": "A migration exports up(queryInterface, Sequelize) and down(queryInterface, Sequelize); the CLI passes the queryInterface that can alter the schema and the Sequelize namespace that carries the data types. Return or await the promise - the docs use both promise-returning and async/await styles - and wrap multi-statement changes in queryInterface.sequelize.transaction(t => ...) so a failure rolls the whole migration back on PostgreSQL (MySQL and MariaDB commit each schema change at once). Always implement down with the exact inverse of up, and pass { transaction: t } to every queryInterface call inside the transaction. Note also the v6 breaking change for addConstraint: it takes two parameters, with the column list now in options.fields.",
       "avoid": "a migration whose down() is empty or throws, or two schema changes without a surrounding transaction",
       "prefer": "async up/down with queryInterface.sequelize.transaction and one queryInterface call per change",
       "checklist": [
@@ -988,16 +988,16 @@
       "appliesTo": "sequelize 6.x",
       "severity": "should",
       "when": "Running a sequelize service with more concurrency than the pool default, or several processes against one database",
-      "guidance": "The constructor builds the connection pool immediately from options.pool: the JSDoc documents max=5, min=0, idle=10000, acquire=60000 and maxUses=Infinity, so a busy service starts queueing on the pool until acquire expires. Give each process its own instance and divide the database's connection budget between them (max 90 across three processes means max 30 each). pool.evict controls how often sequelize-pool sweeps idle connections and pool.maxUses discards a connection after N uses. On top of that, the constructor's retry option (default { max: 5, match: ['SQLITE_BUSY: database is locked'] }) controls automatic retries of a failing query, and retry.match decides which errors qualify. Read replicas are configured with replication: { read: [...], write: { ... } }.",
+      "guidance": "The constructor builds the connection pool immediately from options.pool: the JSDoc documents max=5, min=0, idle=10000, acquire=60000 and maxUses=Infinity, so a busy service starts queueing on the pool until acquire expires. Give each process its own instance and divide the database's connection budget between them (max 90 across three processes means max 30 each). pool.evict controls how often sequelize-pool sweeps idle connections and pool.maxUses discards a connection after N uses. On top of that, the constructor's retry option (default { max: 5, match: ['SQLITE_BUSY: database is locked'] }) controls automatic retries of a failing query, and retry.match decides which errors qualify. Your object replaces the default: without match every error is retried, also a unique violation and a write whose connection was lost. Read replicas are configured with replication: { read: [...], write: { ... } }.",
       "avoid": "the default pool.max of 5 behind a service that handles hundreds of concurrent requests",
       "prefer": "pool: { max, min, idle, acquire } sized per process, with retry tuned for the dialect",
       "checklist": [
         "pool.max chosen for the workload and divided across processes",
         "pool.idle and pool.acquire reviewed (documented defaults 10000 / 60000)",
         "pool.maxUses/evict set where connections need rebalancing",
-        "retry.match covers the transient errors of your dialect"
+        "retry always has a match list with transient errors"
       ],
-      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({\n  dialect: 'postgres',\n  pool: { max: 20, min: 0, idle: 10_000, acquire: 30_000, maxUses: 7500 },\n  retry: { max: 3 },\n});",
+      "example": "import { Sequelize } from 'sequelize';\n\nexport const sequelize = new Sequelize({\n  dialect: 'postgres',\n  pool: { max: 20, min: 0, idle: 10_000, acquire: 30_000, maxUses: 7500 },\n  retry: { max: 3, match: [/deadlock detected/] }, // without match every error is retried\n});",
       "exampleLang": "ts",
       "source": "https://sequelize.org/docs/v6/other-topics/connection-pool/",
       "sources": [

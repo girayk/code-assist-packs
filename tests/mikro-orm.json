@@ -1,0 +1,296 @@
+[
+  {
+    "rule": "MIKRO-003",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { defineEntity } from '@mikro-orm/core';",
+        "defineEntity({ name: 'A' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { defineEntity } from '@mikro-orm/core';",
+        "const p = defineEntity.properties; defineEntity({ name: 'A', properties: p => ({ id: p.integer().primary() }) });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-004",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { RequestContext } from '@mikro-orm/core';",
+        "declare const em: any; (RequestContext as any).create(em);"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { RequestContext } from '@mikro-orm/core';",
+        "declare const em: any; export function mw(q: any, s: any, next: () => void) { RequestContext.create(em, next); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-006",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { EntitySchema } from '@mikro-orm/core';",
+        "new (EntitySchema as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-006",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { EntitySchema } from '@mikro-orm/core';",
+        "new EntitySchema({ name: 'A' });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-008",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "await MikroORM.init({ dbName: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-008",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import config from './c'; await MikroORM.init(config);"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-008",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { PostgreSqlDriver } from '@mikro-orm/postgresql';",
+        "await MikroORM.init({ dbName: 'x', driver: PostgreSqlDriver });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-010",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "new MikroORM({ dbName: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-010",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { PostgreSqlDriver } from '@mikro-orm/postgresql';",
+        "new MikroORM({ dbName: 'x', driver: PostgreSqlDriver });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-001",
+    "blocks": true,
+    "name": "no options",
+    "files": {
+      "src/a.tsx": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "export async function start() { return await MikroORM.init(); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-001",
+    "blocks": false,
+    "name": "options",
+    "files": {
+      "src/a.tsx": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { PostgreSqlDriver } from '@mikro-orm/postgresql';",
+        "const config = { driver: PostgreSqlDriver, dbName: 'app', entities: [], discovery: { warnWhenNoEntities: false } };",
+        "export async function start() { await MikroORM.init(config); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-005",
+    "blocks": true,
+    "name": "initSync",
+    "files": {
+      "src/a.tsx": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { PostgreSqlDriver } from '@mikro-orm/postgresql';",
+        "export const start = () => MikroORM.initSync({ driver: PostgreSqlDriver, dbName: 'app' });"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-005",
+    "blocks": false,
+    "name": "constructor",
+    "files": {
+      "src/a.tsx": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { PostgreSqlDriver } from '@mikro-orm/postgresql';",
+        "export function start() { new MikroORM({ driver: PostgreSqlDriver, dbName: 'app', entities: [], discovery: { warnWhenNoEntities: false } }); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-007",
+    "blocks": true,
+    "name": "ArrayCollection",
+    "files": {
+      "src/a.tsx": [
+        "import { ArrayCollection } from '@mikro-orm/core';",
+        "export const list = (owner: any = {}) => new ArrayCollection(owner);"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-007",
+    "blocks": false,
+    "name": "Collection",
+    "files": {
+      "src/a.tsx": [
+        "import { Collection } from '@mikro-orm/core';",
+        "export class Author { books = new Collection<object>(this); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-012",
+    "blocks": true,
+    "name": "fields and exclude",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function list() { return await em.find(Book, {}, { fields: ['title'], exclude: ['notes'] } as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-012",
+    "blocks": false,
+    "name": "empty exclude",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function list() { return await em.find(Book, {}, { fields: ['title'], exclude: [] } as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-013",
+    "blocks": true,
+    "name": "fields and exclude",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function list() { return await em.findAll(Book, { fields: ['title'], exclude: ['notes'] } as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-013",
+    "blocks": false,
+    "name": "only exclude",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function list() { return await em.findAll(Book, { exclude: ['notes'] }); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-014",
+    "blocks": true,
+    "name": "no order",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function page() { return await em.findByCursor(Book, { first: 10 } as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-014",
+    "blocks": false,
+    "name": "order",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function page() { return await em.findByCursor(Book, { first: 10, orderBy: { id: 'asc' } }); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-015",
+    "blocks": true,
+    "name": "persistAndFlush",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function add() { await em.persistAndFlush(em.create(Book, { title: 'a', notes: 'b' })); }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-015",
+    "blocks": false,
+    "name": "persist and flush",
+    "files": {
+      "src/a.tsx": [
+        "import { defineEntity, MikroORM } from '@mikro-orm/postgresql';",
+        "const Book = defineEntity({ name: 'Book', properties: (p) => ({ id: p.integer().primary(), title: p.string(), notes: p.string() }) });",
+        "const orm = await MikroORM.init({ entities: [Book], dbName: 'app', host: '127.0.0.1', port: 1 });",
+        "const em = orm.em.fork();",
+        "export async function add() { await em.persist(em.create(Book, { title: 'a', notes: 'b' })).flush(); }"
+      ]
+    }
+  }
+]

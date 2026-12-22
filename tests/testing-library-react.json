@@ -1,0 +1,158 @@
+[
+  {
+    "rule": "TLR-002",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { (renderHook as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(o); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(() => 1); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-003",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { configure } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { (configure as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { configure } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { configure({ reactStrictMode: true }); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-008",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(() => 1, { legacyRoot: true }); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-008",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(() => 1, { legacyRoot: false }); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-008",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(() => 1); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-008",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { renderHook } from '@testing-library/react';",
+        "export async function t(el: any, o: any, s: any) { renderHook(() => 1, { legacyRoot: s }); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-005",
+    "blocks": true,
+    "name": "onUncaughtError",
+    "files": {
+      "src/a.tsx": [
+        "import { render } from '@testing-library/react';",
+        "export const show = () => { render(<p>a</p>, { onUncaughtError: () => {} } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-005",
+    "blocks": false,
+    "name": "other handlers",
+    "files": {
+      "src/a.tsx": [
+        "import { render } from '@testing-library/react';",
+        "export const show = () => { render(<p>a</p>, { onCaughtError: () => {}, onUncaughtError: undefined } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-006",
+    "blocks": true,
+    "name": "onUncaughtError",
+    "files": {
+      "src/a.tsx": [
+        "import { renderHook } from '@testing-library/react';",
+        "export const run = () => { renderHook(() => 1, { onUncaughtError() {} } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-006",
+    "blocks": false,
+    "name": "other handlers",
+    "files": {
+      "src/a.tsx": [
+        "import { renderHook } from '@testing-library/react';",
+        "export const run = () => { renderHook(() => 1, { onCaughtError() {}, onUncaughtError: undefined } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-007",
+    "blocks": true,
+    "name": "legacyRoot",
+    "files": {
+      "src/a.tsx": [
+        "import { render } from '@testing-library/react';",
+        "export const show = () => { render(<p>a</p>, { legacyRoot: true } as any); };"
+      ]
+    }
+  },
+  {
+    "rule": "TLR-007",
+    "blocks": false,
+    "name": "legacyRoot off",
+    "files": {
+      "src/a.tsx": [
+        "import { render } from '@testing-library/react';",
+        "export const show = () => { render(<p>a</p>, { legacyRoot: false } as any); render(<p>b</p>, { legacyRoot: undefined } as any); };"
+      ]
+    }
+  }
+]

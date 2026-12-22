@@ -7,13 +7,13 @@ annotated tag `v6.3.1`).
 
 `jose` 6 publishes no `engines` field in its `package.json`, so this pack has no
 manifest compatibility rule; every deterministic check is an import, constructor,
-call-signature, option or async-usage contract verified against `src/**` and the
-paired upstream rejection tests. See [evidence.md](evidence.md) for the rule
+call-signature, option or async-usage contract verified against `src/**`. Every
+blocking rule was reproduced with the real package. See [evidence.md](evidence.md) for the rule
 ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (13: 7 blocking, 6 advisory)
+## Deterministic rules (13: 11 blocking, 2 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
@@ -23,11 +23,11 @@ inventory.
 | JOSE-004 | `new CompactEncrypt` / `new FlattenedEncrypt` argument 0 | yes | Non-`Uint8Array` plaintext throws `TypeError('plaintext must be an instance of Uint8Array')`. |
 | JOSE-005 | call `decodeJwt` argument 0 | yes | Non-string input throws `JWTInvalid`; empty string throws `JWTInvalid('Invalid JWT')`. |
 | JOSE-006 | call `createLocalJWKSet` argument 0 `keys` | yes | Missing/non-array `keys` throws `JWKSInvalid('JSON Web Key Set malformed')`. |
-| JOSE-007 | call `createRemoteJWKSet` option `timeoutDuration` | yes | Non-integer or negative `timeoutDuration` throws `TypeError`. |
-| JOSE-008 | call `calculateJwkThumbprint(…, digestAlgorithm)` | no | Any digest other than the six supported names throws `TypeError`. |
-| JOSE-009 | call `createRemoteJWKSet` argument 0 | no | A string URL throws `TypeError('url must be an instance of URL')`. |
-| JOSE-010 | call `importJWK(jwk)` without `alg` | no | Asymmetric JWK without `alg` and without the second argument throws `TypeError`. |
-| JOSE-011 | `new SignJWT` / `new EncryptJWT` argument 0 | no | Non-object claims throw `TypeError('JWT Claims Set MUST be an object')`. |
+| JOSE-007 | call `createRemoteJWKSet` option `timeoutDuration` | yes | A negative, fractional or non-finite number throws `TypeError`; a value of another type is ignored. |
+| JOSE-008 | call `calculateJwkThumbprint(…, digestAlgorithm)` | yes | Any digest other than the six supported names throws `TypeError`. |
+| JOSE-009 | call `createRemoteJWKSet` argument 0 | yes | A string URL throws `TypeError('url must be an instance of URL')`. |
+| JOSE-010 | call `importJWK(jwk)` without `alg` | yes | Asymmetric JWK without `alg` and without the second argument throws `TypeError`. |
+| JOSE-011 | `new SignJWT` / `new EncryptJWT` argument 0 | yes | Non-object claims throw `TypeError('JWT Claims Set MUST be an object')`. |
 | JOSE-012 | call of async jose APIs | no | `jwtVerify` and the other async APIs return a Promise that must be awaited or handled. |
 | JOSE-013 | `SignJWT#sign` / `EncryptJWT#encrypt` chain | no | The producer methods are async; an un-awaited chain yields a Promise, not a token. |
 

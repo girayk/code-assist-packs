@@ -48,8 +48,7 @@
         },
         "rule": {
           "id": "NEST-CACHE-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/cache-manager/blob/d9e6b8649444d89362a142cbe6f87eb6eb6e7600/lib/cache.module.ts#L61-L73",
+          "source": "https://github.com/nestjs/cache-manager/blob/5fa4afb2b4b9605a6fcba07162891556cf36e993/lib/cache.module.ts#L61-L73",
           "requirement": "CacheModule.registerAsync reads its options argument immediately, so it must be supplied.",
           "fix": "Pass asynchronous module options such as a useFactory configuration."
         },
@@ -105,9 +104,10 @@
         "passthrough": "passthrough",
         "rule": {
           "id": "NEST-CACHE-001",
-          "source": "https://docs.nestjs.com/techniques/caching",
-          "requirement": "Response caching cannot use a manually managed native response.",
-          "fix": "Use the standard return path or remove the cache interceptor."
+          "advisory": true,
+          "source": "https://github.com/nestjs/cache-manager/blob/5fa4afb2b4b9605a6fcba07162891556cf36e993/lib/interceptors/cache.interceptor.ts#L77-L110",
+          "requirement": "CacheInterceptor stores the value that the handler returns. A handler that answers through @Res() and returns nothing is never cached. If it also returns a value, the next request is a cache hit and gets no response.",
+          "fix": "Return the value and let Nest send it, or remove CacheInterceptor from this route."
         }
       }
     ],

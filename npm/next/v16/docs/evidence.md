@@ -3,9 +3,9 @@
 Pinned release: **next 16.5.2**. Upstream: `vercel/next.js`, tag `v16.5.2`.
 Offline checkout used for every permalink below:
 `975316f40fa35190800c810527eeeeba42f09310` (lightweight tag `v16.5.3`). Line
-anchors were verified against that commit; the pack itself cites the `v16.5.2`
-release-tag blob paths without ranges so a patch-level line shift cannot
-invalidate a citation. The 16.5.3 commit SHA is never used as a rule source. See
+anchors were verified against that commit; the rules cite
+`v16.5.2` release-tag blob paths, most of them with a line range that was checked
+at that tag. The 16.5.3 commit SHA is never used as a rule source. See
 [sdk-contracts.md](sdk-contracts.md) · Patch drift.
 
 ## Best-practice evidence basis
@@ -65,14 +65,32 @@ invalidate a citation. The 16.5.3 commit SHA is never used as a rule source. See
 
 | Rule | Status | Evidence |
 | --- | --- | --- |
-| NEXT-REVALIDATE-001 | new · call contract on `revalidateTag` argument 1 (`next/cache`) | https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts (signature `revalidateTag(tag: string, profile: string \| CacheLifeConfig)`; the single-argument branch logs the deprecation warning) · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45 · https://nextjs.org/docs/app/guides/upgrading/version-16 ("now requires a second argument … the single-argument form is deprecated and will produce a TypeScript error") |
-| NEXT-ROUTER-001 | new · prohibited call (`useRouter` from `next/router`) in app-directory files | https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/client/router.ts#L144-L153 (`throw new Error('NextRouter was not mounted. …')`) · https://nextjs.org/docs/app/api-reference/functions/use-router |
+| NEXT-REVALIDATE-001 | advisory · call contract on `revalidateTag` argument 1 (`next/cache`) | https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts (signature `revalidateTag(tag: string, profile: string \| CacheLifeConfig)`; the single-argument branch logs the deprecation warning) · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45 · https://nextjs.org/docs/app/guides/upgrading/version-16 ("now requires a second argument … the single-argument form is deprecated and will produce a TypeScript error") |
+| NEXT-ROUTER-001 | Reproduced · prohibited call (`useRouter` from `next/router`) in App Router page and layout files | https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/client/router.ts#L144-L153 (`throw new Error('NextRouter was not mounted. …')`) · https://nextjs.org/docs/app/api-reference/functions/use-router |
 
-Both rules are zero-false-positive by construction: `revalidateTag` with any
-second argument (a profile string, a `{ expire }` object, or a variable) is
-accepted, `next/compat/router` is a different module and is not matched, and the
-Pages Router hook rule only analyses files inside the pack's App Router
-ownership roots.
+`revalidateTag` with any second argument (a profile string, a `{ expire }`
+object, or a variable) is accepted, and `next/compat/router` is a different
+module and is not matched. The Pages Router hook rule looks only at page and
+layout files under `app/`: a component there can still be used by a `pages/`
+route, where the hook works.
+
+## Rule status
+
+Every rule except NEXT-MIG-001 (a version range) was run with next 16.5.2. The
+38 blocking rules are reproduced: the build, the server start or every request
+fails. These rules are advisory because the reported code can still run:
+
+| Rule | Result with next 16.5.2 |
+| --- | --- |
+| NEXT-IMAGE-001 | build exits 0 and the page answers 200; only `next dev` throws `is missing required "width" property` |
+| NEXT-REVALIDATE-001 | the one-argument call expires the tag and logs a deprecation; TypeScript reports TS2554 |
+| NEXT-EXPORT-API | build exits 0 with a warning and leaves the API route out |
+| NEXT-SCRIPT-001 | the script is written into the page |
+| NEXT-FETCH-001 | the request is not cached; `next dev` prints a warning |
+| NEXT-LAYOUT-001 | the page is served and hydrates; only `next dev` shows an overlay |
+| NEXT-FILE-002 | the global error page renders in start and dev |
+| NEXT-LOADING-001 | fails in a server page, runs when page and loading file are Client Components |
+| NEXT-MIG-001 | version range |
 
 ## Deferred contract candidates
 
@@ -96,9 +114,11 @@ Contracts that were deliberately **not** turned into rules, with the reason:
   `cookies().get(...)`). Detecting a missing `await` needs promise-usage
   analysis; `requireAwait` only inspects bare expression statements.
 - **Route segment config exports unsupported under Cache Components**
-  (`dynamic`, `dynamicParams`, `revalidate`, `fetchCache`). Documented as
-  unsupported without a hard runtime error, so a blocking rule could flag a
-  project that merely tolerates the warning. `runtime` is already enforced.
+  (`dynamic`, `dynamicParams`, `revalidate`, `fetchCache`). Each of them stops
+  the build: `Route segment config "revalidate" is not compatible with
+  nextConfig.cacheComponents. Please remove it.` No rule covers them yet;
+  `runtime` is already enforced by NEXT-RUNTIME-002 and the same contract would
+  fit.
 - **`images.qualities` allowlist and `remotePatterns` breadth.** Requires
   comparing a JSX prop against a project-supplied config list, and judging
   wildcard breadth in a config object.

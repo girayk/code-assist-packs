@@ -1,0 +1,294 @@
+[
+  {
+    "rule": "NEST-CONFIG-002",
+    "blocks": true,
+    "name": "forFeature() plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const m = (ConfigModule as any).forFeature();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-002",
+    "blocks": true,
+    "name": "forFeature(undefined as any) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true }), (ConfigModule as any).forFeature(undefined as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-002",
+    "blocks": false,
+    "name": "forFeature({} as any) plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const m = (ConfigModule as any).forFeature({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-002",
+    "blocks": false,
+    "name": "forFeature(registerAs('db', () => ({ host: 'x' }))) plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule, registerAs } from '@nestjs/config';",
+        "export const m = (ConfigModule as any).forFeature(registerAs('db', () => ({ host: 'x' })));"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-002",
+    "blocks": false,
+    "name": "forFeature(registerAs('db', () => ({ host: 'x' }))) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule, registerAs } from '@nestjs/config';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true }), (ConfigModule as any).forFeature(registerAs('db', () => ({ host: 'x' })))] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-003",
+    "blocks": true,
+    "name": "registerAs('db')",
+    "files": {
+      "src/a.ts": [
+        "import { registerAs } from '@nestjs/config';",
+        "export default ((registerAs as any)('db'));"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-003",
+    "blocks": true,
+    "name": "registerAs('db', undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { registerAs } from '@nestjs/config';",
+        "export default ((registerAs as any)('db', undefined as any));"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-003",
+    "blocks": false,
+    "name": "registerAs('db', { host: 'x' } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { registerAs } from '@nestjs/config';",
+        "export default ((registerAs as any)('db', { host: 'x' } as any));"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-003",
+    "blocks": false,
+    "name": "registerAs('db', async () => ({ host: 'x' }))",
+    "files": {
+      "src/a.ts": [
+        "import { registerAs } from '@nestjs/config';",
+        "export default ((registerAs as any)('db', async () => ({ host: 'x' })));"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-003",
+    "blocks": false,
+    "name": "default export used with load",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule, registerAs } from '@nestjs/config';",
+        "export const db = registerAs('db', () => ({ host: 'x' }));",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, load: [db] })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-004",
+    "blocks": true,
+    "name": "validate: {} as any plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const cfg = ConfigModule.forRoot({ ignoreEnvFile: true, validate: {} as any });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-004",
+    "blocks": true,
+    "name": "validate: 'x' as any, validationSchema: z.object({}) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "import { z } from 'zod';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, validate: 'x' as any, validationSchema: z.object({}) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-004",
+    "blocks": false,
+    "name": "validate: (c) => c plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const cfg = ConfigModule.forRoot({ ignoreEnvFile: true, validate: (c) => c });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-004",
+    "blocks": false,
+    "name": "validate: (c) => c in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, validate: (c) => c })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-004",
+    "blocks": false,
+    "name": "validate from imported file",
+    "files": {
+      "src/env.ts": [
+        "export function validate(c: Record<string, unknown>) { return c; }"
+      ],
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "import { validate } from './env';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, validate })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-005",
+    "blocks": true,
+    "name": "validationSchema: {} as any plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const cfg = ConfigModule.forRoot({ ignoreEnvFile: true, validationSchema: {} as any });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-005",
+    "blocks": true,
+    "name": "deferred: module that no app uses",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, validationSchema: {} as any })] }) export class Unused {}",
+        "@Module({ imports: [] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-005",
+    "blocks": false,
+    "name": "validationSchema: undefined plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const cfg = ConfigModule.forRoot({ ignoreEnvFile: true, validationSchema: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-005",
+    "blocks": false,
+    "name": "validationSchema: {} as any, validate: (c) => c plain",
+    "files": {
+      "src/a.ts": [
+        "import { ConfigModule } from '@nestjs/config';",
+        "export const cfg = ConfigModule.forRoot({ ignoreEnvFile: true, validationSchema: {} as any, validate: (c) => c });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CONFIG-005",
+    "blocks": false,
+    "name": "validationSchema: Joi.object({}) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { ConfigModule } from '@nestjs/config';",
+        "import Joi from 'joi';",
+        "@Module({ imports: [ConfigModule.forRoot({ ignoreEnvFile: true, validationSchema: Joi.object({}) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

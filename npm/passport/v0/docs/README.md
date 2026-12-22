@@ -7,20 +7,20 @@ resolved from the npm `gitHead`).
 
 Every deterministic rule cites a pinned `blob/<SHA>/...#Lx-Ly` source verified
 against the upstream repository at that commit; every best practice cites
-official Passport documentation. See [evidence.md](evidence.md) for the rule
+official Passport documentation or the pinned source. See [evidence.md](evidence.md) for the rule
 ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (6: 0 blocking, 6 advisory)
+## Deterministic rules (6: 1 blocking, 5 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | PASSPORT-001 | manifest `engines.node` | no | Consumer Node.js range must overlap `>= 0.4.0`. |
-| PASSPORT-002 | call `passport.authenticate` / `passport.authorize` argument 0 | no | `authenticate()`/`authorize()` need a strategy name/instance first argument. |
-| PASSPORT-003 | call `passport.use` argument 0 | no | `passport.use()` with no argument throws `TypeError` reading `name` of undefined. |
-| PASSPORT-004 | call `passport.authenticate` options `session`/`keepSessionInfo`/`failWithError`/`authInfo` | no | These options are truthiness-checked, so non-boolean literals silently flip behaviour. |
-| PASSPORT-005 | call `passport.authenticate` options `successRedirect`/`failureRedirect` | no | Redirects must be non-empty strings when present. |
+| PASSPORT-002 | call `passport.authenticate` / `passport.authorize` argument 0 | no | `authenticate()`/`authorize()` need a strategy name/instance first argument; without one every request fails with 401. |
+| PASSPORT-003 | call `passport.use` argument 0 | yes | `passport.use()` without a strategy throws: `TypeError` reading `name`, or `Authentication strategies must have a name`. |
+| PASSPORT-004 | call `passport.authenticate` options `session`/`keepSessionInfo`/`failWithError`/`authInfo` | no | These options are read by truthiness (`authInfo` only by `false`), so non-boolean literals can flip behaviour. |
+| PASSPORT-005 | call `passport.authenticate` options `successRedirect`/`failureRedirect` | no | Redirects must be non-empty strings when present; an empty string is ignored. |
 | PASSPORT-006 | call `passport.initialize` option `userProperty` | no | Empty `userProperty` is ignored and `req.user` keeps being written. |
 
 The complete, engine-independent inventory of 48 catalogued rows (public API,
@@ -49,7 +49,8 @@ a `checklist` and a short `example`.
 - Individual strategy packages (`passport-local`, `passport-google-oauth20`,
   `passport-openidconnect`, …) are separate dependencies with their own options;
   guidance names them only where the core contract requires it.
-- Session storage backends (`express-session` stores, cookie-session) are
-  configuration concerns documented as best practices.
+- Session storage backends (`express-session` stores) are configuration concerns
+  documented as best practices. `cookie-session` cannot be used for logins since
+  0.6.0: its session has no `regenerate()` and `save()`.
 - Framework integration beyond Connect/Express middleware (`req` extensions) is
   catalogued in [sdk-contracts.md](sdk-contracts.md).

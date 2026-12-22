@@ -1,0 +1,220 @@
+[
+  {
+    "rule": "SEQUELIZE-007",
+    "blocks": true,
+    "name": "bind and replacements",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export async function find(id: number) {",
+        "  return sequelize.query('SELECT $1::int + ? AS n', { bind: [id], replacements: [2] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-007",
+    "blocks": true,
+    "name": "shared options object",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "const options = { bind: [], replacements: {} };",
+        "export const find = () => sequelize.query('SELECT 1', options);"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-007",
+    "blocks": false,
+    "name": "bind undefined",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export const find = () => sequelize.query('SELECT ? AS n', { bind: undefined, replacements: [2] });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-007",
+    "blocks": false,
+    "name": "one of the two",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export const find = (bound = true) =>",
+        "  sequelize.query(bound ? 'SELECT $1::int AS n' : 'SELECT ? AS n', { bind: bound ? [1] : undefined, replacements: bound ? undefined : [1] });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-008",
+    "blocks": true,
+    "name": "values and replacements",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export async function find(id: number) {",
+        "  return sequelize.query({ query: 'SELECT ? AS n', values: [id] }, { replacements: [id] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-008",
+    "blocks": false,
+    "name": "replacements undefined",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export const find = () => sequelize.query({ query: 'SELECT ? AS n', values: [1] }, { replacements: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-008",
+    "blocks": false,
+    "name": "only values",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export const find = () => sequelize.query({ query: 'SELECT ? AS n', values: [1] });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-009",
+    "blocks": true,
+    "name": "driver name instead of dialect",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const connect = () => new Sequelize({ dialect: 'mysql2' as any, host: 'localhost' });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-009",
+    "blocks": true,
+    "name": "default import and null",
+    "files": {
+      "src/a.ts": [
+        "import Sequelize from 'sequelize';",
+        "export const sequelize = new Sequelize({ dialect: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-009",
+    "blocks": false,
+    "name": "postgresql",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const connect = () => new Sequelize({ dialect: 'postgresql' as any, logging: false }).getDialect();"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-009",
+    "blocks": false,
+    "name": "the URI sets the dialect",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const connect = () => new Sequelize(process.env.DATABASE_URL!, { dialect: 'pg' as any, logging: false }).getDialect();"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-010",
+    "blocks": true,
+    "name": "timezone with sqlite",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const connect = () => new Sequelize({ dialect: 'sqlite', storage: ':memory:', timezone: '+07:00' });"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-010",
+    "blocks": true,
+    "name": "UTC with sqlite",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "const options = { dialect: 'sqlite' as const, storage: ':memory:', timezone: 'UTC' };",
+        "export const sequelize = new Sequelize(options);"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-010",
+    "blocks": false,
+    "name": "default offset",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const connect = () => new Sequelize({ dialect: 'sqlite', storage: ':memory:', timezone: '+00:00' }).getDialect();"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-010",
+    "blocks": false,
+    "name": "timezone per dialect",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "const lite = !process.env.DATABASE_HOST;",
+        "export const connect = () => new Sequelize({ dialect: lite ? 'sqlite' : 'postgres', storage: ':memory:', timezone: lite ? '+00:00' : '+07:00' }).getDialect();"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-011",
+    "blocks": true,
+    "name": "import of a model file",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "export const load = () => (sequelize as any).import('./models/user');"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-011",
+    "blocks": false,
+    "name": "own import method",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "class Db extends Sequelize { import(path: string) { return path; } }",
+        "const db = new Db({ dialect: 'postgres', logging: false });",
+        "export const load = () => db.import('./models/user');"
+      ]
+    }
+  },
+  {
+    "rule": "SEQUELIZE-011",
+    "blocks": false,
+    "name": "method added to the instance",
+    "files": {
+      "src/a.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "export const sequelize = new Sequelize(process.env.DATABASE_URL!, { logging: false });",
+        "(sequelize as any).import = (path: string) => path;",
+        "export const load = () => (sequelize as any).import('./models/user');"
+      ]
+    }
+  }
+]

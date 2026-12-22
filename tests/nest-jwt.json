@@ -1,0 +1,203 @@
+[
+  {
+    "rule": "NEST-JWT-002",
+    "blocks": true,
+    "name": "register() plain",
+    "files": {
+      "src/a.ts": [
+        "import { JwtModule } from '@nestjs/jwt';",
+        "export const m = (JwtModule as any).register();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-002",
+    "blocks": true,
+    "name": "register(undefined as any) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { JwtModule } from '@nestjs/jwt';",
+        "@Module({ imports: [(JwtModule as any).register(undefined as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-002",
+    "blocks": false,
+    "name": "register({}) plain",
+    "files": {
+      "src/a.ts": [
+        "import { JwtModule } from '@nestjs/jwt';",
+        "export const m = (JwtModule as any).register({});"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-002",
+    "blocks": false,
+    "name": "register({}) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { JwtModule } from '@nestjs/jwt';",
+        "@Module({ imports: [(JwtModule as any).register({})] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-002",
+    "blocks": false,
+    "name": "register({ secret: 'k', global: true }) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { JwtModule } from '@nestjs/jwt';",
+        "@Module({ imports: [(JwtModule as any).register({ secret: 'k', global: true })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-003",
+    "blocks": true,
+    "name": "registerAsync() plain",
+    "files": {
+      "src/a.ts": [
+        "import { JwtModule } from '@nestjs/jwt';",
+        "export const m = (JwtModule as any).registerAsync();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-003",
+    "blocks": true,
+    "name": "registerAsync(null as any) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { JwtModule } from '@nestjs/jwt';",
+        "@Module({ imports: [(JwtModule as any).registerAsync(null as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-003",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({ secret: 'k' }) }) plain",
+    "files": {
+      "src/a.ts": [
+        "import { JwtModule } from '@nestjs/jwt';",
+        "export const m = (JwtModule as any).registerAsync({ useFactory: () => ({ secret: 'k' }) });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-003",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({ secret: 'k' }) }) in @Module",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { JwtModule } from '@nestjs/jwt';",
+        "@Module({ imports: [(JwtModule as any).registerAsync({ useFactory: () => ({ secret: 'k' }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-001",
+    "blocks": true,
+    "name": "{ secret: 'k' } sign('', { expiresIn: '1h' })",
+    "files": {
+      "src/a.ts": [
+        "import { JwtService } from '@nestjs/jwt';",
+        "const jwt = new JwtService({ secret: 'k' });",
+        "export const token = (jwt as any).sign('', { expiresIn: '1h' });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-001",
+    "blocks": true,
+    "name": "{ secret: 'k', signOptions: { expiresIn: '1h' } } sign('user-1', { expiresIn: undefined })",
+    "files": {
+      "src/a.ts": [
+        "import { JwtService } from '@nestjs/jwt';",
+        "const jwt = new JwtService({ secret: 'k', signOptions: { expiresIn: '1h' } });",
+        "export const token = (jwt as any).sign('user-1', { expiresIn: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-001",
+    "blocks": false,
+    "name": "{ secret: 'k' } sign('user-1')",
+    "files": {
+      "src/a.ts": [
+        "import { JwtService } from '@nestjs/jwt';",
+        "const jwt = new JwtService({ secret: 'k' });",
+        "export const token = (jwt as any).sign('user-1');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-001",
+    "blocks": false,
+    "name": "sign replaced on instance",
+    "files": {
+      "src/a.ts": [
+        "import { JwtService } from '@nestjs/jwt';",
+        "const jwt = new JwtService({ secret: 'k' });",
+        "(jwt as any).sign = () => 'x';",
+        "export const token = (jwt as any).sign('user-1', { expiresIn: '1h' });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-JWT-001",
+    "blocks": false,
+    "name": "try/catch",
+    "files": {
+      "src/a.ts": [
+        "import { JwtService } from '@nestjs/jwt';",
+        "const jwt = new JwtService({ secret: 'x' });",
+        "export async function f() { try { return await jwt.sign('text' as any, { expiresIn: '1h' } as any); } catch { return null; } }",
+        "console.log('=> ' + await f());"
+      ]
+    }
+  }
+]

@@ -32,10 +32,10 @@
         },
         "rule": {
           "id": "NEST-CONFIG-001",
-          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/config.module.ts#L256-L277",
-          "test": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/tests/e2e/validate-function.spec.ts#L91-L105",
-          "requirement": "ConfigModule.forRoot rejects simultaneous truthy validate and validationSchema options.",
-          "fix": "Choose either validate or validationSchema and remove the other option."
+          "advisory": true,
+          "source": "https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/config.module.ts#L215-L236",
+          "requirement": "When both options are set, @nestjs/config 12.1.1 calls validate and ignores validationSchema without a warning.",
+          "fix": "Keep one of the two options, or call the schema inside validate."
         },
         "within": {
           "decorator": {
@@ -60,10 +60,16 @@
         },
         "rule": {
           "id": "NEST-CONFIG-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/create-config-factory.util.ts#L10-L18",
+          "source": "https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/create-config-factory.util.ts#L10-L18",
           "requirement": "ConfigModule.forFeature requires a config factory; it reads the factory KEY property, so a missing factory throws a TypeError.",
           "fix": "Pass a config factory, typically one created with registerAs."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
         }
       }
     },
@@ -81,8 +87,7 @@
         },
         "rule": {
           "id": "NEST-CONFIG-003",
-          "advisory": true,
-          "source": "https://github.com/nestjs/config/blob/1800f52c537aa74c7c3ae1fd5b32dce88aed2152/lib/utils/register-as.util.ts#L28-L45",
+          "source": "https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/register-as.util.ts#L28-L45",
           "requirement": "registerAs requires a config factory; it defines properties on the factory, so a missing factory throws a TypeError.",
           "fix": "Pass a factory function as the second argument to registerAs."
         }
@@ -95,27 +100,31 @@
         "ConfigModule.forRoot"
       ],
       "from": "@nestjs/config",
-      "checks": [
-        {
-          "argument": 0,
-          "fields": [
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": [
             "validate"
           ],
-          "expect": "function",
-          "allowMissing": true,
-          "when": {
-            "field": "validate",
-            "truthy": true
+          "whenTruthy": [
+            "validate"
+          ]
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
           },
-          "rule": {
-            "id": "NEST-CONFIG-004",
-            "advisory": true,
-            "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L223",
-            "requirement": "ConfigModule.forRoot calls options.validate(config) whenever validate is truthy, so a truthy non-function throws a TypeError while the application bootstraps.",
-            "fix": "Pass a validate function, or remove validate and use validationSchema instead."
-          }
+          "field": "imports"
+        },
+        "rule": {
+          "id": "NEST-CONFIG-004",
+          "source": "https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/config.module.ts#L214-L223",
+          "requirement": "ConfigModule.forRoot() calls every truthy validate value as a function, so another value fails with \"options.validate is not a function\" when the module is created.",
+          "fix": "Pass a validate function, or remove validate and use validationSchema instead."
         }
-      ]
+      }
     },
     {
       "feature": "configuration",
@@ -124,26 +133,38 @@
         "ConfigModule.forRoot"
       ],
       "from": "@nestjs/config",
-      "checks": [
-        {
-          "argument": 0,
-          "fields": [
-            "validationSchema.~standard"
+      "argumentContract": {
+        "argument": 0,
+        "test": {
+          "kind": "function",
+          "path": [
+            "validationSchema",
+            "~standard",
+            "validate"
           ],
-          "expect": "present",
-          "when": {
-            "field": "validationSchema",
-            "truthy": true
+          "whenTruthy": [
+            "validationSchema"
+          ]
+        },
+        "whenArg": {
+          "argument": 0,
+          "field": "validate",
+          "absent": true
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
           },
-          "rule": {
-            "id": "NEST-CONFIG-005",
-            "advisory": true,
-            "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L35-L43",
-            "requirement": "validationSchema is read as a Standard Schema: validateWithStandardSchema calls schema['~standard'].validate(...), so a schema without the ~standard property throws a TypeError during bootstrap.",
-            "fix": "Pass a Standard Schema object (Zod, Valibot, Joi 18+, ArkType) or use the validate function option instead."
-          }
+          "field": "imports"
+        },
+        "rule": {
+          "id": "NEST-CONFIG-005",
+          "source": "https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/validate-with-schema.util.ts#L35-L43",
+          "requirement": "ConfigModule.forRoot() reads validationSchema[\"~standard\"].validate when validate is not set. A plain object has no such property, so the module fails with \"Cannot read properties of undefined (reading 'validate')\".",
+          "fix": "Pass a Standard Schema object (Zod, Valibot, Joi 18+, ArkType) or use the validate function option instead."
         }
-      ]
+      }
     }
   ],
   "bestPractices": [
@@ -152,11 +173,11 @@
       "topic": "core",
       "title": "Call ConfigModule.forRoot() once in the root module and set isGlobal: true",
       "appliesTo": "AppModule imports with ConfigModule.forRoot({ isGlobal: true })",
-      "severity": "must",
+      "severity": "should",
       "when": "More than one feature module injects ConfigService",
-      "guidance": "forRoot() loads the env files, merges process.env and returns a dynamic module whose ConfigService provider carries the cache, skipProcessEnv and validated-env settings (lib/config.module.ts L313-L353). Only `global: options.isGlobal` (L347-L353) makes that configured service visible outside the importing module: ConfigHostModule is @Global and exports the raw tokens, but a feature module that imports plain ConfigModule gets a ConfigService without those settings. Calling forRoot() again is allowed (envVariablesLoaded waits for every pending load, L81-L83 and L356-L360), yet every call adds its own validated-env layer, so keep one root call and use forFeature() for feature-specific files.",
-      "avoid": "Feature modules importing plain ConfigModule while the real options live in a single forRoot() call somewhere else.",
-      "prefer": "ConfigModule.forRoot({ isGlobal: true, ... }) in AppModule and no ConfigModule import in feature modules.",
+      "guidance": "forRoot() loads the env files, merges process.env and returns a dynamic module (lib/config.module.ts L347-L353). Its `global: options.isGlobal` makes ConfigService and the tokens of the loaded namespaces visible in every module. Without isGlobal, a feature module that injects ConfigService and imports nothing fails at startup with a DI error; a plain ConfigModule import there gives the same configured service, but not the registerAs() tokens from `load`. Calling forRoot() again is allowed (envVariablesLoaded waits for every pending load, L81-L83 and L356-L360), yet every call adds its own validated-env layer to the same service and one layer can override another, so keep one root call and use forFeature() for feature-specific files.",
+      "avoid": "forRoot() calls with different options in several modules: they all configure the same service.",
+      "prefer": "ConfigModule.forRoot({ isGlobal: true, ... }) in AppModule and no forRoot() call in feature modules.",
       "checklist": [
         "forRoot() is called once, in the root module",
         "isGlobal: true is set when feature modules inject ConfigService",
@@ -174,17 +195,17 @@
       "id": "NEST-CONFIG-BP-002",
       "topic": "core",
       "title": "Await ConfigModule.envVariablesLoaded before reading process.env in a factory",
-      "appliesTo": "Dynamic-module factories and provider factories that read process.env",
+      "appliesTo": "Dynamic-module factories that read process.env",
       "severity": "must",
       "when": "A factory branches on a variable that comes from a .env file",
-      "guidance": "forRoot() is asynchronous: it awaits loadEnv() — including an async validate function or a Standard Schema — before it builds the dynamic module (lib/config.module.ts L99-L112), and the env-file variables are written into process.env only after validation (assignVariablesToProcess, L473-L498). ConfigModule.envVariablesLoaded resolves once every forRoot() call in progress has finished loading its environment (L81-L83, L356-L360), and it is the same promise ConditionalModule.registerWhen() waits for (lib/conditional.module.ts L59-L61). Without it a factory can run against an empty process.env and pick the wrong branch.",
+      "guidance": "forRoot() is asynchronous: it awaits loadEnv() — including an async validate function or a Standard Schema — before it builds the dynamic module (lib/config.module.ts L99-L112), and the env-file variables are written into process.env only after validation (assignVariablesToProcess, L473-L498). ConfigModule.envVariablesLoaded resolves once every forRoot() call in progress has finished loading its environment (L81-L83, L356-L360), and it is the same promise ConditionalModule.registerWhen() waits for (lib/conditional.module.ts L59-L61). Without it a module factory that runs while validation is still in progress does not see the env-file values and picks the wrong branch. Provider factories run later and need no wait. The promise never resolves when the application has no forRoot() call.",
       "avoid": "`process.env.STORAGE === 'S3'` evaluated inside a module factory while forRoot() is still loading.",
       "prefer": "await ConfigModule.envVariablesLoaded, then read process.env.",
       "checklist": [
         "Factories that branch on env vars await envVariablesLoaded first",
         "No top-level env read that depends on a .env file"
       ],
-      "example": "export async function getStorageModule(): Promise<DynamicModule> {\n  await ConfigModule.envVariablesLoaded;\n  return process.env.STORAGE === 'S3' ? S3StorageModule : DefaultStorageModule;\n}",
+      "example": "export async function getStorageModule(): Promise<Type> {\n  await ConfigModule.envVariablesLoaded;\n  return process.env.STORAGE === 'S3' ? S3StorageModule : DefaultStorageModule;\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L99-L112",
       "sources": [
@@ -200,14 +221,14 @@
       "appliesTo": "Services and guards that consume configuration values",
       "severity": "should",
       "when": "A value is produced, converted or defaulted by validation",
-      "guidance": "ConfigService.get() resolves in three steps: the internal config object that holds loaded factories and validated-env layers (getFromInternalConfig, lib/config.service.ts L362-L367), the validated-env layer (L173-L180), then process.env unless skipProcessEnv is set (L182-L190). Coercions and defaults declared in a validation schema only exist in that validated layer (lib/config.module.ts L300-L312), so a raw process.env read sees the unconverted string or misses the default entirely. set() writes through to process.env and publishes on changes$ (L272-L300), which code reading process.env cannot observe.",
+      "guidance": "ConfigService.get() resolves in three steps: the internal config object that holds loaded factories and validated-env layers (getFromInternalConfig, lib/config.service.ts L362-L367), the validated-env layer (L173-L180), then process.env unless skipProcessEnv is set (L182-L190). Coercions and defaults declared in a validation schema keep their type only in that validated layer (lib/config.module.ts L300-L312): defaults are written back to process.env as strings and object values not at all, so a raw process.env read sees a string or nothing. set() writes through to process.env and publishes on changes$ (L272-L300), which code reading process.env cannot observe.",
       "avoid": "Number(process.env.PORT) scattered over services while ConfigModule already validates and converts PORT.",
       "prefer": "this.configService.get<number>('PORT') — or getOrThrow for required keys — inside the consumer.",
       "checklist": [
         "Consumers inject ConfigService instead of reading process.env",
         "Conversions declared in the schema are not repeated by hand"
       ],
-      "example": "@Injectable()\nexport class DatabaseService {\n  constructor(private readonly config: ConfigService) {}\n\n  port(): number {\n    // served from the validated-env layer when a schema or validate() set it\n    return this.config.get<number>('PORT') ?? 5432;\n  }\n}",
+      "example": "@Injectable()\nexport class DatabaseService {\n  constructor(private readonly config: ConfigService) {}\n\n  port(): number {\n    // a number only because the schema converts PORT (z.coerce.number());\n    // without validation this returns the string from process.env\n    return this.config.get<number>('PORT') ?? 5432;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L162-L193",
       "sources": [
@@ -221,7 +242,7 @@
       "topic": "core",
       "title": "Type ConfigService with an interface and use the validated generic only under validation",
       "appliesTo": "Constructor injection of ConfigService<K, WasValidated>",
-      "severity": "must",
+      "severity": "should",
       "when": "Injecting ConfigService into a provider",
       "guidance": "ConfigService takes two type arguments: K describes the configuration and narrows the accepted keys, and WasValidated decides whether get()/getOrThrow() may still resolve to no value (lib/config.service.ts L56-L59, L110-L132). ConfigService<Env, true> is a promise to the compiler that every key resolves; it is only correct when a validate function or validationSchema rejects missing keys, because without validation get() can come back empty while typed as present. With the default second argument the declared result keeps the missing-value union (L33-L36), which forces the caller to handle absence. `{ infer: true }` reads the value type from K, including dot paths into nested objects (L117-L124).",
       "avoid": "ConfigService<any, true> used to silence null checks when nothing validates the environment.",
@@ -248,7 +269,7 @@
       "when": "The second argument to get() is an options object",
       "guidance": "get() decides whether its second argument is options or a default value with isGetOptionsObject(): an object counts as options only when `infer` is truthy and it has exactly one key (lib/config.service.ts L376-L380, used at L167-L171). An object with extra keys is treated as a default value, so get('PORT', { infer: true, optional: true }) hands back that very object when PORT is missing instead of a number. getOrThrow() forwards its arguments to get() (L250-L257), so the same rule applies there. Express optionality with the interface or a schema default instead of extra option keys.",
       "avoid": "get('PORT', { infer: true, optional: true }) — a multi-key object becomes the default value.",
-      "prefer": "get('PORT', { infer: true }) with `{}` as the only key, and optional keys read without extra options.",
+      "prefer": "get('PORT', { infer: true }) with `infer` as the only key, and optional keys read without extra options.",
       "checklist": [
         "Every { infer: true } object has exactly one key",
         "Default values are passed as a separate second argument"
@@ -266,7 +287,7 @@
       "topic": "core",
       "title": "Use getOrThrow() for keys the application cannot start without",
       "appliesTo": "ConfigService.getOrThrow(propertyPath, defaultValue?, { infer: true }?)",
-      "severity": "must",
+      "severity": "should",
       "when": "A required environment variable or namespace property is read",
       "guidance": "getOrThrow() calls get() and throws `TypeError: Configuration key \"<path>\" does not exist` when the key resolves to no value (lib/config.service.ts L250-L266). It accepts the same arguments as get() — a property path, an optional default value and `{ infer: true }` — and its return type already drops the missing-value case (L200-L241). Prefer it over a non-null assertion on get(), which defers the failure to first use of the value. Validating at startup is still the better place for required variables: doing both gives an early bootstrap error and a local guarantee.",
       "avoid": "const url = this.config.get<string>('DATABASE_URL')!;",
@@ -276,7 +297,7 @@
         "No non-null assertion on get()",
         "Required variables are also declared in the validation schema"
       ],
-      "example": "@Injectable()\nexport class JwtConfig {\n  constructor(private readonly config: ConfigService) {}\n\n  get secret(): string {\n    // throws 'Configuration key \"JWT_SECRET\" does not exist' when missing\n    return this.config.getOrThrow<string>('JWT_SECRET');\n  }\n}",
+      "example": "@Injectable()\nexport class JwtConfig {\n  readonly secret: string;\n\n  constructor(config: ConfigService) {\n    // stops the start with 'Configuration key \"JWT_SECRET\" does not exist'\n    this.secret = config.getOrThrow<string>('JWT_SECRET');\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.service.ts#L250-L266",
       "sources": [
@@ -291,7 +312,7 @@
       "appliesTo": "Configuration files such as src/config/database.config.ts",
       "severity": "should",
       "when": "The application reads more than a couple of related settings",
-      "guidance": "registerAs(token, factory) returns the factory with three non-writable properties defined on it: the namespace token (PARTIAL_CONFIGURATION_KEY), KEY = getConfigToken(token), which renders as CONFIGURATION(<token>), and asProvider() (lib/utils/register-as.util.ts L28-L51, lib/utils/get-config-token.util.ts L4-L6, lib/utils/get-registration-token.util.ts L6-L8). List the returned value in the `load` array of forRoot() (lib/interfaces/config-module-options.interface.ts L83-L87); createConfigProvider() registers the factory under KEY (lib/utils/create-config-factory.util.ts L10-L18). Inside the factory process.env already holds the merged env-file and process variables (lib/config.module.ts L180-L203).",
+      "guidance": "registerAs(token, factory) returns the factory with three non-writable properties defined on it: the namespace token (PARTIAL_CONFIGURATION_KEY), KEY = getConfigToken(token), which renders as CONFIGURATION(<token>), and asProvider() (lib/utils/register-as.util.ts L28-L51, lib/utils/get-config-token.util.ts L4-L6, lib/utils/get-registration-token.util.ts L6-L8). List the returned value in the `load` array of forRoot() (lib/interfaces/config-module-options.interface.ts L83-L87); createConfigProvider() registers the factory under KEY (lib/utils/create-config-factory.util.ts L10-L18). Inside the factory process.env already holds the merged env-file and process variables (lib/config.module.ts L261-L268).",
       "avoid": "One growing configuration() factory that returns a single flat object for the whole application.",
       "prefer": "One registerAs('database', () => ({ host, port })) file per concern, all listed in load.",
       "checklist": [
@@ -313,9 +334,9 @@
       "topic": "namespaces-and-typing",
       "title": "Inject a namespace through @Inject(nsConfig.KEY) and type it with ConfigType",
       "appliesTo": "Constructor injection of registerAs() namespaces",
-      "severity": "must",
+      "severity": "should",
       "when": "A provider needs a whole namespace object rather than single keys",
-      "guidance": "KEY is the injection token createConfigProvider() uses for a registered factory, so `@Inject(databaseConfig.KEY) private readonly db: ConfigType<typeof databaseConfig>` yields a strongly typed object without a string path (lib/utils/register-as.util.ts L44-L45, lib/utils/create-config-factory.util.ts L10-L18). ConfigType unwraps the factory return type and also unwraps a Promise, which matters for async factories (lib/types/config.type.ts L4-L10). forRoot() re-exports every loaded provider token (lib/config.module.ts L347-L353), so the token resolves anywhere ConfigService resolves.",
+      "guidance": "KEY is the injection token createConfigProvider() uses for a registered factory, so `@Inject(databaseConfig.KEY) private readonly db: ConfigType<typeof databaseConfig>` yields a strongly typed object without a string path (lib/utils/register-as.util.ts L44-L45, lib/utils/create-config-factory.util.ts L10-L18). ConfigType unwraps the factory return type and also unwraps a Promise, which matters for async factories (lib/types/config.type.ts L4-L10). forRoot() re-exports every loaded provider token (lib/config.module.ts L347-L353), so the token resolves everywhere when forRoot() has isGlobal: true. Otherwise a plain ConfigModule import gives ConfigService but not the token; import ConfigModule.forFeature(databaseConfig) there. Import ConfigType as a type (`import { type ConfigType }`): it does not exist at runtime, and compilers that work file by file would keep the import for decorator metadata.",
       "avoid": "this.configService.get('database') as DatabaseConfig repeated in every service.",
       "prefer": "@Inject(databaseConfig.KEY) private readonly dbConfig: ConfigType<typeof databaseConfig>.",
       "checklist": [
@@ -338,12 +359,12 @@
       "appliesTo": "Configuration factories reading process.env",
       "severity": "should",
       "when": "A factory reads a number, boolean or structured value from process.env",
-      "guidance": "Every value that reaches a factory through process.env is a string: env files are parsed by dotenv.parse (lib/utils/get-default-parser.util.ts L4) and assignVariablesToProcess() writes booleans and numbers as strings as well (lib/config.module.ts L487-L497). Convert once in the factory — `Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432` — so consumers receive real numbers and booleans. A Standard Schema library can do the conversion for env variables (Zod `z.coerce.number()`), but values produced by `load` factories are never validated automatically, so the factory is where a file-derived value must be checked or defaulted.",
+      "guidance": "Every value that reaches a factory through process.env is a string: env files are parsed by dotenv.parse (lib/utils/get-default-parser.util.ts L4) and assignVariablesToProcess() writes booleans and numbers as strings as well (lib/config.module.ts L487-L497). Convert once in the factory — `Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432` — so consumers receive real numbers and booleans. `|| 5432` also hides a mistyped value; throw instead when a wrong value must stop the start. A Standard Schema library can do the conversion for env variables (Zod `z.coerce.number()`), but values produced by `load` factories are never validated automatically, so the factory is where a file-derived value must be checked or defaulted.",
       "avoid": "`port: process.env.PORT` returned as a string and compared with `< 3000` later.",
       "prefer": "`port: Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432` inside the factory.",
       "checklist": [
         "Numeric and boolean values are converted in the factory",
-        "Each conversion has an explicit default",
+        "Each conversion has a default or throws on an invalid value",
         "Consumers do not re-parse the same value"
       ],
       "example": "export default registerAs('database', () => ({\n  host: process.env.DATABASE_HOST,\n  port: Number.parseInt(process.env.DATABASE_PORT ?? '', 10) || 5432,\n  ssl: process.env.DATABASE_SSL === 'true',\n}));",
@@ -404,9 +425,9 @@
       "topic": "validation-and-schemas",
       "title": "Set either validate or validationSchema, never both",
       "appliesTo": "ConfigModule.forRoot() options that enable validation",
-      "severity": "must",
+      "severity": "should",
       "when": "forRoot() receives both a validate function and a validationSchema",
-      "guidance": "loadEnv() tests `options.validate` first and reaches the `validationSchema` branch only through an `else if` (lib/config.module.ts L214-L223). A schema passed next to a validate function is therefore silently ignored: no schema defaults, no schema coercions, no schema errors — only the function runs, and its return value becomes what ConfigService serves. Older releases threw on the combination, and this pack's blocking rule NEST-CONFIG-001 reports it statically, so keep exactly one of the two options and delete the other.",
+      "guidance": "loadEnv() tests `options.validate` first and reaches the `validationSchema` branch only through an `else if` (lib/config.module.ts L214-L223). A schema passed next to a validate function is therefore silently ignored: no schema defaults, no schema coercions, no schema errors — only the function runs, and its return value becomes what ConfigService serves. 12.1.2 throws `The \"validate\" and \"validationSchema\" options of \"ConfigModule.forRoot()\" cannot be used together`, and this pack's advisory rule NEST-CONFIG-001 reports it, so keep exactly one of the two options and delete the other.",
       "avoid": "ConfigModule.forRoot({ validate: validateEnv, validationSchema: envSchema }) — the schema is ignored.",
       "prefer": "Either { validate: validateEnv } or { validationSchema: envSchema }, one per forRoot() call.",
       "checklist": [
@@ -427,7 +448,7 @@
       "topic": "validation-and-schemas",
       "title": "Validate environment variables with a Standard Schema library through validationSchema",
       "appliesTo": "validationSchema option accepting Zod, Valibot, Joi 18+ or ArkType schemas",
-      "severity": "must",
+      "severity": "should",
       "when": "The application cannot start without certain environment variables",
       "guidance": "validateWithStandardSchema() awaits schema['~standard'].validate(config, options) and treats a truthy `issues` value as failure, so loadEnv() throws `Config validation error: <messages>` (lib/utils/validate-with-schema.util.ts L35-L53, lib/config.module.ts L217-L227). Each issue is rendered as `PATH: message` and the messages are joined by newlines, so every failing variable is reported at once. Object schemas strip the keys they do not declare, so undeclared variables are merged back in afterwards, minus process.env-only keys when skipProcessEnv is set (L402-L429). A variable without a default is the way to make it required.",
       "avoid": "Hand-rolled if/throw checks over process.env that report only the first missing variable.",
@@ -452,8 +473,8 @@
       "appliesTo": "validationOptions for Joi or another Standard Schema library",
       "severity": "should",
       "when": "The schema library needs options such as Joi allowUnknown or abortEarly",
-      "guidance": "validationOptions is typed against the Standard Schema spec, so library-specific settings live one level down in `libraryOptions` (lib/interfaces/config-module-options.interface.ts L78-L81). For Joi schemas getLibraryOptions() merges its historical defaults `allowUnknown: true` and `abortEarly: false` underneath the libraryOptions you pass, and merges your `messages` over its redaction templates (lib/utils/validate-with-schema.util.ts L78-L95). Top-level keys such as `allowUnknown` are never read, so the Joi schema keeps rejecting the unrelated entries that process.env always carries. Joi support requires Joi 18 or later, the first release that implements Standard Schema.",
-      "avoid": "validationOptions: { allowUnknown: true } — the key is ignored and Joi keeps its own defaults.",
+      "guidance": "validationOptions is typed against the Standard Schema spec, so library-specific settings live one level down in `libraryOptions` (lib/interfaces/config-module-options.interface.ts L78-L81). For Joi schemas getLibraryOptions() merges its historical defaults `allowUnknown: true` and `abortEarly: false` underneath the libraryOptions you pass, and merges your `messages` over its redaction templates (lib/utils/validate-with-schema.util.ts L78-L95). Top-level keys such as `allowUnknown` or `abortEarly` are never read, so they change nothing and the merged defaults stay in force. Joi support requires Joi 18 or later, the first release that implements Standard Schema.",
+      "avoid": "validationOptions: { abortEarly: true } — the key is ignored and the merged defaults stay in force.",
       "prefer": "validationOptions: { libraryOptions: { abortEarly: true } }",
       "checklist": [
         "Library settings are nested under libraryOptions",
@@ -475,12 +496,13 @@
       "appliesTo": "validationOptions.libraryOptions.messages for secret-bearing variables",
       "severity": "should",
       "when": "A schema rule (pattern, enum, min length) can fail on a credential",
-      "guidance": "Validation messages end up in the bootstrap error and therefore in logs. formatIssues() strips the rejected value from every message by replacing the JSON-quoted, double-quoted and single-quoted forms with [redacted] (lib/utils/validate-with-schema.util.ts L97-L136), and the default Joi templates replace the built-in pattern messages, which quote the value, with `{{#label}} fails to match the required pattern: {{#regex}}` (L15-L27). Overriding those templates in libraryOptions.messages brings the value back into the message. Only the value is redacted, never the variable name, so keep names descriptive instead of secret-bearing.",
+      "guidance": "Validation messages end up in the bootstrap error and therefore in logs. formatIssues() replaces the rejected value with [redacted] only where a message shows it in quotes (lib/utils/validate-with-schema.util.ts L97-L136), and the default Joi templates replace the built-in pattern messages, which quote the value, with `{{#label}} fails to match the required pattern: {{#regex}}` (L15-L27). A custom message that prints the value without quotes puts it back, and errors thrown by a `validate` function are not redacted at all. Only the value is redacted, never the variable name, so keep names descriptive instead of secret-bearing.",
       "avoid": "Custom Joi messages that interpolate {{#value}} for a token, password or key rule.",
       "prefer": "Leave libraryOptions.messages unset, or override it with templates that do not interpolate the value.",
       "checklist": [
         "No custom validation message interpolates the rejected value",
-        "Secret variables are validated with pattern/enum rules whose default messages stay in place"
+        "Secret variables are validated with pattern/enum rules whose default messages stay in place",
+        "A `validate` function does not put a rejected value into the error it throws"
       ],
       "example": "ConfigModule.forRoot({\n  validationSchema: Joi.object({\n    JWT_SECRET: Joi.string()\n      .pattern(/^[A-Za-z0-9]{32,}$/)\n      .required(),\n  }),\n  // the default templates keep the rejected value out of the error\n});",
       "exampleLang": "ts",
@@ -497,14 +519,15 @@
       "appliesTo": "The validate option of ConfigModule.forRoot()",
       "severity": "must",
       "when": "Using the validate function instead of a validation schema",
-      "guidance": "loadEnv() awaits options.validate(config) and, when the result is an object, serves it as the validated-env layer (lib/config.module.ts L214-L216, L237-L265); a thrown error or a rejected promise prevents bootstrapping (tests/e2e/validate-function.spec.ts). The returned object is what ConfigService serves for those keys, and its string, boolean and number members are written back to process.env, so a function that returns {} hides the variables it was given. Keep it synchronous and free of Nest providers — it runs before the injector exists — and remember that predefined process variables are part of its input unless ignoreEnvVars or validatePredefined: false is set (L199-L203).",
+      "guidance": "loadEnv() awaits options.validate(config) and, when the result is an object, serves it as the validated-env layer (lib/config.module.ts L214-L216, L237-L265); a thrown error or a rejected promise prevents bootstrapping (tests/e2e/validate-function.spec.ts). The returned object is what ConfigService serves for those keys, and its string, boolean and number members are written back to process.env, so a function that returns {} hides the variables it was given. It may be async, but it cannot use Nest providers, because it runs before the injector exists. With class-transformer, enableImplicitConversion turns the string \"false\" into true, so convert booleans explicitly. Remember that predefined process variables are part of its input unless ignoreEnvVars or validatePredefined: false is set (L199-L203).",
       "avoid": "A validate function that mutates its argument and returns nothing, or returns only the keys it checked.",
       "prefer": "Take config: Record<string, unknown>, build the validated instance, throw on error, return it.",
       "checklist": [
         "validate returns the full validated object",
         "Errors are thrown, not logged",
         "The function needs no injected providers",
-        "Async work is awaited (an async validate function is supported)"
+        "Async work is awaited (an async validate function is supported)",
+        "Boolean variables are converted explicitly, not by enableImplicitConversion"
       ],
       "example": "export function validateEnv(config: Record<string, unknown>) {\n  const validated = plainToInstance(EnvironmentVariables, config, {\n    enableImplicitConversion: true,\n  });\n  const errors = validateSync(validated, { skipMissingProperties: false });\n  if (errors.length > 0) {\n    throw new Error(errors.toString());\n  }\n  return validated;\n}",
       "exampleLang": "ts",
@@ -528,7 +551,7 @@
         "File-derived settings are validated in the factory or after load",
         "Secrets and ranges that matter are expressed as env variables when a schema is used"
       ],
-      "example": "export default registerAs('http', () => {\n  const config = load(readFileSync(configPath, 'utf8')) as HttpConfig;\n  if (config.port < 1024 || config.port > 49151) {\n    throw new Error('HTTP port must be between 1024 and 49151');\n  }\n  return config;\n});",
+      "example": "export default registerAs('http', () => {\n  const config = load(readFileSync(configPath, 'utf8')) as HttpConfig;\n  if (!(config.port >= 1024 && config.port <= 49151)) {\n    throw new Error('HTTP port must be between 1024 and 49151');\n  }\n  return config;\n});",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#configuration",
       "sources": [
@@ -541,7 +564,7 @@
       "topic": "env-files-and-caching",
       "title": "List env files most-specific first: the first file that defines a key wins",
       "appliesTo": "ConfigModule.forRoot({ envFilePath }) with a string or an array of paths",
-      "severity": "must",
+      "severity": "should",
       "when": "More than one env file is configured",
       "guidance": "readEnvFiles() walks the paths in order and keeps the first value it sees for a key, skipping files that do not exist, `__proto__` keys and keys that are already present (lib/utils/read-env-files.util.ts L10-L37). Keys from the first file also come first in the merged object, which is the order chained ${VAR} references are expanded in. A single string path is wrapped into a one-element array, and a missing envFilePath falls back to .env resolved against process.cwd() (lib/config.module.ts L162-L164). Files are read synchronously while forRoot() runs, so they must exist at boot time.",
       "avoid": "envFilePath: ['.env', '.env.local'] — the generic file wins over the local override.",
@@ -564,9 +587,9 @@
       "topic": "env-files-and-caching",
       "title": "Rely on process.env precedence and use override: true only when the file must win",
       "appliesTo": "override, validatePredefined and skipProcessEnv options of forRoot()",
-      "severity": "must",
+      "severity": "should",
       "when": "A variable exists both in the runtime environment and in a .env file",
-      "guidance": "When predefined variables are validated (the default: validatePredefined is true and ignoreEnvVars is not set) the merged input is `{ ...config, ...env }`, so a variable already exported in the shell beats the env file; with override: true the order flips to `{ ...env, ...config }` (lib/config.module.ts L199-L203). With validatePredefined: false a predefined variable keeps its process.env value and is served unvalidated (L246-L255), which is the documented replacement for the deprecated ignoreEnvVars. skipProcessEnv: true stops ConfigService.get() from reading process.env, except for variables the validation schema declares (lib/config.service.ts L182-L190, lib/config.module.ts L323-L325).",
+      "guidance": "When predefined variables are validated (the default: validatePredefined is true and ignoreEnvVars is not set) the merged input is `{ ...config, ...env }`, so a variable already exported in the shell beats the env file; with override: true the order flips to `{ ...env, ...config }` (lib/config.module.ts L199-L203). With validatePredefined: false a predefined variable keeps its process.env value and is served unvalidated (L246-L255), which is the documented replacement for the deprecated ignoreEnvVars. skipProcessEnv: true stops ConfigService.get() from reading process.env, except for variables the validation schema declares; without validation it also hides the variables of the env file, which are served through process.env (lib/config.service.ts L182-L190, lib/config.module.ts L323-L325).",
       "avoid": "Setting override: true to fix a missing variable when the real cause is a stale shell export.",
       "prefer": "Keep the default process.env precedence and document the variable in .env.example.",
       "checklist": [
@@ -620,7 +643,7 @@
         "Production starts with ignoreEnvFile: true or with platform variables",
         "No secret is required to exist in a committed file"
       ],
-      "example": "# .gitignore\n.env\n.env.local\n\n# production: variables come from the platform, no env file is read\nNODE_ENV=production node dist/main.js",
+      "example": "# .gitignore\n.env\n.env.local\n\n# production: variables come from the platform; with ignoreEnvFile: true\n# in forRoot() no env file is read\nNODE_ENV=production node dist/main.js",
       "exampleLang": "bash",
       "source": "https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L180-L182",
       "sources": [
@@ -659,13 +682,13 @@
       "appliesTo": "The expandVariables option of ConfigModule.forRoot()",
       "severity": "should",
       "when": "Env files contain ${OTHER_VAR} references",
-      "guidance": "Expansion runs inside loadEnv() on the parsed file object before validation, using dotenv-expand with your options object when expandVariables is an object (lib/config.module.ts L175-L194, L362-L400). Only an object is forwarded to dotenv-expand; any other truthy value enables expansion with defaults, so a string such as 'false' turns expansion on. With override: true the keys defined by the file are removed from the processEnv copy first so the file value is expanded instead of the stale process value, and a self-reference such as PATH=/opt/bin:$PATH keeps its previous value through a renamed alias (L372-L393).",
+      "guidance": "Expansion runs inside loadEnv() on the parsed file object before validation, using dotenv-expand with your options object when expandVariables is an object (lib/config.module.ts L175-L194, L362-L400). Only an object is forwarded to dotenv-expand; any other truthy value enables expansion with defaults, so a string such as 'false' turns expansion on. `{ processEnv: {} }` does not keep values out of process.env: forRoot() still writes them there, and references to shell variables expand to an empty string. With override: true the keys defined by the file are removed from the processEnv copy first so the file value is expanded instead of the stale process value, and a self-reference such as PATH=/opt/bin:$PATH keeps its previous value through a renamed alias (L372-L393).",
       "avoid": "expandVariables: 'true' (a string), or expanding values that are read before validation runs.",
-      "prefer": "expandVariables: true, or expandVariables: { processEnv: {} } to keep expanded values out of process.env.",
+      "prefer": "expandVariables: true; pass an options object only when dotenv-expand really needs another target.",
       "checklist": [
         "expandVariables is a boolean or an options object, never a string",
         "Chained references are resolvable in file order",
-        "The processEnv target is chosen on purpose"
+        "A custom processEnv target is not used to keep values out of process.env"
       ],
       "example": "ConfigModule.forRoot({\n  // .env: APP_URL=mywebsite.com, SUPPORT_EMAIL=support@${APP_URL}\n  expandVariables: true,\n});",
       "exampleLang": "ts",
@@ -682,13 +705,13 @@
       "appliesTo": "ConditionalModule.registerWhen(module, condition, { timeout, debug })",
       "severity": "should",
       "when": "A module should be imported only when an environment variable allows it",
-      "guidance": "registerWhen() awaits ConfigModule.envVariablesLoaded and then evaluates the condition against process.env (lib/conditional.module.ts L59-L61). A string condition is true unless the variable equals 'false', case-insensitively, so an unset variable loads the module (L53-L58); a function receives the process.env reference and returns a boolean. The wait is guarded by a timer that throws `Nest was not able to resolve the config variables within <timeout> milliseconds...` when the promise never resolves (L43-L47), and the default timeout is 5000 ms with debug defaulting to true (L39). ConfigModule must be loaded somewhere in the application: without it envVariablesLoaded never resolves and every registerWhen() call throws.",
+      "guidance": "registerWhen() awaits ConfigModule.envVariablesLoaded and then evaluates the condition against process.env (lib/conditional.module.ts L59-L61). A string condition is true unless the variable equals 'false', case-insensitively, so an unset variable loads the module (L53-L58); a function receives the process.env reference and returns a boolean. The wait is guarded by a timer that raises the uncaught error `Nest was not able to resolve the config variables within <timeout> milliseconds...` when loading takes too long (L43-L48), and the default timeout is 5000 ms with debug defaulting to true (L39). `load` factories are not part of the wait. ConfigModule.forRoot() must be called somewhere in the application: without it envVariablesLoaded never resolves, and because the timer is unref()ed the process can end without any error before the timeout.",
       "avoid": "Calling registerWhen() without loading ConfigModule, or expecting an unset variable to keep the module out.",
-      "prefer": "ConditionalModule.registerWhen(FooModule, 'USE_FOO') next to ConfigModule.forRoot(), with an explicit timeout when a slow async factory delays the load.",
+      "prefer": "ConditionalModule.registerWhen(FooModule, 'USE_FOO') next to ConfigModule.forRoot(), with an explicit timeout when an async validate function delays the load.",
       "checklist": [
         "ConfigModule.forRoot() is part of the application",
         "Loading the module when the variable is unset is intentional",
-        "timeout covers the slowest async config factory"
+        "timeout covers the slowest async validate function or schema"
       ],
       "example": "@Module({\n  imports: [\n    ConfigModule.forRoot({ isGlobal: true }),\n    ConditionalModule.registerWhen(FooModule, 'USE_FOO'),\n    ConditionalModule.registerWhen(\n      FooBarModule,\n      (env: NodeJS.ProcessEnv) => !!env['foo'] && !!env['bar'],\n      { timeout: 10_000 },\n    ),\n  ],\n})\nexport class AppModule {}",
       "exampleLang": "ts",
@@ -705,8 +728,8 @@
       "appliesTo": "ConfigService.set(path, value) and the changes$ observable",
       "severity": "should",
       "when": "A value has to change after bootstrap, or code needs to react to a change",
-      "guidance": "set() writes the value into the internal config object, mirrors it into process.env for string paths, updates the cache when caching is enabled, emits { path, oldValue, newValue } on changes$ and re-expands the env-file variables that reference the changed key (lib/config.service.ts L272-L300, L101-L103, L466-L474). A chain of self-referencing variables that would grow a value past 128 KiB throws `Environment variable \"<key>\" is too long after variable expansion` (L25, L455-L458). changes$ is an Observable, so unsubscribe or complete it when the consumer is destroyed.",
-      "avoid": "Assigning process.env directly: ConfigService, its cache and changes$ never see that update.",
+      "guidance": "set() writes the value into the internal config object, mirrors it into process.env for string paths, updates the cache when caching is enabled, emits { path, oldValue, newValue } on changes$ and, with expandVariables, re-expands the env-file variables that reference the changed key (without an event for them) (lib/config.service.ts L272-L300, L101-L103, L466-L474). A re-expanded value longer than 128 KiB throws `Environment variable \"<key>\" is too long after variable expansion` (L25, L455-L458). changes$ is an Observable, so unsubscribe or complete it when the consumer is destroyed.",
+      "avoid": "Assigning process.env directly: changes$ never sees that update, and cached or validated values in ConfigService stay old.",
       "prefer": "this.config.set('FEATURE_FLAG', 'on') in a provider, with changes$ for the reactions.",
       "checklist": [
         "Runtime changes go through ConfigService.set()",

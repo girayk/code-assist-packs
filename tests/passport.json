@@ -1,0 +1,75 @@
+[
+  {
+    "rule": "PASSPORT-003",
+    "blocks": true,
+    "name": "no strategy",
+    "files": {
+      "src/app.ts": [
+        "import passport from 'passport';",
+        "",
+        "export function configureAuth() {",
+        "  (passport as any).use();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PASSPORT-003",
+    "blocks": true,
+    "name": "undefined name with a strategy",
+    "files": {
+      "src/app.ts": [
+        "import passport from 'passport';",
+        "import { Strategy as LocalStrategy } from 'passport-local';",
+        "",
+        "export function configureAuth() {",
+        "  passport.use(undefined as any, new LocalStrategy((username, password, done) => done(null, false)));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PASSPORT-003",
+    "blocks": false,
+    "name": "strategy with its own name and with a given name",
+    "files": {
+      "src/app.ts": [
+        "import passport from 'passport';",
+        "import { Strategy as LocalStrategy } from 'passport-local';",
+        "",
+        "export function configureAuth() {",
+        "  passport.use(new LocalStrategy((username, password, done) => done(null, false)));",
+        "  passport.use('admin', new LocalStrategy((username, password, done) => done(null, false)));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PASSPORT-003",
+    "blocks": false,
+    "name": "strategy from a parameter",
+    "files": {
+      "src/app.ts": [
+        "import passport from 'passport';",
+        "",
+        "export function register(strategy: passport.Strategy) {",
+        "  passport.use(strategy);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PASSPORT-003",
+    "blocks": false,
+    "name": "name and strategy from a list",
+    "files": {
+      "src/app.ts": [
+        "import passport from 'passport';",
+        "",
+        "export function registerAll(list: Array<[string, passport.Strategy]>) {",
+        "  for (const entry of list) passport.use(...entry);",
+        "}"
+      ]
+    }
+  }
+]

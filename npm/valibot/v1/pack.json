@@ -26,7 +26,7 @@
         "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/website/src/routes/guides/(migration)/migrate-to-v0.31.0/index.mdx#L156-L169",
         "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/website/src/routes/guides/(migration)/migrate-to-v0.31.0/index.mdx#L160-L168",
         "requirement": "coerce() was removed when the array-of-actions API was dropped; valibot 1.6.0 exports no coerce, so v.coerce(...) throws a TypeError at runtime.",
-        "fix": "Declare the accepted input types and convert inside a pipeline, for example v.pipe(v.union([v.string(), v.number()]), v.transform((input) => new Date(input)))."
+        "fix": "Declare the accepted input types and convert inside a pipeline, for example v.pipe(v.union([v.string(), v.number()]), v.toDate()). After a plain v.transform(fn) add the target schema, because the converted value is not checked."
       }
     },
     {
@@ -119,10 +119,33 @@
         "safeParse",
         "parseAsync",
         "safeParseAsync",
+        "assert",
+        "is"
+      ],
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "~run"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "VALIBOT-006",
+            "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parse.ts#L20-L32",
+            "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parse.test.ts",
+            "requirement": "parse, safeParse, assert, is and their async variants call schema['~run'](...) on argument 1. A plain object of entries, a string or a missing schema has no ~run method, so the call throws (or rejects with) a TypeError such as schema.~run is not a function.",
+            "fix": "Create the schema with a valibot schema function and pass that value, for example v.parse(v.string(), input) or v.safeParse(UserSchema, payload)."
+          }
+        }
+      ]
+    },
+    {
+      "feature": "schemaHelperProtocol",
+      "kind": "call",
+      "from": "valibot",
+      "names": [
         "parser",
         "safeParser",
-        "assert",
-        "is",
         "partial",
         "required",
         "omit",
@@ -149,12 +172,11 @@
           ],
           "expect": "function",
           "rule": {
-            "id": "VALIBOT-006",
+            "id": "VALIBOT-017",
             "advisory": true,
-            "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parse.ts#L20-L32",
-            "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parse.test.ts",
-            "requirement": "Every parse, guard and helper method calls schema['~run'](...), so argument 1 must be a Valibot schema object carrying the internal ~run method.",
-            "fix": "Create the schema with a valibot schema function and pass that value, for example v.parse(v.string(), input) or v.safeParse(UserSchema, payload)."
+            "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/partial/partial.ts#L280-L298",
+            "requirement": "Schema helpers such as parser, partial, omit, fallback and getDefault expect a Valibot schema as argument 1. With another value most of them return at once and the result fails later or validates nothing.",
+            "fix": "Pass a schema made by a valibot function, for example v.partial(v.object({ name: v.string() })) or v.parser(UserSchema)."
           }
         }
       ]
@@ -222,9 +244,9 @@
         "rule": {
           "id": "VALIBOT-009",
           "advisory": true,
-          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/regex/regex.ts#L72-L74",
+          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/regex/regex.ts#L92-L111",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/regex/regex.test.ts",
-          "requirement": "regex(requirement) accepts only a RegExp; the requirement is used as a RegExp (requirement.test/requirement.requirement), and a pattern string is not a regex.",
+          "requirement": "regex(requirement) calls requirement.test(value) for every typed string. A pattern string has no test method: the schema is created, but the first string that it parses throws TypeError: this.requirement.test is not a function.",
           "fix": "Pass a regex literal or a RegExp instance, for example v.regex(/^[a-z0-9_]{4,16}$/iu) or v.regex(new RegExp(pattern, flags))."
         }
       }
@@ -261,9 +283,9 @@
         "rule": {
           "id": "VALIBOT-010",
           "advisory": true,
-          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/minLength/minLength.ts#L77-L80",
+          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/minLength/minLength.ts#L102-L126",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/minLength/minLength.test.ts",
-          "requirement": "These length, byte, size and count actions take a numeric requirement as their first argument and compare it with the measured size of the input.",
+          "requirement": "These length, byte, size and count actions compare the measured value with argument 1. The min and max actions convert a numeric string, but a missing value never fails the check, and length, bytes, entries, graphemes, codePoints and size use !== and reject every input.",
           "fix": "Pass a number literal or numeric constant, for example v.minLength(8). For word counts remember the locales argument comes first: v.words('en', 2)."
         }
       }
@@ -282,16 +304,22 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "array",
-          "nonEmpty": true
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "array"
+            },
+            {
+              "kind": "plainObject"
+            }
+          ]
         },
         "rule": {
           "id": "VALIBOT-011",
-          "advisory": true,
-          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/union/union.ts#L63-L65",
+          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/union/union.ts#L90-L100",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/union/union.test.ts",
-          "requirement": "union, intersect and picklist take a non-empty array of options; the expected type string is built from the options and an empty list can never be satisfied.",
-          "fix": "Pass an inline non-empty array of schemas or primitive values, for example v.union([v.string(), v.number()]) or v.picklist(['a', 'b'])."
+          "requirement": "union, unionAsync, intersect, intersectAsync and picklist call options.map() on argument 1 when the schema is created. A string, a number, null or a missing argument throws a TypeError such as options.map is not a function.",
+          "fix": "Pass one array with all options, for example v.union([v.string(), v.number()]) or v.picklist(['a', 'b'])."
         }
       }
     },
@@ -300,7 +328,8 @@
       "kind": "call",
       "from": "valibot",
       "names": [
-        "enum_"
+        "enum_",
+        "enum"
       ],
       "argumentContract": {
         "argument": 0,
@@ -312,7 +341,7 @@
           "advisory": true,
           "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/enum/enum.ts#L120-L134",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/enum/enum.test.ts",
-          "requirement": "enum_(enum__) iterates the keys of a TypeScript enum or const object; an array argument contributes no options and produces a schema that matches nothing.",
+          "requirement": "enum_(enum__) reads the options from the keys of a TypeScript enum or a const object. A missing value, null or a number has no options, so the schema rejects every input. An array works at runtime, but its type is not accepted.",
           "fix": "Pass a TypeScript enum or a plain object, for example v.enum_(Role). For a list of literal values use v.picklist(['a', 'b']) instead."
         }
       }
@@ -333,9 +362,9 @@
         "rule": {
           "id": "VALIBOT-013",
           "advisory": true,
-          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/transform/transform.ts#L30-L32",
+          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/transform/transform.ts#L30-L46",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/actions/transform/transform.test.ts",
-          "requirement": "transform(operation) and check(requirement) take a callback as their first argument that is invoked with the current pipeline value.",
+          "requirement": "transform(operation) and check(requirement) call argument 1 with the pipeline value. A value that is not a function does not fail when the schema is created; the first valid input throws a TypeError such as this.operation is not a function.",
           "fix": "Pass an arrow function or named function, for example v.pipe(v.string(), v.transform((input) => input.length)) or v.check((input) => input.length > 0)."
         }
       }
@@ -387,21 +416,23 @@
         "map",
         "mapAsync"
       ],
-      "argumentContract": {
-        "argument": 0,
-        "test": {
-          "kind": "plainObject",
-          "nonEmpty": true
-        },
-        "rule": {
-          "id": "VALIBOT-015",
-          "advisory": true,
-          "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/array/array.ts#L54-L56",
-          "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/array/array.test.ts",
-          "requirement": "These factories take the wrapped schema as their first argument (item, wrapped, key or value) and read its ~run method, so an object literal or array literal is never a valid first argument.",
-          "fix": "Pass a schema instance, for example v.array(v.string()), v.record(v.string(), v.number()) or v.optional(v.date(), () => new Date())."
+      "checks": [
+        {
+          "argument": 0,
+          "fields": [
+            "~run"
+          ],
+          "expect": "function",
+          "rule": {
+            "id": "VALIBOT-015",
+            "advisory": true,
+            "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/array/array.ts#L87-L101",
+            "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/array/array.test.ts",
+            "requirement": "These factories call the ~run method of argument 1 (item, wrapped, key or value) when they parse a value, so a plain object of entries is not a schema. optional, nullable, nullish, exactOptional and undefinedable throw at once for a missing or null argument.",
+            "fix": "Pass a schema, for example v.array(v.object({ id: v.string() })), v.record(v.string(), v.number()) or v.optional(v.date(), () => new Date())."
+          }
         }
-      }
+      ]
     },
     {
       "feature": "objectEntries",
@@ -427,7 +458,7 @@
           "advisory": true,
           "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/object/object.ts#L61-L63",
           "test": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/schemas/object/object.test.ts",
-          "requirement": "The object family derives its output type and validation loop from the entries object; an array or another non-object value supplies no keys.",
+          "requirement": "The object family reads its keys from the entries object. An array gives the index keys \"0\", \"1\" and so on, and a missing or simple value gives no keys or throws at the first parse, so the schema does not describe the intended object.",
           "fix": "Pass an object literal map of key to schema, for example v.object({ id: v.string(), age: v.number() })."
         }
       }
@@ -463,9 +494,9 @@
       "topic": "core",
       "title": "Choose parse, safeParse, is or assert deliberately",
       "appliesTo": "src/**/*.ts",
-      "severity": "must",
+      "severity": "should",
       "when": "You are picking the entry point that validates a value against a schema.",
-      "guidance": "v.parse returns the typed output and throws ValiError when issues exist, so wrap it in try/catch at the edge. v.safeParse returns { typed, success, output, issues } and never throws; use it when the issues are part of the response (HTTP 422, form state). v.is is a type predicate and v.assert is an assertion function: both run with abortEarly, expose no issues, ignore transformations and do not remove unknown object keys, so they are unsuitable for untrusted input that you intend to transform.",
+      "guidance": "v.parse returns the typed output and throws ValiError when issues exist, so wrap it in try/catch at the edge. v.safeParse returns { typed, success, output, issues } and does not throw for invalid input; use it when the issues are part of the response (HTTP 422, form state). An error thrown inside your own callback, for example JSON.parse in v.transform, still escapes from both. v.is is a type predicate and v.assert is an assertion function: both stop at the first issue, give you no output and leave the value as it is. With v.trim() in the pipeline v.is(' a@b.co ') is true, but the value still has its spaces, and unknown object keys stay. Issues contain the raw input, also the values of the sibling fields, so send v.flatten(issues) to a client and not the issues.",
       "avoid": "Using v.is on request bodies and then expecting transformed or key-filtered output.",
       "prefer": "safeParse for user-facing flows, parse for fail-fast edge code, is only for cheap runtime guards.",
       "checklist": [
@@ -473,7 +504,7 @@
         "safeParse callers branch on result.success before reading result.output",
         "is/assert are not used where issues or transformations matter"
       ],
-      "example": "import * as v from 'valibot';\n\nconst EmailSchema = v.pipe(v.string(), v.trim(), v.email());\n\n// 1. throws ValiError\nconst email = v.parse(EmailSchema, input);\n\n// 2. returns issues\nconst result = v.safeParse(EmailSchema, input);\nif (!result.success) {\n  return { status: 422, issues: result.issues };\n}\n\n// 3. boolean guard (no issues, no transform)\nif (v.is(EmailSchema, input)) {\n  // input is narrowed to string here\n}",
+      "example": "import * as v from 'valibot';\n\nconst LoginSchema = v.object({\n  email: v.pipe(v.string(), v.trim(), v.email()),\n  password: v.string(),\n});\n\nexport function readLogin(input: unknown) {\n  const result = v.safeParse(LoginSchema, input);\n  if (!result.success) {\n    // messages only: the issues also hold the raw input\n    return { status: 422 as const, errors: v.flatten<typeof LoginSchema>(result.issues) };\n  }\n  return { status: 200 as const, login: result.output };\n}\n\n// throws ValiError; for code that must stop on bad input\nexport const parseLogin = (input: unknown) => v.parse(LoginSchema, input);\n\n// boolean guard: no issues, no output\nexport const isLogin = (input: unknown) => v.is(LoginSchema, input);",
       "exampleLang": "ts",
       "source": "https://valibot.dev/guides/parse-data.md",
       "sources": [
@@ -490,7 +521,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "The same shape is validated in several handlers, or you need variations of one shape.",
-      "guidance": "A schema is a plain object carrying a ~run method; rebuilding it inside a hot function re-allocates closures on every call. Export schemas as module-level constants and derive narrower views with v.pick, v.omit, v.partial and v.required instead of retyping the entry map. Deriving keeps a single source of truth, so a new field cannot be forgotten in the create/update variants.",
+      "guidance": "A schema is a plain object carrying a ~run method; rebuilding it inside a hot function re-allocates closures on every call. Export schemas as module-level constants and derive narrower views with v.pick, v.omit, v.partial and v.required instead of retyping the entry map. Deriving keeps a single source of truth, so a new field cannot be forgotten in the create/update variants. Derive from the plain object schema and add v.pipe afterwards: on an object schema with a pipe the types reject v.omit, v.pick and v.partial, and with a cast they have no effect, so an omitted password is still returned.",
       "avoid": "Re-declaring near-identical object schemas per endpoint, or building schemas inside request handlers.",
       "prefer": "One exported base schema plus pick/omit/partial/required derivations.",
       "checklist": [
@@ -514,7 +545,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "You need a TypeScript type for validated data or for function signatures around it.",
-      "guidance": "v.InferOutput<typeof Schema> is the type consumers receive; v.InferInput<typeof Schema> is what callers may pass. The two differ whenever the pipeline contains v.transform, a default value, a brand or a wrapper such as v.optional, so keeping both aliases makes that difference explicit. Hand-written interfaces next to a schema drift immediately and defeat the point of validating at runtime.",
+      "guidance": "v.InferOutput<typeof Schema> is the type consumers receive; v.InferInput<typeof Schema> is what callers may pass. The two differ whenever the pipeline contains v.transform, a default value or a brand, so keeping both aliases makes that difference explicit. Hand-written interfaces next to a schema drift immediately and defeat the point of validating at runtime.",
       "avoid": "Writing `interface User { ... }` by hand beside a schema and casting the parsed value to it.",
       "prefer": "type User = v.InferOutput<typeof UserSchema> and type UserInput = v.InferInput<typeof UserSchema>.",
       "checklist": [
@@ -522,11 +553,11 @@
         "No `as` casts between parsed values and hand-written interfaces",
         "Input and output types are distinguished where the pipeline transforms"
       ],
-      "example": "import * as v from 'valibot';\n\nexport const DateSchema = v.pipe(\n  v.string(),\n  v.transform((input) => new Date(input))\n);\n\nexport type DateInput = v.InferInput<typeof DateSchema>; // string\nexport type DateOutput = v.InferOutput<typeof DateSchema>; // Date",
+      "example": "import * as v from 'valibot';\n\nexport const DateSchema = v.pipe(v.string(), v.toDate());\n\nexport type DateInput = v.InferInput<typeof DateSchema>; // string\nexport type DateOutput = v.InferOutput<typeof DateSchema>; // Date",
       "exampleLang": "ts",
       "source": "https://valibot.dev/guides/infer-types.md",
       "sources": [
-        "https://valibot.dev/api/transform.md"
+        "https://valibot.dev/api/toDate.md"
       ]
     },
     {
@@ -557,7 +588,7 @@
       "topic": "schemas-and-primitives",
       "title": "Pick the object schema that matches the unknown-key policy",
       "appliesTo": "src/**/*.ts",
-      "severity": "must",
+      "severity": "should",
       "when": "You define an object schema and need to decide what happens to entries you did not list.",
       "guidance": "v.object removes unknown entries from the output. v.looseObject keeps them and adds them to the output. v.strictObject reports an issue for the first unknown entry - use it for security-sensitive or API-facing payloads. v.objectWithRest validates every unknown entry against a rest schema instead of dropping it. The v0.x rest argument on object is gone; the rest schema is now its own function.",
       "avoid": "Relying on v.object to reject extra keys - it silently strips them.",
@@ -581,7 +612,7 @@
       "topic": "schemas-and-primitives",
       "title": "Choose the optionality wrapper that matches the payload contract",
       "appliesTo": "src/**/*.ts",
-      "severity": "must",
+      "severity": "should",
       "when": "A field may be missing, undefined or null, and the input type should say exactly which.",
       "guidance": "Each wrapper models one kind of absence. v.optional accepts a missing key or undefined and adds undefined to the inferred type; v.exactOptional lets the key be missing but rejects an explicit undefined value, so both types stay the wrapped type; v.undefinedable accepts undefined without making an object key optional; v.nullable accepts null only; v.nullish accepts both and adds null | undefined to the inferred type. Only optional, exactOptional and nullish allow a key to be absent inside v.object - undefinedable and nullable still raise a key issue for a missing entry. A pipeline on a missing optional key does not run. Going the other way, v.nonOptional, v.nonNullable and v.nonNullish strip an accepted undefined or null again.",
       "avoid": "Reaching for v.nullish everywhere, or wrapping a key in v.undefinedable / v.nullable and expecting the key itself to become optional.",
@@ -633,7 +664,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "A field accepts only a fixed set of values.",
-      "guidance": "v.picklist([...]) takes a non-empty array of primitives (string, number, bigint, boolean) and is the smallest way to express an allow-list at runtime. v.enum_(Enum) takes a TypeScript enum or a plain const object and produces a union of its members - pass the enum object, never an array, because the implementation collects option values from the object keys. v.literal(value) accepts exactly one primitive. A union of literals is equivalent but larger in the bundle.",
+      "guidance": "v.picklist([...]) takes a non-empty array of string, number or bigint values and is the smallest way to express an allow-list at runtime. v.enum_(Enum) takes a TypeScript enum or a plain const object and accepts its values; the types reject an array, so use v.picklist for a list. v.literal(value) accepts exactly one primitive, also a boolean. A union of literals is equivalent but larger in the bundle.",
       "avoid": "Passing an array to v.enum_, or using v.union([v.literal('a'), v.literal('b')]) where v.picklist(['a', 'b']) would do.",
       "prefer": "picklist for string allow-lists, enum_ for TypeScript enums, literal for a single value.",
       "checklist": [
@@ -657,13 +688,13 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "You need a schema that accepts arbitrary input, or an impossible branch.",
-      "guidance": "v.unknown() accepts any value and keeps the inferred type as unknown, which keeps consumers honest. v.any() also accepts any value but types the output as any, silently disabling type checking downstream. v.never() rejects every value and pairs well with union branches that must stay unreachable. Mind the reserved-name suffixes on primitive schemas: null_, undefined_, void_, function_ and enum_ all end with an underscore.",
-      "avoid": "Using v.any() for untrusted payloads or writing v.null() / v.undefined() without the trailing underscore.",
-      "prefer": "v.unknown() for opaque values, v.never() for impossible branches, and the underscored names null_/undefined_/void_/function_/enum_.",
+      "guidance": "v.unknown() accepts any value and keeps the inferred type as unknown, which keeps consumers honest. v.any() also accepts any value but types the output as any, silently disabling type checking downstream. v.never() rejects every value and pairs well with union branches that must stay unreachable. The schemas with reserved names are exported twice: v.null_() and v.null() are the same function, as are undefined_, void_, function_ and enum_. Use the underscore form in named imports, because null, void, function and enum cannot be local names.",
+      "avoid": "Using v.any() for untrusted payloads, or a named import such as import { null } from 'valibot', which is a syntax error.",
+      "prefer": "v.unknown() for opaque values, v.never() for impossible branches, and one spelling (null_ or null) in the whole project.",
       "checklist": [
         "Opaque values use v.unknown(), not v.any()",
         "Impossible branches use v.never()",
-        "Reserved-word schemas are written null_, undefined_, void_, function_ and enum_"
+        "Named imports use null_, undefined_, void_, function_ and enum_"
       ],
       "example": "import * as v from 'valibot';\n\nconst MetadataSchema = v.record(v.string(), v.unknown());\n\nconst TupleSchema = v.tuple([\n  v.string(),\n  v.null_(),\n  v.undefined_(),\n  v.void_(),\n  v.function_(),\n]);",
       "exampleLang": "ts",
@@ -700,15 +731,15 @@
     {
       "id": "VALIBOT-BP-012",
       "topic": "pipelines-and-actions",
-      "title": "Order pipeline items: type, then validations, then transformations",
+      "title": "Order pipeline items: type, clean-up, validations, then conversions",
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "A pipeline mixes validations and transformations.",
-      "guidance": "The pipeline loop in v1 breaks as soon as an issue exists and the next item is a schema or a transformation, while validation items keep running to collect all issues. Put cheap checks first, transformations last, and remember that a transformation therefore never sees invalid data. For form-style UX where you only want the first error per field, pass abortPipeEarly: true to parse or pin it on a schema with v.config.",
-      "avoid": "Placing v.transform before validations, or relying on a transformation to sanitize invalid input.",
-      "prefer": "Shape and cheap validations first, expensive validations next, transformations at the end.",
+      "guidance": "The pipeline breaks as soon as an issue exists and the next item is a schema or a transformation, while validation items keep running to collect all issues. A transformation therefore never runs after a failed check. Put clean-up such as v.trim() directly after the type, because a length check before it counts the spaces; then cheap checks, expensive checks and at the end the conversion to another type. For form-style UX where you only want the first error per field, pass abortPipeEarly: true to parse or pin it on a schema with v.config.",
+      "avoid": "Placing v.trim() after the length check, or converting to another type before the checks of the old type.",
+      "prefer": "Clean-up first, then cheap validations, expensive validations and conversions.",
       "checklist": [
-        "Transformations come after all validations",
+        "v.trim() and similar clean-up come before the checks, conversions after them",
         "Cheap checks precede expensive ones",
         "abortPipeEarly is set where only the first pipeline issue is displayed"
       ],
@@ -727,7 +758,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "The rule cannot be expressed with a built-in action, or cross-field logic is needed.",
-      "guidance": "v.check(requirement, message?) adds an issue when requirement returns false and is executed only once the input is typed. For object-wide rules whose output depends on other keys, prefer v.partialCheck(keys, requirement) because v.check may not run when the object still has issues. Wrap the check with v.forward(issue, ['key']) to move the reported path onto the offending entry so form errors land on the right field.",
+      "guidance": "v.check(requirement, message?) adds an issue when requirement returns a falsy value and runs only when the input is typed. On an object it is skipped as long as any entry has a wrong type. For a rule that needs only some keys use v.partialCheck([['password'], ['repeat']], requirement, message): the first argument is a list of paths. An async callback in v.check always passes, because a promise is truthy; use v.checkAsync. Wrap the check with v.forward(action, ['key']) to move the reported path onto the offending entry so form errors land on the right field.",
       "avoid": "Returning a boolean from check without a message, or attaching an object-level issue whose path does not name the offending key.",
       "prefer": "check for single-value rules, partialCheck for cross-field rules, forward to place the issue path.",
       "checklist": [
@@ -749,9 +780,9 @@
       "topic": "pipelines-and-actions",
       "title": "Pass RegExp instances to regex, and drop the g and y flags",
       "appliesTo": "src/**/*.ts",
-      "severity": "should",
+      "severity": "must",
       "when": "You validate a string with v.regex.",
-      "guidance": "v.regex(requirement) takes a RegExp, not a pattern string with flags: pass a literal such as /^[a-z]+$/ or build one with new RegExp(pattern, flags). Avoid the g and y flags on a shared RegExp because lastIndex makes repeated .test() calls stateful and validation results flaky. Prefer the built-in semantic actions (v.email, v.url, v.uuid, v.isoDate, v.slug, v.emoji) before reaching for a hand-written pattern.",
+      "guidance": "v.regex(requirement) takes a RegExp, not a pattern string with flags: pass a literal such as /^[a-z]+$/ or build one with new RegExp(pattern, flags). Avoid the g and y flags on a shared RegExp because lastIndex makes repeated .test() calls stateful and validation results flaky. Prefer the built-in semantic actions (v.email, v.url, v.uuid, v.isoDate, v.slug, v.emoji) before reaching for a hand-written pattern. v.url() accepts every scheme, also javascript:, so check the protocol of links that you render.",
       "avoid": "v.regex('^[a-z]+$') with a string, or a module-level /pattern/g shared across validations.",
       "prefer": "v.regex(/^[a-z]+$/) without g/y, or a purpose-built action such as v.email().",
       "checklist": [
@@ -774,7 +805,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "A built-in action already expresses the rule.",
-      "guidance": "Built-in actions emit structured issues: type is a stable key such as min_length, expected and received are language-neutral strings, and requirement carries the bound (for example the minimum length). A v.check callback produces a generic check issue with no requirement, so clients and i18n layers must fall back to the message text. Fewer schemes also mean smaller bundles: v.minLength(8) replaces a lambda plus its message.",
+      "guidance": "Built-in actions emit structured issues: type is a stable key such as min_length, expected and received are language-neutral strings, and requirement carries the bound (for example the minimum length). A v.check callback produces a generic check issue: expected is null and requirement is the callback itself, which JSON drops, so clients and i18n layers must fall back to the message text.",
       "avoid": "Re-implementing length, range, format or size rules with v.check.",
       "prefer": "v.pipe(v.string(), v.minLength(8), v.email()) so issues stay machine-readable.",
       "checklist": [
@@ -782,7 +813,7 @@
         "Issue type/expected/requirement are used instead of message text",
         "Custom messages are attached to the built-in action, not to a check"
       ],
-      "example": "import * as v from 'valibot';\n\n// Good: structured issue { type: 'min_length', requirement: 8 }\nconst PasswordSchema = v.pipe(v.string(), v.minLength(8));\n\n// Avoid: generic { type: 'check' } issue with no requirement\nconst LooseSchema = v.pipe(v.string(), v.check((input) => input.length >= 8, 'Too short'));",
+      "example": "import * as v from 'valibot';\n\n// Good: structured issue { type: 'min_length', requirement: 8 }\nconst PasswordSchema = v.pipe(v.string(), v.minLength(8));\n\n// Avoid: generic { type: 'check' } issue with expected: null\nconst LooseSchema = v.pipe(v.string(), v.check((input) => input.length >= 8, 'Too short'));",
       "exampleLang": "ts",
       "source": "https://valibot.dev/guides/issues.md",
       "sources": [
@@ -802,7 +833,7 @@
       "prefer": "v.pipe(v.string(), v.title('Username'), v.description('4-16 characters')) next to the schema.",
       "checklist": [
         "Each user-facing field has a title or description metadata item",
-        "Metadata actions are inside the pipe, never called at module top level",
+        "Metadata actions are items of a v.pipe call",
         "Tooling reads metadata via getTitle/getDescription/getMetadata"
       ],
       "example": "import * as v from 'valibot';\n\nconst UsernameSchema = v.pipe(\n  v.string(),\n  v.regex(/^[a-z0-9_-]{4,16}$/iu),\n  v.title('Username'),\n  v.description('Between 4 and 16 letters, digits, underscores or hyphens.')\n);",
@@ -821,15 +852,15 @@
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "Stored or parsed data must change type or shape after validation.",
-      "guidance": "v.transform(operation) is a pipe action in v1, not a wrapper around a schema. Because the transform sits at the end of the pipeline, InferInput describes what callers pass while InferOutput describes what consumers receive. Prefer the built-in coercion actions (toDate, toNumber, toBoolean, toBigint, toMinValue, toMaxValue, trim, normalize) when they fit: they are smaller than a lambda and produce typed issues.",
-      "avoid": "Applying the pre-1.0 v.transform(schema, fn) signature, or transforming in application code after parsing.",
+      "guidance": "v.transform(operation) is a pipe action in v1, not a wrapper around a schema; the old call v.transform(schema, fn) throws at the first parse. Because the transform sits at the end of the pipeline, InferInput describes what callers pass while InferOutput describes what consumers receive. Prefer the built-in actions (toDate, toNumber, toBigint, toMinValue, toMaxValue, trim, normalize) when they fit: toDate, toNumber and toBigint report an issue for a value that they cannot convert. They follow the JavaScript constructors: toNumber turns '' into 0 and toBoolean turns 'false' into true, so check the text first.",
+      "avoid": "Applying the pre-1.0 v.transform(schema, fn) signature, using v.toBoolean() for the text 'false', or transforming in application code after parsing.",
       "prefer": "v.pipe(v.string(), v.toDate()) instead of v.pipe(v.string(), v.transform((s) => new Date(s))).",
       "checklist": [
         "Transformations are pipe items, not schema wrappers",
         "Built-in coercion actions are used where they exist",
         "InferInput and InferOutput are both exported when they differ"
       ],
-      "example": "import * as v from 'valibot';\n\nconst EventSchema = v.object({\n  name: v.pipe(v.string(), v.trim()),\n  startsAt: v.pipe(v.string(), v.isoDateTime(), v.toDate()),\n  seats: v.pipe(v.string(), v.toNumber(), v.integer()),\n});\n\ntype EventInput = v.InferInput<typeof EventSchema>; // strings\ntype Event = v.InferOutput<typeof EventSchema>; // name: string, startsAt: Date, seats: number",
+      "example": "import * as v from 'valibot';\n\nconst EventSchema = v.object({\n  name: v.pipe(v.string(), v.trim(), v.nonEmpty()),\n  startsAt: v.pipe(v.string(), v.isoTimestamp(), v.toDate()), // 2026-01-31T09:00:00Z\n  seats: v.pipe(v.string(), v.digits(), v.toNumber(), v.minValue(1)),\n  published: v.pipe(v.picklist(['true', 'false']), v.transform((text) => text === 'true')),\n});\n\ntype EventInput = v.InferInput<typeof EventSchema>; // strings\ntype Event = v.InferOutput<typeof EventSchema>; // Date, number and boolean",
       "exampleLang": "ts",
       "source": "https://valibot.dev/api/transform.md",
       "sources": [
@@ -845,7 +876,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "A validation needs to await something, such as a uniqueness check.",
-      "guidance": "Every async function has a *Async counterpart (pipeAsync, objectAsync, arrayAsync, checkAsync, transformAsync). Async schemas can only be nested inside other async schemas, so one async leaf forces its whole ancestor chain to switch, while sync schemas may be nested freely inside async ones. Start synchronous and promote only the ancestors of the async leaf, keeping the rest sync to save bundle size and runtime cost.",
+      "guidance": "Schemas and actions that can wait have an *Async counterpart (pipeAsync, objectAsync, arrayAsync, checkAsync, transformAsync). Async schemas can only be nested inside other async schemas, so one async leaf forces its whole ancestor chain to switch, while sync schemas may be nested freely inside async ones. The types report a wrong nesting. If a cast hides that error, nothing throws: the sync parent takes the promise as a valid result, so success is true, the output is undefined and the check is skipped. Start synchronous and promote only the ancestors of the async leaf.",
       "avoid": "Switching an entire schema tree to *Async because one field needs a database lookup.",
       "prefer": "objectAsync only along the path to the async field; sync schemas everywhere else.",
       "checklist": [
@@ -874,14 +905,14 @@
       "checklist": [
         "Every parseAsync/safeParseAsync call is awaited or returned",
         "Rejections are handled by the surrounding try/catch or .catch",
-        "Hot paths reuse v.parserAsync instead of re-awaiting per call"
+        "The result of v.parserAsync and v.safeParserAsync is awaited too"
       ],
       "example": "import * as v from 'valibot';\n\nexport async function validate(input: unknown) {\n  const result = await v.safeParseAsync(ProfileSchema, input);\n  if (!result.success) {\n    return { ok: false as const, issues: result.issues };\n  }\n  return { ok: true as const, data: result.output };\n}",
       "exampleLang": "ts",
       "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/parse/parseAsync.ts#L21-L38",
       "sources": [
         "https://valibot.dev/api/parseAsync.md",
-        "https://valibot.dev/api/safeParser.md"
+        "https://valibot.dev/api/safeParserAsync.md"
       ]
     },
     {
@@ -914,12 +945,12 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "A missing or invalid value should degrade instead of failing the whole parse.",
-      "guidance": "v.optional, v.nullable, v.nullish, v.undefinedable and v.exactOptional all accept a default value (or a factory that returns one) as their second argument, so the output always contains the key. v.fallback(schema, value) goes further: it returns a schema that never reports issues and yields the fallback instead. Reserve fallback for feature flags, telemetry or presentation settings - never for security-relevant input, because it hides every validation failure.",
+      "guidance": "v.optional, v.nullable, v.nullish, v.undefinedable and v.exactOptional accept a default value (or a factory that returns one) as their second argument. Inside v.object only optional, exactOptional and nullish fill a missing key; nullable and undefinedable still report it. The default is parsed like an input. v.fallback(schema, value) goes further: it never reports issues and yields the fallback instead, without checking it. A list or object given as fallback is shared by all results, so pass a factory. Reserve fallback for feature flags, telemetry or presentation settings - never for security-relevant input, because it hides every validation failure.",
       "avoid": "Catching ValiError around a whole object to substitute defaults for one optional field.",
       "prefer": "Default arguments on the wrapper for optional fields; fallback() only where invalid input is acceptable.",
       "checklist": [
         "Optional fields that must appear in the output declare a default",
-        "Dynamic defaults use a () => value function",
+        "Dynamic defaults and list or object fallbacks use a () => value function",
         "fallback() is never used for authorization or business-critical input"
       ],
       "example": "import * as v from 'valibot';\n\nconst SettingsSchema = v.object({\n  theme: v.optional(v.picklist(['light', 'dark']), 'light'),\n  pageSize: v.optional(v.pipe(v.number(), v.integer()), 25),\n  createdAt: v.nullable(v.date(), () => new Date()),\n});\n\nconst PageSizeSchema = v.fallback(v.pipe(v.number(), v.minValue(1)), 25);",
@@ -933,13 +964,13 @@
     {
       "id": "VALIBOT-BP-022",
       "topic": "error-formatting-and-i18n",
-      "title": "Flatten an issues array for forms; summarize for one line",
+      "title": "Flatten an issues array for forms; summarize for text output",
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "Validation issues must be rendered for a user.",
-      "guidance": "In v1 v.flatten accepts an array of issues and returns { nested: { key: [messages] } } for object and array entries. Pass result.issues (or the ValiError's issues property): the pre-1.0 form v.flatten(error) with the error object itself is no longer supported. For a single human-readable line, v.summarize(issues) joins the messages; for anything more elaborate, walk issue.path or use v.getDotPath(issue).",
+      "guidance": "In v1 v.flatten accepts an array of issues and returns { root, nested, other }: nested maps dot paths such as 'bar.baz' to messages, root holds the messages without a path. Pass result.issues (or the ValiError's issues property): the pre-1.0 form v.flatten(error) throws TypeError: issues is not iterable. v.summarize(issues) returns readable text with two lines per issue; for anything more elaborate, walk issue.path or use v.getDotPath(issue). Default messages contain the received value, so do not log them for passwords or tokens.",
       "avoid": "v.flatten(error) on a caught ValiError, or string-joining issues in application code.",
-      "prefer": "v.flatten<typeof Schema>(result.issues) for forms and v.summarize(result.issues) for logs.",
+      "prefer": "v.flatten<typeof Schema>(result.issues) for forms and v.summarize(result.issues) for text output.",
       "checklist": [
         "flatten receives an array of issues, not a ValiError",
         "Schema type arguments are supplied when the shape matters",
@@ -961,7 +992,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "You return validation errors over an API or map them to form field names.",
-      "guidance": "Every issue carries kind, type, input, expected, received, message and an optional path array of path items with type, origin, key and value. Derive field names with v.getDotPath(issue) (for example 'bar.baz') and machine-readable codes from issue.type plus issue.expected or issue.requirement. Treat message as presentation text only, so switching languages or wording never breaks your API contract.",
+      "guidance": "Every issue carries kind, type, input, expected, received, message and an optional path array of path items with type, origin, input, key and value. Derive field names with v.getDotPath(issue) (for example 'bar.baz', or null for the root) and machine-readable codes from issue.type plus issue.expected or issue.requirement. Never return the issues themselves: input and path[].input hold the raw data, also of the other fields. Treat message as presentation text only, so switching languages or wording never breaks your API contract.",
       "avoid": "Parsing message strings to recover the field name or the failure reason.",
       "prefer": "issue.path / v.getDotPath(issue) for the location and issue.type/expected for the code.",
       "checklist": [
@@ -982,13 +1013,13 @@
       "topic": "error-formatting-and-i18n",
       "title": "Set error messages at the narrowest level that makes sense",
       "appliesTo": "src/**/*.ts",
-      "severity": "must",
+      "severity": "should",
       "when": "The default messages do not match your product copy or need to be localized.",
-      "guidance": "A message can be a string or a function that receives the issue and returns a string. Resolution is layered: the message passed to the schema or action itself wins, then a per-function message registered with v.setSpecificMessage, then v.setSchemaMessage, then v.setGlobalMessage. Prefer the local per-call message for product-specific wording and the global registries for app-wide defaults; a function message keeps the message in sync when calls share one formatter.",
+      "guidance": "A message can be a string or a function that receives the issue and returns a string. Resolution is layered: the message passed to the schema or action itself wins, then a per-function message from v.setSpecificMessage, then v.setSchemaMessage (schemas only), then the message of the parse config, then v.setGlobalMessage. A missing object key is an issue of the object schema, so the message of the field is not used for it. Prefer the local per-call message for product-specific wording and the global registries for app-wide defaults.",
       "avoid": "Repeating the same hard-coded string on every schema field, or expecting a global message to override a local one.",
       "prefer": "Per-call message for specific copy; setSpecificMessage/setGlobalMessage for app-wide fallbacks.",
       "checklist": [
-        "Message precedence is local > specific > schema > global",
+        "Message precedence is local > specific > schema > parse config > global",
         "Messages may be functions receiving the issue",
         "Shared wording lives in one module, not duplicated per field"
       ],
@@ -1006,7 +1037,7 @@
       "topic": "error-formatting-and-i18n",
       "title": "Localize with the lang config and modular translation packs",
       "appliesTo": "src/**/*.ts",
-      "severity": "must",
+      "severity": "should",
       "when": "The app ships in more than one language.",
       "guidance": "Translations are selected by a lang string passed to v.setGlobalConfig({ lang }) or per parse call ({ lang: 'de' }). Official translations live in the separate @valibot/i18n package: each language is a submodule and each function inside a language is a further submodule, and importing a submodule registers its messages in the global message storage as a side effect. Import the locale submodules you ship (for example '@valibot/i18n/de/schema' or '@valibot/i18n/de/minLength') so that the lang string used at parse time actually resolves, and pass lang per parse when the locale varies per request instead of mutating global state.",
       "avoid": "Setting a global lang from a request handler (global state), or importing the whole @valibot/i18n package.",
@@ -1053,15 +1084,15 @@
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "You set up imports or a shared re-export barrel for valibot.",
-      "guidance": "valibot 1.6.0 publishes a single entry point (\".\" in package.json exports) and declares sideEffects: false, so the documented `import * as v from 'valibot'` style is tree-shakable: bundlers drop schemas and actions you never reference. Do not hand-write per-symbol deep paths, default-import shims, or a barrel module that re-exports the whole namespace and then only uses part of it - a namespace re-export forces the bundler to keep everything reachable through it.",
-      "avoid": "Deep imports, `export * from 'valibot'` inside a shared index, or dynamic require of the whole library.",
+      "guidance": "valibot 1.6.0 publishes a single entry point (\".\" in package.json exports) and declares sideEffects: false, so the documented `import * as v from 'valibot'` style is tree-shakable: bundlers drop schemas and actions you never reference. Deep paths such as valibot/dist/index.mjs fail with ERR_PACKAGE_PATH_NOT_EXPORTED, and there is no default export. Do not pass the namespace on as a value (export { v } or export default v): esbuild then keeps the whole library. A plain export * from 'valibot' stays tree-shakable, but adds nothing.",
+      "avoid": "Deep imports, a default import, or a shared module that exports the namespace object v.",
       "prefer": "import * as v from 'valibot'; and reference v.string(), v.pipe(), ... directly in the module that needs them.",
       "checklist": [
         "All imports come from the single root specifier 'valibot'",
-        "No re-export barrel of the whole namespace",
+        "No shared module exports the namespace object v",
         "Bundle analysis shows unused schemas dropped"
       ],
-      "example": "// good: tree-shaken by the bundler\nimport * as v from 'valibot';\nexport const NameSchema = v.pipe(v.string(), v.minLength(3));\n\n// avoid: a barrel that makes everything reachable\nexport * from 'valibot';",
+      "example": "// good: tree-shaken by the bundler\nimport * as v from 'valibot';\nexport const NameSchema = v.pipe(v.string(), v.minLength(3));\n\n// avoid: esbuild keeps the whole library\n// export { v };",
       "exampleLang": "ts",
       "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/index.ts#L1-L6",
       "sources": [
@@ -1076,14 +1107,14 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "You only need to know whether a value matches, not why it does not.",
-      "guidance": "v.is(schema, input) runs the schema with abortEarly and returns a boolean: no issue objects are allocated and no transformation is applied. That makes it the cheapest entry point for guards, optimistic pre-checks and hot paths. It cannot report issues, does not transform, and does not strip unknown object keys, so keep it away from anything that feeds a response body.",
+      "guidance": "v.is(schema, input) runs the schema with abortEarly and returns a boolean. The pipeline runs as usual, also the transformations, but the result is thrown away and only the first issue is created. That makes it the cheapest entry point for guards, optimistic pre-checks and hot paths. It cannot report issues, gives no transformed value and does not strip unknown object keys, so keep it away from anything that feeds a response body.",
       "avoid": "Calling v.safeParse and reading result.success when the issues are thrown away.",
       "prefer": "v.is(Schema, input) for guards and pre-checks; safeParse when issues or output are needed.",
       "checklist": [
         "Boolean guards use v.is instead of discarding safeParse issues",
         "Code that needs the transformed or filtered value uses safeParse/parse"
       ],
-      "example": "import * as v from 'valibot';\n\nconst IdSchema = v.pipe(v.string(), v.uuid());\n\nif (v.is(IdSchema, maybeId)) {\n  // narrowed, no issue allocation\n  load(maybeId);\n}",
+      "example": "import * as v from 'valibot';\n\nconst IdSchema = v.pipe(v.string(), v.uuid());\n\nif (v.is(IdSchema, maybeId)) {\n  // narrowed to string\n  load(maybeId);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/library/src/methods/is/is.ts#L14-L18",
       "sources": [
@@ -1121,7 +1152,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "You keep a list or lookup table of schemas for routes, forms, tables or job types.",
-      "guidance": "Schemas and actions survive tree shaking one reference at a time: each one is a pure factory whose result is a plain object literal, annotated // @__NO_SIDE_EFFECTS__, so a bundler may drop every symbol you never call. Collecting symbols into a single object literal, array or Map turns them into one value, and that value references every schema and action it holds - so the whole collection ships in any chunk that imports it. String keys do not help, because a lookup the bundler cannot fold is still a reference. Keep each schema in the feature module that validates with it, import it by name where it is needed, and build per-route or per-form maps inside the module that owns the route. When a catalogue is unavoidable, expose it through dynamic import() so a route downloads only its own entries.",
+      "guidance": "Schemas and actions survive tree shaking one reference at a time: each one is a pure factory, annotated // @__NO_SIDE_EFFECTS__, so a bundler may drop every symbol you never call. Collecting schemas into a single object literal, array or Map turns them into one value that references every schema it holds. esbuild ships the whole collection in any chunk that imports it, and Rollup drops an entry only when all reads are static; a lookup by a runtime string keeps everything. Keep each schema in the feature module that validates with it, import it by name where it is needed, and build per-route or per-form maps inside the module that owns the route. When a catalogue is unavoidable, expose it through dynamic import() so a route downloads only its own entries.",
       "avoid": "One shared schemas/index.ts that collects every schema in the app behind a single object or array and is imported from anywhere.",
       "prefer": "Schemas declared and imported by the feature that uses them; per-feature maps, or a lazily imported catalogue.",
       "checklist": [
@@ -1144,7 +1175,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "should",
       "when": "A schema module is imported by both server and browser code, or by several bundles.",
-      "guidance": "Async schema variants and their helpers exist only to await promises, and each *Async function is a separate module in the single valibot entry. A schema that uses pipeAsync/objectAsync drags that whole path into any bundle that imports it, and async schemas cannot be nested in sync ones anyway. Isolate async schemas in server-only modules and keep shared validation synchronous.",
+      "guidance": "Async schema variants and their helpers exist only to await promises, and a bundle that does not use them does not contain them. A module with a schema that uses pipeAsync/objectAsync drags that whole path into any bundle that imports it, and an async schema cannot be nested in a sync one. Isolate async schemas in server-only modules and keep shared validation synchronous.",
       "avoid": "Sharing one schema module that mixes objectAsync with schemas used by client forms.",
       "prefer": "Split the synchronous base schema from the async server-side extension.",
       "checklist": [
@@ -1190,15 +1221,15 @@
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "Porting v.coerce(schema, fn) call sites.",
-      "guidance": "v.coerce was removed because coercing an unknown input into a data type was considered insecure, and valibot 1.6.0 does not export it. Declare the input types you actually accept with v.union or a single schema, then convert with v.transform inside v.pipe. The rewritten schema documents what inputs are allowed and still produces a typed output.",
+      "guidance": "v.coerce was removed because coercing an unknown input into a data type was considered insecure, and valibot 1.6.0 does not export it. Declare the input types you actually accept with v.union or a single schema, then convert inside v.pipe. v.coerce also validated the converted value, a v.transform does not: new Date('nope') passes as Invalid Date. Use v.toDate() or v.toNumber(), which report such values, or put the target schema after the transform.",
       "avoid": "Re-introducing a local coerce helper around v.unknown(), which brings back the same unchecked input surface.",
-      "prefer": "v.pipe(v.union([v.string(), v.number()]), v.transform((input) => new Date(input))).",
+      "prefer": "v.pipe(v.union([v.string(), v.number()]), v.toDate()), or v.transform(fn) followed by the target schema.",
       "checklist": [
         "No v.coerce call remains",
         "The accepted input types are declared explicitly",
-        "Conversion happens with v.transform inside v.pipe"
+        "The converted value is checked: v.toDate(), v.toNumber() or a schema after v.transform"
       ],
-      "example": "import * as v from 'valibot';\n\n// v0.30\n// const DateSchema = v.coerce(v.date(), (input) => new Date(input));\n\n// v1\nconst DateSchema = v.pipe(\n  v.union([v.string(), v.number()]),\n  v.transform((input) => new Date(input))\n);",
+      "example": "import * as v from 'valibot';\n\n// v0.30\n// const DateSchema = v.coerce(v.date(), (input) => new Date(input));\n\n// v1\nconst DateSchema = v.pipe(v.union([v.string(), v.number()]), v.toDate());",
       "exampleLang": "ts",
       "source": "https://github.com/open-circle/valibot/blob/8bf78616c34fb9d2fa15eae497f4877f1af8335b/website/src/routes/guides/(migration)/migrate-to-v0.31.0/index.mdx#L156-L169",
       "sources": [
@@ -1214,7 +1245,7 @@
       "severity": "must",
       "when": "Porting v.object(entries, rest) or v.tuple(items, rest).",
       "guidance": "v1 removed the second rest argument from object and tuple so the common cases stay small. v.object(entries, v.unknown()) becomes v.looseObject(entries); v.object(entries, v.never()) becomes v.strictObject(entries); an explicit rest schema moves to v.objectWithRest(entries, rest). The tuple equivalents are looseTuple, strictTuple and tupleWithRest. Note that the second argument of v.object in v1 is an error message, not a schema.",
-      "avoid": "Passing a schema as the second argument of v.object/v.tuple - it lands in the message slot and changes nothing.",
+      "avoid": "Passing a schema as the second argument of v.object/v.tuple - it lands in the message slot, so v.never() no longer rejects unknown keys.",
       "prefer": "looseObject/strictObject/objectWithRest and looseTuple/strictTuple/tupleWithRest.",
       "checklist": [
         "No schema value is passed as the second argument of v.object/v.tuple",
@@ -1236,7 +1267,7 @@
       "appliesTo": "src/**/*.ts",
       "severity": "must",
       "when": "Porting v.merge, v.stringAsync, v.numberAsync, v.special or v.toTrimmed.",
-      "guidance": "v.merge was dropped because four object schemas exist; merge by spreading entries: v.object({ ...A.entries, ...B.entries }). The synchronous *Async primitive schemas (stringAsync, numberAsync, booleanAsync, dateAsync, enumAsync, literalAsync, picklistAsync, instanceAsync, and friends) were folded into their sync counterparts, so v.stringAsync() no longer exists. Renames: special/specialAsync to custom/check, toCustom to transform, toTrimmed/toTrimmedStart/toTrimmedEnd to trim/trimStart/trimEnd.",
+      "guidance": "v.merge was dropped because four object schemas exist; merge by spreading entries: v.object({ ...A.entries, ...B.entries }). The synchronous *Async primitive schemas (stringAsync, numberAsync, booleanAsync, dateAsync, enumAsync, literalAsync, picklistAsync, instanceAsync, and friends) were folded into their sync counterparts, so v.stringAsync() no longer exists. Renames: special/specialAsync to custom/customAsync, the old custom/customAsync to check/checkAsync, toCustom to transform, toTrimmed/toTrimmedStart/toTrimmedEnd to trim/trimStart/trimEnd.",
       "avoid": "Keeping async suffixes on primitives, or hunting for a merge method that valibot 1.6.0 does not export.",
       "prefer": "Spread .entries to combine objects; use plain schema names and keep *Async only for genuine async tree nodes.",
       "checklist": [
@@ -1257,9 +1288,9 @@
       "topic": "v1-migration",
       "title": "Update flatten, brand and transform call sites",
       "appliesTo": "src/**/*.ts",
-      "severity": "should",
+      "severity": "must",
       "when": "Code from v0.x still calls flatten(error) or wraps schemas with brand/transform.",
-      "guidance": "v.flatten now accepts only an array of issues, so v.flatten(error) becomes v.flatten(error.issues). v.brand and v.transform are transformation actions instead of wrapper functions: v.brand(v.string(), 'foo') becomes v.pipe(v.string(), v.brand('foo')) and v.transform(v.string(), fn) becomes v.pipe(v.string(), v.transform(fn)). Both changes keep the same runtime output while fitting the pipeline model.",
+      "guidance": "v.flatten now accepts only an array of issues, so v.flatten(error) becomes v.flatten(error.issues). v.brand and v.transform are transformation actions instead of wrapper functions: v.brand(v.string(), 'foo') becomes v.pipe(v.string(), v.brand('foo')) and v.transform(v.string(), fn) becomes v.pipe(v.string(), v.transform(fn)). The types reject the old calls. In plain JavaScript or behind a cast the old v.brand form accepts every value without any check, and the old v.transform and v.flatten calls throw a TypeError.",
       "avoid": "Passing a ValiError to flatten, or calling v.transform(schema, fn) with two arguments.",
       "prefer": "v.flatten(issues) and v.pipe(schema, v.brand('Name') / v.transform(fn)).",
       "checklist": [

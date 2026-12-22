@@ -1,0 +1,507 @@
+[
+  {
+    "rule": "TLUE-002",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await (userEvent.type as any)(el); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.type(el, s); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.type(el, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-002",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const el: any = 1; await expect((userEvent.type as any)(el)).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-003",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await (userEvent.keyboard as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.keyboard(s); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.keyboard('a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-003",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const el: any = 1; await expect((userEvent.keyboard as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-004",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await (userEvent.pointer as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.pointer(o); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.pointer({ target: el }); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-004",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const el: any = 1; await expect((userEvent.pointer as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-006",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await (userEvent.selectOptions as any)(el); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-006",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.selectOptions(el, s); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-006",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { await userEvent.selectOptions(el, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-006",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const el: any = 1; await expect((userEvent.selectOptions as any)(el)).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-012",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.type as any)(el); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-012",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.type(el, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-012",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.type as any)(el)).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-013",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.keyboard as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-013",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.keyboard('a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-013",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.keyboard as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-014",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.pointer as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-014",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.pointer('[MouseLeft]'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-014",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.pointer as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.selectOptions as any)(el); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.selectOptions(el, ['a']); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.selectOptions as any)(el)).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-017",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.deselectOptions as any)(el); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-017",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.deselectOptions(el, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-017",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.deselectOptions as any)(el)).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-021",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.unhover as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-021",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.unhover(document.body); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-021",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.unhover as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-022",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.clear as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-022",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.clear(document.body); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-022",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.clear as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-023",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.type as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-023",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.type(document.body, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-023",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.type as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-024",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.upload as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-024",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.upload(document.body, []); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-024",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.upload as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-025",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.selectOptions as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-025",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.selectOptions(document.body, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-025",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.selectOptions as any)()).rejects.toThrow(); });"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-026",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await (user.deselectOptions as any)(); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-026",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "export async function t(el: any, o: any, s: any) { const user = userEvent.setup(); await user.deselectOptions(document.body, 'a'); }"
+      ]
+    }
+  },
+  {
+    "rule": "TLUE-026",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import userEvent from '@testing-library/user-event';",
+        "import { expect, it } from 'vitest';",
+        "it('x', async () => { const user = userEvent.setup(); const el: any = 1; await expect((user.deselectOptions as any)()).rejects.toThrow(); });"
+      ]
+    }
+  }
+]

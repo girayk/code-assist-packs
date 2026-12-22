@@ -188,10 +188,9 @@
           "expect": "atLeastOnePresent",
           "rule": {
             "id": "APOLLO-008",
-            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/externalTypes/constructor.ts#L115-L152",
+            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L728-L742",
             "test": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/__tests__/ApolloServer.test.ts#L174-L179",
-            "advisory": true,
-            "requirement": "ApolloServerOptions is a union that requires exactly one schema source: `schema`, `typeDefs` (+ optional `resolvers`), or `gateway`. Construction without one throws when the schema is built.",
+            "requirement": "new ApolloServer() needs one schema source: `schema`, `typeDefs` (+ optional `resolvers`), or `gateway`. Without one the constructor throws \"Query root type must be provided.\" (or \"... defined in resolvers, but not in schema\").",
             "fix": "Pass `typeDefs` (and `resolvers`), a prebuilt `schema` (makeExecutableSchema/buildSubgraphSchema), or a `gateway` to new ApolloServer()."
           }
         }
@@ -340,7 +339,7 @@
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/externalTypes/constructor.ts#L81-L113",
             "advisory": true,
             "requirement": "`formatResponse` is not an Apollo Server 6 constructor option: the hook was removed and the value is silently ignored, so responses are sent unmodified.",
-            "fix": "Use a plugin's willSendResponse hook: requestDidStart() { return { async willSendResponse({ response }) { /* mutate response.body */ } }; }."
+            "fix": "Use a plugin's willSendResponse hook: async requestDidStart() { return { async willSendResponse({ response }) { /* mutate response.body */ } }; }."
           }
         }
       ]
@@ -365,7 +364,7 @@
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/externalTypes/constructor.ts#L81-L113",
             "advisory": true,
             "requirement": "`debug` and `modules` are not Apollo Server 6 constructor options; they are silently ignored.",
-            "fix": "Pass `typeDefs`/`resolvers` explicitly and use `logger` (with loglevel) to control verbosity."
+            "fix": "Replace `debug` with `includeStacktraceInErrorResponses` (and set the level on your `logger`); pass the `typeDefs`/`resolvers` of each module explicitly instead of `modules`."
           }
         }
       ]
@@ -486,7 +485,7 @@
           "expect": "absent",
           "rule": {
             "id": "APOLLO-020",
-            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L205-L236",
+            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/externalTypes/constructor.ts#L81-L113",
             "advisory": true,
             "requirement": "`status400ForVariableCoercionErrors` and `legacyExperimentalExecuteIncrementally` were removed in Apollo Server 6: variable coercion errors always return 400 and the pre-release @defer/@stream wire format is gone.",
             "fix": "Delete both options; clients must send `accept: multipart/mixed; incrementalSpec=v0.2` for incremental delivery."
@@ -541,7 +540,7 @@
             "id": "APOLLO-022",
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L346-L352",
             "advisory": true,
-            "requirement": "csrfPrevention.requestHeaders replaces the default header allow-list and is later used as an array (csrfPreventionRequestHeaders.some(...)), so a non-array value raises TypeError when a preflighted request is checked.",
+            "requirement": "csrfPrevention.requestHeaders replaces the default header list and is used as an array (csrfPreventionRequestHeaders.some(...)). With another value every request without a content type that forces a preflight, such as a GET, fails with a TypeError; JSON POST requests still work.",
             "fix": "Pass an array of header names: csrfPrevention: { requestHeaders: ['x-apollo-operation-name', 'apollo-require-preflight'] }."
           }
         }
@@ -569,7 +568,7 @@
             "id": "APOLLO-023",
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L432-L449",
             "advisory": true,
-            "requirement": "Every element of `plugins` must be an ApolloServerPlugin object: the server reads hooks such as `plugin.serverWillStart` off each entry, so a string, number, array or other non-object element installs nothing and is silently ignored.",
+            "requirement": "Every element of `plugins` must be an ApolloServerPlugin object. A string, number, null or undefined makes start() throw a TypeError; an array or a function installs nothing and is silently ignored.",
             "fix": "Pass plugin objects, e.g. plugins: [ApolloServerPluginDrainHttpServer({ httpServer })]. Apollo Server 3 factory functions are not called either: call the factory yourself, and use server.addPlugin(plugin) if the plugin needs the server instance."
           }
         }
@@ -592,7 +591,7 @@
           "allowMissing": true,
           "rule": {
             "id": "APOLLO-024",
-            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L63-L67",
+            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L146-L150",
             "advisory": true,
             "requirement": "startStandaloneServer uses options.context as a ContextFunction and calls context({ req, res }) per request; a plain object is not callable and fails on the first request.",
             "fix": "Pass a function returning the context value: startStandaloneServer(server, { context: async ({ req }) => ({ token: req.headers.token }) })."
@@ -617,7 +616,7 @@
           "expect": "allowedKeys",
           "rule": {
             "id": "APOLLO-025",
-            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L24-L29",
+            "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L51-L66",
             "advisory": true,
             "requirement": "StartStandaloneServerOptions only reads `context` and `listen`; any other key (cors, stopGracePeriodMillis, introspection, ...) is silently ignored by startStandaloneServer.",
             "fix": "Move server-level settings into new ApolloServer({ ... }), and use expressMiddleware plus ApolloServerPluginDrainHttpServer when you need custom CORS or shutdown behavior."
@@ -642,8 +641,7 @@
           "rule": {
             "id": "APOLLO-026",
             "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/plugin/drainHttpServer/index.ts#L27-L35",
-            "advisory": true,
-            "requirement": "ApolloServerPluginDrainHttpServer requires options.httpServer: the Stopper drains that Node http.Server, so omitting it makes the drain step fail instead of shutting the server down gracefully.",
+            "requirement": "ApolloServerPluginDrainHttpServer needs options.httpServer: it subscribes to that server at once, so a call without it throws \"Cannot read properties of undefined (reading 'on')\".",
             "fix": "Pass the server you actually listen on: plugins: [ApolloServerPluginDrainHttpServer({ httpServer: httpServer })], and optionally stopGracePeriodMillis."
           }
         }
@@ -664,7 +662,7 @@
         "id": "APOLLO-027",
         "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L382-L400",
         "advisory": true,
-        "requirement": "ApolloServer.start() is async: it loads the schema and runs every plugin's serverWillStart. Without await, integrations that call assertStarted (and any request) fail with \"You need to call `server.start()` before using your Apollo Server.\".",
+        "requirement": "ApolloServer.start() is async: it loads the schema and runs every plugin's serverWillStart. Without await, integrations that call assertStarted throw \"You must `await server.start()` before calling ...\".",
         "fix": "await server.start() before mounting expressMiddleware/attaching requests, and before passing the server to anything that serves traffic."
       }
     },
@@ -696,7 +694,7 @@
       ],
       "requireAwait": {
         "id": "APOLLO-029",
-        "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L63-L66",
+        "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/standalone/index.ts#L178-L187",
         "advisory": true,
         "requirement": "startStandaloneServer() is async and resolves with { url } only after the HTTP server listens; the returned url is the only way to learn the bound address (especially with listen: { port: 0 }).",
         "fix": "const { url } = await startStandaloneServer(server, { listen: { port: 4000 } }); and log url after awaiting."
@@ -738,7 +736,7 @@
         "typeDefs and resolvers live in a shared module used by prod and tests",
         "No leftover `gateway` option after switching to a static schema (or back)"
       ],
-      "example": "import { ApolloServer } from '@apollo/server';\nimport { typeDefs, resolvers } from './schema.js';\n\nconst server = new ApolloServer({ typeDefs, resolvers });\n// or: new ApolloServer({ schema: buildSubgraphSchema([{ typeDefs, resolvers }]) });",
+      "example": "import { ApolloServer } from '@apollo/server';\nimport { typeDefs, resolvers } from './schema.js';\n\nconst server = new ApolloServer({ typeDefs, resolvers });\n// or: new ApolloServer({ schema: buildSubgraphSchema([{ typeDefs: gql(sdl), resolvers }]) }); // needs a DocumentNode, not a string",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/apollo-server.md",
       "sources": [
@@ -753,7 +751,7 @@
       "appliesTo": "ApolloServer with expressMiddleware or any non-serverless framework integration",
       "severity": "must",
       "when": "You attach Apollo Server to your own HTTP framework instead of using startStandaloneServer.",
-      "guidance": "start() loads the schema, validates it and runs every plugin's serverWillStart hook. It is async and must be awaited before the middleware is installed or the HTTP server listens. Integrations call assertStarted(), which throws `You must \\`await server.start()\\` before calling ...` if startup has not finished, and requests that arrive first fail with `You need to call \\`server.start()\\` before using your Apollo Server.`. Call start() exactly once: a second call (or a call after startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests) throws `You should only call 'start()' or 'startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests()' once on your ApolloServer.`. If startup fails, create a new server rather than retrying.",
+      "guidance": "start() loads the gateway schema (a static schema is already built and validated by the constructor) and runs every plugin's serverWillStart hook. It is async and must be awaited before the middleware is installed or the HTTP server listens. Integrations call assertStarted(), which throws \"You must `await server.start()` before calling ...\" if startup has not finished, and a request handled before start() fails with \"You need to call `server.start()` before using your Apollo Server.\". Call start() exactly once: a second call (or a call after startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests) throws `You should only call 'start()' or 'startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests()' once on your ApolloServer.`. If startup fails, create a new server rather than retrying.",
       "avoid": "new ApolloServer(...) followed by app.listen() with server.start() floating un-awaited.",
       "prefer": "`await server.start();` immediately after construction, then install the middleware and listen.",
       "checklist": [
@@ -829,10 +827,10 @@
       "prefer": "ApolloServerPluginDrainHttpServer({ httpServer }) + `await server.stop()` in a graceful shutdown path.",
       "checklist": [
         "plugins includes ApolloServerPluginDrainHttpServer with the same httpServer you listen on",
-        "Shutdown handler awaits server.stop() (and server.close())",
+        "Shutdown handler awaits server.stop(), which also closes the httpServer given to the plugin (a second httpServer.close(callback) gets ERR_SERVER_NOT_RUNNING)",
         "stop() never runs in process.on('exit')"
       ],
-      "example": "const httpServer = http.createServer(app);\nconst server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],\n});\nawait server.start();\nawait new Promise((resolve) => httpServer.listen({ port: 4000 }, resolve));",
+      "example": "const httpServer = http.createServer(app);\nconst server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],\n});\nawait server.start();\nawait new Promise<void>((resolve) => httpServer.listen({ port: 4000 }, resolve));",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/plugin/drain-http-server.md",
       "sources": [
@@ -850,13 +848,13 @@
       "when": "You deploy to staging/production, or run tests that assert on error bodies or introspection.",
       "guidance": "Several options change meaning based on `NODE_ENV`: `introspection` defaults to true unless NODE_ENV is production; `includeStacktraceInErrorResponses` defaults to true unless NODE_ENV is production or test; Apollo Server's SIGTERM/SIGINT handling is skipped when NODE_ENV is test. Relying on the ambient environment makes behaviour differ between your laptop, CI and production. Set them explicitly — or pass the `nodeEnv` constructor option to pin the value used for these decisions (including in tests) — and make sure `includeStacktraceInErrorResponses` receives a real boolean, because a non-empty string such as \"false\" is truthy and leaks stack traces.",
       "avoid": "Depending on the ambient NODE_ENV, or passing `includeStacktraceInErrorResponses: process.env.SHOW_STACKS` (a string).",
-      "prefer": "Explicit booleans: `introspection: nodeEnv !== 'production'`, `includeStacktraceInErrorResponses: nodeEnv !== 'production'`.",
+      "prefer": "Booleans that are only true in development, so an unset NODE_ENV is safe: `introspection: isDev`, `includeStacktraceInErrorResponses: isDev`.",
       "checklist": [
         "introspection is set explicitly for production",
         "includeStacktraceInErrorResponses is a boolean, not a string",
         "Tests pass nodeEnv: 'test' instead of mutating process.env"
       ],
-      "example": "const isProd = process.env.NODE_ENV === 'production';\nconst server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  introspection: !isProd,\n  includeStacktraceInErrorResponses: !isProd,\n  validationOptions: { hideSuggestions: isProd },\n});",
+      "example": "const isDev = process.env.NODE_ENV === 'development'; // unset counts as production\nconst server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  introspection: isDev,\n  includeStacktraceInErrorResponses: isDev,\n  validationOptions: { hideSuggestions: !isDev },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/apollo-server.md",
       "sources": [
@@ -872,15 +870,15 @@
       "appliesTo": "Unit and integration tests for Apollo Server",
       "severity": "should",
       "when": "You want to assert on GraphQL results without opening an HTTP port.",
-      "guidance": "server.executeOperation({ query, variables }, { contextValue }) runs the whole request pipeline against your schema without HTTP. Await it, then read `response.body` and unwrap a single result with `response.body.kind === 'single'` before asserting on `data` and `errors`. Remember executeOperation is still subject to the server lifecycle: create the server, `await server.start()`, run operations, then `await server.stop()`. Use `contextValue` to inject the context object your resolvers expect, and keep an HTTP-level test (supertest against expressMiddleware) for headers, status codes and CSRF behaviour.",
+      "guidance": "server.executeOperation({ query, variables }, { contextValue }) runs the whole request pipeline against your schema without HTTP. Await it, then read `response.body` and narrow it with `assert(response.body.kind === 'single')` before asserting on `data` and `errors`; an `if` around the assertions lets the test pass when the kind differs. executeOperation starts the server itself when start() was not called and throws startup errors; `await server.stop()` afterwards when plugins hold resources. Use `contextValue` to inject the context object your resolvers expect, and keep an HTTP-level test (supertest against expressMiddleware) for headers, status codes and CSRF behaviour.",
       "avoid": "Starting a real listener in every unit test, or asserting on an un-awaited executeOperation promise.",
       "prefer": "await server.executeOperation(...) with an explicit contextValue, plus one HTTP smoke test.",
       "checklist": [
         "executeOperation() is awaited",
-        "server.start() runs before the operations and stop() after them",
+        "server.stop() runs after the operations when plugins hold resources",
         "contextValue is passed explicitly in each operation's options"
       ],
-      "example": "const server = new ApolloServer<MyContext>({ typeDefs, resolvers });\nawait server.start();\nconst response = await server.executeOperation(\n  { query: 'query Hello { hello }' },\n  { contextValue: { user: null } },\n);\nif (response.body.kind === 'single') expect(response.body.singleResult.data).toEqual({ hello: 'world' });\nawait server.stop();",
+      "example": "import assert from 'node:assert';\n\nconst server = new ApolloServer<MyContext>({ typeDefs, resolvers });\nconst response = await server.executeOperation(\n  { query: 'query Hello { hello }' },\n  { contextValue: { user: null } },\n);\nassert(response.body.kind === 'single');\nexpect(response.body.singleResult.errors).toBeUndefined();\nexpect(response.body.singleResult.data).toEqual({ hello: 'world' });\nawait server.stop();",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/testing/testing.md",
       "sources": [
@@ -894,7 +892,7 @@
       "appliesTo": "Schema definition for @apollo/server v6",
       "severity": "info",
       "when": "You are defining or reorganising your GraphQL schema.",
-      "guidance": "Apollo Server builds the executable schema itself only from `typeDefs` + `resolvers` (it calls @graphql-tools/schema makeExecutableSchema for you). Everything else — code-first builders, GraphQL federation subgraphs (buildSubgraphSchema), schema transforms — must produce a GraphQLSchema that you pass as `schema`. Mixing the two paths in one codebase is the usual source of duplicated type definitions and drifting resolvers, so choose one: SDL modules feeding `{ typeDefs, resolvers }`, or a code-first/federation pipeline feeding `{ schema }`. Either way, validate the schema in CI (`assertValidSchema`/`printSchema`) so the server fails at build time instead of at start-up.",
+      "guidance": "Apollo Server builds the executable schema itself only from `typeDefs` + `resolvers` (it calls @graphql-tools/schema makeExecutableSchema for you). Everything else — code-first builders, GraphQL federation subgraphs (buildSubgraphSchema), schema transforms — must produce a GraphQLSchema that you pass as `schema`. Mixing the two paths in one codebase is the usual source of duplicated type definitions and drifting resolvers, so choose one: SDL modules feeding `{ typeDefs, resolvers }`, or a code-first/federation pipeline feeding `{ schema }`. Either way, validate the schema in CI (`assertValidSchema`; `printSchema` only prints it) so the server fails at build time instead of at start-up.",
       "avoid": "Half the types in SDL files, half built in code, with resolvers wired to only one of them.",
       "prefer": "One export (`schema`) or one `{ typeDefs, resolvers }` pair imported everywhere.",
       "checklist": [
@@ -902,7 +900,7 @@
         "SDL path passes { typeDefs, resolvers }; code-first/federation path passes { schema }",
         "Schema validity is asserted in CI"
       ],
-      "example": "// schema-first\nexport const typeDefs = `#graphql\n  type Query { hello: String! }\n`;\nexport const resolvers = { Query: { hello: () => 'world' } };\n\n// code-first / federation\nexport const schema = buildSubgraphSchema([{ typeDefs, resolvers }]);",
+      "example": "// schema-first\nexport const typeDefs = `#graphql\n  type Query { hello: String! }\n`;\nexport const resolvers = { Query: { hello: () => 'world' } };\n\n// code-first / federation\nimport { buildSubgraphSchema } from '@apollo/subgraph';\nimport gql from 'graphql-tag';\nexport const schema = buildSubgraphSchema([{ typeDefs: gql(typeDefs), resolvers }]);",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/schema/schema.md",
       "sources": [
@@ -925,7 +923,7 @@
         "Context function return type matches MyContext",
         "Resolvers never touch req/res directly"
       ],
-      "example": "export interface MyContext { user: User | null; loaders: Loaders }\nconst server = new ApolloServer<MyContext>({ typeDefs, resolvers });\nconst resolvers: Resolvers<MyContext> = {\n  Query: { me: (_parent, _args, { user }, _info) => user },\n};",
+      "example": "import type { Resolvers } from './generated/graphql.js'; // GraphQL Code Generator\n\nexport interface MyContext { user: User | null; loaders: Loaders }\nconst resolvers: Resolvers<MyContext> = {\n  Query: { me: (_parent, _args, { user }, _info) => user },\n};\nconst server = new ApolloServer<MyContext>({ typeDefs, resolvers });",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/data/resolvers.md",
       "sources": [
@@ -947,7 +945,7 @@
         "No string literals as enum default values; no double operation root types",
         "Custom validation rules tolerate undefined AST arrays"
       ],
-      "example": "#graphql\nenum SortOrder { ASC DESC }\n\ntype Query {\n  posts(sort: SortOrder = DESC): [Post!]!\n}",
+      "example": "#graphql\nenum SortOrder { ASC DESC }\n\ntype Post { title: String! }\n\ntype Query {\n  posts(sort: SortOrder = DESC): [Post!]!\n}",
       "exampleLang": "graphql",
       "source": "https://www.apollographql.com/docs/apollo-server/migration.md",
       "sources": [
@@ -962,7 +960,7 @@
       "appliesTo": "Resolver error handling",
       "severity": "must",
       "when": "A resolver rejects input, denies access or fails unexpectedly.",
-      "guidance": "Apollo Server 6 has no ApolloError and no built-in AuthenticationError/UserInputError/ForbiddenError classes. Throw `new GraphQLError(message, { extensions: { code, http } })` from 'graphql'; use string codes ('UNAUTHENTICATED', 'FORBIDDEN', 'BAD_USER_INPUT') or the ApolloServerErrorCode enum that Apollo Server itself uses (GRAPHQL_PARSE_FAILED, GRAPHQL_VALIDATION_FAILED, BAD_USER_INPUT, PERSISTED_QUERY_NOT_FOUND, PERSISTED_QUERY_NOT_SUPPORTED, OPERATION_RESOLUTION_FAILURE, BAD_REQUEST, REQUEST_ABORTED, INTERNAL_SERVER_ERROR). Put the HTTP status in `extensions.http.status` (for example `{ status: 403 }`) when a client needs a non-200 response, and keep internal details out of `message`.",
+      "guidance": "Apollo Server 6 has no ApolloError and no built-in AuthenticationError/UserInputError/ForbiddenError classes. Throw `new GraphQLError(message, { extensions: { code, http } })` from 'graphql'; use string codes ('UNAUTHENTICATED', 'FORBIDDEN', 'BAD_USER_INPUT') or the ApolloServerErrorCode enum that Apollo Server itself uses (GRAPHQL_PARSE_FAILED, GRAPHQL_VALIDATION_FAILED, BAD_USER_INPUT, PERSISTED_QUERY_NOT_FOUND, PERSISTED_QUERY_NOT_SUPPORTED, OPERATION_RESOLUTION_FAILURE, BAD_REQUEST, REQUEST_ABORTED, INTERNAL_SERVER_ERROR). Put the HTTP status in `extensions.http.status` (for example `{ status: 403 }`) when a client needs a non-200 response, and keep internal details out of `message`. The message of any other error thrown in a resolver also reaches the client (code INTERNAL_SERVER_ERROR), in production too, unless `formatError` masks it.",
       "avoid": "`new ApolloError(...)` / `new ForbiddenError(...)` (not exported in v6), or leaking stack messages to clients.",
       "prefer": "throw new GraphQLError('Forbidden', { extensions: { code: 'FORBIDDEN', http: { status: 403 } } })",
       "checklist": [
@@ -985,15 +983,15 @@
       "appliesTo": "Custom scalars and SDL nullability",
       "severity": "should",
       "when": "You add a scalar type (DateTime, JSON, URL, BigInt) or a new object type.",
-      "guidance": "A custom scalar without coercion functions accepts any JSON value that reaches it, which pushes validation errors deep into resolvers and makes cached responses unpredictable. Give each scalar a `new GraphQLScalarType({ name, serialize, parseValue, parseLiteral })` that rejects bad input with a GraphQLError (code BAD_USER_INPUT) and canonicalises output. On the type side, reserve `!` for values your resolvers can always produce: a non-null field that throws nulls out the nearest nullable parent, which can turn one failing field into a whole-page error. Prefer nullable fields plus client-side handling for anything that depends on an upstream service, and use `@deprecated(reason: \"...\")` with a non-empty reason instead of silently removing fields.",
+      "guidance": "A custom scalar without coercion functions accepts any JSON value that reaches it, which pushes validation errors deep into resolvers and makes cached responses unpredictable. Give each scalar a `new GraphQLScalarType({ name, coerceOutputValue, coerceInputValue })` (graphql 17 names; serialize/parseValue/parseLiteral are deprecated) that throws a GraphQLError for bad input and canonicalises output. Literals in the query go through coerceInputValue too. Never return null for a bad literal: it reaches the resolver as null even when the argument is non-null. On the type side, reserve `!` for values your resolvers can always produce: a non-null field that throws nulls out the nearest nullable parent, which can turn one failing field into a whole-page error. Prefer nullable fields plus client-side handling for anything that depends on an upstream service, and use `@deprecated(reason: \"...\")` with a non-empty reason instead of silently removing fields.",
       "avoid": "`scalar JSON` with no coercion, or `!` on every field of a type that aggregates remote data.",
-      "prefer": "Explicit serialize/parseValue/parseLiteral per scalar, and nullability chosen per field.",
+      "prefer": "Explicit coerceOutputValue/coerceInputValue per scalar, and nullability chosen per field.",
       "checklist": [
-        "Each custom scalar defines serialize, parseValue and parseLiteral",
+        "Each custom scalar defines coerceOutputValue and coerceInputValue, and both throw for bad values",
         "Non-null fields are guaranteed to be produced even when upstream calls fail",
         "Deprecated fields carry a reason string"
       ],
-      "example": "import { GraphQLScalarType, GraphQLError, Kind } from 'graphql';\n\nexport const DateTime = new GraphQLScalarType({\n  name: 'DateTime',\n  serialize: (value) => (value instanceof Date ? value.toISOString() : String(value)),\n  parseValue: (value) => {\n    if (typeof value !== 'string') throw new GraphQLError('DateTime must be an ISO string', { extensions: { code: 'BAD_USER_INPUT' } });\n    return new Date(value);\n  },\n  parseLiteral: (ast) => (ast.kind === Kind.STRING ? new Date(ast.value) : null),\n});",
+      "example": "import { GraphQLScalarType, GraphQLError } from 'graphql';\n\nexport const DateTime = new GraphQLScalarType<Date, string>({\n  name: 'DateTime',\n  coerceOutputValue: (value) => {\n    if (!(value instanceof Date) || Number.isNaN(value.getTime())) throw new GraphQLError('DateTime must be a valid Date');\n    return value.toISOString();\n  },\n  coerceInputValue: (value) => {\n    const date = typeof value === 'string' ? new Date(value) : undefined;\n    if (!date || Number.isNaN(date.getTime())) {\n      throw new GraphQLError('DateTime must be an ISO 8601 string', { extensions: { code: 'BAD_USER_INPUT' } });\n    }\n    return date;\n  },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/schema/custom-scalars.md",
       "sources": [
@@ -1007,7 +1005,7 @@
       "appliesTo": "ApolloServer options rootValue and fieldResolver",
       "severity": "info",
       "when": "You are about to pass `rootValue` or `fieldResolver` to the constructor.",
-      "guidance": "Both options still exist in v6, but they change behaviour globally. `fieldResolver` replaces Apollo Server's default resolver for every field of every type, so a custom one is an easy way to break default property lookup and to hide N+1 behaviour from your normal resolver code. `rootValue` (a value, or a function of the parsed Document) is only useful for legacy schemas that read fields off the root value; a per-request value belongs in the context instead. If you do need them, pass a value/function deliberately, document why, and cover it with a test that exercises a field without an explicit resolver.",
+      "guidance": "Both options still exist in v6, but they change behaviour globally. `fieldResolver` replaces the default resolver for every field that has no resolver of its own, so a custom one is an easy way to break default property lookup and to hide N+1 behaviour from your normal resolver code. `rootValue` (a value, or a function of the parsed Document) is only useful for legacy schemas that read fields off the root value; a per-request value belongs in the context instead. If you do need them, pass a value/function deliberately, document why, and cover it with a test that exercises a field without an explicit resolver.",
       "avoid": "A catch-all fieldResolver added `just in case`, or per-request data smuggled through rootValue.",
       "prefer": "Default resolvers plus explicit field resolvers; per-request data on the context.",
       "checklist": [
@@ -1029,8 +1027,8 @@
       "appliesTo": "startStandaloneServer / expressMiddleware options.context",
       "severity": "must",
       "when": "Resolvers need per-request data (auth, loaders, data sources, tracing ids).",
-      "guidance": "Apollo Server 6 removed the `context` constructor option. The context function is now an argument to the integration: `startStandaloneServer(server, { context: async ({ req, res }) => ({ ... }) })` or `expressMiddleware(server, { context: async ({ req }) => ({ ... }) })`. It runs once per request and its return value becomes `contextValue` in every resolver and plugin hook (didEncounterErrors, willSendResponse, ...). Passing `context` to `new ApolloServer` is silently ignored, which looks like 'resolvers see an empty context' rather than a type error in plain JavaScript. Context creation should be fast and side-effect free: reading a header or building a few objects, never a database round trip that every anonymous request pays for.",
-      "avoid": "`new ApolloServer({ context: ... })` (ignored in v6), or querying the database inside the context function.",
+      "guidance": "Apollo Server 6 removed the `context` constructor option. The context function is now an argument to the integration: `startStandaloneServer(server, { context: async ({ req, res }) => ({ ... }) })` or `expressMiddleware(server, { context: async ({ req }) => ({ ... }) })`. It runs once per HTTP request (also for a batch) and its return value becomes `contextValue` in every resolver and plugin hook (didEncounterErrors, willSendResponse, ...). Passing `context` to `new ApolloServer` is silently ignored, which looks like 'resolvers see an empty context' rather than a type error in plain JavaScript. Context creation should be fast and side-effect free: reading a header or building a few objects, with no expensive I/O for anonymous requests; look up the signed-in user only when a credential is present.",
+      "avoid": "`new ApolloServer({ context: ... })` (ignored in v6), or loading data in the context function that only some operations need.",
       "prefer": "context: async ({ req }) => ({ user: await getUser(req.headers.authorization), loaders: makeLoaders() })",
       "checklist": [
         "No `context` key in the ApolloServer constructor options",
@@ -1052,7 +1050,7 @@
       "appliesTo": "Context function and authentication",
       "severity": "should",
       "when": "Requests carry credentials and some operations must be rejected early.",
-      "guidance": "Decode and verify credentials once in the context function (or in middleware before Apollo Server), attach the authenticated identity to the context, and let resolvers authorise individual fields. Throwing in the context function fails the whole operation before execution and is reported through the `contextCreationDidFail` plugin hook and as a formatted error to the client, so keep those messages generic and log the detail server-side. Do not verify tokens again in every resolver, and do not make the context creation depend on which operation was requested — the context is shared by all operations in an HTTP batch (`allowBatchedHttpRequests: true`).",
+      "guidance": "Decode and verify credentials once in the context function (or in middleware before Apollo Server), attach the authenticated identity to the context, and let resolvers authorise individual fields. Throwing in the context function fails the whole operation before execution and is reported through the `contextCreationDidFail` plugin hook and as a formatted error to the client. For an ordinary Error the client gets \"Context creation failed: \" plus the original message with status 500, so catch it, log the detail and throw a GraphQLError with a generic message and `http.status`. Do not verify tokens again in every resolver, and do not make the context creation depend on which operation was requested — the context is shared by all operations in an HTTP batch (`allowBatchedHttpRequests: true`).",
       "avoid": "Re-verifying JWTs in each resolver, or throwing authentication errors from a lazily-resolved field deep in the graph.",
       "prefer": "One verification in the context function; authorisation checks in resolvers using the context identity.",
       "checklist": [
@@ -1060,7 +1058,7 @@
         "Context creation failures are logged with detail but answered generically",
         "Batched requests cannot leak one operation's data into another through context"
       ],
-      "example": "context: async ({ req }) => {\n  const token = req.headers.authorization?.replace('Bearer ', '');\n  const user = token ? await verify(token) : null;\n  return { user };\n}",
+      "example": "context: async ({ req }) => {\n  const token = req.headers.authorization?.replace(/^Bearer /i, '');\n  if (!token) return { user: null };\n  try {\n    return { user: await verify(token) };\n  } catch (error) {\n    logger.warn('token rejected', error);\n    throw new GraphQLError('Invalid credentials', { extensions: { code: 'UNAUTHENTICATED', http: { status: 401 } } });\n  }\n}",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/security/authentication.md",
       "sources": [
@@ -1074,7 +1072,7 @@
       "appliesTo": "DataLoader batching and caching for Apollo Server resolvers",
       "severity": "must",
       "when": "Resolvers resolve the same entity type repeatedly within one operation.",
-      "guidance": "A DataLoader batches and memoises within one instance, and that instance must live for exactly one request: create it inside the context function and expose it on the context value (for example `loaders.userById`). Sharing a loader across requests leaks values between users (a cache hit for user A served to user B) and grows memory without bound. Because the context is created per request, a loader built there is automatically scoped correctly, including for each operation of a batched HTTP request. Keep loader `.load()` calls out of the context function itself — resolvers call `load()` so that the batch is collected during execution.",
+      "guidance": "A DataLoader batches and memoises within one instance, and that instance must live for exactly one request: create it inside the context function and expose it on the context value (for example `loaders.userById`). Sharing a loader across requests leaks values between users (a cache hit for user A served to user B) and grows memory without bound. Because the context is created per request, a loader built there is scoped correctly; the operations of one HTTP batch share it. Keep loader `.load()` calls out of the context function itself — resolvers call `load()` so that the batch is collected during execution.",
       "avoid": "A module-level `new DataLoader(...)` shared by every request.",
       "prefer": "A `createLoaders()` factory called in the context function and passed through context.",
       "checklist": [
@@ -1082,7 +1080,7 @@
         "No DataLoader instance is stored at module scope",
         "Loader keys are batched per field resolver, not per context creation"
       ],
-      "example": "export function createLoaders() {\n  return {\n    userById: new DataLoader<string, User>(async (ids) => {\n      const rows = await db.users.findMany({ where: { id: { in: [...ids] } } });\n      return ids.map((id) => rows.find((r) => r.id === id) ?? new Error(`no user ${id}`));\n    }),\n  };\n}",
+      "example": "import DataLoader from 'dataloader';\n\nexport function createLoaders() {\n  return {\n    userById: new DataLoader<string, User>(async (ids) => {\n      const rows = await db.users.findMany({ where: { id: { in: [...ids] } } });\n      return ids.map((id) => rows.find((r) => r.id === id) ?? new Error(`no user ${id}`));\n    }),\n  };\n}",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/data/fetching-data.md",
       "sources": [
@@ -1097,15 +1095,15 @@
       "appliesTo": "RESTDataSource and other data source classes",
       "severity": "should",
       "when": "Resolvers call REST or gRPC services directly.",
-      "guidance": "Apollo Server 6 has no `dataSources` constructor option. The pattern is to write a class (for example a `RESTDataSource` subclass from `@apollo/datasource-rest`) and construct it inside the context function, so each request gets its own instance with its own per-request memoisation cache (`this.memoizedGet`/`memoize`) and its own `context` (tokens). Return the instances as context fields (`{ users: new UsersAPI(), posts: new PostsAPI() }`) and type them in MyContext. This keeps HTTP concerns (base URLs, headers, retries, cache TTLs) in one place and makes resolvers testable with a fake data source.",
+      "guidance": "Apollo Server 6 has no `dataSources` constructor option. The pattern is to write a class (for example a `RESTDataSource` subclass from `@apollo/datasource-rest`) and construct it inside the context function, so each request gets its own instance with its own credentials. By default an instance only shares concurrent GET requests for the same URL; override `requestDeduplicationPolicyFor` with the `deduplicate-until-invalidated` policy to reuse a result for the whole request. Return the instances as context fields (`{ users: new UsersAPI(), posts: new PostsAPI() }`) and type them in MyContext. This keeps HTTP concerns (base URLs, headers, retries, cache TTLs) in one place and makes resolvers testable with a fake data source.",
       "avoid": "`new ApolloServer({ dataSources: ... })` (ignored), or module-level HTTP clients shared across requests.",
-      "prefer": "Context-constructed data source classes with per-request memoisation.",
+      "prefer": "Data source classes constructed in the context, one instance per request.",
       "checklist": [
         "Data source classes are instantiated in the context function",
-        "Base URLs and auth headers are configured in the constructor",
-        "Per-request memoisation is used instead of ad-hoc caching"
+        "The base URL is set in the class and auth headers in willSendRequest",
+        "requestDeduplicationPolicyFor is overridden only when repeated GETs in one request must be reused"
       ],
-      "example": "import { RESTDataSource } from '@apollo/datasource-rest';\n\nexport class UsersAPI extends RESTDataSource {\n  constructor(private token: string | null) {\n    super();\n    this.baseURL = 'https://api.example.com/';\n  }\n  protected override willSendRequest(_path: string, init: RequestInit) {\n    if (this.token) (init.headers as Headers).set('authorization', `Bearer ${this.token}`);\n  }\n  getUser(id: string) { return this.get(`users/${encodeURIComponent(id)}`); }\n}",
+      "example": "import { RESTDataSource, type AugmentedRequest } from '@apollo/datasource-rest';\n\nexport class UsersAPI extends RESTDataSource {\n  override baseURL = 'https://api.example.com/';\n\n  constructor(private token: string | null) {\n    super();\n  }\n  protected override willSendRequest(_path: string, request: AugmentedRequest) {\n    if (this.token) request.headers['authorization'] = `Bearer ${this.token}`;\n  }\n  getUser(id: string) { return this.get(`users/${encodeURIComponent(id)}`); }\n}",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/data/fetching-rest.md",
       "sources": [
@@ -1127,7 +1125,7 @@
         "Context objects are created fresh in the context function",
         "Shared singletons are stateless or keyed by request id"
       ],
-      "example": "// BAD: shared across requests\nlet currentToken: string | null = null;\n\n// GOOD: per-request context\ncontext: async ({ req }) => ({ token: req.headers.authorization ?? null }),",
+      "example": "// BAD: shared across requests\nlet currentToken: string | null = null;\n\n// GOOD: per-request context\nawait startStandaloneServer(server, {\n  context: async ({ req }) => ({ token: req.headers.authorization ?? null }),\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/data/context.md",
       "sources": [
@@ -1141,13 +1139,13 @@
       "appliesTo": "contextCreationDidFail / unexpectedErrorProcessingRequest plugin hooks",
       "severity": "info",
       "when": "The context function can throw (bad token, missing header, upstream auth failure).",
-      "guidance": "When the context function throws, Apollo Server reports it to the `contextCreationDidFail` hook with `{ error }` and sends the client a generic error; the request never reaches resolvers, so `didEncounterErrors` does not tell the full story. Add a small plugin that forwards `contextCreationDidFail` and `unexpectedErrorProcessingRequest` events to your logger or error tracker with a request id from the context or the headers. That way authentication regressions are visible in the same dashboards as resolver errors, and you keep the client-facing message free of internals.",
+      "guidance": "When the context function throws, Apollo Server reports it to the `contextCreationDidFail` hook with `{ error }` and answers the client: with \"Context creation failed: \" plus the original message for an ordinary Error, or with the message of a GraphQLError. The request pipeline never starts, so requestDidStart and `didEncounterErrors` are not called. Add a small plugin that forwards `contextCreationDidFail` and `unexpectedErrorProcessingRequest` events to your logger or error tracker. contextCreationDidFail receives only `{ error }`, so log a request id inside the context function. That way authentication regressions are visible in the same dashboards as resolver errors, and the context function can throw a generic GraphQLError to keep internals from the client.",
       "avoid": "Relying only on didEncounterErrors, which misses failures that happen before execution.",
       "prefer": "A logging plugin implementing contextCreationDidFail and unexpectedErrorProcessingRequest.",
       "checklist": [
         "contextCreationDidFail is handled by a logger/metrics plugin",
-        "Client-facing context errors stay generic",
-        "A request id is attached for correlation"
+        "The context function throws a GraphQLError with a generic message",
+        "The context function logs a request id for correlation"
       ],
       "example": "const logContextFailures: ApolloServerPlugin<MyContext> = {\n  async contextCreationDidFail({ error }) {\n    logger.error('context creation failed', { error });\n  },\n  async unexpectedErrorProcessingRequest({ error }) {\n    logger.error('unexpected request error', { error });\n  },\n};",
       "exampleLang": "ts",
@@ -1188,7 +1186,7 @@
       "when": "You need to rewrite a response body, add a header, or log errors.",
       "guidance": "The `formatResponse` constructor option is gone; passing it has no effect. Use a plugin: `requestDidStart()` returns a GraphQLRequestListener with hooks such as `didResolveOperation`, `didEncounterErrors`, `willSendResponse` and, for incremental delivery, `willSendSubsequentPayload`. `willSendResponse` receives `requestContext` whose `response` may be mutated (headers via `response.http.headers`). `didEncounterErrors` is the right place to log or report errors — skip errors whose `extensions.code === 'REQUEST_ABORTED'`, which Apollo Server 6 emits when the client disconnects. Server-level concerns belong to `serverWillStart` (return `{ serverWillStop, drainServer, schemaDidLoadOrUpdate }`).",
       "avoid": "formatResponse (ignored), or reporting REQUEST_ABORTED as an application error.",
-      "prefer": "requestDidStart() { return { async didEncounterErrors({ errors }) { ... }, async willSendResponse({ response }) { ... } }; }",
+      "prefer": "async requestDidStart() { return { async didEncounterErrors({ errors }) { ... }, async willSendResponse({ response }) { ... } }; }",
       "checklist": [
         "No formatResponse option remains in the constructor",
         "Error reporting happens in didEncounterErrors and skips REQUEST_ABORTED",
@@ -1232,7 +1230,7 @@
       "appliesTo": "Serverless frameworks (Lambda, Azure Functions, Cloud Functions)",
       "severity": "should",
       "when": "Your handler cannot wait for async setup before accepting requests.",
-      "guidance": "Serverless integrations call `startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests()` instead of `await server.start()`, because there is nowhere to await during cold start. That method starts the server in the background, logs a startup error once, and makes every request fail with a redacted `This data graph is missing a valid configuration...` error. Requests that arrive while startup is still running wait on the barrier, and framework integrations that call assertStarted() accept the 'starting + startedInBackground' phase. Create the server outside the handler (module scope) so warm invocations reuse it, and never call start() on the same instance afterwards.",
+      "guidance": "Serverless integrations call `startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests()` instead of `await server.start()`, because there is nowhere to await during cold start. That method starts the server in the background, logs a startup error at start and again for every request, and makes every request fail with a redacted `This data graph is missing a valid configuration...` error. Requests that arrive while startup is still running wait on the barrier, and framework integrations that call assertStarted() accept the 'starting + startedInBackground' phase. Create the server outside the handler (module scope) so warm invocations reuse it, and never start the same instance twice: a helper such as startServerAndCreateLambdaHandler starts the server itself. Check that the integration package accepts @apollo/server 6.",
       "avoid": "`await server.start()` inside a serverless handler, or calling it twice on a warm instance.",
       "prefer": "One ApolloServer at module scope started in the background once per cold start.",
       "checklist": [
@@ -1240,7 +1238,7 @@
         "Server is created once per cold start, outside the handler body",
         "Startup failures are surfaceable through logs"
       ],
-      "example": "const server = new ApolloServer<MyContext>({ typeDefs, resolvers });\nserver.startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests();\n\nexport const handler = async (event) => {\n  // executeHTTPGraphQLRequest or an integration package\n};",
+      "example": "const server = new ApolloServer<MyContext>({ typeDefs, resolvers });\nserver.startInBackgroundHandlingStartupErrorsByLoggingAndFailingAllRequests();\n\nexport async function handler(request: Request): Promise<Response> {\n  const headers = new HeaderMap();\n  request.headers.forEach((value, key) => headers.set(key, value));\n  const { status, headers: out, body } = await server.executeHTTPGraphQLRequest({\n    httpGraphQLRequest: {\n      method: request.method,\n      headers,\n      search: new URL(request.url).search,\n      body: request.method === 'POST' ? await request.json() : undefined,\n    },\n    context: async () => createContext(request),\n  });\n  if (body.kind !== 'complete') return new Response('Incremental delivery is not supported', { status: 406 });\n  return new Response(body.string, { status: status ?? 200, headers: [...out] });\n}",
       "exampleLang": "ts",
       "source": "https://github.com/apollographql/apollo-server/blob/e0f069fb47dfdcfd440bee63bbc97011b788f6d4/packages/server/src/ApolloServer.ts#L386-L400",
       "sources": [
@@ -1263,7 +1261,7 @@
         "Dashboards do not count client aborts as server errors",
         "Abort support is verified with a test that disconnects mid-request"
       ],
-      "example": "didEncounterErrors({ errors }) {\n  for (const error of errors) {\n    if (error.extensions?.code === ApolloServerErrorCode.REQUEST_ABORTED) continue;\n    reportError(error);\n  }\n}",
+      "example": "const reportErrors: ApolloServerPlugin<MyContext> = {\n  async requestDidStart() {\n    return {\n      async didEncounterErrors({ errors }) {\n        for (const error of errors) {\n          if (error.extensions.code === ApolloServerErrorCode.REQUEST_ABORTED) continue;\n          reportError(error);\n        }\n      },\n    };\n  },\n};",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/migration.md",
       "sources": [
@@ -1278,15 +1276,15 @@
       "appliesTo": "Usage reporting, schema reporting, inline trace, landing page plugins",
       "severity": "info",
       "when": "You report traces/schema to GraphOS or embed a landing page.",
-      "guidance": "Apollo Server auto-installs usage reporting when you provide `apollo: { key, graphRef }` (or APOLLO_KEY and APOLLO_GRAPH_REF) — and warns if a key is set without a graph ref. Schema reporting turns on with the APOLLO_SCHEMA_REPORTING=true environment variable plus a key, and throws at startup if the key is missing. `ApolloServerPluginInlineTrace` is for subgraphs, `ApolloServerPluginSubscriptionCallback` for GraphOS Router callbacks, and `ApolloServerPluginLandingPageLocalDefault`/`ProductionDefault` for a customised landing page (the older global-agent/proxy approach and the removed `precomputedNonce` option are gone — use Node's built-in fetch / `NODE_USE_ENV_PROXY`, or a plugin `fetcher`).",
+      "guidance": "Apollo Server auto-installs usage reporting when you provide `apollo: { key, graphRef }` (or APOLLO_KEY and APOLLO_GRAPH_REF) — and warns if a key is set without a graph ref. Schema reporting turns on with the APOLLO_SCHEMA_REPORTING=true environment variable plus a key, and throws at startup if the key is missing. `ApolloServerPluginInlineTrace` is for subgraphs and is installed automatically for a subgraph schema; installed on any other server it returns resolver traces to every client that asks for them, `ApolloServerPluginSubscriptionCallback` for GraphOS Router callbacks, and `ApolloServerPluginLandingPageLocalDefault`/`ProductionDefault` for a customised landing page (the older global-agent/proxy approach and the removed `precomputedNonce` option are gone — use Node's built-in fetch / `NODE_USE_ENV_PROXY`, or a plugin `fetcher`).",
       "avoid": "Setting APOLLO_KEY without APOLLO_GRAPH_REF, or expecting the disabled plugins to still report.",
       "prefer": "`apollo: { key, graphRef }` for usage reporting; an explicit plugin when you need options such as `fetcher`.",
       "checklist": [
         "APOLLO_KEY is paired with APOLLO_GRAPH_REF",
-        "Subgraphs install ApolloServerPluginInlineTrace explicitly when needed",
+        "ApolloServerPluginInlineTrace is not installed on a publicly reachable server",
         "Reporting plugins that need a custom fetcher receive one (Node built-in fetch is the default)"
       ],
-      "example": "new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  apollo: { key: process.env.APOLLO_KEY, graphRef: process.env.APOLLO_GRAPH_REF },\n  plugins: [ApolloServerPluginInlineTrace()],\n});",
+      "example": "new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  // usage reporting is installed when both are set\n  apollo: { key: process.env.APOLLO_KEY, graphRef: process.env.APOLLO_GRAPH_REF },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/plugin/usage-reporting.md",
       "sources": [
@@ -1310,7 +1308,7 @@
         "Every @cacheControl usage sets scope explicitly",
         "Fields returning PRIVATE types carry scope: PRIVATE"
       ],
-      "example": "#graphql\ntype Article @cacheControl(maxAge: 60, scope: PUBLIC) {\n  id: ID!\n  preview: ArticlePreview @cacheControl(scope: PRIVATE)\n}\n\nenum CacheControlScope {\n  PUBLIC\n  PRIVATE\n}\n\ndirective @cacheControl(\n  maxAge: Int\n  scope: CacheControlScope!\n  inheritMaxAge: Boolean\n) on FIELD_DEFINITION | OBJECT | INTERFACE | UNION",
+      "example": "#graphql\ntype Article @cacheControl(maxAge: 60, scope: PUBLIC) {\n  id: ID!\n  preview: ArticlePreview @cacheControl(scope: PRIVATE)\n}\n\ntype ArticlePreview @cacheControl(maxAge: 60, scope: PRIVATE) {\n  html: String!\n}\n\nenum CacheControlScope {\n  PUBLIC\n  PRIVATE\n}\n\ndirective @cacheControl(\n  maxAge: Int\n  scope: CacheControlScope!\n  inheritMaxAge: Boolean\n) on FIELD_DEFINITION | OBJECT | INTERFACE | UNION",
       "exampleLang": "graphql",
       "source": "https://www.apollographql.com/docs/apollo-server/performance/caching.md",
       "sources": [
@@ -1321,19 +1319,19 @@
     {
       "id": "APOLLO-BP-027",
       "topic": "caching-and-persisted-queries",
-      "title": "Set a default maxAge and use dynamic cache hints deliberately",
+      "title": "Keep defaultMaxAge at 0 and use dynamic cache hints deliberately",
       "appliesTo": "ApolloServerPluginCacheControl options and info.cacheControl",
       "severity": "should",
       "when": "You rely on Cache-Control headers or the response cache plugin.",
-      "guidance": "The cache control plugin is installed by default and computes Cache-Control headers from @cacheControl hints; a field with no hint contributes 0 seconds and a root-level defaultMaxAge of 0. Configure `ApolloServerPluginCacheControl({ defaultMaxAge, calculateHttpHeaders })` when you want a different root default or want to suppress headers, and use `info.cacheControl.setCacheHint({ maxAge, scope })` in a resolver for hints that depend on runtime data (dynamic hints do not need to restate scope). Use `restrict()` when a resolver should only be able to tighten the hint it inherited. Be consistent: dynamic hints must not contradict a `PRIVATE` schema type.",
-      "avoid": "Relying on an implicit 0-second default, or setting dynamic hints that widen a PRIVATE scope.",
-      "prefer": "An explicit defaultMaxAge in the plugin plus setCacheHint for runtime-dependent values.",
+      "guidance": "The cache control plugin is installed by default and computes Cache-Control headers from @cacheControl hints; a root field, or a field that returns an object, without a hint counts as defaultMaxAge, which is 0, and makes the response `no-store`; other scalar fields inherit from their parent. Raise `defaultMaxAge` only when every field without a hint is public: it makes those responses `public` too. Use `calculateHttpHeaders: false` to suppress the headers, and use `info.cacheControl.setCacheHint({ maxAge, scope })` in a resolver for hints that depend on runtime data (dynamic hints do not need to restate scope). Use `restrict()` when a resolver should only be able to tighten the hint it inherited. Be consistent: dynamic hints must not contradict a `PRIVATE` schema type.",
+      "avoid": "A non-zero defaultMaxAge on a graph with per-user fields, or dynamic hints that widen a PRIVATE scope.",
+      "prefer": "The default of 0, @cacheControl on the fields that may be cached, and setCacheHint for runtime-dependent values.",
       "checklist": [
-        "ApolloServerPluginCacheControl is configured when a non-zero root default is intended",
+        "defaultMaxAge stays 0 unless every field without a hint is public",
         "Dynamic hints use setCacheHint/restrict and respect the schema scope",
         "Cache-Control headers are asserted in a test for one public and one private field"
       ],
-      "example": "plugins: [ApolloServerPluginCacheControl({ defaultMaxAge: 5 })]\n\n// in a resolver\nresolve(_parent, _args, _ctx, info) {\n  info.cacheControl.setCacheHint({ maxAge: 60, scope: 'PRIVATE' });\n  return this.getUser(id);\n}",
+      "example": "// in the resolver map\nQuery: {\n  user: (_parent, { id }, { users }, info) => {\n    info.cacheControl.setCacheHint({ maxAge: 60, scope: 'PRIVATE' });\n    return users.getUser(id);\n  },\n},",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/plugin/cache-control.md",
       "sources": [
@@ -1349,13 +1347,13 @@
       "when": "You run multiple replicas, or APQ/response caching must survive a restart.",
       "guidance": "Apollo Server's default cache is a bounded in-memory LRU cache (~30MiB) — correct for a single process, useless across replicas: a persisted-query registration or cached response stored on instance A is a miss on instance B. Pass a shared KeyValueCache (Redis, Memcached, or another @apollo/utils.keyvaluecache implementation) through the `cache` constructor option; it is used for APQ, the response cache plugin and anything reading `server.cache`. `cache: 'bounded'` still selects the in-memory default for Apollo Server 3 compatibility. Never pass a cache deliberately created without key prefixes for shared use — the constructor rejects it. Tune `documentStore` separately (or pass `null` to disable it).",
       "avoid": "Default in-memory cache behind a load balancer, or an un-prefixed cache shared between features.",
-      "prefer": "One shared KeyValueCache passed as `cache`, sized and evicted by your infrastructure.",
+      "prefer": "One shared KeyValueCache passed as `cache`, for example KeyvAdapter with @keyv/redis, sized and evicted by your infrastructure.",
       "checklist": [
         "cache is a shared backend when replicas > 1",
         "APQ and response cache entries are visible from every replica",
         "documentStore sizing (or null) is a deliberate choice"
       ],
-      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  cache: new RedisCache({ host: process.env.REDIS_HOST }),\n  persistedQueries: { ttl: 3600 },\n});",
+      "example": "// npm install keyv@5 @keyv/redis@5 @apollo/utils.keyvadapter (KeyvAdapter 4 uses keyv 5)\nimport Keyv from 'keyv';\nimport KeyvRedis from '@keyv/redis';\nimport { KeyvAdapter } from '@apollo/utils.keyvadapter';\n\nconst server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  cache: new KeyvAdapter(new Keyv(new KeyvRedis(process.env.REDIS_URL))),\n  persistedQueries: { ttl: 3600 },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/performance/cache-backends.md",
       "sources": [
@@ -1379,7 +1377,7 @@
         "persistedQueries.ttl matches cache eviction expectations",
         "persistedQueries: false is used when APQ must be disabled"
       ],
-      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  persistedQueries: { ttl: 300 },\n  // APQ only shortens requests; enforce trust with safelisting:\n  // plugins: [ApolloServerPluginUsageReporting({ ... })] + GraphOS persisted query safelist\n});",
+      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  // Only shortens requests. An allow-list needs safelisted persisted queries in GraphOS or your own check.\n  persistedQueries: { ttl: 300 },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/performance/apq.md",
       "sources": [
@@ -1415,12 +1413,12 @@
       "appliesTo": "csrfPrevention constructor option",
       "severity": "must",
       "when": "Browsers can reach your endpoint, or you are tempted to set csrfPrevention: false.",
-      "guidance": "CSRF prevention is on by default in Apollo Server 4+ (`csrfPrevention: true`). It blocks operations that arrive without a content-type outside the CORS-safelisted set and without one of the allow-listed headers — by default `x-apollo-operation-name` and `apollo-require-preflight`. That blocks both classic CSRF and XS-Search, because a browser cannot send those headers without a preflight. Apollo Client Web, iOS and Kotlin already send them; other GET-based clients need updating. Prefer extending the allow-list with `csrfPrevention: { requestHeaders: ['x-my-header'] }` (an array of header names — a non-array value breaks the check) over disabling the feature, and if you must disable it, do so only behind another control such as mandatory authentication plus a strict CORS policy.",
+      "guidance": "CSRF prevention is on by default in Apollo Server 4+ (`csrfPrevention: true`). It blocks operations that arrive without a content-type outside the CORS-safelisted set and without one of the allow-listed headers — by default `x-apollo-operation-name` and `apollo-require-preflight`. That blocks both classic CSRF and XS-Search, because a browser cannot send those headers without a preflight. Apollo Client Web, iOS and Kotlin already send them; other GET-based clients need updating. Prefer your own list, `csrfPrevention: { requestHeaders: ['x-apollo-operation-name', 'apollo-require-preflight', 'x-my-header'] }`, over disabling the feature (the array replaces the defaults, so repeat them; a non-array value breaks the check), and if you must disable it, do so only behind another control such as mandatory authentication plus a strict CORS policy.",
       "avoid": "`csrfPrevention: false` as a quick fix for failing GET requests, or a non-array requestHeaders value.",
       "prefer": "csrfPrevention: { requestHeaders: ['x-apollo-operation-name', 'apollo-require-preflight'] } or a client that sends one.",
       "checklist": [
         "csrfPrevention is not set to false in production",
-        "Custom requestHeaders is an array of header names",
+        "Custom requestHeaders is an array that repeats the default header names",
         "Non-Apollo clients send one allow-listed header (or use POST with a JSON content-type)"
       ],
       "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  csrfPrevention: {\n    requestHeaders: ['x-apollo-operation-name', 'apollo-require-preflight'],\n  },\n});",
@@ -1447,7 +1445,7 @@
         "Allowed headers include the Apollo CSRF headers and authorization",
         "credentials is enabled only for cookie-based auth"
       ],
-      "example": "app.use(\n  '/graphql',\n  cors<cors.CorsRequest>({\n    origin: ['https://app.example.com'],\n    allowedHeaders: ['content-type', 'authorization', 'apollo-require-preflight'],\n  }),\n  express.json(),\n  expressMiddleware(server, { context }),\n);",
+      "example": "app.use(\n  '/graphql',\n  cors<cors.CorsRequest>({\n    origin: ['https://app.example.com'],\n    allowedHeaders: ['content-type', 'authorization', 'x-apollo-operation-name', 'apollo-require-preflight'],\n  }),\n  express.json(),\n  expressMiddleware(server, { context }),\n);",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/security/cors.md",
       "sources": [
@@ -1462,7 +1460,7 @@
       "appliesTo": "introspection constructor option",
       "severity": "should",
       "when": "You publish a production endpoint that only your own clients use.",
-      "guidance": "`introspection` defaults to true unless NODE_ENV is production, so setting it explicitly avoids a surprise in staging or a container where NODE_ENV is unset. When introspection is disabled, Apollo Server adds the NoIntrospection validation rule, so introspection queries fail with a validation error whose extensions code is INTROSPECTION_DISABLED. Disabling introspection is not a substitute for authorisation — the schema is still reachable through errors and suggestions — so combine it with `validationOptions: { hideSuggestions: true }` and operation limits. If tooling (Apollo Sandbox against a local schema, codegen at runtime) needs introspection, enable it only in the environments that need it.",
+      "guidance": "`introspection` defaults to true unless NODE_ENV is production, so setting it explicitly avoids a surprise in staging or a container where NODE_ENV is unset. When introspection is disabled, Apollo Server adds the NoIntrospection validation rule, so introspection queries fail with a validation error: `extensions.code` is GRAPHQL_VALIDATION_FAILED and `extensions.validationErrorCode` is INTROSPECTION_DISABLED. Disabling introspection is not a substitute for authorisation — the schema is still reachable through errors and suggestions — so combine it with `validationOptions: { hideSuggestions: true }` and operation limits. If tooling (Apollo Sandbox against a local schema, codegen at runtime) needs introspection, enable it only in the environments that need it.",
       "avoid": "Leaving introspection to the NODE_ENV default in staging, or relying on it as an access control.",
       "prefer": "introspection: false in production, combined with hideSuggestions and operation limits.",
       "checklist": [
@@ -1470,7 +1468,7 @@
         "Production relies on authorisation, not on hiding the schema",
         "hideSuggestions is enabled where introspection is disabled"
       ],
-      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  introspection: process.env.NODE_ENV !== 'production',\n});",
+      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  introspection: process.env.NODE_ENV === 'development', // off when NODE_ENV is unset\n  validationOptions: { hideSuggestions: process.env.NODE_ENV !== 'development' },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/api/apollo-server.md",
       "sources": [
@@ -1485,7 +1483,7 @@
       "appliesTo": "includeStacktraceInErrorResponses, validationOptions.hideSuggestions, formatError",
       "severity": "must",
       "when": "You deploy outside production configuration or expose errors to third-party clients.",
-      "guidance": "Outside NODE_ENV=production Apollo Server includes a `stacktrace` extension on every error — in v6 that extension also walks the error's `cause` chain, with `Caused by:` lines for errors thrown in a context function or created with `new Error(msg, { cause })`. Set `includeStacktraceInErrorResponses: false` (a real boolean, not a string) in production. To stop leaking schema details through \"Did you mean ...?\" suggestions, use `validationOptions: { hideSuggestions: true }` (it replaces the removed hideSchemaDetailsFromClientErrors and now also covers variable coercion errors). Use `formatError` to strip or rewrite fields before the response leaves the process, and log the original error server-side.",
+      "guidance": "Unless NODE_ENV is production or test, also when it is unset, Apollo Server includes a `stacktrace` extension on every error — in v6 that extension also walks the error's `cause` chain, with `Caused by:` lines for errors thrown in a context function or created with `new Error(msg, { cause })`. Set `includeStacktraceInErrorResponses: false` (a real boolean, not a string) in production. To stop leaking schema details through \"Did you mean ...?\" suggestions, use `validationOptions: { hideSuggestions: true }` (it replaces the removed hideSchemaDetailsFromClientErrors and now also covers variable coercion errors). The message of an ordinary Error thrown in a resolver reaches the client in production too: use `formatError` to mask it, and log the original error server-side.",
       "avoid": "Default stack traces in production logs shipped to clients, or hideSchemaDetailsFromClientErrors (removed).",
       "prefer": "includeStacktraceInErrorResponses: false + validationOptions: { hideSuggestions: true } + formatError for redaction.",
       "checklist": [
@@ -1493,7 +1491,7 @@
         "validationOptions.hideSuggestions is true in production",
         "formatError redacts internals and the original error is still logged"
       ],
-      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  includeStacktraceInErrorResponses: false,\n  validationOptions: { hideSuggestions: true },\n  formatError: (formattedError) => ({ ...formattedError, extensions: { code: formattedError.extensions?.code } }),\n});",
+      "example": "const server = new ApolloServer<MyContext>({\n  typeDefs,\n  resolvers,\n  includeStacktraceInErrorResponses: false,\n  validationOptions: { hideSuggestions: true },\n  formatError: (formattedError, error) => {\n    if (formattedError.extensions?.code !== ApolloServerErrorCode.INTERNAL_SERVER_ERROR) return formattedError;\n    logger.error(unwrapResolverError(error));\n    return { ...formattedError, message: 'Internal server error' };\n  },\n});",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/data/errors.md",
       "sources": [
@@ -1532,7 +1530,7 @@
       "appliesTo": "Runtime and dependency upgrade to @apollo/server v6",
       "severity": "must",
       "when": "You move an existing server from Apollo Server 4 or 5 to 6.",
-      "guidance": "Apollo Server 6 declares `engines.node >=22.18` and a peer dependency `graphql ^17.1.0`. It does not support graphql v16, so both packages must be installed together; a lingering v16 copy shows up as confusing errors such as `Expected ... to be a GraphQL schema`. Update related packages to their graphql-v17-compatible minimums (@apollo/subgraph, @apollo/gateway, graphql-tag, @apollo/client, GraphQL Code Generator) and upgrade Express/Apollo integrations to v2. Then run the GraphQL.js v17 upgrade guide over your schema and resolvers: startup schema validation errors and null-prototype resolver arguments are the usual surprises. Also expect a handful of new suggestions in v17 (enable `enableDevMode()` from graphql in development to detect two copies of graphql).",
+      "guidance": "Apollo Server 6 declares `engines.node >=22.18` and a peer dependency `graphql ^17.1.0`. It does not support graphql v16, so both packages must be installed together; with v16 npm stops with ERESOLVE, and a forced install fails at load with \"does not provide an export named 'AbortedGraphQLExecutionError'\". A second copy of graphql next to v17 shows up as errors such as `Expected ... to be a GraphQL schema`; call `enableDevMode()` from graphql in development to get a clear message. Update related packages to their graphql-v17-compatible minimums (@apollo/subgraph, @apollo/gateway, graphql-tag, @apollo/client, GraphQL Code Generator) and upgrade Express/Apollo integrations to v2. Then run the GraphQL.js v17 upgrade guide over your schema and resolvers: startup schema validation errors and null-prototype resolver arguments are the usual surprises.",
       "avoid": "Installing @apollo/server v6 while graphql stays on v16, or running Node 20.",
       "prefer": "Node 22.18+/24+, graphql ^17.1.0 and @apollo/server ^6 installed together, integrations at v2.",
       "checklist": [
@@ -1555,7 +1553,7 @@
       "appliesTo": "ApolloServer constructor config",
       "severity": "must",
       "when": "You copy server setup from a v2/v3 codebase, or TypeScript is not checking the config object.",
-      "guidance": "These options no longer exist on ApolloServerOptions, and in plain JavaScript they are silently ignored: `dataSources`, `mocks`, `mockEntireSchema`, `modules`, `debug`, `executor`, `formatResponse`, `context`, `tracing`, `engine`, `subscriptions`, `uploads`, `playground`. The replacements are: data sources and the context function move to the integration (`context` on startStandaloneServer/expressMiddleware); mocking moves to @graphql-tools/mock; `formatResponse` becomes a willSendResponse plugin hook; `debug`/`tracing`/`engine` become usage reporting (`apollo: { key, graphRef }`) and `logger`; subscriptions and uploads are handled outside the core. One option differs: `hideSchemaDetailsFromClientErrors` is actively rejected and makes the constructor throw, so it must be replaced by `validationOptions: { hideSuggestions: true }`.",
+      "guidance": "These options no longer exist on ApolloServerOptions, and in plain JavaScript they are silently ignored: `dataSources`, `mocks`, `mockEntireSchema`, `modules`, `debug`, `executor`, `formatResponse`, `context`, `tracing`, `engine`, `subscriptions`, `uploads`, `playground`. The replacements are: data sources and the context function move to the integration (`context` on startStandaloneServer/expressMiddleware); mocking moves to @graphql-tools/mock; `formatResponse` becomes a willSendResponse plugin hook; `debug` becomes `includeStacktraceInErrorResponses` (plus `logger` for the log level); `tracing`/`engine` become usage reporting (`apollo: { key, graphRef }`); subscriptions and uploads are handled outside the core. One option differs: `hideSchemaDetailsFromClientErrors` is actively rejected and makes the constructor throw, so it must be replaced by `validationOptions: { hideSuggestions: true }`.",
       "avoid": "Leaving `context`, `dataSources` or `formatResponse` in the constructor and assuming they work.",
       "prefer": "Only v6 options in the constructor plus the new `@as-integrations/*` context argument.",
       "checklist": [
@@ -1578,15 +1576,15 @@
       "appliesTo": "Imports and instanceof checks left over from apollo-server 2/3",
       "severity": "must",
       "when": "Code still imports from apollo-server, apollo-server-express or apollo-server-errors, or checks errors with instanceof.",
-      "guidance": "Treat this as a mechanical symbol migration rather than a redesign: grep for the old package specifiers (apollo-server, apollo-server-express, apollo-server-errors) and rewrite each removed name. `gql` becomes the default export of graphql-tag (`npm i graphql-tag`, then `import gql from 'graphql-tag'`). `ApolloError`/`toApolloError` become a GraphQLError whose `extensions.code` carries what used to be the second constructor argument. Each removed class maps to a code string: AuthenticationError -> UNAUTHENTICATED, ForbiddenError -> FORBIDDEN, UserInputError -> BAD_USER_INPUT, ValidationError -> GRAPHQL_VALIDATION_FAILED, and the old parse-time SyntaxError check -> GRAPHQL_PARSE_FAILED. These symbols fail quietly, not loudly: `import { ForbiddenError } from '@apollo/server'` is `undefined` (it only throws where you construct it) and `error instanceof ForbiddenError` is simply always false, so grep for `instanceof` and rewrite those checks against `extensions.code` with the enums from '@apollo/server/errors'. Drop `__resolveObject` too.",
-      "avoid": "A blind find-and-replace of the class names, or leaving `instanceof` checks that quietly stop matching.",
+      "guidance": "Treat this as a mechanical symbol migration rather than a redesign: grep for the old package specifiers (apollo-server, apollo-server-express, apollo-server-errors) and rewrite each removed name. `gql` becomes the default export of graphql-tag (`npm i graphql-tag`, then `import gql from 'graphql-tag'`). `ApolloError`/`toApolloError` become a GraphQLError whose `extensions.code` carries what used to be the second constructor argument. Each removed class maps to a code string: AuthenticationError -> UNAUTHENTICATED, ForbiddenError -> FORBIDDEN, UserInputError -> BAD_USER_INPUT, ValidationError -> GRAPHQL_VALIDATION_FAILED, and the old parse-time SyntaxError check -> GRAPHQL_PARSE_FAILED. `import { ForbiddenError } from '@apollo/server'` is a SyntaxError at load in an ES module. In CommonJS output the name is `undefined`, so both `new ForbiddenError()` and `error instanceof ForbiddenError` throw a TypeError, the second one inside your error handling. Grep for `instanceof` and rewrite those checks against `extensions.code` with the enums from '@apollo/server/errors'. Drop `__resolveObject` too.",
+      "avoid": "A blind find-and-replace of the class names, or leaving `instanceof` checks against classes that no longer exist.",
       "prefer": "One pass per old symbol: specifier -> replacement, and `extensions.code` comparisons instead of `instanceof`.",
       "checklist": [
         "No import from apollo-server, apollo-server-express or apollo-server-errors remains",
         "gql, if still used, is the default import of graphql-tag",
         "instanceof checks on removed classes now compare error.extensions?.code"
       ],
-      "example": "// before (Apollo Server 3)\nimport { gql, ForbiddenError, AuthenticationError } from 'apollo-server';\n\n// after (Apollo Server 6)\nimport gql from 'graphql-tag';\nimport { GraphQLError } from 'graphql';\nimport { ApolloServerErrorCode } from '@apollo/server/errors';\n\n// AuthenticationError -> new GraphQLError(msg, { extensions: { code: 'UNAUTHENTICATED' } })\n// ForbiddenError      -> new GraphQLError(msg, { extensions: { code: 'FORBIDDEN' } })\n// error instanceof SyntaxError -> error.extensions?.code === ApolloServerErrorCode.GRAPHQL_PARSE_FAILED",
+      "example": "// before (Apollo Server 3)\n// import { gql, ForbiddenError, AuthenticationError } from 'apollo-server';\n\n// after (Apollo Server 6)\nimport gql from 'graphql-tag';\nimport { GraphQLError } from 'graphql';\nimport { ApolloServerErrorCode } from '@apollo/server/errors';\n\n// AuthenticationError -> new GraphQLError(msg, { extensions: { code: 'UNAUTHENTICATED' } })\n// ForbiddenError      -> new GraphQLError(msg, { extensions: { code: 'FORBIDDEN' } })\n// error instanceof SyntaxError -> error.extensions?.code === ApolloServerErrorCode.GRAPHQL_PARSE_FAILED",
       "exampleLang": "ts",
       "source": "https://www.apollographql.com/docs/apollo-server/migration-from-v3.md",
       "sources": [

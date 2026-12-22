@@ -1,0 +1,409 @@
+[
+  {
+    "rule": "GRAPHQL-002",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.ts": [
+        "import { subscribe } from 'graphql/subscription';",
+        "export const run = (schema: any, document: any) => subscribe({ schema, document });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-002",
+    "blocks": true,
+    "name": "file with extension",
+    "files": {
+      "src/a.ts": [
+        "import { subscribe } from 'graphql/subscription/index.js';",
+        "export const run = (schema: any, document: any) => subscribe({ schema, document });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-002",
+    "blocks": false,
+    "name": "module entry point",
+    "files": {
+      "src/a.ts": [
+        "import { subscribe } from 'graphql/execution';",
+        "export const run = (schema: any, document: any) => subscribe({ schema, document });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-002",
+    "blocks": false,
+    "name": "type-only import",
+    "files": {
+      "src/a.ts": [
+        "import type { SubscriptionArgs } from 'graphql/subscription';",
+        "export type Args = SubscriptionArgs;"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-003",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.ts": [
+        "import { findBreakingChanges } from 'graphql/utilities/findBreakingChanges';",
+        "export const diff = (a: any, b: any) => findBreakingChanges(a, b);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-003",
+    "blocks": false,
+    "name": "new file name",
+    "files": {
+      "src/a.ts": [
+        "import { findSchemaChanges } from 'graphql/utilities/findSchemaChanges';",
+        "export const diff = (a: any, b: any) => findSchemaChanges(a, b);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-004",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.ts": [
+        "import { assertValidName } from 'graphql/utilities/assertValidName';",
+        "export const check = (name: string) => assertValidName(name);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-004",
+    "blocks": false,
+    "name": "replacement file",
+    "files": {
+      "src/a.ts": [
+        "import { assertName } from 'graphql/type/assertName';",
+        "export const check = (name: string) => assertName(name);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-005",
+    "blocks": true,
+    "name": "dynamic import",
+    "files": {
+      "src/a.ts": [
+        "export async function run(args: any) {",
+        "  const { subscribe } = await import('graphql/execution/subscribe');",
+        "  return subscribe(args);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-005",
+    "blocks": false,
+    "name": "file that exists",
+    "files": {
+      "src/a.ts": [
+        "import { subscribe } from 'graphql/execution/execute';",
+        "export const run = (args: any) => subscribe(args);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-006",
+    "blocks": true,
+    "name": "formatError file",
+    "files": {
+      "src/a.ts": [
+        "import { formatError } from 'graphql/error/formatError';",
+        "export const format = (error: any) => formatError(error);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-006",
+    "blocks": true,
+    "name": "printError file with extension",
+    "files": {
+      "src/a.ts": [
+        "import { printError } from 'graphql/error/printError.js';",
+        "export const print = (error: any) => printError(error);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-006",
+    "blocks": false,
+    "name": "locatedError file",
+    "files": {
+      "src/a.ts": [
+        "import { locatedError } from 'graphql/error/locatedError';",
+        "export const locate = (error: unknown) => locatedError(error, []);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-007",
+    "blocks": true,
+    "name": "format response errors",
+    "files": {
+      "src/a.ts": [
+        "import { formatError } from 'graphql';",
+        "export const body = (result: any) => ({ errors: result.errors.map((error: any) => formatError(error)) });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-007",
+    "blocks": false,
+    "name": "toJSON",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLError } from 'graphql';",
+        "export const body = (error: GraphQLError) => error.toJSON();"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-007",
+    "blocks": false,
+    "name": "own function with this name",
+    "files": {
+      "src/a.ts": [
+        "function formatError(error: Error) { return { message: error.message }; }",
+        "export const body = (error: Error) => formatError(error);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-008",
+    "blocks": true,
+    "name": "namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as graphql from 'graphql';",
+        "export const log = (error: any) => console.error(graphql.printError(error));"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-008",
+    "blocks": false,
+    "name": "toString",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLError } from 'graphql';",
+        "export const log = (error: GraphQLError) => console.error(error.toString());"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-009",
+    "blocks": true,
+    "name": "before execute",
+    "files": {
+      "src/a.ts": [
+        "import { assertValidExecutionArguments, execute } from 'graphql';",
+        "export function run(schema: any, document: any, variableValues: any) {",
+        "  assertValidExecutionArguments(schema, document, variableValues);",
+        "  return execute({ schema, document, variableValues });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-009",
+    "blocks": false,
+    "name": "assertValidSchema",
+    "files": {
+      "src/a.ts": [
+        "import { assertValidSchema, execute } from 'graphql';",
+        "export function run(schema: any, document: any) {",
+        "  assertValidSchema(schema);",
+        "  return execute({ schema, document });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-010",
+    "blocks": true,
+    "name": "root type lookup",
+    "files": {
+      "src/a.ts": [
+        "import { getOperationRootType } from 'graphql/utilities';",
+        "export const root = (schema: any, operation: any) => getOperationRootType(schema, operation);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-010",
+    "blocks": false,
+    "name": "schema.getRootType",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLSchema } from 'graphql';",
+        "export const root = (schema: GraphQLSchema) => schema.getRootType('query' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-011",
+    "blocks": true,
+    "name": "isValidNameError",
+    "files": {
+      "src/a.ts": [
+        "import { isValidNameError } from 'graphql';",
+        "export const valid = (name: string) => !isValidNameError(name);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-011",
+    "blocks": true,
+    "name": "assertValidName",
+    "files": {
+      "src/a.ts": [
+        "import { assertValidName } from 'graphql';",
+        "export const check = (name: string) => assertValidName(name);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-011",
+    "blocks": false,
+    "name": "assertName",
+    "files": {
+      "src/a.ts": [
+        "import { assertName } from 'graphql';",
+        "export const check = (name: string) => assertName(name);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-012",
+    "blocks": true,
+    "name": "visitor lookup",
+    "files": {
+      "src/a.ts": [
+        "import { getVisitFn, Kind } from 'graphql';",
+        "export const enter = (visitor: any) => getVisitFn(visitor, Kind.FIELD, false);"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-012",
+    "blocks": false,
+    "name": "getEnterLeaveForKind",
+    "files": {
+      "src/a.ts": [
+        "import { getEnterLeaveForKind, Kind } from 'graphql';",
+        "export const enter = (visitor: any) => getEnterLeaveForKind(visitor, Kind.FIELD).enter;"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-013",
+    "blocks": true,
+    "name": "schema and document",
+    "files": {
+      "src/a.ts": [
+        "import { createSourceEventStream, type GraphQLSchema, type DocumentNode } from 'graphql';",
+        "export async function open(schema: GraphQLSchema, document: DocumentNode, contextValue: unknown) {",
+        "  return createSourceEventStream({ schema, document, contextValue } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-013",
+    "blocks": false,
+    "name": "validated args",
+    "files": {
+      "src/a.ts": [
+        "import { createSourceEventStream, validateSubscriptionArgs, type ExecutionArgs } from 'graphql';",
+        "export async function open(args: ExecutionArgs) {",
+        "  const validated = validateSubscriptionArgs(args);",
+        "  if (!('schema' in validated)) return { errors: validated };",
+        "  return createSourceEventStream(validated);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-013",
+    "blocks": false,
+    "name": "spread of validated args",
+    "files": {
+      "src/a.ts": [
+        "import { createSourceEventStream } from 'graphql';",
+        "export const open = (validated: any, contextValue: unknown) => createSourceEventStream({ ...validated, contextValue });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-021",
+    "blocks": true,
+    "name": "source instead of document",
+    "files": {
+      "src/a.ts": [
+        "import { execute, type GraphQLSchema } from 'graphql';",
+        "export async function handle(schema: GraphQLSchema, query: string) {",
+        "  return execute({ schema, source: query } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-021",
+    "blocks": true,
+    "name": "subscribe without schema",
+    "files": {
+      "src/a.ts": [
+        "import { parse, subscribe } from 'graphql';",
+        "export async function open(query: string) {",
+        "  return subscribe({ document: parse(query) } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-021",
+    "blocks": false,
+    "name": "schema and document",
+    "files": {
+      "src/a.ts": [
+        "import { execute, parse, type GraphQLSchema } from 'graphql';",
+        "export const handle = (schema: GraphQLSchema, query: string) => execute({ schema, document: parse(query) });"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-021",
+    "blocks": false,
+    "name": "document set later",
+    "files": {
+      "src/a.ts": [
+        "import { executeSync, parse, type GraphQLSchema } from 'graphql';",
+        "export function handle(schema: GraphQLSchema, query: string) {",
+        "  const args: any = { schema };",
+        "  args.document = parse(query);",
+        "  return executeSync(args);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "GRAPHQL-021",
+    "blocks": false,
+    "name": "spread of base args",
+    "files": {
+      "src/a.ts": [
+        "import { execute, type DocumentNode } from 'graphql';",
+        "export const handle = (base: any, contextValue: unknown, document?: DocumentNode) => execute({ ...base, contextValue, ...(document && { document }) });"
+      ]
+    }
+  }
+]

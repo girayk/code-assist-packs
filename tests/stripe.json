@@ -1,0 +1,577 @@
+[
+  {
+    "rule": "STRIPE-002",
+    "blocks": true,
+    "name": "client without a key",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function createClient() {",
+        "  return new Stripe('');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-002",
+    "blocks": true,
+    "name": "class field without a key",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export class Billing {",
+        "  private readonly stripe = new Stripe(undefined as any, { maxNetworkRetries: 2 });",
+        "  client() { return this.stripe; }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-002",
+    "blocks": false,
+    "name": "authenticator instead of a key",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe(null as any, { authenticator: async () => {} });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-002",
+    "blocks": false,
+    "name": "key object is accepted by the constructor",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe({ apiKey: 'sk_test_1' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-002",
+    "blocks": false,
+    "name": "key from the environment",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-003",
+    "blocks": true,
+    "name": "config as a list",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function createClient(key: string) {",
+        "  return new Stripe(key, [{ timeout: 5000 }] as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-003",
+    "blocks": true,
+    "name": "config as a number",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function createClient(key: string) {",
+        "  return new Stripe(key, 5000 as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-003",
+    "blocks": false,
+    "name": "false config is skipped",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', false as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-003",
+    "blocks": false,
+    "name": "config as an API version",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', '2026-12-16.endive' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-004",
+    "blocks": true,
+    "name": "removed static method",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function parse(body: string) {",
+        "  return (Stripe as any).constructEventWithoutVerification(body);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-004",
+    "blocks": false,
+    "name": "method on webhooks",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function parse(body: string) {",
+        "  return Stripe.webhooks.constructEventWithoutVerification(body);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-005",
+    "blocks": true,
+    "name": "parsed body",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(sig: string) {",
+        "  return Stripe.webhooks.constructEvent({ id: 'evt_1' } as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-005",
+    "blocks": true,
+    "name": "empty body",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export async function handle(sig: string) {",
+        "  return Stripe.webhooks.constructEventAsync('', sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-005",
+    "blocks": false,
+    "name": "object with its own text form",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: string, sig: string) {",
+        "  return Stripe.webhooks.constructEvent({ toString: () => raw } as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-005",
+    "blocks": false,
+    "name": "raw body",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: Buffer, sig: string) {",
+        "  return Stripe.webhooks.constructEvent(raw, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-006",
+    "blocks": true,
+    "name": "missing signature",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: string) {",
+        "  return Stripe.webhooks.constructEvent(raw, undefined as any, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-006",
+    "blocks": false,
+    "name": "signature from the request",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: string, headers: Record<string, string>) {",
+        "  return Stripe.webhooks.constructEvent(raw, headers['stripe-signature'], 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-007",
+    "blocks": true,
+    "name": "empty secret",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: string, sig: string) {",
+        "  return Stripe.webhooks.constructEvent(raw, sig, '');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-007",
+    "blocks": false,
+    "name": "list as secret with Web Crypto",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export async function handle(raw: string, sig: string) {",
+        "  return Stripe.webhooks.constructEventAsync(raw, sig, ['whsec_test'] as any, undefined, Stripe.createSubtleCryptoProvider());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-007",
+    "blocks": false,
+    "name": "secret text",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function handle(raw: string, sig: string) {",
+        "  return Stripe.webhooks.constructEvent(raw, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-009",
+    "blocks": true,
+    "name": "unknown option",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const createClient = (key: string) =>",
+        "  new Stripe(key, { maxRetries: 3 } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-009",
+    "blocks": true,
+    "name": "key inside the config",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = () => new Stripe('sk_test_1', { apiKey: 'sk_test_1' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-009",
+    "blocks": false,
+    "name": "known options",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', { maxNetworkRetries: 3, timeout: 20000, telemetry: false });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-009",
+    "blocks": false,
+    "name": "options from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const createClient = (config: Stripe.StripeConfig) => new Stripe('sk_test_1', { ...config });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-010",
+    "blocks": true,
+    "name": "app name as text",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export function createClient(key: string) {",
+        "  return new Stripe(key, { appInfo: 'my-shop' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-010",
+    "blocks": false,
+    "name": "empty app info is skipped",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', { appInfo: '' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-010",
+    "blocks": false,
+    "name": "app info object",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', { appInfo: { name: 'my-shop' } });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-010",
+    "blocks": false,
+    "name": "null config",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export const stripe = new Stripe('sk_test_1', null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-011",
+    "blocks": true,
+    "name": "parsed body on a client",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function POST(req: Request) {",
+        "  const sig = req.headers.get('stripe-signature')!;",
+        "  return stripe.webhooks.constructEvent({ type: 'invoice.paid' } as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-011",
+    "blocks": true,
+    "name": "null body in a class",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "export class Hooks {",
+        "  private readonly stripe = new Stripe('sk_test_1');",
+        "  handle(sig: string) { return this.stripe.webhooks.constructEvent(null as any, sig, 'whsec_test'); }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-011",
+    "blocks": false,
+    "name": "request text",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function POST(req: Request) {",
+        "  return stripe.webhooks.constructEvent(await req.text(), req.headers.get('stripe-signature')!, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-011",
+    "blocks": false,
+    "name": "list with one text",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export function handle(raw: string, sig: string) {",
+        "  return stripe.webhooks.constructEvent([raw] as any, sig, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-012",
+    "blocks": true,
+    "name": "null signature on a client",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export function handle(raw: string) {",
+        "  return stripe.webhooks.constructEvent(raw, null as any, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-012",
+    "blocks": false,
+    "name": "signature parameter",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export function handle(raw: string, sig: string | string[] | undefined) {",
+        "  return stripe.webhooks.constructEvent(raw, sig as string, 'whsec_test');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-013",
+    "blocks": true,
+    "name": "empty secret on a client",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function handle(raw: string, sig: string) {",
+        "  return stripe.webhooks.constructEventAsync(raw, sig, '');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-013",
+    "blocks": false,
+    "name": "number as secret with Web Crypto",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function handle(raw: string, sig: string) {",
+        "  return stripe.webhooks.constructEventAsync(raw, sig, 123 as any, undefined, Stripe.createSubtleCryptoProvider());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-013",
+    "blocks": false,
+    "name": "secret from the environment",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export function handle(raw: string, sig: string) {",
+        "  return stripe.webhooks.constructEvent(raw, sig, process.env.STRIPE_WEBHOOK_SECRET!);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-015",
+    "blocks": true,
+    "name": "both account options",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export async function charge(account: string) {",
+        "  return stripe.paymentIntents.create({ amount: 1000, currency: 'usd' }, { stripeAccount: 'acct_1', stripeContext: 'acct_2' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-015",
+    "blocks": true,
+    "name": "both account options for a v2 account",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export const open = () => stripe.v2.core.accounts.create({}, { stripeAccount: 'acct_1', stripeContext: 'acct_2' });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-015",
+    "blocks": false,
+    "name": "one option is empty",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export const open = () => stripe.customers.create({ name: 'A' }, { stripeAccount: 'acct_1', stripeContext: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-015",
+    "blocks": false,
+    "name": "one account option",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export const open = () => stripe.customers.create({ name: 'A' }, { stripeAccount: 'acct_1' });"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-016",
+    "blocks": true,
+    "name": "removed usage records",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function report(item: string) {",
+        "  await (stripe.subscriptionItems as any).createUsageRecord(item, { quantity: 5 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-016",
+    "blocks": false,
+    "name": "meter events",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export async function report(customer: string) {",
+        "  return stripe.billing.meterEvents.create({ event_name: 'calls', payload: { stripe_customer_id: customer, value: '5' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-017",
+    "blocks": true,
+    "name": "removed upcoming invoice",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);",
+        "export async function next(customer: string) {",
+        "  return (stripe.invoices as any).retrieveUpcoming({ customer });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "STRIPE-017",
+    "blocks": false,
+    "name": "invoice preview",
+    "files": {
+      "src/a.ts": [
+        "import Stripe from 'stripe';",
+        "const stripe = new Stripe('sk_test_1', { host: '127.0.0.1', port: 18711, protocol: 'http' });",
+        "export async function next(customer: string) {",
+        "  return stripe.invoices.createPreview({ customer });",
+        "}"
+      ]
+    }
+  }
+]

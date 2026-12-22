@@ -30,19 +30,16 @@ this directory was verified against that pinned checkout.
 
 ## What this pack verifies
 
-The pack carries 8 selectors and 6 rule IDs — **all advisory** (no blocking rule):
+The pack carries 8 selectors and 6 rule IDs — **4 blocking**, **2 advisory**:
 
 | Rule | Layer | Status | What it catches | Source |
 | --- | --- | --- | --- | --- |
-| `NEST-MONGOOSE-001` | `MongooseModule.forFeature(models)` | advisory | a non-array first argument (missing argument is allowed) | https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/mongoose.providers.ts#L78-L87 |
+| `NEST-MONGOOSE-001` | `MongooseModule.forFeature(models)` | **blocking** | a non-array first argument (missing argument is allowed) | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.providers.ts#L78-L87 |
 | `NEST-MONGOOSE-002` | module graph (`forFeature` ↔ `@InjectModel`, per connection) | advisory | a model injected with a name/connection that the owning module never registered | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.module.ts#L35-L44 |
-| `NEST-MONGOOSE-003` | `MongooseModule.forFeatureAsync(factories)` | advisory (new) | a non-array first argument (the provider builder reduces over it) | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose.providers.ts#L116-L124 |
-| `NEST-MONGOOSE-004` | `MongooseModule.forRootAsync(options)` | advisory (new) | a missing, nullish or non-object first argument (`connectionName` is read from it) | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/mongoose-core.module.ts#L105-L111 |
-| `NEST-MONGOOSE-005` | `@InjectModel(name, connection?)` | advisory (new) | an empty-string model name (the token cannot match a registered provider) | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/common/mongoose.utils.ts#L9-L14 |
-| `NEST-MONGOOSE-006` | `SchemaFactory.createForClass` / `DefinitionsFactory.createForClass` | advisory (new) | a nullish target class (`DefinitionsFactory` throws) | https://github.com/nestjs/mongoose/blob/5f66e9841fc9af2b0d630d37e62458cd92ad8d92/lib/factories/definitions.factory.ts#L18-L23 |
-
-The 4 baseline selectors (selectors `[0..3]`) and the `features` block are preserved from `HEAD`; the 4
-new selectors are appended after them with IDs `NEST-MONGOOSE-003` … `NEST-MONGOOSE-006`.
+| `NEST-MONGOOSE-003` | `MongooseModule.forFeatureAsync(factories)` | **blocking** | a non-array first argument (the provider builder reduces over it) | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose.providers.ts#L116-L124 |
+| `NEST-MONGOOSE-004` | `MongooseModule.forRootAsync(options)` | **blocking** | a missing, nullish or non-object first argument (`connectionName` is read from it) | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/mongoose-core.module.ts#L105-L111 |
+| `NEST-MONGOOSE-005` | `@InjectModel(name, connection?)` | advisory (new) | an empty-string model name (the token cannot match a registered provider) | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/common/mongoose.utils.ts#L9-L14 |
+| `NEST-MONGOOSE-006` | `SchemaFactory.createForClass` / `DefinitionsFactory.createForClass` | **blocking** | a nullish target class (`DefinitionsFactory` throws) | https://github.com/nestjs/mongoose/blob/49d389771c22e414dd96a574b0b0bf15c574cf93/lib/factories/definitions.factory.ts#L18-L23 |
 
 ## Best-practice topics
 
@@ -66,7 +63,7 @@ are pinned GitHub blobs of the commit above with in-range line numbers, or archi
 
 | File | Contents |
 | --- | --- |
-| [`evidence.md`](./evidence.md) | per-rule evidence for all 6 rule IDs (all advisory), the version/delta note, the deliberate zero-false-positive omission list, and the scope-and-examples table |
+| [`evidence.md`](./evidence.md) | per-rule evidence for all 6 rule IDs (4 blocking, 2 advisory), the version/delta note, the deliberate zero-false-positive omission list, and the scope-and-examples table |
 | [`sdk-contracts.md`](./sdk-contracts.md) | engine-independent contract inventory: throw sites and messages, token derivation formulas, decorator metadata, module/provider contracts, connection lifecycle options and defaults, pipes and error classes — every row pinned to the commit above |
 
 This directory is ignored by the runtime loader and is not part of the distributed pack.

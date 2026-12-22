@@ -1,0 +1,70 @@
+[
+  {
+    "rule": "RESEND-006",
+    "blocks": true,
+    "name": "missing secret",
+    "files": {
+      "src/a.ts": [
+        "import { Resend } from 'resend';",
+        "const resend = new Resend('re_123');",
+        "export async function POST(req: Request) {",
+        "  const raw = await req.text();",
+        "  return resend.webhooks.verify({",
+        "    payload: raw,",
+        "    headers: { id: req.headers.get('svix-id')!, timestamp: req.headers.get('svix-timestamp')!, signature: req.headers.get('svix-signature')! },",
+        "  } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RESEND-006",
+    "blocks": true,
+    "name": "svix header names",
+    "files": {
+      "src/a.ts": [
+        "import { Resend } from 'resend';",
+        "const resend = new Resend('re_123');",
+        "export function handle(raw: string, id: string, ts: string, sig: string, secret: string) {",
+        "  return resend.webhooks.verify({",
+        "    payload: raw,",
+        "    headers: { 'svix-id': id, 'svix-timestamp': ts, 'svix-signature': sig } as any,",
+        "    webhookSecret: secret,",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RESEND-006",
+    "blocks": false,
+    "name": "mapped headers",
+    "files": {
+      "src/a.ts": [
+        "import { Resend } from 'resend';",
+        "const resend = new Resend('re_123');",
+        "export function handle(raw: string, headers: Record<string, string>, secret: string) {",
+        "  return resend.webhooks.verify({",
+        "    payload: raw,",
+        "    headers: { id: headers['svix-id'], timestamp: headers['svix-timestamp'], signature: headers['svix-signature'] },",
+        "    webhookSecret: secret,",
+        "  });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RESEND-006",
+    "blocks": false,
+    "name": "options from a variable",
+    "files": {
+      "src/a.ts": [
+        "import { Resend } from 'resend';",
+        "const resend = new Resend('re_123');",
+        "export function handle(options: Parameters<typeof resend.webhooks.verify>[0]) {",
+        "  return resend.webhooks.verify(options);",
+        "}"
+      ]
+    }
+  }
+]

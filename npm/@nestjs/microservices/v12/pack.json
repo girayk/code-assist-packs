@@ -89,9 +89,8 @@
         },
         "rule": {
           "id": "NEST-KAFKA-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/client/client-kafka.ts",
-          "requirement": "ClientKafka reads options from client and consumer objects during construction. Explicit null disables their defaults.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/client/client-kafka.ts#L132-L158",
+          "requirement": "new ClientKafka() reads properties of its client and consumer options at once. null replaces the default object, so the constructor throws a TypeError.",
           "fix": "Omit the option or supply a configuration object."
         }
       }
@@ -115,7 +114,7 @@
         "rule": {
           "id": "NEST-GRPC-001",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/test/helpers/grpc-helpers.spec.ts#L7-L48",
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/helpers/grpc-helpers.ts",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/helpers/grpc-helpers.ts#L9-L17",
           "requirement": "gRPC definition loading requires exactly one of protoPath and packageDefinition.",
           "fix": "Choose a proto path or a preloaded package definition."
         }
@@ -145,8 +144,9 @@
         },
         "rule": {
           "id": "NEST-MS-001",
-          "source": "https://docs.nestjs.com/microservices/basics",
-          "requirement": "Request handlers are only discovered on registered controllers.",
+          "advisory": true,
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/microservices-module.ts#L76-L112",
+          "requirement": "Nest looks for @MessagePattern and @EventPattern only in controllers. A handler in a provider is ignored: the application starts, and the client gets \"There is no matching message handler defined in the remote service.\"",
           "fix": "Register this class as a controller or move the method to one."
         }
       },
@@ -168,9 +168,9 @@
         "rule": {
           "id": "NEST-MS-002",
           "advisory": true,
-          "source": "https://docs.nestjs.com/microservices/exception-filters",
-          "requirement": "The declared RPC filter interface returns an Observable. This release also accepts plain values and delegates unanswered exceptions.",
-          "fix": "Use an Observable for interface compatibility. Plain results are accepted by this release."
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/microservices/exceptions/rpc-exceptions-handler.ts#L31-L69",
+          "requirement": "An RPC exception filter should return an Observable. A plain value is sent to the client as a normal answer, and a filter that returns nothing falls back to the default error.",
+          "fix": "Return throwError(() => exception), or an Observable with the answer."
         }
       }
     ],

@@ -1,0 +1,161 @@
+[
+  {
+    "rule": "PGBOSS-001",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { PgBoss } from 'pg-boss';",
+        "new (PgBoss as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-001",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { PgBoss } from 'pg-boss';",
+        "export const boss = new PgBoss('postgres://localhost/app');"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-007",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { PgBoss } from 'pg-boss';",
+        "const b = new PgBoss('postgres://x'); await b.send('q', (() => {}) as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-007",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { PgBoss } from 'pg-boss';",
+        "const b = new PgBoss('postgres://x'); await b.send('q', { a: 1 });"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-002",
+    "blocks": true,
+    "name": "no queue",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function enqueue() { await boss.send(); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-002",
+    "blocks": false,
+    "name": "name or request",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function enqueue() { await boss.send('mail', { to: 'a' }); await boss.send({ name: 'mail', data: {} }); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-003",
+    "blocks": true,
+    "name": "no queue",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function start() { await boss.work(); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-003",
+    "blocks": false,
+    "name": "name",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function start() { await boss.work('mail', async () => {}); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-004",
+    "blocks": true,
+    "name": "no cron",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function plan() { await boss.schedule('nightly'); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-004",
+    "blocks": true,
+    "name": "empty cron",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function plan() { await boss.schedule('nightly', ''); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-004",
+    "blocks": false,
+    "name": "cron",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "const CRON = { nightly: '0 2 * * *' } as const;",
+        "export async function plan() { await boss.schedule('nightly', CRON.nightly); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-005",
+    "blocks": true,
+    "name": "object",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "export async function fill() { await boss.insert('mail', { data: 1 } as any); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-005",
+    "blocks": false,
+    "name": "array",
+    "files": {
+      "src/a.tsx": [
+        "import { PgBoss } from 'pg-boss';",
+        "const boss = new PgBoss('postgres://127.0.0.1:1/app');",
+        "boss.on('error', () => {});",
+        "const rows = [{ data: { a: 1 } }];",
+        "export async function fill() { await boss.insert('mail', [...rows, { data: {} }]); await boss.insert('mail', rows.map((r) => r)); }"
+      ]
+    }
+  }
+]

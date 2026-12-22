@@ -31,7 +31,6 @@
           "objectOnly": true,
           "rule": {
             "id": "KYSELY-002",
-            "advisory": true,
             "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L123-L127",
             "requirement": "new Kysely() calls dialect.createDriver() immediately, so a config without a dialect throws a TypeError at construction.",
             "fix": "Pass a dialect instance, for example new Kysely({ dialect: new PostgresDialect({ pool }) })."
@@ -56,8 +55,8 @@
         "rule": {
           "id": "KYSELY-003",
           "advisory": true,
-          "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L436-L441",
-          "requirement": "sql.raw() and sql.lit() embed their argument verbatim, so interpolated runtime values bypass parameter binding.",
+          "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/raw-builder/sql.ts#L429-L441",
+          "requirement": "sql.raw() inserts its text as is, and sql.lit() writes the value into the SQL text as a literal, so interpolated runtime values are not bound as parameters.",
           "fix": "Use the sql template tag with ${value} substitutions for values, and keep sql.raw()/sql.lit() arguments static."
         }
       }
@@ -143,9 +142,9 @@
       "requireAwait": {
         "id": "KYSELY-004",
         "advisory": true,
-        "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/query-builder/select-query-builder.ts#L1559-L1563",
-        "requirement": "Kysely builders never execute while they are being built: a builder that is discarded without execute()/executeTakeFirst() or a return/await/assignment silently does nothing.",
-        "fix": "Await or return the builder, or assign it before executing, for example await db.insertInto('person').values(row).execute()."
+        "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/site/docs/execution.mdx#L39-L42",
+        "requirement": "A Kysely builder sends nothing until execute(), executeTakeFirst() or executeTakeFirstOrThrow() is called, so a discarded builder silently does nothing. A discarded execute() promise runs, but its error becomes an unhandled rejection.",
+        "fix": "End the chain with an execute method and await or return it, for example await db.insertInto('person').values(row).execute(). Awaiting the builder itself does not run the query."
       }
     },
     {
@@ -162,7 +161,9 @@
         "destroy"
       ],
       "fluent": [
-        "transaction"
+        "transaction",
+        "setIsolationLevel",
+        "setAccessMode"
       ],
       "callback": {
         "methods": [
@@ -176,7 +177,7 @@
         "id": "KYSELY-005",
         "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L746-L780",
         "requirement": "On a Transaction, transaction(), startTransaction(), connection() and destroy() are unsupported stubs that throw.",
-        "fix": "Open nested transactions from the root Kysely instance, and use trx.rollback()/trx.commit() instead of destroying the transaction connection."
+        "fix": "Run the statements on trx itself: it is already in the transaction. Throw to roll back. For a partial rollback use db.startTransaction() with savepoint() and rollbackToSavepoint(). Call destroy() on the root instance after the transaction."
       }
     },
     {
@@ -197,8 +198,7 @@
         },
         "rule": {
           "id": "KYSELY-006",
-          "advisory": true,
-          "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L1056-L1057",
+          "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/kysely.ts#L1056-L1081",
           "requirement": "TransactionBuilder.execute() invokes its first argument as the transaction callback, so a missing or non-callable value throws.",
           "fix": "Pass the callback, for example await db.transaction().execute(async (trx) => { await trx.insertInto('person').values(row).execute() })."
         }
@@ -245,7 +245,7 @@
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "Wiring the database into an application or server process",
-      "guidance": "The Kysely constructor builds the driver, query compiler, adapter and connection provider once. Most dialects own or wrap a pool, so creating a new instance per request duplicates pools and connection state. Build a single instance at startup, share it through your DI or module boundary, and call await db.destroy() during graceful shutdown so open connections are released.",
+      "guidance": "The Kysely constructor builds the driver, query compiler, adapter and connection provider once. Most dialects own or wrap a pool, so creating a new instance per request duplicates pools and connection state. Build a single instance at startup, share it through your DI or module boundary, and call await db.destroy() during graceful shutdown so open connections are released. Stop accepting requests first: a query after destroy() fails with \"driver has already been destroyed\".",
       "avoid": "new Kysely({ dialect }) inside a request handler or per service class",
       "prefer": "One module-level db instance created once and destroyed on shutdown",
       "checklist": [
@@ -253,7 +253,7 @@
         "db.destroy() is awaited in the shutdown hook",
         "Tests create and destroy their own instance instead of reusing production state"
       ],
-      "example": "import { Kysely, PostgresDialect } from 'kysely'\nimport { Pool } from 'pg'\n\nexport const db = new Kysely<Database>({\n  dialect: new PostgresDialect({ pool: new Pool({ connectionString: process.env.DATABASE_URL }) }),\n})\n\nprocess.on('SIGTERM', async () => {\n  await db.destroy()\n})",
+      "example": "import { Kysely, PostgresDialect } from 'kysely'\nimport { Pool } from 'pg'\n\nexport const db = new Kysely<Database>({\n  dialect: new PostgresDialect({ pool: new Pool({ connectionString: process.env.DATABASE_URL }) }),\n})\n\nprocess.once('SIGTERM', () => {\n  // stop accepting requests first: a query after destroy() fails\n  server.close(() => db.destroy())\n})",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/intro.md",
       "sources": [
@@ -265,7 +265,7 @@
       "topic": "core",
       "title": "Generate the Database interface from the live schema instead of hand-writing it",
       "appliesTo": "TypeScript projects with a real database",
-      "severity": "must",
+      "severity": "should",
       "when": "Defining the Database interface that types every table and column",
       "guidance": "Kysely types are only as accurate as the Database interface. Generate it from the actual schema with kysely-codegen (or an equivalent introspector) so column nullability, generated columns and enum unions match the database. Re-generate in CI and fail the build when the committed types drift from the schema, because a stale interface makes every query type-check against a schema that no longer exists.",
       "avoid": "Hand-edited Database interfaces that drift from the database after a migration",
@@ -290,7 +290,7 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Trusting query results or accepting user input",
-      "guidance": "The Database interface is erased at runtime; Kysely never validates or converts driver values. A column typed number can still arrive as a string (for example PostgreSQL bigint), and a column typed as an enum union accepts any string on insert. Validate inbound payloads with a runtime schema before writing them, and convert or parse outbound driver values explicitly where the driver returns strings for numeric types.",
+      "guidance": "The Database interface is erased at runtime; Kysely never validates or converts driver values. A column typed number can still arrive as a string (for example PostgreSQL bigint), and a column typed as an enum union accepts any string on insert. Validate inbound payloads with a runtime schema before writing them, and convert outbound driver values explicitly where the driver returns strings for numeric types. Use BigInt or a decimal library for that: Number() rounds integers above 2^53 - 1.",
       "avoid": "Assuming a typed column is validated, converted, or coerced by Kysely at runtime",
       "prefer": "Runtime validation on input plus explicit parsing where the driver returns strings",
       "checklist": [
@@ -298,7 +298,7 @@
         "Driver-specific value shapes (bigint, numeric, json) are handled explicitly",
         "No business logic relies on Kysely for runtime coercion"
       ],
-      "example": "const row = await db.selectFrom('invoice').select(['total_cents']).executeTakeFirstOrThrow()\n// pg returns bigint/numeric as string unless a type parser is configured\nconst totalCents = Number(row.total_cents)",
+      "example": "const row = await db.selectFrom('invoice').select(['total_cents']).executeTakeFirstOrThrow()\n// pg returns bigint and numeric as strings unless a type parser is configured\nconst totalCents = BigInt(row.total_cents)",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/recipes/data-types.md",
       "sources": [
@@ -308,12 +308,12 @@
     {
       "id": "KYSELY-BP-004",
       "topic": "core",
-      "title": "Await, return, or consume every query builder",
+      "title": "Execute and await every query builder",
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Writing a statement that builds a query",
-      "guidance": "Builders are immutable descriptions of a query; nothing is sent until you call an execution method such as execute(), executeTakeFirst() or executeTakeFirstOrThrow(), or until you await the returned builder wherever the API returns a promise. A bare builder statement compiles and does nothing, so an INSERT or UPDATE written that way is a silent data-loss bug rather than an error.",
-      "avoid": "db.insertInto('person').values(row); with no await, return or execution call",
+      "guidance": "Builders are immutable descriptions of a query; nothing is sent until you call an execution method such as execute(), executeTakeFirst() or executeTakeFirstOrThrow(). Awaiting the builder itself only returns the builder. A bare builder statement compiles and does nothing, so an INSERT or UPDATE written that way is a silent data-loss bug rather than an error. Await the promise of the execution method too, otherwise its error becomes an unhandled rejection.",
+      "avoid": "db.insertInto('person').values(row) without execute(), also when it is awaited",
       "prefer": "await db.insertInto('person').values(row).execute()",
       "checklist": [
         "Every builder chain ends in execute/executeTakeFirst/executeTakeFirstOrThrow or is returned",
@@ -332,15 +332,15 @@
       "topic": "core",
       "title": "Run Kysely 0.29 on Node.js 22 or newer",
       "appliesTo": "Node.js runtime",
-      "severity": "must",
+      "severity": "should",
       "when": "Selecting a runtime for the service that depends on kysely 0.29",
-      "guidance": "kysely 0.29.10 declares engines.node >=22.0.0 and is published as an ESM-first package (type: module). Pin the runtime to Node.js 22 or later in package.json engines and in the deployment image, otherwise the package manager will warn or refuse installation and the ESM entry point may not be resolvable on older runtimes.",
+      "guidance": "kysely 0.29.10 declares engines.node >=22.0.0 and is published as an ES module (type: module). Pin the runtime to Node.js 22 or later in package.json engines and in the deployment image. A package manager with strict engine checks refuses to install it on older versions, and on Node.js 18 some queries fail because the code uses Array.prototype.toSorted.",
       "avoid": "Deploying kysely 0.29 on Node.js 18 or 20 because the local shell happens to run 22",
       "prefer": "engines.node set to >=22.0.0 plus a matching container base image",
       "checklist": [
         "package.json engines.node allows 22.0.0 or newer",
         "CI and the container image use the same Node.js major",
-        "Consumers using CommonJS import through a bundler or ESM entry"
+        "CommonJS code that calls require('kysely') runs on Node.js 22.12 or newer; before that it needs import()"
       ],
       "example": "{\n  \"engines\": { \"node\": \">=22.0.0\" }\n}",
       "exampleLang": "json",
@@ -351,9 +351,9 @@
       "topic": "schema-and-types",
       "title": "Mark database-generated columns with Generated<T>",
       "appliesTo": "All dialects",
-      "severity": "must",
+      "severity": "should",
       "when": "A column has a default, identity, serial, or trigger-generated value",
-      "guidance": "Kysely derives insertability from the column type. Wrapping a column in Generated<T> removes it from the required insert shape, so inserts can omit it while selects still return a concrete type. Columns without Generated are required on insert, which is exactly what you want for values the application must supply.",
+      "guidance": "Kysely derives insertability from the column type. Wrapping a column in Generated<T> removes it from the required insert shape, so inserts can omit it while selects still return a concrete type. Columns without Generated are required on insert unless their type includes null or undefined, which is exactly what you want for values the application must supply. Use GeneratedAlways<T> for a column that the database never lets you write.",
       "avoid": "Typing an auto-increment or defaulted column as plain number and passing a fake value on insert",
       "prefer": "id: Generated<number>, created_at: Generated<Date>",
       "checklist": [
@@ -373,15 +373,15 @@
       "topic": "schema-and-types",
       "title": "Model nullability and optionality as separate concerns",
       "appliesTo": "All dialects",
-      "severity": "must",
+      "severity": "should",
       "when": "A column is nullable or a value may be omitted from a write",
-      "guidance": "A nullable column is T | null, which means the database stores NULL and selects return null. An omittable column is optional (undefined), which means the write may leave the key out. Conflating the two lets NULL reach non-nullable columns or hides required values. For nullable comparisons remember that WHERE column = NULL never matches; branch to IS NULL or use an explicit helper.",
-      "avoid": "Typing a nullable column as string and relying on the driver to omit the key",
-      "prefer": "last_name: string | null for nullable columns; optional keys only for omittable writes",
+      "guidance": "Type a nullable column as T | null: selects return null, and inserts may already leave the key out. Do not mark it optional (?) in the table interface, because that adds undefined to every select result. A column that has a default is Generated<T>. Remember that WHERE column = NULL never matches: where('middle_name', '=', null) compiles and returns no rows, so use 'is' and 'is not', or the SafeNullComparisonPlugin.",
+      "avoid": "Typing a nullable column as string, or as an optional key in the table interface",
+      "prefer": "last_name: string | null for nullable columns; Generated<T> for columns with a default",
       "checklist": [
         "Nullable columns are typed T | null",
-        "Omittable write keys are optional, not null",
-        "Null comparisons use IsNull-style helpers rather than equality"
+        "Columns with a default use Generated<T>, not an optional key",
+        "Null comparisons use 'is' and 'is not', not '=' and '!='"
       ],
       "example": "interface Person {\n  middle_name: string | null // stores NULL, selects return null\n}\n\nawait db.selectFrom('person')\n  .selectAll()\n  .where('middle_name', 'is', null)\n  .execute()",
       "exampleLang": "ts",
@@ -427,7 +427,7 @@
         "The custom types live in one module next to the Database interface",
         "Generated types are re-applied after each migration"
       ],
-      "example": "import type { ColumnType } from 'kysely'\n\nexport type Timestamp = ColumnType<Date, Date | string, Date | string>\nexport type Json = ColumnType<unknown, string, string>\n\ninterface AuditLog {\n  id: Generated<number>\n  payload: Json\n  created_at: Timestamp\n}",
+      "example": "import type { ColumnType, Generated } from 'kysely'\n\nexport type Timestamp = ColumnType<Date, Date | string, Date | string>\nexport type Json = ColumnType<unknown, string, string>\n\ninterface AuditLog {\n  id: Generated<number>\n  payload: Json\n  created_at: Timestamp\n}",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/recipes/data-types.md"
     },
@@ -438,7 +438,7 @@
       "appliesTo": "Large schemas with composed queries",
       "severity": "should",
       "when": "TypeScript reports TS2589 (type instantiation is excessively deep) on composed queries",
-      "guidance": "Deeply nested builders accumulate generic state. Kysely exposes $assertType<T>() and the Simplify helper to check and reset the accumulated type at a boundary without losing safety: $assertType asserts the current expression still produces the expected type, so a mismatch is a compile error instead of a runtime surprise. Place it at the smallest boundary that still keeps the query readable.",
+      "guidance": "Deeply nested builders accumulate generic state. $assertType<T>() replaces the accumulated output type with the plain type you pass, without losing safety: T must be structurally equal to the current output type, otherwise the call returns a KyselyTypeError and the next call does not compile. Place it at the smallest boundary that still keeps the query readable, for example inside each CTE.",
       "avoid": "Casting the whole query to any to silence TS2589",
       "prefer": "A reusable helper that returns a type-asserted subquery builder",
       "checklist": [
@@ -448,7 +448,7 @@
       ],
       "example": "const activePeople = db\n  .selectFrom('person')\n  .select(['id', 'first_name'])\n  .where('active', '=', true)\n  .$assertType<{ id: number; first_name: string }>()",
       "exampleLang": "ts",
-      "source": "https://kysely.dev/docs/recipes/reusable-helpers.md"
+      "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/query-builder/select-query-builder.ts#L2103-L2144"
     },
     {
       "id": "KYSELY-BP-011",
@@ -517,7 +517,7 @@
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A query joins the same table more than once or joins a chain of relations",
-      "guidance": "Kysely generates aliases from the table name and the join graph; joining the same table twice requires an explicit alias so both sides can be referenced. When composition makes duplicate joins unavoidable, the DeduplicateJoinsPlugin keeps the SQL valid. Prefer structuring the query so each table is joined once and extracted into a helper that adds the join only when needed.",
+      "guidance": "Kysely does not generate aliases. Joining the same table twice without an alias produces SQL that the database rejects, so give each join an explicit alias. When composition makes identical duplicate joins unavoidable, the DeduplicateJoinsPlugin keeps the SQL valid. Prefer structuring the query so each table is joined once and extracted into a helper that adds the join only when needed.",
       "avoid": "Self-joining a table without an alias, or composing helpers that each add the same join",
       "prefer": "Aliased join plus the deduplicate-joins recipe (and the plugin only when needed)",
       "checklist": [
@@ -539,7 +539,7 @@
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A list endpoint fetches related rows for each row",
-      "guidance": "Kysely can express aggregation, subqueries and common table expressions in one statement, so the related data comes back with the parent rows. Running one query per row inside a loop multiplies round trips and holds transactions open longer. When you do need several queries, batch them with an IN clause built from the collected ids.",
+      "guidance": "Kysely can express aggregation, subqueries and common table expressions in one statement, so the related data comes back with the parent rows. Running one query per row inside a loop multiplies round trips and holds transactions open longer. When you do need several queries, batch them with an IN clause built from the collected ids. Skip the query when the list is empty: where('id', 'in', []) compiles to \"in ()\", which PostgreSQL and MySQL reject.",
       "avoid": "for (const row of rows) await db.selectFrom('pet')... inside a request loop",
       "prefer": "A single query with innerJoin, a lateral/agg subquery, or a CTE",
       "checklist": [
@@ -562,7 +562,7 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Several statements must succeed or fail together",
-      "guidance": "The callback form begins the transaction, runs the callback with a transaction-scoped handle, commits when the callback resolves and rolls back when it throws. That removes the manual BEGIN/COMMIT/ROLLBACK bookkeeping and guarantees the connection is returned to the pool. Let errors propagate instead of catching them inside the callback unless you intend to commit.",
+      "guidance": "The callback form begins the transaction, runs the callback with a transaction-scoped handle, commits when the callback resolves and rolls back when it throws. That removes the manual BEGIN/COMMIT/ROLLBACK bookkeeping and guarantees the connection is returned to the pool. Let errors propagate. If you catch an application error inside the callback, the transaction commits. After a failed statement PostgreSQL cannot commit, so execute() rejects with \"Transaction was aborted\" even when you caught the error.",
       "avoid": "Manual BEGIN, COMMIT and ROLLBACK statements around several queries",
       "prefer": "await db.transaction().execute(async (trx) => { ... })",
       "checklist": [
@@ -581,7 +581,7 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Writing queries inside a transaction callback",
-      "guidance": "A statement issued through the root db borrows a different connection from the pool, so it runs outside the transaction and cannot see uncommitted rows. Use the trx argument for every statement in the unit of work, and pass trx explicitly into repository helpers instead of letting them reach for the global instance.",
+      "guidance": "A statement issued through the root db borrows a different connection from the pool, so it runs outside the transaction and cannot see uncommitted rows. When the pool has no free connection, or with SQLite, that query waits forever for the connection that the transaction holds. Use the trx argument for every statement in the unit of work, and pass trx explicitly into repository helpers instead of letting them reach for the global instance.",
       "avoid": "Calling the shared db instance inside a transaction callback",
       "prefer": "Pass the trx handle into helpers and use it for every statement in the unit of work",
       "checklist": [
@@ -589,7 +589,7 @@
         "No root-instance query is issued inside the callback",
         "Concurrency tests assert isolation of uncommitted rows"
       ],
-      "example": "await db.transaction().execute(async (trx) => {\n  await insertPet(trx, { ownerId, name: 'Rex' })\n})\n\nasync function insertPet(db: Kysely<Database> | Transaction<Database>, pet: NewPet) {\n  await db.insertInto('pet').values(pet).execute()\n}",
+      "example": "await db.transaction().execute(async (trx) => {\n  await insertPet(trx, { owner_id: ownerId, name: 'Rex' })\n})\n\nasync function insertPet(db: Kysely<Database> | Transaction<Database>, pet: NewPet) {\n  await db.insertInto('pet').values(pet).execute()\n}",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/examples/transactions/simple-transaction.md",
       "sources": [
@@ -602,7 +602,7 @@
       "title": "Use startTransaction() only when boundaries must be controlled manually",
       "appliesTo": "All dialects",
       "severity": "should",
-      "when": "A transaction must be opened and closed across function boundaries or HTTP steps",
+      "when": "A transaction must be opened and closed across function boundaries",
       "guidance": "startTransaction().execute() returns a controlled transaction handle; you are then responsible for calling commit(), rollback() or rollbackToSavepoint() and for releasing the connection. Kysely throws if the callback form's connection is used after commit or rollback, and a controlled handle that is never committed also leaks the connection.",
       "avoid": "Mixing controlled and callback transactions, or forgetting to commit/rollback a controlled handle",
       "prefer": "startTransaction() with try/catch that always commits or rolls back, in a finally-free explicit flow",
@@ -625,7 +625,7 @@
       "appliesTo": "Dialects that support savepoints",
       "severity": "should",
       "when": "Part of a transaction may fail without invalidating the whole unit of work",
-      "guidance": "Inside a controlled transaction, savepoint('name').execute() marks a boundary that rollbackToSavepoint('name').execute() can return to, keeping earlier work. Savepoints are driver-dependent: Kysely throws 'The `savepoint` method is not supported by this driver' when the dialect cannot do it, so keep the flow behind a capability check or in a dialect-specific path.",
+      "guidance": "Inside a controlled transaction, savepoint('name').execute() marks a boundary that rollbackToSavepoint('name').execute() can return to, keeping earlier work. savepoint() resolves to a new handle; use that one, because only its type knows the savepoint name. Savepoints are driver-dependent: Kysely throws 'The `savepoint` method is not supported by this driver' when the dialect cannot do it, so keep the flow behind a capability check or in a dialect-specific path.",
       "avoid": "Opening nested transactions when only a partial rollback was needed",
       "prefer": "savepoint + rollbackToSavepoint inside one controlled transaction, or the callback form for all-or-nothing",
       "checklist": [
@@ -633,7 +633,7 @@
         "The dialect is known to support savepoints",
         "Release or rollback paths are covered by tests"
       ],
-      "example": "const trx = await db.startTransaction().execute()\nawait trx.savepoint('before_pet').execute()\ntry {\n  await trx.insertInto('pet').values(pet).execute()\n} catch {\n  await trx.rollbackToSavepoint('before_pet').execute()\n}\nawait trx.commit().execute()",
+      "example": "const trx = await db.startTransaction().execute()\ntry {\n  await trx.insertInto('person').values(person).execute()\n  const sp = await trx.savepoint('before_pet').execute()\n  try {\n    await sp.insertInto('pet').values(pet).execute()\n  } catch {\n    await sp.rollbackToSavepoint('before_pet').execute()\n  }\n  await trx.commit().execute()\n} catch (err) {\n  if (!trx.isCommitted && !trx.isRolledBack) await trx.rollback().execute()\n  throw err\n}",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/examples/transactions/controlled-transaction-w-savepoints.md"
     },
@@ -644,12 +644,12 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "The transaction callback starts async work",
-      "guidance": "The commit happens when the callback's returned promise resolves. An un-awaited statement inside the callback lets the transaction commit before the statement finishes, and a rejection becomes an unhandled rejection instead of a rollback. Await each statement, or collect them in Promise.all only when the driver connection tolerates concurrent commands, which most do not.",
+      "guidance": "The commit starts when the callback's returned promise resolves. A statement that was started without await still runs before the commit, but its error becomes an unhandled rejection. A statement that starts later, for example the second one in an async forEach, is rejected with \"Transaction is already committing\" while the earlier ones are committed. Await each statement. Promise.all is safe: Kysely runs the statements of one transaction one after the other.",
       "avoid": "Firing a query inside the callback without awaiting it",
-      "prefer": "Sequential await for every statement on the single transaction connection",
+      "prefer": "await for every statement, or await Promise.all for a list",
       "checklist": [
         "Every promise in the callback is awaited or returned",
-        "Statements on one transaction connection run sequentially",
+        "No async callback is passed to forEach inside a transaction",
         "Errors from a statement reject the callback and roll back"
       ],
       "example": "await db.transaction().execute(async (trx) => {\n  await trx.insertInto('person').values({ first_name: 'Jen' }).execute()\n  await trx.insertInto('pet').values({ owner_id, name: 'Rex' }).execute()\n})",
@@ -674,7 +674,7 @@
         "sql.raw() arguments are static strings",
         "Review rejects any template literal that inlines request data"
       ],
-      "example": "const rows = await db\n  .selectFrom('person')\n  .selectAll()\n  .where(sql`lower(first_name) = ${name.toLowerCase()}`)\n  .execute()",
+      "example": "const rows = await db\n  .selectFrom('person')\n  .selectAll()\n  .where(sql<boolean>`lower(first_name) = ${name.toLowerCase()}`)\n  .execute()",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/recipes/raw-sql.md"
     },
@@ -685,15 +685,15 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Dynamic SQL needs identifiers, literals or fragments",
-      "guidance": "sql.raw glues its string into the query, sql.lit writes a literal instead of a parameter, and sql.ref does not validate or escape its input. All three take the string at face value. Choose the construct from a fixed allow-list in your code (a map from sort key to a static expression) and reject anything else rather than sanitising it.",
+      "guidance": "sql.raw glues its string into the query. sql.lit writes a quoted literal into the SQL text instead of a parameter. sql.ref quotes the name but does not check it, so a caller can reach any column, such as a password hash. The kysely docs warn against unchecked input for all three. Choose the construct from a fixed allow-list in your code (a map from sort key to a column) and reject anything else rather than sanitising it.",
       "avoid": "sql.ref(req.query.sort) or sql.raw(`ORDER BY ${req.query.sort}`)",
-      "prefer": "A static map from accepted key to a fixed sql expression plus a 400 for unknown keys",
+      "prefer": "A static map from accepted key to a column or a fixed sql expression, plus a 400 for unknown keys",
       "checklist": [
         "Sort/filter/column names come from a fixed allow-list",
         "Unknown keys are rejected before reaching the builder",
         "No request data reaches sql.raw, sql.lit or sql.ref"
       ],
-      "example": "const ORDER = {\n  name: sql`person.first_name asc`,\n  created: sql`person.created_at desc`,\n} as const\n\nconst orderBy = ORDER[key] ?? (() => { throw new BadRequestError('sort') })()\nconst rows = await db.selectFrom('person').selectAll().orderBy(orderBy).execute()",
+      "example": "const SORT = { name: 'first_name', created: 'created_at' } as const\n\n// hasOwn also rejects keys such as 'constructor'\nif (!Object.hasOwn(SORT, key)) throw new BadRequestError('sort')\nconst rows = await db\n  .selectFrom('person')\n  .selectAll()\n  .orderBy(SORT[key as keyof typeof SORT])\n  .execute()",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/recipes/raw-sql.md",
       "sources": [
@@ -706,8 +706,8 @@
       "title": "Compose dynamic column lists with sql.join",
       "appliesTo": "All dialects",
       "severity": "should",
-      "when": "A generated statement needs a variable-length list of fragments",
-      "guidance": "sql.join(array, separator) interleaves a separator between fragments and parses each element, so a variable number of columns or conditions can be composed without string concatenation. Keep the separator a sql template (sql`, `) and pass an actual array; the fragments themselves must still be static or built with bound values.",
+      "when": "A raw SQL statement needs a variable-length list of fragments",
+      "guidance": "sql.join(array, separator) interleaves a separator between fragments and parses each element, so a variable number of columns or conditions can be composed without string concatenation. The default separator is a comma. For a builder query pass the array to select() instead. Pass an actual array: a string is split into characters. The fragments themselves must still be static or built with bound values.",
       "avoid": "columns.map(c => c).join(', ') turned into a raw string",
       "prefer": "sql.join(fragments, sql`, `) with fragments built from sql templates or sql.ref allow-listed names",
       "checklist": [
@@ -715,22 +715,22 @@
         "Each fragment is a sql template or an allow-listed identifier",
         "Empty lists are handled before composing the statement"
       ],
-      "example": "const fragments = columns.map((c) => sql.ref(c))\nconst list = sql.join(fragments, sql`, `)\nconst rows = await db.selectFrom('person').select(list).execute()",
+      "example": "const COLUMNS = ['id', 'first_name', 'last_name']\nconst picked = COLUMNS.filter((c) => requested.includes(c))\nif (picked.length === 0) throw new Error('no known column')\n\nconst list = sql.join(picked.map((c) => sql.ref(c)))\nconst { rows } = await sql`select ${list} from person`.execute(db)",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/recipes/raw-sql.md"
     },
     {
       "id": "KYSELY-BP-024",
       "topic": "raw-sql-and-security",
-      "title": "Keep identifiers typed with sql.id, sql.table and sql.schema",
+      "title": "Keep identifiers quoted with sql.ref, sql.table and sql.id",
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "Raw SQL has to reference a table, column or schema name",
-      "guidance": "sql.table, sql.id and sql.schema build identifier nodes with the dialect's quoting rules, which keeps reserved words and casing correct across databases. They still accept arbitrary strings, so pair them with the allow-list from KYSELY-BP-022. Refusing to build identifiers from request data is the only durable fix.",
+      "guidance": "sql.ref (columns), sql.table and sql.id build identifier nodes with the dialect's quoting rules, which keeps reserved words and casing correct across databases. For a schema write sql.id('analytics', 'event') or sql.table('analytics.event'). They still accept arbitrary strings, so pair them with the allow-list from KYSELY-BP-022. Refusing to build identifiers from request data is the only durable fix.",
       "avoid": "Putting a bare identifier into a raw string and hoping the name is safe",
       "prefer": "sql.table('person')/sql.id('first_name') with names drawn from code, not requests",
       "checklist": [
-        "Identifiers use sql.table/sql.id/sql.schema",
+        "Identifiers use sql.ref, sql.table or sql.id",
         "Dynamic identifier names are allow-listed",
         "Dialect-specific quoting is left to Kysely"
       ],
@@ -767,7 +767,7 @@
       "appliesTo": "kysely 0.29 migration tooling",
       "severity": "must",
       "when": "Importing Migrator, MigrationProvider, FileMigrationProvider or migration constants",
-      "guidance": "In 0.29 the migration exports that remain on the package root are declared as KyselyTypeError<'import from \\'kysely/migration\\' instead'>, so root imports fail type checking even though the runtime export exists. Move Migrator, Migration, MigrationProvider, FileMigrationProvider, NO_MIGRATIONS and the default table/lock constants to the kysely/migration subpath, which re-exports the migration module directly.",
+      "guidance": "In 0.29 the package root only declares the types of the migration exports, as KyselyTypeError<'import from \\'kysely/migration\\' instead'>. The values are gone, so a root import fails type checking and also fails at startup: \"does not provide an export named 'Migrator'\". Import Migrator, Migration, MigrationProvider, FileMigrationProvider, NO_MIGRATIONS and the default table/lock constants from the kysely/migration subpath. Pass FileMigrationProvider an absolute folder.",
       "avoid": "import { Migrator, FileMigrationProvider } from 'kysely'",
       "prefer": "import { Migrator, FileMigrationProvider } from 'kysely/migration'",
       "checklist": [
@@ -775,7 +775,7 @@
         "Migration result/options types follow the same subpath",
         "No root-level migration import remains in the codebase"
       ],
-      "example": "import { Migrator, FileMigrationProvider } from 'kysely/migration'\nimport { promises as fs } from 'node:fs'\nimport path from 'node:path'\n\nconst migrator = new Migrator({\n  db,\n  provider: new FileMigrationProvider({ fs, path, migrationFolder: './migrations' }),\n})",
+      "example": "import { Migrator, FileMigrationProvider } from 'kysely/migration'\nimport { promises as fs } from 'node:fs'\nimport path from 'node:path'\n\nconst migrator = new Migrator({\n  db,\n  // a relative folder is imported as a package name and fails\n  provider: new FileMigrationProvider({ fs, path, migrationFolder: path.resolve('migrations') }),\n})",
       "exampleLang": "ts",
       "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/index.ts#L345-L351",
       "sources": [
@@ -790,16 +790,16 @@
       "appliesTo": "kysely/migration",
       "severity": "must",
       "when": "Configuring the Migrator for development and production",
-      "guidance": "The Migrator records applied migrations in a migration table and takes a lock row while it runs. Defaults are kysely_migration, kysely_migration_lock and migration_lock; allowUnorderedMigrations defaults to false, so out-of-order files are rejected. Configure the same table and lock id in every environment, and never edit or reorder a migration that has already been applied — write a new one.",
+      "guidance": "The Migrator records applied migrations in a migration table and takes a database lock while it runs. The table names default to kysely_migration and kysely_migration_lock; allowUnorderedMigrations defaults to false, so out-of-order files are rejected. Use the same table names in every environment: with another name all migrations run again. Never edit, rename or reorder a migration that has already been applied, write a new one: Kysely does not notice an edited file and skips it. migrateToLatest() does not throw, so check the returned error.",
       "avoid": "Different migration table names between environments, or editing an applied migration",
-      "prefer": "Explicit, shared migrationTableName/migrationLockTableName/migrationLockId and append-only migration files",
+      "prefer": "The same migrationTableName and migrationLockTableName everywhere, and append-only migration files",
       "checklist": [
-        "Migration table and lock table names are explicit and identical everywhere",
-        "Applied migrations are never edited or reordered",
+        "Migration table and lock table names are identical everywhere",
+        "Applied migrations are never edited, renamed or reordered",
         "allowUnorderedMigrations is enabled only with a documented reason",
-        "migrateToLatest() runs in a deploy step, not per request"
+        "migrateToLatest() runs in a deploy step, not per request, and its error is checked"
       ],
-      "example": "const migrator = new Migrator({\n  db,\n  provider,\n  migrationTableName: 'kysely_migration',\n  migrationLockTableName: 'kysely_migration_lock',\n  migrationLockId: 'migration_lock',\n})\nconst { error } = await migrator.migrateToLatest()\nif (error) throw error",
+      "example": "const migrator = new Migrator({\n  db,\n  provider,\n  migrationTableName: 'kysely_migration',\n  migrationLockTableName: 'kysely_migration_lock',\n})\nconst { error } = await migrator.migrateToLatest()\nif (error) throw error",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/migrations.md"
     },
@@ -807,18 +807,18 @@
       "id": "KYSELY-BP-028",
       "topic": "migrations-and-plugins",
       "title": "Register ParseJSONResultsPlugin deliberately and once",
-      "appliesTo": "Dialects where json/jsonb arrives as a string",
+      "appliesTo": "Dialects where JSON arrives as a string, such as SQLite",
       "severity": "should",
-      "when": "A table stores JSON in a json/jsonb column",
-      "guidance": "ParseJSONResultsPlugin parses string values that are valid JSON in the result rows, which makes json columns usable as objects without a manual JSON.parse pass. It cannot distinguish a JSON column from a text column that happens to contain JSON, so register it only on instances that own JSON columns, and never stack it twice — nested plugins would parse the same value repeatedly.",
-      "avoid": "Stacking ParseJSONResultsPlugin twice or adding it globally while text columns hold JSON strings",
+      "when": "JSON is stored in a text column, or jsonArrayFrom and jsonObjectFrom are used with SQLite",
+      "guidance": "ParseJSONResultsPlugin parses every string in the result rows that starts and ends with {} or [], so JSON columns arrive as objects without a manual JSON.parse. pg and mysql2 already parse json columns, so PostgreSQL and MySQL do not need it. It cannot distinguish a JSON column from a text column that happens to contain JSON, and it also parses such strings inside a JSON value. A string that only looks like JSON stays as it is, but its error is printed. Use the shouldParse option to limit it to known columns.",
+      "avoid": "Adding the plugin globally while text columns hold JSON strings, or adding it for pg or mysql2 json columns",
       "prefer": "One ParseJSONResultsPlugin on the instance that owns the JSON columns, with typed columns",
       "checklist": [
-        "The plugin is registered exactly once",
+        "The plugin is used only where the driver returns JSON as text",
         "JSON columns are typed via ColumnType or generated types",
-        "Text columns that store JSON are documented as a known limitation"
+        "Text columns that store JSON are excluded with shouldParse"
       ],
-      "example": "import { Kysely, ParseJSONResultsPlugin, PostgresDialect } from 'kysely'\n\nexport const db = new Kysely<Database>({\n  dialect,\n  plugins: [new ParseJSONResultsPlugin()],\n})",
+      "example": "import SQLite from 'better-sqlite3'\nimport { Kysely, ParseJSONResultsPlugin, SqliteDialect } from 'kysely'\n\nexport const db = new Kysely<Database>({\n  dialect: new SqliteDialect({ database: new SQLite('app.db') }),\n  plugins: [new ParseJSONResultsPlugin()],\n})",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/plugins.md"
     },
@@ -829,13 +829,13 @@
       "appliesTo": "PostgreSQL, MySQL and other schema-aware dialects",
       "severity": "should",
       "when": "Every table in the database lives in the same non-default schema",
-      "guidance": "withSchema('myschema') returns a Kysely instance whose queries are compiled against that schema, including inserts and joins, without changing the Database interface. It is the supported replacement for hand-qualifying every table name. Don't mix qualified and plugin-qualified names in the same query, or the compiler will emit a doubled schema prefix.",
+      "guidance": "withSchema('myschema') returns a Kysely instance whose queries are compiled against that schema, including inserts and joins, without changing the Database interface. It is the supported replacement for hand-qualifying every table name. A name that already has a schema keeps it, for example a shared public.permission table; give that table an alias, because unqualified column references still get the scoped schema. Raw SQL text is not changed.",
       "avoid": "Hand-writing 'myschema.person' as a table name in every query",
       "prefer": "db.withSchema('myschema') for schema-scoped work",
       "checklist": [
         "A schema-scoped instance comes from withSchema()",
-        "Table names in builders stay unqualified",
-        "Schema-qualified raw SQL is kept out of the same query"
+        "Table names in builders stay unqualified, except shared tables, which get an alias",
+        "Raw SQL names its schema itself"
       ],
       "example": "const scoped = db.withSchema('analytics')\nconst rows = await scoped.selectFrom('event').selectAll().execute()",
       "exampleLang": "ts",
@@ -870,11 +870,12 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Constructing the Kysely instance",
-      "guidance": "Each dialect wraps one driver library: PostgresDialect (pg), MysqlDialect (mysql2), SqliteDialect (better-sqlite3), MssqlDialect (tedious) and the helpers under kysely/helpers. Pass the pool or connection you already manage so connection limits, TLS and pool-level settings stay in one place, and pick the dialect that matches the installed driver instead of reusing a sample that names a different package.",
+      "guidance": "Each dialect wraps one driver library: PostgresDialect (pg), MysqlDialect (mysql2), SqliteDialect (better-sqlite3), MssqlDialect (tedious and tarn) and PGliteDialect (@electric-sql/pglite). MysqlDialect needs the pool from 'mysql2'; with a pool from 'mysql2/promise' the first query never settles. Pass the pool or connection you already manage so connection limits, TLS and pool-level settings stay in one place, and pick the dialect that matches the installed driver instead of reusing a sample that names a different package.",
       "avoid": "Creating a new pg Pool inside the dialect config on every instance or mismatching driver and dialect",
       "prefer": "new PostgresDialect({ pool }) with a pool owned by your connection module",
       "checklist": [
         "Dialect matches the installed driver library",
+        "MysqlDialect gets a pool from 'mysql2', not 'mysql2/promise'",
         "The pool is created once and shared",
         "Pool limits and TLS are configured on the pool, not duplicated in dialect options"
       ],
@@ -904,21 +905,21 @@
     {
       "id": "KYSELY-BP-033",
       "topic": "dialects-and-performance",
-      "title": "Use the dialect helpers for upserts and dialect-specific syntax",
+      "title": "Use the builder for upserts and the dialect helpers for JSON",
       "appliesTo": "PostgreSQL, MySQL and SQLite",
       "severity": "should",
       "when": "A statement needs ON CONFLICT / ON DUPLICATE KEY / INSERT OR IGNORE behaviour",
-      "guidance": "The kysely/helpers/postgres, /mysql and /sqlite entry points expose the dialect-specific helpers (for example postgres.insertInto().onConflict()) that exist in the pinned version. Import the helper for your dialect and use the builder instead of raw SQL for the conflict clause, so the columns and target are type-checked and quoting follows the dialect.",
-      "avoid": "Hand-writing ON CONFLICT clauses in sql.raw for a statement the helper can express",
-      "prefer": "import { ... } from 'kysely/helpers/postgres' with type-checked conflict targets",
+      "guidance": "The conflict clause is part of the insert builder: onConflict() on PostgreSQL and SQLite, onDuplicateKeyUpdate() and ignore() on MySQL. The builder does not check the dialect: onConflict() on MySQL is a syntax error at run time. Use it instead of raw SQL, so the columns and target are type-checked and quoting follows the dialect. The kysely/helpers/postgres, /mysql, /sqlite and /mssql entry points hold JSON helpers such as jsonArrayFrom and jsonObjectFrom, not insert helpers.",
+      "avoid": "Hand-writing ON CONFLICT clauses in sql.raw for a statement the builder can express",
+      "prefer": "insertInto(...).values(...).onConflict((oc) => oc.column('id').doUpdateSet(...)) with type-checked columns",
       "checklist": [
-        "Dialect helpers are imported from the matching subpath",
+        "The conflict method matches the dialect",
         "Conflict targets and update sets are typed columns",
         "Raw SQL is kept out of upsert statements"
       ],
-      "example": "import { insertInto } from 'kysely/helpers/postgres'\n\nawait db.insertInto('person').values({ id: 1, first_name: 'Jen' }).execute()",
+      "example": "// PostgreSQL and SQLite; on MySQL use .onDuplicateKeyUpdate({ first_name: 'Jen' })\nawait db\n  .insertInto('person')\n  .values({ id: 1, first_name: 'Jen' })\n  .onConflict((oc) =>\n    oc.column('id').doUpdateSet((eb) => ({ first_name: eb.ref('excluded.first_name') })),\n  )\n  .execute()",
       "exampleLang": "ts",
-      "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/package.json#L27-L29",
+      "source": "https://github.com/kysely-org/kysely/blob/8ac6765dd59d7d962c7e62bb7aefbc670df3ded4/src/query-builder/insert-query-builder.ts#L886-L910",
       "sources": [
         "https://kysely.dev/docs/examples/insert/complex-values.md"
       ]
@@ -930,9 +931,9 @@
       "appliesTo": "All dialects",
       "severity": "info",
       "when": "Adding query logging for debugging or metrics",
-      "guidance": "The log option accepts level names ('query', 'error') or a function that receives the event and a query object with the compiled SQL. Level-based logging is cheap and consistent; a custom logger sees every query and its timing, which is what you want for slow-query metrics. Keep verbose logging opt-in per environment so production logs are not flooded by every statement.",
+      "guidance": "The log option accepts level names ('query', 'error') or a function that receives the event and a query object with the compiled SQL. Level-based logging is cheap and consistent; a custom logger sees every query and its timing, which is what you want for slow-query metrics. Kysely awaits it, and an error in it rejects the query. Keep verbose logging opt-in per environment so production logs are not flooded by every statement.",
       "avoid": "Always-on console logging of every query and its parameters",
-      "prefer": "logging: ['error'] in production and ['query','error'] behind a flag",
+      "prefer": "log: ['error'] in production and ['query', 'error'] behind a flag",
       "checklist": [
         "Verbose query logging is environment-gated",
         "Loggers do not print bound parameter values in production",
@@ -945,19 +946,20 @@
     {
       "id": "KYSELY-BP-035",
       "topic": "dialects-and-performance",
-      "title": "Batch inserts and use RETURNING instead of one statement per row",
-      "appliesTo": "PostgreSQL, MySQL 8+ and SQLite",
+      "title": "Batch inserts and return generated ids in the same statement",
+      "appliesTo": "All dialects; returning() needs PostgreSQL or SQLite",
       "severity": "should",
       "when": "Persisting more than a handful of rows",
-      "guidance": "Values accepts an array of rows, so a bulk insert is one round trip instead of N. returning()/returningAll() gives back the generated ids and defaults in the same statement, which removes the follow-up select. Chunk very large arrays so a single statement stays under the driver's placeholder limits.",
+      "guidance": "Values accepts an array of rows, so a bulk insert is one round trip instead of N. On PostgreSQL and SQLite returning()/returningAll() gives back the generated ids and defaults in the same statement, which removes the follow-up select. MySQL has no RETURNING: the result only has insertId, the id of the first row. Skip the insert when the array is empty, because values([]) is a syntax error. Chunk large arrays: PostgreSQL accepts at most 65,535 parameters per statement (rows times columns).",
       "avoid": "Looping over rows and awaiting one insert per row",
       "prefer": "values(rows) in chunks plus returning('id') when ids are needed",
       "checklist": [
         "Bulk writes use a single insert with an array of values",
-        "Generated ids come from returning() rather than a re-select",
+        "Generated ids come from returning() where the dialect supports it",
+        "An empty array never reaches values()",
         "Chunk size respects the driver's parameter limit"
       ],
-      "example": "const inserted = await db\n  .insertInto('person')\n  .values(rows)\n  .returning(['id', 'first_name'])\n  .execute()",
+      "example": "const inserted = rows.length === 0\n  ? []\n  : await db\n      .insertInto('person')\n      .values(rows)\n      .returning(['id', 'first_name'])\n      .execute()",
       "exampleLang": "ts",
       "source": "https://kysely.dev/docs/examples/insert/multiple-rows.md",
       "sources": [

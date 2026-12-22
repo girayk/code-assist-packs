@@ -1,0 +1,276 @@
+[
+  {
+    "rule": "MULTER-002",
+    "blocks": true,
+    "name": "folder name instead of options",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer('uploads/' as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-002",
+    "blocks": true,
+    "name": "null options",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer(null as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-002",
+    "blocks": false,
+    "name": "no options, empty options, undefined",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  multer();",
+        "  multer(undefined);",
+        "  return multer({});",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-002",
+    "blocks": false,
+    "name": "array is accepted as an object",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer([] as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-003",
+    "blocks": true,
+    "name": "null handler",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ storage: multer.memoryStorage(), streamHandler: null } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-003",
+    "blocks": true,
+    "name": "handler as text",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ streamHandler: 'rawBody' } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-003",
+    "blocks": false,
+    "name": "handler function and undefined",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "function feed(req: any, busboy: any) {",
+        "  if (req.rawBody) busboy.end(req.rawBody);",
+        "  else req.pipe(busboy);",
+        "}",
+        "",
+        "export function createUpload() {",
+        "  multer({ streamHandler: undefined } as any);",
+        "  return multer({ streamHandler: feed } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-004",
+    "blocks": true,
+    "name": "fileSize as a fraction",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ dest: 'multer-tmp6', limits: { fileSize: 1.5 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-004",
+    "blocks": false,
+    "name": "fileSize as an integer, 0, Infinity and not set",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload(max: number | undefined) {",
+        "  multer({ limits: { fileSize: 0 } });",
+        "  multer({ limits: { fileSize: Infinity } });",
+        "  multer({ limits: { fileSize: max } });",
+        "  return multer({ limits: { fileSize: 1_000 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-004",
+    "blocks": true,
+    "name": "fileSize as text",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ limits: { fileSize: '5000000' as any } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-004",
+    "blocks": false,
+    "name": "fileSize that a later spread replaces",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload(limits: { fileSize: number }) {",
+        "  return multer({ limits: { fileSize: 0.5, ...limits } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-004",
+    "blocks": false,
+    "name": "limits as a function or without keys",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  multer({ limits: true as any });",
+        "  multer({ limits: null as any });",
+        "  return multer({ limits: ((req: any) => ({ fileSize: req.max })) as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-005",
+    "blocks": true,
+    "name": "parts as a fraction",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ dest: 'multer-tmp6', limits: { parts: 2.5 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-005",
+    "blocks": false,
+    "name": "parts as an integer, 0, Infinity and not set",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload(max: number | undefined) {",
+        "  multer({ limits: { parts: 0 } });",
+        "  multer({ limits: { parts: Infinity } });",
+        "  multer({ limits: { parts: max } });",
+        "  return multer({ limits: { parts: 1_000 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-006",
+    "blocks": true,
+    "name": "files below 0",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ dest: 'multer-tmp6', limits: { files: -1 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-006",
+    "blocks": false,
+    "name": "files as an integer, 0, Infinity and not set",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload(max: number | undefined) {",
+        "  multer({ limits: { files: 0 } });",
+        "  multer({ limits: { files: Infinity } });",
+        "  multer({ limits: { files: max } });",
+        "  return multer({ limits: { files: 1_000 } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-007",
+    "blocks": true,
+    "name": "fields as text",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload() {",
+        "  return multer({ dest: 'multer-tmp6', limits: { fields: '3' as any } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MULTER-007",
+    "blocks": false,
+    "name": "fields as an integer, 0, Infinity and not set",
+    "files": {
+      "src/app.ts": [
+        "import multer from 'multer';",
+        "",
+        "export function createUpload(max: number | undefined) {",
+        "  multer({ limits: { fields: 0 } });",
+        "  multer({ limits: { fields: Infinity } });",
+        "  multer({ limits: { fields: max } });",
+        "  return multer({ limits: { fields: 1_000 } });",
+        "}"
+      ]
+    }
+  }
+]

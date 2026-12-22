@@ -1,0 +1,137 @@
+[
+  {
+    "rule": "NODEMAILER-011",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import nodemailer from 'nodemailer';",
+        "const t = nodemailer.createTransport({ host: 'h' }); await t.sendMail({ to: 'a@b.c', otp: { code: '1' } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-011",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import nodemailer from 'nodemailer';",
+        "const t = nodemailer.createTransport({ host: 'h' }); await t.sendMail({ to: 'a@b.c', otp: { code: '1', origin: 'https://a.b' } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-011",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import nodemailer from 'nodemailer';",
+        "const t = nodemailer.createTransport({ host: 'h' }); await t.sendMail({ to: 'a@b.c', text: 'x' });"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-011",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import nodemailer from 'nodemailer';",
+        "declare const code: string; const t = nodemailer.createTransport({ host: 'h' }); await t.sendMail({ to: 'a@b.c', otp: { code, origin: process.env.O } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-002",
+    "blocks": true,
+    "name": "no transport",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "export const mailer = () => nodemailer.createTransport();"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-002",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.tsx": [
+        "import { createTransport } from 'nodemailer';",
+        "export const mailer = () => createTransport(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-002",
+    "blocks": false,
+    "name": "options or url",
+    "files": {
+      "src/a.tsx": [
+        "import { createTransport } from 'nodemailer';",
+        "const url = process.env.SMTP_URL as string;",
+        "export const mailer = () => [createTransport({ jsonTransport: true }), createTransport(\"smtp://localhost:2525\"), url ? createTransport(url) : null];"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-003",
+    "blocks": true,
+    "name": "legacy ses",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "class SendRawEmailCommand {}",
+        "const client = { send() {} };",
+        "export const mailer = () => nodemailer.createTransport({ SES: { ses: client, aws: { SendRawEmailCommand } } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-003",
+    "blocks": false,
+    "name": "sesClient",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "class SendEmailCommand {}",
+        "const sesClient = { send() {} };",
+        "export const mailer = () => nodemailer.createTransport({ SES: { sesClient, SendEmailCommand } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-003",
+    "blocks": false,
+    "name": "json transport wins",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "class SendRawEmailCommand {}",
+        "const client = { send() {} };",
+        "export const mailer = () => nodemailer.createTransport({ jsonTransport: true, SES: { ses: client, aws: { SendRawEmailCommand } } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-004",
+    "blocks": true,
+    "name": "empty ses",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "export const mailer = () => nodemailer.createTransport({ SES: {} } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NODEMAILER-004",
+    "blocks": false,
+    "name": "stream transport wins",
+    "files": {
+      "src/a.tsx": [
+        "import nodemailer from 'nodemailer';",
+        "export const mailer = () => nodemailer.createTransport({ streamTransport: true, SES: {} } as any);"
+      ]
+    }
+  }
+]

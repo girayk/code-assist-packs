@@ -47,8 +47,15 @@
           "id": "NEST-QUEUE-005",
           "advisory": true,
           "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L141-L164",
-          "requirement": "BullModule.registerQueue and its async and flow-producer siblings take options objects, one per queue: the provider builder reads option.name, option.configKey and option.processors from each entry. A string or array argument makes those reads undefined, so the queue options provider is registered under a token that no @InjectQueue('name') can resolve.",
+          "requirement": "A string or an array has no name property, so the queue is registered as \"default\" and @InjectQueue('audio') cannot be resolved. null throws at once.",
           "fix": "Pass an options object per queue: BullModule.registerQueue({ name: 'audio' }), and list several queues as separate arguments."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
         }
       }
     },
@@ -63,22 +70,20 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "anyOf",
-          "tests": [
-            {
-              "kind": "nonEmptyString"
-            },
-            {
-              "kind": "plainObject"
-            }
-          ]
+          "kind": "nonNullish"
         },
         "rule": {
           "id": "NEST-QUEUE-006",
-          "advisory": true,
           "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L114-L141",
-          "requirement": "BullModule.forRoot and forRootAsync require a configuration object or a named-configuration key as their first argument; forRoot destructures sharedBullConfig and forRootAsync reads .imports on it without a null check, so a call with no arguments throws a TypeError while the module file is being evaluated.",
+          "requirement": "BullModule.forRoot() and forRootAsync() read their first argument at once, so a call without it throws a TypeError while the module file is loaded.",
           "fix": "Pass the shared configuration object: BullModule.forRoot({ connection: { ... } }), or a key plus its object: BullModule.forRoot('alternative-config', { connection: { ... } })."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
         }
       }
     }
@@ -112,8 +117,9 @@
         },
         "rule": {
           "id": "NEST-QUEUE-001",
-          "source": "https://docs.nestjs.com/techniques/queues",
-          "requirement": "Processor providers must extend WorkerHost.",
+          "advisory": true,
+          "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L112-L113",
+          "requirement": "When BullModule.registerQueue() is imported and the application starts, a @Processor class that does not extend WorkerHost stops the startup with \"Processor class should inherit from the abstract WorkerHost class\".",
           "fix": "Extend WorkerHost in the registered class."
         }
       },
@@ -129,8 +135,9 @@
         },
         "rule": {
           "id": "NEST-QUEUE-002",
-          "source": "https://docs.nestjs.com/techniques/queues",
-          "requirement": "QueueEventsListener providers must extend QueueEventsHost.",
+          "advisory": true,
+          "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L308-L311",
+          "requirement": "When BullModule.registerQueue() is imported and the application starts, a @QueueEventsListener class that does not extend QueueEventsHost stops the startup with InvalidQueueEventsListenerClassError.",
           "fix": "Extend QueueEventsHost in the registered class."
         }
       }
@@ -226,7 +233,7 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "must",
       "when": "You add a queue, a producer or a consumer, and the injection token, the worker and the event listener must line up.",
-      "guidance": "The queue name is the single key that ties a registration to its producers and consumers, because every token is derived from it. `registerQueue({ name })` provides the queue as `BullQueue_<name>` and its options as `BullMQQueueOptions_<name>`; `@InjectQueue(name)` is literally `Inject(getQueueToken(name))`, evaluated when the class is decorated. `@Processor(name)` writes the same name into `PROCESSOR_METADATA`, and the explorer resolves the queue with `getQueueToken(queueName || 'default')`. A typo therefore compiles and then fails at runtime, and an omitted name silently attaches to the queue named `default` instead of failing. Keep one exported constant per queue and pass that constant to the registration, the producers, the processor and any `@QueueEventsListener`.",
+      "guidance": "The queue name is the single key that ties a registration to its producers and consumers, because every token is derived from it. `registerQueue({ name })` provides the queue as `BullQueue_<name>` and its options as `BullMQQueueOptions_<name>`; `@InjectQueue(name)` is literally `Inject(getQueueToken(name))`, evaluated when the class is decorated. `@Processor(name)` writes the same name into `PROCESSOR_METADATA`, and the explorer resolves the queue with `getQueueToken(queueName || 'default')`. A typo therefore compiles. A wrong name in `@InjectQueue` stops startup with a DI error, but a wrong name in `@Processor` or `@QueueEventsListener` raises nothing while a shared `forRoot()` configuration exists: the worker listens to a queue that nobody fills. An omitted name attaches to the queue named `default` in the same silent way. Keep one exported constant per queue and pass that constant to the registration, the producers, the processor and any `@QueueEventsListener`.",
       "avoid": "@InjectQueue('audio') beside registerQueue({ name: 'audio-queue' }), or @Processor() with no name while the queue was registered under its own name.",
       "prefer": "export const AUDIO_QUEUE = 'audio'; shared by registerQueue({ name: AUDIO_QUEUE }), @InjectQueue(AUDIO_QUEUE), @Processor(AUDIO_QUEUE) and @QueueEventsListener(AUDIO_QUEUE).",
       "checklist": [
@@ -258,7 +265,7 @@
       "checklist": [
         "Every module that injects a queue either calls `registerQueue` or imports a module that exports it.",
         "`forRoot()` is not relied on to provide a queue.",
-        "A module that re-exports a registration exports the same dynamic module reference it imported.",
+        "A module that shares a registration lists it, or `BullModule`, in `exports`.",
         "Startup tests resolve the queue token in each module that injects it."
       ],
       "example": "// audio/audio.module.ts\nconst audioQueue = BullModule.registerQueue({ name: 'audio' });\n\n@Module({\n  imports: [audioQueue],\n  providers: [AudioService],\n  exports: [audioQueue],\n})\nexport class AudioModule {}\n\n// reports/reports.module.ts\n@Module({\n  imports: [AudioModule], // sees BullQueue_audio through the re-export\n  providers: [ReportsService],\n})\nexport class ReportsModule {}",
@@ -275,9 +282,9 @@
       "topic": "core",
       "title": "Pair every configKey with a matching named forRoot registration",
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
-      "severity": "should",
+      "severity": "must",
       "when": "A queue points at a second Redis instance with configKey, and the shared configuration under that key was never registered.",
-      "guidance": "Queue and flow-producer registrations build a conditional dependency holder for the shared-configuration token derived from `configKey`: `BULLMQ_CONFIG(<key>)`, or `BULLMQ_CONFIG(default)` when no key is given. When a registration names a non-default key and no provider exists for it, the holder throws `MissingBullSharedConfigurationError` with the message `Configuration \"<key>\" referenced from the \"Queue(<name>)\" options does not exist.`, while the option factory runs. Register each extra configuration once with `forRoot('alternative-config', { connection })` or `forRootAsync('alternative-config', {...})`, and reference the same key from `registerQueue({ name, configKey })`, `registerQueueAsync`, or the flow-producer equivalents. The per-queue option object is then merged over the shared one, so a queue can still override a single field.",
+      "guidance": "Queue and flow-producer registrations build a conditional dependency holder for the shared-configuration token derived from `configKey`: `BULLMQ_CONFIG(<key>)`, or `BULLMQ_CONFIG(default)` when no key is given. When a registration names a non-default key and no provider exists for it, the holder throws `MissingBullSharedConfigurationError` with the message `Configuration \"BULLMQ_CONFIG(<key>)\" referenced from the \"Queue(<name>)\" options does not exist.`, while the option factory runs. Register each extra configuration once with `forRoot('alternative-config', { connection })` or `forRootAsync('alternative-config', {...})`, and reference the same key from `registerQueue({ name, configKey })`, `registerQueueAsync`, or the flow-producer equivalents. The per-queue option object is then spread over the shared one, so a queue can override a single top-level option; a `connection` on the queue replaces the whole shared `connection`.",
       "avoid": "registerQueue({ name: 'video', configKey: 'alternative-config' }) in an application that only ever called the one-argument forRoot({...}).",
       "prefer": "BullModule.forRoot('alternative-config', { connection }) next to registerQueue({ name: 'video', configKey: 'alternative-config' }).",
       "checklist": [
@@ -327,7 +334,7 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "You write a unit or module test for a service that injects a queue, or for a processor that injects other services.",
-      "guidance": "The queue provider is an ordinary factory provider whose token is `getQueueToken(name)` — `BullQueue_<name>`, or `BullQueue_default`. That makes it replaceable: build the module with `Test.createTestingModule({ imports: [BullModule.registerQueue({ name: 'audio' }), AudioModule] })` and call `overrideProvider(getQueueToken('audio')).useValue({ add: vi.fn() })`, so the producer's assertions run without Redis. Workers are only created during `BullRegistrar.onModuleInit`, so a module that is compiled and never initialized starts nothing; add `BullModule.forRoot({ extraOptions: { manualRegistration: true } })` when a test calls `init()` and must still not start a worker. For a processor, prefer calling the class directly with a fake `Job` or overriding its dependencies over connecting to Redis.",
+      "guidance": "The queue provider is an ordinary factory provider whose token is `getQueueToken(name)` — `BullQueue_<name>`, or `BullQueue_default`. That makes it replaceable: build the module with `Test.createTestingModule({ imports: [BullModule.registerQueue({ name: 'audio' }), AudioModule] })` and call `overrideProvider(getQueueToken('audio')).useValue({ add: vi.fn() })`, so the producer's assertions run without Redis. Workers are only created during `BullRegistrar.onModuleInit`, so a module that is compiled and never initialized starts no worker (a queue that is not overridden still connects during `compile()`); add `BullModule.forRoot({ connection, extraOptions: { manualRegistration: true } })` when a test calls `init()` and must still not start a worker. For a processor, prefer calling the class directly with a fake `Job` or overriding its dependencies over connecting to Redis.",
       "avoid": "A unit test that needs a running Redis because it imports the real forRoot() connection and lets init() create the workers.",
       "prefer": "overrideProvider(getQueueToken('audio')).useValue({ add: addMock }) plus manualRegistration for modules that call init().",
       "checklist": [
@@ -336,7 +343,7 @@
         "Tests that call `init()` set `extraOptions.manualRegistration` or register no processor.",
         "No unit test requires a live Redis."
       ],
-      "example": "const addMock = vi.fn().mockResolvedValue({ id: '1' });\n\nconst moduleRef = await Test.createTestingModule({\n  imports: [\n    BullModule.forRoot({ extraOptions: { manualRegistration: true } }),\n    BullModule.registerQueue({ name: 'audio' }),\n    AudioModule,\n  ],\n})\n  .overrideProvider(getQueueToken('audio'))\n  .useValue({ add: addMock })\n  .compile();\n\nawait moduleRef.get(AudioService).enqueue('file-1');\nexpect(addMock).toHaveBeenCalledWith('transcode', { fileId: 'file-1' });",
+      "example": "const addMock = vi.fn().mockResolvedValue({ id: '1' });\n\nconst moduleRef = await Test.createTestingModule({\n  imports: [\n    BullModule.forRoot({\n      connection: { host: 'localhost', port: 6379 }, // required by the type, never opened\n      extraOptions: { manualRegistration: true },\n    }),\n    BullModule.registerQueue({ name: 'audio' }),\n    AudioModule,\n  ],\n})\n  .overrideProvider(getQueueToken('audio'))\n  .useValue({ add: addMock })\n  .compile();\n\nawait moduleRef.get(AudioService).enqueue('file-1');\nexpect(addMock).toHaveBeenCalledWith('transcode', { fileId: 'file-1' });",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#testing",
       "sources": [
@@ -375,9 +382,9 @@
       "topic": "queues-and-producers",
       "title": "Give every job an explicit retry policy with attempts and backoff",
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
-      "severity": "must",
+      "severity": "should",
       "when": "A job can fail transiently, or you assume the framework retries a failed job for you.",
-      "guidance": "Nothing retries by default: `attempts` defaults to 1, so the first throw moves the job straight to the failed set. Set `attempts` and a `backoff` strategy per job in the third argument of `add()`, or in the shared configuration's `defaultJobOptions` so every queue created from that configuration inherits them (the shared object is spread into each queue's options before the queue is constructed). `backoff` is either a number of milliseconds or a `{ type, delay }` object; exponential backoff keeps a struggling downstream from being hit by every worker at once. Retries are per job, so a job with a user-visible deadline should carry its own smaller `attempts` rather than inheriting a long one.",
+      "guidance": "Nothing retries by default: `attempts` defaults to 1, so the first throw moves the job straight to the failed set. Set `attempts` and a `backoff` strategy per job in the third argument of `add()`, or in the shared configuration's `defaultJobOptions` so every queue created from that configuration inherits them (the shared object is spread into each queue's options before the queue is constructed). `backoff` is either a number of milliseconds or a `{ type, delay }` object; exponential backoff keeps a struggling downstream from being hit by every worker at once. A retry runs `process()` again from the start, so a side effect such as a charge needs an idempotency key. Retries are per job, so a job with a user-visible deadline should carry its own smaller `attempts` rather than inheriting a long one.",
       "avoid": "queue.add('charge', data) with no options and no defaultJobOptions in forRoot, expecting three retries.",
       "prefer": "queue.add('charge', data, { attempts: 5, backoff: { type: 'exponential', delay: 1000 } }) plus the same pair in defaultJobOptions.",
       "checklist": [
@@ -386,7 +393,7 @@
         "Jobs with a deadline override `attempts` explicitly.",
         "Flow jobs set their own retry options, because queue defaults do not apply to them."
       ],
-      "example": "BullModule.forRoot({\n  connection,\n  defaultJobOptions: {\n    attempts: 5,\n    backoff: { type: 'exponential', delay: 1000 },\n  },\n});\n\n// a job that must not wait an hour for its last attempt\nawait this.queue.add('charge', payload, {\n  attempts: 3,\n  backoff: { type: 'fixed', delay: 5000 },\n});",
+      "example": "BullModule.forRoot({\n  connection,\n  defaultJobOptions: {\n    attempts: 5,\n    backoff: { type: 'exponential', delay: 1000 },\n  },\n});\n\n// a job with its own policy; the charge itself must be idempotent\nawait this.queue.add('charge', payload, {\n  attempts: 3,\n  backoff: { type: 'fixed', delay: 5000 },\n});",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#queues",
       "sources": [
@@ -399,23 +406,25 @@
       "topic": "queues-and-producers",
       "title": "Make job creation idempotent with an explicit jobId",
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
-      "severity": "must",
+      "severity": "should",
       "when": "The same logical unit of work can be enqueued twice: a retried HTTP call, a redelivered webhook, a double submit.",
-      "guidance": "`jobId` overrides BullMQ's generated job id, and a job whose id already exists is not added again — that is the whole deduplication mechanism. Derive the id from the identity of the work (`email:${userId}:welcome`) rather than from a timestamp or a random value, so a duplicate request collapses into one job. Because you own the id, you also own its collisions: two different units of work sharing an id means the second is silently dropped, so include every discriminator (tenant, template, entity id) in the string. A completed job still holding its id blocks a new job with that id until it is removed, so pair custom ids with a `removeOnComplete` policy when the same work may legitimately run again later.",
+      "guidance": "`jobId` overrides BullMQ's generated job id, and a job whose id already exists is not added again. Derive the id from the identity of the work (`email-${userId}-welcome`) rather than from a timestamp or a random value, so a duplicate request collapses into one job. BullMQ throws `Custom Id cannot be integers` for a plain integer and `Custom Id cannot contain :` for an id with a colon (only exactly three parts are tolerated), so join the parts with `-` or `_`. Because you own the id, you also own its collisions: two different units of work sharing an id means the second is silently dropped, so include every discriminator (tenant, template, entity id) in the string. The id is reserved only while the job exists: `removeOnComplete: true` frees it at once and a later duplicate runs again, while a completed or failed job that is kept blocks a new job with that id. Choose `removeOnComplete` and `removeOnFail` ages that cover the time in which duplicates can arrive. BullMQ 6 also has a `deduplication: { id, ttl }` option that does not depend on how long the job is kept.",
       "avoid": "One send-email job per request with a generated id, then treating the second email as a bug.",
-      "prefer": "queue.add(JOB.SEND_EMAIL, { userId }, { jobId: `email:${userId}:welcome`, removeOnComplete: true }).",
+      "prefer": "queue.add(JOB.SEND_EMAIL, { userId }, { jobId: `email-${userId}-welcome`, removeOnComplete: { age: 24 * 3600 } }).",
       "checklist": [
         "Job ids are derived deterministically from domain identity.",
         "Every component that distinguishes two jobs is part of the id.",
-        "Custom ids are paired with a `removeOnComplete` policy when the work can repeat.",
+        "Ids contain no colon and are not plain integers.",
+        "`removeOnComplete` and `removeOnFail` keep a job as long as a duplicate can arrive.",
         "A test adds the same job twice and asserts a single execution."
       ],
-      "example": "await this.queue.add(\n  'send-email',\n  { userId, template: 'welcome' },\n  {\n    jobId: `email:${userId}:welcome`,\n    removeOnComplete: true,\n  },\n);\n// a second identical add is ignored while that job still exists",
+      "example": "await this.queue.add(\n  'send-email',\n  { userId, template: 'welcome' },\n  {\n    jobId: `email-${userId}-welcome`, // no ':' and not a plain integer\n    removeOnComplete: { age: 24 * 3600 }, // seconds; the id stays reserved\n    removeOnFail: { age: 24 * 3600 },\n  },\n);\n// a second identical add is ignored while that job still exists",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#queues",
       "sources": [
         "https://docs.nestjs.com/techniques/queues",
-        "https://docs.nestjs.com/llms-full.txt#emails-and-background-jobs"
+        "https://docs.nestjs.com/llms-full.txt#emails-and-background-jobs",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1362-L1375"
       ]
     },
     {
@@ -425,30 +434,31 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "A queue runs continuously for weeks, or you want to inspect failures without keeping every success forever.",
-      "guidance": "By default a finished job stays in the completed set and a job that used up its attempts stays in the failed set, so both grow with traffic and live in Redis memory. `removeOnComplete` and `removeOnFail` each accept `true` (drop it immediately), a number (keep the newest N) or a `KeepJobs` object with `age` and/or `count`; set them per `add()` or once in `defaultJobOptions`. Keeping a bounded window of failures is what makes them inspectable; keeping every success usually buys nothing. `stackTraceLimit` bounds how much stack a failed job records. If you rely on job ids for idempotency, remember that a retained job keeps its id reserved.",
+      "guidance": "By default a finished job stays in the completed set and a job that used up its attempts stays in the failed set, so both grow with traffic and live in Redis memory. `removeOnComplete` and `removeOnFail` each accept `true` (drop it immediately), a number (keep the newest N) or a `KeepJobs` object with `age` and/or `count`; set them per `add()` or once in `defaultJobOptions`. Keeping a bounded window of failures is what makes them inspectable; keeping every success usually buys nothing. `stackTraceLimit` keeps only the last N stack traces of a job, one per failed attempt. If you rely on job ids for idempotency, remember that a retained job keeps its id reserved.",
       "avoid": "removeOnComplete: false and removeOnFail: false on a high-throughput queue with no retention window.",
-      "prefer": "defaultJobOptions: { removeOnComplete: { count: 1000 }, removeOnFail: { count: 5000 }, stackTraceLimit: 20 }.",
+      "prefer": "defaultJobOptions: { removeOnComplete: { count: 1000 }, removeOnFail: { count: 5000 }, stackTraceLimit: 3 }.",
       "checklist": [
         "Every queue has a retention policy for completed and for failed jobs.",
         "The retained failure window is long enough for the alerting you have.",
         "Job ids used for deduplication are removable once the work completes.",
         "Redis memory growth is monitored against the chosen counts."
       ],
-      "example": "BullModule.forRoot({\n  connection,\n  defaultJobOptions: {\n    removeOnComplete: { count: 1000, age: 24 * 3600 },\n    removeOnFail: { count: 5000 },\n    stackTraceLimit: 20,\n  },\n});",
+      "example": "BullModule.forRoot({\n  connection,\n  defaultJobOptions: {\n    removeOnComplete: { count: 1000, age: 24 * 3600 },\n    removeOnFail: { count: 5000 },\n    stackTraceLimit: 3,\n  },\n});",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#queues",
       "sources": [
-        "https://docs.nestjs.com/techniques/queues"
+        "https://docs.nestjs.com/techniques/queues",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/job.ts#L1420-L1431"
       ]
     },
     {
       "id": "NEST-BULLMQ-BP-011",
       "topic": "queues-and-producers",
       "title": "Use upsertJobScheduler instead of the removed repeat option",
-      "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
+      "appliesTo": "@nestjs/bullmq 12 with bullmq 6",
       "severity": "avoid",
       "when": "You need a cron-like or repeated job, or you are porting queue.add(..., { repeat: { ... } }) from Bull.",
-      "guidance": "The job options documented for `Queue.add()` no longer include `repeat`: BullMQ stopped accepting it, and the NestJS documentation now points at `Queue#upsertJobScheduler()` for anything that has to run repeatedly. Because a `repeat` option passed to `add()` does nothing, a ported cron job is enqueued once and never fires again — a silent failure with no error to catch. Create the schedule on the queue itself (the injected `Queue` is a real BullMQ instance) with a stable scheduler id, so that restarting every instance updates one schedule instead of creating duplicates; `upsertJobScheduler` is idempotent, which makes calling it from `onModuleInit` safe.",
+      "guidance": "The job options documented for `Queue.add()` no longer include `repeat`: BullMQ 6 stopped accepting it (BullMQ 5 still does), and the NestJS documentation now points at `Queue#upsertJobScheduler()` for anything that has to run repeatedly. Because a `repeat` option passed to `add()` does nothing, a ported cron job is enqueued once and never fires again — a silent failure with no error to catch. Create the schedule on the queue itself (the injected `Queue` is a real BullMQ instance) with a stable scheduler id, so that restarting every instance updates one schedule instead of creating duplicates; `upsertJobScheduler` is idempotent, which makes calling it from `onModuleInit` safe.",
       "avoid": "queue.add('digest', data, { repeat: { pattern: '0 8 * * *' } }) — the option is not accepted any more, so nothing repeats.",
       "prefer": "await queue.upsertJobScheduler('nightly-digest', { pattern: '0 8 * * *' }, { name: 'digest', data: {} }) in onModuleInit.",
       "checklist": [
@@ -462,7 +472,8 @@
       "source": "https://docs.nestjs.com/llms-full.txt#queues",
       "sources": [
         "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L201-L212",
-        "https://docs.nestjs.com/techniques/queues"
+        "https://docs.nestjs.com/techniques/queues",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/types/job-options.ts#L55-L67"
       ]
     },
     {
@@ -574,16 +585,17 @@
       "checklist": [
         "The processor's `concurrency` matches what the downstream tolerates.",
         "Rate-limited work uses `limiter` (max per duration), not only concurrency.",
-        "`lockDuration` is longer than a normal job, or the job reports progress.",
+        "`lockDuration` is raised only for code that blocks the event loop; for other jobs the worker renews the lock itself.",
         "Worker options never repeat `connection` from the queue configuration."
       ],
-      "example": "@Processor('email', {\n  concurrency: 5,\n  limiter: { max: 100, duration: 1000 },\n  lockDuration: 60_000,\n})\nexport class EmailProcessor extends WorkerHost {\n  async process(job: Job): Promise<void> {\n    await this.mailer.send(job.data);\n  }\n}",
+      "example": "@Processor('email', {\n  concurrency: 5,\n  limiter: { max: 100, duration: 1000 },\n})\nexport class EmailProcessor extends WorkerHost {\n  async process(job: Job): Promise<void> {\n    await this.mailer.send(job.data);\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L212-L227",
       "sources": [
         "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/decorators/processor.decorator.ts#L39-L79",
         "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/interfaces/worker-options.interface.ts#L8-L22",
-        "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L37-L56"
+        "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L37-L56",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/lock-manager.ts#L97-L127"
       ]
     },
     {
@@ -602,7 +614,7 @@
         "The queue event listener extends `QueueEventsHost`.",
         "Both classes appear in a `providers` array."
       ],
-      "example": "@Processor('audio')\nexport class AudioProcessor extends WorkerHost {\n  async process(job: Job): Promise<void> {}\n\n  @OnWorkerEvent('failed')\n  onFailed(job: Job, err: Error) {\n    this.logger.error(`job ${job.id} failed: ${err.message}`);\n  }\n}\n\n@QueueEventsListener('audio')\nexport class AudioEvents extends QueueEventsHost {\n  @OnQueueEvent('completed')\n  onCompleted(payload: { jobId: string }) {\n    this.logger.log(`job ${payload.jobId} completed`);\n  }\n}",
+      "example": "@Processor('audio')\nexport class AudioProcessor extends WorkerHost {\n  private readonly logger = new Logger(AudioProcessor.name);\n\n  async process(job: Job): Promise<void> {}\n\n  @OnWorkerEvent('failed')\n  onFailed(job: Job | undefined, err: Error) {\n    this.logger.error(`job ${job?.id} failed: ${err.message}`);\n  }\n}\n\n@QueueEventsListener('audio')\nexport class AudioEvents extends QueueEventsHost {\n  private readonly logger = new Logger(AudioEvents.name);\n\n  @OnQueueEvent('completed')\n  onCompleted(payload: { jobId: string }) {\n    this.logger.log(`job ${payload.jobId} completed`);\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L233-L263",
       "sources": [
@@ -646,14 +658,15 @@
       "when": "A job fans out into dependent child jobs, or a parent must run only after its children succeed.",
       "guidance": "BullMQ models that as a flow: jobs are nodes of a tree whose depth is arbitrary. Register the producer with `BullModule.registerFlowProducer({ name })` (or `registerFlowProducerAsync`) and inject it with `@InjectFlowProducer(name)`; the tokens are `BullFlowProducer_<name>` and `BullMQFlowProducerOptions_<name>`, with a `_default` variant when no name is given. The injected object is a real BullMQ `FlowProducer`, so you add the tree with `flow.add({ name, queueName, data, opts, children: [...] })`, and BullMQ runs the child jobs before the parent. Two Nest-specific details: the shared `defaultJobOptions` do not apply to jobs added through a `FlowProducer`, so give every node its own `attempts` and `backoff`; and each node names its queue, so that queue must be registered with a worker somewhere or the job sits unprocessed.",
       "avoid": "A flow whose nodes rely on queue-wide defaultJobOptions, or whose child queueName no worker registers.",
-      "prefer": "flow.add({ name: 'render', queueName: 'video', data, opts: { attempts: 3, backoff: ... }, children: [{ name: 'fetch', queueName: 'download', data }] }).",
+      "prefer": "flow.add({ name: 'render', queueName: 'video', data, opts, children: [{ name: 'fetch', queueName: 'download', data, opts }] }) with attempts and backoff in every opts.",
       "checklist": [
         "The flow producer is registered and injected with matching names.",
         "Every node carries its own `attempts` and `backoff`.",
+        "A child that can fail for good sets `failParentOnFailure` or `ignoreDependencyOnFailure`; otherwise its parent waits forever.",
         "Every `queueName` in the tree is registered with a worker.",
         "The producer's module can see its registration."
       ],
-      "example": "@Injectable()\nexport class VideoService {\n  constructor(\n    @InjectFlowProducer('video') private readonly flow: FlowProducer,\n  ) {}\n\n  async render(sourceId: string) {\n    await this.flow.add({\n      name: 'render',\n      queueName: 'video',\n      data: { sourceId },\n      opts: { attempts: 3, backoff: { type: 'exponential', delay: 1000 } },\n      children: [\n        { name: 'fetch', queueName: 'download', data: { sourceId } },\n      ],\n    });\n  }\n}",
+      "example": "@Injectable()\nexport class VideoService {\n  constructor(\n    @InjectFlowProducer('video') private readonly flow: FlowProducer,\n  ) {}\n\n  async render(sourceId: string) {\n    const opts = { attempts: 3, backoff: { type: 'exponential', delay: 1000 } };\n    await this.flow.add({\n      name: 'render',\n      queueName: 'video',\n      data: { sourceId },\n      opts,\n      children: [\n        {\n          name: 'fetch',\n          queueName: 'download',\n          data: { sourceId },\n          opts: { ...opts, failParentOnFailure: true },\n        },\n      ],\n    });\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.module.ts#L309-L326",
       "sources": [
@@ -668,9 +681,9 @@
       "topic": "flows-and-reliability",
       "title": "Enable shutdown hooks so in-flight jobs finish before the queues close",
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
-      "severity": "must",
+      "severity": "should",
       "when": "The application runs workers in production and receives SIGTERM during a deploy or an autoscale-down.",
-      "guidance": "The teardown order in this release is deliberate. Workers are created during `BullRegistrar.onModuleInit`; `BullExplorer.onModuleDestroy` then closes every worker it created in Nest's first shutdown phase, which lets a running job finish; and each queue provider carries an `onApplicationShutdown` hook that closes its workers again, then the queue itself. A job still active while the application closes can therefore keep adding to another queue, and the upstream e2e test asserts exactly that. Nest only invokes these hooks on a signal when `app.enableShutdownHooks()` has been called — without it, SIGTERM kills the process with jobs mid-flight. Keep the orchestrator's grace period longer than the longest job, and call `app.close()` explicitly in scripts and standalone contexts.",
+      "guidance": "The teardown order in this release is deliberate. Workers are created during `BullRegistrar.onModuleInit`; `BullExplorer.onModuleDestroy` then closes every worker it created in Nest's first shutdown phase, which lets a running job finish; and each queue provider carries an `onApplicationShutdown` hook that closes the workers of its inline `processors`, then the queue itself. A job still active while the application closes can therefore keep adding to another queue, and the upstream e2e test asserts exactly that. Nest only invokes these hooks on a signal when `app.enableShutdownHooks()` has been called — without it, SIGTERM kills the process with jobs mid-flight, and another worker runs such a job again from the start once its lock expires. Keep the orchestrator's grace period longer than the longest job, and call `app.close()` explicitly in scripts and standalone contexts.",
       "avoid": "process.exit() or a custom SIGTERM handler that skips close(), and applications that never called enableShutdownHooks().",
       "prefer": "app.enableShutdownHooks() in bootstrap for HTTP apps, and await app.close() in scripts, tests and standalone contexts.",
       "checklist": [
@@ -691,20 +704,19 @@
     {
       "id": "NEST-BULLMQ-BP-021",
       "topic": "flows-and-reliability",
-      "title": "Choose forceDisconnectOnShutdown deliberately for queues and flow producers",
+      "title": "Do not rely on forceDisconnectOnShutdown to end a hung shutdown",
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "Shutdown must not wait on a stalled Redis connection, or a process hangs on close and you need to know why.",
-      "guidance": "The two registration families have different defaults. A queue from `registerQueue()`/`registerQueueAsync()` closes its workers, then the queue, and only force-disconnects the Redis connection when `forceDisconnectOnShutdown` is `true` — otherwise `false`, i.e. a graceful close. A flow producer from `registerFlowProducer()`/`registerFlowProducerAsync()` closes itself and then checks `forceDisconnectOnShutdown ?? true`, so it disconnects unless you opt out. The status probe reads the BullMQ 6 `getBackend()` client and falls back to the older `connection` property, so one code path covers both major versions, and it only disconnects when the status is not already `closed`. Set the flag explicitly wherever shutdown latency is part of the SLO, and remember that a forced disconnect can cut work a graceful close would have flushed.",
-      "avoid": "Assuming both APIs behave the same: the queue stays graceful by default while the flow producer force-disconnects.",
-      "prefer": "forceDisconnectOnShutdown: true only on the queues whose hung connections must not block a rollout.",
+      "guidance": "The two registration families have different defaults. A queue from `registerQueue()`/`registerQueueAsync()` disconnects after closing only when `forceDisconnectOnShutdown` is `true`; a flow producer from `registerFlowProducer()`/`registerFlowProducerAsync()` checks `forceDisconnectOnShutdown ?? true`. In both cases the shutdown hook awaits `close()` first and disconnects afterwards. The flag therefore does not help when Redis keeps the connection open but stops answering: `close()` waits for a reply, the disconnect is never reached, and `app.close()` hangs with either value. When Redis answers or is down, `close()` returns quickly without the flag. Limit the shutdown time outside BullMQ: the orchestrator's kill after the grace period for services, and a timer around `app.close()` in scripts and tests.",
+      "avoid": "forceDisconnectOnShutdown: true as the protection against a Redis connection that hangs at shutdown.",
+      "prefer": "The defaults, plus a grace period or a timer around app.close() that ends the process.",
       "checklist": [
-        "Every queue that must close fast sets `forceDisconnectOnShutdown` explicitly.",
-        "Flow producers that must drain set `forceDisconnectOnShutdown: false`.",
+        "The orchestrator grace period or a timer limits the shutdown time, not this flag.",
         "Shutdown time is measured in a test or a staging rollout.",
-        "A forced disconnect is acceptable for the jobs on that queue."
+        "`forceDisconnectOnShutdown` is set only for an effect that a test shows."
       ],
-      "example": "BullModule.registerQueue(\n  { name: 'audio' }, // graceful close by default\n  { name: 'fast-ack', forceDisconnectOnShutdown: true },\n),\nBullModule.registerFlowProducer({ name: 'video' }); // force-disconnects by default",
+      "example": "// scripts and tests: do not wait forever for a Redis that stopped answering\nconst timer = setTimeout(() => process.exit(1), 10_000);\nawait app.close();\nclearTimeout(timer);",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.providers.ts#L103-L137",
       "sources": [
@@ -720,7 +732,7 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "A processor's dependencies must be per-job (tenant, trace, per-job context), or the constructor needs the job itself.",
-      "guidance": "`@Processor({ name, scope: Scope.REQUEST })` writes the options into Nest's `SCOPE_OPTIONS_METADATA`, so one processor instance is created per job. The explorer detects a non-static dependency tree, registers the job as the request so Nest can key the context by it, resolves a per-context instance through `Injector.loadPerContext`, assigns its worker and calls `process` bound to that instance. Inject the job with `@Inject(JOB_REF) jobRef: Job`: `JOB_REF` is re-exported from `@nestjs/bullmq` and is an alias of `@nestjs/core`'s `REQUEST` token. Because the instance is per job, event listeners declared on a scoped processor are ignored with a warning and lifecycle hooks run per job, so keep such a class thin and put listeners on a separate static class.",
+      "guidance": "`@Processor({ name, scope: Scope.REQUEST })` writes the options into Nest's `SCOPE_OPTIONS_METADATA`, so one processor instance is created per job. The explorer detects a non-static dependency tree, registers the job as the request so Nest can key the context by it, resolves a per-context instance through `Injector.loadPerContext`, assigns its worker and calls `process` bound to that instance. Inject the job with `@Inject(JOB_REF) jobRef: Job`: `JOB_REF` is re-exported from `@nestjs/bullmq` and is an alias of `@nestjs/core`'s `REQUEST` token. Because the instance is per job, event listeners declared on a scoped processor are ignored with a warning and its lifecycle hooks such as `onModuleInit` are never called, so keep such a class thin and put listeners on a separate static class.",
       "avoid": "Scope.REQUEST on a processor that also relies on @OnWorkerEvent handlers, or injecting REQUEST expecting an HTTP request object.",
       "prefer": "@Processor({ name: 'audio', scope: Scope.REQUEST }) with @Inject(JOB_REF) job: Job in the constructor.",
       "checklist": [
@@ -746,14 +758,15 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "Workers must not start until another step has finished: migrations, a warm-up, a feature flag, or a test that calls init().",
-      "guidance": "`extraOptions: { manualRegistration: true }` on `forRoot()` or `forRootAsync()` stores a flag under the `BULLMQ_EXTRA_OPTIONS` token, and `BullRegistrar.onModuleInit` returns without registering anything when it is set. Until you call `bullRegistrar.register()`, no worker, no `QueueEvents` and no queue-event listener exists, and the `worker`/`queueEvents` getters throw. The documentation suggests calling `register()` from a provider's `onModuleInit` or `onApplicationBootstrap` once your precondition holds. Queue providers are still created by their factories, so producers can enqueue while no consumer is running — which is what makes this a boot-ordering tool rather than a way to switch queues off.",
+      "guidance": "`extraOptions: { manualRegistration: true }` on `forRoot()` or `forRootAsync()` stores a flag under the `BULLMQ_EXTRA_OPTIONS` token, and `BullRegistrar.onModuleInit` returns without registering anything when it is set. In `forRootAsync()` it stands beside `useFactory`; returned from the factory it has no effect. With several `forRoot()` calls for named configurations the last imported one decides, so set it there. Until you call `bullRegistrar.register()`, no worker, no `QueueEvents` and no queue-event listener exists, and the `worker`/`queueEvents` getters throw. The documentation suggests calling `register()` from a provider's `onModuleInit` or `onApplicationBootstrap` once your precondition holds. Queue providers are still created by their factories, so producers can enqueue while no consumer is running — which is what makes this a boot-ordering tool rather than a way to switch queues off.",
       "avoid": "manualRegistration: true with no register() call anywhere — a queue that accepts jobs and never processes one.",
       "prefer": "manualRegistration in forRoot() plus an explicit bullRegistrar.register() after the precondition step has completed.",
       "checklist": [
         "Applications using `manualRegistration` call `register()` exactly once.",
         "The call happens after the precondition (migrations, warm-up) completes.",
         "Producers are safe to add jobs before registration.",
-        "A startup test asserts jobs are processed after registration."
+        "A startup test asserts jobs are processed after registration.",
+        "With named configurations, the last `forRoot()` call carries `extraOptions`."
       ],
       "example": "@Module({\n  imports: [\n    BullModule.forRoot({\n      connection,\n      extraOptions: { manualRegistration: true },\n    }),\n    BullModule.registerQueue({ name: 'audio' }),\n  ],\n})\nexport class AppModule implements OnApplicationBootstrap {\n  constructor(\n    private readonly bullRegistrar: BullRegistrar,\n    private readonly migrations: MigrationRunner,\n  ) {}\n\n  async onApplicationBootstrap() {\n    await this.migrations.run();\n    this.bullRegistrar.register(); // workers start here\n  }\n}",
       "exampleLang": "ts",
@@ -771,22 +784,23 @@
       "appliesTo": "@nestjs/bullmq 12 (bullmq 3-6)",
       "severity": "should",
       "when": "Jobs are business-critical (emails, payments, invoices) and a silent failure would be a customer-visible bug.",
-      "guidance": "A failed job raises no HTTP error and stops retrying once `attempts` is exhausted; it simply sits in the failed set while something downstream never happens. Watch it: expose `queue.getJobCounts('failed', 'delayed', 'waiting')` from a health endpoint, or count failures from `@OnQueueEvent('failed')` and `@OnWorkerEvent('failed')`, and keep a bounded `removeOnFail` window long enough to inspect. Because jobs live in Redis — a named queue processes jobs left over from a previous unfinished session when it starts — the Redis instance needs persistence and `maxmemory-policy noeviction`; an evicted key is a lost job. When a job's lock can expire before the work finishes, tune `lockDuration` (or report progress) so BullMQ does not treat it as stalled, and alert on the `stalled` worker event.",
+      "guidance": "A failed job raises no HTTP error and stops retrying once `attempts` is exhausted; it simply sits in the failed set while something downstream never happens. Watch it: expose `queue.getJobCounts('failed', 'delayed', 'waiting')` from a health endpoint, or count failures from `@OnQueueEvent('failed')` (once, after the last attempt) or `@OnWorkerEvent('failed')` (after every failed attempt), and keep a bounded `removeOnFail` window long enough to inspect. Because jobs live in Redis — a named queue processes jobs left over from a previous unfinished session when it starts — the Redis instance needs persistence and `maxmemory-policy noeviction`; an evicted key is a lost job. The worker renews a job's lock while the event loop is free, so a long asynchronous job does not stall; code that blocks the event loop longer than `lockDuration` (30 s by default) does, and the job runs again. Move such code to a separate processor file or raise `lockDuration`, and alert on the `stalled` worker event.",
       "avoid": "No monitoring of the failed set, and a Redis instance used as a volatile cache with an allkeys eviction policy.",
       "prefer": "Per-queue failed, delayed and waiting counts in the health check plus a bounded removeOnFail window, on a Redis with persistence and noeviction.",
       "checklist": [
         "Failed, delayed and waiting counts are exported per queue.",
         "An alert fires when the failed count grows.",
         "Redis has persistence enabled and `maxmemory-policy noeviction`.",
-        "`lockDuration` and progress reporting match the longest job."
+        "Code that blocks the event loop runs in a separate processor file or under a longer `lockDuration`."
       ],
-      "example": "@QueueEventsListener('email')\nexport class EmailEvents extends QueueEventsHost {\n  @OnQueueEvent('failed')\n  onFailed(payload: { jobId: string }) {\n    this.alerts.warn(`email job ${payload.jobId} failed`);\n  }\n}\n\n// health check\nconst counts = await this.queue.getJobCounts('failed', 'delayed', 'waiting');",
+      "example": "@QueueEventsListener('email')\nexport class EmailEvents extends QueueEventsHost {\n  private readonly logger = new Logger(EmailEvents.name);\n\n  @OnQueueEvent('failed')\n  onFailed(payload: { jobId: string }) {\n    this.logger.error(`email job ${payload.jobId} failed`);\n  }\n}\n\n// health check\nconst counts = await this.queue.getJobCounts('failed', 'delayed', 'waiting');",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/llms-full.txt#emails-and-background-jobs",
       "sources": [
         "https://docs.nestjs.com/llms-full.txt#queues",
         "https://github.com/nestjs/bull/blob/e1161aa41c204d583d8d4869a6234efc942464c8/packages/bullmq/lib/bull.explorer.ts#L249-L263",
-        "https://docs.nestjs.com/techniques/queues"
+        "https://docs.nestjs.com/techniques/queues",
+        "https://github.com/taskforcesh/bullmq/blob/ee008a781fbed509c7ae3392f196eff5acde1b1a/src/classes/lock-manager.ts#L97-L127"
       ]
     }
   ]

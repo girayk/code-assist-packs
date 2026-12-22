@@ -9,7 +9,7 @@ The [pack](../pack.json) pins [the npm release](https://registry.npmjs.org/elysi
 Elysia is an ergonomic, WinterTC-oriented HTTP framework built around a class instance whose
 method chain carries runtime behaviour and TypeScript types together. Release 1.4.33 is a
 security-hardening patch (its changelog lists GHSA advisories for generated handler/schema code,
-signed-cookie decoding, request path handling and streamed responses), so the pack pins that
+signed-cookie configuration, request path handling and streamed responses), so the pack pins that
 release and cites only files at that commit.
 
 ## What this pack verifies
@@ -19,21 +19,20 @@ registration or serialisation time in Elysia 1.4.33.
 
 | Rule | Status | What it checks |
 | --- | --- | --- |
-| ELYSIA-001 | Advisory (prohibit) | `Elysia` is an exported class; calling it without `new` throws a native `TypeError`. |
+| ELYSIA-001 | **Blocking** (prohibit) | `Elysia` is an exported class; calling it without `new` throws a native `TypeError`. |
 | ELYSIA-002 | Advisory | `sse({ retry })` must be a non-negative safe integer; a negative or fractional `retry` makes the payload throw `TypeError('SSE retry must be a non-negative safe integer')` when serialised. |
-| ELYSIA-003 | Advisory | `signCookie(value, secret)` throws `TypeError('Secret key must be provided')` when `secret` is `null` or `undefined`. |
-| ELYSIA-004 | Advisory | `new Elysia({ cookie: { sign: [...] } })` without a usable `cookie.secrets` throws `cookie secret must be defined` / `cookie secret can't be an empty string` at compile time. |
+| ELYSIA-003 | **Blocking** | `signCookie(value, secret)` throws `TypeError('Secret key must be provided')` when `secret` is `null` or `undefined`. |
+| ELYSIA-004 | Advisory | `new Elysia({ cookie: { sign: [...] } })` without a usable `cookie.secrets` throws `cookie secret must be defined` / `cookie secret can't be an empty string` when a route that uses cookies is compiled. An app without such a route works, and with `aot: false` the cookie is sent without a signature. |
 | ELYSIA-005 | **Blocking** (prohibit) | The removed `onResponse` lifecycle hook: Elysia 1.1 renamed it to `onAfterResponse` and the instance no longer defines `onResponse`, so `app.onResponse(...)` is a `TypeError`. Verified absent from `src/`. |
-| ELYSIA-006 | Advisory | `as('plugin')` was removed in 1.2; `as()` only handles `'scoped'` and silently treats every other value as `'global'`. |
-| ELYSIA-007 | Advisory | `replaceSchemaType(schema, { rootOnly: true, excludeRoot: true })` throws `Can't set both rootOnly and excludeRoot`. |
-| ELYSIA-008 | Advisory | `replaceSchemaType(schema, { rootOnly: true, onlyFirst: 'object' })` throws `Can't set both rootOnly and onlyFirst`. |
-| ELYSIA-009 | Advisory | `replaceSchemaType(schema, { rootOnly: true, untilObjectFound: true })` throws `Can't set both rootOnly and untilObjectFound`. |
+| ELYSIA-006 | Advisory | `as('plugin')` was removed in 1.2; `as()` only handles `'scoped'` (also the default without an argument) and silently treats every other value as `'global'`. |
+| ELYSIA-007 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, excludeRoot: true })` throws `Can't set both rootOnly and excludeRoot`. |
+| ELYSIA-008 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, onlyFirst: 'object' })` throws `Can't set both rootOnly and onlyFirst`. |
+| ELYSIA-009 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, untilObjectFound: true })` throws `Can't set both rootOnly and untilObjectFound`. |
 
-ELYSIA-005 is the only blocking rule: it is a prohibition on a symbol that the upstream source no
-longer defines, with no false-positive path. ELYSIA-001 and ELYSIA-006 are prohibitions whose
-current behaviour is a native `TypeError` or a silent promotion, so they stay advisory; the
-remaining rules are argument-contract checks whose throw sites are documented but not covered by a
-dedicated upstream rejection test.
+ELYSIA-001, 003, 005, 007, 008 and 009 are blocking: every input that they report fails with this
+release, reproduced in Node.js and Bun. ELYSIA-002, 004 and 006 stay advisory because some reported
+code runs: an `sse()` payload that is never written to a stream, an app without a route that uses
+cookies, and `as()` with an unknown value, which promotes without an error.
 
 ### No engine rule
 
@@ -43,7 +42,8 @@ The pack therefore declares **no Node.js engine compatibility rule**; inventing 
 the manifest. Runtime support is expressed by the selected adapter (Bun, Node via `@elysia/node`,
 Cloudflare Workers, Deno) rather than by an engine range. The peer ranges that do exist are
 `typescript >= 5.0.0`, `@sinclair/typebox >= 0.34.0 < 1`, `exact-mirror >= 0.2.9 < 1`,
-`openapi-types >= 12.0.0`, `file-type >= 20.0.0` and optional `@types/bun`.
+`openapi-types >= 12.0.0`, `file-type >= 20.0.0` and `@types/bun >= 1.2.0`; `typescript` and
+`@types/bun` are optional.
 
 ## Best practices
 

@@ -89,6 +89,11 @@
         "requirement": "A provider cannot directly require its own registration token. An explicit injection key takes precedence over a matching type annotation."
       },
       "parameterTypes": true,
+      "constructs": {
+        "from": "@nestjs/common",
+        "names": ["Injectable", "Controller", "Catch", "Module"],
+        "replacementOption": "instrument"
+      },
       "classDependencies": {
         "from": "@nestjs/common",
         "name": "Dependencies"

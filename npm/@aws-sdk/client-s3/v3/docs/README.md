@@ -7,6 +7,7 @@
 | Pinned version | `3.1194.0` |
 | Upstream repo | `aws/aws-sdk-js-v3` (repository directory `clients/client-s3`) |
 | Pinned commit | `4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae` (annotated tag `v3.1194.0`) |
+| Additional pinned release | [3.1189.0](../releases/3.1189.0.json), all four blocking rules were run with it |
 | Published engines | `node >=20.0.0` |
 | Rules | 8 deterministic rules (4 blocking, 4 advisory) |
 | Best practices | 41 entries across 7 topics |

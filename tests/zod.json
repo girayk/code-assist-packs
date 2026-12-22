@@ -1,0 +1,922 @@
+[
+  {
+    "rule": "ZOD-021",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = (z.discriminatedUnion as any)('t', { a: 1 });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-021",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.discriminatedUnion('t', [z.object({ t: z.literal('a') })]);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-021",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "declare const list: any; export const S = z.discriminatedUnion('t', list);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-022",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "export const S = (z4.discriminatedUnion as any)('t', { a: 1 });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-022",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "export const S = z4.discriminatedUnion('t', [z4.object({ t: z4.literal('a') })]);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-022",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "declare const list: any; export const S = z4.discriminatedUnion('t', list);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-029",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = (z.enum as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-029",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.enum(['a']);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-029",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "enum E { A = 'a' } export const S = z.enum(E);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-030",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "export const S = (z4.enum as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-030",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "export const S = z4.enum(['a']);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-030",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z as z4 } from 'zod/v4';",
+        "enum E { A = 'a' } export const S = z4.enum(E);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-041",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ostring } from 'zod';",
+        "export const S = ostring();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-041",
+    "blocks": true,
+    "name": "z",
+    "files": {
+      "src/v-z.ts": [
+        "import { z } from 'zod';",
+        "export const Profile = z.object({ name: z.string(), nick: z.ostring() });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-041",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { z } from 'zod/v3';",
+        "export const S = z.ostring();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-041",
+    "blocks": false,
+    "name": "guardJs",
+    "files": {
+      "src/ok-guardJs.ts": [
+        "import * as z from 'zod';",
+        "export const S = typeof z.ostring === 'function' ? z.ostring() : z.string().optional();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-041",
+    "blocks": false,
+    "name": "guarded",
+    "files": {
+      "src/ok-guarded.ts": [
+        "import { z } from 'zod';",
+        "const compat = z as any;",
+        "export const S = typeof compat.ostring === 'function' ? compat.ostring() : z.string().optional();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-042",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ostring } from 'zod/v4';",
+        "export const S = ostring();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-042",
+    "blocks": true,
+    "name": "z",
+    "files": {
+      "src/v-z.ts": [
+        "import { z } from 'zod/v4';",
+        "export const Profile = z.object({ name: z.string(), nick: z.ostring() });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-042",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { z } from 'zod/v3';",
+        "export const S = z.ostring();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-042",
+    "blocks": false,
+    "name": "extended",
+    "files": {
+      "src/ok-extended.ts": [
+        "import { z as base } from 'zod/v4';",
+        "const z = { ...base, ostring: () => base.string().optional() };",
+        "export const S = z.ostring();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-042",
+    "blocks": false,
+    "name": "guarded",
+    "files": {
+      "src/ok-guarded.ts": [
+        "import { z } from 'zod/v4';",
+        "const compat = z as any;",
+        "export const S = typeof compat.ostring === 'function' ? compat.ostring() : z.string().optional();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-043",
+    "blocks": true,
+    "name": "dflt",
+    "files": {
+      "src/v-dflt.ts": [
+        "import z from 'zod';",
+        "export const S = z.ZodString.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-043",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodDate } from 'zod';",
+        "export function build() { return ZodDate.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-043",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodString } from 'zod/v3';",
+        "export const S = ZodString.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-043",
+    "blocks": false,
+    "name": "guard",
+    "files": {
+      "src/ok-guard.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.ZodString.create ? z.ZodString.create() : z.string();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-043",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod';",
+        "class ZodString { static create() { return z.string(); } }",
+        "export const S = ZodString.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-044",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod/v4';",
+        "export const S = z.ZodNumber.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-044",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodDate } from 'zod/v4';",
+        "export function build() { return ZodDate.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-044",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodString } from 'zod/v3';",
+        "export const S = ZodString.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-044",
+    "blocks": false,
+    "name": "ctor",
+    "files": {
+      "src/ok-ctor.ts": [
+        "import { z } from 'zod/v4';",
+        "const def = z.string().def;",
+        "export const S = new z.ZodString(def);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-044",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod/v4';",
+        "class ZodString { static create() { return z.string(); } }",
+        "export const S = ZodString.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-051",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.ZodUnion.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-051",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodRecord } from 'zod';",
+        "export function build() { return ZodRecord.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-051",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodObject } from 'zod/v3';",
+        "export const S = ZodObject.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-051",
+    "blocks": false,
+    "name": "guard",
+    "files": {
+      "src/ok-guard.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.ZodUnion.create ? z.ZodUnion.create([]) : z.union([z.string()]);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-051",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod';",
+        "class ZodObject { static create() { return z.string(); } }",
+        "export const S = ZodObject.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-052",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod/v4';",
+        "export const S = z.ZodUnion.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-052",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodRecord } from 'zod/v4';",
+        "export function build() { return ZodRecord.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-052",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodObject } from 'zod/v3';",
+        "export const S = ZodObject.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-052",
+    "blocks": false,
+    "name": "ctor",
+    "files": {
+      "src/ok-ctor.ts": [
+        "import { z } from 'zod/v4';",
+        "const def = z.string().def;",
+        "export const S = new z.ZodString(def);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-052",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod/v4';",
+        "class ZodObject { static create() { return z.string(); } }",
+        "export const S = ZodObject.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-053",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.ZodNullable.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-053",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodEffects } from 'zod';",
+        "export function build() { return ZodEffects.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-053",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodOptional } from 'zod/v3';",
+        "export const S = ZodOptional.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-053",
+    "blocks": false,
+    "name": "guard",
+    "files": {
+      "src/ok-guard.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.ZodOptional.create ? z.ZodOptional.create(z.string()) : z.string().optional();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-053",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod';",
+        "class ZodOptional { static create() { return z.string(); } }",
+        "export const S = ZodOptional.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-054",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod/v4';",
+        "export const S = z.ZodNullable.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-054",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodEffects } from 'zod/v4';",
+        "export function build() { return ZodEffects.create(); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-054",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodOptional } from 'zod/v3';",
+        "export const S = ZodOptional.create({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-054",
+    "blocks": false,
+    "name": "ctor",
+    "files": {
+      "src/ok-ctor.ts": [
+        "import { z } from 'zod/v4';",
+        "const def = z.string().def;",
+        "export const S = new z.ZodString(def);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-054",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod/v4';",
+        "class ZodOptional { static create() { return z.string(); } }",
+        "export const S = ZodOptional.create();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-045",
+    "blocks": true,
+    "name": "dflt",
+    "files": {
+      "src/v-dflt.ts": [
+        "import z from 'zod';",
+        "export const S = new z.ZodEffects({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-045",
+    "blocks": true,
+    "name": "ns",
+    "files": {
+      "src/v-ns.ts": [
+        "import { z } from 'zod';",
+        "export const wrap = (schema: z.ZodType) => new z.ZodEffects({ schema, typeName: 'ZodEffects', effect: { type: 'refinement', refinement: () => true } });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-045",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodEffects } from 'zod/v3';",
+        "export const E = new ZodEffects({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-045",
+    "blocks": false,
+    "name": "methods",
+    "files": {
+      "src/ok-methods.ts": [
+        "import { z } from 'zod';",
+        "export const E = z.string().refine((s) => s.length > 1).transform((s) => s.length);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-045",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod';",
+        "class ZodEffects { constructor(public d: unknown) {} }",
+        "export const E = new ZodEffects({});",
+        "export const S = z.string();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-046",
+    "blocks": true,
+    "name": "transformer",
+    "files": {
+      "src/v-transformer.ts": [
+        "import { z } from 'zod/v4';",
+        "export const E = new z.ZodTransformer({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-046",
+    "blocks": true,
+    "name": "ns",
+    "files": {
+      "src/v-ns.ts": [
+        "import { z } from 'zod/v4';",
+        "export const wrap = (schema: z.ZodType) => new z.ZodEffects({ schema, typeName: 'ZodEffects', effect: { type: 'refinement', refinement: () => true } });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-046",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodEffects } from 'zod/v3';",
+        "export const E = new ZodEffects({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-046",
+    "blocks": false,
+    "name": "methods",
+    "files": {
+      "src/ok-methods.ts": [
+        "import { z } from 'zod/v4';",
+        "export const E = z.string().refine((s) => s.length > 1).transform((s) => s.length);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-046",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod/v4';",
+        "class ZodEffects { constructor(public d: unknown) {} }",
+        "export const E = new ZodEffects({});",
+        "export const S = z.string();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-047",
+    "blocks": true,
+    "name": "star",
+    "files": {
+      "src/v-star.ts": [
+        "import * as z from 'zod';",
+        "export const S = new z.ZodBranded({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-047",
+    "blocks": true,
+    "name": "ns",
+    "files": {
+      "src/v-ns.ts": [
+        "import { z } from 'zod';",
+        "export const wrap = (type: z.ZodType) => new z.ZodBranded({ type, typeName: 'ZodBranded' });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-047",
+    "blocks": false,
+    "name": "methods",
+    "files": {
+      "src/ok-methods.ts": [
+        "import { z } from 'zod';",
+        "export const E = z.string().brand<'Id'>();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-047",
+    "blocks": false,
+    "name": "guard",
+    "files": {
+      "src/ok-guard.ts": [
+        "import * as z from 'zod';",
+        "export const S = 'ZodBranded' in z ? new z.ZodBranded({}) : z.string().brand();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-047",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod';",
+        "class ZodBranded { constructor(public d: unknown) {} }",
+        "export const E = new ZodBranded({});",
+        "export const S = z.string();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-048",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.ts": [
+        "import { ZodBranded } from 'zod/v4';",
+        "export const E = new ZodBranded({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-048",
+    "blocks": true,
+    "name": "ns",
+    "files": {
+      "src/v-ns.ts": [
+        "import { z } from 'zod/v4';",
+        "export const wrap = (type: z.ZodType) => new z.ZodBranded({ type, typeName: 'ZodBranded' });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-048",
+    "blocks": false,
+    "name": "methods",
+    "files": {
+      "src/ok-methods.ts": [
+        "import { z } from 'zod/v4';",
+        "export const E = z.string().brand<'Id'>();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-048",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { ZodBranded } from 'zod/v3';",
+        "export const E = new ZodBranded({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-048",
+    "blocks": false,
+    "name": "local",
+    "files": {
+      "src/ok-local.ts": [
+        "import { z } from 'zod/v4';",
+        "class ZodBranded { constructor(public d: unknown) {} }",
+        "export const E = new ZodBranded({});",
+        "export const S = z.string();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "name": "direct",
+    "files": {
+      "src/v-direct.ts": [
+        "import { z } from 'zod';",
+        "export const Ip = z.string().ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "name": "nested",
+    "files": {
+      "src/v-nested.ts": [
+        "import { z } from 'zod';",
+        "export const Host = z.object({ addr: z.string().ip({ version: 'v4' }), net: z.string().cidr() });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { z } from 'zod/v3';",
+        "export const Ip = z.string().ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": false,
+    "name": "guard2",
+    "files": {
+      "src/ok-guard2.ts": [
+        "import { z } from 'zod';",
+        "const s: any = z.string();",
+        "export const Ip = typeof s.ip === 'function' ? s.ip() : z.union([z.ipv4(), z.ipv6()]);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": false,
+    "name": "proto",
+    "files": {
+      "src/ok-proto.ts": [
+        "import { z } from 'zod';",
+        "declare module 'zod' { interface ZodString { ip(): this } }",
+        "z.ZodString.prototype.ip = function (this: any) { return this.refine((v: string) => z.union([z.ipv4(), z.ipv6()]).safeParse(v).success); } as any;",
+        "export const Ip = z.string().ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-057",
+    "blocks": true,
+    "name": "variable",
+    "files": {
+      "src/v-variable.ts": [
+        "import { z } from 'zod';",
+        "const User = z.object({ a: z.object({ b: z.string() }) });",
+        "export const Patch = User.deepPartial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-057",
+    "blocks": true,
+    "name": "strictObj",
+    "files": {
+      "src/v-strictObj.ts": [
+        "import { z } from 'zod/v4';",
+        "const S = z.strictObject({ a: z.string() });",
+        "export function patch(i: unknown) { return S.deepPartial().parse(i); }"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-057",
+    "blocks": false,
+    "name": "v3",
+    "files": {
+      "src/ok-v3.ts": [
+        "import { z } from 'zod/v3';",
+        "export const P = z.object({ a: z.string() }).deepPartial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-057",
+    "blocks": false,
+    "name": "assigned",
+    "files": {
+      "src/ok-assigned.ts": [
+        "import { z } from 'zod';",
+        "const base = z.object({ a: z.string() });",
+        "const User = Object.assign(base, { deepPartial: () => z.deepPartial(base) });",
+        "export const P = User.deepPartial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-057",
+    "blocks": false,
+    "name": "proto",
+    "files": {
+      "src/ok-proto.ts": [
+        "import { z } from 'zod';",
+        "declare module 'zod' { interface ZodObject { deepPartial(): any } }",
+        "z.ZodObject.prototype.deepPartial = function (this: any) { return z.deepPartial(this); } as any;",
+        "const User = z.object({ a: z.object({ b: z.string() }) });",
+        "export const P = User.deepPartial();"
+      ]
+    }
+  }
+]

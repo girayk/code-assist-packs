@@ -1,0 +1,210 @@
+[
+  {
+    "rule": "ELYSIA-001",
+    "blocks": true,
+    "name": "default import called without new",
+    "files": {
+      "src/a.ts": [
+        "import Elysia from 'elysia';",
+        "export const app = Elysia();"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-001",
+    "blocks": true,
+    "name": "plugin factory calls the named class without new",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "const plugin = (name: string) => Elysia({ name });",
+        "export const app = new Elysia().use(plugin('p'));"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-001",
+    "blocks": false,
+    "name": "constructed app and subclass",
+    "files": {
+      "src/a.ts": [
+        "import Elysia from 'elysia';",
+        "class Api extends Elysia {}",
+        "export const app = new Elysia({ prefix: '/v1' }).get('/', () => 'ok');",
+        "export const api = new Api();"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-001",
+    "blocks": false,
+    "name": "local function with the same name",
+    "files": {
+      "src/a.ts": [
+        "function Elysia() { return { ok: true }; }",
+        "export const app = Elysia();"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-003",
+    "blocks": true,
+    "name": "null secret in a function",
+    "files": {
+      "src/a.ts": [
+        "import { signCookie } from 'elysia/utils';",
+        "export async function run() { return await signCookie('value', null); }"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-003",
+    "blocks": true,
+    "name": "missing secret through a namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as utils from 'elysia/utils';",
+        "export async function run() { return await (utils.signCookie as any)('value'); }"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-003",
+    "blocks": false,
+    "name": "fixed and environment secret",
+    "files": {
+      "src/a.ts": [
+        "import { signCookie } from 'elysia/utils';",
+        "export async function run() { return [await signCookie('value', 'test-secret'), await signCookie('value', process.env.COOKIE_SECRET ?? 'fallback')]; }"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-005",
+    "blocks": true,
+    "name": "removed hook at the end of a chain",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "export const app = new Elysia()",
+        "  .get('/', () => 'ok')",
+        "  .onResponse(() => {});"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-005",
+    "blocks": true,
+    "name": "removed hook on the app variable",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "const app = new Elysia();",
+        "app.onResponse(() => {});",
+        "export default app;"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-005",
+    "blocks": false,
+    "name": "current hook at the end of a chain",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "export const app = new Elysia()",
+        "  .get('/', () => 'ok')",
+        "  .onAfterResponse(() => {});"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-005",
+    "blocks": false,
+    "name": "function plugin returns its own object",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "export const app = new Elysia().use(() => ({ onResponse() { return 'own'; } }) as any).onResponse();"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-005",
+    "blocks": false,
+    "name": "subclass that defines the method",
+    "files": {
+      "src/a.ts": [
+        "import { Elysia } from 'elysia';",
+        "class Compat extends Elysia { onResponse(fn: () => void) { return this.onAfterResponse(fn); } }",
+        "export const app = new Compat().onResponse(() => {});"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-007",
+    "blocks": true,
+    "name": "rootOnly with excludeRoot",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: true, excludeRoot: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-007",
+    "blocks": false,
+    "name": "excludeRoot without rootOnly",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: false, excludeRoot: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-008",
+    "blocks": true,
+    "name": "rootOnly with onlyFirst",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: true, onlyFirst: 'object' });"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-008",
+    "blocks": false,
+    "name": "onlyFirst without rootOnly",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: false, onlyFirst: 'object' });"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-009",
+    "blocks": true,
+    "name": "rootOnly with untilObjectFound",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: true, untilObjectFound: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ELYSIA-009",
+    "blocks": false,
+    "name": "untilObjectFound without rootOnly",
+    "files": {
+      "src/a.ts": [
+        "import { t, replaceSchemaType } from 'elysia';",
+        "export const schema = replaceSchemaType(t.Object({ a: t.String() }), { from: t.String(), to: () => t.Number(), rootOnly: false, untilObjectFound: true });"
+      ]
+    }
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "rule": "REACT-I18NEXT-003",
+    "blocks": true,
+    "name": "side",
+    "files": {
+      "src/v-side.ts": [
+        "import 'react-i18next/icu.macro';"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-I18NEXT-003",
+    "blocks": true,
+    "name": "named",
+    "files": {
+      "src/v-named.tsx": [
+        "import { Trans } from 'react-i18next/icu.macro';",
+        "export const A = () => <Trans>Hello</Trans>;"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-I18NEXT-003",
+    "blocks": false,
+    "name": "typeOnly",
+    "files": {
+      "src/ok-typeOnly.ts": [
+        "export const note = \"react-i18next/icu.macro\";"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-I18NEXT-003",
+    "blocks": false,
+    "name": "mock",
+    "files": {
+      "src/ok-mock.ts": [
+        "import { vi } from 'vitest';",
+        "vi.mock('react-i18next/icu.macro', () => ({ Trans: () => null }));",
+        "export const x = 1;"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-I18NEXT-003",
+    "blocks": false,
+    "name": "icu",
+    "files": {
+      "src/ok-icu.tsx": [
+        "import { IcuTrans } from 'react-i18next';",
+        "export const A = () => <IcuTrans i18nKey=\"a\" defaultTranslation=\"Hi <0>x</0>\" content={[{ type: 'b' }]} />;"
+      ]
+    }
+  }
+]

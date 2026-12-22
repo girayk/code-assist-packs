@@ -1,0 +1,708 @@
+[
+  {
+    "rule": "PRISMA-001",
+    "blocks": true,
+    "name": "transaction without input",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function archive() {",
+        "  await prisma.$transaction();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-001",
+    "blocks": true,
+    "name": "transaction with an options object only",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function archive() {",
+        "  await prisma.$transaction({} as never);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-001",
+    "blocks": false,
+    "name": "transaction with an array",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function counts() {",
+        "  return prisma.$transaction([prisma.user.count(), prisma.post.count()]);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-001",
+    "blocks": false,
+    "name": "transaction with a callback",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function counts() {",
+        "  return prisma.$transaction(async (tx) => tx.user.count());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-002",
+    "blocks": true,
+    "name": "$queryRaw without SQL",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$queryRaw();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-002",
+    "blocks": false,
+    "name": "$queryRaw as a tag",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$queryRaw`SELECT 1`;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-002",
+    "blocks": false,
+    "name": "$queryRaw with Prisma.sql",
+    "files": {
+      "src/db.ts": [
+        "import { Prisma, PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$queryRaw(Prisma.sql`SELECT 1`);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-003",
+    "blocks": true,
+    "name": "$executeRaw without SQL",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$executeRaw();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-003",
+    "blocks": false,
+    "name": "$executeRaw as a tag",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$executeRaw`DELETE FROM \"Audit\" WHERE id = 0`;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-003",
+    "blocks": false,
+    "name": "$executeRaw with Prisma.sql",
+    "files": {
+      "src/db.ts": [
+        "import { Prisma, PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$executeRaw(Prisma.sql`DELETE FROM \"Audit\" WHERE id = 0`);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-007",
+    "blocks": true,
+    "name": "$queryRaw called with a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$queryRaw('SELECT 1' as never);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-007",
+    "blocks": false,
+    "name": "$queryRaw as a tag with a value",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run(id = 0) {",
+        "  return prisma.$queryRaw`SELECT ${id}::int AS id`;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-007",
+    "blocks": false,
+    "name": "$queryRaw with Prisma.raw",
+    "files": {
+      "src/db.ts": [
+        "import { Prisma, PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$queryRaw(Prisma.raw('SELECT 1'));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-008",
+    "blocks": true,
+    "name": "$executeRaw called with a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$executeRaw('DELETE FROM \"Audit\" WHERE id = 0' as never);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-008",
+    "blocks": false,
+    "name": "$executeRaw as a tag with a value",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run(id = 0) {",
+        "  return prisma.$executeRaw`DELETE FROM \"Audit\" WHERE id = ${id}`;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-008",
+    "blocks": false,
+    "name": "$executeRaw with Prisma.raw",
+    "files": {
+      "src/db.ts": [
+        "import { Prisma, PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export async function run() {",
+        "  return prisma.$executeRaw(Prisma.raw('DELETE FROM \"Audit\" WHERE id = 0'));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": true,
+    "name": "client without options",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient();"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": true,
+    "name": "client with log only",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient({ log: ['query'] });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "client with an adapter",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "client with an Accelerate URL",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient({ accelerateUrl: 'prisma://accelerate.example.com/?api_key=demo' });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "adapter with an undefined Accelerate URL",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, accelerateUrl: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-012",
+    "blocks": true,
+    "name": "removed datasourceUrl",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, datasourceUrl: 'file:./dev.db' } as never);"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-012",
+    "blocks": true,
+    "name": "removed datasources",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, datasources: { db: { url: process.env.DATABASE_URL } } } as never);"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-012",
+    "blocks": false,
+    "name": "supported options only",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, log: ['warn'] });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-013",
+    "blocks": true,
+    "name": "removed $use middleware",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "prisma.$use(async (params: unknown, next: (params: unknown) => unknown) => next(params));"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-013",
+    "blocks": false,
+    "name": "query extension",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "export const db = prisma.$extends({",
+        "  query: { $allOperations: ({ args, query }) => query(args) },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-013",
+    "blocks": false,
+    "name": "$use behind a check",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "",
+        "if ('$use' in prisma) {",
+        "  (prisma as any).$use((params: unknown) => params);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-015",
+    "blocks": true,
+    "name": "misspelled option",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, errorsFormat: 'minimal' } as never);"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-015",
+    "blocks": true,
+    "name": "unknown option with undefined",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, datasourceUrl: undefined } as never);"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-015",
+    "blocks": false,
+    "name": "known options",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, log: ['warn'], errorFormat: 'minimal' });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-016",
+    "blocks": true,
+    "name": "comments as a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, comments: 'app' as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-016",
+    "blocks": true,
+    "name": "comments as an object",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, comments: { app: 'web' } as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-016",
+    "blocks": false,
+    "name": "comments as plugins",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, comments: [() => ({ app: 'web' })] });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-016",
+    "blocks": false,
+    "name": "undefined comments",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, comments: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-017",
+    "blocks": true,
+    "name": "fractional cache size",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, queryPlanCacheMaxSize: 1.5 });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-017",
+    "blocks": true,
+    "name": "cache size as a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, queryPlanCacheMaxSize: '100' as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-017",
+    "blocks": false,
+    "name": "cache size zero",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, queryPlanCacheMaxSize: 0 });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-017",
+    "blocks": false,
+    "name": "undefined cache size",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, queryPlanCacheMaxSize: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-018",
+    "blocks": true,
+    "name": "Accelerate URL with a number",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient({ accelerateUrl: 5 as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-018",
+    "blocks": true,
+    "name": "empty Accelerate URL",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient({ accelerateUrl: '' });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-018",
+    "blocks": false,
+    "name": "undefined Accelerate URL next to an adapter",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, accelerateUrl: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-018",
+    "blocks": false,
+    "name": "Accelerate URL as a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "",
+        "export const prisma = new PrismaClient({ accelerateUrl: 'prisma://accelerate.example.com/?api_key=demo' });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-019",
+    "blocks": true,
+    "name": "omit as a string",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, omit: 'user' as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-019",
+    "blocks": true,
+    "name": "omit as null",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, omit: null as never });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-019",
+    "blocks": false,
+    "name": "omit by model",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, omit: { user: { passwordHash: true } } });"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-019",
+    "blocks": false,
+    "name": "empty omit",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter, omit: {} });"
+      ]
+    }
+  }
+]

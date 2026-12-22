@@ -1,0 +1,89 @@
+[
+  {
+    "rule": "NEST-WS-002",
+    "blocks": true,
+    "name": "@WebSocketGateway(3.5)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { WebSocketGateway, SubscribeMessage, MessageBody } from '@nestjs/websockets';",
+        "@WebSocketGateway(3.5) export class EventsGateway {  @SubscribeMessage('events') handle(@MessageBody() d: any) { return { event: 'answer', data: d }; } }",
+        "@Module({ imports: [], providers: [EventsGateway] })",
+        "export class AppModule {}",
+        "const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-WS-002",
+    "blocks": true,
+    "name": "metadata rewritten after the class",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { WebSocketGateway, SubscribeMessage, MessageBody } from '@nestjs/websockets';",
+        "@WebSocketGateway('3000' as any) export class EventsGateway {  @SubscribeMessage('events') handle(@MessageBody() d: any) { return { event: 'answer', data: d }; } }",
+        "Reflect.defineMetadata('websockets:port', 0, EventsGateway);",
+        "@Module({ imports: [], providers: [EventsGateway] })",
+        "export class AppModule {}",
+        "const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-WS-002",
+    "blocks": false,
+    "name": "@WebSocketGateway()",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { WebSocketGateway, SubscribeMessage, MessageBody } from '@nestjs/websockets';",
+        "@WebSocketGateway() export class EventsGateway {  @SubscribeMessage('events') handle(@MessageBody() d: any) { return { event: 'answer', data: d }; } }",
+        "@Module({ imports: [], providers: [EventsGateway] })",
+        "export class AppModule {}",
+        "const app = await NestFactory.create(AppModule);",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-WS-002",
+    "blocks": false,
+    "name": "create without init",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { WebSocketGateway, SubscribeMessage, MessageBody } from '@nestjs/websockets';",
+        "@WebSocketGateway('3000' as any) export class EventsGateway {  @SubscribeMessage('events') handle(@MessageBody() d: any) { return { event: 'answer', data: d }; } }",
+        "@Module({ imports: [], providers: [EventsGateway] })",
+        "export class AppModule {}",
+        "const app = await NestFactory.create(AppModule);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-WS-002",
+    "blocks": false,
+    "name": "mocked: adapter does not matter",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { WebSocketGateway, SubscribeMessage, MessageBody } from '@nestjs/websockets';",
+        "@WebSocketGateway('3000' as any) export class EventsGateway {  @SubscribeMessage('events') handle(@MessageBody() d: any) { return { event: 'answer', data: d }; } }",
+        "@Module({ imports: [], providers: [EventsGateway] })",
+        "export class AppModule {}",
+        "import { mock } from 'node:test';",
+        "const app = await NestFactory.create(AppModule);",
+        "mock.method(app, 'init', async () => app);",
+        "await app.init();"
+      ]
+    }
+  }
+]

@@ -1,0 +1,418 @@
+[
+  {
+    "rule": "NEST-GQL-004",
+    "blocks": true,
+    "name": "@ResolveField() without type on getter",
+    "files": {
+      "src/a.ts": [
+        "import { Resolver, ResolveField, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "@Resolver(() => A) export class R { @ResolveField() get full() { return 'x'; } }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-004",
+    "blocks": true,
+    "name": "on static getter",
+    "files": {
+      "src/a.ts": [
+        "import { Resolver, ResolveField, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "@Resolver(() => A) export class R { @ResolveField(() => String) static get full() { return 'x'; } }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-004",
+    "blocks": false,
+    "name": "on method",
+    "files": {
+      "src/a.ts": [
+        "import { Resolver, ResolveField, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "@Resolver(() => A) export class R { @ResolveField(() => String) full() { return 'x'; } }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-004",
+    "blocks": false,
+    "name": "getter with decorator below that adds value",
+    "files": {
+      "src/a.ts": [
+        "import { Resolver, ResolveField, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "const wrap = (t: any, k: string, d: any): any => ({ value: d.get, configurable: true, writable: true });",
+        "@Resolver(() => A) export class R { @ResolveField(() => String) @wrap get full() { return 'x'; } }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-005",
+    "blocks": true,
+    "name": "deferred: dynamic module only created",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLModule } from '@nestjs/graphql';",
+        "export const dyn = GraphQLModule.forRoot({ autoSchemaFile: true } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-005",
+    "blocks": true,
+    "name": "generic call form in @Module without driver",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule, Resolver, Query } from '@nestjs/graphql';",
+        "import { type ApolloDriverConfig } from '@nestjs/apollo';",
+        "@Resolver() export class HelloResolver { @Query(() => String) hello() { return 'hi'; } }",
+        "@Module({ imports: [GraphQLModule.forRoot<ApolloDriverConfig>({ autoSchemaFile: true })], providers: [HelloResolver] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-005",
+    "blocks": false,
+    "name": "deferred: dynamic module only created, driver is text",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLModule } from '@nestjs/graphql';",
+        "export const dyn = GraphQLModule.forRoot({ autoSchemaFile: true, driver: 'apollo' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-005",
+    "blocks": false,
+    "name": "forRoot({ driver: ApolloDriver, autoSchemaFile: true })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule, Resolver, Query } from '@nestjs/graphql';",
+        "import { ApolloDriver } from '@nestjs/apollo';",
+        "@Resolver() export class HelloResolver { @Query(() => String) hello() { return 'hi'; } }",
+        "@Module({ imports: [(GraphQLModule as any).forRoot({ driver: ApolloDriver, autoSchemaFile: true })], providers: [HelloResolver] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-005",
+    "blocks": false,
+    "name": "subclass driver",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule, Resolver, Query } from '@nestjs/graphql';",
+        "import { ApolloDriver, type ApolloDriverConfig } from '@nestjs/apollo';",
+        "@Resolver() export class HelloResolver { @Query(() => String) hello() { return 'hi'; } }",
+        "export class MyDriver extends ApolloDriver {}",
+        "@Module({ imports: [GraphQLModule.forRoot<ApolloDriverConfig>({ driver: MyDriver, autoSchemaFile: true })], providers: [HelloResolver] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-006",
+    "blocks": true,
+    "name": "deferred: dynamic module only created",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLModule } from '@nestjs/graphql';",
+        "export const dyn = GraphQLModule.forRootAsync({ useFactory: () => ({ autoSchemaFile: true }) } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-006",
+    "blocks": true,
+    "name": "forRootAsync({ useFactory: () => ({ driver: ApolloDriver, autoSchemaFile: true }) } as any",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule, Resolver, Query } from '@nestjs/graphql';",
+        "import { ApolloDriver } from '@nestjs/apollo';",
+        "@Resolver() export class HelloResolver { @Query(() => String) hello() { return 'hi'; } }",
+        "@Module({ imports: [(GraphQLModule as any).forRootAsync({ useFactory: () => ({ driver: ApolloDriver, autoSchemaFile: true }) } as any)], providers: [HelloResolver] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-006",
+    "blocks": false,
+    "name": "deferred: dynamic module only created, driver is text",
+    "files": {
+      "src/a.ts": [
+        "import { GraphQLModule } from '@nestjs/graphql';",
+        "export const dyn = GraphQLModule.forRootAsync({ driver: 'apollo', useFactory: () => ({ autoSchemaFile: true }) } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-006",
+    "blocks": false,
+    "name": "deferred: module that no app uses, driver is text",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule } from '@nestjs/graphql';",
+        "@Module({ imports: [GraphQLModule.forRootAsync({ driver: 'apollo', useFactory: () => ({ autoSchemaFile: true }) } as any)] }) export class Unused {}",
+        "@Module({ imports: [] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-006",
+    "blocks": false,
+    "name": "forRootAsync({ driver: ApolloDriver, useFactory: () => ({ autoSchemaFile: true }) })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { GraphQLModule, Resolver, Query } from '@nestjs/graphql';",
+        "import { ApolloDriver } from '@nestjs/apollo';",
+        "@Resolver() export class HelloResolver { @Query(() => String) hello() { return 'hi'; } }",
+        "@Module({ imports: [(GraphQLModule as any).forRootAsync({ driver: ApolloDriver, useFactory: () => ({ autoSchemaFile: true }) })], providers: [HelloResolver] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-001",
+    "blocks": true,
+    "name": "registerEnumType(Role)",
+    "files": {
+      "src/a.ts": [
+        "import { registerEnumType } from '@nestjs/graphql';",
+        "export enum Role { A = 'a' }",
+        "(registerEnumType as any)(Role);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-001",
+    "blocks": true,
+    "name": "registerEnumType(Role, { description: 'x' } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { registerEnumType } from '@nestjs/graphql';",
+        "export enum Role { A = 'a' }",
+        "registerEnumType(Role, { description: 'x' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-001",
+    "blocks": false,
+    "name": "registerEnumType(Role, { name: ' ' })",
+    "files": {
+      "src/a.ts": [
+        "import { registerEnumType } from '@nestjs/graphql';",
+        "export enum Role { A = 'a' }",
+        "registerEnumType(Role, { name: ' ' });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-001",
+    "blocks": false,
+    "name": "registerEnumType(Role, { name: Role.A })",
+    "files": {
+      "src/a.ts": [
+        "import { registerEnumType } from '@nestjs/graphql';",
+        "export enum Role { A = 'a' }",
+        "registerEnumType(Role, { name: Role.A });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-001",
+    "blocks": false,
+    "name": "options assigned with Object.assign",
+    "files": {
+      "src/a.ts": [
+        "import { registerEnumType } from '@nestjs/graphql';",
+        "export enum Role { A = 'a' }",
+        "const o: any = {};",
+        "Object.assign(o, { name: 'Role' });",
+        "registerEnumType(Role, o);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-002",
+    "blocks": true,
+    "name": "(createUnionType as any)()",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = (createUnionType as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-002",
+    "blocks": true,
+    "name": "createUnionType({ name: '', types: () => [A, B] } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: '', types: () => [A, B] } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-002",
+    "blocks": false,
+    "name": "createUnionType({ name: 'U', types: A } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types: A } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-002",
+    "blocks": false,
+    "name": "createUnionType({ name: 'U', types() { return [A, B]; } } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types() { return [A, B]; } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-002",
+    "blocks": false,
+    "name": "createUnionType({ name: 'U', types: function () { return [A, B]; } } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types: function () { return [A, B]; } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-003",
+    "blocks": true,
+    "name": "(createUnionType as any)()",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = (createUnionType as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-003",
+    "blocks": true,
+    "name": "createUnionType({ name: 'U', types: [A, B] } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types: [A, B] } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-003",
+    "blocks": false,
+    "name": "createUnionType({ name: 'U', types: A } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types: A } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-003",
+    "blocks": false,
+    "name": "createUnionType({ name: 'U', types() { return [A, B]; } } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "export const U = createUnionType({ name: 'U', types() { return [A, B]; } } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GQL-003",
+    "blocks": false,
+    "name": "types from a const function",
+    "files": {
+      "src/a.ts": [
+        "import { createUnionType, ObjectType, Field } from '@nestjs/graphql';",
+        "@ObjectType() export class A { @Field() a!: string; }",
+        "@ObjectType() export class B { @Field() b!: string; }",
+        "const types = () => [A, B] as const;",
+        "export const U = createUnionType({ name: 'U', types });"
+      ]
+    }
+  }
+]

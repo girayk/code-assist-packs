@@ -1,0 +1,547 @@
+[
+  {
+    "rule": "JWT-001",
+    "blocks": true,
+    "name": "no payload",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign(undefined as any, secret, { expiresIn: '15m' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-001",
+    "blocks": true,
+    "name": "null payload with a callback",
+    "files": {
+      "src/app.ts": [
+        "import * as jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(secret: string, done: (error: Error | null, token?: string) => void) {",
+        "  jwt.sign(null as any, secret, {}, done);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-001",
+    "blocks": false,
+    "name": "empty object, empty text, 0",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(secret: string) {",
+        "  return [jwt.sign({}, secret), jwt.sign('', secret), jwt.sign(0 as any, secret), jwt.sign(false as any, secret)];",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-002",
+    "blocks": true,
+    "name": "empty secret",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, '', { expiresIn: '15m' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-002",
+    "blocks": true,
+    "name": "null key for RS256",
+    "files": {
+      "src/app.ts": [
+        "import { sign } from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string) {",
+        "  return sign({ sub: userId }, null as any, { algorithm: 'RS256' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-002",
+    "blocks": false,
+    "name": "unsigned token for a test double",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, null, { algorithm: 'none' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-002",
+    "blocks": false,
+    "name": "secret with an empty fallback",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, config: { secret?: string }) {",
+        "  return jwt.sign({ sub: userId }, config.secret ?? '', { expiresIn: '15m' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-003",
+    "blocks": true,
+    "name": "empty token",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify('', secret, { algorithms: ['HS256'] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-003",
+    "blocks": true,
+    "name": "object instead of the token text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify({ token } as any, secret, { algorithms: ['HS256'] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-003",
+    "blocks": false,
+    "name": "token of the request",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(request: { headers: { authorization?: string } }, secret: string) {",
+        "  return jwt.verify(request.headers.authorization?.split(' ')[1] ?? '', secret, { algorithms: ['HS256'] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-004",
+    "blocks": true,
+    "name": "no key",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, undefined as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-004",
+    "blocks": true,
+    "name": "null key with claim options",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, null as any, { issuer: 'https://auth.example' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-004",
+    "blocks": false,
+    "name": "unsigned token with none in a list or a text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readFixture(token: string) {",
+        "  jwt.verify(token, null as any, { algorithms: ['HS256', 'none'] });",
+        "  return jwt.verify(token, null as any, { algorithms: 'HS256,none' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-004",
+    "blocks": false,
+    "name": "key function with a callback",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string, done: jwt.VerifyCallback) {",
+        "  jwt.verify(token, (header, next) => next(null, secret), done);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-006",
+    "blocks": true,
+    "name": "removed expiresInSeconds",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { expiresInSeconds: 60 } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-006",
+    "blocks": false,
+    "name": "expiresIn in seconds",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { expiresIn: 60 });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-007",
+    "blocks": true,
+    "name": "removed expiresInMinutes",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { expiresInMinutes: 60 } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-007",
+    "blocks": true,
+    "name": "headers instead of header",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { headers: { kid: 'k1' } } as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-007",
+    "blocks": false,
+    "name": "header and notBefore",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { notBefore: 0, header: { alg: 'HS256', kid: 'k1' } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-008",
+    "blocks": true,
+    "name": "algorithm that is not supported",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { algorithm: 'EdDSA' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-008",
+    "blocks": true,
+    "name": "algorithm in lower case",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { algorithm: 'hs256' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-008",
+    "blocks": false,
+    "name": "no options: null, false, empty text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  jwt.sign({ sub: userId }, secret, null as any);",
+        "  jwt.sign({ sub: userId }, secret, false as any);",
+        "  jwt.sign({ sub: userId }, secret, '' as any);",
+        "  return jwt.sign({ sub: userId }, secret, { algorithm: 'HS512' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-010",
+    "blocks": true,
+    "name": "empty nonce",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, secret, { nonce: '' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-010",
+    "blocks": false,
+    "name": "nonce, no nonce, undefined nonce",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  jwt.verify(token, secret, { nonce: undefined });",
+        "  return jwt.verify(token, secret, { nonce: 'n-1' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-010",
+    "blocks": false,
+    "name": "options that are not an object are ignored",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  jwt.verify(token, secret, null as any);",
+        "  jwt.verify(token, secret, 5 as any);",
+        "  return jwt.verify(token, secret, 'HS256' as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-011",
+    "blocks": true,
+    "name": "noTimestamp as a number",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { noTimestamp: 1 as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-011",
+    "blocks": false,
+    "name": "noTimestamp true and false",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  jwt.sign({ sub: userId }, secret, { noTimestamp: false });",
+        "  return jwt.sign({ sub: userId }, secret, { noTimestamp: true });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-012",
+    "blocks": true,
+    "name": "mutatePayload as text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { mutatePayload: 'yes' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-012",
+    "blocks": true,
+    "name": "null for no setting",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { allowInsecureKeySizes: null as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-012",
+    "blocks": false,
+    "name": "boolean flags",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { mutatePayload: false, allowInsecureKeySizes: process.env.OLD_KEYS === '1' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-013",
+    "blocks": true,
+    "name": "clockTimestamp as text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, secret, { clockTimestamp: '1700000000' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-013",
+    "blocks": false,
+    "name": "number and falsy placeholders",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  jwt.verify(token, secret, { clockTimestamp: 0 });",
+        "  jwt.verify(token, secret, { clockTimestamp: null as any });",
+        "  jwt.verify(token, secret, { clockTimestamp: '' as any });",
+        "  return jwt.verify(token, secret, { clockTimestamp: Math.floor(Date.now() / 1000) });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-014",
+    "blocks": true,
+    "name": "flag as text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, secret, { allowInvalidAsymmetricKeyTypes: 'yes' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-014",
+    "blocks": true,
+    "name": "null flag",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  return jwt.verify(token, secret, { allowInvalidAsymmetricKeyTypes: null as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-014",
+    "blocks": false,
+    "name": "false and undefined",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function readSession(token: string, secret: string) {",
+        "  jwt.verify(token, secret, { allowInvalidAsymmetricKeyTypes: undefined });",
+        "  return jwt.verify(token, secret, { allowInvalidAsymmetricKeyTypes: false });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-015",
+    "blocks": true,
+    "name": "header as text",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { header: 'k1' as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-015",
+    "blocks": true,
+    "name": "null header",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string) {",
+        "  return jwt.sign({ sub: userId }, secret, { header: null as any });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "JWT-015",
+    "blocks": false,
+    "name": "header object",
+    "files": {
+      "src/app.ts": [
+        "import jwt from 'jsonwebtoken';",
+        "",
+        "export function issue(userId: string, secret: string, extra: object) {",
+        "  jwt.sign({ sub: userId }, secret, { header: { ...extra, alg: 'HS256' } });",
+        "  return jwt.sign({ sub: userId }, secret, { header: Object.assign(Object.create(null), { kid: 'k1' }) });",
+        "}"
+      ]
+    }
+  }
+]

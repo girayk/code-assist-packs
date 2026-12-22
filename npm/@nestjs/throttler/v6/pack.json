@@ -50,8 +50,7 @@
         },
         "rule": {
           "id": "NEST-THROTTLE-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.module.ts#L31-L39",
+          "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.module.ts#L31-L39",
           "requirement": "ThrottlerModule.forRootAsync has no default for its options and reads options.imports immediately, so calling it without an argument throws while the module is defined.",
           "fix": "Pass asynchronous options such as { useFactory: () => [{ ttl: 60000, limit: 10 }] }."
         },
@@ -86,7 +85,7 @@
           "id": "NEST-THROTTLE-004",
           "advisory": true,
           "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.module.ts#L41-L68",
-          "requirement": "forRootAsync builds the options provider from useFactory, useExisting or useClass; with none of the three it injects [options.useExisting || options.useClass], a single entry that resolves to nothing, so the options token cannot be resolved at bootstrap.",
+          "requirement": "ThrottlerModule.forRootAsync() without useFactory, useClass or useExisting has nothing to build its options from. Nest cannot resolve THROTTLER:MODULE_OPTIONS and the application does not start.",
           "fix": "Pass one of useFactory, useClass or useExisting in the forRootAsync options, for example { useFactory: () => [{ ttl: 60000, limit: 10 }] }."
         },
         "within": {
@@ -149,7 +148,7 @@
             "id": "NEST-THROTTLE-006",
             "advisory": true,
             "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.decorator.ts#L25-L36",
-            "requirement": "setThrottlerMetadata reads options[name].ttl, .limit, .blockDuration, .getTracker and .generateKey, so every named entry must be an object; a bare value such as { default: 3 } yields no metadata at all and the override is silently dropped.",
+            "requirement": "Each named throttler in @Throttle() must be an object. A number, a text or a list has no limit or ttl, so the override is ignored. null throws a TypeError while the class is defined.",
             "fix": "Give each named throttler an object: @Throttle({ default: { limit: 3, ttl: 60000 } })."
           }
         }
@@ -237,10 +236,10 @@
         ],
         "rule": {
           "id": "NEST-THROTTLE-001",
-          "source": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.ts#L328-L349",
-          "requirement": "Effective guard parameters must be numeric or nonblank numeric strings.",
+          "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.ts#L328-L349",
+          "requirement": "ThrottlerGuard throws an error like 'Invalid \"limit\" for the \"default\" throttler: expected a number' on every request to the route when limit, ttl or blockDuration is not a number or a numeric text.",
           "fix": "Supply a number in the expected unit or a numeric string.",
-          "test": "https://github.com/nestjs/throttler/blob/df6ae5a3c4cf495480354d677cc5a50f4bb32abd/src/throttler.guard.spec.ts#L231-L247"
+          "test": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.spec.ts#L231-L247"
         }
       }
     ],
@@ -312,7 +311,7 @@
       "appliesTo": "ttl, limit and blockDuration in module options and @Throttle()",
       "severity": "must",
       "when": "Writing rate limit numbers or migrating a v4 configuration",
-      "guidance": "ttl is the number of milliseconds a request stays in storage and limit is the number of requests allowed inside that window; blockDuration is milliseconds and defaults to ttl. Since v5 ttl is no longer seconds, so a 60000 written where 60 was meant yields a 16-minute window. The package exports seconds(), minutes(), hours(), days() and weeks(), each returning milliseconds. Numeric strings are coerced, so ConfigService values work, and any other value fails with Invalid \"ttl\" for the \"default\" throttler: expected a number, got ... naming the option and the throttler.",
+      "guidance": "ttl is the number of milliseconds a request stays in storage and limit is the number of requests allowed inside that window; blockDuration is milliseconds and defaults to ttl. Since v5 ttl is no longer seconds, so a v4 value such as ttl: 60 now means 60 milliseconds and limits almost nothing. The package exports seconds(), minutes(), hours(), days() and weeks(), each returning milliseconds. Numeric strings are coerced, so ConfigService values work, and any other value, also undefined, makes every request fail with a 500 and the error Invalid \"ttl\" for the \"default\" throttler: expected a number, got ...",
       "avoid": "Copying v4 values such as ttl: 60 (one minute) or multiplying by 1000 by hand in a v6 configuration.",
       "prefer": "ttl: seconds(60) or ttl: 60000, and minutes(15) for longer windows, with limit as the request count.",
       "checklist": [
@@ -336,7 +335,7 @@
       "appliesTo": "Guard binding: APP_GUARD provider or @UseGuards(ThrottlerGuard)",
       "severity": "must",
       "when": "Enabling rate limiting for a whole application or for a subset of routes",
-      "guidance": "ThrottlerModule is decorated with @Global but it does not bind the guard, so nothing is limited until ThrottlerGuard is applied. Registering it as an APP_GUARD provider limits every route, including ones added later, and the guard resolves its options, storage and reflector through dependency injection. @UseGuards(ThrottlerGuard) on a controller or handler limits only those routes, so a route without it carries no limit at all. Pass the guard as a class, never as an instance, so DI keeps working.",
+      "guidance": "ThrottlerModule is decorated with @Global but it does not bind the guard, so nothing is limited until ThrottlerGuard is applied. Registering it as an APP_GUARD provider limits every route, including ones added later, and the guard resolves its options, storage and reflector through dependency injection. @UseGuards(ThrottlerGuard) on a controller or handler limits only those routes, so a route without it carries no limit at all. An APP_GUARD also runs for GraphQL resolvers and WebSocket gateways, where the default guard fails or puts all clients into one counter, so those need a subclass. Pass the guard as a class, never as an instance, so DI keeps working.",
       "avoid": "Importing ThrottlerModule and expecting limits, or mixing global binding with per-route binding and losing track of which routes are covered.",
       "prefer": "providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }] in AppModule, with @SkipThrottle() on the few routes that must stay open.",
       "checklist": [
@@ -359,16 +358,16 @@
       "appliesTo": "ThrottlerModule.forRootAsync()",
       "severity": "must",
       "when": "Reading ttl and limit from ConfigService, a secret store or any asynchronous source",
-      "guidance": "forRootAsync has no default argument: it dereferences options.imports immediately, so calling it with nothing throws a TypeError while the module is defined. It then builds the options provider from useFactory, or from useExisting/useClass; with none of the three the provider injects [options.useExisting || options.useClass] and the options token cannot be resolved at bootstrap. The factory result uses the same array or { throttlers } shape as forRoot, and useClass implementations must satisfy ThrottlerOptionsFactory with createThrottlerOptions().",
+      "guidance": "forRootAsync has no default argument: it reads its options immediately, so calling it with nothing throws a TypeError while the module is defined. It then builds the options provider from useFactory, or from useExisting/useClass; with none of the three the provider injects [options.useExisting || options.useClass] and the options token cannot be resolved at bootstrap. A missing variable read with config.get() makes every request fail with a 500, getOrThrow() stops startup instead. The factory result uses the same array or { throttlers } shape as forRoot, and useClass implementations must satisfy ThrottlerOptionsFactory with createThrottlerOptions().",
       "avoid": "ThrottlerModule.forRootAsync() or forRootAsync({ imports: [ConfigModule] }) with no factory, class or existing provider.",
-      "prefer": "forRootAsync({ imports: [ConfigModule], inject: [ConfigService], useFactory: (config) => [{ ttl: config.get('THROTTLE_TTL'), limit: config.get('THROTTLE_LIMIT') }] }).",
+      "prefer": "forRootAsync({ imports: [ConfigModule], inject: [ConfigService], useFactory: (config) => [{ ttl: config.getOrThrow('THROTTLE_TTL'), limit: config.getOrThrow('THROTTLE_LIMIT') }] }).",
       "checklist": [
         "forRootAsync receives an options object.",
         "At least one of useFactory, useClass or useExisting is set.",
         "inject lists every provider the factory reads.",
         "The factory returns an array or an object with a throttlers array."
       ],
-      "example": "ThrottlerModule.forRootAsync({\n  imports: [ConfigModule],\n  inject: [ConfigService],\n  useFactory: (config: ConfigService) => [\n    { ttl: config.get('THROTTLE_TTL'), limit: config.get('THROTTLE_LIMIT') },\n  ],\n})",
+      "example": "ThrottlerModule.forRootAsync({\n  imports: [ConfigModule],\n  inject: [ConfigService],\n  useFactory: (config: ConfigService) => [\n    { ttl: config.getOrThrow('THROTTLE_TTL'), limit: config.getOrThrow('THROTTLE_LIMIT') },\n  ],\n})",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/security/rate-limiting.md",
       "sources": [
@@ -379,15 +378,15 @@
     {
       "id": "NEST-THROTTLE-BP-005",
       "topic": "core",
-      "title": "Declare a Node.js engine range that overlaps the published engines.node",
+      "title": "Declare a Node.js engine range inside the published engines.node",
       "appliesTo": "consumer package.json engines.node",
-      "severity": "must",
+      "severity": "should",
       "when": "Adding @nestjs/throttler 6 to a package that pins its Node.js range",
-      "guidance": "@nestjs/throttler 6.8.0 declares engines.node \"^20.19.0 || ^22.12.0 || >=24.0.0\" and peer dependencies on @nestjs/common and @nestjs/core from ^7 through ^12 plus reflect-metadata. A consumer range that does not overlap the published range, for example ^18.19.0, installs with an engine warning and runs on a Node.js line this release does not declare or test. Rule NEST-THROTTLE-003 compares the two ranges and reports an incompatible pair.",
+      "guidance": "@nestjs/throttler 6.8.0 declares engines.node \"^20.19.0 || ^22.12.0 || >=24.0.0\" and peer dependencies on @nestjs/common and @nestjs/core from ^7 through ^12 plus reflect-metadata. A consumer range outside it, for example ^18.19.0, promises a Node.js line this release does not declare or test; npm only prints an EBADENGINE warning, and only when the Node.js version in use is outside the published range. Rule NEST-THROTTLE-003 reports a pair without any overlap; a range such as >=16 overlaps, but still promises untested versions.",
       "avoid": "engines.node set to \"^18.19.0\" or \">=16\" in a project that installs @nestjs/throttler 6.",
-      "prefer": "engines.node: \"^20.19.0 || ^22.12.0\" (or \">=22.12 <23\") so the consumer range overlaps the published one.",
+      "prefer": "engines.node: \"^20.19.0 || ^22.12.0\" (or \">=22.12 <23\") so the consumer range lies inside the published one.",
       "checklist": [
-        "engines.node overlaps ^20.19.0 || ^22.12.0 || >=24.0.0.",
+        "engines.node lies inside ^20.19.0 || ^22.12.0 || >=24.0.0.",
         "CI runs on one of the declared Node.js lines.",
         "NEST-THROTTLE-003 reports no finding for the project."
       ],
@@ -395,8 +394,7 @@
       "exampleLang": "json",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L23-L25",
       "sources": [
-        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L96-L100",
-        "https://docs.nestjs.com/llms-full.txt#rate-limiting"
+        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/package.json#L96-L100"
       ]
     },
     {
@@ -450,7 +448,7 @@
       "topic": "multi-throttler-and-limits",
       "title": "Pass explicit names to @SkipThrottle() and use false to un-skip a handler",
       "appliesTo": "@SkipThrottle() and @SkipThrottle({ name: boolean })",
-      "severity": "must",
+      "severity": "should",
       "when": "Exempting a controller or a single handler from rate limiting",
       "guidance": "@SkipThrottle() defaults to { default: true } and the decorator defines one skip flag per object key, so with named throttlers a bare @SkipThrottle() skips nothing. Inside a skipped class an explicit { default: false } (or { short: false }) re-enables that set for one handler, because the guard reads THROTTLER_SKIP + name with getAllAndOverride over [handler, classRef]. WebSocket subscriptions, health probes and webhook receivers are the usual exemptions; a request-dependent exemption belongs in skipIf instead.",
       "avoid": "@SkipThrottle() on a controller whose throttlers are all named, or relying on a bare literal such as @SkipThrottle(true).",
@@ -473,9 +471,9 @@
       "topic": "multi-throttler-and-limits",
       "title": "Use blockDuration: 0 for reject-only limits and a positive blockDuration for lockouts",
       "appliesTo": "blockDuration option and the blockDuration field of @Throttle()",
-      "severity": "must",
+      "severity": "should",
       "when": "Deciding what happens to a client after it reaches the limit",
-      "guidance": "blockDuration is milliseconds and defaults to the ttl. With a positive blockDuration the storage marks the key blocked once totalHits exceeds limit and keeps rejecting until the block expires, and Retry-After reports the remaining block. With blockDuration: 0 the storage rejects while the window holds limit hits and lets requests through again as soon as the oldest hit expires; rejected requests are not recorded, so a retrying client cannot extend its own window, and Retry-After then reports the oldest hit's expiry.",
+      "guidance": "blockDuration is milliseconds and defaults to the ttl. With a positive blockDuration the storage marks the key blocked once totalHits exceeds limit and keeps rejecting until the block expires, and Retry-After reports the remaining block. When the block ends the counter starts again at 0, so a blockDuration far below ttl allows limit requests per block, not per ttl. With blockDuration: 0 the storage rejects while the window holds limit hits and lets requests through again as soon as the oldest hit expires; rejected requests are not recorded, so a retrying client cannot extend its own window, and Retry-After then reports the oldest hit's expiry.",
       "avoid": "Setting blockDuration far below ttl and expecting a lockout for the whole window, or carrying v4 block semantics into a v6 configuration.",
       "prefer": "Leave blockDuration unset to block for one ttl, or set 0 for a pure sliding-window reject.",
       "checklist": [
@@ -489,18 +487,19 @@
       "sources": [
         "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.ts#L145-L152",
         "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.service.ts#L163-L191",
-        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/README.md#L348-L350"
+        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/README.md#L348-L350",
+        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.service.ts#L223-L244"
       ]
     },
     {
       "id": "NEST-THROTTLE-BP-010",
       "topic": "multi-throttler-and-limits",
-      "title": "Assume every throttler runs on every request and a limit of 0 blocks the route",
+      "title": "Assume every throttler must allow a request and a limit of 0 blocks the route",
       "appliesTo": "multi-entry throttler lists and limit: 0",
       "severity": "should",
       "when": "Stacking several rate limits on the same route",
-      "guidance": "canActivate() loops over every configured throttler, awaits handleRequest for each and returns continues.every(...), so a request must pass all of them and each set records its own hit. The list is sorted by ttl with callback ttls last, so shorter windows are evaluated first. limit: 0 is accepted and blocks the route instead of disabling it: with blockDuration: 0 nothing is ever allowed through, and with a positive blockDuration it re-blocks as soon as a block lapses.",
-      "avoid": "Expecting one throttler's rejection to short-circuit the others, or writing limit: 0 to turn an entry off.",
+      "guidance": "canActivate() loops over every configured throttler, awaits handleRequest for each, so a request must pass all of them. The first set that blocks throws, and the sets after it do not count that request. The list is sorted by ttl with callback ttls last, so shorter windows are evaluated first and a burst they reject does not use up a longer limit. limit: 0 is accepted and blocks the route instead of disabling it: with blockDuration: 0 nothing is ever allowed through, and with a positive blockDuration it re-blocks as soon as a block lapses.",
+      "avoid": "Expecting a longer throttler to count requests that a shorter one already rejected, or writing limit: 0 to turn an entry off.",
       "prefer": "One entry per policy, and @SkipThrottle({ name: true }) to remove an entry for a route.",
       "checklist": [
         "Each entry expresses a distinct policy.",
@@ -523,7 +522,7 @@
       "appliesTo": "skipIf option on the module object form or on a single throttler",
       "severity": "should",
       "when": "Exempting internal callers, a tenant or an environment from rate limiting",
-      "guidance": "skipIf receives the ExecutionContext and may return a boolean or a Promise of one; it is resolved per throttler, and a throttler-level skipIf takes precedence over the module-level one (skipIf = namedThrottler.skipIf || commonOptions.skipIf). @SkipThrottle() metadata is static, so exemptions such as \"internal network\" or \"disabled in development\" belong in skipIf, which can read configuration, headers or an async lookup. A truthy result short-circuits only that throttler and leaves the others running.",
+      "guidance": "skipIf receives the ExecutionContext and may return a boolean or a Promise of one; it is resolved per throttler, and a throttler-level skipIf takes precedence over the module-level one (skipIf = namedThrottler.skipIf || commonOptions.skipIf). @SkipThrottle() metadata is static, so exemptions such as \"internal network\" or \"disabled in development\" belong in skipIf, which can read configuration, an async lookup or a header that your own proxy sets. A header the client can set lets everyone skip the limit. A truthy result short-circuits only that throttler and leaves the others running.",
       "avoid": "@SkipThrottle() on dozens of handlers that share one exemption, or reading process.env on every request inside a guard subclass.",
       "prefer": "skipIf: async () => (await settings.get('rateLimitDisabled')) === 'true' on the module object form.",
       "checklist": [
@@ -545,23 +544,24 @@
       "topic": "storage-and-distributed",
       "title": "Share one storage across replicas instead of the per-process in-memory cache",
       "appliesTo": "storage module option and the built-in ThrottlerStorageService",
-      "severity": "must",
+      "severity": "should",
       "when": "Running more than one instance of the application behind a load balancer",
-      "guidance": "Without a storage option the module provides a fresh ThrottlerStorageService, which keeps counters in a Map inside the process, so every replica counts independently and a client gets limit times the number of replicas. Provide a shared implementation instead: the docs point at the community Redis provider (throttler-storage-redis) or any class implementing ThrottlerStorage. The storage factory reads the option only from the object form, using !Array.isArray(options) && options.storage, so an array-form configuration always falls back to the in-memory store.",
+      "guidance": "Without a storage option the module provides a fresh ThrottlerStorageService, which keeps counters in a Map inside the process, so every replica counts independently and a client gets limit times the number of replicas. Provide a shared implementation instead: the docs point at the community Redis provider (@nest-lab/throttler-storage-redis, which needs an ioredis client) or any class implementing ThrottlerStorage. Version 1.2.0 of that provider declares Nest 7 to 11 as peers, so npm stops with ERESOLVE on Nest 12 unless you override it, and it cannot handle blockDuration: 0. The storage factory reads the option only from the object form, using !Array.isArray(options) && options.storage, so an array-form configuration always falls back to the in-memory store.",
       "avoid": "Returning a bare array from forRootAsync while expecting a shared store, or relying on in-memory counters in a horizontally scaled deployment.",
-      "prefer": "ThrottlerModule.forRoot({ throttlers: [...], storage: new ThrottlerStorageRedisService(redis) }) with one Redis for all replicas.",
+      "prefer": "ThrottlerModule.forRoot({ throttlers: [...], storage: new ThrottlerStorageRedisService(new Redis(url)) }) with one Redis for all replicas.",
       "checklist": [
         "A shared storage is configured whenever more than one replica runs.",
         "storage sits in the object form next to throttlers.",
         "A request above the limit is rejected on a second replica."
       ],
-      "example": "ThrottlerModule.forRoot({\n  throttlers: [{ ttl: 60000, limit: 10 }],\n  storage: new ThrottlerStorageRedisService(redisClient),\n})",
+      "example": "// import Redis from 'ioredis';\n// import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';\nThrottlerModule.forRoot({\n  throttlers: [{ ttl: 60000, limit: 10 }],\n  storage: new ThrottlerStorageRedisService(new Redis(process.env.REDIS_URL!)),\n})",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/security/rate-limiting.md",
       "sources": [
         "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.providers.ts#L16-L24",
         "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.service.ts#L16-L28",
-        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/README.md#L443-L447"
+        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/README.md#L443-L447",
+        "https://github.com/jmcdo29/nest-lab/tree/main/packages/throttler-storage-redis"
       ]
     },
     {
@@ -571,7 +571,7 @@
       "appliesTo": "custom ThrottlerStorage implementations",
       "severity": "must",
       "when": "Writing a Redis, database or shared-memory storage",
-      "guidance": "ThrottlerStorage is one method: increment(key, ttl, limit, blockDuration, throttlerName) returning a Promise of a ThrottlerStorageRecord with totalHits, timeToExpire, isBlocked and timeToBlockExpire. The guard awaits it once per throttler per request and decides the 429 from isBlocked, so a storage that drops throttlerName merges named sets and one that ignores blockDuration never blocks. ThrottlerStorage is both an interface and an injection token; InjectThrottlerStorage() and getStorageToken() give you that token for your own providers.",
+      "guidance": "ThrottlerStorage is one method: increment(key, ttl, limit, blockDuration, throttlerName) returning a Promise of a ThrottlerStorageRecord with totalHits, timeToExpire, isBlocked and timeToBlockExpire. The guard awaits it once per throttler per request and decides the 429 from isBlocked, so a storage that drops throttlerName merges named sets when a custom generateKey leaves the name out, and one that ignores blockDuration never locks a client out. ThrottlerStorage is both an interface and an injection token; InjectThrottlerStorage() and getStorageToken() give you that token for your own providers.",
       "avoid": "Storing one counter per key without the throttler name, or returning a bare count instead of the record.",
       "prefer": "Keep key and throttlerName apart (for example key:throttlerName) and return all four record fields on every call.",
       "checklist": [
@@ -579,7 +579,7 @@
         "The returned record carries all four fields.",
         "Named throttlers keep separate counters in the shared store."
       ],
-      "example": "@Injectable()\nexport class TenantThrottlerStorage implements ThrottlerStorage {\n  private readonly hits = new Map<string, number[]>();\n\n  async increment(key: string, ttl: number, limit: number, blockDuration: number, throttlerName: string) {\n    const id = key + ':' + throttlerName;\n    const now = Date.now();\n    const window = (this.hits.get(id) ?? []).filter((at) => at > now);\n    const isBlocked = window.length >= limit;\n    if (!isBlocked) {\n      window.push(now + ttl);\n    }\n    this.hits.set(id, window);\n    return {\n      totalHits: window.length,\n      timeToExpire: Math.ceil(ttl / 1000),\n      isBlocked,\n      timeToBlockExpire: isBlocked ? Math.ceil(blockDuration / 1000) : 0,\n    };\n  }\n}",
+      "example": "@Injectable()\nexport class MemoryThrottlerStorage implements ThrottlerStorage {\n  // shows the contract only: one process, and old keys are never removed\n  private readonly records = new Map<string, { hits: number[]; blockedUntil: number }>();\n\n  async increment(key: string, ttl: number, limit: number, blockDuration: number, throttlerName: string) {\n    const id = key + ':' + throttlerName;\n    const now = Date.now();\n    const record = this.records.get(id) ?? { hits: [], blockedUntil: 0 };\n    this.records.set(id, record);\n    if (record.blockedUntil && record.blockedUntil <= now) {\n      record.blockedUntil = 0;\n      record.hits = [];\n    }\n    record.hits = record.hits.filter((expiresAt) => expiresAt > now);\n    let isBlocked = record.blockedUntil > now;\n    if (!isBlocked && record.hits.length >= limit) {\n      isBlocked = true;\n      record.blockedUntil = blockDuration > 0 ? now + blockDuration : 0;\n    } else if (!isBlocked) {\n      record.hits.push(now + ttl);\n    }\n    const oldest = record.hits[0] ?? now + ttl;\n    const inSeconds = (at: number) => Math.ceil((at - now) / 1000);\n    return {\n      totalHits: record.hits.length + (isBlocked ? 1 : 0),\n      timeToExpire: inSeconds(oldest),\n      isBlocked,\n      timeToBlockExpire: isBlocked ? inSeconds(record.blockedUntil || oldest) : 0,\n    };\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler-storage.interface.ts#L1-L17",
       "sources": [
@@ -595,7 +595,7 @@
       "appliesTo": "ThrottlerStorageRecord fields used for Retry-After and X-RateLimit-Reset",
       "severity": "should",
       "when": "Implementing a custom storage or asserting on rate limit headers",
-      "guidance": "The guard passes ttl and blockDuration in milliseconds, while timeToExpire and timeToBlockExpire are seconds. The built-in store computes Math.ceil((expiresAt - Date.now()) / 1000) and does the same for blockExpiresAt, and the guard writes those two numbers straight into Retry-After, X-RateLimit-Reset and the block expiry. Returning milliseconds makes a client wait about a thousand times too long, and returning a fraction breaks the integer header format.",
+      "guidance": "The guard passes ttl and blockDuration in milliseconds, while timeToExpire and timeToBlockExpire are seconds. The built-in store computes Math.ceil((expiresAt - Date.now()) / 1000) and does the same for blockExpiresAt, and the guard writes the first into X-RateLimit-Reset and the second into Retry-After. Returning milliseconds makes a client wait about a thousand times too long, and returning a fraction breaks the integer header format.",
       "avoid": "Mixing units inside one record, for example a milliseconds timeToExpire next to a seconds timeToBlockExpire.",
       "prefer": "Math.ceil((expiresAt - Date.now()) / 1000) for both expiry columns, and 0 for timeToBlockExpire when nothing is blocked.",
       "checklist": [
@@ -619,14 +619,14 @@
       "severity": "should",
       "when": "Keeping the default in-memory storage in a long-running process",
       "guidance": "ThrottlerStorageService keeps one map entry per distinct tracker and sweeps idle records every DEFAULT_SWEEP_INTERVAL (60 000 ms). A record is dropped only after every pending hit has expired and any block has lapsed, so eviction never shortens a live window. The interval is created on first use through AsyncResource.bind and unref'ed so it never keeps the event loop alive, and onApplicationShutdown clears the timer and both maps. Subclasses can override sweepIntervalMs; a stream of unique addresses still costs memory in proportion to the ttl window.",
-      "avoid": "Using the built-in store with a long ttl for a limit keyed on unique client addresses and no sweeper tuning.",
+      "avoid": "Using the built-in store with a long ttl for a limit keyed on unique client addresses: the sweeper drops nothing before the ttl ends.",
       "prefer": "Short ttl windows for coarse limits locally, and a shared or bounded storage for long windows at scale.",
       "checklist": [
         "Long ttl windows are backed by a shared or bounded storage.",
-        "The sweep interval matches the ttl magnitude.",
+        "sweepIntervalMs is lowered only for short ttl windows.",
         "Shutdown clears the sweeper and the maps."
       ],
-      "example": "@Injectable()\nexport class FastSweepStorage extends ThrottlerStorageService {\n  protected override readonly sweepIntervalMs = 10_000;\n}",
+      "example": "// forRoot({ throttlers: [...], storage: new FastSweepStorage() })\nexport class FastSweepStorage extends ThrottlerStorageService {\n  protected override readonly sweepIntervalMs = 10_000;\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.service.ts#L7-L55",
       "sources": [
@@ -641,7 +641,7 @@
       "appliesTo": "storage keys produced by generateKey and the default tracker",
       "severity": "info",
       "when": "Upgrading @nestjs/throttler or changing getTracker or generateKey",
-      "guidance": "Storage keys are derived from the tracker, so a change in either shape starts a new counter: 6.7.0 began normalizing IPv6 trackers to a CIDR block (2001:db8:0:1::/64) and the changelog states the tracker string changes shape and storage keys rotate once on upgrade. The default generateKey hashes Class.name-handler.name-throttlerName-tracker with sha256, so a renamed handler, throttler or tracker also resets the count. In-memory storage is unaffected by a restart, while a shared store keeps the old keys until they expire.",
+      "guidance": "Storage keys are derived from the tracker, so a change in either shape starts a new counter: 6.7.0 began normalizing IPv6 trackers to a CIDR block (2001:db8:0:1::/64) and the changelog states the tracker string changes shape and storage keys rotate once on upgrade. The default generateKey hashes Class.name-handler.name-throttlerName-tracker with sha256, so a renamed handler, throttler or tracker also resets the count. In-memory counters are lost at every restart anyway, while a shared store keeps the old keys until they expire.",
       "avoid": "Treating a limit reset after a deploy as a bug, or reusing one Redis namespace across applications with different throttler configurations.",
       "prefer": "Announce tracker or key changes with the deploy, and namespace shared-storage keys per application.",
       "checklist": [
@@ -649,7 +649,7 @@
         "Shared-storage keys are namespaced per application.",
         "Custom generateKey changes are covered by a test that asserts the new key shape."
       ],
-      "example": "protected generateKey(context: ExecutionContext, tracker: string, name: string): string {\n  const prefix = context.getClass().name + '-' + context.getHandler().name + '-' + name;\n  return createHash('sha256').update(prefix + '-' + tracker).digest('hex');\n}",
+      "example": "// import { createHash } from 'node:crypto';\n@Injectable()\nexport class AppThrottlerGuard extends ThrottlerGuard {\n  protected generateKey(context: ExecutionContext, tracker: string, name: string): string {\n    const prefix = 'my-api-' + context.getClass().name + '-' + context.getHandler().name + '-' + name;\n    return createHash('sha256').update(prefix + '-' + tracker).digest('hex');\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/CHANGELOG.md#L31-L37",
       "sources": [
@@ -664,19 +664,18 @@
       "appliesTo": "Express trust proxy, Fastify trustProxy and the Node adapter trustProxy",
       "severity": "must",
       "when": "The application sits behind a load balancer or reverse proxy",
-      "guidance": "The default tracker returns normalizeIp(req.ip), and req.ip is the proxy's address unless the HTTP adapter trusts it, so every client collapses into one counter. Enable trust proxy on the adapter and it fills req.ip from X-Forwarded-For: app.set('trust proxy', 'loopback') for Express, new FastifyAdapter({ trustProxy: 'loopback' }) for Fastify, or the same option on the Node adapter. Since Fastify v5.12, which @nestjs/platform-fastify v12 installs, a numeric hop count such as 1 makes Fastify trust no proxy at all, so pass the address or range of your proxy instead.",
-      "avoid": "Parsing X-Forwarded-For by hand while trust proxy is off, or passing a hop count like trustProxy: 1 to Fastify.",
+      "guidance": "The default tracker returns normalizeIp(req.ip), and req.ip is the proxy's address unless the HTTP adapter trusts it, so every client collapses into one counter. Enable trust proxy on the adapter and it fills req.ip from X-Forwarded-For: app.set('trust proxy', 'loopback') for Express, new FastifyAdapter({ trustProxy: 'loopback' }) for Fastify, or the same option on the Node adapter. Since Fastify v5.12.1, which @nestjs/platform-fastify v12 installs, a numeric hop count such as 1 makes Fastify trust no proxy at all, and the Node adapter behaves the same, so pass the address or range of your proxy instead. Never trust every proxy with true: the client then chooses its own address.",
+      "avoid": "Parsing X-Forwarded-For by hand while trust proxy is off, passing a hop count like trustProxy: 1 to Fastify or the Node adapter, or trust proxy: true.",
       "prefer": "trustProxy: 'loopback' or the proxy CIDR on the adapter, with the default tracker left in place.",
       "checklist": [
         "The adapter trusts the proxy address or range.",
         "A test behind the proxy shows distinct counters per client.",
-        "No numeric hop count is used with Fastify v5."
+        "No numeric hop count is used with Fastify v5 or the Node adapter."
       ],
       "example": "async function bootstrap() {\n  const app = await NestFactory.create<NestExpressApplication>(AppModule);\n  app.set('trust proxy', 'loopback');\n  await app.listen(3000);\n}\nbootstrap();",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/security/rate-limiting.md",
       "sources": [
-        "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/README.md#L219-L246",
         "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.ts#L253-L263"
       ]
     },
@@ -687,15 +686,15 @@
       "appliesTo": "getTracker override, ipv6SubnetPrefix and normalizeIp",
       "severity": "should",
       "when": "Customizing the tracker for API keys, user ids or proxied requests",
-      "guidance": "The default getTracker returns normalizeIp(req.ip, ipv6SubnetPrefix). IPv4 addresses come back unchanged; IPv6 addresses are masked to the prefix (default 64, DEFAULT_IPV6_SUBNET_PREFIX) and rendered as a CIDR block so a client cannot evade the limit by rotating addresses inside its own subnet; the loopback collapses to ::1; and addresses that embed an IPv4 host, such as NAT64 64:ff9b::a.b.c.d, are tracked by that IPv4 address. Anything that is not an IP address is returned untouched, so a custom getTracker returning user ids or API keys works as written, but the IPv6 grouping is also skipped.",
-      "avoid": "Returning req.ip verbatim from a custom getTracker while IPv6 clients are expected, or widening the prefix below the range your ISP hands out (56 or 48 for many access networks).",
+      "guidance": "The default getTracker returns normalizeIp(req.ip, ipv6SubnetPrefix). IPv4 addresses come back unchanged; IPv6 addresses are masked to the prefix (default 64, DEFAULT_IPV6_SUBNET_PREFIX) and rendered as a CIDR block so a client cannot evade the limit by rotating addresses inside its own subnet; the loopback collapses to ::1; and addresses that embed an IPv4 host, such as NAT64 64:ff9b::a.b.c.d, are tracked by that IPv4 address. Anything that is not an IP address is returned untouched, so a custom getTracker returning user ids or API keys works as written, but the IPv6 grouping is also skipped. Key only on an identity that was verified before the throttler runs: with a raw header such as x-api-key every made-up value gets its own counter.",
+      "avoid": "Using an unverified header as the tracker, returning req.ip verbatim from a custom getTracker while IPv6 clients are expected, or widening the prefix below the range your ISP hands out (56 or 48 for many access networks).",
       "prefer": "Keep the default tracker for address limits and add a getTracker only for identifiers you must key on, calling normalizeIp for addresses.",
       "checklist": [
         "A custom getTracker returns a stable string per client.",
         "IPv6 addresses are grouped rather than tracked per address.",
         "ipv6SubnetPrefix is tuned for the size of block clients receive."
       ],
-      "example": "ThrottlerModule.forRoot({\n  throttlers: [{ ttl: 60000, limit: 10 }],\n  ipv6SubnetPrefix: 56,\n  getTracker: (req) => req.headers['x-api-key'] ?? normalizeIp(req.ip, 56),\n})",
+      "example": "ThrottlerModule.forRoot({\n  throttlers: [{ ttl: 60000, limit: 10 }],\n  ipv6SubnetPrefix: 56,\n  // req.user is set by an authentication guard that runs before the throttler\n  getTracker: (req) => req.user?.id ?? normalizeIp(req.ip, 56),\n})",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.ts#L253-L263",
       "sources": [
@@ -711,16 +710,16 @@
       "appliesTo": "ThrottlerGuard subclasses: handleRequest, getRequestResponse, shouldSkip",
       "severity": "must",
       "when": "Rate limiting WebSocket messages, GraphQL resolvers or subscriptions",
-      "guidance": "handleRequest reads req and res from context.switchToHttp() through getRequestResponse and throws when the storage reports a block. For WebSockets, override handleRequest: take the client address from the socket (client._socket.remoteAddress on @nestjs/platform-ws, client.conn on socket.io), build the key with generateKey(context, tracker, throttler.name) and call storageService.increment with throttler.name. Do not register that guard with APP_GUARD, because global guards also run for HTTP routes. For GraphQL, override getRequestResponse to read req and res from the GraphQL context, and override shouldSkip to leave subscriptions out.",
+      "guidance": "handleRequest reads req and res from context.switchToHttp() through getRequestResponse and throws when the storage reports a block. For WebSockets, override handleRequest: take the client address from the socket (client._socket.remoteAddress on @nestjs/platform-ws, client.conn.remoteAddress on socket.io), build the key with generateKey(context, tracker, throttler.name) and call storageService.increment with throttler.name. Throw a WsException there: a ThrottlerException reaches the socket client as 'Internal server error'. Do not register that guard with APP_GUARD, because global guards also run for HTTP routes. A default ThrottlerGuard bound with APP_GUARD also runs for gateways and counts all sockets as one client, so let its shouldSkip return context.getType() !== 'http'. For GraphQL, override getRequestResponse to read req and res from the GraphQL context, and override shouldSkip to leave subscriptions out. The default Apollo context has no res: set context: ({ req, res }) => ({ req, res }).",
       "avoid": "Registering a WebSocket guard as APP_GUARD, or using a GraphQL context without req and res, where setting a header fails on the first request.",
       "prefer": "One small subclass per transport, bound with @UseGuards on the relevant resolver or gateway, and shouldSkip for subscriptions.",
       "checklist": [
         "The WebSocket guard is bound per gateway or handler, not with APP_GUARD.",
         "handleRequest passes throttler.name to increment().",
-        "The GraphQL context provides req and res, or setHeaders is false.",
+        "The GraphQL context option provides req and res, or setHeaders is false.",
         "Subscriptions are skipped through shouldSkip or @SkipThrottle with names."
       ],
-      "example": "@Injectable()\nexport class WsThrottlerGuard extends ThrottlerGuard {\n  async handleRequest(requestProps: ThrottlerRequest): Promise<boolean> {\n    const { context, limit, ttl, throttler, blockDuration, generateKey } = requestProps;\n    const client = context.switchToWs().getClient();\n    const tracker = client._socket.remoteAddress;\n    const key = generateKey(context, tracker, throttler.name);\n    const { totalHits, timeToExpire, isBlocked, timeToBlockExpire } =\n      await this.storageService.increment(key, ttl, limit, blockDuration, throttler.name);\n    if (isBlocked) {\n      await this.throwThrottlingException(context, {\n        limit, ttl, key, tracker, totalHits, timeToExpire, isBlocked, timeToBlockExpire,\n      });\n    }\n    return true;\n  }\n}",
+      "example": "@Injectable()\nexport class WsThrottlerGuard extends ThrottlerGuard {\n  protected async handleRequest(requestProps: ThrottlerRequest): Promise<boolean> {\n    const { context, limit, ttl, throttler, blockDuration, generateKey } = requestProps;\n    const client = context.switchToWs().getClient();\n    const tracker = client._socket.remoteAddress; // socket.io: client.conn.remoteAddress\n    const key = generateKey(context, tracker, throttler.name!);\n    const { isBlocked } = await this.storageService.increment(\n      key, ttl, limit, blockDuration, throttler.name!,\n    );\n    if (isBlocked) {\n      throw new WsException('Too Many Requests');\n    }\n    return true;\n  }\n}",
       "exampleLang": "ts",
       "source": "https://docs.nestjs.com/security/rate-limiting.md",
       "sources": [
@@ -759,12 +758,12 @@
       "appliesTo": "setHeaders option, headerPrefix and the X-RateLimit-* / Retry-After headers",
       "severity": "should",
       "when": "Exposing RFC-style rate limit headers or running on a custom HTTP adapter",
-      "guidance": "With setHeaders unset the guard writes X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset on allowed requests and Retry-After on a rejection; headerPrefix is X-RateLimit and named throttlers append a -name suffix, so a \"long\" set reports X-RateLimit-Remaining-long. Values come from the storage record, with Remaining computed as max(0, limit - totalHits). setHeaders can be set per throttler or on the object form, and the per-throttler value wins. Headers are written through res.header() when present and res.setHeader() otherwise; a response with neither is left alone instead of failing the request.",
+      "guidance": "With setHeaders unset the guard writes X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset on allowed requests and Retry-After on a rejection; headerPrefix is X-RateLimit and named throttlers append a -name suffix, so a \"long\" set reports X-RateLimit-Remaining-long and Retry-After-long. Clients that only read the standard Retry-After need a throttler without a name. Values come from the storage record, with Remaining computed as max(0, limit - totalHits). setHeaders can be set per throttler or on the object form, and the per-throttler value wins. Headers are written through res.header() when present and res.setHeader() otherwise; a response with neither is left alone instead of failing the request.",
       "avoid": "Setting setHeaders: false everywhere and then debugging limits blind, or re-implementing the same headers in an interceptor.",
       "prefer": "Leave setHeaders at its default true and let named throttlers add their suffix; turn it off only when the response object has no header methods.",
       "checklist": [
         "Headers appear on both allowed and rejected responses.",
-        "Named throttlers expose the -name suffix.",
+        "Named throttlers expose the -name suffix, also on Retry-After.",
         "setHeaders is false only where the response object cannot carry the headers."
       ],
       "example": "ThrottlerModule.forRoot({\n  throttlers: [{ name: 'api', ttl: 60000, limit: 10 }],\n  setHeaders: true,\n})",
@@ -783,7 +782,7 @@
       "appliesTo": "getTracker and generateKey precedence: @Throttle() then throttler option then module option then guard method",
       "severity": "should",
       "when": "Keying limits on a user, API key or tenant instead of the client address",
-      "guidance": "For each throttler the guard selects getTracker = routeOrClassGetTracker || namedThrottler.getTracker || commonOptions.getTracker and generateKey the same way, with the bound guard methods as the last fallback. The default generateKey hashes Class.name-handler.name-throttlerName-tracker with sha256, so named sets already get separate keys; a custom generateKey must include the throttler name itself or two sets will share one counter. @Throttle() can override both per route, which is usually enough and keeps a single guard class.",
+      "guidance": "For each throttler the guard selects getTracker = routeOrClassGetTracker || namedThrottler.getTracker || commonOptions.getTracker and generateKey the same way, with the bound guard methods as the last fallback. The default generateKey hashes Class.name-handler.name-throttlerName-tracker with sha256, so named sets already get separate keys; a custom generateKey must include the throttler name itself or two sets will share one counter. @Throttle() can override both per route, which is usually enough and keeps a single guard class. req.user exists only when an authentication guard runs before the throttler.",
       "avoid": "Hashing only the tracker in a custom generateKey, so named throttlers collide, or subclassing the guard just to key one route differently.",
       "prefer": "Set getTracker and generateKey on the module object form for the app, and override them per route in @Throttle().",
       "checklist": [
@@ -791,7 +790,7 @@
         "Per-route overrides use @Throttle({ name: { getTracker } }).",
         "Keys for different throttlers never collide."
       ],
-      "example": "ThrottlerModule.forRoot({\n  throttlers: [{ name: 'short', ttl: 1000, limit: 3 }],\n  getTracker: (req) => req.user?.id ?? req.ip,\n  generateKey: (context, tracker, name) =>\n    context.getClass().name + ':' + context.getHandler().name + ':' + name + ':' + tracker,\n})",
+      "example": "ThrottlerModule.forRoot({\n  throttlers: [{ name: 'short', ttl: 1000, limit: 3 }],\n  getTracker: (req) => req.user?.id ?? normalizeIp(req.ip),\n  generateKey: (context, tracker, name) =>\n    context.getClass().name + ':' + context.getHandler().name + ':' + name + ':' + tracker,\n})",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.guard.ts#L153-L156",
       "sources": [
@@ -806,9 +805,9 @@
       "appliesTo": "ignoreUserAgents option on a throttler entry and on the module object form",
       "severity": "info",
       "when": "Excluding health probes, monitoring agents or load balancer checks",
-      "guidance": "handleRequest resolves ignoreUserAgents = throttler.ignoreUserAgents ?? commonOptions.ignoreUserAgents and returns true, with no counter and no headers, when any pattern matches the User-Agent header. The loop resets pattern.lastIndex before each test, so patterns written with the g or y flag match every request instead of every other one. Because the throttler-level value wins over the module-level value, an entry that sets ignoreUserAgents replaces the global list rather than extending it.",
+      "guidance": "handleRequest resolves ignoreUserAgents = throttler.ignoreUserAgents ?? commonOptions.ignoreUserAgents and returns true, with no counter and no headers, when any pattern matches the User-Agent header. The client chooses that header, so every pattern is a way around the limit for anyone who knows it. The loop resets pattern.lastIndex before each test, so patterns written with the g or y flag match every request instead of every other one. Because the throttler-level value wins over the module-level value, an entry that sets ignoreUserAgents replaces the global list rather than extending it.",
       "avoid": "A global pattern added alongside a per-throttler list and expecting both to apply, or matching the whole request instead of the User-Agent header.",
-      "prefer": "One module-level list of anchored patterns such as /^kube-probe/ with no per-throttler override.",
+      "prefer": "@SkipThrottle() on the health route. Use ignoreUserAgents only where a bypass does no harm, as one module-level list of anchored patterns such as /^kube-probe/.",
       "checklist": [
         "Patterns match the User-Agent header value.",
         "A per-throttler ignoreUserAgents list repeats every exemption it needs.",
@@ -830,7 +829,7 @@
       "appliesTo": "ThrottlerException, throwThrottlingException() and exception filters",
       "severity": "should",
       "when": "Returning a structured body for throttled requests, or investigating a request that slipped past a limit",
-      "guidance": "The guard never returns false for a throttled request: throwThrottlingException throws a ThrottlerException, which extends HttpException with HttpStatus.TOO_MANY_REQUESTS (429), so the response is written by the Nest exception layer. A guard runs before the handler, so a try/catch inside the handler never sees the error. A custom envelope belongs in an exception filter registered for ThrottlerException (or for a subclass your guard throws); on WebSockets a reached limit emits an exception event, so the gateway needs a listener. Guard order also matters: an earlier global guard that rejects the request means the throttler never counts it.",
+      "guidance": "The guard never returns false for a throttled request: throwThrottlingException throws a ThrottlerException, which extends HttpException with HttpStatus.TOO_MANY_REQUESTS (429), so the response is written by the Nest exception layer. A guard runs before the handler, so a try/catch inside the handler never sees the error. A custom envelope belongs in an exception filter registered for ThrottlerException (or for a subclass your guard throws); on WebSockets a reached limit emits an exception event, so the gateway needs a listener. Guard order also matters: an earlier global guard that rejects the request means the throttler never counts it, so failed logins stay unlimited unless ThrottlerGuard is registered before the authentication guard.",
       "avoid": "Catching ThrottlerException inside controllers or wrapping handlers in try/catch, and leaving a throttled WebSocket gateway without an exception listener.",
       "prefer": "A Nest exception filter for ThrottlerException that maps the 429 to your error envelope, with errorMessage carrying the retry hint.",
       "checklist": [
@@ -838,7 +837,7 @@
         "Custom envelopes come from an exception filter, not per-handler try/catch.",
         "WebSocket gateways listen for the exception event."
       ],
-      "example": "@Catch(ThrottlerException)\nexport class ThrottlerExceptionFilter implements ExceptionFilter {\n  catch(exception: ThrottlerException, host: ArgumentsHost) {\n    const res = host.switchToHttp().getResponse();\n    res.status(429).json({ error: \"rate_limited\", message: exception.message });\n  }\n}",
+      "example": "@Catch(ThrottlerException)\nexport class ThrottlerExceptionFilter implements ExceptionFilter {\n  catch(exception: ThrottlerException, host: ArgumentsHost) {\n    const res = host.switchToHttp().getResponse();\n    // Fastify: res.status(429).send(...)\n    res.status(429).json({ error: \"rate_limited\", message: exception.message });\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/nestjs/throttler/blob/919f9c7613d8eec5b991a1ec65630a506749d98d/src/throttler.exception.ts#L1-L14",
       "sources": [

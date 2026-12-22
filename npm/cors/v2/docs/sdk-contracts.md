@@ -9,7 +9,7 @@ code pattern, the failure it produces, and a permalink pinned to `expressjs/cors
 
 | Term | Meaning |
 | --- | --- |
-| `throws` | synchronous exception; cors 2.8.6 contains none |
+| `throws` | synchronous exception; cors 2.8.6 has no `throw` statement, but a preflight throws for `methods: undefined` or `null` |
 | `next(err)` | the error is handed to Express instead of being thrown |
 | `silent` | no error; a header is wrong, reflected or missing |
 | `browser-blocks` | the response is sent but the browser refuses to expose it |
@@ -48,8 +48,8 @@ preflight (the last row of that table is the package engine floor).
 
 | # | Contract | Pattern | Failure | Evidence |
 | --- | --- | --- | --- | --- |
-| 18 | `credentials: true` adds `Access-Control-Allow-Credentials: true` | `cors({ origin: 'https://a.example.com', credentials: true })` | `silent`; with `*` the browser refuses the pair (`browser-blocks`) | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L84-L92) |
-| 19 | `methods` accepts a string or an array | `cors({ methods: ['GET', 'POST'] })` | `silent`; arrays are joined with commas | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L73-L82) |
+| 18 | `credentials: true` adds `Access-Control-Allow-Credentials: true` | `cors({ origin: 'https://a.example.com', credentials: true })` | `silent`; with `*` the browser blocks a request that is sent with credentials (`browser-blocks`) | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L84-L92) |
+| 19 | `methods` accepts a string or an array | `cors({ methods: ['GET', 'POST'] })` | `silent`; arrays are joined with commas. An explicit `undefined` or `null` replaces the default and throws in the preflight | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L73-L82) |
 | 20 | Missing `allowedHeaders` reflects the request headers | preflight with `Access-Control-Request-Headers` | `silent`; any requested header is allowed | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L94-L115) |
 | 21 | `exposedHeaders` is opt-in | `cors({ exposedHeaders: ['X-Request-Id'] })` | `silent`; without it only safelisted headers are readable | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L117-L131) |
 | 22 | `maxAge` is stringified, including `0` | `cors({ maxAge: 0 })` | `silent`; `Access-Control-Max-Age: 0` | [lib/index.js](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/lib/index.js#L133-L142), [HISTORY.md](https://github.com/expressjs/cors/blob/f00a8c1f0af727ffe5ed35f3b2d0b1a7eb4b65bb/HISTORY.md#L7-L10) |

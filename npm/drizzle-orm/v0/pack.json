@@ -49,13 +49,16 @@
       "feature": "pgTableColumns",
       "kind": "call",
       "from": "drizzle-orm/pg-core",
-      "names": ["pgTable"],
+      "names": [
+        "pgTable"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "DRIZZLE-001",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106",
           "requirement": "pgTable() requires a columns map or a callback that returns one.",
           "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
@@ -66,13 +69,16 @@
       "feature": "mysqlTableColumns",
       "kind": "call",
       "from": "drizzle-orm/mysql-core",
-      "names": ["mysqlTable"],
+      "names": [
+        "mysqlTable"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "DRIZZLE-002",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98",
           "requirement": "mysqlTable() requires a columns map or a callback that returns one.",
           "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
@@ -83,13 +89,16 @@
       "feature": "sqliteTableColumns",
       "kind": "call",
       "from": "drizzle-orm/sqlite-core",
-      "names": ["sqliteTable"],
+      "names": [
+        "sqliteTable"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "DRIZZLE-003",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/table.ts#L189-L199",
           "requirement": "sqliteTable() requires a columns map or a callback that returns one.",
           "fix": "Pass the columns object or a (column types) => columns callback as the second argument."
@@ -100,10 +109,14 @@
       "feature": "relationsCallback",
       "kind": "call",
       "from": "drizzle-orm",
-      "names": ["relations"],
+      "names": [
+        "relations"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "function" },
+        "test": {
+          "kind": "function"
+        },
         "rule": {
           "id": "DRIZZLE-004",
           "advisory": true,
@@ -117,13 +130,24 @@
       "feature": "sqlJoinChunks",
       "kind": "call",
       "from": "drizzle-orm",
-      "names": ["sql.join"],
+      "names": [
+        "sql.join"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "array" },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "array"
+            },
+            {
+              "kind": "plainObject"
+            }
+          ]
+        },
         "rule": {
           "id": "DRIZZLE-005",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L537",
           "requirement": "sql.join() requires an array of SQL chunks.",
           "fix": "Pass an array of chunks, for example sql.join([sql`a`, sql`b`], sql`, `)."
@@ -163,18 +187,39 @@
         "drizzle-orm/prisma/mysql",
         "drizzle-orm/prisma/sqlite"
       ],
-      "names": ["drizzle"],
-      "members": ["set"],
-      "fluent": ["update", "set"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "set"
+      ],
+      "fluent": [
+        "update",
+        "set"
+      ],
       "argumentContract": {
         "member": "set",
         "argument": 0,
-        "test": { "kind": "plainObject", "nonEmpty": true },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "nonEmpty": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true
+            },
+            {
+              "kind": "nonEmptyString"
+            }
+          ]
+        },
         "rule": {
           "id": "DRIZZLE-006",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
-          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "requirement": "update().set() requires at least one column value that is not undefined; an empty object throws \"No values to set\" and a missing or null argument throws a TypeError.",
           "fix": "Pass the columns to update, for example .set({ name: 'x' }) or .set({ count: sql`${count} + 1` })."
         }
       }
@@ -204,16 +249,23 @@
         "drizzle-orm/vercel-postgres",
         "drizzle-orm/aws-data-api/pg"
       ],
-      "names": ["drizzle"],
-      "members": ["transaction"],
-      "fluent": ["transaction"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "transaction"
+      ],
+      "fluent": [
+        "transaction"
+      ],
       "argumentContract": {
         "member": "transaction",
         "argument": 0,
-        "test": { "kind": "function" },
+        "test": {
+          "kind": "function"
+        },
         "rule": {
           "id": "DRIZZLE-007",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641",
           "requirement": "transaction() requires a callback that receives the transaction handle.",
           "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
@@ -224,10 +276,14 @@
       "feature": "sqlRawString",
       "kind": "call",
       "from": "drizzle-orm",
-      "names": ["sql.raw"],
+      "names": [
+        "sql.raw"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "noInterpolatedString" },
+        "test": {
+          "kind": "noInterpolatedString"
+        },
         "rule": {
           "id": "DRIZZLE-008",
           "advisory": true,
@@ -254,18 +310,28 @@
         "drizzle-orm/aws-data-api/pg",
         "drizzle-orm/prisma/pg"
       ],
-      "names": ["drizzle"],
-      "members": ["onConflictDoUpdate"],
-      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "onConflictDoUpdate"
+      ],
+      "fluent": [
+        "insert",
+        "values",
+        "onConflictDoUpdate"
+      ],
       "checks": [
         {
           "member": "onConflictDoUpdate",
           "argument": 0,
-          "fields": ["target", "set"],
+          "fields": [
+            "target",
+            "set"
+          ],
           "expect": "present",
           "rule": {
             "id": "DRIZZLE-009",
-            "advisory": true,
             "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
             "requirement": "onConflictDoUpdate() requires both a conflict target and a set map; a missing target or set throws while building the upsert.",
             "fix": "Pass target and set, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
@@ -290,20 +356,34 @@
         "drizzle-orm/aws-data-api/pg",
         "drizzle-orm/prisma/pg"
       ],
-      "names": ["drizzle"],
-      "members": ["onConflictDoUpdate"],
-      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "onConflictDoUpdate"
+      ],
+      "fluent": [
+        "insert",
+        "values",
+        "onConflictDoUpdate"
+      ],
       "checks": [
         {
           "member": "onConflictDoUpdate",
           "argument": 0,
-          "fields": ["set"],
-          "expect": "plainObject",
+          "fields": [
+            "set"
+          ],
+          "expect": "anyOf",
           "nonEmpty": true,
           "allowMissing": true,
+          "anyOf": [
+            "plainObject",
+            "array",
+            "nonEmptyString"
+          ],
           "rule": {
             "id": "DRIZZLE-020",
-            "advisory": true,
             "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L369-L389",
             "requirement": "onConflictDoUpdate() requires a non-empty set map; an empty object throws \"No values to set\" while building the upsert.",
             "fix": "Pass the columns to update, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
@@ -315,10 +395,14 @@
       "feature": "drizzleClient",
       "kind": "call",
       "from": "drizzle-orm/node-postgres",
-      "names": ["drizzle"],
+      "names": [
+        "drizzle"
+      ],
       "argumentContract": {
         "argument": 0,
-        "test": { "kind": "present" },
+        "test": {
+          "kind": "present"
+        },
         "rule": {
           "id": "DRIZZLE-010",
           "advisory": true,
@@ -332,13 +416,20 @@
       "feature": "mysql2SchemaMode",
       "kind": "call",
       "from": "drizzle-orm/mysql2",
-      "names": ["drizzle"],
+      "names": [
+        "drizzle"
+      ],
       "checks": [
         {
           "argument": 1,
-          "fields": ["mode"],
+          "fields": [
+            "mode"
+          ],
           "expect": "present",
-          "when": { "field": "schema", "present": true },
+          "when": {
+            "field": "schema",
+            "present": true
+          },
           "rule": {
             "id": "DRIZZLE-011",
             "advisory": true,
@@ -384,25 +475,64 @@
         "drizzle-orm/prisma/mysql",
         "drizzle-orm/prisma/sqlite"
       ],
-      "names": ["drizzle"],
-      "members": ["values", "set", "from", "delete", "execute", "where", "returning", "limit", "offset", "orderBy", "onConflictDoNothing", "onConflictDoUpdate", "onDuplicateKeyUpdate"],
-      "fluent": ["insert", "values", "update", "set", "select", "from", "delete", "execute", "where", "returning", "limit", "offset", "orderBy", "onConflictDoNothing", "onConflictDoUpdate", "onDuplicateKeyUpdate"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "values",
+        "set",
+        "from",
+        "delete",
+        "execute",
+        "where",
+        "returning",
+        "limit",
+        "offset",
+        "orderBy",
+        "onConflictDoNothing",
+        "onConflictDoUpdate",
+        "onDuplicateKeyUpdate"
+      ],
+      "fluent": [
+        "insert",
+        "values",
+        "update",
+        "set",
+        "select",
+        "from",
+        "delete",
+        "execute",
+        "where",
+        "returning",
+        "limit",
+        "offset",
+        "orderBy",
+        "onConflictDoNothing",
+        "onConflictDoUpdate",
+        "onDuplicateKeyUpdate"
+      ],
       "requireAwait": {
         "id": "DRIZZLE-012",
         "advisory": true,
         "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34",
-        "requirement": "Query builders are lazy thenables: a bare insert/update/delete/select/execute statement never runs.",
-        "fix": "Await, return or assign the builder, for example await db.insert(users).values({ ... })."
+        "requirement": "Query builders are lazy thenables: a bare insert/update/delete/select statement never runs. The same holds for execute(), except on the MySQL drivers, where execute() runs at once and a missing await loses its error.",
+        "fix": "Await or return the builder, for example await db.insert(users).values({ ... }). Assigning it does not run it."
       }
     },
     {
       "feature": "singlestoreEnumValues",
       "kind": "call",
       "from": "drizzle-orm/singlestore-core",
-      "names": ["singlestoreEnum"],
+      "names": [
+        "singlestoreEnum"
+      ],
       "argumentContract": {
         "argument": 1,
-        "test": { "kind": "array", "nonEmpty": true, "allowMissing": true },
+        "test": {
+          "kind": "array",
+          "nonEmpty": true,
+          "allowMissing": true
+        },
         "rule": {
           "id": "DRIZZLE-013",
           "advisory": true,
@@ -416,18 +546,39 @@
       "feature": "updateSetValuesPostgresJs",
       "kind": "instance",
       "from": "drizzle-orm/postgres-js",
-      "names": ["drizzle"],
-      "members": ["set"],
-      "fluent": ["update", "set"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "set"
+      ],
+      "fluent": [
+        "update",
+        "set"
+      ],
       "argumentContract": {
         "member": "set",
         "argument": 0,
-        "test": { "kind": "plainObject", "nonEmpty": true },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "nonEmpty": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true
+            },
+            {
+              "kind": "nonEmptyString"
+            }
+          ]
+        },
         "rule": {
           "id": "DRIZZLE-014",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
-          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "requirement": "update().set() requires at least one column value that is not undefined; an empty object throws \"No values to set\" and a missing or null argument throws a TypeError.",
           "fix": "Pass the columns to update, for example .set({ name: 'x' })."
         }
       }
@@ -436,16 +587,23 @@
       "feature": "transactionCallbackPostgresJs",
       "kind": "instance",
       "from": "drizzle-orm/postgres-js",
-      "names": ["drizzle"],
-      "members": ["transaction"],
-      "fluent": ["transaction"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "transaction"
+      ],
+      "fluent": [
+        "transaction"
+      ],
       "argumentContract": {
         "member": "transaction",
         "argument": 0,
-        "test": { "kind": "function" },
+        "test": {
+          "kind": "function"
+        },
         "rule": {
           "id": "DRIZZLE-015",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L636-L641",
           "requirement": "transaction() requires a callback that receives the transaction handle.",
           "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
@@ -456,18 +614,39 @@
       "feature": "updateSetValuesMysql2",
       "kind": "instance",
       "from": "drizzle-orm/mysql2",
-      "names": ["drizzle"],
-      "members": ["set"],
-      "fluent": ["update", "set"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "set"
+      ],
+      "fluent": [
+        "update",
+        "set"
+      ],
       "argumentContract": {
         "member": "set",
         "argument": 0,
-        "test": { "kind": "plainObject", "nonEmpty": true },
+        "test": {
+          "kind": "anyOf",
+          "tests": [
+            {
+              "kind": "plainObject",
+              "nonEmpty": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true
+            },
+            {
+              "kind": "nonEmptyString"
+            }
+          ]
+        },
         "rule": {
           "id": "DRIZZLE-016",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/utils.ts#L115-L132",
-          "requirement": "update().set() requires at least one column value; an empty object throws \"No values to set\" at runtime.",
+          "requirement": "update().set() requires at least one column value that is not undefined; an empty object throws \"No values to set\" and a missing or null argument throws a TypeError.",
           "fix": "Pass the columns to update, for example .set({ name: 'x' })."
         }
       }
@@ -476,16 +655,23 @@
       "feature": "transactionCallbackMysql2",
       "kind": "instance",
       "from": "drizzle-orm/mysql2",
-      "names": ["drizzle"],
-      "members": ["transaction"],
-      "fluent": ["transaction"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "transaction"
+      ],
+      "fluent": [
+        "transaction"
+      ],
       "argumentContract": {
         "member": "transaction",
         "argument": 0,
-        "test": { "kind": "function" },
+        "test": {
+          "kind": "function"
+        },
         "rule": {
           "id": "DRIZZLE-017",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/db.ts#L480-L488",
           "requirement": "transaction() requires a callback that receives the transaction handle.",
           "fix": "Pass a callback, for example db.transaction(async (tx) => { ... })."
@@ -527,25 +713,52 @@
         "drizzle-orm/prisma/mysql",
         "drizzle-orm/prisma/sqlite"
       ],
-      "names": ["drizzle"],
-      "members": ["values"],
-      "fluent": ["insert", "values"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "values"
+      ],
+      "fluent": [
+        "insert",
+        "values"
+      ],
       "argumentContract": {
         "member": "values",
         "argument": 0,
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "plainObject", "nonEmpty": true },
-            { "kind": "array", "nonEmpty": true }
+            {
+              "kind": "plainObject"
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true
+            },
+            {
+              "kind": "string"
+            },
+            {
+              "kind": "number"
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                true,
+                false
+              ]
+            },
+            {
+              "kind": "function"
+            }
           ]
         },
         "rule": {
           "id": "DRIZZLE-018",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/insert.ts#L84-L90",
-          "requirement": "insert().values() requires a non-empty row object or a non-empty array of rows; an empty array throws \"values() must be called with at least one value\".",
-          "fix": "Pass at least one row, for example .values({ name: 'x' }) or .values([{ name: 'x' }])."
+          "requirement": "insert().values() requires a row object or a non-empty array of rows; an empty array throws \"values() must be called with at least one value\" and a missing or null argument throws a TypeError. An empty object is valid and inserts the column defaults.",
+          "fix": "Pass at least one row, for example .values({ name: 'x' }) or .values([{ name: 'x' }]), and skip the insert when the list is empty."
         }
       }
     },
@@ -584,11 +797,21 @@
         "drizzle-orm/prisma/mysql",
         "drizzle-orm/prisma/sqlite"
       ],
-      "names": ["drizzle"],
-      "members": ["update", "delete"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "update",
+        "delete"
+      ],
       "requireChain": {
-        "after": ["update", "delete"],
-        "mustCall": ["where"],
+        "after": [
+          "update",
+          "delete"
+        ],
+        "mustCall": [
+          "where"
+        ],
         "rule": {
           "id": "DRIZZLE-019",
           "advisory": true,
@@ -610,21 +833,35 @@
         "drizzle-orm/mysql-proxy",
         "drizzle-orm/prisma/mysql"
       ],
-      "names": ["drizzle"],
-      "members": ["onDuplicateKeyUpdate"],
-      "fluent": ["insert", "values", "onDuplicateKeyUpdate"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "onDuplicateKeyUpdate"
+      ],
+      "fluent": [
+        "insert",
+        "values",
+        "onDuplicateKeyUpdate"
+      ],
       "checks": [
         {
           "member": "onDuplicateKeyUpdate",
           "argument": 0,
-          "fields": ["set"],
-          "expect": "plainObject",
+          "fields": [
+            "set"
+          ],
+          "expect": "anyOf",
           "nonEmpty": true,
+          "anyOf": [
+            "plainObject",
+            "array",
+            "nonEmptyString"
+          ],
           "rule": {
             "id": "DRIZZLE-021",
-            "advisory": true,
             "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/query-builders/insert.ts#L273-L279",
-            "requirement": "onDuplicateKeyUpdate() requires a non-empty set map; an empty or missing set throws \"No values to set\" while building the upsert.",
+            "requirement": "onDuplicateKeyUpdate() requires a non-empty set map; an empty set throws \"No values to set\" and a missing set throws a TypeError while building the upsert.",
             "fix": "Pass the columns to update, for example .onDuplicateKeyUpdate({ set: { name: 'x' } })."
           }
         }
@@ -645,22 +882,36 @@
         "drizzle-orm/sqlite-proxy",
         "drizzle-orm/prisma/sqlite"
       ],
-      "names": ["drizzle"],
-      "members": ["onConflictDoUpdate"],
-      "fluent": ["insert", "values", "onConflictDoUpdate"],
+      "names": [
+        "drizzle"
+      ],
+      "members": [
+        "onConflictDoUpdate"
+      ],
+      "fluent": [
+        "insert",
+        "values",
+        "onConflictDoUpdate"
+      ],
       "checks": [
         {
           "member": "onConflictDoUpdate",
           "argument": 0,
-          "fields": ["set"],
-          "expect": "plainObject",
+          "fields": [
+            "set"
+          ],
+          "expect": "anyOf",
           "nonEmpty": true,
+          "anyOf": [
+            "plainObject",
+            "array",
+            "nonEmptyString"
+          ],
           "rule": {
             "id": "DRIZZLE-022",
-            "advisory": true,
             "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sqlite-core/query-builders/insert.ts#L348-L366",
-            "requirement": "onConflictDoUpdate() requires a non-empty set map; an empty or missing set throws \"No values to set\" while building the upsert.",
-            "fix": "Pass the columns to update, for example .onConflictDoUpdate({ set: { name: 'x' } })."
+            "requirement": "onConflictDoUpdate() requires a non-empty set map; an empty set throws \"No values to set\" and a missing set throws a TypeError while building the upsert.",
+            "fix": "Pass a target and the columns to update, for example .onConflictDoUpdate({ target: users.id, set: { name: 'x' } })."
           }
         }
       ]
@@ -669,21 +920,40 @@
       "feature": "mysqlEnumFirstArgument",
       "kind": "call",
       "from": "drizzle-orm/mysql-core",
-      "names": ["mysqlEnum"],
+      "names": [
+        "mysqlEnum"
+      ],
       "argumentContract": {
         "argument": 0,
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "nonEmptyString", "allowMissing": true },
-            { "kind": "oneOf", "values": [""], "allowMissing": true },
-            { "kind": "array", "nonEmpty": true, "allowMissing": true },
-            { "kind": "plainObject", "nonEmpty": true, "allowMissing": true }
+            {
+              "kind": "string",
+              "allowMissing": true
+            },
+            {
+              "kind": "array",
+              "nonEmpty": true
+            },
+            {
+              "kind": "plainObject",
+              "nonEmpty": true
+            },
+            {
+              "kind": "number"
+            },
+            {
+              "kind": "oneOf",
+              "values": [
+                true,
+                false
+              ]
+            }
           ]
         },
         "rule": {
           "id": "DRIZZLE-023",
-          "advisory": true,
           "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/columns/enum.ts#L110-L135",
           "requirement": "mysqlEnum() accepts a name string or a non-empty values array/enum object; an empty array or empty enum object throws.",
           "fix": "Pass a name followed by non-empty values, or a non-empty values array/enum object, for example mysqlEnum('status', ['active', 'inactive'])."
@@ -694,14 +964,24 @@
       "feature": "mysqlEnumValuesArgument",
       "kind": "call",
       "from": "drizzle-orm/mysql-core",
-      "names": ["mysqlEnum"],
+      "names": [
+        "mysqlEnum"
+      ],
       "argumentContract": {
         "argument": 1,
         "test": {
           "kind": "anyOf",
           "tests": [
-            { "kind": "array", "nonEmpty": true, "allowMissing": true },
-            { "kind": "plainObject", "nonEmpty": true, "allowMissing": true }
+            {
+              "kind": "array",
+              "nonEmpty": true,
+              "allowMissing": true
+            },
+            {
+              "kind": "plainObject",
+              "nonEmpty": true,
+              "allowMissing": true
+            }
           ]
         },
         "rule": {
@@ -767,11 +1047,15 @@
   "rawSql": [
     {
       "from": "drizzle-orm",
-      "calls": ["sql"],
-      "templates": ["sql"]
+      "calls": [
+        "sql"
+      ],
+      "templates": [
+        "sql"
+      ]
     }
   ],
-  "bestPractices":   [
+  "bestPractices": [
     {
       "id": "DRIZZLE-BP-001",
       "topic": "core",
@@ -779,29 +1063,30 @@
       "appliesTo": "All dialects",
       "severity": "must",
       "when": "Calling select(), insert(), update(), delete(), execute() or a relational query builder",
-      "guidance": "Drizzle builders are lazy thenables: they assemble SQL while you chain methods and only send it when the builder is awaited, returned or passed to a terminal call. A bare statement such as db.select().from(users); compiles, allocates the query and never executes it. Await the builder, return it to the caller, or hand it to db.batch()/db.$count(); inside a transaction await the builder built from tx.",
-      "avoid": "db.insert(users).values({ email }); with no await, return or assignment",
+      "guidance": "Drizzle builders are lazy thenables: they assemble SQL while you chain methods and only send it when the builder is awaited, returned to a caller that awaits it, or run by .then(), .execute() or db.batch(). A bare statement such as db.insert(users).values({ email }); never reaches the database, and neither does a builder that is only assigned to a variable. Each await runs the query again, so await a builder once. Inside a transaction await the builder built from tx.",
+      "avoid": "db.insert(users).values({ email }); with no await or return",
       "prefer": "await db.insert(users).values({ email })",
       "checklist": [
-        "Every builder call is awaited, returned or passed to batch()/count()",
+        "Every builder call is awaited, returned or passed to db.batch()",
         "A dropped builder is treated as a bug in review, not as a fire-and-forget write",
         "Relational queries (db.query.<table>.findMany()) are awaited as well"
       ],
-      "example": "// never executes\nawait Promise.resolve(db.select().from(users));\n\n// executes\nconst rows = await db.select().from(users).where(eq(users.active, true));",
+      "example": "// never executes: nothing awaits the builder\ndb.insert(users).values({ id: 1, email, tenantId });\n\n// executes\nawait db.insert(users).values({ id: 1, email, tenantId });\nconst rows = await db.select().from(users).where(eq(users.active, true));",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/data-querying.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/query-promise.ts#L27-L34",
       "sources": [
-        "https://orm.drizzle.team/docs/rqb.md"
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/query-builders/query.ts#L65-L67",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/rqb.mdx#L23-L36"
       ]
     },
     {
       "id": "DRIZZLE-BP-002",
       "topic": "core",
-      "title": "Pass the schema to drizzle() so db.query and typed joins resolve",
+      "title": "Pass the schema to drizzle() so db.query works",
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "Creating the drizzle() client",
-      "guidance": "The relational query builder and schema-aware helpers are only attached to the client when the schema object is passed to drizzle(). Passing the schema also lets the client type relations and tables without casts. Keep every table and relation definition in one schema module (or a barrel that re-exports them) so the client and drizzle-kit read the same source of truth.",
+      "guidance": "The relational query builder (db.query) is only filled when the schema object is passed to drizzle(); without it db.query.users is undefined and the call throws a TypeError. Select, insert and join builders take the tables directly and do not need it. Keep every table and relation definition in one schema module (or a barrel that re-exports them) so the client and drizzle-kit read the same source of truth.",
       "avoid": "Create db with drizzle(pool) and then reach for db.query.<table> later",
       "prefer": "drizzle(pool, { schema }) or drizzle({ client: pool, schema }) with a single schema module",
       "checklist": [
@@ -811,31 +1096,33 @@
       ],
       "example": "import * as schema from './schema';\nimport { drizzle } from 'drizzle-orm/node-postgres';\n\nexport const db = drizzle(process.env.DATABASE_URL!, { schema });\nconst rows = await db.query.users.findMany({ with: { posts: true } });",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/schemas.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/db.ts#L76-L89",
       "sources": [
-        "https://orm.drizzle.team/docs/connect-overview.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/rqb.mdx#L23-L36"
       ]
     },
     {
       "id": "DRIZZLE-BP-003",
       "topic": "core",
-      "title": "Compose conditional filters with .$dynamic() instead of string SQL",
+      "title": "Compose conditional filters with and()/or() instead of string SQL",
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A query shape depends on optional filters or pagination flags",
-      "guidance": "Use the builder methods with .$dynamic() (or boolean helpers and()/or()) to build conditional queries: the statement stays typed, the parameters stay bound and the SQL is assembled by the dialect. Concatenating SQL text yourself loses parameter binding, escaping and dialect-specific syntax, and is the main source of injection bugs in query builders.",
+      "guidance": "Collect optional filters as conditions and combine them in one .where() with and()/or(): undefined conditions are skipped, the statement stays typed and the parameters stay bound. .$dynamic() is only needed when a helper function adds clauses to an existing builder; it does not merge conditions, so a second .where() replaces the first one and can drop a tenant filter. Concatenating SQL text yourself loses parameter binding and escaping and is the main source of injection bugs in query builders.",
       "avoid": "Building a SQL string from request flags and passing it to sql.raw()",
-      "prefer": "db.select().from(users).where(and(...conditions)).$dynamic()",
+      "prefer": "db.select().from(users).where(and(...conditions))",
       "checklist": [
         "Optional filters are collected as conditions and combined with and()/or()",
+        ".where() is called once per query, also in $dynamic() helpers",
         "Reusable fragments are typed SQL objects, not strings",
         "Nothing user-supplied is interpolated into sql.raw()"
       ],
-      "example": "const conditions = [eq(users.tenantId, tenantId)];\nif (search) conditions.push(ilike(users.email, `%${search}%`));\nconst rows = await db.select().from(users).where(and(...conditions)).$dynamic();",
+      "example": "const conditions = [eq(users.tenantId, tenantId)];\nif (search) conditions.push(ilike(users.email, `%${search}%`));\nconst rows = await db.select().from(users).where(and(...conditions));",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/dynamic-query-building.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/guides/conditional-filters-in-query.mdx#L18-L60",
       "sources": [
-        "https://orm.drizzle.team/docs/operators.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/dynamic-query-building.mdx#L5-L39",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/expressions/conditions.ts#L104-L125"
       ]
     },
     {
@@ -850,14 +1137,15 @@
       "prefer": "posts.userId integer().notNull().references(() => users.id) plus relations(posts, ({ one }) => ...)",
       "checklist": [
         "Every logical foreign key exists as a .references() column with the intended onDelete behaviour",
-        "relations() is declared for each table used with db.query",
+        "relations() is declared for each table that is loaded through with:",
         "Relation names match the property names used in with:"
       ],
       "example": "export const posts = pgTable('posts', {\n  id: integer().primaryKey(),\n  userId: integer().notNull().references(() => users.id, { onDelete: 'cascade' }),\n});\n\nexport const postsRelations = relations(posts, ({ one }) => ({\n  author: one(users, { fields: [posts.userId], references: [users.id] }),\n}));",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/relations.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/relations.mdx#L236-L247",
       "sources": [
-        "https://orm.drizzle.team/docs/relations-schema-declaration.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/relations.mdx#L295-L369",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/relations.mdx#L64-L115"
       ]
     },
     {
@@ -877,9 +1165,10 @@
       ],
       "example": "export const orders = pgTable('orders', {\n  id: uuid().primaryKey().defaultRandom(),\n  totalCents: integer().notNull(),\n  meta: jsonb().$type<OrderMeta>(),\n  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),\n});",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/column-types.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/column-types/pg.mdx#L527-L590",
       "sources": [
-        "https://orm.drizzle.team/docs/custom-types.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/column-types/pg.mdx#L330-L346",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/column-types/pg.mdx#L459-L470"
       ]
     },
     {
@@ -899,9 +1188,10 @@
       ],
       "example": "export const users = pgTable('users', {\n  id: integer().primaryKey(),\n  email: text().notNull().unique(),\n  age: integer(),\n}, (t) => [check('age_positive', sql`${t.age} >= 0`)]);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/indexes-constraints.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/indexes-constraints.mdx#L190-L198",
       "sources": [
-        "https://orm.drizzle.team/docs/sql-schema-declaration.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/indexes-constraints.mdx#L392-L400",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/indexes-constraints.mdx#L764-L772"
       ]
     },
     {
@@ -921,9 +1211,10 @@
       ],
       "example": "# generate the migration from the schema diff\nnpx drizzle-kit generate\n\n# apply pending migrations\nnpx drizzle-kit migrate",
       "exampleLang": "bash",
-      "source": "https://orm.drizzle.team/docs/migrations.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/drizzle-kit-generate.mdx#L25-L31",
       "sources": [
-        "https://orm.drizzle.team/docs/drizzle-kit-generate.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/drizzle-kit-migrate.mdx#L22-L30",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/migrations.mdx#L17-L42"
       ]
     },
     {
@@ -939,13 +1230,15 @@
       "checklist": [
         "push is limited to local and test databases",
         "CI fails when the schema has uncommitted migration diffs",
-        "Deploy runs migrate with the committed SQL files"
+        "Deploy runs migrate with the committed SQL files",
+        "--force is never used against data you need: it accepts data-loss statements without asking"
       ],
-      "example": "// package.json scripts\n// \"db:push\": \"drizzle-kit push\"          // local only\n// \"db:migrate\": \"drizzle-kit migrate\"     // shared environments",
+      "example": "{\n  \"scripts\": {\n    \"db:push:local\": \"drizzle-kit push\",\n    \"db:generate\": \"drizzle-kit generate\",\n    \"db:migrate\": \"drizzle-kit migrate\"\n  }\n}",
       "exampleLang": "json",
-      "source": "https://orm.drizzle.team/docs/drizzle-kit-push.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/drizzle-kit-push.mdx#L25-L34",
       "sources": [
-        "https://orm.drizzle.team/docs/migrations.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/drizzle-kit-push.mdx#L186-L186",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/migrations.mdx#L17-L42"
       ]
     },
     {
@@ -955,17 +1248,21 @@
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A schema change also requires transforming existing rows",
-      "guidance": "drizzle-kit generates structural DDL; data movement belongs in a custom migration file so the backfill runs in the same ordered, recorded sequence as the schema change. Keep each custom migration idempotent and batched so a retry after a partial failure is safe, and never put the backfill in application boot code.",
+      "guidance": "drizzle-kit generates structural DDL; data movement belongs in a custom migration file so the backfill runs in the same ordered, recorded sequence as the schema change. Create the file with drizzle-kit generate --custom: a file that you only place in the folder is not in the journal and is skipped without an error. Select only rows that are not converted yet, so a second run changes nothing. On PostgreSQL all pending migrations run in one transaction, so split a very large backfill into a separate batched job. Never put the backfill in application boot code.",
       "avoid": "Backfilling rows in a deploy script that runs outside the migration journal",
       "prefer": "A custom migration that runs with the migration and records its completion",
       "checklist": [
         "Data movement is a migration file, not application start-up code",
-        "The backfill is batched and safe to re-run",
+        "The file was created with drizzle-kit generate --custom",
+        "The backfill is safe to re-run",
         "The migration is tested against a realistic row count before production"
       ],
-      "example": "-- drizzle/0007_backfill_orders.sql\nUPDATE orders SET total_cents = total_cents * 100 WHERE total_cents IS NOT NULL AND total_cents < 1000;",
+      "example": "-- created with: npx drizzle-kit generate --custom --name=backfill_total_cents\nUPDATE orders SET total_cents = round(total * 100)\nWHERE total_cents IS NULL AND total IS NOT NULL;",
       "exampleLang": "sql",
-      "source": "https://orm.drizzle.team/docs/kit-custom-migrations.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/kit-custom-migrations.mdx#L23-L46",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/dialect.ts#L94-L111"
+      ]
     },
     {
       "id": "DRIZZLE-BP-010",
@@ -984,9 +1281,9 @@
       ],
       "example": "const rows = await db.select({ id: users.id, email: users.email }).from(users).limit(50);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/select.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/select.mdx#L88-L103",
       "sources": [
-        "https://orm.drizzle.team/docs/rqb.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/rqb.mdx#L312-L330"
       ]
     },
     {
@@ -996,7 +1293,7 @@
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A query needs columns from more than one table",
-      "guidance": "Every join takes an explicit ON condition (eq(users.id, posts.userId)); a missing or broad condition turns into a cross join and a cartesian product. Put the row filters in .where() rather than in the join condition when the filter must narrow the result, and prefer the relational query builder with explicit with: selections when the shape is a nested object.",
+      "guidance": "Every join takes an explicit ON condition (eq(users.id, posts.userId)); a broad condition gives a cartesian product, and a missing one is a syntax error on PostgreSQL but a cartesian product on MySQL and SQLite. Put the row filters in .where() rather than in the join condition when the filter must narrow the result, and prefer the relational query builder with explicit with: selections when the shape is a nested object.",
       "avoid": "leftJoin(posts, sql`true`) or filtering inside the ON clause by accident",
       "prefer": "innerJoin(posts, eq(posts.userId, users.id)).where(eq(posts.published, true))",
       "checklist": [
@@ -1006,9 +1303,10 @@
       ],
       "example": "const rows = await db\n  .select({ user: users.email, title: posts.title })\n  .from(users)\n  .innerJoin(posts, eq(posts.userId, users.id))\n  .where(eq(posts.published, true));",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/joins",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/joins.mdx#L98-L106",
       "sources": [
-        "https://orm.drizzle.team/docs/rqb.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/joins.mdx#L171-L180",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/rqb.mdx#L274-L310"
       ]
     },
     {
@@ -1016,81 +1314,91 @@
       "topic": "queries-and-joins",
       "title": "Bound result sets and paginate deterministically",
       "appliesTo": "All dialects",
-      "severity": "must",
+      "severity": "should",
       "when": "A query can return more rows than a single response should carry",
-      "guidance": "A query without limit() reads the whole result set and, for offset pagination, without orderBy() the rows can repeat or disappear between pages. Always order by a deterministic key (typically id or (createdAt, id)) before applying limit/offset, and validate the page and limit values before they reach the query.",
+      "guidance": "A query without limit() reads the whole result set, and offset pagination without orderBy() can repeat or lose rows between pages. Always order by a deterministic key (typically id or (createdAt, id)) before applying limit/offset. Validate page and limit before they reach the query: Drizzle leaves out the LIMIT clause for a negative or NaN limit and returns every row. Use the same capped value for limit and offset.",
       "avoid": "db.select().from(posts).offset(page * 20).limit(20) without orderBy",
       "prefer": "orderBy(desc(posts.createdAt), desc(posts.id)) with a bounded limit()",
       "checklist": [
         "Every list query has orderBy and limit",
         "Offset pagination sorts by a unique tiebreaker",
-        "Page and limit are validated and capped before the query"
+        "Page and limit are validated and capped, and offset uses the capped limit"
       ],
-      "example": "const rows = await db\n  .select()\n  .from(posts)\n  .orderBy(desc(posts.createdAt), desc(posts.id))\n  .limit(Math.min(limit, 100))\n  .offset((Math.max(page, 1) - 1) * limit);",
+      "example": "const pageSize = Math.min(Math.max(Math.trunc(limit) || 20, 1), 100);\nconst pageNumber = Math.max(Math.trunc(page) || 1, 1);\nconst rows = await db\n  .select()\n  .from(posts)\n  .orderBy(desc(posts.createdAt), desc(posts.id))\n  .limit(pageSize)\n  .offset((pageNumber - 1) * pageSize);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/select.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/guides/limit-offset-pagination.mdx#L21-L41",
       "sources": [
-        "https://orm.drizzle.team/docs/guides/cursor-based-pagination"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/select.mdx#L366-L377"
       ]
     },
     {
       "id": "DRIZZLE-BP-013",
       "topic": "transactions-and-locking",
       "title": "Use tx exclusively inside db.transaction()",
-      "appliesTo": "All dialects",
+      "appliesTo": "Drivers with interactive transactions",
       "severity": "must",
       "when": "Running more than one statement that must succeed together",
-      "guidance": "db.transaction(async (tx) => ...) opens the transaction, passes a handle bound to it and commits when the callback resolves or rolls back when it throws. Statements executed on the outer db inside the callback run on a different connection outside the transaction, so they are neither atomic nor rolled back. Always build the statements from tx inside the callback.",
+      "guidance": "db.transaction(async (tx) => ...) opens the transaction, passes a handle bound to it and commits when the callback resolves or rolls back when it throws. With a pool, statements executed on the outer db inside the callback run on a different connection outside the transaction, so they are not rolled back, and with a pool of one connection they wait forever. Always build the statements from tx inside the callback. Synchronous SQLite drivers need a synchronous callback: better-sqlite3 throws for an async one, and sql.js commits at the first await, so a later error is not rolled back.",
       "avoid": "Awaiting db.insert(...) inside the transaction callback instead of tx.insert(...)",
       "prefer": "await db.transaction(async (tx) => { await tx.insert(...); })",
       "checklist": [
         "Every statement inside the callback uses the tx handle",
         "Rollback is triggered by throwing, not by silently returning",
-        "Nested transactions receive their own tx handle"
+        "Nested transactions receive their own tx handle",
+        "better-sqlite3 and the other synchronous SQLite drivers get a callback without async or await"
       ],
       "example": "await db.transaction(async (tx) => {\n  const [order] = await tx.insert(orders).values({ totalCents }).returning();\n  await tx.update(stock).set({ reserved: sql`${stock.reserved} + 1` }).where(eq(stock.sku, sku));\n  return order;\n});",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/transactions.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/transactions.mdx#L10-L19",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/node-postgres/session.ts#L280-L300",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql-js/session.ts#L51-L65"
+      ]
     },
     {
       "id": "DRIZZLE-BP-014",
       "topic": "transactions-and-locking",
       "title": "Pick the SQLite transaction behavior for write transactions",
-      "appliesTo": "SQLite",
+      "appliesTo": "SQLite drivers that use the behavior option (better-sqlite3, bun-sqlite, sql.js, expo-sqlite, op-sqlite)",
       "severity": "should",
-      "when": "Opening a write transaction on SQLite (better-sqlite3, libSQL, D1)",
-      "guidance": "SQLite transactions accept a behavior: 'deferred' (the default), 'immediate' or 'exclusive'. A deferred transaction starts as a reader and upgrades on the first write, which can fail with SQLITE_BUSY when another connection wrote in between. For transactions that certainly write, request behavior: 'immediate' so the write lock is taken up front and the busy timeout applies cleanly.",
+      "when": "Opening a write transaction on better-sqlite3, bun-sqlite or another synchronous SQLite driver",
+      "guidance": "SQLite transactions accept a behavior: 'deferred' (the default), 'immediate' or 'exclusive'. A deferred transaction starts as a reader and upgrades on the first write, which can fail with SQLITE_BUSY when another connection wrote in between. For transactions that certainly write, request behavior: 'immediate' so the write lock is taken up front and the busy timeout applies cleanly. The libSQL driver ignores behavior and always opens a write transaction. The D1 driver sends BEGIN, which D1 does not support: use db.batch() there.",
       "avoid": "Long deferred transactions that write near the end and hit SQLITE_BUSY",
-      "prefer": "db.transaction(async (tx) => { ... }, { behavior: 'immediate' })",
+      "prefer": "db.transaction((tx) => { ... }, { behavior: 'immediate' })",
       "checklist": [
         "Write transactions declare behavior: 'immediate'",
         "busy_timeout is configured on the SQLite connection",
         "Transactions stay short and do not await unrelated I/O"
       ],
-      "example": "await db.transaction(async (tx) => {\n  await tx.update(accounts).set({ balance: sql`${accounts.balance} - ${amount}` }).where(eq(accounts.id, from));\n  await tx.update(accounts).set({ balance: sql`${accounts.balance} + ${amount}` }).where(eq(accounts.id, to));\n}, { behavior: 'immediate' });",
+      "example": "db.transaction((tx) => {\n  tx.update(accounts).set({ balance: sql`${accounts.balance} - ${amount}` }).where(eq(accounts.id, from)).run();\n  tx.update(accounts).set({ balance: sql`${accounts.balance} + ${amount}` }).where(eq(accounts.id, to)).run();\n}, { behavior: 'immediate' });",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/sqlite/transactions.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/transactions.mdx#L136-L150",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/better-sqlite3/session.ts#L75-L82",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/libsql/session.ts#L107-L112"
+      ]
     },
     {
       "id": "DRIZZLE-BP-015",
       "topic": "transactions-and-locking",
       "title": "Batch independent statements into one round trip",
-      "appliesTo": "PostgreSQL, libSQL, D1",
+      "appliesTo": "neon-http, netlify-db, libSQL, D1, sqlite-proxy",
       "severity": "should",
       "when": "Several statements can run together without intermediate application logic",
-      "guidance": "db.batch([...]) sends the statements as one transaction over a single round trip on the PostgreSQL drivers that support pipelining, and on libSQL/D1 it runs them in an implicit transaction. That removes per-statement latency and gives atomicity for free, but the batch rejects as a whole when one statement fails, so only use it when the statements do not need to inspect each other's results.",
+      "guidance": "db.batch([...]) sends the statements in one round trip: neon-http runs them as one Neon transaction, and libSQL and D1 run them in an implicit transaction. That removes per-statement latency and makes the group atomic, but the batch rejects as a whole when one statement fails, so only use it when the statements do not need to inspect each other's results. TCP drivers such as node-postgres, postgres-js and mysql2 have no db.batch(): use db.transaction() there.",
       "avoid": "A loop of awaited statements when the results are never read in between",
       "prefer": "await db.batch([stmtA, stmtB, stmtC])",
       "checklist": [
         "Batched statements do not depend on each other's results",
-        "The batch is used on drivers that implement it (PostgreSQL drivers, libSQL, D1)",
+        "The driver implements batch(): neon-http, netlify-db, libSQL, D1 or sqlite-proxy",
         "Failure handling assumes the whole batch rolls back"
       ],
       "example": "const [updated, inserted] = await db.batch([\n  db.update(stock).set({ reserved: sql`${stock.reserved} + 1` }).where(eq(stock.sku, sku)).returning(),\n  db.insert(audit).values({ sku, action: 'reserve' }).returning(),\n]);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/batch.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/batch-api.mdx#L4-L32",
       "sources": [
-        "https://orm.drizzle.team/docs/sqlite/batch-api.md"
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/neon-http/session.ts#L199-L219",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/libsql/session.ts#L77-L90"
       ]
     },
     {
@@ -1110,7 +1418,10 @@
       ],
       "example": "const rows = await db.execute(sql`select * from users where tenant_id = ${tenantId}`);\n// unsafe: sql.raw(`select * from users where tenant_id = ${tenantId}`)",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/sql.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/sql.mdx#L27-L51",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/sql.mdx#L130-L150"
+      ]
     },
     {
       "id": "DRIZZLE-BP-017",
@@ -1129,26 +1440,33 @@
       ],
       "example": "const cols = sql.join(selected.map((c) => sql.identifier(c)), sql`, `);\nconst where = sql.empty();\nwhere.append(sql` where status = ${status}`);\nawait db.execute(sql`select ${cols} from users${where}`);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/sql.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/sql.mdx#L211-L248",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/sql.mdx#L281-L312",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L528-L553"
+      ]
     },
     {
       "id": "DRIZZLE-BP-018",
       "topic": "raw-sql-and-security",
-      "title": "Use codecs for column encryption and transformation",
+      "title": "Use customType for column encryption and transformation",
       "appliesTo": "All dialects",
       "severity": "should",
       "when": "A column must be encrypted, masked or transformed between the driver value and the application value",
-      "guidance": "Codecs attach a getDriverValue/driverName pair to a column type so the conversion happens at the column boundary, consistently for every read and write. That keeps encryption and encoding inside the schema instead of repeating it in every query, and it keeps the TypeScript type aligned with the value the application actually sees.",
+      "guidance": "customType takes toDriver and fromDriver functions, so the conversion happens at the column boundary for every read and write that goes through the column. That keeps encryption and encoding inside the schema instead of repeating it in every query, and it keeps the TypeScript type aligned with the value the application sees. eq() also passes its value through toDriver, so a column encrypted with a random IV cannot be searched by equality.",
       "avoid": "Encrypting in some call sites and not others, or casting in every query",
-      "prefer": "A column type with a codec that encrypts on write and decrypts on read",
+      "prefer": "A customType column that encrypts in toDriver and decrypts in fromDriver",
       "checklist": [
-        "Sensitive columns carry a codec in the schema, not per-query handling",
+        "Sensitive columns use a customType in the schema, not per-query handling",
         "Key material comes from configuration or a KMS, never from the schema file",
         "Encoding round-trips are covered by a test"
       ],
       "example": "const encryptedText = customType<{ data: string; driverData: string }>({\n  dataType: () => 'text',\n  toDriver: (value) => encrypt(value, key),\n  fromDriver: (value) => decrypt(value, key),\n});",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/codecs.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/columns/custom.ts#L70-L87",
+      "sources": [
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/custom-types.mdx#L206-L260"
+      ]
     },
     {
       "id": "DRIZZLE-BP-019",
@@ -1167,9 +1485,9 @@
       ],
       "example": "import { Pool } from 'pg';\nimport { drizzle } from 'drizzle-orm/node-postgres';\nimport * as schema from './schema';\n\nexport const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10 });\nexport const db = drizzle(pool, { schema });",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/perf-serverless.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/perf-serverless.mdx#L3-L18",
       "sources": [
-        "https://orm.drizzle.team/docs/connect-overview.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/connect-overview.mdx#L14-L25"
       ]
     },
     {
@@ -1179,7 +1497,7 @@
       "appliesTo": "Serverless and edge runtimes",
       "severity": "should",
       "when": "Choosing between node-postgres, postgres-js, neon-http, neon-serverless, d1 or libsql",
-      "guidance": "TCP drivers (node-postgres, postgres-js) need a long-lived socket and suit classic servers; HTTP drivers (neon-http, xata-http, d1) suit edge and short-lived functions. Interactive transactions require a driver that can hold a session (neon-serverless, node-postgres), so a pooler in transaction mode also needs the driver's transaction support checked. Choose the driver per runtime instead of forcing one everywhere.",
+      "guidance": "TCP drivers (node-postgres, postgres-js) need a long-lived socket and suit classic servers; HTTP drivers (neon-http, xata-http, d1) suit edge and short-lived functions. Interactive transactions require a driver that can hold a session (neon-serverless, node-postgres); db.transaction() throws with neon-http and xata-http. A pooler in transaction mode supports transactions but may not support prepared statements: with postgres-js pass prepare: false. Choose the driver per runtime instead of forcing one everywhere.",
       "avoid": "Using an HTTP driver where a transaction is required, or a TCP pool in an edge worker",
       "prefer": "A driver whose transport matches the runtime and the transaction requirements",
       "checklist": [
@@ -1187,11 +1505,12 @@
         "Pool sizes plus the platform concurrency stay under the database connection limit",
         "The connection string points at a pooler configured for the chosen transport"
       ],
-      "example": "// edge / serverless HTTP\nimport { drizzle } from 'drizzle-orm/neon-http';\nexport const db = drizzle(process.env.DATABASE_URL!);\n\n// server with transactions\nimport { drizzle as drizzlePg } from 'drizzle-orm/neon-serverless';",
+      "example": "// edge / serverless HTTP\nimport { drizzle } from 'drizzle-orm/neon-http';\nexport const db = drizzle(process.env.DATABASE_URL!);\n\n// server with transactions\nimport { drizzle as drizzleWs } from 'drizzle-orm/neon-serverless';\nexport const txDb = drizzleWs(process.env.DATABASE_URL!);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/connect-overview.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/connect-neon.mdx#L20-L26",
       "sources": [
-        "https://orm.drizzle.team/docs/perf-serverless.md"
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/neon-http/session.ts#L248-L254",
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/connect-supabase.mdx#L49-L56"
       ]
     },
     {
@@ -1201,19 +1520,19 @@
       "appliesTo": "Node servers",
       "severity": "should",
       "when": "The process receives SIGTERM or a deployment rolls instances",
-      "guidance": "An open pg Pool keeps sockets and the event loop alive; draining it on SIGTERM lets in-flight queries finish and releases server-side connections so a rolling deploy does not hit the connection limit. Set an explicit max on the pool so a burst of traffic cannot exhaust the database's connection slots.",
-      "avoid": "Leaving the pool open on shutdown, or letting max default to an unbounded value",
-      "prefer": "pool.end() on SIGTERM plus an explicit max",
+      "guidance": "An open pg Pool keeps sockets and the event loop alive; draining it on SIGTERM lets in-flight queries finish and releases server-side connections so a rolling deploy does not hit the connection limit. End the pool only after the HTTP server has closed, otherwise running requests fail. pg uses at most 10 clients per pool by default: set max on purpose so that all instances together stay under the limit.",
+      "avoid": "Leaving the pool open on shutdown, or calling pool.end() while requests still run",
+      "prefer": "pool.end() after server.close() has finished, plus an explicit max",
       "checklist": [
         "SIGTERM handler stops accepting traffic, awaits draining, then calls pool.end()",
         "pool max is set and reviewed against the database limit",
         "Idle clients are configured with a reasonable idleTimeoutMillis"
       ],
-      "example": "process.on('SIGTERM', async () => {\n  server.close();\n  await pool.end();\n});",
+      "example": "process.once('SIGTERM', () => {\n  server.close(() => pool.end());\n});",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/connect-overview.md",
+      "source": "https://node-postgres.com/apis/pool",
       "sources": [
-        "https://orm.drizzle.team/docs/perf-serverless.md"
+        "https://github.com/brianc/node-postgres/blob/cd877a57612a39335a97b593111710d26126279d/packages/pg-pool/index.js#L89"
       ]
     },
     {
@@ -1221,7 +1540,7 @@
       "topic": "performance-and-indexing",
       "title": "Declare indexes in the schema and ship them as migrations",
       "appliesTo": "All dialects",
-      "severity": "must",
+      "severity": "should",
       "when": "A query filters, joins or sorts on a column",
       "guidance": "Indexes declared with index()/uniqueIndex() in the table extras callback are part of the schema diff, so drizzle-kit generates the matching CREATE INDEX in a migration and the index lands with the code that needs it. Creating indexes ad hoc in the database leaves the schema out of sync and the next migration may try to create or drop something unexpected.",
       "avoid": "Creating an index manually in production for a query added in the same release",
@@ -1233,7 +1552,7 @@
       ],
       "example": "export const users = pgTable('users', {\n  id: integer().primaryKey(),\n  tenantId: integer().notNull(),\n  createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),\n}, (t) => [index('users_tenant_created_idx').on(t.tenantId, t.createdAt)]);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/indexes-constraints.md"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/indexes-constraints.mdx#L995-L1012"
     },
     {
       "id": "DRIZZLE-BP-023",
@@ -1252,7 +1571,7 @@
       ],
       "example": "const [total] = await db.select({ count: count() }).from(posts).where(filter);\nconst rows = await db.select().from(posts).where(filter).limit(20);",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/guides/count-rows"
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/guides/count-rows.mdx#L22-L36"
     },
     {
       "id": "DRIZZLE-BP-024",
@@ -1263,17 +1582,18 @@
       "when": "The same query shape runs many times per process",
       "guidance": "Prepared statements parse and plan once per name and reuse the compiled statement; placeholders move the only varying values out of the query shape. Declare both at module scope so a serverless container or a long-lived server reuses them across requests, and give every prepared statement a unique name per connection.",
       "avoid": "Building and parsing an identical large query for every request",
-      "prefer": "const q = db.select().from(users).where(eq(users.id, placeholder('id'))).prepare('user_by_id')",
+      "prefer": "const q = db.select().from(users).where(eq(users.id, sql.placeholder('id'))).prepare('user_by_id')",
       "checklist": [
         "Hot repeated queries use .prepare(name)",
         "Prepared statements are declared outside the request handler",
         "Names unique per connection, and placeholders supplied with .execute({ ... })"
       ],
-      "example": "const userById = db\n  .select()\n  .from(users)\n  .where(eq(users.id, placeholder('id')))\n  .prepare('user_by_id');\n\nconst user = await userById.execute({ id });",
+      "example": "const userById = db\n  .select()\n  .from(users)\n  .where(eq(users.id, sql.placeholder('id')))\n  .prepare('user_by_id');\n\nconst user = await userById.execute({ id });",
       "exampleLang": "ts",
-      "source": "https://orm.drizzle.team/docs/perf-queries.md",
+      "source": "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/perf-queries.mdx#L20-L31",
       "sources": [
-        "https://orm.drizzle.team/docs/perf-serverless.md"
+        "https://github.com/drizzle-team/drizzle-orm-docs/blob/11695b74b84979f2ba9641009608d38fe0efbbe8/src/content/docs/perf-queries.mdx#L68-L82",
+        "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/sql/sql.ts#L607-L610"
       ]
     }
   ]

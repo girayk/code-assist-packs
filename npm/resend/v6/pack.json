@@ -172,9 +172,8 @@
             "id": "RESEND-006",
             "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L130-L137",
             "test": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.spec.ts#L915-L958",
-            "requirement": "resend.webhooks.verify() is synchronous and takes ONE object argument: { payload, headers: { id, timestamp, signature }, webhookSecret }. verify() maps headers.id/timestamp/signature onto the webhook-id, webhook-timestamp and webhook-signature headers that standardwebhooks verifies, so three positional arguments, a parsed JSON body, or the raw svix-id/svix-timestamp/svix-signature header bag all leave a required value undefined and verification throws.",
-            "fix": "Call resend.webhooks.verify({ payload: rawBodyText, headers: { id: svixId, timestamp: svixTimestamp, signature: svixSignature }, webhookSecret: process.env.RESEND_WEBHOOK_SECRET }) inside try/catch, reading the three values from the svix-id, svix-timestamp and svix-signature request headers.",
-            "advisory": true
+            "requirement": "resend.webhooks.verify() is synchronous and takes ONE object argument: { payload, headers: { id, timestamp, signature }, webhookSecret }. verify() maps headers.id/timestamp/signature onto the webhook-id, webhook-timestamp and webhook-signature headers that standardwebhooks verifies, so three positional arguments or the raw svix-id/svix-timestamp/svix-signature header bag leave a required value undefined, and verification throws. A parsed JSON body throws 'Expected payload to be of type string or Buffer.'",
+            "fix": "Call resend.webhooks.verify({ payload: rawBodyText, headers: { id: svixId, timestamp: svixTimestamp, signature: svixSignature }, webhookSecret: process.env.RESEND_WEBHOOK_SECRET }) inside try/catch, reading the three values from the svix-id, svix-timestamp and svix-signature request headers."
           }
         }
       ]
@@ -205,7 +204,7 @@
           "rule": {
             "id": "RESEND-007",
             "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/contacts/contacts.ts#L133-L167",
-            "requirement": "contacts.get/update/remove accept a plain id string OR an options object that must carry `id` or `email`. With neither, the SDK returns { data: null, error: { name: \"missing_required_field\", message: \"Missing `id` or `email` field.\" } } and never calls the API.",
+            "requirement": "contacts.get and contacts.remove accept a plain id string OR an options object that must carry `id` or `email`; contacts.update takes only the object. With neither key, the SDK returns { data: null, error: { name: \"missing_required_field\", message: \"Missing `id` or `email` field.\" } } and never calls the API.",
             "fix": "Call resend.contacts.get({ email }) / { id } (or pass the id string), and make sure the object you build always has one of the two keys.",
             "advisory": true
           }
@@ -327,7 +326,7 @@
       "appliesTo": "Every resend.* API call (emails, batch, broadcasts, contacts, domains, webhooks, ...)",
       "severity": "must",
       "when": "Whenever you await a Resend resource method and act on its outcome.",
-      "guidance": "Every resource method resolves to a discriminated result: either `{ data, error: null, headers }` or `{ data: null, error: ErrorResponse, headers }`. Non-2xx responses, unparseable error bodies and network failures all resolve with `error` filled in; the SDK never rejects for an API error. `ErrorResponse` carries `name` (a code such as validation_error, missing_required_field, rate_limit_exceeded, concurrent_idempotent_requests, application_error), `message` and `statusCode` (null for client-side failures). If you only wrap the call in try/catch you will silently treat a failed send as success and read `data.id` off a `null` data object.",
+      "guidance": "Every resource method resolves to a discriminated result: either `{ data, error: null, headers }` or `{ data: null, error: ErrorResponse, headers }`. Non-2xx responses, unparseable error bodies and network failures all resolve with `error` filled in; the SDK never rejects for an API error. It throws only before the request, for example when a react body is rendered without @react-email/render. `ErrorResponse` carries `name` (a code such as validation_error, missing_required_field, rate_limit_exceeded, concurrent_idempotent_requests, application_error), `message` and `statusCode` (null for client-side failures). If you only wrap the call in try/catch you will silently treat a failed send as success and read `data.id` off a `null` data object.",
       "avoid": "try { await resend.emails.send(...) } catch {} with no error check - a 422 or 429 resolves normally and is lost.",
       "prefer": "const { data, error } = await resend.emails.send(...); if (error) { ...; return; } use data.id.",
       "checklist": [
@@ -351,16 +350,16 @@
       "appliesTo": "Retry logic, circuit breakers and alerting around Resend calls",
       "severity": "should",
       "when": "When classifying a failed send for retry, alerting or user-facing messaging.",
-      "guidance": "An API rejection keeps the HTTP status and the server error name, while a transport problem is normalised to `name: \"application_error\"` with `statusCode: null` and the message 'Unable to fetch data. The request could not be resolved.'. An aborted request (user cancel or AbortSignal.timeout) lands in the same shape, so check `signal.aborted` next to `error.statusCode === null` instead of matching message text. When only the status is available, 4xx means fix the request (bad from address, validation, restricted key), 429 means slow down, and 5xx/statusCode null means retry with backoff.",
+      "guidance": "An API rejection keeps the HTTP status and the server error name, while a transport problem is normalised to `name: \"application_error\"` with `statusCode: null` and the message 'Unable to fetch data. The request could not be resolved.'. Errors that the SDK finds before it sends a request (missing_required_field, invalid_parameter, missing_api_key, invalid_api_key) have statusCode null too. An aborted request (user cancel or AbortSignal.timeout) lands in the same shape, so check `signal.aborted` next to `error.statusCode === null` instead of matching message text. When only the status is available, 4xx means fix the request (bad from address, validation, restricted key), 429 means slow down, and 5xx, or application_error with statusCode null, means retry with backoff.",
       "avoid": "Treating every error the same, or comparing error.message strings to detect timeouts.",
-      "prefer": "Branch on error.statusCode (null = transport), error.name, and signal.aborted for cancellation.",
+      "prefer": "Branch on error.name first (application_error with statusCode null = transport), then error.statusCode, and signal.aborted for cancellation.",
       "checklist": [
         "Log error.statusCode, error.name and the request path for every failure.",
-        "Treat statusCode === null as retryable transport trouble, not a validation bug.",
+        "Treat application_error with statusCode null as transport trouble; any other name with statusCode null is a bug in the call",
         "Use AbortSignal.timeout(ms) and inspect signal.aborted to distinguish your own timeout.",
         "Alert separately on 401/403 (credentials, domain) versus 429/5xx (capacity)."
       ],
-      "example": "const signal = AbortSignal.timeout(5000);\nconst { data, error } = await resend.emails.send(payload, { signal });\n\nif (error) {\n  if (error.statusCode === null && signal.aborted) {\n    // Cancelled or timed out by us - safe to retry later.\n  } else if (error.statusCode === null) {\n    // Network failure: retry with backoff.\n  } else if (error.statusCode === 429) {\n    // Rate limit or quota: honour retry-after, slow down.\n  } else if (error.statusCode! >= 500) {\n    // Resend side: retry with backoff.\n  } else {\n    // 4xx: do not retry, fix the request.\n  }\n}",
+      "example": "const signal = AbortSignal.timeout(5000);\nconst { data, error } = await resend.emails.send(payload, { signal });\n\nif (error) {\n  if (error.name === 'application_error' && signal.aborted) {\n    // Cancelled or timed out by us - safe to retry later.\n  } else if (error.name === 'application_error' && error.statusCode === null) {\n    // Network failure: retry with backoff.\n  } else if (error.statusCode === 429) {\n    // Rate limit or quota: honour retry-after, slow down.\n  } else if ((error.statusCode ?? 0) >= 500) {\n    // Resend side: retry with backoff.\n  } else {\n    // 4xx or refused by the SDK: do not retry, fix the request.\n  }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/readme.md#L151-L160",
       "sources": [
@@ -399,7 +398,7 @@
       "appliesTo": "New code written against resend 6.x",
       "severity": "info",
       "when": "You are integrating a Resend capability and are tempted to call resend.post/get/fetchRequest directly.",
-      "guidance": "The v6 client exposes typed resources on the instance: `emails` (plus `emails.attachments`, `emails.receiving`), `batch`, `broadcasts`, `contacts` (plus `contacts.imports`, `contacts.segments`, `contacts.topics`), `contactProperties`, `domains` (plus `domains.claims`, `domains.forge`), `events`, `segments`, `topics`, `templates`, `suppressions` (plus `suppressions.batch`), `webhooks` (plus `webhooks.events`), `apiKeys`, `automations` (plus `automations.runs`), `automationRuns`, `inboxes` (plus `inboxes.threads`, `inboxes.drafts`, `inboxes.labels`, `inboxes.agent`), `logs`, `oauthGrants` and `usage`. Each resource builds its own path, converts camelCase options to the snake_case wire format and returns the same `{ data, error, headers }` envelope, so calling `resend.post(\"/emails\")` by hand loses type safety and the camelCase translation.",
+      "guidance": "The v6 client exposes typed resources on the instance: `emails` (plus `emails.attachments`, `emails.receiving`), `batch`, `broadcasts`, `contacts` (plus `contacts.imports`, `contacts.segments`, `contacts.topics`), `contactProperties`, `domains` (plus `domains.claims`, `domains.forge`), `events`, `segments`, `topics`, `templates`, `suppressions` (plus `suppressions.batch`), `webhooks` (plus `webhooks.events`), `apiKeys`, `automations` (plus `automations.runs`), `inboxes` (plus `inboxes.threads`, `inboxes.drafts`, `inboxes.labels`, `inboxes.agent`), `logs`, `oauthGrants` and `usage`. Each resource builds its own path, converts camelCase options to the snake_case wire format and returns the same `{ data, error, headers }` envelope, so calling `resend.post(\"/emails\")` by hand loses type safety and the camelCase translation.",
       "avoid": "resend.post(\"/emails\", { reply_to: ... }) and other hand-built paths or snake_case literals.",
       "prefer": "resend.emails.send({ replyTo }), resend.contacts.list({ segmentId }), resend.domains.verify(id).",
       "checklist": [
@@ -456,7 +455,7 @@
         "Type payload objects as CreateEmailOptions so excess keys fail the build.",
         "Check the outgoing body in tests when a field seems ignored."
       ],
-      "example": "await resend.emails.send({\n  from: 'Acme <onboarding@acme.com>',\n  to: ['delivered@resend.dev'],\n  replyTo: 'support@acme.com',        // -> reply_to\n  subject: 'Your invoice',\n  html: '<p>Attached.</p>',\n  scheduledAt: '2026-12-20T09:00:00.000Z', // -> scheduled_at\n  tags: [{ name: 'category', value: 'billing' }],\n});",
+      "example": "await resend.emails.send({\n  from: 'Acme <onboarding@acme.com>',\n  to: ['delivered@resend.dev'],\n  replyTo: 'support@acme.com',        // -> reply_to\n  subject: 'Your invoice',\n  html: '<p>Attached.</p>',\n  scheduledAt: new Date(Date.now() + 86_400_000).toISOString(), // -> scheduled_at\n  tags: [{ name: 'category', value: 'billing' }],\n});",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/common/utils/parse-email-to-api-options.ts#L41-L64",
       "sources": [
@@ -495,7 +494,7 @@
       "appliesTo": "Transactional emails sent with emails.send/create",
       "severity": "should",
       "when": "Authoring any new transactional email template.",
-      "guidance": "The CreateEmailOptions type is a union: at least one of `react`, `html` or `text` is required, and the template variant forbids all three. Resend auto-generates a text part from html when you omit it, but hand-written plain text reads better in text-only clients and improves deliverability signals. Keep the content single-sourced: do not pass both a pre-rendered html string and a react element, and do not mix template with html/text/react - the union makes those combinations invalid and the runtime only sends whichever body survives serialisation.",
+      "guidance": "The CreateEmailOptions type is a union: at least one of `react`, `html` or `text` is required, and the template variant forbids all three. Resend auto-generates a text part from html when you omit it, but hand-written plain text reads better in text-only clients and improves deliverability signals. Keep the content single-sourced: do not pass both a pre-rendered html string and a react element, and do not mix template with html/text/react - the union makes those combinations invalid. At runtime react replaces html, and html together with template is sent as it is.",
       "avoid": "Shipping html only, or passing html alongside template.",
       "prefer": "html for formatting plus a short text alternative (or react alone, which renders to html).",
       "checklist": [
@@ -504,7 +503,7 @@
         "Keep the subject free of newlines and under ~78 characters.",
         "Store templates as components or published templates, not inline strings per call site."
       ],
-      "example": "await resend.emails.send({\n  from: 'Acme <onboarding@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your invoice is ready',\n  html: '<p>Your invoice is ready. <a href=\"/billing\">View it in your dashboard</a>.</p>',\n  text: 'Your invoice is ready. View it in your dashboard.',\n});",
+      "example": "await resend.emails.send({\n  from: 'Acme <onboarding@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your invoice is ready',\n  html: '<p>Your invoice is ready. <a href=\"https://app.acme.com/billing\">View it in your dashboard</a>.</p>',\n  text: 'Your invoice is ready. View it: https://app.acme.com/billing',\n});",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/emails/interfaces/create-email-options.interface.ts#L112-L120",
       "sources": [
@@ -519,16 +518,16 @@
       "appliesTo": "resend.templates.* and email sends that reference a template",
       "severity": "should",
       "when": "Several services or a non-engineer team edit the same email content.",
-      "guidance": "A template email is `{ template: { id, variables } }` with `from` and `subject` optional (they can be stored on the template). `variables` values may be string or number. Because the template variant of CreateEmailOptions sets `html?: never; text?: never; react?: never`, mixing content with a template is a type error; strip the body fields instead of passing both. `templates.create()` and `templates.duplicate()` return a thenable ChainableTemplateResult, so `create()` can be awaited normally or chained with `.publish()` to publish the new version in one step - and `.publish()` is a separate HTTP request that takes its own request options.",
+      "guidance": "A template email is `{ template: { id, variables } }` with `from` and `subject` optional (they can be stored on the template). `variables` values may be string or number. The template text uses three braces, `{{{NUMBER}}}`, and each variable is declared in `variables` with key, type and an optional fallbackValue. Because the template variant of CreateEmailOptions sets `html?: never; text?: never; react?: never`, mixing content with a template is a type error; strip the body fields instead of passing both. `templates.create()` and `templates.duplicate()` return a thenable ChainableTemplateResult, so `create()` can be awaited normally or chained with `.publish()` to publish the new version in one step - and `.publish()` is a separate HTTP request that takes its own request options.",
       "avoid": "Passing html together with template, or forgetting to publish: an unpublished template version is not used by sends.",
       "prefer": "create() -> .publish() for new versions, and emails.send({ from, to, template: { id, variables } }).",
       "checklist": [
         "Create or update the template, then publish it before sending.",
-        "Keep variable keys under 50 characters and values under 2,000.",
+        "Declare each variable in templates.create; keep keys under 50 characters and values under 2,000",
         "Omit from/subject in the send when the template owns them.",
         "Use templates.duplicate() to fork before editing a live template."
       ],
-      "example": "// Create and publish a new template version in one chain.\nconst created = await resend.templates\n  .create({ name: 'invoice-ready', html: '<p>Invoice {{number}} is ready.</p>' })\n  .publish();\n\n// Send with the published template only - no html/text/react.\nconst { data, error } = await resend.emails.send({\n  from: 'Acme <billing@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your invoice is ready',\n  template: { id: 'tmpl_1234', variables: { number: 42 } },\n});",
+      "example": "// Create and publish a new template version in one chain.\nconst created = await resend.templates\n  .create({\n    name: 'invoice-ready',\n    html: '<p>Invoice {{{NUMBER}}} is ready.</p>',\n    variables: [{ key: 'NUMBER', type: 'number', fallbackValue: 0 }],\n  })\n  .publish();\nif (created.error) throw new Error(created.error.message);\n\n// Send with the published template only - no html/text/react.\nconst { data, error } = await resend.emails.send({\n  from: 'Acme <billing@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your invoice is ready',\n  template: { id: created.data.id, variables: { NUMBER: 42 } },\n});",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/templates/templates.ts#L43-L69",
       "sources": [
@@ -567,14 +566,14 @@
       "appliesTo": "emails.send/create attachments; custom headers on transactional mail",
       "severity": "should",
       "when": "An email needs a file attachment, an inline image, or custom headers.",
-      "guidance": "Attachment `content` may be a base64 string, Buffer, Uint8Array or ArrayBuffer; the SDK base64-encodes tagged binary for you (JSON.stringify would otherwise turn it into an index map), and `filename`, `contentType`, `path` and `contentId` are mapped to the wire names content_type and content_id. Set `contentId` to send an inline image referenced as `cid:<contentId>` in the HTML. The total message size after encoding is capped at 40 MB per email, and the batch endpoint does not support attachments at all, so large or bulk attachments belong in a single send. Custom headers are limited to the typed EmailHeaders keys (for example X-Entity-Ref-ID, In-Reply-To, List-Unsubscribe, OTP-Token); arbitrary header names are not accepted by the type.",
-      "avoid": "Base64-encoding binary yourself into a JSON string, attaching to batch emails, or inventing arbitrary header keys.",
+      "guidance": "Attachment `content` may be a base64 string, Buffer, Uint8Array or ArrayBuffer; the SDK base64-encodes tagged binary for you (JSON.stringify would otherwise turn it into an index map), and `filename`, `contentType`, `path` and `contentId` are mapped to the wire names content_type and content_id. Set `contentId` to send an inline image referenced as `cid:<contentId>` in the HTML. The total message size after encoding is capped at 40 MB per email, and the batch endpoint does not support attachments at all, so large or bulk attachments belong in a single send. Custom headers go into `headers`. EmailHeaders documents the common ones (X-Entity-Ref-ID, In-Reply-To, List-Unsubscribe, OTP-Token) and accepts any other name with a text value.",
+      "avoid": "Base64-encoding binary yourself into a JSON string or attaching to batch emails.",
       "prefer": "content: Buffer / Uint8Array with filename and contentType; contentId for inline images.",
       "checklist": [
         "Let the SDK encode Buffer/Uint8Array attachment content.",
         "Keep total attachments under 40 MB after base64 encoding.",
         "Use contentId plus cid: URLs for inline images.",
-        "Use X-Entity-Ref-ID or In-Reply-To from EmailHeaders for threading, not ad-hoc headers."
+        "Use In-Reply-To and References to keep a thread; a unique X-Entity-Ref-ID stops Gmail from threading"
       ],
       "example": "import { readFile } from 'node:fs/promises';\n\nconst pdf = await readFile('./invoice.pdf');\n\nawait resend.emails.send({\n  from: 'Acme <billing@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your invoice',\n  html: '<p>Invoice attached.</p><img src=\"cid:logo\" alt=\"Acme\" />',\n  headers: { 'X-Entity-Ref-ID': invoiceId },\n  attachments: [\n    { filename: 'invoice.pdf', content: pdf, contentType: 'application/pdf' },\n    { filename: 'logo.png', content: logoBase64, contentId: 'logo' },\n  ],\n});",
       "exampleLang": "ts",
@@ -600,7 +599,7 @@
         "Never include attachments in batch items.",
         "Check the returned data array aligns with the input order when you need each id."
       ],
-      "example": "const emails = invoices.map((invoice) => ({\n  from: 'Acme <billing@acme.com>',\n  to: invoice.email,\n  subject: 'Invoice ' + invoice.number + ' is ready',\n  html: '<p>Invoice ' + invoice.number + ' is ready.</p>',\n}));\n\nfor (let i = 0; i < emails.length; i += 100) {\n  const chunk = emails.slice(i, i + 100);\n  const { data, error } = await resend.batch.send(chunk);\n  if (error) throw new Error(error.message);\n  console.log('queued', data.data.length, 'emails');\n}",
+      "example": "const emails = invoices.map((invoice) => ({\n  from: 'Acme <billing@acme.com>',\n  to: invoice.email,\n  subject: 'Invoice ' + invoice.number + ' is ready',\n  html: '<p>Invoice ' + invoice.number + ' is ready.</p>',\n}));\n\nfor (let i = 0; i < emails.length; i += 100) {\n  const chunk = emails.slice(i, i + 100);\n  const { data, error } = await resend.batch.send(chunk, {\n    idempotencyKey: `invoices/${runId}/${i}`, // a repeated run does not send this chunk again\n  });\n  if (error) throw new Error(error.message);\n  console.log('queued', data.data.length, 'emails');\n}",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/batch/batch.ts#L22-L55",
       "sources": [
@@ -663,7 +662,7 @@
       "appliesTo": "emails.send, batch items, broadcasts.send and emails.update/cancel",
       "severity": "should",
       "when": "Delivery must happen later than the API call, or must be revocable before it goes out.",
-      "guidance": "Set `scheduledAt` on the email payload (ISO 8601 such as 2026-12-20T09:00:00.000Z, or natural language such as \"in 2 days\") and keep the returned id: `emails.update({ id, scheduledAt })` reschedules a still-scheduled email and `emails.cancel(id)` cancels it. Both return `{ object: \"email\", id }`. Because scheduled emails live server-side, the id is the only handle you get - store it with your own record so a later cancel/reschedule is possible. Broadcasts schedule differently: pass `send: true` together with `scheduledAt` on create, or call `broadcasts.send(id, { scheduledAt })` on a draft; `scheduledAt` is not allowed on a draft that is not being sent.",
+      "guidance": "Set `scheduledAt` on the email payload (ISO 8601 such as 2026-12-20T09:00:00.000Z, or natural language such as \"in 2 days\") at most 30 days ahead, and keep the returned id: `emails.update({ id, scheduledAt })` reschedules a still-scheduled email and `emails.cancel(id)` cancels it. Both return `{ object: \"email\", id }`. Because scheduled emails live server-side, the id is the only handle you get - store it with your own record so a later cancel/reschedule is possible. Broadcasts schedule differently: pass `send: true` together with `scheduledAt` on create, or call `broadcasts.send(id, { scheduledAt })` on a draft; `scheduledAt` is not allowed on a draft that is not being sent.",
       "avoid": "Losing the email id after scheduling, or passing scheduledAt on broadcasts.create without send: true.",
       "prefer": "Persist the returned id, then emails.update/cancel or broadcasts.cancel in the same transaction flow.",
       "checklist": [
@@ -672,7 +671,7 @@
         "Reschedule with emails.update({ id, scheduledAt }) instead of cancelling and re-sending.",
         "Cancel through emails.cancel(id) / broadcasts.cancel(id) when the triggering condition disappears."
       ],
-      "example": "const { data, error } = await resend.emails.send({\n  from: 'Acme <reminders@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your trial ends tomorrow',\n  text: 'Renew to keep your workspace.',\n  scheduledAt: 'in 2 days',\n});\n\nif (error) throw new Error(error.message);\nawait db.scheduledEmails.insert({ resendId: data.id, userId });\n\n// Later - reschedule or cancel before it is sent:\nawait resend.emails.update({ id: data.id, scheduledAt: '2026-12-24T09:00:00.000Z' });\nawait resend.emails.cancel(data.id);",
+      "example": "const { data, error } = await resend.emails.send({\n  from: 'Acme <reminders@acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'Your trial ends tomorrow',\n  text: 'Renew to keep your workspace.',\n  scheduledAt: 'in 2 days',\n});\n\nif (error) throw new Error(error.message);\nawait db.scheduledEmails.insert({ resendId: data.id, userId });\n\n// Later - reschedule or cancel before it is sent:\nawait resend.emails.update({ id: data.id, scheduledAt: new Date(Date.now() + 3 * 86_400_000).toISOString() });\n// or: await resend.emails.cancel(data.id); // a canceled email cannot be rescheduled",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/emails/emails.ts#L104-L128",
       "sources": [
@@ -692,11 +691,11 @@
       "prefer": "broadcasts.create + broadcasts.send for campaigns; emails.send for 1:1 transactional mail.",
       "checklist": [
         "Create the broadcast as a draft, review it, then send or schedule it.",
-        "Pass segmentId (not the deprecated audienceId) and optionally topicId.",
+        "Pass segmentId (not the deprecated audienceId) and optionally topicId; put {{{RESEND_UNSUBSCRIBE_URL}}} in the body",
         "Read recipients() / clickedLinks() for reporting instead of building your own event table.",
         "Keep marketing on its own verified subdomain to protect transactional reputation."
       ],
-      "example": "const { data: draft, error } = await resend.broadcasts.create({\n  segmentId: 'seg_1234',\n  from: 'Acme <news@updates.acme.com>',\n  replyTo: 'support@acme.com',\n  subject: 'December product update',\n  html: '<h1>What shipped</h1>',\n});\n\nif (error) throw new Error(error.message);\n\nawait resend.broadcasts.send(draft.id, { scheduledAt: '2026-12-21T09:00:00.000Z' });\n\nconst stats = await resend.broadcasts.recipients(draft.id, { type: 'delivered', limit: 100 });",
+      "example": "const { data: draft, error } = await resend.broadcasts.create({\n  segmentId: 'seg_1234',\n  from: 'Acme <news@updates.acme.com>',\n  replyTo: 'support@acme.com',\n  subject: 'December product update',\n  html: '<h1>What shipped</h1><p><a href=\"{{{RESEND_UNSUBSCRIBE_URL}}}\">Unsubscribe</a></p>',\n});\n\nif (error) throw new Error(error.message);\n\nawait resend.broadcasts.send(draft.id, { scheduledAt: 'in 2 days' });\n\n// after it was sent:\nconst stats = await resend.broadcasts.recipients(draft.id, { type: 'delivered', limit: 100 });",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/broadcasts/broadcasts.ts#L59-L99",
       "sources": [
@@ -711,7 +710,7 @@
       "appliesTo": "emails.send/create, batch.send/create and inbox draft sends",
       "severity": "must",
       "when": "A send is triggered by an event, job or user action that can be retried (webhook, queue redelivery, manual retry).",
-      "guidance": "Pass `idempotencyKey` in the SECOND argument so the SDK sets the Idempotency-Key header; Resend stores the key for 24 hours and returns the original response for a repeat of the same request instead of sending again. Keys must be 1-256 characters, unique per API request, and are only honoured on Send Email, Send Batch and the inbox send/reply/forward endpoints. If you retry with a different body under the same key, the API answers 409 `invalid_idempotent_request`; if another request with that key is still in flight you get 409 `concurrent_idempotent_requests`; a key longer than 256 characters or empty returns 400 `invalid_idempotency_key`.",
+      "guidance": "Pass `idempotencyKey` in the SECOND argument so the SDK sets the Idempotency-Key header; Resend stores the key for 24 hours and returns the original response for a repeat of the same request instead of sending again. Keys must be 1-256 characters, unique per API request, and are only honoured on Send Email, Send Batch and the inbox send/reply/forward endpoints. If you retry with a different body under the same key, the API answers 409 `invalid_idempotent_request`; if another request with that key is still in flight you get 409 `concurrent_idempotent_requests`; a key longer than 256 characters returns 400 `invalid_idempotency_key`. The SDK does not send an empty key at all, so the email goes out without protection.",
       "avoid": "Generating a fresh idempotency key on every attempt (that defeats deduplication) or random UUIDs that are not tied to the event.",
       "prefer": "A deterministic key derived from the triggering event, e.g. invoice-paid/<invoiceId>, reused across retries.",
       "checklist": [
@@ -759,7 +758,7 @@
       "appliesTo": "Wrappers and queues that call Resend on behalf of users",
       "severity": "must",
       "when": "Implementing retry/backoff around resend.* calls.",
-      "guidance": "Retry when `error.statusCode` is null (network/abort), 429 or >= 500; everything else is deterministic and must fail fast. A 429 with name rate_limit_exceeded is rate limiting (honour the retry-after header), while daily_quota_exceeded and monthly_quota_exceeded are quota stops that no retry can fix. 409 responses carry two idempotency-specific names: concurrent_idempotent_requests (another attempt with the same key is in flight - retry soon) and invalid_idempotent_request (the body changed under the same key - do not retry). `resource_in_use` (409) means a dependent resource blocks a delete. Bound attempts, add jitter, and always retry with the same idempotency key.",
+      "guidance": "Retry when `error.name` is application_error with statusCode null (network/abort), on 429 and >= 500, and on concurrent_idempotent_requests; everything else is deterministic and must fail fast. Errors that the SDK finds before the request, such as missing_required_field, have statusCode null too. A 429 with name rate_limit_exceeded is rate limiting (honour the retry-after header), while daily_quota_exceeded and monthly_quota_exceeded are quota stops that no retry can fix. 409 responses carry two idempotency-specific names: concurrent_idempotent_requests (another attempt with the same key is in flight - retry soon) and invalid_idempotent_request (the body changed under the same key - do not retry). `resource_in_use` (409) means a dependent resource blocks a delete. Bound attempts, add jitter, and always retry with the same idempotency key.",
       "avoid": "Blanket 3-attempt retries on every error, or retrying 400/422 responses that will never succeed.",
       "prefer": "A classifier that maps statusCode + error.name to retry/fail-fast/pause-queue.",
       "checklist": [
@@ -768,7 +767,7 @@
         "Reuse the identical payload and idempotency key on every attempt.",
         "Cap attempts and add exponential backoff with jitter."
       ],
-      "example": "function shouldRetry(error: { name: string; statusCode: number | null }) {\n  if (error.name === 'daily_quota_exceeded' || error.name === 'monthly_quota_exceeded') return false;\n  if (error.name === 'invalid_idempotent_request') return false;\n  if (error.statusCode === null) return true;            // transport / abort\n  if (error.statusCode === 429) return true;             // rate limit\n  if (error.statusCode >= 500) return true;              // server side\n  return false;                                          // 400/401/403/404/422 fail fast\n}\n\nif (error && shouldRetry(error)) {\n  await scheduleRetry({ payload, idempotencyKey, delayMs: 500 * 2 ** attempt });\n}",
+      "example": "function shouldRetry(error: { name: string; statusCode: number | null }) {\n  if (error.name === 'daily_quota_exceeded' || error.name === 'monthly_quota_exceeded') return false;\n  if (error.name === 'invalid_idempotent_request') return false;\n  if (error.name === 'concurrent_idempotent_requests') return true;\n  if (error.statusCode === null) return error.name === 'application_error'; // transport / abort\n  if (error.statusCode === 429) return true;             // rate limit\n  if (error.statusCode >= 500) return true;              // server side\n  return false;                                          // 400/401/403/404/422 fail fast\n}\n\nif (error && shouldRetry(error)) {\n  await scheduleRetry({ payload, idempotencyKey, delayMs: 500 * 2 ** attempt });\n}",
       "exampleLang": "ts",
       "source": "https://resend.com/docs/api-reference/errors.md",
       "sources": [
@@ -816,7 +815,7 @@
         "Return 400 when verify throws; do not process the payload.",
         "Read the secret from RESEND_WEBHOOK_SECRET, never from the request."
       ],
-      "example": "import { NextResponse, type NextRequest } from 'next/server';\nimport { resend } from '@/lib/resend';\n\nexport async function POST(req: NextRequest) {\n  const payload = await req.text(); // raw body, not req.json()\n\n  try {\n    const event = resend.webhooks.verify({\n      payload,\n      headers: {\n        id: req.headers.get('svix-id') ?? '',\n        timestamp: req.headers.get('svix-timestamp') ?? '',\n        signature: req.headers.get('svix-signature') ?? '',\n      },\n      webhookSecret: process.env.RESEND_WEBHOOK_SECRET!,\n    });\n\n    // event.type is one of email.sent, email.delivered, email.bounced, ...\n    await handleEvent(event);\n    return NextResponse.json({ received: true });\n  } catch {\n    return new NextResponse('Invalid webhook', { status: 400 });\n  }\n}",
+      "example": "import { NextResponse, type NextRequest } from 'next/server';\nimport { resend } from '@/lib/resend';\n\nexport async function POST(req: NextRequest) {\n  const payload = await req.text(); // raw body, not req.json()\n  let event: ReturnType<typeof resend.webhooks.verify>;\n  try {\n    event = resend.webhooks.verify({\n      payload,\n      headers: {\n        id: req.headers.get('svix-id') ?? '',\n        timestamp: req.headers.get('svix-timestamp') ?? '',\n        signature: req.headers.get('svix-signature') ?? '',\n      },\n      webhookSecret: process.env.RESEND_WEBHOOK_SECRET!,\n    });\n  } catch {\n    return new NextResponse('Invalid webhook', { status: 400 });\n  }\n  // event.type is one of email.sent, email.delivered, email.bounced, ...\n  await handleEvent(event); // an error here answers 500, and Resend retries\n  return NextResponse.json({ received: true });\n}",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L130-L137",
       "sources": [
@@ -831,7 +830,7 @@
       "appliesTo": "Every call to resend.webhooks.verify",
       "severity": "must",
       "when": "Building the headers object for webhook verification.",
-      "guidance": "Resend signs webhooks with the Svix-compatible scheme, so the three request headers are `svix-id`, `svix-timestamp` and `svix-signature`. The SDK expects them renamed to `headers: { id, timestamp, signature }` and maps them onto the webhook-id, webhook-timestamp and webhook-signature fields that the underlying standardwebhooks library verifies. Passing the raw header bag leaves all three undefined and verification throws. Header lookups are case-insensitive in Fetch API Headers and Node request objects, so read them by name rather than indexing a plain object with the lowercase key.",
+      "guidance": "Resend signs webhooks with the Svix-compatible scheme, so the three request headers are `svix-id`, `svix-timestamp` and `svix-signature`. The SDK expects them renamed to `headers: { id, timestamp, signature }` and maps them onto the webhook-id, webhook-timestamp and webhook-signature fields that the underlying standardwebhooks library verifies. Passing the raw header bag leaves all three undefined and verification throws. Fetch API Headers.get is case-insensitive. The headers object of a Node request has lowercase keys, so req.headers['svix-id'] works there.",
       "avoid": "verify({ payload, headers: req.headers, webhookSecret }) or inventing your own header names.",
       "prefer": "headers: { id, timestamp, signature } populated from the three svix-* headers.",
       "checklist": [
@@ -879,19 +878,20 @@
       "appliesTo": "resend.webhooks.create/update/remove/rotateSigningSecret",
       "severity": "should",
       "when": "Provisioning webhook endpoints per environment or rotating leaked signing secrets.",
-      "guidance": "`webhooks.create({ endpoint, events })` returns the endpoint with its signing secret; `webhooks.update(id, { endpoint, events, status })` toggles an endpoint between enabled and disabled, and `webhooks.remove(id)` deletes it. Rotate a compromised secret with `webhooks.rotateSigningSecret(id)` and deploy the new value before you rely on it, because the old signature stops verifying. Subscribe to the smallest event list you actually process (email.sent, email.delivered, email.bounced, email.complained, email.failed, email.delivery_delayed, contact.*, suppression.*, domain.*, inbox.* ...) to keep request volume and noise low. Treat the signing secret like an API key: environment variable, never in source control.",
+      "guidance": "`webhooks.create({ endpoint, events })` returns the endpoint with its signing secret; `webhooks.update(id, { endpoint, events, status })` toggles an endpoint between enabled and disabled, and `webhooks.remove(id)` deletes it. Rotate a compromised secret with `webhooks.rotateSigningSecret(id)` and deploy the new value within 24 hours: until then deliveries are signed with both secrets, after that only with the new one. Subscribe to the smallest event list you actually process (email.sent, email.delivered, email.bounced, email.complained, email.failed, email.delivery_delayed, contact.*, suppression.*, domain.*, inbox.* ...) to keep request volume and noise low. Treat the signing secret like an API key: environment variable, never in source control.",
       "avoid": "Subscribing every event type \"just in case\", or storing the signing secret in the database next to logs.",
       "prefer": "Declare the event list per environment in infrastructure code; rotate secrets with rotateSigningSecret.",
       "checklist": [
         "Create the endpoint per environment with an explicit events array.",
         "Store the returned signing secret in the secret manager / env var.",
-        "Rotate on suspicion and redeploy before disabling the old secret.",
+        "Rotate on suspicion and deploy the new secret within 24 hours",
         "Disable instead of delete when you need the history during an incident."
       ],
-      "example": "const { data: hook, error } = await resend.webhooks.create({\n  endpoint: WEBHOOK_ENDPOINT, // e.g. the public URL of your webhook route\n  events: ['email.delivered', 'email.bounced', 'email.complained', 'email.failed'],\n});\n\nif (error) throw new Error(error.message);\nconsole.log('store this secret:', hook.signing_secret);\n\n// Rotate later:\nconst rotated = await resend.webhooks.rotateSigningSecret(hook.id);\nconsole.log('new secret:', rotated.data?.signing_secret);\n\n// Pause an endpoint during an incident:\nawait resend.webhooks.update(hook.id, { status: 'disabled' });",
+      "example": "const { data: hook, error } = await resend.webhooks.create({\n  endpoint: WEBHOOK_ENDPOINT, // e.g. the public URL of your webhook route\n  events: ['email.delivered', 'email.bounced', 'email.complained', 'email.failed'],\n});\n\nif (error) throw new Error(error.message);\nawait secrets.put('RESEND_WEBHOOK_SECRET', hook.signing_secret); // never log it\n\n// Rotate later:\nconst rotated = await resend.webhooks.rotateSigningSecret(hook.id);\nif (rotated.data) await secrets.put('RESEND_WEBHOOK_SECRET', rotated.data.signing_secret);\n\n// Pause an endpoint during an incident:\nawait resend.webhooks.update(hook.id, { status: 'disabled' });",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/webhooks/webhooks.ts#L55-L128",
       "sources": [
+        "https://resend.com/docs/api-reference/webhooks/rotate-signing-secret.md",
         "https://resend.com/docs/webhooks/create-webhook.md",
         "https://resend.com/docs/webhooks/event-types.md"
       ]
@@ -936,7 +936,7 @@
         "Poll domains.get(id) and require status === \"verified\" before enabling sends.",
         "Log per-record status to distinguish DKIM from SPF/MX failures."
       ],
-      "example": "const { data: domain, error } = await resend.domains.create({\n  name: 'mail.acme.com',\n  region: 'us-east-1',\n});\n\nif (error) throw new Error(error.message);\n\nfor (const record of domain.records) {\n  console.log(record.record, record.type, record.name, record.value, record.status);\n}\n\nawait resend.domains.verify(domain.id);\n\nconst { data: fresh } = await resend.domains.get(domain.id);\nif (fresh.status !== 'verified') {\n  console.warn('records still pending:', fresh.records.map((r) => r.record + ':' + r.status));\n}",
+      "example": "const { data: domain, error } = await resend.domains.create({\n  name: 'mail.acme.com',\n  region: 'us-east-1',\n});\n\nif (error) throw new Error(error.message);\n\nfor (const record of domain.records) {\n  console.log(record.record, record.type, record.name, record.value, record.status);\n}\n\nawait resend.domains.verify(domain.id);\n\nconst { data: fresh, error: getError } = await resend.domains.get(domain.id);\nif (getError) throw new Error(getError.message);\nif (fresh.status !== 'verified') {\n  console.warn('records still pending:', fresh.records.map((r) => r.record + ':' + r.status));\n}",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/domains/domains.ts#L50-L85",
       "sources": [
@@ -960,7 +960,7 @@
         "Set tls: \"enforced\" when you control the recipient side expectations.",
         "Keep customReturnPath DNS records in the same change as the domain."
       ],
-      "example": "const { data } = await resend.domains.create({\n  name: 'mail.acme.eu',\n  region: 'eu-west-1',\n  customReturnPath: 'bounce',\n  trackingSubdomain: 'links',\n  openTracking: true,\n  clickTracking: true,\n  tls: 'enforced',\n  capabilities: { sending: 'enabled', receiving: 'disabled' },\n});\n\n// Later, adjust tracking without recreating the domain:\nawait resend.domains.update({ id: data.id, clickTracking: false });",
+      "example": "const { data, error } = await resend.domains.create({\n  name: 'mail.acme.eu',\n  region: 'eu-west-1',\n  customReturnPath: 'bounce',\n  trackingSubdomain: 'links',\n  openTracking: true,\n  clickTracking: true,\n  tls: 'enforced',\n  capabilities: { sending: 'enabled', receiving: 'disabled' },\n});\nif (error) throw new Error(error.message);\n\n// Later, adjust tracking without recreating the domain:\nawait resend.domains.update({ id: data.id, clickTracking: false });",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/domains/interfaces/create-domain-options.interface.ts#L10-L20",
       "sources": [
@@ -973,18 +973,18 @@
       "topic": "domains-and-deliverability",
       "title": "React to bounces and complaints: maintain suppressions and never retry hard bounces",
       "appliesTo": "resend.suppressions.*, webhook events email.bounced / email.complained / email.suppressed",
-      "severity": "must",
+      "severity": "should",
       "when": "Running any recurring or user-generated sending list.",
       "guidance": "Repeatedly mailing bounced or complaining addresses destroys domain reputation. Subscribe to `email.bounced`, `email.complained`, `email.suppressed` and `email.delivery_delayed` webhooks, and keep your own do-not-send table in sync with `resend.suppressions.list()` / `suppressions.get(idOrEmail)`. `suppressions.add({ email })` (or the batch form `suppressions.batch.add({ emails: [...] })`) puts an address on the suppression list and `suppressions.remove(idOrEmail)` clears it after an explicit re-opt-in. Resend already suppresses hard-bounced addresses, so an attempt to send to one returns the `email.suppressed` event instead of a delivery - filter those addresses before you build the batch so you do not waste requests.",
       "avoid": "Retrying a hard bounce, ignoring email.complained, or keeping a permanent blocklist only in dashboard settings nobody reads.",
       "prefer": "Webhook-driven suppression sync plus a pre-send filter against suppressions.list().",
       "checklist": [
         "Subscribe to email.bounced, email.complained and email.suppressed.",
-        "Mirror suppressions into your own do-not-send table.",
+        "Mirror suppressions into your own do-not-send table; follow has_more, one page has at most 100 entries",
         "Add addresses with suppressions.add and remove only on explicit re-opt-in.",
         "Filter the recipient list before building a batch or broadcast."
       ],
-      "example": "// Webhook side: keep the local do-not-send table current\nif (event.type === 'email.bounced' || event.type === 'email.complained') {\n  await db.suppressions.upsert({ email: event.data.to[0], reason: event.type });\n}\n\n// Maintenance: import existing suppression entries\nconst { data } = await resend.suppressions.list({ limit: 100 });\nfor (const entry of data?.data ?? []) {\n  await db.suppressions.upsert({ email: entry.email, reason: entry.origin });\n}\n\n// Add one manually after an abuse report\nawait resend.suppressions.add({ email: 'abuse@example.com' });",
+      "example": "// Webhook side: keep the local do-not-send table current\nif (event.type === 'email.bounced' || event.type === 'email.complained') {\n  await db.suppressions.upsert({ email: event.data.to[0], reason: event.type });\n}\n\n// Maintenance: import existing suppression entries (first page; loop with after while has_more)\nconst { data } = await resend.suppressions.list({ limit: 100 });\nfor (const entry of data?.data ?? []) {\n  await db.suppressions.upsert({ email: entry.email, reason: entry.origin });\n}\n\n// Add one manually after an abuse report\nawait resend.suppressions.add({ email: 'abuse@example.com' });",
       "exampleLang": "ts",
       "source": "https://github.com/resend/resend-node/blob/661d35a1f91fc9505e0a2c6c7c84abb45a3f6b11/src/suppressions/suppressions.ts#L41-L92",
       "sources": [
@@ -1006,7 +1006,7 @@
         "Publish a DMARC record on the organizational domain.",
         "Send marketing from a separate subdomain from transactional mail.",
         "Add List-Unsubscribe and List-Unsubscribe-Post headers to bulk mail.",
-        "Verify the 5-header set (SPF, DKIM, DMARC, MX, tracking) after DNS changes with domains.verify."
+        "Check SPF, DKIM and MX with domains.verify; it does not check the DMARC record, so look that up in DNS"
       ],
       "example": "await resend.emails.send({\n  from: 'Acme Updates <news@updates.acme.com>',\n  to: ['delivered@resend.dev'],\n  subject: 'December product update',\n  html: '<h1>What shipped</h1>',\n  headers: {\n    'List-Unsubscribe': '<' + unsubscribeUrl + '>', // one-click unsubscribe endpoint\n    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',\n  },\n});",
       "exampleLang": "ts",
@@ -1023,7 +1023,7 @@
       "appliesTo": "Key provisioning, environment configuration and repository hygiene",
       "severity": "must",
       "when": "Creating a Resend API key for a service, or reviewing how keys are stored.",
-      "guidance": "API keys are bearer credentials: anyone holding a `re_` key can send mail from your verified domains and, with full access, read contacts, domains and webhooks. Create one key per service with `apiKeys.create({ name, permission: \"sending_access\", domain_id })` so a compromised mailer can only send, and pass the key by environment variable (RESEND_API_KEY) or a secret manager. Never ship a key in a browser bundle, a `NEXT_PUBLIC_*` variable, a mobile app or a git commit: the SDK calls the REST API directly from wherever it runs, so any client-side usage exposes the key. Note that `domain_id` is the one snake_case option the uploader API expects, unlike the camelCase names elsewhere.",
+      "guidance": "API keys are bearer credentials: anyone holding a `re_` key can send mail from your verified domains and, with full access, read contacts, domains and webhooks. Create one key per service with `apiKeys.create({ name, permission: \"sending_access\", domain_id })` so a compromised mailer can only send, and pass the key by environment variable (RESEND_API_KEY) or a secret manager. Never ship a key in a browser bundle, a `NEXT_PUBLIC_*` variable, a mobile app or a git commit: the SDK calls the REST API directly from wherever it runs, so any client-side usage exposes the key. Note that `domain_id` is the one snake_case option this method expects, unlike the camelCase names elsewhere.",
       "avoid": "One shared full_access key across every service, or a key inlined into client-side code and committed to the repo.",
       "prefer": "Per-service sending_access keys in env vars, rotated on a schedule and after any leak.",
       "checklist": [
@@ -1095,7 +1095,7 @@
       "appliesTo": "Error handling in any service that sends mail for users",
       "severity": "should",
       "when": "Writing the failure branch of a send path or a global handler.",
-      "guidance": "A single \"email failed\" branch hides recoverable from unrecoverable failures. `restricted_api_key` (401) means the key lacks full access for a non-send endpoint; `missing_required_field` / `validation_error` / `invalid_from_address` mean the request itself is wrong and retrying is pointless; `rate_limit_exceeded` (429) wants backoff while `daily_quota_exceeded` and `monthly_quota_exceeded` (429) mean the plan quota is gone until it resets or you upgrade; `concurrent_idempotent_requests` (409) is a transient clash on the same key while `invalid_idempotent_request` (409) means the payload changed under one key; `resource_in_use` (409) on a delete names the dependents in `used_by`. `invalid_parameter` with the message 'Path parameters cannot be `.` or `..`.' is the SDK refusing an id that would escape the path - validate ids before calling.",
+      "guidance": "A single \"email failed\" branch hides recoverable from unrecoverable failures. `restricted_api_key` means the key is limited to sending (401) or not active (403); `missing_required_field` / `validation_error` / `invalid_from_address` mean the request itself is wrong and retrying is pointless; `rate_limit_exceeded` (429) wants backoff while `daily_quota_exceeded` and `monthly_quota_exceeded` (429) mean the plan quota is gone until it resets or you upgrade; `concurrent_idempotent_requests` (409) is a transient clash on the same key while `invalid_idempotent_request` (409) means the payload changed under one key; `resource_in_use` (409) on a delete names the dependents in `used_by`. `invalid_parameter` with the message 'Path parameters cannot be `.` or `..`.' is the SDK refusing an id that would escape the path - validate ids before calling.",
       "avoid": "A generic \"Something went wrong\" toast for every error, or retrying restricted_api_key forever.",
       "prefer": "A switch on error.name that returns actionable messages and picks retry vs fail-fast.",
       "checklist": [
@@ -1119,7 +1119,7 @@
       "appliesTo": "Resource methods that interpolate an id (emails.get, contacts.get, domains.remove, templates.get, ...)",
       "severity": "should",
       "when": "An id, email address or cursor comes from a request, a CSV import or another system.",
-      "guidance": "Resource methods interpolate ids straight into the URL path (for example `/emails/${id}`), so an id containing path traversal would reach another endpoint. The SDK defends the client: it checks every path for `.` or `..` segments (including percent-encoded and backslash forms) and returns `{ data: null, error: { name: \"invalid_parameter\", message: \"Path parameters cannot be `.` or `..`.\" } }` without sending a request - and without calling a key function. Ids that are only dots such as \"...\" are still sent, and email addresses for contacts/suppressions are URL-encoded only in the suppressions resource, so validate shape yourself (uuid or a strict email regex) and prefer passing ids you received from the API rather than ids you parsed from user text.",
+      "guidance": "Resource methods interpolate ids straight into the URL path (for example `/emails/${id}`), so an id containing path traversal would reach another endpoint. The SDK defends the client: it checks every path for `.` or `..` segments (including percent-encoded and backslash forms) and returns `{ data: null, error: { name: \"invalid_parameter\", message: \"Path parameters cannot be `.` or `..`.\" } }` without sending a request - and without calling a key function. The guard stops only dot segments: an id such as `x/attachments` or `x?limit=1` still reaches another path or adds a query. Ids that are only dots such as \"...\" are sent, and email addresses for contacts/suppressions are URL-encoded only in the suppressions resource, so validate shape yourself (uuid or a strict email regex) and prefer passing ids you received from the API rather than ids you parsed from user text.",
       "avoid": "Passing a raw query-string value as an email/domain/template id, or building API URLs by hand from user input.",
       "prefer": "Validate ids with a UUID/email schema, or look them up first, and rely on the SDK path guard as a backstop.",
       "checklist": [

@@ -67,7 +67,6 @@
         },
         "rule": {
           "id": "HONO-003",
-          "advisory": true,
           "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/validator/validator.ts#L167-L174",
           "requirement": "validator() requires a validation callback; the middleware invokes it for every request.",
           "fix": "Pass a function as the second argument, for example validator('json', (value, c) => value)."
@@ -103,7 +102,6 @@
       ],
       "prohibit": {
         "id": "HONO-004",
-        "advisory": true,
         "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L141-L142",
         "requirement": "Hono 5 removed app.fire() and app.mount().",
         "fix": "Use fire() from @hono/service-worker or mount() from hono/mount instead."
@@ -187,7 +185,6 @@
           "expect": "present",
           "rule": {
             "id": "HONO-007",
-            "advisory": true,
             "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/jwt/jwt.ts#L66-L68",
             "requirement": "The hono/jwt jwt() middleware requires a secret option.",
             "fix": "Pass the verification secret, for example jwt({ secret, alg: 'HS256' })."
@@ -204,7 +201,6 @@
       ],
       "prohibit": {
         "id": "HONO-008",
-        "advisory": true,
         "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L29-L39",
         "requirement": "Hono 5 removed getColorEnabledAsync() from hono/utils/color.",
         "fix": "Use getColorEnabled() and pass the Cloudflare Workers bindings instead."
@@ -219,7 +215,6 @@
       ],
       "prohibit": {
         "id": "HONO-009",
-        "advisory": true,
         "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L41-L43",
         "requirement": "Hono 5 removed checkOptionalParameter() from hono/utils/url; it is an internal router helper.",
         "fix": "Use the router APIs or URL parsing instead of the removed helper."
@@ -234,7 +229,6 @@
       ],
       "prohibit": {
         "id": "HONO-010",
-        "advisory": true,
         "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/docs/MIGRATION.md#L167-L167",
         "requirement": "Hono 5 removed getQueryStrings() from hono/utils/url.",
         "fix": "Use the URL API, for example new URL(c.req.url).searchParams, instead."
@@ -320,11 +314,15 @@
       "feature": "jwtVerifyOptionsAlg",
       "kind": "call",
       "from": "hono/jwt",
-      "names": ["verify"],
+      "names": [
+        "verify"
+      ],
       "checks": [
         {
           "argument": 2,
-          "fields": ["alg"],
+          "fields": [
+            "alg"
+          ],
           "expect": "present",
           "objectOnly": true,
           "rule": {
@@ -341,13 +339,44 @@
       "feature": "removedContextMethods",
       "kind": "instance",
       "from": "hono",
-      "names": ["Hono"],
+      "names": [
+        "Hono"
+      ],
       "callback": {
-        "methods": ["get", "post", "put", "delete", "patch", "options", "all", "on", "use"],
+        "methods": [
+          "get",
+          "post",
+          "put",
+          "delete",
+          "patch",
+          "options",
+          "all",
+          "on",
+          "use"
+        ],
         "param": 0
       },
-      "fluent": ["get", "post", "put", "delete", "patch", "options", "query", "all", "on", "use", "route", "basePath", "notFound", "onError"],
-      "members": ["jsonT", "stream", "streamText"],
+      "fluent": [
+        "get",
+        "post",
+        "put",
+        "delete",
+        "patch",
+        "options",
+        "query",
+        "all",
+        "on",
+        "use",
+        "route",
+        "basePath",
+        "notFound",
+        "onError"
+      ],
+      "members": [
+        "jsonT",
+        "stream",
+        "streamText"
+      ],
       "prohibit": {
         "id": "HONO-015",
         "advisory": true,
@@ -360,21 +389,28 @@
       "feature": "serializePartitionedSecure",
       "kind": "call",
       "from": "hono/cookie",
-      "names": ["serialize"],
+      "names": [
+        "setCookie"
+      ],
       "checks": [
         {
-          "argument": 2,
-          "fields": ["partitioned"],
-          "expect": "falsy",
-          "unlessTrue": "secure",
-          "objectOnly": true,
           "rule": {
             "id": "HONO-016",
             "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L261-L267",
             "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.test.ts#L458-L464",
-            "requirement": "serialize() throws when a truthy partitioned option is supplied without a truthy secure option.",
-            "fix": "Set secure: true alongside partitioned: true, or omit partitioned."
-          }
+            "requirement": "setCookie() throws when a truthy partitioned option is supplied without a truthy secure option.",
+            "fix": "Set secure: true alongside partitioned: true, or omit partitioned. The prefix options secure and host also turn secure on."
+          },
+          "argument": 3,
+          "fields": [
+            "partitioned"
+          ],
+          "expect": "falsy",
+          "unlessTrue": [
+            "secure",
+            "prefix"
+          ],
+          "objectOnly": true
         }
       ]
     },
@@ -397,8 +433,9 @@
             "id": "HONO-017",
             "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.ts#L85-L87",
             "test": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/middleware/bearer-auth/index.test.ts#L1088-L1093",
-            "requirement": "bearerAuth() throws unless the options object provides `token` or `verifyToken`.",
-            "fix": "Pass bearerAuth({ token }) for a static token or bearerAuth({ verifyToken }) to look the token up per request."
+            "requirement": "bearerAuth() throws when its options have neither a `token` nor a `verifyToken` key; with an undefined value it starts and answers every request with 401.",
+            "fix": "Pass bearerAuth({ token }) for a static token or bearerAuth({ verifyToken }) to look the token up per request.",
+            "advisory": true
           }
         }
       ]
@@ -481,7 +518,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You write any handler or middleware with app.get()/app.use() or defineHandler() and need the request to finish with a response.",
-      "guidance": "Hono composes the matched handlers and then checks `c.finalized`. A handler that neither returns a Response nor awaits `next()` leaves the context unfinalized, and the app throws `Context is not finalized. Did you forget to return a Response object or await next()?`, which the default error handler turns into a 500.\nReturn the value (`return c.json(...)`) instead of only calling it. In middleware, call `await next()` and return nothing, or return a Response to short-circuit. Setting `c.res = ...` finalizes the context, but middleware must still return or await `next()`.\n`next()` never throws: Hono catches handler errors and passes them to `onError`, so wrapping `next()` in try/catch/finally is not needed for error handling.",
+      "guidance": "Hono composes the matched handlers and then checks `c.finalized`. A handler that neither returns a Response nor awaits `next()` leaves the context unfinalized. If it is the only match, the client gets a 404. With middleware in the chain the app throws `Context is not finalized. Did you forget to return a Response object or await next()?`, which the default error handler turns into a 500.\nReturn the value (`return c.json(...)`) instead of only calling it. In middleware, call `await next()` and return nothing, or return a Response to short-circuit. Setting `c.res = ...` also finalizes the context.\n`next()` never throws: Hono catches handler errors and passes them to `onError`, so wrapping `next()` in try/catch/finally is not needed for error handling.",
       "avoid": "Calling c.json(body) without return, or writing middleware that only does side effects and forgets await next().",
       "prefer": "return c.json(body) in handlers; await next() or an early return c.json({...}, 403) in middleware.",
       "checklist": [
@@ -514,7 +551,7 @@
         "Conditional middleware uses some()/every() from hono/combine rather than manual branching.",
         "The final handler does not call next() after returning its Response."
       ],
-      "example": "import { Hono } from 'hono'\nimport { every, some } from 'hono/combine'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\nconst isLocal = (c) => new URL(c.req.url).hostname === 'localhost'\n\n// One next() per path, expressed with combinators instead of nested ifs.\napp.use(\n  '/api/*',\n  some(isLocal, every(bearerAuth({ token: 'tok' }), async (c, next) => {\n    c.header('X-Checked', '1')\n    await next()\n  }))\n)",
+      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { some } from 'hono/combine'\nimport { jwt } from 'hono/jwt'\n\ntype Env = { Bindings: { API_TOKEN: string; JWT_SECRET: string } }\nconst app = new Hono<Env>()\n\n// Either credential is enough; no nested ifs with several next() calls.\napp.use('/api/*', (c, next) =>\n  some(\n    bearerAuth({ token: c.env.API_TOKEN }),\n    jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })\n  )(c, next)\n)\n\n// One next() per path\napp.use('/api/*', async (c, next) => {\n  if (c.req.header('X-Maintenance')) return c.text('Try again later', 503)\n  await next()\n  c.header('X-Checked', '1')\n})",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/guides/middleware",
       "sources": [
@@ -538,7 +575,7 @@
         "Path globs match everything the routes can receive (/api/* covers /api/a/b).",
         "Auth middleware is verified by a test against a protected route."
       ],
-      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\n// 1. middleware first\napp.use('/api/*', bearerAuth({ token: 'secret' }))\n\n// 2. routes after it\napp.get('/api/me', (c) => c.json({ ok: true }))\n\n// 3. sub-apps already carry their routes, so guard before mounting\nconst admin = new Hono().get('/stats', (c) => c.json({}))\napp.use('/admin/*', bearerAuth({ token: 'admin-secret' }))\napp.route('/admin', admin)\n\nexport default app",
+      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\n\ntype Env = { Bindings: { API_TOKEN: string; ADMIN_TOKEN: string } }\nconst app = new Hono<Env>()\n\n// 1. middleware first\napp.use('/api/*', (c, next) => bearerAuth<Env>({ token: c.env.API_TOKEN })(c, next))\n\n// 2. routes after it\napp.get('/api/me', (c) => c.json({ ok: true }))\n\n// 3. sub-apps already carry their routes, so guard before mounting\nconst admin = new Hono().get('/stats', (c) => c.json({}))\napp.use('/admin/*', (c, next) => bearerAuth<Env>({ token: c.env.ADMIN_TOKEN })(c, next))\napp.route('/admin', admin)\n\nexport default app",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/guides/middleware",
       "sources": [
@@ -563,7 +600,7 @@
         "No import from hono/bun, hono/deno, hono/aws-lambda, hono/vercel, hono/service-worker or hono/cloudflare-pages.",
         "Adapters are installed as @hono/* packages."
       ],
-      "example": "{\n  \"name\": \"my-hono-app\",\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=22.12.0\" },\n  \"dependencies\": {\n    \"hono\": \"5.0.3\",\n    \"@hono/node-server\": \"^1.14.0\"\n  }\n}",
+      "example": "{\n  \"name\": \"my-hono-app\",\n  \"type\": \"module\",\n  \"engines\": { \"node\": \">=22.12.0\" },\n  \"dependencies\": {\n    \"hono\": \"5.0.3\",\n    \"@hono/node-server\": \"^2.1.13\"\n  }\n}",
       "exampleLang": "json",
       "source": "https://hono.dev/docs/guides/migrating-to-v5",
       "sources": [
@@ -579,7 +616,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You configure bearerAuth(), jwk(), jwt(), basicAuth() or verifyWithJwks() for a route or a shared module.",
-      "guidance": "Auth factories validate their options synchronously when they are called, so a missing key throws at module load — or on every request when the factory is built inside a wrapper — and the route never runs.\n- `bearerAuth()` throws unless the options object provides `token` or `verifyToken`.\n- `jwk()` throws unless it provides `keys` or `jwks_uri`.\n- `jwt()` throws without `secret` and without `alg`.\n- `basicAuth()` throws unless `username`+`password` or `verifyUser` is present, and when a credential entry is not a string.\n- `verifyWithJwks()` rejects unless its options provide `keys` or `jwks_uri`.\n`jwk()` and `jwt()` also throw when `crypto.subtle.importKey` is unavailable, so they need a runtime with Web Crypto.",
+      "guidance": "Auth factories validate their options synchronously when they are called, so a missing key throws at module load — or on every request when the factory is built inside a wrapper — and the route never runs.\n- `bearerAuth()` throws without a `token` or `verifyToken` key. With `token: undefined` (an unset variable) it starts and answers every request with 401.\n- `jwk()` throws unless it provides `keys` or `jwks_uri`. Without `alg` it starts and rejects every token.\n- `jwt()` throws without `secret` and without `alg`.\n- `basicAuth()` throws unless `username`+`password` or `verifyUser` is present, and when a credential entry is not a string.\n- `verifyWithJwks()` rejects unless its options provide `keys` or `jwks_uri`.\n`verify()` and `jwt()` accept a token without `exp`, so set `exp` when you sign one.\n`jwk()` and `jwt()` also throw when `crypto.subtle.importKey` is unavailable, so they need a runtime with Web Crypto.",
       "avoid": "bearerAuth({}), jwk({ alg: ['RS256'] }) without keys/jwks_uri, jwt({ secret }) without alg.",
       "prefer": "bearerAuth({ token }), jwk({ jwks_uri, alg: ['RS256'] }), jwt({ secret, alg: 'HS256' }), basicAuth({ username, password }).",
       "checklist": [
@@ -589,7 +626,7 @@
         "basicAuth({ username, password }) or basicAuth({ verifyUser }).",
         "verifyWithJwks(token, { jwks_uri, allowedAlgorithms }) supplies keys or jwks_uri."
       ],
-      "example": "import { Hono } from 'hono'\nimport { jwt } from 'hono/jwt'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { jwk } from 'hono/jwk'\n\nconst app = new Hono()\n\napp.use('/api/*', bearerAuth({ token: 'api-token' }))        // token or verifyToken\napp.use('/jwt/*', jwt({ secret: 's3cret', alg: 'HS256' }))   // secret + alg\napp.use('/oidc/*', jwk({ jwks_uri: IDP_JWKS_URI, alg: ['RS256'] })) // keys or jwks_uri\n\nexport default app",
+      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { jwk } from 'hono/jwk'\nimport { jwt } from 'hono/jwt'\n\ntype Env = { Bindings: { API_TOKEN: string; JWT_SECRET: string; JWKS_URI: string } }\nconst app = new Hono<Env>()\n\n// token or verifyToken\napp.use('/api/*', (c, next) => bearerAuth<Env>({ token: c.env.API_TOKEN })(c, next))\n// secret + alg\napp.use('/jwt/*', (c, next) => jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })(c, next))\n// keys or jwks_uri, and alg\napp.use('/oidc/*', jwk({ jwks_uri: (c) => c.env.JWKS_URI, alg: ['RS256'] }))\n\nexport default app",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/middleware/builtin/bearer-auth",
       "sources": [
@@ -607,16 +644,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "Handlers and middleware set or read request variables or bindings and you want typed c.get()/c.env without casts.",
-      "guidance": "Define `type Env = { Bindings: ...; Variables: ... }` once — use `type`, not `interface`, because Hono's generics require the type form — and thread it through `new Hono<Env>()`, `createFactory<Env>()` and `defineHandler<Env>()`/`defineMiddleware<Env>()`.\n`c.set(key, value)` in a middleware and `c.get(key)` in a later handler share the same Variables map only when both sides use the same Env; a middleware typed with a different Env leaves `c.get()` untyped. `c.var` returns a read-only snapshot object, and `c.get()` returns `undefined` for a key that was never set instead of throwing.\nFor Cloudflare Workers bindings prefer `c.env.BINDING`; `env(c)` from `hono/adapter` is for runtimes whose bindings live on the global scope.",
+      "guidance": "Define `type Env = { Bindings: ...; Variables: ... }` once and thread it through `new Hono<Env>()`, `createFactory<Env>()` and `defineHandler<Env>()`/`defineMiddleware<Env>()`.\n`c.set(key, value)` in a middleware and `c.get(key)` in a later handler share the same Variables map only when both sides use the same Env; without the key in its Env, TypeScript rejects `c.get('key')`. `c.var` returns a copy, so changing it has no effect, and `c.get()` returns `undefined` for a key that was never set instead of throwing.\nFor Cloudflare Workers bindings prefer `c.env.BINDING`; `env(c)` from `hono/adapter` is for runtimes whose bindings live on the global scope.",
       "avoid": "Casting c.get('user') as User everywhere, or two different Env declarations for middleware and handlers.",
       "prefer": "One exported Env type used as new Hono<Env>(), createFactory<Env>() and defineMiddleware<Env>().",
       "checklist": [
-        "Env is declared once with type, exported from a shared module.",
+        "Env is declared once and exported from a shared module.",
         "The app uses new Hono<Env>() or factory.createApp().",
         "Middleware that c.set()s uses the same Env as the handler that c.get()s.",
         "Bindings are read from c.env, not from a module-level global."
       ],
-      "example": "import { Hono } from 'hono'\nimport { createFactory } from 'hono/factory'\n\ntype User = { id: string }\n\nexport type Env = {\n  Bindings: { API_TOKEN: string }\n  Variables: { user: User }\n}\n\nconst factory = createFactory<Env>()\n\nconst auth = factory.defineMiddleware(async (c, next) => {\n  c.set('user', { id: 'u_1' })\n  await next()\n})\n\nexport const app = factory.createApp()\napp.get('/me', auth, (c) => c.json({ id: c.get('user').id, token: c.env.API_TOKEN }))",
+      "example": "import { Hono } from 'hono'\nimport { createFactory } from 'hono/factory'\n\ntype User = { id: string }\n\nexport type Env = {\n  Bindings: { REGION: string }\n  Variables: { user: User }\n}\n\nconst factory = createFactory<Env>()\n\nconst auth = factory.defineMiddleware(async (c, next) => {\n  c.set('user', { id: 'u_1' })\n  await next()\n})\n\nexport const app = factory.createApp()\napp.get('/me', auth, (c) => c.json({ id: c.get('user').id, region: c.env.REGION }))",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/helpers/factory",
       "sources": [
@@ -629,7 +666,7 @@
       "topic": "routing-and-rpc",
       "title": "Chain route registrations so RPC and testClient can infer types",
       "appliesTo": "Hono 5.0.3",
-      "severity": "must",
+      "severity": "should",
       "when": "You export an AppType for hc() from hono/client or call testClient(app) in tests.",
       "guidance": "RPC types flow through the chained return value of `app.get()` / `.post()` / `.route()`, not through mutations of an existing instance. Build the app as one chain (`const routes = new Hono().get(...).post(...)`) or chain the `app.route()` calls and export `typeof routes`.\nHandlers registered with separate `app.get(...)` statements still work at runtime, but the client sees no routes. `app.route('/books', books)` merges the sub-app's schema into the parent's type, so both the sub-app and the parent chain must be chained. `defineHandler()` keeps the inferred input and response types in any file, so it composes with chaining.\nFor large apps export per-resource `AppType`s and instantiate several `hc()` clients to keep tsserver responsive.",
       "avoid": "const app = new Hono(); app.get('/x', handler); export type AppType = typeof app — the client infers an empty route map.",
@@ -677,7 +714,7 @@
       "topic": "routing-and-rpc",
       "title": "Split a growing app into per-resource sub-apps mounted with app.route()",
       "appliesTo": "Hono 5.0.3",
-      "severity": "must",
+      "severity": "should",
       "when": "A single index file grows past a few routes, or several features share middleware and error handling.",
       "guidance": "Give each resource its own `Hono` instance and mount it with `app.route('/prefix', subApp)`. `app.route()` copies the sub-app's route table into the parent (merging base paths) at call time, so register every sub-app route before calling `route()`; routes added to the sub-app afterwards are not picked up.\nA sub-app's `onError` takes priority for its routes (the parent handler wraps it), while `app.notFound()` is only used by the top-level app — a sub-app's notFound handler is ignored. `app.route()` expects a Hono instance; unrelated request handlers belong in `mount()` from `hono/mount`, registered with `app.all('/prefix/*', mount(handler))` because `app.mount()` was removed in v5.",
       "avoid": "Adding routes to a sub-app after app.route() already copied them, or passing a non-Hono handler to app.route().",
@@ -704,7 +741,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "You consider passing new Hono({ router }), or your route table forces the SmartRouter to fall back.",
-      "guidance": "The default is `SmartRouter({ routers: [RegExpRouter, TrieRouter] })`: RegExpRouter compiles all routes into one regular expression and is fastest at match time, but it cannot register every pattern, so SmartRouter falls back to TrieRouter when registration fails.\nRegistering `/x*/y` together with `/x/*` makes RegExpRouter throw `UnsupportedPathError` and silently switches the whole app to the slower router. In v5 an optional parameter right after a wildcard (`/files/*/:name?`) is no longer supported, and a `*` in the middle of a segment (`/x*y`) is not a wildcard.\nOn per-request cold-start runtimes consider LinearRouter (fast registration); PatternRouter minimizes bundle size. Set `strict: false` when `/hello` and `/hello/` should match the same route.",
+      "guidance": "The default is `SmartRouter({ routers: [RegExpRouter, TrieRouter] })`: RegExpRouter compiles all routes into one regular expression and is fastest at match time, but it cannot register every pattern, so SmartRouter falls back to TrieRouter when registration fails.\nRegistering `/x*/y` together with `/x/*` makes RegExpRouter throw `UnsupportedPathError` and silently switches the whole app to the slower router. In v5 an optional parameter right after a wildcard (`/files/*/:name?`) is no longer supported: with one such route every request of the app fails with `Fatal error`, and a `*` in the middle of a segment (`/x*y`) is not a wildcard.\nOn per-request cold-start runtimes consider LinearRouter (fast registration); PatternRouter minimizes bundle size. Set `strict: false` when `/hello` and `/hello/` should match the same route.",
       "avoid": "Assuming RegExpRouter is active while registering ambiguous wildcard patterns, or hard-coding a router without benchmarking.",
       "prefer": "Default SmartRouter; new Hono({ router: new RegExpRouter() }) only after confirming every pattern registers.",
       "checklist": [
@@ -729,16 +766,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You need HEAD support, or you are about to write app.head() or app.on('HEAD', ...) logic.",
-      "guidance": "Hono converts a HEAD request into a GET dispatch and returns the same status and headers with a null body, before route matching runs. A handler registered for HEAD is therefore never called for HEAD requests.\nWrite `app.get()` handlers and, when HEAD must skip expensive work, detect `c.req.method === 'HEAD'` in middleware and replace the response body (for example `c.res = new Response(null, c.res)`). `app.head()` was removed from the instance API in v4 (use `app.on('HEAD', ...)` only if a method other than GET must handle it), and body-processing middleware such as compression already skips HEAD.\nTest both GET and HEAD in the same suite and assert that the headers match and the HEAD body is null.",
+      "guidance": "Hono converts a HEAD request into a GET dispatch and returns the same status and headers with a null body, before route matching runs. A handler registered with `app.on('HEAD', ...)` is therefore never called, and a path that has only such a handler answers 404. `app.head()` does not exist.\nWrite `app.get()` handlers. Hono drops the body by itself; when HEAD must also skip expensive work, check `c.req.method === 'HEAD'` in the handler and return `c.body(null)` with the same headers. Body-processing middleware such as compression already skips HEAD.\nTest both GET and HEAD in the same suite and assert that the headers match and the HEAD body is null.",
       "avoid": "app.head('/api/users', handler) or app.on('HEAD', path, handler) expecting separate HEAD behaviour.",
-      "prefer": "app.get(...) handlers; HEAD-specific header logic in middleware that inspects c.req.method.",
+      "prefer": "app.get(...) handlers; check c.req.method === 'HEAD' inside them only to skip expensive work.",
       "checklist": [
         "No app.head() calls; HEAD is served by the GET route.",
         "HEAD responses return the GET status and headers with a null body.",
         "Middleware that adds headers for HEAD does not regenerate the body.",
         "Tests cover both GET and HEAD for public endpoints."
       ],
-      "example": "import { Hono } from 'hono'\n\nconst app = new Hono()\n\napp.get('/api/users', (c) => {\n  c.header('X-Total-Count', '2')\n  return c.json([{ id: '1' }, { id: '2' }])\n})\n\n// HEAD /api/users returns the same headers, status 200, null body.\napp.use('/api/users', async (c, next) => {\n  await next()\n  if (c.req.method === 'HEAD') {\n    c.res = new Response(null, c.res)\n  }\n})",
+      "example": "import { Hono } from 'hono'\n\nconst app = new Hono()\n\napp.get('/api/users', async (c) => {\n  c.header('X-Total-Count', '2')\n  c.header('Content-Type', 'application/json')\n  // Optional: HEAD needs the headers only, so skip loading the rows\n  if (c.req.method === 'HEAD') return c.body(null)\n  return c.json([{ id: '1' }, { id: '2' }])\n})",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/guides/best-practices",
       "sources": [
@@ -753,7 +790,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "Middleware needs to hand a value (user, db client, request id) to later middleware or the handler.",
-      "guidance": "A Context is created per request and discarded when the response is returned, so `c.set(key, value)` / `c.get(key)` and `c.var.key` are the isolation boundary. Module-level `let` variables are shared between concurrent requests in the same isolate and leak data between users.\nType the keys through the `Variables` half of your Env so `c.get('user')` is typed; an untyped `c.get` is `unknown`. `c.var` returns a read-only snapshot object, not a live reference, and `c.set` after the response is finalized cannot change the response.\n`c.get` returns `undefined` for a key that was never set instead of throwing, so check the value before using it. Values survive into the handler because middleware and handler share one Context for the request.",
+      "guidance": "A Context is created per request and discarded when the response is returned, so `c.set(key, value)` / `c.get(key)` and `c.var.key` are the isolation boundary. Module-level `let` variables are shared between concurrent requests in the same isolate and leak data between users.\nType the keys through the `Variables` half of your Env so `c.get('user')` is typed; TypeScript rejects a key that is not declared. `c.var` returns a copy, not a live reference, and `c.set` after the response is finalized cannot change the response.\n`c.get` returns `undefined` for a key that was never set instead of throwing, so check the value before using it. Values survive into the handler because middleware and handler share one Context for the request.",
       "avoid": "let currentUser at module scope; request.user = ...; or casting untyped c.get() results everywhere.",
       "prefer": "c.set('user', user) in middleware, typed c.get('user') in the handler, Env Variables declared once.",
       "checklist": [
@@ -762,7 +799,7 @@
         "Handlers treat c.get() results as possibly undefined.",
         "c.var is used read-only, never mutated."
       ],
-      "example": "import { Hono } from 'hono'\n\ntype Env = { Variables: { requestId: string; user: { id: string } } }\nconst app = new Hono<Env>()\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n})\n\napp.get('/me', (c) => {\n  const user = c.get('user')            // { id: string } | undefined\n  if (!user) return c.json({ error: 'unauthorized' }, 401)\n  return c.json({ id: user.id, rid: c.var.requestId })\n})",
+      "example": "import { Hono } from 'hono'\n\ntype Env = { Variables: { requestId: string; user: { id: string } } }\nconst app = new Hono<Env>()\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n})\n\napp.get('/me', (c) => {\n  const user = c.get('user')            // typed { id: string }, but undefined when no middleware set it\n  if (!user) return c.json({ error: 'unauthorized' }, 401)\n  return c.json({ id: user.id, rid: c.var.requestId })\n})",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/api/context",
       "sources": [
@@ -801,8 +838,8 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "A helper deep in the call stack needs the Context without threading it through parameters (logger, ORM, telemetry).",
-      "guidance": "`contextStorage()` runs the rest of the chain inside an AsyncLocalStorage scope, so `getContext()` works only for code that executes after the middleware and before the response is finalized. `getContext()` throws `Context is not available` when called outside that scope (module init, timers that outlive the request, another async context), so prefer `tryGetContext()` when absence is possible.\nRegister the middleware before the routes that rely on it. Background work scheduled with `c.executionCtx.waitUntil()` keeps the store only while the callback stays inside the run scope. The middleware needs a runtime with `node:async_hooks` support, so avoid it in edge runtimes that do not provide AsyncLocalStorage.",
-      "avoid": "Calling getContext() at module scope or inside setTimeout/setInterval that outlives the request.",
+      "guidance": "`contextStorage()` runs the rest of the chain inside an AsyncLocalStorage scope, so `getContext()` works in everything the request starts after this middleware: handlers, helpers, and also timers and `waitUntil()` work that go on after the response. Changes to the Context after the response have no effect.\n`getContext()` throws `Context is not available` outside that scope (module init, a cron job, a queue consumer), so prefer `tryGetContext()` when absence is possible.\nRegister the middleware before the routes that rely on it. The middleware needs a runtime with `node:async_hooks` support, so avoid it in edge runtimes that do not provide AsyncLocalStorage.",
+      "avoid": "Calling getContext() at module scope or in code that no request started.",
       "prefer": "app.use(contextStorage()) above the routes; tryGetContext() in helpers that can run outside a request.",
       "checklist": [
         "contextStorage() is registered before the routes that use getContext().",
@@ -810,7 +847,7 @@
         "No getContext() call happens during module initialization.",
         "The target runtime provides AsyncLocalStorage."
       ],
-      "example": "import { Hono } from 'hono'\nimport { contextStorage, tryGetContext, getContext } from 'hono/context-storage'\n\nconst app = new Hono()\napp.use(contextStorage())\n\nconst requestId = () => tryGetContext()?.get('requestId') ?? 'n/a'\nconst mustHaveContext = () => getContext().var.requestId // throws outside the chain\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n  c.header('X-Request-Id', requestId())\n})\n\napp.get('/', (c) => c.json({ rid: mustHaveContext() }))",
+      "example": "import { Hono } from 'hono'\nimport { contextStorage, tryGetContext, getContext } from 'hono/context-storage'\n\ntype Env = { Variables: { requestId: string } }\nconst app = new Hono<Env>()\napp.use(contextStorage())\n\nconst requestId = () => tryGetContext<Env>()?.get('requestId') ?? 'n/a'\nconst mustHaveContext = () => getContext<Env>().var.requestId // throws outside the chain\n\napp.use('*', async (c, next) => {\n  c.set('requestId', crypto.randomUUID())\n  await next()\n  c.header('X-Request-Id', requestId())\n})\n\napp.get('/', (c) => c.json({ rid: mustHaveContext() }))",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/middleware/builtin/context-storage",
       "sources": [
@@ -824,7 +861,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "You define a reusable middleware or handler in a separate file, or still call factory.createMiddleware()/factory.createHandlers().",
-      "guidance": "In Hono 5 the factory helpers were renamed: `createMiddleware()` becomes `defineMiddleware()` from `hono/handler`, and `factory.createMiddleware()` becomes `factory.defineMiddleware()`; `factory.createHandlers(...handlers)` is replaced by a single `defineHandler(...middleware, handler)` passed to the route.\n`defineHandler()` converts the returned object/string into a Response, passes validated input as the second argument, and accepts middleware before the handler so the middleware's Env flows into the handler and `c.get()` is typed.\nKeep one route's auth next to its handler with `defineHandler(auth, handler)`; middleware shared by many routes still belongs in `app.use()`. `defineHandler` returns a function that can be passed to `app.get()` or `factory.defineHandler()`.",
+      "guidance": "In Hono 5 the factory helpers were renamed: `createMiddleware()` becomes `defineMiddleware()` from `hono/handler`, and `factory.createMiddleware()` becomes `factory.defineMiddleware()`; `factory.createHandlers(...handlers)` is replaced by a single `defineHandler(...middleware, handler)` passed to the route.\n`defineHandler()` (still marked experimental) converts a returned object into JSON and a returned string into `text/html`, so use `c.text()` for plain text and never return unescaped user input as a string. It passes validated input as the second argument, and accepts middleware before the handler so the middleware's Env flows into the handler and `c.get()` is typed.\nKeep one route's auth next to its handler with `defineHandler(auth, handler)`; middleware shared by many routes still belongs in `app.use()`. `defineHandler` returns a function that can be passed to `app.get()` or `factory.defineHandler()`.",
       "avoid": "createMiddleware(...) and factory.createHandlers(...) from the v4 API.",
       "prefer": "defineMiddleware() / factory.defineMiddleware() and defineHandler(middleware?, ...handlers) from hono/handler.",
       "checklist": [
@@ -848,16 +885,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "Several middleware apply depending on OR (some) or AND (every) conditions, or you wrap a Condition helper.",
-      "guidance": "`every(...)` runs its middlewares in sequence and `some(...)` stops at the first one that produces a response, which expresses branching without hand-written `next()` bookkeeping.\nA `Condition` (a function returning a boolean) is accepted alongside normal middleware: in `every()`, a Condition returning `false` throws `Unmet condition`, which surfaces as a 500 unless `onError` maps it; in `some()`, a `true` verdict continues the chain.\nKeep the order meaningful: `every(bearerAuth({ token }), rateLimit())` authenticates before rate limiting. `every()` restores `c.req.routeIndex` for each inner middleware, so do not nest `some()`/`every()` around middleware that depends on being the only entry for that index.",
-      "avoid": "Nested if/else chains that each call next(), or a Condition that throws instead of returning false.",
-      "prefer": "some(condA, mwA, condB, mwB) and every(mw1, mw2) with handlers that return a Response.",
+      "guidance": "`every(...)` runs its middlewares in sequence and `some(...)` stops at the first one that does not throw, which expresses branching without hand-written `next()` bookkeeping.\nA `Condition` (a function returning a boolean) is accepted alongside normal middleware: in `every()`, a Condition returning `false` throws `Unmet condition`, which surfaces as a 500 unless `onError` maps it; in `some()`, a `true` verdict continues the chain.\nKeep the order meaningful: `every(bearerAuth({ token }), rateLimit())` authenticates before rate limiting. A Condition that skips authentication must not use the host of `c.req.url`: it comes from the `Host` header, which the client sets.",
+      "avoid": "Nested if/else chains that each call next(), a Condition that throws instead of returning false, or skipping auth because the URL host is localhost.",
+      "prefer": "some(mwA, mwB) when one is enough, every(condition, mw1, mw2) when all must pass.",
       "checklist": [
         "Conditional middleware is expressed with some()/every() rather than manual next() calls.",
         "Conditions return booleans and do not throw.",
         "Order inside every() reflects real dependencies (auth before rate limit).",
         "onError handles the \"Unmet condition\" error when every() may reject."
       ],
-      "example": "import { Hono } from 'hono'\nimport { every, some } from 'hono/combine'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\nconst isLocalhost = (c: Context) => new URL(c.req.url).hostname === 'localhost'\nconst isAdminPath = (c: Context) => c.req.path.startsWith('/admin')\n\napp.use(\n  '/admin/*',\n  every(\n    (c) => isAdminPath(c),                       // Condition: false -> \"Unmet condition\"\n    bearerAuth({ token: 'admin-token' })\n  )\n)\n\napp.use('/', some(isLocalhost, bearerAuth({ token: 'api-token' })))",
+      "example": "import { Hono } from 'hono'\nimport type { Context } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { every, some } from 'hono/combine'\nimport { jwt } from 'hono/jwt'\n\ntype Env = {\n  Bindings: { ADMIN_ENABLED: string; ADMIN_TOKEN: string; API_TOKEN: string; JWT_SECRET: string }\n}\nconst app = new Hono<Env>()\n\nconst adminEnabled = (c: Context<Env>) => c.env.ADMIN_ENABLED === 'true'\n\n// All must pass; a false Condition throws \"Unmet condition\"\napp.use('/admin/*', (c, next) =>\n  every(adminEnabled, bearerAuth({ token: c.env.ADMIN_TOKEN }))(c, next)\n)\n\n// One is enough\napp.use('/api/*', (c, next) =>\n  some(\n    bearerAuth({ token: c.env.API_TOKEN }),\n    jwt({ secret: c.env.JWT_SECRET, alg: 'HS256' })\n  )(c, next)\n)",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/middleware/builtin/combine",
       "sources": [
@@ -943,16 +980,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "A handler calls await c.req.json() directly instead of using a validator.",
-      "guidance": "In Hono 5 `c.req.json()` returns `Promise<unknown>` rather than `Promise<any>`, so property access needs narrowing. Either pass the expected type (`await c.req.json<{ title: string }>()`) or, preferably, validate with a schema and read `c.req.valid('json')`, which keeps the runtime check and the type together.\n`c.req.query()` and `c.req.queries()` without a key now include `undefined` values, so destructuring yields `string | undefined` and missing keys must be handled explicitly.\n`c.req.parseBody()` parses form data only — it does not parse JSON, text or ArrayBuffer. The body is cached as a single source, so repeated reads (`c.req.json()` twice) return the same object and `cloneRawRequest()` can rebuild the request from the cache.",
+      "guidance": "In Hono 5 `c.req.json()` returns `Promise<unknown>` rather than `Promise<any>`, so property access needs narrowing. Either pass the expected type (`await c.req.json<{ title: string }>()`) or, preferably, validate with a schema and read `c.req.valid('json')`, which keeps the runtime check and the type together.\n`c.req.query()` and `c.req.queries()` without a key now include `undefined` values, so destructuring yields `string | undefined` and missing keys must be handled explicitly.\n`c.req.parseBody()` parses form data only — it does not parse JSON, text or ArrayBuffer. The body is cached, so you can read it more than once and with different methods, but every `c.req.json()` call parses it again and returns a new object. Do not read `c.req.raw` directly: that bypasses the cache and later reads fail.",
       "avoid": "const body = await c.req.json(); body.title — body is unknown in v5.",
       "prefer": "await c.req.json<Payload>() plus a runtime check, or c.req.valid('json') after validation.",
       "checklist": [
         "c.req.json() results are typed explicitly or narrowed before use.",
         "Query values are treated as possibly undefined.",
         "parseBody() is used only for form data; JSON uses json().",
-        "The raw body is not read twice through different methods."
+        "The body is read with c.req methods, not with c.req.raw."
       ],
-      "example": "const app = new Hono()\n\napp.post('/typed', async (c) => {\n  const body = await c.req.json<{ title: string }>() // explicit type\n  return c.json({ title: body.title })\n})\n\napp.get('/search', (c) => {\n  const { q } = c.req.query() // q: string | undefined in v5\n  return c.json({ q: q ?? null })\n})",
+      "example": "import { Hono } from 'hono'\n\nconst app = new Hono()\n\napp.post('/typed', async (c) => {\n  const body = await c.req.json<{ title: string }>() // explicit type\n  return c.json({ title: body.title })\n})\n\napp.get('/search', (c) => {\n  const { q } = c.req.query() // q: string | undefined in v5\n  return c.json({ q: q ?? null })\n})",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/guides/validation",
       "sources": [
@@ -967,16 +1004,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "The endpoint is consumed by the RPC client or another team and its response shape or status matters.",
-      "guidance": "Adding `response: Schema` to `defineHandler()` validates and transforms the handler's return value: extra fields are stripped, and a value that does not match produces `500 Internal Server Error` with a generic body (details stay in `err.cause.issues`, never in the response).\nA handler configured with `response` may return only schema-compatible values or a non-JSON Response such as `c.redirect()`.\nWhen the status code must appear in the RPC client's type union, return `c.json(body, 200)` / `c.json(err, 404)` explicitly — a status set with `c.status()` is not carried into the types. Keep one schema as the source of truth for the client's inferred response type instead of redeclaring an interface.",
+      "guidance": "Adding `response: Schema` to `defineHandler()` validates and transforms the handler's return value: extra fields are stripped, and a value that does not match produces `500 Internal Server Error` with a generic body (details stay in `err.cause.issues`, never in the response).\nA handler configured with `response` may return only schema-compatible values or a non-JSON Response such as `c.redirect()`. A `c.json()` result is a type error there and skips the validation at runtime, so throw an `HTTPException` for errors.\nIn a handler without `response`, when the status code must appear in the RPC client's type union, return `c.json(body, 200)` / `c.json(err, 404)` explicitly — a status set with `c.status()` is not carried into the types. Keep one schema as the source of truth for the client's inferred response type instead of redeclaring an interface.",
       "avoid": "Returning unchecked database rows from a public endpoint, or setting the status only via c.status() when RPC consumers switch on it.",
-      "prefer": "defineHandler({ param, response }) with c.json(value, 200) / c.json(value, 404) returns.",
+      "prefer": "defineHandler({ param, response }) that returns plain values and throws HTTPException, or a handler without response that returns c.json(value, 200) / c.json(value, 404).",
       "checklist": [
         "Public endpoints declare a response schema.",
         "Status codes that clients branch on are passed to c.json(), not only to c.status().",
         "Response schema failures are monitored through err.cause.issues in onError.",
         "Client types are derived from the schema, not hand-written interfaces."
       ],
-      "example": "import { Hono } from 'hono'\nimport { defineHandler } from 'hono/handler'\nimport * as z from 'zod'\n\nconst app = new Hono()\nconst Book = z.object({ id: z.string(), title: z.string() })\n\napp.get(\n  '/books/:id',\n  defineHandler({\n    param: z.object({ id: z.string() }),\n    response: Book,\n  })(async (c, { param }) => {\n    const book = await db.books.find(param.id)\n    if (!book) return c.json({ error: 'not found' }, 404) // status enters the type\n    return book // extra fields are stripped by Book\n  })\n)",
+      "example": "import { Hono } from 'hono'\nimport { defineHandler } from 'hono/handler'\nimport { HTTPException } from 'hono/http-exception'\nimport * as z from 'zod'\n\nconst app = new Hono()\nconst Book = z.object({ id: z.string(), title: z.string() })\n\napp.get(\n  '/books/:id',\n  defineHandler({\n    param: z.object({ id: z.string() }),\n    response: Book,\n  })(async (c, { param }) => {\n    const book = await db.books.find(param.id)\n    if (!book) throw new HTTPException(404, { message: 'Book not found' })\n    return book // extra fields are stripped by Book\n  })\n)",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/helpers/handler",
       "sources": [
@@ -1016,7 +1053,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "Routes mutate state or require a session, and a browser can send credentialed requests to them.",
-      "guidance": "Register `app.use('/admin/*', bearerAuth({ token }))` (or jwt/jwk/basicAuth) before the routes so every method under the prefix is guarded; a per-route middleware is easily missed when a route is added later.\nFor cookie/session-authenticated forms add `csrf()`: it rejects unsafe methods (anything other than GET/HEAD/OPTIONS) whose content type is form-like and whose `Sec-Fetch-Site`/`Origin` are neither same-origin nor allowed, with a 403 `Forbidden`. A missing `Sec-Fetch-Site` and a missing `Origin` both count as denied, so non-browser clients that post forms must send a matching `Origin`.\n`jwk()`/`jwt()` treat an Authorization header that is not exactly two space-separated parts as `invalid credentials structure` and reject with 401. `bearerAuth()` returns 400 for a token that does not match `[A-Za-z0-9._~+/-]+=*`.",
+      "guidance": "Register `app.use('/admin/*', bearerAuth({ token }))` (or jwt/jwk/basicAuth) before the routes so every method under the prefix is guarded; a per-route middleware is easily missed when a route is added later.\nFor cookie/session-authenticated forms add `csrf()`: it rejects unsafe methods (anything other than GET/HEAD/OPTIONS) whose content type is form-like (also `text/plain` or missing) and whose `Sec-Fetch-Site`/`Origin` are neither same-origin nor allowed, with a 403 `Forbidden`. JSON requests are not checked. A missing `Sec-Fetch-Site` and a missing `Origin` both count as denied, so non-browser clients that post forms must send a matching `Origin`.\n`jwk()`/`jwt()` treat an Authorization header that is not exactly two space-separated parts as `invalid credentials structure` and reject with 401. `bearerAuth()` returns 400 for a token that does not match `[A-Za-z0-9._~+/-]+=*`.",
       "avoid": "Per-route auth that misses new routes, csrf() only on some forms, or protecting a static root by path prefix alone.",
       "prefer": "app.use() auth per prefix + csrf() on mutating cookie-authenticated routes + a test per protected route.",
       "checklist": [
@@ -1025,7 +1062,7 @@
         "Non-browser clients send an Origin header that matches the allowed list.",
         "A test asserts an unauthenticated request to each protected prefix is rejected."
       ],
-      "example": "import { Hono } from 'hono'\nimport { csrf } from 'hono/csrf'\nimport { bearerAuth } from 'hono/bearer-auth'\n\nconst app = new Hono()\n\napp.use('/admin/*', bearerAuth({ token: 'admin-token' }))\napp.use('/forms/*', csrf({ origin: [APP_ORIGIN] }))\n\napp.post('/admin/items', (c) => c.json({ created: true }, 201))\napp.post('/forms/submit', (c) => c.json({ ok: true }))",
+      "example": "import { Hono } from 'hono'\nimport { csrf } from 'hono/csrf'\nimport { bearerAuth } from 'hono/bearer-auth'\n\ntype Env = { Bindings: { ADMIN_TOKEN: string } }\nconst app = new Hono<Env>()\n\napp.use('/admin/*', (c, next) => bearerAuth<Env>({ token: c.env.ADMIN_TOKEN })(c, next))\napp.use('/forms/*', csrf()) // same origin; pass { origin } to allow others\n\napp.post('/admin/items', (c) => c.json({ created: true }, 201))\napp.post('/forms/submit', (c) => c.json({ ok: true }))",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/middleware/builtin/csrf",
       "sources": [
@@ -1041,7 +1078,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You use jwk({ jwks_uri }) or verifyWithJwks() to verify tokens issued by an identity provider.",
-      "guidance": "Both paths require an allowlist (`alg` for the middleware, `allowedAlgorithms` for `verifyWithJwks()`) and reject symmetric algorithms (HS256/HS384/HS512) to prevent algorithm-confusion attacks: `verifyWithJwks()` throws `JwtSymmetricAlgorithmNotAllowed` for a symmetric header and `JwtAlgorithmNotAllowed` when the header algorithm is outside the allowlist.\nThe token header must carry a `kid` that selects the key; a missing `kid` fails with `JwtHeaderRequiresKid` and an unknown `kid` with `JwtTokenInvalid`. A matched JWK whose own `alg` differs from the header fails with `JwtAlgorithmMismatch`.\n`jwk()` additionally rejects credentials whose scheme is not exactly `Bearer <token>`, and by default validates `nbf`, `exp` and `iat`. Set `verification: { iss, aud, typ }` to pin issuer/audience and reject tokens of the wrong type. Prefer narrow lists such as `['RS256']` over every asymmetric algorithm.",
+      "guidance": "Both paths require an allowlist (`alg` for the middleware, `allowedAlgorithms` for `verifyWithJwks()`) and reject symmetric algorithms (HS256/HS384/HS512) to prevent algorithm-confusion attacks: `verifyWithJwks()` throws `JwtSymmetricAlgorithmNotAllowed` for a symmetric header and `JwtAlgorithmNotAllowed` when the header algorithm is outside the allowlist.\nThe token header must carry a `kid` that selects the key; a missing `kid` fails with `JwtHeaderRequiresKid` and an unknown `kid` with `JwtTokenInvalid`. A matched JWK whose own `alg` differs from the header fails with `JwtAlgorithmMismatch`.\n`jwk()` additionally rejects credentials that are not `Bearer <token>`, and by default validates `nbf`, `exp` and `iat`. Set `verification: { iss, aud, typ }` to pin issuer/audience and reject tokens of the wrong type. Prefer narrow lists such as `['RS256']` over every asymmetric algorithm.",
       "avoid": "jwk({ jwks_uri }) without alg, allowedAlgorithms listing all algorithms, or skipping iss/aud checks on third-party tokens.",
       "prefer": "jwk({ jwks_uri, alg: ['RS256'], verification: { iss, aud } }) and verifyWithJwks(token, { jwks_uri, allowedAlgorithms: ['RS256'] }).",
       "checklist": [
@@ -1050,7 +1087,7 @@
         "Tokens are expected to carry a kid header.",
         "The test suite covers a token with a disallowed alg and one with a mismatched kid."
       ],
-      "example": "import { Hono } from 'hono'\nimport { jwk } from 'hono/jwk'\nimport { verifyWithJwks } from 'hono/jwt'\n\nconst app = new Hono()\n\napp.use(\n  '/auth/*',\n  jwk({\n    jwks_uri: (c) => `${c.env.AUTH_ORIGIN}/.well-known/jwks.json`,\n    alg: ['RS256'],\n    verification: { iss: c.env.AUTH_ISSUER, aud: 'my-api' },\n  })\n)\n\n// Outside middleware: same contract, explicit allowlist\nconst payload = await verifyWithJwks(token, {\n  jwks_uri: `${AUTH_ORIGIN}/.well-known/jwks.json`,\n  allowedAlgorithms: ['RS256'],\n})",
+      "example": "import { Hono } from 'hono'\nimport { jwk } from 'hono/jwk'\nimport { verifyWithJwks } from 'hono/jwt'\n\ntype Env = { Bindings: { AUTH_ISSUER: string } }\nconst app = new Hono<Env>()\n\napp.use('/auth/*', (c, next) =>\n  jwk({\n    jwks_uri: `${c.env.AUTH_ISSUER}/.well-known/jwks.json`,\n    alg: ['RS256'],\n    verification: { iss: c.env.AUTH_ISSUER, aud: 'my-api' },\n  })(c, next)\n)\n\n// Outside middleware: same contract, explicit allowlist\nexport const verifyToken = (token: string, issuer: string) =>\n  verifyWithJwks(token, {\n    jwks_uri: `${issuer}/.well-known/jwks.json`,\n    allowedAlgorithms: ['RS256'],\n    verification: { iss: issuer, aud: 'my-api' },\n  })",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/middleware/builtin/jwk",
       "sources": [
@@ -1065,7 +1102,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You set or delete cookies with hono/cookie, or serialize a Set-Cookie header yourself.",
-      "guidance": "`serialize()` / `setCookie()` throw instead of emitting a broken header: a name starting with `__Secure-` requires `secure: true`; `__Host-` requires `secure: true`, `path: '/'` and no `domain`; `partitioned: true` requires `secure: true`; `maxAge` must not exceed 400 days (34560000 seconds) and `expires` must not be more than 400 days in the future; `domain`, `path`, `sameSite` and `priority` must not contain `;`, `\\r` or `\\n`.\nSet `httpOnly: true` for session cookies, `sameSite: 'lax'` or `'strict'` by default, and `secure: true` everywhere in production. `setCookie` appends a Set-Cookie header so multiple cookies in one response all survive; `deleteCookie` re-sets the cookie with `maxAge: 0`.\nIn Hono 5 signed cookies (`setSignedCookie`, `getSignedCookie`, `serializeSigned`, `parseSigned`) include the cookie name in the signature, so cookies signed by v4 fail verification and users must be re-issued a cookie.",
+      "guidance": "`serialize()` / `setCookie()` throw instead of emitting a broken header: a name starting with `__Secure-` requires `secure: true`; `__Host-` requires `secure: true`, `path: '/'` and no `domain`; `partitioned: true` requires `secure: true`; `maxAge` must not exceed 400 days (34560000 seconds) and `expires` must not be more than 400 days in the future; `domain`, `path`, `sameSite` and `priority` must not contain `;`, `\\r` or `\\n`.\nSet `httpOnly: true` for session cookies, `sameSite: 'lax'` or `'strict'` by default, and `secure: true` everywhere in production. `setCookie` appends a Set-Cookie header so multiple cookies in one response all survive; `deleteCookie` re-sets the cookie with `maxAge: 0` and needs the same `path` and `domain`, otherwise the browser keeps the cookie.\nIn Hono 5 signed cookies (`setSignedCookie`, `getSignedCookie`, `serializeSigned`, `parseSigned`) include the cookie name in the signature, so cookies signed by v4 fail verification and users must be re-issued a cookie.",
       "avoid": "setCookie(c, 'session', id, { partitioned: true }) without secure, or relying on sameSite defaults for session cookies.",
       "prefer": "setCookie(c, 'session', id, { httpOnly: true, secure: true, sameSite: 'lax', path: '/' }).",
       "checklist": [
@@ -1074,7 +1111,7 @@
         "maxAge/expires stay within 400 days.",
         "Signed cookies re-issued after the v5 upgrade."
       ],
-      "example": "import { setCookie, getCookie } from 'hono/cookie'\n\napp.post('/login', (c) => {\n  setCookie(c, 'session', 'abc123', {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax',\n    path: '/',\n    maxAge: 60 * 60 * 24, // <= 400 days\n  })\n  return c.json({ ok: true })\n})",
+      "example": "import { Hono } from 'hono'\nimport { deleteCookie, setCookie } from 'hono/cookie'\n\nconst app = new Hono()\n\napp.post('/login', (c) => {\n  // after the credentials are checked; store the id on the server\n  setCookie(c, 'session', crypto.randomUUID(), {\n    httpOnly: true,\n    secure: true,\n    sameSite: 'lax',\n    path: '/',\n    maxAge: 60 * 60 * 24, // <= 400 days\n  })\n  return c.json({ ok: true })\n})\n\napp.post('/logout', (c) => {\n  deleteCookie(c, 'session', { path: '/', secure: true })\n  return c.json({ ok: true })\n})",
       "exampleLang": "ts",
       "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/utils/cookie.ts#L184-L267",
       "sources": [
@@ -1115,16 +1152,16 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "A response is produced incrementally (LLM tokens, logs, SSE), or you are migrating from c.stream()/c.streamText().",
-      "guidance": "`c.stream()`, `c.streamText()` and `c.jsonT()` were removed from Context (v4 removal list, absent from the v5 Context); import `stream`, `streamText` or `streamSSE` from `hono/streaming` instead.\nThe helper returns a Response immediately and runs your callback asynchronously, so an error thrown after the response starts cannot be rewritten by `app.onError()`: pass the third `onError(err, stream)` argument to log and close cleanly, otherwise the error only reaches `console.error`. The stream is closed automatically when the callback finishes.\nBecause the helper returns a Response, a route that streams cannot also return a validated JSON body. Set response headers (Content-Type, Cache-Control, CORS) before calling the helper.",
+      "guidance": "`c.stream()`, `c.streamText()` and `c.jsonT()` were removed from Context (v4 removal list, absent from the v5 Context); import `stream`, `streamText` or `streamSSE` from `hono/streaming` instead.\nThe helper returns a Response immediately and runs your callback asynchronously, so an error thrown after the response starts cannot be rewritten by `app.onError()`: pass the third `onError(err, stream)` argument to log and close cleanly, otherwise the error only reaches `console.error`. The stream is closed automatically when the callback finishes.\n`streamSSE()` with an `onError` callback also sends `event: error` with the text of the error to the client; when that text is internal, catch the error inside the callback instead.\nBecause the helper returns a Response, a route that streams cannot also return a validated JSON body. Set your own headers before calling the helper. `streamText()` overwrites `Content-Type`, `streamSSE()` overwrites `Content-Type` and `Cache-Control`; use `stream()` for another content type.",
       "avoid": "c.stream(...)/c.streamText(...) (removed), or streaming without an onError callback and expecting app.onError to fire.",
-      "prefer": "stream(c, cb, onError) / streamText(c, cb, onError) / streamSSE(c, cb, onError) from hono/streaming.",
+      "prefer": "stream(c, cb, onError) / streamText(c, cb, onError), and streamSSE(c, cb) with a try/catch in cb, from hono/streaming.",
       "checklist": [
         "No c.stream()/c.streamText()/c.jsonT() calls remain.",
-        "Each streaming helper call passes an onError callback that logs and closes.",
+        "Errors in a stream are logged with onError or a try/catch and do not reach the client as text.",
         "Headers are set before the helper is called.",
         "Streaming routes return the helper response directly."
       ],
-      "example": "import { Hono } from 'hono'\nimport { streamText } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/stream', (c) => {\n  c.header('Content-Type', 'text/plain; charset=utf-8')\n  return streamText(\n    c,\n    async (stream) => {\n      await stream.writeln('Hello')\n      await stream.sleep(1000)\n      await stream.write('Hono!')\n    },\n    (err, stream) => {\n      console.error(err)\n      stream.writeln('An error occurred!')\n    }\n  )\n})",
+      "example": "import { Hono } from 'hono'\nimport { streamText } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/stream', (c) =>\n  streamText(\n    c,\n    async (stream) => {\n      await stream.writeln('Hello')\n      await stream.sleep(1000)\n      await stream.write('Hono!')\n    },\n    async (err, stream) => {\n      console.error(err)\n      await stream.writeln('An error occurred!')\n    }\n  )\n)",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/helpers/streaming",
       "sources": [
@@ -1163,7 +1200,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "You build SSE messages with streamSSE() from values that may contain user input or newlines.",
-      "guidance": "`writeSSE()` splits `data` on newlines and prefixes each line with `data: `, so multi-line payloads are safe. It throws for `event`, `id` and `retry` values that contain `\\r` or `\\n`, because those fields are single-line by definition.\nSanitize or encode any user-controlled value used as an `id` or `event` name (base64, a numeric sequence, an allowlisted enum), and keep `retry` a non-negative integer of milliseconds. `data` may be a string, a Promise, or a string with newlines.\nWhen the callback throws, the helper optionally writes a final `event: error` message before closing, so pick an error handler that does not re-throw.",
+      "guidance": "`writeSSE()` splits `data` on newlines and prefixes each line with `data: `, so multi-line payloads are safe. It throws for `event`, `id` and `retry` values that contain `\\r` or `\\n`, because those fields are single-line by definition.\nSanitize or encode any user-controlled value used as an `id` or `event` name (base64, a numeric sequence, an allowlisted enum), and keep `retry` a non-negative integer of milliseconds. `data` may be a string, a Promise, or a string with newlines.\nWhen the callback throws and you passed `onError`, the helper sends a final `event: error` with `err.message` as data, so internal error text can reach the client. Without `onError` the error is only logged.",
       "avoid": "id: userInput or event: `${type}\\n${subtype}` — writeSSE() throws and the stream ends mid-flight.",
       "prefer": "Encoded/allowlisted event and id values, integer retry, and multi-line content only in data.",
       "checklist": [
@@ -1172,7 +1209,7 @@
         "Multi-line content is passed in data, never in event/id.",
         "A test covers a payload with a newline in an id or event field."
       ],
-      "example": "const app = new Hono()\n\napp.get('/sse', (c) =>\n  streamSSE(c, async (stream) => {\n    const rawId = c.req.query('id') ?? '0'\n    await stream.writeSSE({\n      event: 'message',                     // allowlisted\n      id: encodeURIComponent(rawId),        // no raw CR/LF from user input\n      retry: 3000,                          // integer milliseconds\n      data: 'line one\\nline two',           // multi-line is fine in data\n    })\n  })\n)",
+      "example": "import { Hono } from 'hono'\nimport { streamSSE } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/sse', (c) =>\n  streamSSE(c, async (stream) => {\n    const rawId = c.req.query('id') ?? '0'\n    await stream.writeSSE({\n      event: 'message',                     // allowlisted\n      id: encodeURIComponent(rawId),        // no raw CR/LF from user input\n      retry: 3000,                          // integer milliseconds\n      data: 'line one\\nline two',           // multi-line is fine in data\n    })\n  })\n)",
       "exampleLang": "ts",
       "source": "https://github.com/honojs/hono/blob/046600606d8022e313104beba4afcc04a25ec2d3/src/helper/streaming/sse.ts#L18-L45",
       "sources": [
@@ -1211,13 +1248,13 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "Streamed or cached responses behave differently on Wrangler, Node and Bun.",
-      "guidance": "Under Wrangler, streamed responses may be buffered by the dev proxy; setting `c.header('Content-Encoding', 'Identity')` before returning `stream()` / `streamText()` / `streamSSE()` disables the transform so chunks arrive incrementally.\nResponse headers set before the stream starts are kept, so put `Content-Type`, `Cache-Control` and CORS headers in place before calling the helper. Body-processing middleware such as compression already skips HEAD requests, so a HEAD response keeps GET headers without a body.\nVerify streaming behaviour in the runtime you deploy to: the helper adds an abort listener on old Bun versions where `cancel()` is not called, and other runtimes rely on the reader being cancelled. Avoid response-rewriting middleware (prettyJSON, etag) in front of a stream: there is no buffered body to transform.",
+      "guidance": "Under Wrangler, streamed responses may be buffered by the dev proxy; setting `c.header('Content-Encoding', 'Identity')` before returning `stream()` / `streamText()` / `streamSSE()` disables the transform so chunks arrive incrementally.\nSet your own headers, such as CORS, before calling the helper. `streamText()` overwrites `Content-Type`, `streamSSE()` overwrites `Content-Type` and `Cache-Control`. Body-processing middleware such as compression already skips HEAD requests, so a HEAD response keeps GET headers without a body.\nVerify streaming behaviour in the runtime you deploy to: the helper adds an abort listener on old Bun versions where `cancel()` is not called, and other runtimes rely on the reader being cancelled. Avoid response-rewriting middleware (prettyJSON, etag) in front of a stream: `etag()` reads the whole stream before the response starts.",
       "avoid": "Compression/prettyJSON in front of an SSE endpoint, or expecting incremental delivery under Wrangler without Content-Encoding: Identity.",
       "prefer": "Headers set before the streaming helper, Content-Encoding: Identity on Wrangler, runtime-specific smoke test.",
       "checklist": [
         "Streaming endpoints are excluded from body-rewriting middleware.",
         "Content-Encoding: Identity is set for Wrangler streamed responses when needed.",
-        "Content-Type/Cache-Control headers are set before the streaming helper call.",
+        "Own headers are set before the streaming helper call.",
         "Streaming is smoke-tested in each target runtime."
       ],
       "example": "import { Hono } from 'hono'\nimport { streamText } from 'hono/streaming'\n\nconst app = new Hono()\n\napp.get('/streamText', (c) => {\n  // Wrangler may buffer streamed responses without this header\n  c.header('Content-Encoding', 'Identity')\n  return streamText(c, async (stream) => {\n    await stream.writeln('Hello')\n    await stream.sleep(1000)\n    await stream.write('Hono!')\n  })\n})",
@@ -1233,7 +1270,7 @@
       "topic": "testing-and-deployment",
       "title": "Test handlers through app.request() with real Request semantics",
       "appliesTo": "Hono 5.0.3",
-      "severity": "must",
+      "severity": "should",
       "when": "You write unit or integration tests for routes and middleware.",
       "guidance": "`app.request(path | Request, requestInit, env, executionCtx)` runs the full dispatch (routing, middleware, onError, notFound) and returns a Response without opening a socket, so the same suite runs on Node, Bun and Workers.\nPass the JSON `Content-Type` header when sending a JSON string body, and pass a mock bindings object as the third argument to supply `c.env` (Cloudflare Workers bindings, D1, KV). Use `new Request(url, init)` when you need primitives the shorthand does not cover; a path string is resolved against `http://localhost`.\nAssert on `res.status`, headers and parsed bodies. Remember HEAD responses have a null body and are served by the GET route, so test GET and HEAD together.",
       "avoid": "Starting a real HTTP server for route tests, or posting a JSON string without a Content-Type header.",
@@ -1282,7 +1319,7 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "must",
       "when": "You upgrade a v4 app, or you review generated code that may still use v4 APIs.",
-      "guidance": "Hono 5 deleted: `app.fire()` (use `fire()` from `@hono/service-worker`), `app.mount()` (use `mount()` from `hono/mount` with `app.all('/x/*', mount(handler))`), `req.matchedRoutes` / `req.routePath` (use `matchedRoutes()` / `routePath()` from `hono/route`), the flat `bearerAuth` message options (`noAuthenticationHeaderMessage`, `invalidAuthenticationHeaderMessage`, `invalidTokenMessage` — use the nested `.message` objects), `serveStatic`'s `pathResolve`, the flat `toSSG()` hooks (`beforeRequestHook`, `afterResponseHook`, `afterGenerateHook` — pass them via `plugins`), `getColorEnabledAsync()` (use `getColorEnabled(c.env)`), `checkOptionalParameter()` and `getQueryStrings()` from `hono/utils/url`, and the long-removed `c.jsonT()` / `c.stream()` / `c.streamText()`.\nRemoved options are silently ignored rather than throwing, so code can appear to work while losing behaviour — grep for each name after upgrading.",
+      "guidance": "Hono 5 deleted: `app.fire()` (use `fire()` from `@hono/service-worker`), `app.mount()` (use `mount()` from `hono/mount` with `app.all('/x/*', mount(handler))`), `c.req.matchedRoutes` / `c.req.routePath` (use `matchedRoutes()` / `routePath()` from `hono/route`), the flat `bearerAuth` message options (`noAuthenticationHeaderMessage`, `invalidAuthenticationHeaderMessage`, `invalidTokenMessage` — use the nested `.message` objects), `serveStatic`'s `pathResolve`, the flat `toSSG()` hooks (`beforeRequestHook`, `afterResponseHook`, `afterGenerateHook` — pass them via `plugins`), `getColorEnabledAsync()` (use `getColorEnabled(c.env)`), `checkOptionalParameter()` and `getQueryStrings()` from `hono/utils/url`, and the long-removed `c.jsonT()` / `c.stream()` / `c.streamText()`.\nRemoved methods and exports fail when they are called or imported. Removed options are silently ignored, so code can appear to work while losing behaviour — grep for each name after upgrading.",
       "avoid": "app.fire(), app.mount(), pathResolve, beforeRequestHook passed to toSSG(), getQueryStrings() — all removed in v5.",
       "prefer": "fire() from @hono/service-worker, mount() from hono/mount, plugins for toSSG hooks, the URL API for query strings.",
       "checklist": [
@@ -1292,7 +1329,7 @@
         "serveStatic has no pathResolve; toSSG uses plugins.",
         "No getColorEnabledAsync(), checkOptionalParameter() or getQueryStrings() calls."
       ],
-      "example": "// ❌ removed in Hono 5\napp.mount('/itty', ittyRouter.handle)\nserveStatic({ pathResolve: true })\ntoSSG(app, fs, { beforeRequestHook })\nbearerAuth({ token, invalidTokenMessage: 'no' })\n\n// ✅ Hono 5\nimport { mount } from 'hono/mount'\nimport { defaultPlugin } from 'hono/ssg/plugins'\napp.all('/itty/*', mount(ittyRouter.handle))\nserveStatic({ root: './public' })\ntoSSG(app, fs, { plugins: [{ beforeRequestHook }, defaultPlugin()] })\nbearerAuth({ token, invalidToken: { message: 'no' } })",
+      "example": "import { Hono } from 'hono'\nimport { bearerAuth } from 'hono/bearer-auth'\nimport { mount } from 'hono/mount'\nimport { defaultPlugin, toSSG } from 'hono/ssg'\nimport type { FileSystemModule, SSGPlugin } from 'hono/ssg'\n\ntype Env = { Bindings: { API_TOKEN: string } }\nconst app = new Hono<Env>()\n\n// was: app.mount('/old', legacy)\nconst legacy = (req: Request) => new Response(new URL(req.url).pathname)\napp.all('/old/*', mount(legacy))\n\n// was: bearerAuth({ token, invalidTokenMessage: 'no' })\napp.use('/api/*', (c, next) =>\n  bearerAuth<Env>({ token: c.env.API_TOKEN, invalidToken: { message: 'no' } })(c, next)\n)\n\n// was: toSSG(app, fs, { beforeRequestHook })\nexport const generate = (fs: FileSystemModule, plugin: SSGPlugin) =>\n  toSSG(app, fs, { plugins: [plugin, defaultPlugin()] })",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/guides/migrating-to-v5",
       "sources": [
@@ -1307,16 +1344,17 @@
       "appliesTo": "Hono 5.0.3",
       "severity": "should",
       "when": "You generate static pages with toSSG() from hono/ssg, or you migrate old hook options.",
-      "guidance": "In v5 `toSSG(app, fs, options)` accepts only `dir`, `concurrency`, `extensionMap` and `plugins`; the flat `beforeRequestHook` / `afterResponseHook` / `afterGenerateHook` keys are silently ignored.\nA `beforeRequestHook` returning `false` skips the request and a new `Request` replaces it; `afterResponseHook` works the same way with the Response. `afterGenerateHook` receives the result, the fs module and the options.\n`defaultPlugin()`, which skips non-200 responses and filters by extension, is applied only when `plugins` is omitted — supplying your own plugin list drops that filtering unless you add `defaultPlugin()` explicitly. Generated files must stay inside the output directory: the SSG utils throw `Path traversal detected` otherwise.",
+      "guidance": "In v5 `toSSG(app, fs, options)` accepts only `dir`, `concurrency`, `extensionMap` and `plugins`; the flat `beforeRequestHook` / `afterResponseHook` / `afterGenerateHook` keys are silently ignored.\nA `beforeRequestHook` returning `false` skips the request and a new `Request` replaces it; `afterResponseHook` works the same way with the Response. `afterGenerateHook` receives the result, the fs module and the options.\n`defaultPlugin()`, which skips non-200 responses, is applied only when `plugins` is omitted — supplying your own plugin list writes error pages too unless you add `defaultPlugin()` explicitly.\n`toSSG()` does not reject: a write error or a path outside the output directory comes back as `{ success: false, error }`, and a route that answers 500 is only left out. Check the result, or the build publishes an incomplete site.",
       "avoid": "toSSG(app, fs, { beforeRequestHook }) and assuming defaultPlugin() still runs.",
       "prefer": "toSSG(app, fs, { dir, plugins: [myPlugin, defaultPlugin()] }).",
       "checklist": [
         "toSSG() options use only dir, concurrency, extensionMap and plugins.",
         "defaultPlugin() is listed explicitly whenever plugins is provided.",
         "Hooks returning false are intentional skips.",
-        "Generated paths cannot escape the output directory."
+        "Generated paths cannot escape the output directory.",
+        "The build fails when result.success is false."
       ],
-      "example": "import { toSSG, defaultPlugin } from 'hono/ssg'\nimport fs from 'node:fs/promises'\n\nconst beforeRequestHook = (req: Request) => {\n  if (new URL(req.url).pathname.startsWith('/admin')) return false // skip\n  return req\n}\n\nconst result = await toSSG(app, fs, {\n  dir: './static',\n  plugins: [{ beforeRequestHook }, defaultPlugin()],\n})",
+      "example": "import { Hono } from 'hono'\nimport { defaultPlugin, toSSG } from 'hono/ssg'\nimport fs from 'node:fs/promises'\n\nconst app = new Hono()\napp.get('/', (c) => c.html('<h1>Home</h1>'))\napp.get('/admin', (c) => c.text('internal'))\n\nconst beforeRequestHook = (req: Request) => {\n  if (new URL(req.url).pathname.startsWith('/admin')) return false // skip\n  return req\n}\n\nconst result = await toSSG(app, fs, {\n  dir: './static',\n  plugins: [{ beforeRequestHook }, defaultPlugin()],\n})\nif (!result.success) throw result.error",
       "exampleLang": "ts",
       "source": "https://hono.dev/docs/helpers/ssg",
       "sources": [

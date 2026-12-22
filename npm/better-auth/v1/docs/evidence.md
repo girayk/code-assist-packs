@@ -14,10 +14,13 @@ cited string byte-for-byte.
 
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
-| BETTER-AUTH-001 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473` ("The old `oidcProvider` plugin is removed"); `packages/better-auth/src/plugins/index.ts#L1-L27` (no `oidcProvider` export) | — (official removal; the export is absent from the module barrel) | `oidcProvider()` is no longer exported from `better-auth/plugins` in 1.7; `oauthProvider()` from `@better-auth/oauth-provider` replaces it. |
-| BETTER-AUTH-002 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L494` ("MCP moves to its own package"); `packages/better-auth/src/plugins/index.ts#L1-L27` (no `mcp` export) | — (official removal; the export is absent from the module barrel) | `mcp()` moved to `@better-auth/mcp` and now composes with `jwt()` and `@better-auth/cimd`; MCP OAuth endpoints moved from `/mcp/*` to `/oauth2/*`. |
-| BETTER-AUTH-003 (advisory) | `packages/better-auth/src/auth/full.ts#L27-L31` (`betterAuth(options)`); `packages/better-auth/src/auth/base.ts#L28-L37` (`options.plugins?.reduce` on the first line of `createBetterAuth`) | `packages/better-auth/src/auth/full.test.ts` (module behaviour) | `betterAuth()` with no argument dereferences `options.plugins` and throws a `TypeError` synchronously, before any request is served. |
+| BETTER-AUTH-001 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L471-L473` ("The old `oidcProvider` plugin is removed"); `packages/better-auth/src/plugins/index.ts#L1-L27` (no `oidcProvider` export) | — (official removal; the export is absent from the module barrel) | Reproduced. `oidcProvider()` is no longer exported from `better-auth/plugins` in 1.7; `oauthProvider()` from `@better-auth/oauth-provider` replaces it. |
+| BETTER-AUTH-002 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L479-L494` ("MCP moves to its own package"); `packages/better-auth/src/plugins/index.ts#L1-L27` (no `mcp` export) | — (official removal; the export is absent from the module barrel) | Reproduced. `mcp()` moved to `@better-auth/mcp` and now composes with `jwt()` and `@better-auth/cimd`; MCP OAuth endpoints moved from `/mcp/*` to `/oauth2/*`. |
+| BETTER-AUTH-003 (blocking) | `packages/better-auth/src/auth/base.ts#L14-L38` (the options go to `getEndpoints` and `options.plugins` without a check) | — | Reproduced. No argument, `undefined` and `null` throw `TypeError: Cannot read properties of undefined (reading 'experimental')` at the call, in `better-auth` and `better-auth/minimal`. Text, numbers and lists do not throw and pass. |
 | BETTER-AUTH-004 (advisory) | `packages/better-auth/src/context/create-context.ts#L62-L97` (`validateSecret`); `packages/better-auth/src/utils/constants.ts#L1-L1` (`DEFAULT_SECRET`) | `packages/better-auth/src/context/create-context.test.ts#L1552-L1598` | Passing the built-in `DEFAULT_SECRET` literal (`better-auth-secret-12345678901234567890`) throws `You are using the default secret…` when `isProduction`; `isTest()` returns early so test runs never see the throw. |
+| BETTER-AUTH-005 (blocking) | `packages/better-auth/src/context/secret-utils.ts#L49-L53` | `packages/better-auth/src/crypto/secret-rotation.test.ts#L383-L387` | Reproduced. `secrets: []` rejects with `` `secrets` array must contain at least one entry. `` from `$context` and every request. `undefined`, `null`, `""`, `0` and `false` work. |
+| BETTER-AUTH-006 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L211-L219` | — (the export is absent from `packages/better-auth/src/client/plugins/index.ts`) | Reproduced. `genericOAuthClient is not a function`. |
+| BETTER-AUTH-007 (blocking) | `docs/content/docs/guides/1-7-upgrade-guide.mdx#L675-L679` | — | Reproduced. 1.6 exported `getIp` from `better-auth/api`; 1.7 exports `getIP` there. Neither name is exported from `better-auth`. |
 
 Reference-only line anchors used above and in `sdk-contracts.md`:
 `packages/better-auth/src/auth/base.ts#L18-L27` (schema-validation logging),
@@ -35,18 +38,13 @@ and `#L45-L90` (`validateSecretsArray`);
 `packages/better-auth/src/api/routes/sign-up.ts#L191-L199`;
 `packages/better-auth/src/api/routes/sign-in.ts#L524-L532`.
 
-### Why BETTER-AUTH-003 is advisory
+### Why BETTER-AUTH-003 checks only a missing or null argument
 
-The failure mode is a `TypeError` on property access rather than a typed,
-message-bearing `BetterAuthError`, and the initializer is asynchronous in
-practice: `createBetterAuth` starts `initFn(options)` immediately but the
-`api`/`handler` surfaces are only used later, so callers that never serve a
-request may not observe the throw at the call site. The engine's
-`argumentContract` for `plainObject` fires only on statically provable
-non-object arguments (for example `betterAuth()`, `betterAuth("x")`), and a
-config value resolved at runtime (`betterAuth(config)`) cannot be judged
-without false positives. The rule is shipped advisory so that valid indirection
-is never blocked.
+`betterAuth()` throws synchronously and in every environment. Other values that
+are not objects, such as `betterAuth("x")` or `betterAuth([])`, are read as
+options without fields: outside production the instance starts and answers
+requests. The rule therefore uses `nonNullish` instead of `plainObject`. A value
+that is resolved at run time (`betterAuth(config)`) stays unknown.
 
 ### Why BETTER-AUTH-004 is advisory
 
@@ -114,7 +112,7 @@ whose text backs the cited practices.
 | Core tables `user`/`session`/`account`/`verification`; `additionalFields` with `input`/`returned`; `(providerId, accountId)` identity | `concepts/database.md`, `concepts/oauth.md` |
 | `SecondaryStorage` requires `get`, `getAndDelete`, `increment`, `set`, `delete`; node-redis `multi().incr().expire(NX)` | `concepts/database.md`, `guides/1-7-upgrade-guide.md` |
 | `advanced.database.joins`, `usePlural`, `relationName`, `generateId`, `defaultFindManyLimit`, `validateSchema` | `reference/options.md`, `adapters/drizzle.md`, `concepts/database.md` |
-| Recommended index columns per table/plugin | `guides/optimizing-for-performance.md` |
+| Index columns per table/plugin; 1.7.31 generates them | `packages/core/src/db/get-tables.ts`, generated SQLite, Drizzle and Prisma schemas. `guides/optimizing-for-performance.md` still says that generation does not add indexes. |
 | Session `expiresIn`/`updateAge`/`freshAge`/`disableSessionRefresh`/`deferSessionRefresh`; core columns not writable via `updateSession` | `concepts/session-management.md`, `reference/options.md` |
 | Cookie-cache `compact`/`jwt`/`jwe`, `refreshCache`, `version`, `disableCookieCache`, revocation window, privileged ops | `concepts/session-management.md`, `concepts/cookies.md` |
 | `jwt({ sessionCookieCache: true })` requires `strategy: "jwt"` and forbids `jwt.sign` | `plugins/jwt.md`, `concepts/session-management.md` |
@@ -156,13 +154,13 @@ documented here instead of as blocking rules, to keep zero false positives.
 | # | Contract | Why the engine cannot express it | Evidence |
 | --- | --- | --- | --- |
 | 1 | `betterAuth(config)` where `config` is not a literal | Argument resolution only inspects literal/plain-object syntax; an imported or computed options value stays opaque. Smoke case 7 (`betterAuth opaque config`) is deliberately clean. | `packages/better-auth/src/auth/full.ts#L27-L31` |
-| 2 | Nested option contracts: `baseURL: { allowedHosts: [] }` throws at context creation | `checks[].fields` addresses top-level fields of an argument (`secret`); it cannot descend into `baseURL.allowedHosts` to assert a non-empty array. | `packages/better-auth/src/context/create-context.ts#L137-L147`; `reference/options.md` |
-| 3 | `jwt()` option validation: `jwks.remoteUrl` required with `jwt.sign`, `keyPairConfig.alg` required with `remoteUrl`, `jwksPath` must start with `/` and not contain `..` | All four are nested two to three levels deep (`jwks.keyPairConfig.alg`) and are string-shape constraints (prefix/contains), which the field-check vocabulary does not have. | `packages/better-auth/src/plugins/jwt/index.ts#L43-L68` |
+| 2 | Nested option contracts: `baseURL: { allowedHosts: [] }` throws at context creation | No rule yet. `checks[].fields` accepts a path such as `baseURL.allowedHosts`, so a rule is possible. It was not written or tested here. | `packages/better-auth/src/context/create-context.ts#L137-L147`; `reference/options.md` |
+| 3 | `jwt()` option validation: `jwks.remoteUrl` required with `jwt.sign`, `keyPairConfig.alg` required with `remoteUrl`, `jwksPath` must start with `/` and not contain `..` | No rule yet. Paths, `startsWith`, `notContains` and `when` exist in the field checks. The rules were not written or tested here. | `packages/better-auth/src/plugins/jwt/index.ts#L43-L68` |
 | 4 | `jwt({ sessionCookieCache: true })` requires `session.cookieCache.strategy === "jwt"` | Cross-field, cross-object implication between the plugin argument and a different top-level option on `betterAuth()`. | `packages/better-auth/src/plugins/jwt/index.ts#L74-L89` |
 | 5 | `emailAndPassword: { enabled: true }` gate: sign-up/sign-in return 400 `EMAIL_PASSWORD_SIGN_UP_DISABLED` / `EMAIL_PASSWORD_DISABLED` | The failure is an endpoint-level 400 produced at request time, not a throw at the call site; and detecting it would require reading a sibling option (`enabled`) of the options object. | `packages/better-auth/src/api/routes/sign-up.ts#L191-L199`; `packages/better-auth/src/api/routes/sign-in.ts#L524-L532` |
 | 6 | Test-environment bypass of `DEFAULT_SECRET` validation | `validateSecret` returns early when `isTest()`; environment detection is runtime state, so a blocking literal check would false-positive on test fixtures. | `packages/better-auth/src/context/create-context.ts#L62-L70` |
 | 7 | `BETTER_AUTH_SECRETS` env parsing errors (`Invalid BETTER_AUTH_SECRETS entry at position N…`, invalid version, empty value) | Parsing happens on an environment-variable string, not on a source-code call argument. | `packages/better-auth/src/context/secret-utils.ts#L16-L43` |
-| 8 | `secrets` array validation (empty array, duplicate version, empty value, non-integer version) | Array-element constraints on a nested option; the check vocabulary has no array-shape predicate. | `packages/better-auth/src/context/secret-utils.ts#L45-L90` |
+| 8 | `secrets` array validation (empty array, duplicate version, empty value, non-integer version) | The empty array is BETTER-AUTH-005. Duplicate versions and the content of an entry have no check. | `packages/better-auth/src/context/secret-utils.ts#L45-L90` |
 | 9 | `better-auth/minimal` rejects direct database connections and `runMigrations()` | Depends on which entry point is imported (`better-auth/minimal` vs `better-auth`) *and* on the shape of `database` (a dialect object vs an adapter), a module-identity + argument-shape combination. | `packages/better-auth/src/context/init-minimal.ts#L6-L28`; `guides/optimizing-for-performance.md` |
 | 10 | Dynamic base URL runtime throws (`Host "…" is not in the allowed hosts list.`, `Could not determine host from request headers…`) | They depend on the incoming request host at request time, which is invisible to static analysis. | `packages/better-auth/src/utils/url.ts#L404-L437` |
 | 11 | `generateId` / `usePlural` / `joins` / `relationName` consistency across ORM schema files | Spans generated Drizzle/Prisma schema files and the adapter call, not a single argument expression. | `adapters/drizzle.md`; `concepts/database.md` |
@@ -175,8 +173,8 @@ documented here instead of as blocking rules, to keep zero false positives.
 - `emailAndPassword.enabled` gating (BETTER-AUTH-BP-004) and email enumeration
   protection (BETTER-AUTH-BP-043): behavior is an endpoint response, not a
   constructor throw.
-- Removed/renamed 1.6→1.7 APIs beyond the two shipped blocking rules
-  (`getIp` → `getIP`, `verifyAccessToken` → `verifyBearerToken`,
+- Removed/renamed 1.6→1.7 APIs beyond the four shipped blocking rules
+  (`verifyAccessToken` → `verifyBearerToken`,
   `validAudiences` → `resources`, `scopes` → `requiredScopes`,
   `experimental.joins` → `advanced.database.joins`, `signIn.oauth2` →
   `signIn.social`) are catalogued in [sdk-contracts.md](sdk-contracts.md)

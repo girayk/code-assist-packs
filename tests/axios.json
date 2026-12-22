@@ -1,0 +1,149 @@
+[
+  {
+    "rule": "AXIOS-001",
+    "blocks": true,
+    "name": "AxiosHeaders called as a function",
+    "files": {
+      "src/a.ts": [
+        "import { AxiosHeaders } from 'axios';",
+        "export const headers = (AxiosHeaders as any)({ Accept: 'application/json' });"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-001",
+    "blocks": true,
+    "name": "axios.AxiosHeaders called as a function",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export function buildHeaders(token: string) {",
+        "  return (axios.AxiosHeaders as any)({ Authorization: token });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-001",
+    "blocks": false,
+    "name": "new AxiosHeaders and AxiosHeaders.from",
+    "files": {
+      "src/a.ts": [
+        "import axios, { AxiosHeaders } from 'axios';",
+        "export const a = new AxiosHeaders({ Accept: 'application/json' });",
+        "export const b = AxiosHeaders.from({ Accept: 'application/json' });",
+        "export const c = new axios.AxiosHeaders();"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-001",
+    "blocks": false,
+    "name": "subclass calls super()",
+    "files": {
+      "src/a.ts": [
+        "import { AxiosHeaders } from 'axios';",
+        "export class TenantHeaders extends AxiosHeaders {",
+        "  constructor(tenant: string) {",
+        "    super({ 'X-Tenant': tenant });",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-002",
+    "blocks": true,
+    "name": "CancelToken called as a function",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const token = (axios.CancelToken as any)((cancel: () => void) => cancel());"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-002",
+    "blocks": false,
+    "name": "new CancelToken and CancelToken.source",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const token = new axios.CancelToken((cancel) => cancel());",
+        "export const source = axios.CancelToken.source();"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-009",
+    "blocks": true,
+    "name": "text instead of a boolean in a get config",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export async function loadUsers() {",
+        "  const { data } = await axios.get('/users', { transitional: { silentJSONParsing: 'false' as any } });",
+        "  return data;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-009",
+    "blocks": false,
+    "name": "booleans and undefined",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const a = () => axios.get('/users', { transitional: { silentJSONParsing: false, clarifyTimeoutError: undefined } });",
+        "export const b = () => axios.delete('/users/1');"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-009",
+    "blocks": false,
+    "name": "value from the environment",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const a = () => axios.get('/users', { transitional: { silentJSONParsing: process.env.STRICT as any } });"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-010",
+    "blocks": true,
+    "name": "number instead of a boolean in a post config",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export async function createUser(user: { name: string }) {",
+        "  return axios.post('/users', user, { transitional: { clarifyTimeoutError: 1 as any } });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-010",
+    "blocks": false,
+    "name": "null as config",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const a = (body: object) => axios.post('/users', body, null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "AXIOS-010",
+    "blocks": false,
+    "name": "a body that looks like a config",
+    "files": {
+      "src/a.ts": [
+        "import axios from 'axios';",
+        "export const a = () => axios.post('/settings', { transitional: { clarifyTimeoutError: 'yes' } }, { timeout: 1000 });"
+      ]
+    }
+  }
+]

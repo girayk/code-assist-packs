@@ -37,10 +37,6 @@
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/lib/load-custom-routes.ts#L96-L102",
       "test": "https://github.com/vercel/next.js/blob/v15.5.26/test/integration/invalid-custom-routes/test/index.test.js#L151-L159"
     },
-    "NEXT-EXPORT-API": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/export/index.ts#L178-L183",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/02-guides/static-exports.mdx#L301-L308"
-    },
     "NEXT-EXPORT-SSR": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/export/routes/pages.ts#L72-L73",
       "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/02-guides/static-exports.mdx#L311-L315"
@@ -85,29 +81,13 @@
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/client/app-dir/link.tsx#L49-L58",
       "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/02-components/link.mdx#L58-L88"
     },
-    "NEXT-IMAGE-001": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/shared/lib/get-img-props.ts#L479-L497",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/02-components/image.mdx#L104-L111"
-    },
     "NEXT-FONT-001": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/font/src/local/validate-local-font-function-call.ts#L60-L64",
       "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/02-components/font.mdx#L98-L110"
     },
-    "NEXT-SCRIPT-001": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/client/script.tsx#L305-L328",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/02-components/script.mdx#L72-L83"
-    },
     "NEXT-FILE-001": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/crates/next-custom-transforms/src/transforms/react_server_components.rs#L750-L768",
       "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L17-L24"
-    },
-    "NEXT-FILE-002": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L168-L176",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/03-file-conventions/error.mdx#L156-L158"
-    },
-    "NEXT-LAYOUT-001": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/server/stream-utils/node-web-streams-helper.ts#L615-L660",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/03-file-conventions/layout.mdx#L135-L141"
     },
     "NEXT-CLIENT-001": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/crates/next-custom-transforms/src/transforms/react_server_components.rs#L911-L924",
@@ -116,10 +96,6 @@
     "NEXT-META-001": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/crates/next-custom-transforms/src/transforms/react_server_components.rs#L924-L943",
       "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/04-functions/generate-metadata.mdx#L107-L110"
-    },
-    "NEXT-FETCH-001": {
-      "source": "https://github.com/vercel/next.js/blob/v15.5.26/packages/next/src/server/lib/patch-fetch.ts#L435-L448",
-      "contract": "https://github.com/vercel/next.js/blob/v15.5.26/docs/01-app/03-api-reference/04-functions/fetch.mdx#L71-L76"
     },
     "NEXT-ACTION-001": {
       "source": "https://github.com/vercel/next.js/blob/v15.5.26/crates/next-custom-transforms/src/transforms/server_actions.rs#L3080-L3100",

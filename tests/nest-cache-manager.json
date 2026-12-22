@@ -1,0 +1,78 @@
+[
+  {
+    "rule": "NEST-CACHE-002",
+    "blocks": true,
+    "name": "registerAsync()",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "@Module({ imports: [(CacheModule as any).registerAsync()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CACHE-002",
+    "blocks": true,
+    "name": "registerAsync(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "@Module({ imports: [(CacheModule as any).registerAsync(undefined as any)] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CACHE-002",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({ ttl: 5000 }) })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "@Module({ imports: [(CacheModule as any).registerAsync({ useFactory: () => ({ ttl: 5000 }) })] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CACHE-002",
+    "blocks": false,
+    "name": "register()",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "@Module({ imports: [(CacheModule as any).register()] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

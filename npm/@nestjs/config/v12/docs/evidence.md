@@ -5,47 +5,39 @@ release `12.1.1`). Every link below is either a pinned `blob/<sha>/...#Lx-Ly` pe
 archived official documentation section `https://docs.nestjs.com/llms-full.txt#configuration`.
 Status meanings:
 
-- **Block** — allowed to fail a build: a `prohibit` on a symbol proven absent, the manifest
-  `engines.node` match, or a runtime `throw` with a paired upstream test.
-- **Document** — a real contract that is not provable under the blocking bar; shipped as
-  `advisory`.
+- **Block** — the code certainly fails: the failure follows from the cited source and was
+  reproduced with the pinned package.
+- **Document** — a real contract whose violation can still run; shipped as `advisory`.
 - **Hold** — contract known but deliberately not encoded as a rule (reason given).
 
-The three selectors this pack already shipped (NEST-CONFIG-001 … 003) are preserved
-byte-identically, including their original permalinks, which point at the earlier upstream
-release `1800f52c537aa74c7c3ae1fd5b32dce88aed2152`. Where the pinned checkout moved, the
-equivalent pinned locations are given below. No `manifest` rule is added: the archive reports
+No `manifest` rule is added: the archive reports
 `"engines": null` for this release.
 
 ## Rule rows
 
 | Rule | Status | Why | Source / test |
 | --- | --- | --- | --- |
-| NEST-CONFIG-001 | Block (c), preserved | `ConfigModule.forRoot` must not receive both `validate` and `validationSchema`. In the earlier release the combination threw from `prepareEnv` (the preserved permalink and the `validate-function` spec). In the pinned release the same condition is an `if` / `else if` pair, so the schema is silently ignored — the premise (pick one) is unchanged. | [config.module.ts#L214-L223](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L223); test [validate-function.spec.ts#L12-L33](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/tests/e2e/validate-function.spec.ts#L12-L33) |
-| NEST-CONFIG-002 | Document (advisory), preserved | `forFeature` passes its argument to `createConfigProvider`, which reads `factory.KEY` without a guard, so a missing factory throws a `TypeError`. | [config.module.ts#L118-L121](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L118-L121), [create-config-factory.util.ts#L10-L18](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/create-config-factory.util.ts#L10-L18) |
-| NEST-CONFIG-003 | Document (advisory), preserved | `registerAs` calls `Object.defineProperty` on the factory, which throws a `TypeError` for a missing factory. | [register-as.util.ts#L28-L51](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/register-as.util.ts#L28-L51) |
-| NEST-CONFIG-004 | Document (advisory), new | `loadEnv()` runs `options.validate(config)` whenever `validate` is truthy, so a truthy non-function throws a `TypeError` while the application bootstraps. No upstream test asserts that exact condition, so it does not meet the blocking bar. | [config.module.ts#L214-L223](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L223), [config-module-options.interface.ts#L41-L51](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L41-L51) |
-| NEST-CONFIG-005 | Document (advisory), new | `validationSchema` is consumed as a Standard Schema: `validateWithStandardSchema` calls `schema['~standard'].validate(...)`, so a schema object without `~standard` (a plain map, a Joi schema older than 18) throws a `TypeError`. Upstream tests only exercise real library schemas, so it stays advisory. | [validate-with-schema.util.ts#L35-L43](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L35-L43), [config.module.ts#L217-L227](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L217-L227) |
+| NEST-CONFIG-001 | Document (advisory) | `ConfigModule.forRoot` should not receive both `validate` and `validationSchema`. In the pinned release they are an `if` / `else if` pair, so the application starts and the schema is silently ignored. 12.1.2 rejects the combination. | [config.module.ts#L214-L223](https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/config.module.ts#L214-L223); test [validate-function.spec.ts#L12-L33](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/tests/e2e/validate-function.spec.ts#L12-L33) |
+| NEST-CONFIG-002 | Block | `forFeature` passes its argument to `createConfigProvider`, which reads `factory.KEY` without a guard, so a missing factory throws a `TypeError`. | [config.module.ts#L118-L121](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L118-L121), [create-config-factory.util.ts#L10-L18](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/create-config-factory.util.ts#L10-L18) |
+| NEST-CONFIG-003 | Block | `registerAs` calls `Object.defineProperty` on the factory, which throws a `TypeError` for a missing factory. | [register-as.util.ts#L28-L51](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/register-as.util.ts#L28-L51) |
+| NEST-CONFIG-004 | Block | `loadEnv()` runs `options.validate(config)` whenever `validate` is truthy, so a truthy non-function throws a `TypeError` while the application bootstraps. | [config.module.ts#L214-L223](https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/config.module.ts#L214-L223), [config-module-options.interface.ts#L41-L51](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L41-L51) |
+| NEST-CONFIG-005 | Block | `validationSchema` is consumed as a Standard Schema: `validateWithStandardSchema` calls `schema['~standard'].validate(...)`, so a schema object without `~standard` (a plain map, a Joi schema older than 18) throws a `TypeError`. | [validate-with-schema.util.ts#L35-L43](https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/validate-with-schema.util.ts#L35-L43), [config.module.ts#L217-L227](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L217-L227) |
 
 ## NEST-CONFIG-004 — `validate` must be a function when truthy
 
-- **Shape**: `kind: "call"`, `names: ["ConfigModule.forRoot"]`, `checks[0]`: `argument: 0`,
-  `fields: ["validate"]`, `expect: "function"`, `allowMissing: true`,
-  `when: { field: "validate", truthy: true }`.
+- **Shape**: `kind: "call"`, `names: ["ConfigModule.forRoot"]`, `argumentContract` on argument 0
+  with the `function` test, `path: ["validate"]`, `whenTruthy: ["validate"]`.
 - **Grounding**: `if (options.validate) { validatedEnvConfig = await options.validate(config); }`
   ([config.module.ts#L214-L216](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L214-L216));
   the option type is
   [`validate?: (config) => Record | Promise<Record>`](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/interfaces/config-module-options.interface.ts#L41-L51).
-- **Why `when.truthy` (not `present`)**: upstream only branches on truthiness. A falsy `validate`
+- **Why `whenTruthy`**: upstream only branches on truthiness. A falsy `validate`
   is ignored, so `validate: false` or `validate: undefined` must not report.
 - **Why zero false positives**: an omitted option makes the check inactive; a function
   declaration, function expression or arrow function resolves to a closure and passes; a spread in
   the options object, an imported identifier or a function call leaves the value unknown, and
   unknown never becomes a finding.
-- **Known reach**: the engine evaluates `checks` only at statically evaluable call sites (variable
-  initializer, return statement, assignment). `ConfigModule.forRoot({...})` written inline inside
-  `@Module({ imports: [...] })` reports the value as unknown rather than as a finding — quieter,
-  never wrong.
+- **Reach**: the call is also checked inside `@Module({ imports: [...] })`.
 - **Smoke** (16-case authoring suite, `cases.json`):
   `validate: { PORT: 'number' }` fires NEST-CONFIG-004; a `validate` function declaration and a
   no-argument `forRoot()` stay empty; `forRoot(buildOptions())` and `{ ...shared }` report unknown
@@ -53,11 +45,11 @@ equivalent pinned locations are given below. No `manifest` rule is added: the ar
 
 ## NEST-CONFIG-005 — `validationSchema` must carry `~standard`
 
-- **Shape**: `kind: "call"`, `names: ["ConfigModule.forRoot"]`, `checks[0]`: `argument: 0`,
-  `fields: ["validationSchema.~standard"]`, `expect: "present"`,
-  `when: { field: "validationSchema", truthy: true }`.
+- **Shape**: `kind: "call"`, `names: ["ConfigModule.forRoot"]`, `argumentContract` on argument 0
+  with the `function` test, `path: ["validationSchema", "~standard", "validate"]`,
+  `whenTruthy: ["validationSchema"]`, only when `validate` is absent.
 - **Grounding**: `const result = await schema['~standard'].validate(config, ...)`
-  ([validate-with-schema.util.ts#L35-L43](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/utils/validate-with-schema.util.ts#L35-L43)),
+  ([validate-with-schema.util.ts#L35-L43](https://github.com/nestjs/config/blob/c264bc814aaaebbae3b126b097e37c6edab7eab5/lib/utils/validate-with-schema.util.ts#L35-L43)),
   reached from
   [config.module.ts#L217-L227](https://github.com/nestjs/config/blob/0b7e9b25c2993547c8c8276d18af6976980455c7/lib/config.module.ts#L217-L227);
   the option is typed `StandardSchemaV1`
@@ -65,7 +57,7 @@ equivalent pinned locations are given below. No `manifest` rule is added: the ar
   The documentation records the same requirement for Joi ("Joi v18 or later, which implements the
   Standard Schema specification") and for Zod/Valibot/ArkType.
 - **Why zero false positives**: only an inline object literal assigned to `validationSchema` is
-  inspected, and only for the presence of the `~standard` key. A library schema
+  inspected, and only for a callable `~standard.validate`. A library schema
   (`z.object(...)`, `Joi.object(...)`) is a call expression and stays unknown; a schema bound to an
   imported constant stays unknown; an object literal that does carry `~standard` passes.
 - **Smoke**: an inline `{ PORT: { type: 'number' } }` schema fires NEST-CONFIG-005; `z.object(...)`,
@@ -108,8 +100,7 @@ recorded here for a future revision:
 ## Verification summary
 
 - `node verify.cjs` — every line for this pack prints `ok`: `parsePack ok`, `3 preserved
-  selectors, 2 appended`, `62 URLs verified offline (4 pre-existing paths)`, `2 new selector rules
-  (2 advisory), blocking bar checked`, `25 entries, topics {"core":6,"namespaces-and-typing":5,
+  selectors, 2 appended`, `62 URLs verified offline (4 pre-existing paths)`, `25 entries, topics {"core":6,"namespaces-and-typing":5,
   "validation-and-schemas":6,"env-files-and-caching":8}`, guide rendered with 25 best practices
   across the 4 topics, `sdk-contracts.md rows 46`, `0 leaks`.
 - `node smoke.cjs cases.json` — 16 cases, **all passed**: violating, valid-neighbour and

@@ -13,7 +13,7 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 | Rule | API | Check | Severity |
 | --- | --- | --- | --- |
-| `NEST-PASSPORT-001` | `PassportStrategy(Strategy)` | First argument is a strategy constructor | advisory |
-| `NEST-PASSPORT-002` | `PassportModule.registerAsync(options)` | Options are non-nullish before `imports` is read | advisory |
+| `NEST-PASSPORT-001` | `PassportStrategy(Strategy)` | First argument is a strategy constructor | blocking |
+| `NEST-PASSPORT-002` | `PassportModule.registerAsync(options)` | Options are non-nullish before `imports` is read | blocking |
 
 Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

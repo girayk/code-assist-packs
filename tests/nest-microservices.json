@@ -1,0 +1,117 @@
+[
+  {
+    "rule": "NEST-KAFKA-001",
+    "blocks": true,
+    "name": "new ClientKafka({ client: null } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { ClientKafka } from '@nestjs/microservices';",
+        "export const c = new ClientKafka({ client: null } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-KAFKA-001",
+    "blocks": true,
+    "name": "new ClientKafka({ consumer: null, producerOnlyMode: true } as any)",
+    "files": {
+      "src/a.ts": [
+        "import { ClientKafka } from '@nestjs/microservices';",
+        "export const c = new ClientKafka({ consumer: null, producerOnlyMode: true } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-KAFKA-001",
+    "blocks": false,
+    "name": "new ClientKafka({})",
+    "files": {
+      "src/a.ts": [
+        "import { ClientKafka } from '@nestjs/microservices';",
+        "export const c = new ClientKafka({});"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-KAFKA-001",
+    "blocks": false,
+    "name": "new ClientKafka(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { ClientKafka } from '@nestjs/microservices';",
+        "export const c = new ClientKafka(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-KAFKA-001",
+    "blocks": false,
+    "name": "new ClientKafka({ client: { brokers: ['x:1'] } })",
+    "files": {
+      "src/a.ts": [
+        "import { ClientKafka } from '@nestjs/microservices';",
+        "export const c = new ClientKafka({ client: { brokers: ['x:1'] } });"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GRPC-001",
+    "blocks": true,
+    "name": "null as any",
+    "files": {
+      "src/a.ts": [
+        "import { getGrpcPackageDefinition } from '@nestjs/microservices';",
+        "const loader = { loadSync: (f: any) => ({ loaded: f }) };",
+        "export const d = getGrpcPackageDefinition(null as any, loader);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GRPC-001",
+    "blocks": true,
+    "name": "{ package: 'p', protoPath: 'a.proto', packageDefinition: {} } as any",
+    "files": {
+      "src/a.ts": [
+        "import { getGrpcPackageDefinition } from '@nestjs/microservices';",
+        "const loader = { loadSync: (f: any) => ({ loaded: f }) };",
+        "export const d = getGrpcPackageDefinition({ package: 'p', protoPath: 'a.proto', packageDefinition: {} } as any, loader);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GRPC-001",
+    "blocks": false,
+    "name": "{ package: 'p', protoPath: [] } as any",
+    "files": {
+      "src/a.ts": [
+        "import { getGrpcPackageDefinition } from '@nestjs/microservices';",
+        "const loader = { loadSync: (f: any) => ({ loaded: f }) };",
+        "export const d = getGrpcPackageDefinition({ package: 'p', protoPath: [] } as any, loader);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GRPC-001",
+    "blocks": false,
+    "name": "{ package: 'p', protoPath: ['a.proto'] }",
+    "files": {
+      "src/a.ts": [
+        "import { getGrpcPackageDefinition } from '@nestjs/microservices';",
+        "const loader = { loadSync: (f: any) => ({ loaded: f }) };",
+        "export const d = getGrpcPackageDefinition({ package: 'p', protoPath: ['a.proto'] }, loader);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-GRPC-001",
+    "blocks": false,
+    "name": "{ package: 'p', packageDefinition: null, protoPath: 'a.proto' } as any",
+    "files": {
+      "src/a.ts": [
+        "import { getGrpcPackageDefinition } from '@nestjs/microservices';",
+        "const loader = { loadSync: (f: any) => ({ loaded: f }) };",
+        "export const d = getGrpcPackageDefinition({ package: 'p', packageDefinition: null, protoPath: 'a.proto' } as any, loader);"
+      ]
+    }
+  }
+]

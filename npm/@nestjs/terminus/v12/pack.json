@@ -31,10 +31,10 @@
         ],
         "unitRule": {
           "id": "NEST-HEALTH-002",
-          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.ts#L57-L68",
-          "requirement": "A memory threshold string must use one of the supported byte units.",
-          "fix": "Use a numeric byte count or a supported size string.",
-          "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.spec.ts#L46-L71"
+          "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/utils/units.ts#L57-L68",
+          "requirement": "checkHeap() and checkRSS() throw \"Invalid size\" for a text that is not a number followed directly by kb, mb, gb or tb in lower case.",
+          "fix": "Use a number of bytes or a text such as '150mb'.",
+          "test": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/utils/units.spec.ts#L46-L71"
         }
       }
     },
@@ -59,10 +59,10 @@
         ],
         "unitRule": {
           "id": "NEST-HEALTH-003",
-          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/utils/units.ts#L57-L68",
-          "requirement": "A disk threshold string must use one of the supported byte units.",
-          "fix": "Use a numeric byte count or a supported size string.",
-          "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/disk/disk.health.spec.ts#L55-L60"
+          "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/utils/units.ts#L57-L68",
+          "requirement": "checkStorage() throws \"Invalid size\" when threshold is a text that is not a number followed directly by kb, mb, gb or tb in lower case.",
+          "fix": "Use a number of bytes or a text such as '50gb'.",
+          "test": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/disk/disk.health.spec.ts#L55-L60"
         }
       },
       "argumentContract": {
@@ -73,8 +73,8 @@
         "rule": {
           "id": "NEST-HEALTH-004",
           "advisory": true,
-          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/disk/disk.health.ts#L64-L69",
-          "requirement": "checkStorage reads options.threshold and options.path immediately and requires an options object.",
+          "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/disk/disk.health.ts#L64-L69",
+          "requirement": "checkStorage() without options throws a TypeError. Text, a number or a list has no threshold, so the check always reports \"down\".",
           "fix": "Pass { path, threshold } or { path, thresholdPercent }."
         }
       }
@@ -103,8 +103,8 @@
         "rule": {
           "id": "NEST-HEALTH-005",
           "advisory": true,
-          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/http/fetch.health.ts#L134-L138",
-          "requirement": "A supplied verify option is called with the response, so it must be a function.",
+          "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/http/fetch.health.ts#L134-L138",
+          "requirement": "pingCheck() calls verify with the response. When verify is not a function, the check does not throw; it reports \"down\" with \"verify is not a function\".",
           "fix": "Pass a function such as verify: (response) => response.status === 204, or omit verify."
         }
       }
@@ -122,9 +122,8 @@
           "expect": "absent",
           "rule": {
             "id": "NEST-HEALTH-006",
-            "advisory": true,
-            "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-indicator-session.ts#L32-L40",
-            "test": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-indicator-session.spec.ts#L27-L31",
+            "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/service/health-indicator-session.ts#L32-L40",
+            "test": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/service/health-indicator-session.spec.ts#L27-L31",
             "requirement": "The status key is reserved: down() writes the status itself and throws when the additional data supplies it.",
             "fix": "Put the detail under another key, for example down({ reason: 'timeout' })."
           }
@@ -145,8 +144,7 @@
         "test": { "kind": "present" },
         "rule": {
           "id": "NEST-HEALTH-007",
-          "advisory": true,
-          "source": "https://github.com/nestjs/terminus/blob/b89a846027d47685a10623098e35865cfc5daebc/lib/health-indicator/service/health-check-attempt.ts#L325-L331",
+          "source": "https://github.com/nestjs/terminus/blob/1008495fcb0d5d6fff0da65a70537c53d8c7a2c3/lib/health-indicator/service/health-check-attempt.ts#L325-L331",
           "requirement": "cacheFor() parses its duration argument, so an omitted TTL throws instead of caching the attempt.",
           "fix": "Pass a TTL in milliseconds or as a duration string, for example cacheFor('30s')."
         }

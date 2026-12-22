@@ -1,0 +1,156 @@
+[
+  {
+    "rule": "YUP-001",
+    "blocks": true,
+    "name": "empty key in a password confirmation",
+    "files": {
+      "src/a.ts": [
+        "import { object, ref, string } from 'yup';",
+        "export const signup = object({ password: string().required(), confirm: string().oneOf([ref('')]) });"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-001",
+    "blocks": true,
+    "name": "number key, namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as yup from 'yup';",
+        "export const limit = yup.number().max(yup.ref(5 as any));"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-001",
+    "blocks": false,
+    "name": "a space is a text",
+    "files": {
+      "src/a.ts": [
+        "import { ref } from 'yup';",
+        "export const parent = ref(' ');"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-001",
+    "blocks": false,
+    "name": "context prefix alone",
+    "files": {
+      "src/a.ts": [
+        "import { ref } from 'yup';",
+        "export const context = ref('$');"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-001",
+    "blocks": false,
+    "name": "dynamic key",
+    "files": {
+      "src/a.ts": [
+        "import { ref } from 'yup';",
+        "export const sibling = (key: string) => ref(key);"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-002",
+    "blocks": true,
+    "name": "type name instead of a schema",
+    "files": {
+      "src/a.ts": [
+        "import { array, object } from 'yup';",
+        "export const post = object({ tags: array().of('string' as any) });"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-002",
+    "blocks": true,
+    "name": "after another schema method",
+    "files": {
+      "src/a.ts": [
+        "import * as yup from 'yup';",
+        "export const tags = yup.array().required().of(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-002",
+    "blocks": false,
+    "name": "schema",
+    "files": {
+      "src/a.ts": [
+        "import { array, string } from 'yup';",
+        "export const tags = array().of(string().required());"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-002",
+    "blocks": false,
+    "name": "schema-like object",
+    "files": {
+      "src/a.ts": [
+        "import { array } from 'yup';",
+        "export const tags = array().of({ __isYupSchema__: true } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-003",
+    "blocks": true,
+    "name": "exclusive test without a name",
+    "files": {
+      "src/a.ts": [
+        "import { object, string } from 'yup';",
+        "export const signup = object({ email: string().test({ exclusive: true, message: 'taken', test: async (v) => v !== 'x' }) });"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-003",
+    "blocks": true,
+    "name": "after other schema methods",
+    "files": {
+      "src/a.ts": [
+        "import * as yup from 'yup';",
+        "export const email = yup.string().trim().required().test({ exclusive: true, test: () => true });"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-003",
+    "blocks": false,
+    "name": "two arguments: the first one is the name",
+    "files": {
+      "src/a.ts": [
+        "import { mixed } from 'yup';",
+        "export const value = (mixed() as any).test({ exclusive: true, message: 'x' }, (v: unknown) => v != null);"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-003",
+    "blocks": false,
+    "name": "named",
+    "files": {
+      "src/a.ts": [
+        "import { string } from 'yup';",
+        "export const email = string().required().test({ exclusive: true, name: 'free', test: () => true });"
+      ]
+    }
+  },
+  {
+    "rule": "YUP-003",
+    "blocks": false,
+    "name": "not exclusive",
+    "files": {
+      "src/a.ts": [
+        "import { string } from 'yup';",
+        "export const email = string().test({ exclusive: false, test: () => true });"
+      ]
+    }
+  }
+]

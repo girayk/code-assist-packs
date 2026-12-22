@@ -1,0 +1,131 @@
+[
+  {
+    "rule": "NEST-TYPEORM-001",
+    "blocks": true,
+    "name": "getRepositoryToken(undefined, 'conn')",
+    "files": {
+      "src/a.ts": [
+        "import { getRepositoryToken } from '@nestjs/typeorm';",
+        "export const t = (getRepositoryToken as any)(undefined, 'conn');"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-001",
+    "blocks": true,
+    "name": "in providers of a test module",
+    "files": {
+      "src/a.ts": [
+        "import { getRepositoryToken } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "import { Test } from '@nestjs/testing';",
+        "const m = await Test.createTestingModule({ providers: [{ provide: getRepositoryToken(undefined as any), useValue: {} }] }).compile();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-001",
+    "blocks": false,
+    "name": "getRepositoryToken(Cat)",
+    "files": {
+      "src/a.ts": [
+        "import { getRepositoryToken } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const t = (getRepositoryToken as any)(Cat);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-001",
+    "blocks": false,
+    "name": "getRepositoryToken({} as any)",
+    "files": {
+      "src/a.ts": [
+        "import { getRepositoryToken } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const t = (getRepositoryToken as any)({} as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-001",
+    "blocks": false,
+    "name": "getRepositoryToken('Cat' as any)",
+    "files": {
+      "src/a.ts": [
+        "import { getRepositoryToken } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "export const t = (getRepositoryToken as any)('Cat' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-002",
+    "blocks": true,
+    "name": "property @InjectRepository(undefined)",
+    "files": {
+      "src/a.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectRepository } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Injectable() export class S { @InjectRepository(undefined as any) m: any; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-002",
+    "blocks": true,
+    "name": "@InjectRepository(undefined as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { TypeOrmModule, InjectRepository } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Injectable() export class S { constructor(@InjectRepository(undefined as any) readonly m: any) {} }",
+        "@Module({ imports: [TypeOrmModule.forRoot({ type: 'sqljs', autoLoadEntities: true, synchronize: true } as any), TypeOrmModule.forFeature([Cat])], providers: [S] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-TYPEORM-002",
+    "blocks": false,
+    "name": "@InjectRepository(Cat)",
+    "files": {
+      "src/a.ts": [
+        "import { Module, Injectable } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { TypeOrmModule, InjectRepository } from '@nestjs/typeorm';",
+        "import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';",
+        "@Entity() export class Cat { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Entity() export class Dog { @PrimaryGeneratedColumn() id!: number; @Column({ type: 'varchar' }) name!: string; }",
+        "@Injectable() export class S { constructor(@InjectRepository(Cat) readonly m: any) {} }",
+        "@Module({ imports: [TypeOrmModule.forRoot({ type: 'sqljs', autoLoadEntities: true, synchronize: true } as any), TypeOrmModule.forFeature([Cat])], providers: [S] })",
+        "export class AppModule {}",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.init();",
+        "}",
+        "await bootstrap();"
+      ]
+    }
+  }
+]

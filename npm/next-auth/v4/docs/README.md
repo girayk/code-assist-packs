@@ -18,28 +18,28 @@ so this pack ships no Node.js engine rule — see
 
 Every deterministic rule cites a pinned `blob/d857eec5…` source verified against
 the upstream repository at that commit; every best practice cites the v4
-documentation under `next-auth.js.org`. See [evidence.md](evidence.md) for the
+documentation under `next-auth.js.org`, a pinned source file, or both. See [evidence.md](evidence.md) for the
 rule ledger, the smoke-fixture table and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory (42 rows).
 
-## Deterministic rules (8: 1 blocking, 7 advisory)
+## Deterministic rules (8: 4 blocking, 4 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | NEXTAUTH-001 | import `next-auth/client` | yes | The v4 client subpath is `next-auth/react`; `next-auth/client` was renamed and the exports map has no `./client` entry. |
-| NEXTAUTH-002 | call `NextAuth(options)` field `providers` | no | Options without a `providers` array throw inside `parseProviders` (`providers.map`). |
-| NEXTAUTH-003 | call `getToken(params)` field `req` | no | `getToken()` throws `Must pass \`req\` to JWT getToken()` without a request. |
+| NEXTAUTH-002 | call `NextAuth(options)` field `providers` | yes | Without a `providers` array every auth request fails in `assertConfig` with `options.providers is not iterable`. |
+| NEXTAUTH-003 | call `getToken(params)` field `req` | yes | `getToken()` throws `Must pass \`req\` to JWT getToken()` without a request. |
 | NEXTAUTH-004 | call `getToken` (un-awaited) | no | `getToken()` is async; the discarded promise is always truthy. |
 | NEXTAUTH-005 | call `getServerSession` (un-awaited) | no | `getServerSession()` is async and returns `Promise<Session \| null>`. |
 | NEXTAUTH-006 | call `unstable_getServerSession` | no | Deprecated: renamed to `getServerSession`, warns outside production. |
-| NEXTAUTH-007 | call `encode`/`decode` field `secret` | no | The JWT helpers derive the key from `params.secret` with no env fallback. |
+| NEXTAUTH-007 | call `encode` field `secret` | yes | `encode()` derives the key from `params.secret` with no env fallback and throws without it. `decode()` is not covered: it returns `null` when there is no token. |
 | NEXTAUTH-008 | call `encode`/`decode` (un-awaited) | no | Both helpers are async and return promises. |
 
-NEXTAUTH-001 is the only blocking rule: it is an explicit official removal
-(the v4 upgrade guide renames the subpath, and the exports map proves the entry
-does not exist). Every other rule is advisory — the throw is real but has no
-paired upstream rejection test at the pinned commit.
+The four blocking rules report code that always fails with 4.24.15; each failure
+was reproduced with the real package. The other four are advisory, because the
+reported code still runs. NEXTAUTH-001 assumes that
+no alias in tsconfig or the bundler maps `next-auth/client` to another file.
 
 ## Best practices (40 across 8 topics)
 

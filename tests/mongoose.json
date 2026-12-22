@@ -1,0 +1,74 @@
+[
+  {
+    "rule": "MONGOOSE-005",
+    "blocks": true,
+    "name": "callback after the options",
+    "files": {
+      "src/a.ts": [
+        "import mongoose from 'mongoose';",
+        "export async function start() {",
+        "  await (mongoose.connect as any)(process.env.MONGO_URL, {}, () => console.log('up'));",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MONGOOSE-005",
+    "blocks": false,
+    "name": "third argument undefined",
+    "files": {
+      "src/a.ts": [
+        "import mongoose from 'mongoose';",
+        "export const start = () => (mongoose.connect as any)(process.env.MONGO_URL, {}, undefined).then(() => 'up');"
+      ]
+    }
+  },
+  {
+    "rule": "MONGOOSE-012",
+    "blocks": true,
+    "name": "callback instead of options",
+    "files": {
+      "src/a.ts": [
+        "import mongoose from 'mongoose';",
+        "export const start = () => mongoose.connect(process.env.MONGO_URL!, ((err: unknown) => { if (err) throw err; }) as any);"
+      ]
+    }
+  },
+  {
+    "rule": "MONGOOSE-012",
+    "blocks": true,
+    "name": "named import and function",
+    "files": {
+      "src/a.ts": [
+        "import { connect } from 'mongoose';",
+        "function ready() { console.log('up'); }",
+        "export async function start() {",
+        "  await connect(process.env.MONGO_URL!, ready as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "MONGOOSE-012",
+    "blocks": false,
+    "name": "options from a function",
+    "files": {
+      "src/a.ts": [
+        "import mongoose from 'mongoose';",
+        "const options = () => ({ maxPoolSize: 5 });",
+        "export const start = () => mongoose.connect(process.env.MONGO_URL!, options()).then(() => 'up');"
+      ]
+    }
+  },
+  {
+    "rule": "MONGOOSE-012",
+    "blocks": false,
+    "name": "options null",
+    "files": {
+      "src/a.ts": [
+        "import mongoose from 'mongoose';",
+        "export const start = () => mongoose.connect(process.env.MONGO_URL!, null as any).then(() => 'up');"
+      ]
+    }
+  }
+]

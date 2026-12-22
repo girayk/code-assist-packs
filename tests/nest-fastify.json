@@ -1,0 +1,115 @@
+[
+  {
+    "rule": "NEST-UPLOAD-001",
+    "blocks": true,
+    "name": "registerAsync()",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "import { MultipartModule } from '@nestjs/platform-fastify/multipart';",
+        "@Module({ imports: [(MultipartModule as any).registerAsync()] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule, new FastifyAdapter());",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-001",
+    "blocks": true,
+    "name": "registerAsync(null as any)",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "import { MultipartModule } from '@nestjs/platform-fastify/multipart';",
+        "@Module({ imports: [(MultipartModule as any).registerAsync(null as any)] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule, new FastifyAdapter());",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-001",
+    "blocks": false,
+    "name": "registerAsync({ useFactory: () => ({}) })",
+    "files": {
+      "src/a.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { NestFactory } from '@nestjs/core';",
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "import { MultipartModule } from '@nestjs/platform-fastify/multipart';",
+        "@Module({ imports: [(MultipartModule as any).registerAsync({ useFactory: () => ({}) })] })",
+        "export class AppModule {}",
+        "export const app = await NestFactory.create(AppModule, new FastifyAdapter());",
+        "await app.init();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-002",
+    "blocks": true,
+    "name": "adapter.listen()",
+    "files": {
+      "src/a.ts": [
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "const adapter = new FastifyAdapter();",
+        "(adapter as any).listen();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-002",
+    "blocks": true,
+    "name": "listen(undefined, callback)",
+    "files": {
+      "src/a.ts": [
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "const adapter = new FastifyAdapter();",
+        "(adapter as any).listen(undefined, () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-002",
+    "blocks": false,
+    "name": "adapter.listen(0)",
+    "files": {
+      "src/a.ts": [
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "const adapter = new FastifyAdapter();",
+        "(adapter as any).listen(0);"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-002",
+    "blocks": false,
+    "name": "replaced: assignment",
+    "files": {
+      "src/a.ts": [
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "const adapter = new FastifyAdapter();",
+        "adapter.listen = (() => 1) as any;",
+        "export const r = (adapter as any).listen();"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-UPLOAD-002",
+    "blocks": false,
+    "name": "subclass with a default port",
+    "files": {
+      "src/a.ts": [
+        "import { FastifyAdapter } from '@nestjs/platform-fastify';",
+        "class My extends FastifyAdapter { override listen(p: any = 0, ...a: any[]): any { return super.listen(p, ...a); } }",
+        "const adapter = new My();",
+        "(adapter as any).listen();"
+      ]
+    }
+  }
+]

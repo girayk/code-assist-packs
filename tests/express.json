@@ -1,0 +1,865 @@
+[
+  {
+    "rule": "EXPRESS-001",
+    "blocks": true,
+    "name": "static without a root",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-001",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.ts": [
+        "import express, { static as serve } from 'express';",
+        "export const app = express();",
+        "app.use('/assets', serve());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-001",
+    "blocks": false,
+    "name": "root from the environment",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static(process.env.PUBLIC_DIR ?? 'public'));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-001",
+    "blocks": false,
+    "name": "null as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static('public', null as any));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-004",
+    "blocks": true,
+    "name": "engine without a callback",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.engine('html');"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-004",
+    "blocks": true,
+    "name": "package name as callback",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.engine('hbs', 'handlebars' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-004",
+    "blocks": false,
+    "name": "engine function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.engine('html', (path, options, done) => done(null, 'x'));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-005",
+    "blocks": true,
+    "name": "use without arguments",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "(app as any).use();"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-005",
+    "blocks": true,
+    "name": "only undefined",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-005",
+    "blocks": false,
+    "name": "undefined path and a handler",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(undefined as any, (req: any, res: any, next: any) => next());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-005",
+    "blocks": false,
+    "name": "spread list",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "const steps: any[] = [(req: any, res: any, next: any) => next()];",
+        "(app as any).use(...steps);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-005",
+    "blocks": false,
+    "name": "router",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.Router());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-007",
+    "blocks": true,
+    "name": "text status in a handler",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.status('404' as any).json({ error: 'not_found' });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-007",
+    "blocks": true,
+    "name": "status 0 in an async router handler",
+    "files": {
+      "src/a.ts": [
+        "import express, { Router } from 'express';",
+        "export const app = express();",
+        "const router = Router();",
+        "router.get('/', async (req, res) => {",
+        "  res.status(0).end();",
+        "});",
+        "app.use(router);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-007",
+    "blocks": false,
+    "name": "status from a constant",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "const Status = { Created: 201 } as const;",
+        "app.get('/', (req, res) => {",
+        "  res.status(Status.Created).end();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-007",
+    "blocks": false,
+    "name": "converted status",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.status(Number('404')).end();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-007",
+    "blocks": false,
+    "name": "error handler with four parameters",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', () => {",
+        "  throw new Error('x');",
+        "});",
+        "app.use((err: any, req: any, res: any, next: any) => {",
+        "  res.status(418).end();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-010",
+    "blocks": true,
+    "name": "number as etag",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('etag', 42);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-010",
+    "blocks": true,
+    "name": "null as etag",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('etag', null);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-010",
+    "blocks": false,
+    "name": "etag off",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('etag', false);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-010",
+    "blocks": false,
+    "name": "own function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('etag', (body: any) => String(body.length));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-010",
+    "blocks": false,
+    "name": "read the setting",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('etag');"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-011",
+    "blocks": true,
+    "name": "unknown parser name",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('query parser', 'qs');"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-011",
+    "blocks": false,
+    "name": "extended",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('query parser', 'extended');"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-011",
+    "blocks": false,
+    "name": "own function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.set('query parser', (text: string) => Object.fromEntries(new URLSearchParams(text)));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-012",
+    "blocks": true,
+    "name": "vary without a field",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  (res as any).vary();",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-012",
+    "blocks": false,
+    "name": "list of fields",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.vary(['Accept', 'Origin'] as any);",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-012",
+    "blocks": false,
+    "name": "one field",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.vary('Accept-Encoding');",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-013",
+    "blocks": true,
+    "name": "list as Content-Type",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.set('Content-Type', ['text/html'] as any);",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-013",
+    "blocks": true,
+    "name": "header alias in a chain",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.status(200).header('Content-Type', ['text/html'] as any);",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-013",
+    "blocks": false,
+    "name": "null is sent as text",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.set('Content-Type', null as any);",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-013",
+    "blocks": false,
+    "name": "empty text",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.set('Content-Type', '');",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-013",
+    "blocks": false,
+    "name": "list for another header",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.set('Link', ['</a>; rel=\"next\"', '</b>; rel=\"prev\"']);",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-014",
+    "blocks": true,
+    "name": "sendFile without a path",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  (res as any).sendFile();",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-014",
+    "blocks": true,
+    "name": "empty path with a root",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile('', { root: 'public' });",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-014",
+    "blocks": false,
+    "name": "name with a root",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile('a.txt', { root: 'public' });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-015",
+    "blocks": true,
+    "name": "header name missing",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  (req as any).get();",
+        "  res.end('ok');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-015",
+    "blocks": true,
+    "name": "number in middleware",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use((req, res, next) => {",
+        "  (req as any).header(42);",
+        "  next();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-015",
+    "blocks": false,
+    "name": "name from the query",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.json(req.get(String(req.query.name ?? 'host')));",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-015",
+    "blocks": false,
+    "name": "other object with get",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  const cache = { get: (key?: string) => key ?? 'all' };",
+        "  res.end(cache.get());",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-016",
+    "blocks": true,
+    "name": "one-argument param",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "(app as any).param((name: any, fn: any) => fn);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-016",
+    "blocks": false,
+    "name": "list of names",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.param(['id', 'page'], (req, res, next, value) => next());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-016",
+    "blocks": false,
+    "name": "name and callback",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.param('id', (req, res, next, value) => next());"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-017",
+    "blocks": true,
+    "name": "text as verify",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.json({ limit: '1mb', verify: 'sha256' as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-017",
+    "blocks": true,
+    "name": "named import",
+    "files": {
+      "src/a.ts": [
+        "import express, { raw } from 'express';",
+        "export const app = express();",
+        "app.use('/hook', raw({ type: '*/*', verify: true as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-017",
+    "blocks": false,
+    "name": "verify null",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.json({ verify: null as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-017",
+    "blocks": false,
+    "name": "verify false",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded({ extended: true, verify: false as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-017",
+    "blocks": false,
+    "name": "null as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.json(null as any));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-018",
+    "blocks": true,
+    "name": "limit 0",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded({ extended: true, parameterLimit: 0 }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-018",
+    "blocks": true,
+    "name": "limit without a number",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded({ parameterLimit: 'none' as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-018",
+    "blocks": false,
+    "name": "number as text",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded({ extended: true, parameterLimit: '1000' as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-018",
+    "blocks": false,
+    "name": "null as options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded(null as any));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-018",
+    "blocks": false,
+    "name": "no limit",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.urlencoded({ parameterLimit: Infinity }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-019",
+    "blocks": true,
+    "name": "object as setHeaders",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static('public', { setHeaders: { 'x-a': '1' } as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-019",
+    "blocks": false,
+    "name": "setHeaders null",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static('public', { setHeaders: null as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-019",
+    "blocks": false,
+    "name": "setHeaders switched off",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static('public', { setHeaders: false as any }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-019",
+    "blocks": false,
+    "name": "function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.use(express.static('public', { setHeaders: (res) => { res.setHeader('x-a', '1'); } }));"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-021",
+    "blocks": true,
+    "name": "relative path",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile('index.html');",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-021",
+    "blocks": true,
+    "name": "relative path with other options",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile('./public/a.txt', { maxAge: 1000 });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-021",
+    "blocks": false,
+    "name": "relative path with a root",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile('a.txt', { root: 'public' });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-021",
+    "blocks": false,
+    "name": "template with an absolute folder",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', (req, res) => {",
+        "  res.sendFile(`${process.cwd()}/public/a.txt`);",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-022",
+    "blocks": true,
+    "name": "object as handler",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "(app as any).post('/', { handler() {} });"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-022",
+    "blocks": true,
+    "name": "null on a router",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "const router = express.Router();",
+        "(router as any).get('/', null);",
+        "app.use(router);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-022",
+    "blocks": false,
+    "name": "read a setting",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('env');"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-022",
+    "blocks": false,
+    "name": "list of handlers",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "app.get('/', [(req: any, res: any) => res.end('ok')]);"
+      ]
+    }
+  },
+  {
+    "rule": "EXPRESS-022",
+    "blocks": false,
+    "name": "handler from a function",
+    "files": {
+      "src/a.ts": [
+        "import express from 'express';",
+        "export const app = express();",
+        "const show = () => (req: any, res: any) => res.end('ok');",
+        "app.get('/', show());"
+      ]
+    }
+  }
+]

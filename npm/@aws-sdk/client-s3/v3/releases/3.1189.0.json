@@ -1,0 +1,22 @@
+{
+  "version": "3.1189.0",
+  "requires": {},
+  "rules": {
+    "AWS-S3-002": {
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/UPGRADING.md#L532-L555",
+      "contract": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/clients/client-s3/src/S3.ts#L2795-L2796"
+    },
+    "AWS-S3-003": {
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/UPGRADING.md#L645-L670",
+      "contract": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/clients/client-s3/src/S3.ts#L2795-L2796"
+    },
+    "AWS-S3-004": {
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/packages-internal/middleware-sdk-s3/src/submodules/s3/protocol/S3RestXmlProtocol.ts#L12-L50",
+      "test": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/packages-internal/middleware-sdk-s3/src/middleware-sdk-s3.integ.spec.ts#L99-L128"
+    },
+    "AWS-S3-005": {
+      "source": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/clients/client-s3/src/schemas/schemas_0.ts#L2033-L2037",
+      "contract": "https://github.com/aws/aws-sdk-js-v3/blob/b2cb89158a81047afc68774d82370bad249eb726/clients/client-s3/src/schemas/schemas_0.ts#L3373-L3375"
+    }
+  }
+}

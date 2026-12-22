@@ -12,7 +12,7 @@ documentation. See [evidence.md](evidence.md) for the rule ledger and the
 engine-gap list, and [sdk-contracts.md](sdk-contracts.md) for the full
 engine-independent contract inventory.
 
-## Deterministic rules (22: 13 blocking, 9 advisory)
+## Deterministic rules (22: 16 blocking, 6 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ engine-independent contract inventory.
 | EXPRESS-002 | manifest `engines.node` | no | Consumer Node range must overlap `>= 18`. |
 | EXPRESS-003 | instance `app.del` | no | `app.del()` was removed in Express 5; use `app.delete()`. |
 | EXPRESS-004 | instance `app.engine(ext, cb)` arg 1 | yes | Engine callback must be a function. |
-| EXPRESS-005 | instance `app.use()` arg 0 | no | A missing/nullish first argument leaves no middleware. |
+| EXPRESS-005 | instance `app.use()` arg 0 | yes | A call without a second argument needs a middleware; a missing, `undefined` or `null` first argument throws. |
 | EXPRESS-006 | call `express.query()` | no | `express.query()` middleware export was removed. |
 | EXPRESS-007 | instance `res.status(code)` arg 0 | yes | Integer status code in `100..999`. |
 | EXPRESS-008 | instance `res.sendfile` | no | Lowercase alias was removed; use `res.sendFile()`. |
@@ -28,19 +28,19 @@ engine-independent contract inventory.
 | EXPRESS-010 | instance `app.set('etag', v)` | yes | Only `'weak'`, `'strong'`, boolean or function. |
 | EXPRESS-011 | instance `app.set('query parser', v)` | yes | Only `'simple'`, `'extended'`, boolean or function. |
 | EXPRESS-012 | instance `res.vary(field)` arg 0 | yes | A field argument is required. |
-| EXPRESS-013 | instance `res.set/header('Content-Type', v)` arg 1 | yes | The value must be a string; arrays throw. |
+| EXPRESS-013 | instance `res.set/header('Content-Type', v)` arg 1 | yes | An array throws; every other value is accepted. |
 | EXPRESS-014 | instance `res.sendFile(path)` arg 0 | yes | Path must be a non-empty string. |
 | EXPRESS-015 | instance `req.get/header(name)` arg 0 | yes | Header name must be a non-empty string. |
-| EXPRESS-016 | instance `app.param(fn)` | no | Legacy one-argument signature was removed in Express 5. |
-| EXPRESS-017 | call `express.json/urlencoded/text/raw` option `verify` | yes | `verify` must be a function. |
-| EXPRESS-018 | call `express.urlencoded` option `parameterLimit` | yes | `parameterLimit` must be a positive number. |
-| EXPRESS-019 | call `express.static` option `setHeaders` | yes | `setHeaders` must be a function. |
+| EXPRESS-016 | instance `app.param(fn)` | yes | Legacy one-argument signature was removed in Express 5. |
+| EXPRESS-017 | call `express.json/urlencoded/text/raw` option `verify` | yes | A truthy `verify` must be a function. |
+| EXPRESS-018 | call `express.urlencoded` option `parameterLimit` | yes | `parameterLimit` must be a number of at least 1; numeric text is accepted. |
+| EXPRESS-019 | call `express.static` option `setHeaders` | yes | A truthy `setHeaders` must be a function. |
 | EXPRESS-020 | instance `res.cookie(..., { signed: true })` | no | Requires `cookieParser(secret)`; gated on a missing `cookie-parser` dependency. |
-| EXPRESS-021 | instance `res.sendFile(relativePath)` | no | A relative path without `options.root` throws (POSIX-proven). |
+| EXPRESS-021 | instance `res.sendFile(relativePath)` | yes | A path that is relative on POSIX and on Windows throws without `options.root`. |
 | EXPRESS-022 | instance `app.METHOD(path, handler)` arg 1 | yes | The handler must be a function (or an array of handlers). |
 
 The complete, engine-independent set of 54 contracts and breaking changes is
-catalogued in [sdk-contracts.md](sdk-contracts.md), including the eight engine
+catalogued in [sdk-contracts.md](sdk-contracts.md), including the five engine
 gaps that the current AST engine cannot express without false positives.
 
 ## Best practices (31 across 7 topics)

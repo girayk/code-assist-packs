@@ -6,47 +6,45 @@ It encodes the contracts that the v11 server package actually enforces — the
 `tracked()` subscription envelope and the APIs that v11 removed — plus a
 synthesized best-practice guide for the seven server topics.
 
-- 19 rules: **3 blocking**, **16 advisory**
+- 19 rules: **10 blocking**, **9 advisory**
 - 40 best practices across 7 topics
 - 57 numbered contract rows in [`sdk-contracts.md`](./sdk-contracts.md)
 - per-rule justification in [`evidence.md`](./evidence.md)
 
 ## Blocking policy
 
-A rule blocks only when the pack can prove it:
+A rule blocks only when every reported call was run with the published 11.37.2
+package and certainly fails:
 
-1. **Removed API (prohibit)** — the symbol or subpath is absent from the pinned
-   source *and* the official v11 migration material says it was removed
+1. **Removed API (prohibit)**: the import does not resolve or the call throws
    (`TRPC-001`, `TRPC-002`).
-2. **Runtime throw with a paired upstream rejection test** — the exact throw and
-   the exact argument condition are asserted by an upstream test at the pinned
-   SHA (`TRPC-003`, paired with `router.test.ts`).
+2. **Runtime throw at the call**: the package rejects exactly the reported values
+   (`TRPC-003`, `TRPC-008`, `TRPC-009`, `TRPC-012` to `TRPC-016`).
 
-Everything else is `advisory: true`: the type system already rejects most of
-these calls, the failure is a runtime `TypeError`/misconfiguration without a
-paired rejection test, or the engine cannot prove the argument shape. Advisory
+Everything else is `advisory: true`: the code still runs with a reported value,
+or it fails only later, for example when the first procedure throws. Advisory
 rules never block a review; they surface the contract and the fix.
 
 ## Rules
 
 | ID | kind | blocking | contract |
 | --- | --- | --- | --- |
-| TRPC-001 | call + prohibit | yes | `resolveHTTPResponse` no longer exists in `@trpc/server/http`; call the Fetch-based `resolveResponse` |
-| TRPC-002 | call + prohibit | yes | the five removed `experimental_*` form-data helpers |
-| TRPC-003 | instance + checks | yes | top-level router keys `then`, `call`, `apply` throw "Reserved words used in `router({})` call" |
+| TRPC-001 | call + prohibit | yes | `resolveHTTPResponse` no longer exists in `@trpc/server/http`; use `fetchRequestHandler`, or `resolveResponse` with `path` and `error: null` |
+| TRPC-002 | call + prohibit | yes | the removed `experimental_*` form-data helpers and their module `adapters/node-http/content-type/form-data` |
+| TRPC-003 | instance + argument | yes | top-level router keys `then`, `call`, `apply` throw "Reserved words used in `router({})` call" |
 | TRPC-004 | call + checks | no | `initTRPC.create({...})` accepts only the 10 documented runtime-config keys |
 | TRPC-005 | instance + checks | no | same option-key contract on the `initTRPC.context<T>().create({...})` chain |
-| TRPC-006 | call + checks | no | `errorFormatter` on `initTRPC.create()` must be a function |
-| TRPC-007 | instance + checks | no | `errorFormatter` on the chained `create()` must be a function |
-| TRPC-008 | call + checks | no | `transformer` on `initTRPC.create()` must be an object (`'input' in transformer` probe) |
-| TRPC-009 | instance + checks | no | `transformer` on the chained `create()` must be an object |
+| TRPC-006 | call + checks | no | `errorFormatter` on `initTRPC.create()` must be a function, `null` or `undefined` |
+| TRPC-007 | instance + checks | no | `errorFormatter` on the chained `create()` must be a function, `null` or `undefined` |
+| TRPC-008 | call + checks | yes | `transformer` on `initTRPC.create()` must not be a string, number or boolean (`'input' in transformer` throws) |
+| TRPC-009 | instance + checks | yes | `transformer` on the chained `create()` must not be a string, number or boolean |
 | TRPC-010 | new + checks | no | `new TRPCError({ code })` code must be one of the 21 `TRPC_ERROR_CODES_BY_KEY` keys |
 | TRPC-011 | new + checks | no | `new TRPCError({...})` must carry a `code` |
-| TRPC-012 | new + argument | no | `new TRPCError()` needs its options object (dereferences `opts.cause`) |
-| TRPC-013 | instance + argument | no | `t.createCallerFactory(router)` requires the router argument |
-| TRPC-014 | instance + argument | no | `t.router({...})` needs a router record object (`Object.keys(input)`) |
-| TRPC-015 | instance + argument | no | `t.mergeRouters(...routers)` takes router objects from one `initTRPC` instance |
-| TRPC-016 | call + argument | no | `tracked(id, data)` rejects an empty / unusable SSE id |
+| TRPC-012 | new + argument | yes | `new TRPCError()` needs its options object (dereferences `opts.cause`) |
+| TRPC-013 | instance + argument | yes | `t.createCallerFactory(router)` requires the router argument |
+| TRPC-014 | instance + argument | yes | `t.router()` needs a record; a missing or `null` argument throws in `Object.keys(input)` |
+| TRPC-015 | instance + argument | yes | `t.mergeRouters(...routers)` takes separate routers; a list, `null` or a simple value throws |
+| TRPC-016 | call + argument | yes | `tracked(id, data)` throws for an empty id and for an id with a line break |
 | TRPC-017 | call + requireAwait | no | `resolveResponse()` returns `Promise<Response>` and must be awaited or returned |
 | TRPC-018 | call + requireAwait | no | `callTRPCProcedure()` is async and must be awaited or returned |
 | TRPC-019 | call + prohibit | no | `sse({ id, data })` is the deprecated alias of `tracked(id, data)` |

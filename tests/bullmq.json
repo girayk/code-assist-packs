@@ -1,0 +1,480 @@
+[
+  {
+    "rule": "BULLMQ-002",
+    "blocks": true,
+    "name": "empty queue name",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "export const queue = new Queue('', { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-002",
+    "blocks": true,
+    "name": "missing queue name",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "export const queue = new Queue(undefined as any, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-002",
+    "blocks": false,
+    "name": "array name is joined to a string",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "export const queue = new Queue(['mails'] as any, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-002",
+    "blocks": false,
+    "name": "name from the environment",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "export const queue = new Queue(process.env.QUEUE as string, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-003",
+    "blocks": true,
+    "name": "empty worker name",
+    "files": {
+      "src/a.ts": [
+        "import { Worker } from 'bullmq';",
+        "export const worker = new Worker('', async job => job.data, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-003",
+    "blocks": false,
+    "name": "named worker",
+    "files": {
+      "src/a.ts": [
+        "import { Worker } from 'bullmq';",
+        "export const worker = new Worker('mails', async job => job.data, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-003",
+    "blocks": false,
+    "name": "array worker name is joined",
+    "files": {
+      "src/a.ts": [
+        "import { Worker } from 'bullmq';",
+        "export const worker = new Worker(['mails'] as any, async job => job.data, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-004",
+    "blocks": true,
+    "name": "empty events name",
+    "files": {
+      "src/a.ts": [
+        "import { QueueEvents } from 'bullmq';",
+        "export const events = new QueueEvents('', { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-004",
+    "blocks": false,
+    "name": "named events",
+    "files": {
+      "src/a.ts": [
+        "import { QueueEvents } from 'bullmq';",
+        "export const events = new QueueEvents('mails', { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-004",
+    "blocks": false,
+    "name": "array events name is joined",
+    "files": {
+      "src/a.ts": [
+        "import { QueueEvents } from 'bullmq';",
+        "export const events = new QueueEvents(['mails'] as any, { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-005",
+    "blocks": true,
+    "name": "debounce option",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { debounce: { id, ttl: 1000 } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-005",
+    "blocks": false,
+    "name": "deduplication option",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { deduplication: { id, ttl: 1000 } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-006",
+    "blocks": true,
+    "name": "remove dependency and continue parent",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { removeDependencyOnFailure: true, continueParentOnFailure: true });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-006",
+    "blocks": false,
+    "name": "second flag is false",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { removeDependencyOnFailure: true, failParentOnFailure: false });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-006",
+    "blocks": false,
+    "name": "both flags are false",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { failParentOnFailure: false, ignoreDependencyOnFailure: false });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-007",
+    "blocks": true,
+    "name": "float priority",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { priority: 1.5 });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-007",
+    "blocks": true,
+    "name": "priority over the limit",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { priority: 2097152 });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-007",
+    "blocks": false,
+    "name": "largest priority",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { priority: 2097151 });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-007",
+    "blocks": false,
+    "name": "negative integer priority",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { priority: -1 });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-007",
+    "blocks": false,
+    "name": "null priority",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { priority: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-009",
+    "blocks": true,
+    "name": "getRepeatableJobs was removed",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const list = () => queue.getRepeatableJobs();"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-009",
+    "blocks": true,
+    "name": "removeRepeatableByKey was removed",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const remove = (key: string) => queue.removeRepeatableByKey(key);"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-009",
+    "blocks": false,
+    "name": "getJobSchedulers",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const list = () => queue.getJobSchedulers();"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-011",
+    "blocks": true,
+    "name": "Repeat was removed",
+    "files": {
+      "src/a.ts": [
+        "import { Repeat } from 'bullmq';",
+        "export const repeat = new Repeat('reports', { connection: { host: 'localhost' } });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-011",
+    "blocks": false,
+    "name": "own Repeat class",
+    "files": {
+      "src/a.ts": [
+        "class Repeat { constructor(readonly name: string) {} }",
+        "export const repeat = new Repeat('reports');"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-012",
+    "blocks": true,
+    "name": "pattern and every",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { pattern: '0 3 * * *', every: 60000 }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-012",
+    "blocks": false,
+    "name": "every is 0",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { pattern: '0 3 * * *', every: 0 }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-012",
+    "blocks": false,
+    "name": "empty pattern",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { pattern: '', every: 60000 }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-013",
+    "blocks": true,
+    "name": "no pattern and no every",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { tz: 'UTC' }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-013",
+    "blocks": false,
+    "name": "every",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { every: 60000 }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-013",
+    "blocks": false,
+    "name": "pattern",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { pattern: '0 3 * * *' }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-014",
+    "blocks": true,
+    "name": "immediately and startDate",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { every: 60000, immediately: true, startDate: new Date('2030-01-01') }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-014",
+    "blocks": false,
+    "name": "immediately is false",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { every: 60000, immediately: false, startDate: new Date('2030-01-01') }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-014",
+    "blocks": false,
+    "name": "startDate only",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('reports', { connection: { host: 'localhost' } });",
+        "export const schedule = () => queue.upsertJobScheduler('daily', { every: 60000, startDate: new Date('2030-01-01') }, { name: 'report' });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-015",
+    "blocks": true,
+    "name": "discard was removed",
+    "files": {
+      "src/a.ts": [
+        "import { Job, Queue } from 'bullmq';",
+        "export const drop = (queue: Queue) => {",
+        "  const job = new Job(queue, 'send', {});",
+        "  job.discard();",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-015",
+    "blocks": false,
+    "name": "remove still exists",
+    "files": {
+      "src/a.ts": [
+        "import { Job, Queue } from 'bullmq';",
+        "export const drop = (queue: Queue) => {",
+        "  const job = new Job(queue, 'send', {});",
+        "  return job.remove();",
+        "};"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-016",
+    "blocks": true,
+    "name": "fail parent and ignore dependency",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { failParentOnFailure: true, ignoreDependencyOnFailure: true });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-016",
+    "blocks": false,
+    "name": "a false flag counts as not set",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "",
+        "const queue = new Queue('emails', { connection: { host: 'localhost' } });",
+        "export function add() {",
+        "  return queue.add('send', {}, { failParentOnFailure: true, ignoreDependencyOnFailure: false });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-017",
+    "blocks": true,
+    "name": "continue parent and ignore dependency",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, { continueParentOnFailure: true, ignoreDependencyOnFailure: true });"
+      ]
+    }
+  },
+  {
+    "rule": "BULLMQ-017",
+    "blocks": false,
+    "name": "a false flag counts as not set",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "",
+        "const queue = new Queue('emails', { connection: { host: 'localhost' } });",
+        "export function add() {",
+        "  return queue.add('send', {}, { continueParentOnFailure: true, ignoreDependencyOnFailure: false });",
+        "}"
+      ]
+    }
+  }
+]

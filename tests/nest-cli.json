@@ -1,0 +1,34 @@
+[
+  {
+    "rule": "NEST-CLI-001",
+    "blocks": true,
+    "files": {
+      "nest-cli.json": [
+        "﻿{}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CLI-001",
+    "blocks": true,
+    "files": {
+      "nest-cli.json": [
+        "{",
+        " // a",
+        " \"sourceRoot\": \"src\" }"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CLI-001",
+    "blocks": false,
+    "files": {
+      "nest-cli.json": [
+        "{ \"sourceRoot\": \"src\" }"
+      ],
+      "src/a.ts": [
+        "export {};"
+      ]
+    }
+  }
+]

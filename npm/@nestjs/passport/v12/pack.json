@@ -28,9 +28,8 @@
         },
         "rule": {
           "id": "NEST-PASSPORT-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/lib/passport/passport.strategy.ts#L64-L80",
-          "requirement": "PassportStrategy extends its strategy argument while creating the mixin.",
+          "source": "https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport/passport.strategy.ts#L64-L80",
+          "requirement": "PassportStrategy() creates a class that extends its argument, so a value that is not a class throws \"Class extends value ... is not a constructor or null\" while the file is loaded.",
           "fix": "Supply a strategy constructor as the first argument."
         }
       }
@@ -49,10 +48,16 @@
         },
         "rule": {
           "id": "NEST-PASSPORT-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/passport/blob/4740e765685085ca35ed9b0f34dda6429b3992cf/lib/passport.module.ts#L22-L29",
+          "source": "https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport.module.ts#L22-L29",
           "requirement": "PassportModule.registerAsync reads options.imports and options.useFactory immediately and requires a non-nullish options object.",
           "fix": "Pass an async module options object, for example with useFactory and inject."
+        },
+        "within": {
+          "decorator": {
+            "name": "Module",
+            "from": "@nestjs/common"
+          },
+          "field": "imports"
         }
       }
     }

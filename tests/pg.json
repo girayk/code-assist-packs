@@ -1,0 +1,554 @@
+[
+  {
+    "rule": "PG-001",
+    "blocks": true,
+    "name": "nullish query",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export async function load(): Promise<unknown> {",
+        "  const client = new Client();",
+        "  await client.connect();",
+        "  return client.query(undefined as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PG-001",
+    "blocks": true,
+    "name": "default import",
+    "files": {
+      "src/a.ts": [
+        "import pg from 'pg';",
+        "const client = new pg.Client();",
+        "await client.connect();",
+        "await client.query(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-001",
+    "blocks": false,
+    "name": "empty query",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-001",
+    "blocks": false,
+    "name": "unknown text",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "export const run = (sql?: string) => client.query(sql!);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-002",
+    "blocks": true,
+    "name": "nullish query",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "export const load = () => pool.query(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-002",
+    "blocks": false,
+    "name": "pool with its own client class",
+    "files": {
+      "src/a.ts": [
+        "import { Client, Pool } from 'pg';",
+        "class Sql extends Client { query(q?: any, ...r: any[]): any { return super.query(q ?? \"SELECT 1\", ...r); } }",
+        "const pool = new Pool({ Client: Sql } as any);",
+        "await pool.query(undefined as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-002",
+    "blocks": false,
+    "name": "empty query",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "await pool.query('');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-004",
+    "blocks": true,
+    "name": "options object as third argument",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('SELECT $1::text', ['a'], { rowMode: 'array' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-004",
+    "blocks": false,
+    "name": "false means no callback",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('SELECT 1', [], false as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-004",
+    "blocks": false,
+    "name": "empty string means no callback",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('SELECT 1', [], '' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-004",
+    "blocks": false,
+    "name": "Query object with its own callback",
+    "files": {
+      "src/a.ts": [
+        "import { Client, Query } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "client.query(new Query('SELECT 1', (err: any, res: any) => console.log(err, res)), [], 'x' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-007",
+    "blocks": true,
+    "name": "null identifier",
+    "files": {
+      "src/a.ts": [
+        "import { escapeIdentifier } from 'pg';",
+        "export const table = () => escapeIdentifier(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-007",
+    "blocks": false,
+    "name": "empty identifier",
+    "files": {
+      "src/a.ts": [
+        "import { escapeIdentifier } from 'pg';",
+        "export const name = escapeIdentifier('');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-007",
+    "blocks": false,
+    "name": "unknown identifier",
+    "files": {
+      "src/a.ts": [
+        "import { escapeIdentifier } from 'pg';",
+        "export const name = (table?: string) => escapeIdentifier(table!);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-008",
+    "blocks": true,
+    "name": "sql instead of text",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "export const load = (id: number) => pool.query({ sql: 'SELECT $1::int', values: [id] } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-008",
+    "blocks": false,
+    "name": "object with submit",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "client.query({ submit(con: any) { con.query('SELECT 1'); }, handleRowDescription() {}, handleDataRow() {}, handleCommandComplete() {}, handleReadyForQuery() {}, handleError() {} } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-008",
+    "blocks": false,
+    "name": "empty name",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "await pool.query({ name: '' } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-008",
+    "blocks": false,
+    "name": "text is set later",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "const q: any = { values: ['a'] };",
+        "q.text = 'SELECT $1::text';",
+        "await pool.query(q);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-010",
+    "blocks": true,
+    "name": "object as values",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "export const load = (id: number) => pool.query('SELECT $1::int', { id } as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-010",
+    "blocks": true,
+    "name": "number as values",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('SELECT $1::int', 5 as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-010",
+    "blocks": false,
+    "name": "Query object ignores values",
+    "files": {
+      "src/a.ts": [
+        "import { Client, Query } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "client.query(new Query('SELECT 1'), 5 as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-010",
+    "blocks": false,
+    "name": "false means no values",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "await pool.query('SELECT 1', false as any);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-011",
+    "blocks": true,
+    "name": "unknown value",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ ssl: true, sslnegotiation: 'require' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-011",
+    "blocks": false,
+    "name": "empty value uses the default",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ ssl: true, sslnegotiation: '' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-011",
+    "blocks": false,
+    "name": "null uses the default",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ ssl: true, sslnegotiation: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-011",
+    "blocks": false,
+    "name": "the connection string wins",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ connectionString: 'postgres://localhost/app?sslnegotiation=postgres', sslnegotiation: 'x' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-013",
+    "blocks": true,
+    "name": "removed pg.connect",
+    "files": {
+      "src/a.ts": [
+        "import pg from 'pg';",
+        "pg.connect('postgres://localhost/app', () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "PG-013",
+    "blocks": true,
+    "name": "removed pg.end",
+    "files": {
+      "src/a.ts": [
+        "import pg from 'pg';",
+        "process.once('SIGTERM', () => pg.end());"
+      ]
+    }
+  },
+  {
+    "rule": "PG-013",
+    "blocks": false,
+    "name": "checked before use",
+    "files": {
+      "src/a.ts": [
+        "import pg from 'pg';",
+        "if (typeof pg.end === 'function') pg.end();"
+      ]
+    }
+  },
+  {
+    "rule": "PG-013",
+    "blocks": false,
+    "name": "pool has connect and end",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "const client = await pool.connect();",
+        "client.release();",
+        "await pool.end();"
+      ]
+    }
+  },
+  {
+    "rule": "PG-014",
+    "blocks": true,
+    "name": "direct without ssl",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ ssl: false, sslnegotiation: 'direct' });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-014",
+    "blocks": false,
+    "name": "the connection string turns ssl on",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ connectionString: 'postgres://localhost/app?sslmode=verify-full', ssl: false, sslnegotiation: 'direct' });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-014",
+    "blocks": false,
+    "name": "direct with ssl",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export const client = new Client({ ssl: true, sslnegotiation: 'direct' });"
+      ]
+    }
+  },
+  {
+    "rule": "PG-019",
+    "blocks": true,
+    "name": "callback without a query",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "pool.query((err: any, res: any) => console.log(err, res));"
+      ]
+    }
+  },
+  {
+    "rule": "PG-019",
+    "blocks": false,
+    "name": "callback after the query",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "pool.query('SELECT 1', (err: any, res: any) => console.log(err, res));"
+      ]
+    }
+  },
+  {
+    "rule": "PG-020",
+    "blocks": true,
+    "name": "query after end",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.query('SELECT 1');",
+        "await client.end();",
+        "await client.query('SELECT 2');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-020",
+    "blocks": false,
+    "name": "end in finally",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "export async function load() {",
+        "  const client = new Client();",
+        "  await client.connect();",
+        "  try { return await client.query('SELECT 1'); } finally { await client.end(); }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PG-020",
+    "blocks": false,
+    "name": "second end",
+    "files": {
+      "src/a.ts": [
+        "import { Client } from 'pg';",
+        "const client = new Client();",
+        "await client.connect();",
+        "await client.end();",
+        "await client.end();"
+      ]
+    }
+  },
+  {
+    "rule": "PG-021",
+    "blocks": true,
+    "name": "query after end",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "await pool.query('SELECT 1');",
+        "await pool.end();",
+        "await pool.query('SELECT 2');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-021",
+    "blocks": false,
+    "name": "checked-out client while the pool ends",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "const client = await pool.connect();",
+        "const done = pool.end();",
+        "await client.query('SELECT 1');",
+        "client.release();",
+        "await done;"
+      ]
+    }
+  },
+  {
+    "rule": "PG-021",
+    "blocks": false,
+    "name": "end on a signal",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "process.once('SIGTERM', async () => { await pool.end(); });",
+        "await pool.query('SELECT 1');"
+      ]
+    }
+  },
+  {
+    "rule": "PG-022",
+    "blocks": true,
+    "name": "second end",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "await pool.end();",
+        "await pool.end();"
+      ]
+    }
+  },
+  {
+    "rule": "PG-022",
+    "blocks": false,
+    "name": "one end per signal",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "process.once('SIGTERM', () => pool.end());",
+        "process.once('SIGINT', () => pool.end());"
+      ]
+    }
+  },
+  {
+    "rule": "PG-022",
+    "blocks": false,
+    "name": "two pools",
+    "files": {
+      "src/a.ts": [
+        "import { Pool } from 'pg';",
+        "const a = new Pool();",
+        "const b = new Pool();",
+        "await a.end();",
+        "await b.end();"
+      ]
+    }
+  }
+]

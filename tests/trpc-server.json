@@ -1,0 +1,433 @@
+[
+  {
+    "rule": "TRPC-001",
+    "blocks": true,
+    "name": "removed resolveHTTPResponse in a route handler",
+    "files": {
+      "src/a.ts": [
+        "import { resolveHTTPResponse } from '@trpc/server/http';",
+        "import { appRouter } from './router';",
+        "",
+        "export async function handler(req: Request) {",
+        "  return resolveHTTPResponse({ router: appRouter, req, path: 'ping', createContext: async () => ({}) } as never);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-001",
+    "blocks": true,
+    "name": "removed resolveHTTPResponse through a namespace import",
+    "files": {
+      "src/a.ts": [
+        "import * as http from '@trpc/server/http';",
+        "",
+        "// @ts-expect-error removed in v11",
+        "export const handler = (req: Request) => http.resolveHTTPResponse({ req });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-001",
+    "blocks": false,
+    "name": "resolveResponse is the v11 function",
+    "files": {
+      "src/a.ts": [
+        "import { resolveResponse } from '@trpc/server/http';",
+        "import { appRouter } from './router';",
+        "",
+        "export async function handler(req: Request) {",
+        "  return resolveResponse({ router: appRouter, req, path: 'ping', error: null, createContext: async () => ({}) });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-002",
+    "blocks": true,
+    "name": "removed v10 form-data helpers from the old module",
+    "files": {
+      "src/a.ts": [
+        "import {",
+        "  experimental_createMemoryUploadHandler,",
+        "  experimental_parseMultipartFormData,",
+        "} from '@trpc/server/adapters/node-http/content-type/form-data';",
+        "import type { IncomingMessage } from 'node:http';",
+        "",
+        "export async function readForm(req: IncomingMessage) {",
+        "  return experimental_parseMultipartFormData(req, experimental_createMemoryUploadHandler());",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-002",
+    "blocks": false,
+    "name": "octetInputParser is exported in v11",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "import { octetInputParser } from '@trpc/server/http';",
+        "",
+        "const t = initTRPC.create();",
+        "export const upload = t.procedure.input(octetInputParser).mutation(async ({ input }) => (await new Response(input).arrayBuffer()).byteLength);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-003",
+    "blocks": true,
+    "name": "reserved top-level router key",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const appRouter = t.router({",
+        "  then: t.procedure.query(() => 'hello'),",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-003",
+    "blocks": true,
+    "name": "reserved key next to other procedures",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.context<{ userId?: string }>().create();",
+        "const list = t.procedure.query(() => []);",
+        "export const appRouter = t.router({ list, call: t.procedure.mutation(() => true) });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-003",
+    "blocks": false,
+    "name": "similar names are allowed",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const appRouter = t.router({",
+        "  callbacks: t.router({ list: t.procedure.query(() => 1) }),",
+        "  thenable: t.procedure.query(() => 1),",
+        "  applications: t.procedure.query(() => 1),",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-003",
+    "blocks": false,
+    "name": "nested reserved key builds",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const appRouter = t.router({ jobs: { apply: t.procedure.mutation(() => 1) } });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-008",
+    "blocks": true,
+    "name": "transformer as a name",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "export const t = initTRPC.create({ transformer: 'superjson' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-008",
+    "blocks": false,
+    "name": "transformer null means none",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "export const t = initTRPC.create({ transformer: null as any });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-008",
+    "blocks": false,
+    "name": "transformer object",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "export const t = initTRPC.create({",
+        "  transformer: { serialize: (value: unknown) => value, deserialize: (value: unknown) => value },",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-009",
+    "blocks": true,
+    "name": "transformer as a name after context()",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "type Context = { userId?: string };",
+        "export const t = initTRPC.context<Context>().create({ transformer: 'superjson' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-009",
+    "blocks": false,
+    "name": "transformer undefined after context()",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "type Context = { userId?: string };",
+        "export const t = initTRPC.context<Context>().create({ transformer: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-012",
+    "blocks": true,
+    "name": "TRPCError without options",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC, TRPCError } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const secret = t.procedure.query(() => {",
+        "  throw new (TRPCError as any)();",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-012",
+    "blocks": true,
+    "name": "TRPCError with null",
+    "files": {
+      "src/a.ts": [
+        "import { TRPCError } from '@trpc/server';",
+        "",
+        "export function deny(): never {",
+        "  throw new TRPCError(null as any);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-012",
+    "blocks": false,
+    "name": "TRPCError with a code only",
+    "files": {
+      "src/a.ts": [
+        "import { TRPCError } from '@trpc/server';",
+        "",
+        "export function deny(): never {",
+        "  throw new TRPCError({ code: 'FORBIDDEN' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-012",
+    "blocks": false,
+    "name": "TRPCError with a string still makes an error",
+    "files": {
+      "src/a.ts": [
+        "import { TRPCError } from '@trpc/server';",
+        "",
+        "export const error = new TRPCError('NOT_FOUND' as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-013",
+    "blocks": true,
+    "name": "createCallerFactory without a router",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const createCaller = (t.createCallerFactory as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-013",
+    "blocks": false,
+    "name": "createCallerFactory with a router",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "const appRouter = t.router({ ping: t.procedure.query(() => 'pong') });",
+        "export const createCaller = t.createCallerFactory(appRouter);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-014",
+    "blocks": true,
+    "name": "router without a record",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const emptyRouter = (t.router as any)();"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-014",
+    "blocks": true,
+    "name": "router with null",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const emptyRouter = t.router(null as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-014",
+    "blocks": false,
+    "name": "empty router record",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const emptyRouter = t.router({});"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-014",
+    "blocks": false,
+    "name": "an empty list builds an empty router",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "export const emptyRouter = t.router([] as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-015",
+    "blocks": true,
+    "name": "mergeRouters with a list",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.context<{ userId?: string }>().create();",
+        "const postRouter = t.router({ posts: t.procedure.query(() => []) });",
+        "const userRouter = t.router({ users: t.procedure.query(() => []) });",
+        "export const appRouter = t.mergeRouters([postRouter, userRouter] as any);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-015",
+    "blocks": false,
+    "name": "mergeRouters with separate routers",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.context<{ userId?: string }>().create();",
+        "const postRouter = t.router({ posts: t.procedure.query(() => []) });",
+        "const userRouter = t.router({ users: t.procedure.query(() => []) });",
+        "export const appRouter = t.mergeRouters(postRouter, userRouter);"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-015",
+    "blocks": false,
+    "name": "mergeRouters with a spread list and without routers",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "const t = initTRPC.create();",
+        "const routers = [t.router({ posts: t.procedure.query(() => []) })];",
+        "export const appRouter = t.mergeRouters(...routers);",
+        "export const nothing = t.mergeRouters();"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-016",
+    "blocks": true,
+    "name": "tracked with an empty id",
+    "files": {
+      "src/a.ts": [
+        "import { tracked } from '@trpc/server';",
+        "",
+        "export function connected() {",
+        "  return tracked('', { type: 'connected' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-016",
+    "blocks": true,
+    "name": "tracked with a line break in the id",
+    "files": {
+      "src/a.ts": [
+        "import { tracked } from '@trpc/server';",
+        "",
+        "export function connected() {",
+        "  return tracked('room\\n1', { type: 'connected' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-016",
+    "blocks": false,
+    "name": "tracked with a text id",
+    "files": {
+      "src/a.ts": [
+        "import { tracked } from '@trpc/server';",
+        "",
+        "export function connected() {",
+        "  return tracked('0', { type: 'connected' });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-016",
+    "blocks": false,
+    "name": "tracked with a number id does not throw",
+    "files": {
+      "src/a.ts": [
+        "import { tracked } from '@trpc/server';",
+        "",
+        "export const event = tracked(1 as any, { type: 'connected' });"
+      ]
+    }
+  }
+]
