@@ -1,0 +1,441 @@
+[
+  {
+    "rule": "DATEFNS-001",
+    "blocks": true,
+    "name": "removed esm subpath",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns/esm';",
+        "export function label(date: Date) {",
+        "  return format(date, 'yyyy-MM-dd');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-001",
+    "blocks": true,
+    "name": "removed esm subpath with require",
+    "files": {
+      "src/a.ts": [
+        "const { addDays } = require('date-fns/esm');",
+        "export const nextDay = (date: Date) => addDays(date, 1);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-001",
+    "blocks": false,
+    "name": "root import",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "export function label(date: Date) {",
+        "  return format(date, 'yyyy-MM-dd');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-001",
+    "blocks": false,
+    "name": "flat function subpath",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns/format';",
+        "export function label(date: Date) {",
+        "  return format(date, 'yyyy-MM-dd');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-002",
+    "blocks": true,
+    "name": "removed esm fp subpath",
+    "files": {
+      "src/a.ts": [
+        "import { addDays } from 'date-fns/esm/fp';",
+        "export const nextWeek = addDays(7);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-002",
+    "blocks": false,
+    "name": "fp subpath",
+    "files": {
+      "src/a.ts": [
+        "import { addDays } from 'date-fns/fp';",
+        "export const nextWeek = addDays(7);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-002",
+    "blocks": false,
+    "name": "fp function subpath",
+    "files": {
+      "src/a.ts": [
+        "import { addDays } from 'date-fns/fp/addDays';",
+        "export const nextWeek = addDays(7);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-003",
+    "blocks": true,
+    "name": "tz from a missing subpath",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "import { tz } from 'date-fns/tz';",
+        "export function label(date: Date) {",
+        "  return format(date, 'HH:mm', { in: tz('Europe/Berlin') });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-003",
+    "blocks": false,
+    "name": "tz from the separate package",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "import { tz } from '@date-fns/tz';",
+        "export function label(date: Date) {",
+        "  return format(date, 'HH:mm', { in: tz('Europe/Berlin') });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-004",
+    "blocks": true,
+    "name": "UTCDate from a missing subpath",
+    "files": {
+      "src/a.ts": [
+        "import { UTCDate } from 'date-fns/utc';",
+        "export const period = new UTCDate(2024, 0, 15);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-004",
+    "blocks": false,
+    "name": "UTCDate from the separate package",
+    "files": {
+      "src/a.ts": [
+        "import { UTCDate } from '@date-fns/utc';",
+        "export const period = new UTCDate(2024, 0, 15);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-005",
+    "blocks": true,
+    "name": "renamed distance helper",
+    "files": {
+      "src/a.ts": [
+        "import { distanceInWords } from 'date-fns';",
+        "export function age(createdAt: Date, now: Date) {",
+        "  return distanceInWords(createdAt, now);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-005",
+    "blocks": true,
+    "name": "renamed distance helper in a namespace",
+    "files": {
+      "src/a.ts": [
+        "import * as dateFns from 'date-fns';",
+        "export const ago = (date: Date) => dateFns.distanceInWordsToNow(date);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-005",
+    "blocks": false,
+    "name": "new distance helper",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistance } from 'date-fns';",
+        "export function age(createdAt: Date, now: Date) {",
+        "  return formatDistance(now, createdAt);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-005",
+    "blocks": false,
+    "name": "own helper with the old name",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistance } from 'date-fns';",
+        "function distanceInWords(from: Date, to: Date) {",
+        "  return formatDistance(to, from);",
+        "}",
+        "export const age = (from: Date, to: Date) => distanceInWords(from, to);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-006",
+    "blocks": true,
+    "name": "renamed range helper",
+    "files": {
+      "src/a.ts": [
+        "import { eachDay } from 'date-fns';",
+        "export function days(from: Date, to: Date) {",
+        "  return eachDay(from, to);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-006",
+    "blocks": true,
+    "name": "renamed range check",
+    "files": {
+      "src/a.ts": [
+        "import { isWithinRange } from 'date-fns';",
+        "export const isActive = (now: Date, from: Date, to: Date) => isWithinRange(now, from, to);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-006",
+    "blocks": false,
+    "name": "interval helper",
+    "files": {
+      "src/a.ts": [
+        "import { eachDayOfInterval } from 'date-fns';",
+        "export function days(from: Date, to: Date) {",
+        "  return eachDayOfInterval({ start: from, end: to });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-006",
+    "blocks": false,
+    "name": "own helper with the old name",
+    "files": {
+      "src/a.ts": [
+        "import { eachDayOfInterval } from 'date-fns';",
+        "const eachDay = (start: Date, end: Date) => eachDayOfInterval({ start, end });",
+        "export const days = (from: Date, to: Date) => eachDay(from, to);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-007",
+    "blocks": true,
+    "name": "renamed ISO year helper",
+    "files": {
+      "src/a.ts": [
+        "import { setISOYear } from 'date-fns';",
+        "export function moveToYear(date: Date, year: number) {",
+        "  return setISOYear(date, year);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-007",
+    "blocks": false,
+    "name": "ISO week year helper",
+    "files": {
+      "src/a.ts": [
+        "import { setISOWeekYear } from 'date-fns';",
+        "export function moveToYear(date: Date, year: number) {",
+        "  return setISOWeekYear(date, year);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": true,
+    "name": "no pattern",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "export function label(date: Date) {",
+        "  return format(date);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": true,
+    "name": "empty pattern in a class",
+    "files": {
+      "src/a.ts": [
+        "import * as dateFns from 'date-fns';",
+        "export class Report {",
+        "  title(date: Date) {",
+        "    return dateFns.format(date, '');",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": true,
+    "name": "options in place of the pattern",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns/format';",
+        "import { enGB } from 'date-fns/locale/en-GB';",
+        "export const label = (date: Date) => format(date, { locale: enGB });"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": false,
+    "name": "pattern",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "export function label(date: Date) {",
+        "  return format(date, 'yyyy-MM-dd');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": false,
+    "name": "pattern that is a space",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "export const gap = (date: Date) => format(date, ' ');"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-008",
+    "blocks": false,
+    "name": "pattern with a fallback",
+    "files": {
+      "src/a.ts": [
+        "import { format } from 'date-fns';",
+        "export function label(date: Date, pattern?: string) {",
+        "  return format(date, pattern ?? 'yyyy-MM-dd');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-009",
+    "blocks": true,
+    "name": "timestamp",
+    "files": {
+      "src/a.ts": [
+        "import { parseISO } from 'date-fns';",
+        "export function launch() {",
+        "  return parseISO(1700000000000);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-009",
+    "blocks": true,
+    "name": "null",
+    "files": {
+      "src/a.ts": [
+        "import { parseISO } from 'date-fns';",
+        "export const emptyRow = () => ({ createdAt: parseISO(null) });"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-009",
+    "blocks": false,
+    "name": "ISO string",
+    "files": {
+      "src/a.ts": [
+        "import { parseISO } from 'date-fns';",
+        "export const launch = () => parseISO('2024-01-02');"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-009",
+    "blocks": false,
+    "name": "empty string gives Invalid Date",
+    "files": {
+      "src/a.ts": [
+        "import { isValid, parseISO } from 'date-fns';",
+        "export const isEmptyValid = () => isValid(parseISO(''));"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-009",
+    "blocks": false,
+    "name": "value of a payload",
+    "files": {
+      "src/a.ts": [
+        "import { parseISO } from 'date-fns';",
+        "export const createdAt = (payload: { createdAt: string }) => parseISO(payload.createdAt);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-015",
+    "blocks": true,
+    "name": "no date",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistanceToNow } from 'date-fns';",
+        "export function age() {",
+        "  return formatDistanceToNow();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-015",
+    "blocks": true,
+    "name": "undefined with options",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistanceToNow } from 'date-fns';",
+        "export const age = () => formatDistanceToNow(undefined, { addSuffix: true });"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-015",
+    "blocks": false,
+    "name": "null counts as 1970",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistanceToNow } from 'date-fns';",
+        "export const age = () => formatDistanceToNow(null);"
+      ]
+    }
+  },
+  {
+    "rule": "DATEFNS-015",
+    "blocks": false,
+    "name": "date",
+    "files": {
+      "src/a.ts": [
+        "import { formatDistanceToNow } from 'date-fns';",
+        "export const age = (createdAt: Date) => formatDistanceToNow(createdAt, { addSuffix: true });"
+      ]
+    }
+  }
+]
