@@ -25,12 +25,10 @@ inventory.
 
 ## Deterministic rules
 
-9 rules: 1 blocking (`OPENAPI-RQ-001`, the pre-existing `createClient()`
-argument-presence contract preserved from HEAD) and 8 advisory. The new rules
-are real, verified contracts, but none of them meets this pack's blocking bar -
-the package declares no `engines`, has removed no exported symbol, and the
-upstream suite contains no rejection test asserting the same failure for the same
-argument condition - so they are advisory and never fail a build.
+9 rules: 2 blocking (`OPENAPI-RQ-001` and `OPENAPI-RQ-007`) and 7 advisory. The
+blocking rules cover a missing argument that throws every time. The advisory
+rules cover a compile error, a lost type or a silent override. The upstream suite
+contains no rejection test, so the failures were run with the published release.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
@@ -40,7 +38,7 @@ argument condition - so they are advisory and never fail a build.
 | OPENAPI-RQ-004 | instance `useInfiniteQuery` `argumentContract` | advisory | `useInfiniteQuery()` takes the HTTP method as argument 0; the key is built from that literal. |
 | OPENAPI-RQ-005 | instance `useMutation` `argumentContract` | advisory | `useMutation()` takes the HTTP method as argument 0 and builds `mutationKey` `[method, path]` from it. |
 | OPENAPI-RQ-006 | instance `queryOptions` `argumentContract` | advisory | `queryOptions()` takes the HTTP method as argument 0; it becomes the first element of the generated `queryKey`. |
-| OPENAPI-RQ-007 | instance `useInfiniteQuery` `argumentContract` (argument 3) | advisory | `useInfiniteQuery()` destructures its 4th argument unconditionally, so a call without the infinite-query options object throws a `TypeError`. |
+| OPENAPI-RQ-007 | instance `useInfiniteQuery` `argumentContract` (argument 3) | blocking | `useInfiniteQuery()` destructures its 4th argument unconditionally, so a call without the infinite-query options object throws a `TypeError`. |
 | OPENAPI-RQ-008 | instance `queryOptions` `checks` (`expect: "absent"`) | advisory | `queryKey`/`queryFn` inside the passthrough options object are spread last and silently replace the generated key and fetcher. |
 | OPENAPI-RQ-009 | instance `useMutation` `checks` (`expect: "absent"`) | advisory | `mutationKey`/`mutationFn` inside the `useMutation` options object are spread last and silently replace the wrapper's fetcher and key. |
 

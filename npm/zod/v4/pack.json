@@ -327,10 +327,9 @@
         },
         "rule": {
           "id": "ZOD-021",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/schemas.ts#L2516",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
-          "requirement": "discriminatedUnion expects an array of alternatives.",
+          "requirement": "discriminatedUnion() reads its list of schemas while the schema is created and throws a TypeError when the second argument is not an array.",
           "fix": "Pass an array of tagged member schemas."
         }
       }
@@ -351,10 +350,9 @@
         },
         "rule": {
           "id": "ZOD-022",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L1843-L1857",
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/schemas.ts#L2516",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/discriminated-unions.test.ts#L32-L41",
-          "requirement": "discriminatedUnion expects an array of alternatives.",
+          "requirement": "discriminatedUnion() reads its list of schemas while the schema is created and throws a TypeError when the second argument is not an array.",
           "fix": "Pass an array of tagged member schemas."
         }
       }
@@ -521,10 +519,9 @@
         },
         "rule": {
           "id": "ZOD-029",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2152-L2165",
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L276-L280",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/enum.test.ts#L4-L23",
-          "requirement": "enum expects an array or enum-like object containing the allowed values.",
+          "requirement": "enum() reads the entries of its first argument while the schema is created and throws a TypeError without it.",
           "fix": "Supply either the values array or the enum-like object."
         }
       }
@@ -545,10 +542,9 @@
         },
         "rule": {
           "id": "ZOD-030",
-          "advisory": true,
-          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2152-L2165",
+          "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L276-L280",
           "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/enum.test.ts#L4-L23",
-          "requirement": "enum expects an array or enum-like object containing the allowed values.",
+          "requirement": "enum() reads the entries of its first argument while the schema is created and throws a TypeError without it.",
           "fix": "Supply either the values array or the enum-like object."
         }
       }
@@ -1427,7 +1423,7 @@
       "appliesTo": "Zod v4.6+",
       "severity": "should",
       "when": "Checking large or untrusted input where no error message will be shown",
-      "guidance": ".validate() on a schema - or the top-level z.validate(schema, data) - returns a boolean, never builds a ZodError, stops at the first failure and acts as a type guard on the schema's input type. The docs measure it up to 16x faster than .safeParse().success, and up to 35x on a schema compiled with z.compile(). safeParse() reports every issue, so its cost grows with input size: a million invalid array elements produce a million issues. Use validate for gating and bounding, safeParse when issues must be displayed.",
+      "guidance": ".validate() on a schema - or the top-level z.validate(schema, data) - returns a boolean, never builds a ZodError, stops at the first wrong type (a failed .min() or .refine() does not stop it) and acts as a type guard on the schema's input type. The docs measure it up to 16x faster than .safeParse().success, and up to 35x on a schema compiled with z.compile(). safeParse() reports every issue, so its cost grows with input size: a million invalid array elements produce a million issues. Use validate for gating and bounding, safeParse when issues must be displayed.",
       "avoid": "`if (!schema.safeParse(input).success)` on unbounded input just to get a boolean",
       "prefer": "schema.validate(input) or z.validate(schema, input) when no error message is needed",
       "checklist": [
@@ -1470,13 +1466,13 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "The same shape is validated in several handlers, or a variant is needed (create vs update)",
-      "guidance": "A schema is a plain object: rebuilding it inside a request handler, loop or render body allocates new checks, re-registers metadata and defeats z.compile() caching. Export schemas from modules and derive variants with .extend()/.pick()/.omit()/.partial()/z.deepPartial() instead of re-declaring shapes. Metadata (.meta()/.describe()) and registry entries attach to a specific schema instance, so a rebuilt schema silently loses the title, description and examples that JSON Schema conversion emits.",
+      "guidance": "A schema is a plain object: rebuilding it inside a request handler, loop or render body allocates new checks, re-registers metadata and needs a new z.compile(). Export schemas from modules and derive variants with .extend()/.pick()/.omit()/.partial()/z.deepPartial() instead of re-declaring shapes. Metadata (.meta()/.describe()) and registry entries attach to a specific schema instance, so a schema re-declared without .meta(), or derived with .extend()/.partial(), does not have the title, description and examples that JSON Schema conversion emits.",
       "avoid": "Calling z.object({...}) inside a function that runs per request or per render",
       "prefer": "Module-level schema constants plus derivation methods for variants",
       "checklist": [
         "Hoist every z.object/z.string/... call to module scope",
         "Derive create/update/patch variants with .partial()/.omit()/.extend()",
-        "Attach .meta() once, on the hoisted schema"
+        "Attach .meta() on the hoisted schema, and again on object schemas derived from it"
       ],
       "source": "https://zod.dev/metadata",
       "sources": [
@@ -1513,7 +1509,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Custom messages from several layers do not show up where expected",
-      "guidance": "From highest to lowest priority: (1) a check-level error such as z.string().min(5, \"Too short!\"), (2) a schema-level error such as z.string(\"Invalid name\"), (3) a per-parse error map passed to parse/safeParse, (4) the global customError set with z.config(), (5) the locale error map. Zod 4 changed this: a per-parse error no longer overrides a schema-level error. Error maps run at parse time, so a schema defined once picks up the current language on every parse.",
+      "guidance": "From highest to lowest priority: (1) a check-level error such as z.string().min(5, \"Too short!\"), (2) a schema-level error such as z.string(\"Invalid name\"), (3) a per-parse error map passed to parse/safeParse, (4) the global customError set with z.config(), (5) the locale error map. Zod 4 changed this: a per-parse error no longer overrides a schema-level error. Error maps run at parse time (with safeParse, when result.error is first read), so a schema defined once picks up the current language on every parse.",
       "avoid": "Relying on a per-parse error map to override a message hard-coded into the schema",
       "prefer": "Schema-level errors for defaults, per-parse maps only for schemas you do not own",
       "checklist": [
@@ -1535,7 +1531,7 @@
       "prefer": "One z.config() call in the app entry point, plus dynamic imports for non-default locales",
       "checklist": [
         "Call z.config(en()) once when using zod/mini",
-        "Use dynamic import for per-request language switching",
+        "Use dynamic import to load other locales; z.config() is global, so do not switch the language per request with it",
         "Read schema metadata in customError via z.globalRegistry.get(iss.schema)"
       ],
       "example": "import * as z from \"zod\";\nimport { en } from \"zod/locales\";\n\nz.config(en());\nz.config({\n  customError: (iss) => {\n    const meta = iss.schema && z.globalRegistry.get(iss.schema);\n    return `${meta?.title ?? \"Field\"} is invalid.`;\n  },\n});",
@@ -1580,7 +1576,7 @@
       "checklist": [
         "Discriminate on iss.code, not on the message string",
         "Expect unrecognized_keys issues (with a keys array) from strict objects",
-        "Handle invalid_key and invalid_element, which are new in v4 for records/maps/sets"
+        "Handle invalid_key (records, and maps with object keys) and invalid_element (maps with object keys), which are new in v4; sets report the issue of the element itself"
       ],
       "source": "https://zod.dev/packages/core",
       "sources": [
@@ -1655,7 +1651,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Adding fields to an existing object schema or combining two shapes",
-      "guidance": ".extend() adds fields and overwrites shared keys (the new schema wins), and spreading `.shape` into a new z.object() is the most tsc-efficient form and the same in Zod 4 Mini. .merge() is deprecated in favour of these. Use .safeExtend() when the override must be assignable and when the base schema carries refinements - regular .extend() throws on a schema with refinements. z.intersection(A, B) returns a ZodIntersection that lacks .pick()/.omit()/.partial(), and it throws a plain Error (not a ZodError) when the two results cannot be merged.",
+      "guidance": ".extend() adds fields and overwrites shared keys (the new schema wins), and spreading `.shape` into a new z.object() is the most tsc-efficient form and the same in Zod 4 Mini. .merge() is deprecated in favour of these. Use .safeExtend() when the override must be assignable and when the base schema carries refinements - regular .extend() throws when it overwrites a key of a schema with refinements. z.intersection(A, B) returns a ZodIntersection that lacks .pick()/.omit()/.partial(), and it throws a plain Error (not a ZodError) when the two results cannot be merged.",
       "avoid": "z.intersection(objA, objB) or A.merge(B) to build an object type",
       "prefer": "z.object({ ...A.shape, ...B.shape, extra: z.string() }) or A.extend({...})",
       "checklist": [
@@ -1667,7 +1663,8 @@
       "exampleLang": "ts",
       "source": "https://zod.dev/api",
       "sources": [
-        "https://zod.dev/v4/changelog"
+        "https://zod.dev/v4/changelog",
+        "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L808-L818"
       ]
     },
     {
@@ -1677,7 +1674,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Create/update/patch payloads share a base shape but differ in required fields",
-      "guidance": "Derivation keeps one source of truth: .pick({ title: true }), .omit({ id: true }), .partial(), .partial({ ingredients: true }), .required(), .required({ description: true }), .exactPartial() (wraps each field in exactOptional so an explicit undefined is rejected) and the top-level z.deepPartial(schema) which recurses through arrays, tuples, unions and records. .deepPartial() is no longer a method; the function returns a ZodObject so .shape/.extend() keep working, and a discriminated union degrades to a plain union. Like .partial(), it throws on an object carrying its own refinement.",
+      "guidance": "Derivation keeps one source of truth: .pick({ title: true }), .omit({ id: true }), .partial(), .partial({ ingredients: true }), .required(), .required({ description: true }), .exactPartial() (wraps each field in exactOptional, so an explicit undefined is rejected unless the field is already .optional()) and the top-level z.deepPartial(schema) which recurses through arrays, tuples, unions and records. .deepPartial() is no longer a method; the function returns a ZodObject so .shape/.extend() keep working, and a discriminated union degrades to a plain union. Like .partial(), it throws on an object carrying its own refinement.",
       "avoid": "Copy-pasting a shape for the update variant so the two drift apart",
       "prefer": "Base.pick({...}) / Base.omit({...}) / Base.partial() / z.deepPartial(Base)",
       "checklist": [
@@ -1707,7 +1704,7 @@
         "Use .exactOptional() for Patch types derived from exactOptionalPropertyTypes",
         "Remember defaults inside .optional() now materialize"
       ],
-      "example": "const User = z.object({\n  name: z.string().optional(),\n  nick: z.string().exactOptional(),\n  bio: z.string().nullable(),\n});\n\nUser.parse({ name: undefined }); // ✅\nUser.parse({ nick: undefined }); // ❌",
+      "example": "const User = z.object({\n  name: z.string().optional(),\n  nick: z.string().exactOptional(),\n  bio: z.string().nullable(),\n});\n\nUser.parse({ name: undefined, bio: null }); // ✅\nUser.parse({ nick: undefined, bio: null }); // ❌",
       "exampleLang": "ts",
       "source": "https://zod.dev/api",
       "sources": [
@@ -1809,12 +1806,12 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "A non-critical field should degrade to a fallback instead of failing the whole parse",
-      "guidance": ".catch(fallback) returns the fallback whenever validation fails, and .catch((ctx) => ...) receives the caught ZodError on ctx.error so the fallback can log or adapt. Unlike .default()/.prefault(), which only trigger on undefined input, .catch() swallows every issue for that field. When the caller must learn about the failure, handle result.error.issues instead of attaching .catch(). Note that .catch() with a callback does not compile under z.compile(); a constant catch value compiles normally.",
+      "guidance": ".catch(fallback) returns the fallback whenever validation fails, and .catch((ctx) => ...) receives the caught issues on ctx.issues (ctx.error is deprecated and not a ZodError) so the fallback can log or adapt. Unlike .default()/.prefault(), which only trigger on undefined input, .catch() swallows every issue for that field. When the caller must learn about the failure, handle result.error.issues instead of attaching .catch(). Note that .catch() with a callback does not compile under z.compile(); a constant catch value compiles normally.",
       "avoid": ".catch() on a required field where an invalid value should be reported",
       "prefer": ".catch(fallback) only for defaults of last resort; explicit issue handling elsewhere",
       "checklist": [
         "Reserve .catch() for telemetry-style optional fields",
-        "Use the callback form to record ctx.error before returning the fallback",
+        "Use the callback form to record ctx.issues before returning the fallback",
         "Remember a catch callback ejects the schema from z.compile()"
       ],
       "source": "https://zod.dev/api",
@@ -1875,17 +1872,20 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Incoming values arrive in shapes the schema cannot describe (form posts, legacy payloads, null/undefined)",
-      "guidance": "z.preprocess(fn, schema) pipes a transform into a schema and runs before any validation, so it must tolerate arbitrary values. Its input type is `unknown` by default; annotating the parameter narrows z.input (useful with libraries such as react-hook-form that derive form types from z.input). It returns a ZodPipe in v4 - ZodPreprocess was dropped. Use z.preprocess for one-way cleanup and z.codec when the transformation must be reversible.",
+      "guidance": "z.preprocess(fn, schema) pipes a transform into a schema and runs before any validation, so it must tolerate arbitrary values. Its input type is `unknown` by default; annotating the parameter narrows z.input (useful with libraries such as react-hook-form that derive form types from z.input). It returns a ZodPreprocess, which is a subclass of ZodPipe. Use z.preprocess for one-way cleanup and z.codec when the transformation must be reversible.",
       "avoid": "Type-dependent logic inside the preprocessor, or a preprocessor that throws on unexpected input",
-      "prefer": "z.preprocess((val: string | null | undefined) => val?.trim() ?? \"\", z.string())",
+      "prefer": "z.preprocess((val: string | null | undefined) => (typeof val === \"string\" ? val.trim() : val ?? \"\"), z.string())",
       "checklist": [
         "Annotate the parameter to publish a precise z.input type",
         "Never throw from the preprocessor - return the value unchanged instead",
         "Use a codec, not preprocess, when the original must be recoverable"
       ],
-      "example": "const coercedInt = z.preprocess((val) => {\n  if (typeof val === \"string\") return Number.parseInt(val);\n  return val;\n}, z.int());\n\nconst trimmed = z.preprocess(\n  (val: string | null | undefined) => val?.trim() ?? \"\",\n  z.string()\n);\ntype Input = z.input<typeof trimmed>; // string | null | undefined",
+      "example": "const coercedInt = z.preprocess((val) => {\n  if (typeof val === \"string\") return Number.parseInt(val);\n  return val;\n}, z.int());\n\nconst trimmed = z.preprocess(\n  (val: string | null | undefined) => (typeof val === \"string\" ? val.trim() : val ?? \"\"),\n  z.string()\n);\ntype Input = z.input<typeof trimmed>; // string | null | undefined",
       "exampleLang": "ts",
-      "source": "https://zod.dev/api"
+      "source": "https://zod.dev/api",
+      "sources": [
+        "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L2609-L2624"
+      ]
     },
     {
       "id": "ZOD-BP-026",
@@ -1898,7 +1898,7 @@
       "avoid": "A one-way .transform() on a field that must also be serialized back to the wire format",
       "prefer": "z.codec(z.iso.datetime(), z.date(), { decode, encode }), plus z.encode() for responses",
       "checklist": [
-        "Both decode and encode handlers are required - the options object is checked",
+        "Both decode and encode handlers are required - TypeScript checks this, the runtime does not",
         "Use z.decode/z.encode for strongly typed direction-specific calls",
         "Use z.input(schema)/z.output(schema) to validate one side of a nested codec",
         "Copy the documented codecs instead of re-inventing them"
@@ -1917,7 +1917,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "A transform produces a value that must satisfy another schema before use",
-      "guidance": "z.transform(fn) validates nothing - it accepts any input - so a transform alone is not a validation step. Use .pipe(next) (or z.string().pipe(z.transform(...))) when the transformed value must itself be validated, and z.string().pipe(z.number()) style pipelines for cross-type conversion. Prefer z.preprocess(fn, schema) when the value is cleaned before validation, and a codec when both directions matter. Transforms should not throw; push issues onto ctx.issues and return z.NEVER instead.",
+      "guidance": "z.transform(fn) validates nothing - it accepts any input - so a transform alone is not a validation step. Use .pipe(next) (or z.string().pipe(z.transform(...))) when the transformed value must itself be validated, and z.string().transform(Number).pipe(z.number()) style pipelines for cross-type conversion. Prefer z.preprocess(fn, schema) when the value is cleaned before validation, and a codec when both directions matter. Transforms should not throw; push issues onto ctx.issues and return z.NEVER instead.",
       "avoid": "Relying on a .transform() to reject out-of-range values",
       "prefer": "z.string().transform(...).pipe(z.int().min(0)) or z.preprocess(fn, z.int())",
       "checklist": [
@@ -1959,7 +1959,7 @@
       "appliesTo": "Zod v4.5+",
       "severity": "should",
       "when": "Alternatives are not discriminated by a tag, or mutual exclusivity is a requirement",
-      "guidance": "z.union([...]) checks options in order and returns the first that validates. z.xor([...]) fails when zero options match OR when more than one matches, which is what \"exactly one of these\" contracts need. Object options routinely match more than once because z.object() strips unknown keys: an input with both keys matches both branches, so make the narrower branch z.strictObject() to keep them mutually exclusive. The failure issue carries inclusive: false plus a matches array of the matched option indices.",
+      "guidance": "z.union([...]) checks options in order and returns the first that validates. z.xor([...]) fails when zero options match OR when more than one matches, which is what \"exactly one of these\" contracts need. Object options routinely match more than once because z.object() strips unknown keys: an input with both keys matches both branches, so make the narrower branch z.strictObject() to keep them mutually exclusive. When more than one option matches, the issue carries inclusive: false plus a matches array of the matched option indices.",
       "avoid": "z.union() for a payload that must satisfy exactly one branch (a common silent overlap)",
       "prefer": "z.xor([z.strictObject(...), widerObject])",
       "checklist": [
@@ -1998,12 +1998,12 @@
       "appliesTo": "Zod v4.2+",
       "severity": "should",
       "when": "A type refers to itself (trees, category graphs, comment threads)",
-      "guidance": "Declare the recursive property as a getter that returns the child schema: `get subcategories() { return z.array(Category) }`. The result is a plain ZodObject with every object method available and the type is inferred without casts. z.lazy(() => Schema) still works - z.json() is built from it - and is the fallback when the recursive reference cannot be expressed as a shape getter. Cyclical inputs work out of the box: the output graph mirrors the input graph. Zod Mini needs z.config({ memoizer: z.memoizer() }) for cyclical data.",
+      "guidance": "Declare the recursive property as a getter that returns the child schema: `get subcategories() { return z.array(Category) }`. The result is a plain ZodObject with every object method available and the type is inferred without casts. z.lazy(() => Schema) still works - z.json() is built from it - and is the fallback when the recursive reference cannot be expressed as a shape getter. Cyclical inputs work out of the box: the output graph mirrors the input graph. Zod Mini needs z.config({ memoizer: z.memoizer() }) before the schemas are defined, or cyclical data overflows the stack.",
       "avoid": "z.lazy(() => Node) plus a manual type annotation and `as` casts",
       "prefer": "A getter inside z.object({...}) for self-referential and mutually recursive types",
       "checklist": [
         "Use a getter for the recursive property",
-        "Register z.config({ memoizer: z.memoizer() }) in Zod Mini before parsing cyclical data",
+        "Register z.config({ memoizer: z.memoizer() }) in Zod Mini before defining the schemas that parse cyclical data",
         "Prefer z.discriminatedUnion() when a recursive union is tagged"
       ],
       "example": "const Category = z.object({\n  name: z.string(),\n  get subcategories() {\n    return z.array(Category);\n  },\n});\n\ntype Category = z.infer<typeof Category>;\n// { name: string; subcategories: Category[] }\n\nCategory.pick({ name: true }); // object methods still work",
@@ -2021,12 +2021,12 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Recursive inference fails with ts(7023) \"implicitly has return type 'any'\"",
-      "guidance": "Recursive type inference works for getters returning z.array(Self), but more complex compositions (for example wrapping in z.nullable) can raise ts(7023) because the return type is referenced in its own expression. Fix it by annotating that getter's return type, e.g. `get subactivities(): z.ZodNullable<z.ZodArray<typeof Activity>>`, rather than falling back to z.any() or an `as` cast that removes the recursion from the type.",
+      "guidance": "Recursive type inference works for getters returning z.array(Self), but more complex compositions (for example .default([]) on the array) can raise ts(7023) because the return type is referenced in its own expression. Fix it by annotating that getter's return type, e.g. `get subactivities(): z.ZodDefault<z.ZodArray<typeof Activity>>`, rather than falling back to z.any() or an `as` cast that removes the recursion from the type.",
       "avoid": "Casting the recursive schema to z.ZodTypeAny to silence ts(7023)",
-      "prefer": "An explicit z.ZodNullable<z.ZodArray<typeof Activity>> return annotation on the getter",
+      "prefer": "An explicit z.ZodDefault<z.ZodArray<typeof Activity>> return annotation on the getter",
       "checklist": [
         "Annotate only the offending getter",
-        "Keep the annotation structural (ZodNullable/ZodArray/ZodObject) so inference still flows"
+        "Keep the annotation structural (ZodDefault/ZodArray/ZodObject) so inference still flows"
       ],
       "source": "https://zod.dev/api"
     },
@@ -2079,7 +2079,7 @@
       "appliesTo": "Zod v4.5+",
       "severity": "should",
       "when": "The schema coerces, transforms or applies defaults, so callers pass a different type than parse returns",
-      "guidance": "The caller's contract is the input type and the parsed contract is the output type. Use z.input<typeof S> for request DTOs, form values and anything a user supplies (react-hook-form derives the form type from z.input), and z.output<typeof S> for the value business logic receives. At runtime, z.input(schema)/z.output(schema) return schemas with every pipe replaced by its input or output side, which is the only way to reach a codec nested inside an object, record or map. A wrapper's stored value survives only on the side it belongs to, so z.input() drops a .default()/.catch() and z.output() drops a .prefault().",
+      "guidance": "The caller's contract is the input type and the parsed contract is the output type. Use z.input<typeof S> for request DTOs, form values and anything a user supplies (react-hook-form derives the form type from z.input), and z.output<typeof S> for the value business logic receives. At runtime, z.input(schema)/z.output(schema) return schemas with every pipe replaced by its input or output side, which is the only way to reach a codec nested inside an object, record or map. A wrapper's stored value survives only on the side it belongs to, so with a codec underneath z.input() drops a .default()/.catch() and z.output() drops a .prefault().",
       "avoid": "Annotating a handler's argument with z.infer when the schema has defaults or coercion",
       "prefer": "z.input<typeof S> for the accepted payload and z.output<typeof S> for the parsed value",
       "checklist": [
@@ -2184,7 +2184,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "An enum schema is built from a variable or a TypeScript enum",
-      "guidance": "z.enum(fish) where `const fish = [\"Salmon\", \"Tuna\", \"Trout\"]` infers `string` for the enum and the output type, silently widening validation results. Pass the array inline, mark it `as const`, or use a TypeScript enum / enum-like object literal (`{ Salmon: 0, Tuna: 1 } as const`), which both infer their value union. The docs note that TypeScript's enum keyword is not recommended, so prefer `as const` arrays or union types for new code; z.enum() is the replacement for z.nativeEnum().",
+      "guidance": "z.enum(fish) where `const fish = [\"Salmon\", \"Tuna\", \"Trout\"]` infers `string` for the enum and the output type, silently widening the type (validation at runtime stays strict). Pass the array inline, mark it `as const`, or use a TypeScript enum / enum-like object literal (`{ Salmon: 0, Tuna: 1 } as const`), which both infer their value union. The docs note that TypeScript's enum keyword is not recommended, so prefer `as const` arrays or union types for new code; z.enum() is the replacement for z.nativeEnum().",
       "avoid": "let fish = [\"Salmon\", \"Tuna\"]; z.enum(fish)",
       "prefer": "z.enum([\"Salmon\", \"Tuna\"] as const) or z.enum(Fish)",
       "checklist": [
@@ -2332,7 +2332,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Writing a regex, manual numeric range or ad-hoc type check that Zod 4 now ships",
-      "guidance": "Zod 4 ships first-party replacements for common workarounds: z.templateLiteral([...]) for prefixed/suffixed string patterns, z.stringbool() for env-var booleans, z.literal([...]) for unions of literals, z.int()/z.int32()/z.uint32()/z.float32()/z.float64()/z.int64()/z.uint64() for fixed-width numbers with inclusive bounds already applied, z.file() for File size (min/max) and MIME checks, z.instanceof(X).properties({...}) to validate instance properties in place while keeping the prototype, z.json() for JSON-encodable values, z.creditCard()/z.iban() for payment strings, and z.deepPartial()/z.exactPartial() for partial variants. z.meta() replaces .describe() for richer metadata.",
+      "guidance": "Zod 4 ships first-party replacements for common workarounds: z.templateLiteral([...]) for prefixed/suffixed string patterns, z.stringbool() for env-var booleans, z.literal([...]) for unions of literals, z.int()/z.int32()/z.uint32()/z.float32()/z.float64() for fixed-width numbers and z.int64()/z.uint64() for fixed-width bigints, with inclusive bounds already applied, z.file() for File size (min/max) and MIME checks, z.instanceof(X).properties({...}) to validate instance properties in place while keeping the prototype, z.json() for JSON-encodable values, z.creditCard()/z.iban() for payment strings, and z.deepPartial()/.exactPartial() for partial variants. .meta() is recommended over .describe() for richer metadata.",
       "avoid": "A regex for `${word}-${number}` or a .refine() doing Luhn/IBAN math",
       "prefer": "z.templateLiteral, z.stringbool, z.int32, z.file().mime([...]), z.creditCard(), z.iban()",
       "checklist": [
@@ -2362,7 +2362,7 @@
         "Import \"zod/compile\" first in the entry point (or preload it) for global compilation",
         "Compile module-level schemas once, never per call"
       ],
-      "example": "import * as z from \"zod\";\n\nconst Player = z.object({ username: z.string(), bio: z.string(), xp: z.number() });\nconst CompiledPlayer = z.compile(Player);\n\nCompiledPlayer.parse(data); // ~9x faster, same issues and types",
+      "example": "import * as z from \"zod\";\n\nconst Player = z.object({ username: z.string(), bio: z.string(), xp: z.number() });\nconst CompiledPlayer = z.compile(Player);\n\nCompiledPlayer.parse(data); // faster, same issues and types",
       "exampleLang": "ts",
       "source": "https://zod.dev/compile",
       "sources": [
@@ -2376,7 +2376,7 @@
       "appliesTo": "Zod v4.5+",
       "severity": "should",
       "when": "A compiled schema turns out not to be compiled, or a hot path must prove it compiled",
-      "guidance": "z.compile() returns the original schema unchanged for: async refinements/transforms/checks, z.xor(), recursive schemas, z.coerce.*, checks with a custom when, and .catch() given a callback (.catch(value) with a constant compiles). Inside an object/array/tuple/record/intersection an unsupported child runs on the standard parser while the container stays compiled; a union with an unsupported member or anything async anywhere in the subtree makes the whole schema fall back. Pass { strict: true } to throw instead of falling back: ZodCompileAsyncError for async schemas, ZodCompileUnsupportedError otherwise. Encoding and async parsing always use the standard parser.",
+      "guidance": "z.compile() returns the original schema unchanged for: async refinements/transforms/checks, z.xor(), recursive schemas, z.coerce.*, checks with a custom when, and .catch() given a callback (.catch(value) with a constant compiles). Inside an object/array/tuple/record/intersection an unsupported child runs on the standard parser while the container stays compiled; a union with an unsupported member, or a recursive schema, a .catch() callback or anything async anywhere in the subtree, makes the whole schema fall back. Pass { strict: true } to throw instead of falling back: ZodCompileAsyncError for async schemas, ZodCompileUnsupportedError otherwise. Encoding and async parsing always use the standard parser.",
       "avoid": "Assuming a compiled schema is fast without checking for a fallback",
       "prefer": "z.compile(Schema, { strict: true }) on hot paths, and restructure schemas that cannot compile",
       "checklist": [
@@ -2425,7 +2425,7 @@
         "Keep the parsing API identical so tests keep working",
         "Configure a locale explicitly (see ZOD-BP-052)"
       ],
-      "example": "import * as z from \"zod/mini\";\n\nconst schema = z.object({\n  name: z.string().check(z.minLength(5), z.maxLength(10), z.trim()),\n  tags: z.optional(z.array(z.string())),\n});\n\nz.extend(z.object({ name: z.string() }), { age: z.number() });\nschema.parse({ name: \"ok!\" });",
+      "example": "import * as z from \"zod/mini\";\n\nconst schema = z.object({\n  name: z.string().check(z.minLength(5), z.maxLength(10), z.trim()),\n  tags: z.optional(z.array(z.string())),\n});\n\nz.extend(z.object({ name: z.string() }), { age: z.number() });\nschema.parse({ name: \"hello\" });",
       "exampleLang": "ts",
       "source": "https://zod.dev/packages/mini",
       "sources": [
@@ -2461,7 +2461,7 @@
       "appliesTo": "Zod v4",
       "severity": "should",
       "when": "Validation runs in a loop, a request handler, or a long-lived recursive schema",
-      "guidance": "A schema built per call allocates new instances and checks and defeats compilation caching. Recent 4.x releases paid down the cost of long-lived schemas: 4.5 replaced eagerly bound methods with memoized ones (a bare z.string() went from 7.5kb to 784 bytes of retained heap), 4.5 stopped capturing stack traces for safeParse failures (~7.5x faster failures), and 4.6 made recursive parse state weak so a long-lived recursive schema no longer pins every object it parsed. Define and compile schemas once, and use .overwrite() instead of .transform() where the type does not change.",
+      "guidance": "A schema built per call allocates new instances and checks and has to be compiled again. Recent 4.x releases paid down the cost of long-lived schemas: 4.5 replaced eagerly bound methods with memoized ones (a bare z.string() went from 7.5kb to 784 bytes of retained heap), 4.5 stopped capturing stack traces for safeParse failures (~7.5x faster failures), and 4.6 made recursive parse state weak so a long-lived recursive schema no longer pins every object it parsed. Define and compile schemas once, and use .overwrite() instead of .transform() where the type does not change.",
       "avoid": "Building z.object({...}) inside the handler to \"keep it close to usage\"",
       "prefer": "Module-scope schemas, compiled once, reused by every request",
       "checklist": [
@@ -2472,6 +2472,7 @@
       "source": "https://zod.dev/v4",
       "sources": [
         "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/blog/zod-4-5.mdx",
+        "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/blog/zod-4-6.mdx#L194-L196",
         "https://zod.dev/compile"
       ]
     },
@@ -2489,9 +2490,9 @@
         "Choose io: \"input\" or \"output\" explicitly for codecs and transforms",
         "Supply unrepresentable: \"any\" or a handler for non-JSON types",
         "Use .meta() (not only .describe()) for titles, descriptions and examples",
-        "Decide cycles: \"$ref\" vs \"throw\" for recursive schemas"
+        "Decide cycles: \"ref\" vs \"throw\" for recursive schemas"
       ],
-      "example": "const schema = z.object({\n  firstName: z.string().describe(\"Your first name\"),\n  age: z.number().meta({ examples: [12, 99] }),\n});\n\nz.toJSONSchema(schema);\n\nz.toJSONSchema(z.object({ createdAt: z.date(), id: z.bigint() }), {\n  unrepresentable: ({ zodSchema }) =>\n    zodSchema._zod.def.type === \"date\" ? { type: \"string\", format: \"date-time\" } : \"throw\",\n});",
+      "example": "const schema = z.object({\n  firstName: z.string().describe(\"Your first name\"),\n  age: z.number().meta({ examples: [12, 99] }),\n});\n\nz.toJSONSchema(schema);\n\n// throws for id: BigInt cannot be represented in JSON Schema\nz.toJSONSchema(z.object({ createdAt: z.date(), id: z.bigint() }), {\n  unrepresentable: ({ zodSchema }) =>\n    zodSchema._zod.def.type === \"date\" ? { type: \"string\", format: \"date-time\" } : \"throw\",\n});",
       "exampleLang": "ts",
       "source": "https://zod.dev/json-schema"
     }

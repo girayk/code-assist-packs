@@ -13,7 +13,7 @@ Store summaries, proof tables, counterexample notes, and pinned upstream permali
 
 | Rule | API | Check | Severity |
 | --- | --- | --- | --- |
-| `NEST-STATIC-001` | `ServeStaticModule.forRootAsync(options)` | Options argument is non-nullish | advisory |
+| `NEST-STATIC-001` | `ServeStaticModule.forRootAsync(options)` | Options argument is non-nullish | blocking |
 | `NEST-STATIC-002` | `ServeStaticModule.forRoot(options)` | A supplied `transformIndexHtml` option is a function | advisory |
 
 Upstream proof and deferred engine gaps: [evidence.md](evidence.md).

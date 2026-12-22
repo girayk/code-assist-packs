@@ -43,9 +43,8 @@
         "test": { "kind": "present" },
         "rule": {
           "id": "TLR-002",
-          "advisory": true,
           "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331",
-          "requirement": "renderHook() requires the hook callback to invoke as its first argument.",
+          "requirement": "renderHook() calls its first argument while rendering and throws a TypeError without it.",
           "fix": "Pass a callback that calls the hook, for example renderHook(() => useCounter())."
         }
       }
@@ -60,9 +59,8 @@
         "test": { "kind": "present" },
         "rule": {
           "id": "TLR-003",
-          "advisory": true,
           "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24",
-          "requirement": "configure() requires a configuration object or a callback that returns one.",
+          "requirement": "configure() reads the properties of its argument and throws a TypeError without it.",
           "fix": "Pass an options object such as configure({ reactStrictMode: true })."
         }
       }
@@ -143,7 +141,6 @@
           "objectOnly": true,
           "rule": {
             "id": "TLR-008",
-            "advisory": true,
             "source": "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341",
             "requirement": "renderHook() throws for a truthy legacyRoot option when the installed react-dom is 19 or later, because ReactDOM.render was removed.",
             "fix": "Remove legacyRoot (or set it to false) from the renderHook options on React 19."
@@ -591,7 +588,7 @@
       "appliesTo": "Tests that use waitFor or waitForElementToBeRemoved",
       "severity": "should",
       "when": "You need to wait for something that is not a single element appearing, or the suite runs with jest.useFakeTimers().",
-      "guidance": "The cheatsheet describes waitFor as 'retry the function within until it stops throwing or times out', so every statement inside the callback runs again on each retry: an event dispatch or a state mutation written inside the callback fires repeatedly, and a second unrelated assertion hides which condition failed. Fire the interaction first, then wait for exactly one condition per waitFor. Under Jest fake timers, RTL's asyncWrapper (installed with configureDTL in src/pure.js) drains the microtask queue by awaiting a setTimeout(0) and calling jest.advanceTimersByTime(0) when `setTimeout._isMockFunction === true` or the timer has a `clock` property; a delay that depends on real time will not elapse unless the test advances the fake clock itself.",
+      "guidance": "The cheatsheet describes waitFor as 'retry the function within until it stops throwing or times out', so every statement inside the callback runs again on each retry: an event dispatch or a state mutation written inside the callback fires repeatedly, and a second unrelated assertion hides which condition failed. Fire the interaction first, then wait for exactly one condition per waitFor. Under Jest fake timers, RTL's asyncWrapper (installed with configureDTL in src/pure.js) drains the microtask queue by awaiting a setTimeout(0) and calling jest.advanceTimersByTime(0) when `setTimeout._isMockFunction === true` or the timer has a `clock` property; waitFor and findBy* also advance the fake clock by their interval (50 ms) on each retry, but outside of them a delay will not elapse unless the test advances the clock itself.",
       "avoid": "await waitFor(() => {\n  fireEvent.click(button)\n  expect(screen.getByText('1')).toBeInTheDocument()\n  expect(screen.getByText('done')).toBeInTheDocument()\n})",
       "prefer": "fireEvent.click(button)\nawait waitFor(() => expect(screen.getByText('1')).toBeInTheDocument())",
       "checklist": [
@@ -605,7 +602,8 @@
       "source": "https://testing-library.com/docs/react-testing-library/cheatsheet",
       "sources": [
         "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L39-L61",
-        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L16-L28"
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L16-L28",
+        "https://github.com/testing-library/dom-testing-library/blob/6049cc0bc7cf2201625c476c95fa6299d0e2fa8b/src/wait-for.js#L51-L93"
       ]
     },
     {
@@ -615,7 +613,7 @@
       "appliesTo": "Tests that click, type, tab or hover on rendered elements",
       "severity": "should",
       "when": "A test needs to interact with the UI; both @testing-library/user-event and the re-exported fireEvent are available.",
-      "guidance": "The example page's recommended test uses `await userEvent.click(screen.getByText('Load Greeting'))` and explains that the user-event library 'simulates user interactions by dispatching the events that would happen if the interaction took place in a browser'; the same page keeps fireEvent for the minimal example, so fireEvent remains the low-level escape hatch. fireEvent is re-exported from DOM Testing Library and wrapped by React Testing Library: src/fire-event.js adds the mouseEnter/mouseLeave, pointerEnter/pointerLeave, select, blur and focus sequences React needs, and every dispatch runs inside the act-aware eventWrapper configured in src/pure.js. user-event is a separate package with its own release cycle, so pin it and its pack separately.",
+      "guidance": "The example page's quickstart uses `await userEvent.click(screen.getByText('Load Greeting'))` and explains that the user-event library 'simulates user interactions by dispatching the events that would happen if the interaction took place in a browser'; the same page uses fireEvent in its full example, so fireEvent remains the low-level escape hatch. fireEvent is re-exported from DOM Testing Library and wrapped by React Testing Library: src/fire-event.js adds the mouseEnter/mouseLeave, pointerEnter/pointerLeave, select, blur and focus sequences React needs, and every dispatch runs inside the act-aware eventWrapper configured in src/pure.js. user-event is a separate package with its own release cycle, so pin it and its pack separately.",
       "avoid": "fireEvent.click(button) for flows that involve typing, focus or modifier keys",
       "prefer": "await userEvent.click(button) / await userEvent.type(input, 'hello{Enter}')",
       "checklist": [
@@ -628,7 +626,7 @@
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/example-intro",
       "sources": [
-        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/fire-event.js#L7-L36",
+        "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/fire-event.js#L7-L67",
         "https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L62-L76",
         "https://testing-library.com/docs/react-testing-library/cheatsheet"
       ]
@@ -669,7 +667,7 @@
         "In Mocha watch mode, add the documented root hook that calls cleanup().",
         "Use @testing-library/react/pure or RTL_SKIP_AUTO_CLEANUP when a suite owns cleanup."
       ],
-      "example": "// Jest/Vitest with globals: nothing to do\nimport {render, screen} from '@testing-library/react'\n\n// node:test: afterEach is not a global\ntest('renders a greeting', () => {\n  render(createElement('h1', null, 'Hello'))\n  assert.ok(screen.getByRole('heading', {name: 'Hello'}))\n})\n// import {afterEach} from 'node:test'\n// afterEach(cleanup)\n\n// Jest setupFiles when you manage cleanup yourself:\n// setupFiles: ['@testing-library/react/dont-cleanup-after-each']",
+      "example": "// Jest/Vitest with globals: nothing to do\nimport {render, screen} from '@testing-library/react'\n\n// node:test: afterEach is not a global, so register cleanup yourself\nimport assert from 'node:assert/strict'\nimport {afterEach, test} from 'node:test'\nimport {createElement} from 'react'\nimport {cleanup} from '@testing-library/react'\n\nafterEach(cleanup)\ntest('renders a greeting', () => {\n  render(createElement('h1', null, 'Hello'))\n  assert.ok(screen.getByRole('heading', {name: 'Hello'}))\n})\n\n// Jest setupFiles when you manage cleanup yourself:\n// setupFiles: ['@testing-library/react/dont-cleanup-after-each']",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/api",
       "sources": [
@@ -686,7 +684,7 @@
       "appliesTo": "Hook tests written with renderHook()",
       "severity": "should",
       "when": "A test needs the hook's return value, or needs to re-run the hook with different props.",
-      "guidance": "renderHook() returns {result, rerender, unmount}. The API page describes result as holding 'the value of the most recently committed return value of the render-callback' and tells you to think of it as a ref: read result.current in assertions. Internally the value is written in an effect (src/pure.js assigns result.current = pendingResult inside React.useEffect), which is why state set by a mount effect is already visible in result.current. rerender(newProps) re-renders the same render-callback with those props instead of mounting a second tree, and initialProps only sets the first props. The API page also recommends preferring render() with a small test component when the hook test is written by application developers, because the test stays readable.",
+      "guidance": "renderHook() returns {result, rerender, unmount}. The API page describes result as holding 'the value of the most recently committed return value of the render-callback' and tells you to think of it as a ref: read result.current in assertions. Internally the value is written in an effect (src/pure.js assigns result.current = pendingResult inside React.useEffect) and rendering runs inside act(), which flushes effects, so state set by a mount effect is already visible in result.current. rerender(newProps) re-renders the same render-callback with those props instead of mounting a second tree, and initialProps only sets the first props. The API page also recommends preferring render() with a small test component when the hook test is written by application developers, because the test stays readable.",
       "avoid": "const first = renderHook(() => useUser(1)).result.current\nconst second = renderHook(() => useUser(2)).result.current // remounts instead of re-rendering",
       "prefer": "const {result, rerender} = renderHook(({id}) => useUser(id), {initialProps: {id: 1}})\nrerender({id: 2})",
       "checklist": [
@@ -695,7 +693,7 @@
         "Change props with rerender(newProps) instead of calling renderHook() again.",
         "Pass the first props through initialProps."
       ],
-      "example": "import {renderHook} from '@testing-library/react'\n\ntest('returns the committed value', () => {\n  const {result} = renderHook(() => useLoggedInUser())\n  expect(result.current).toEqual({name: 'Ada'})\n})\n\ntest('re-renders with new props', () => {\n  const {result, rerender} = renderHook(({id} = {id: 1}) => useUser(id), {\n    initialProps: {id: 1},\n  })\n  expect(result.current.id).toBe(1)\n  rerender({id: 2})\n  expect(result.current.id).toBe(2)\n})",
+      "example": "import {renderHook} from '@testing-library/react'\n\ntest('returns the committed value', () => {\n  const {result} = renderHook(() => useLoggedInUser())\n  expect(result.current).toEqual({name: 'Ada'})\n})\n\ntest('re-renders with new props', () => {\n  const {result, rerender} = renderHook(({id}: {id: number}) => useUser(id), {\n    initialProps: {id: 1},\n  })\n  expect(result.current.id).toBe(1)\n  rerender({id: 2})\n  expect(result.current.id).toBe(2)\n})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/api",
       "sources": [
@@ -720,7 +718,7 @@
         "Use a createWrapper factory when the wrapper itself needs props.",
         "Reuse the wrapper option in render() calls too, or centralise it in a custom render."
       ],
-      "example": "import {renderHook} from '@testing-library/react'\n\nconst Context = React.createContext('default')\nfunction Wrapper({children}: {children: React.ReactNode}) {\n  return <Context.Provider value=\"provided\">{children}</Context.Provider>\n}\n\ntest('reads the provided context', () => {\n  const {result} = renderHook(() => React.useContext(Context), {wrapper: Wrapper})\n  expect(result.current).toBe('provided')\n})",
+      "example": "import * as React from 'react'\nimport {renderHook} from '@testing-library/react'\n\nconst Context = React.createContext('default')\nfunction Wrapper({children}: {children: React.ReactNode}) {\n  return <Context.Provider value=\"provided\">{children}</Context.Provider>\n}\n\ntest('reads the provided context', () => {\n  const {result} = renderHook(() => React.useContext(Context), {wrapper: Wrapper})\n  expect(result.current).toBe('provided')\n})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/api",
       "sources": [
@@ -770,7 +768,7 @@
         "Expect effect and render calls to run twice under StrictMode.",
         "Remove legacyRoot from render() and renderHook() options when on React 19."
       ],
-      "example": "import {configure, render, screen} from '@testing-library/react'\n\nconfigure({reactStrictMode: true})\n\ntest('double-invokes the mount effect in StrictMode', () => {\n  const spy = jest.fn()\n  function Component() {\n    React.useEffect(spy, [])\n    return <h1>hi</h1>\n  }\n  render(<Component />)\n  expect(spy).toHaveBeenCalledTimes(2)\n})\n\n// per-render override, e.g. a legacy suite that must not double-render\nrender(<LegacyWidget />, {reactStrictMode: false})",
+      "example": "import * as React from 'react'\nimport {configure, render} from '@testing-library/react'\n\nconfigure({reactStrictMode: true})\n\ntest('double-invokes the mount effect in StrictMode', () => {\n  const spy = jest.fn()\n  function Component() {\n    React.useEffect(spy, [])\n    return <h1>hi</h1>\n  }\n  render(<Component />)\n  expect(spy).toHaveBeenCalledTimes(2)\n})\n\n// per-render override, e.g. a legacy suite that must not double-render\nrender(<LegacyWidget />, {reactStrictMode: false})",
       "exampleLang": "tsx",
       "source": "https://testing-library.com/docs/react-testing-library/api",
       "sources": [

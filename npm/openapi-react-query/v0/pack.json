@@ -170,13 +170,12 @@
       "argumentContract": {
         "argument": 3,
         "test": {
-          "kind": "plainObject"
+          "kind": "nonNullish"
         },
         "rule": {
           "id": "OPENAPI-RQ-007",
-          "advisory": true,
           "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L228-L228",
-          "requirement": "useInfiniteQuery() destructures its 4th argument (the infinite-query options object) unconditionally, so a call with only (method, path, init) throws a TypeError before TanStack Query ever runs.",
+          "requirement": "useInfiniteQuery() reads pageParamName from its fourth argument and throws a TypeError while rendering when it is null or undefined.",
           "fix": "Always pass the options object as argument 4: $api.useInfiniteQuery(\"get\", \"/posts\", init, { initialPageParam, getNextPageParam, pageParamName? })."
         }
       }
@@ -320,7 +319,7 @@
       "appliesTo": "useQuery, useSuspenseQuery, useInfiniteQuery, queryOptions",
       "severity": "should",
       "when": "Adding enabled, select, staleTime, retry, initialData or an explicit queryClient to a call",
-      "guidance": "The members take (method, path, init?, options?, queryClient?). The init argument is the openapi-fetch request init (params, body, headers) and it is embedded in the query key, while the next argument is the TanStack Query options object the wrapper forwards untouched to useQuery/useSuspenseQuery. TanStack options placed in the init slot end up in the request and in the cache key; params or body placed in the options slot never reach the request. When the endpoint needs no params, pass undefined for init and then the options object.",
+      "guidance": "The query hooks take (method, path, init?, options?, queryClient?), and queryOptions takes the same arguments without queryClient. The init argument is the openapi-fetch request init (params, body, headers) and it is embedded in the query key, while the next argument is the TanStack Query options object the wrapper forwards untouched to useQuery/useSuspenseQuery. TanStack options placed in the init slot end up in the request and in the cache key; params or body placed in the options slot never reach the request. When the endpoint needs no params, pass undefined for init and then the options object.",
       "avoid": "$api.useQuery(\"get\", \"/pets\", { enabled: false }) - enabled lands in init and in the cache key",
       "prefer": "$api.useQuery(\"get\", \"/pets\", undefined, { enabled: false })",
       "checklist": [
@@ -458,10 +457,10 @@
       "id": "OPENAPI-RQ-BP-010",
       "topic": "queries-and-suspense",
       "title": "Gate optional queries with enabled instead of calling hooks conditionally",
-      "appliesTo": "useQuery, useSuspenseQuery, useInfiniteQuery",
+      "appliesTo": "useQuery, useInfiniteQuery",
       "severity": "should",
       "when": "A query should only fire once an id, filter or permission is available",
-      "guidance": "Hooks must run in the same order on every render, so a query cannot be wrapped in an if. Pass { enabled: condition } in the TanStack options argument and keep the method/path literals at the call site; the cache entry stays defined but idle until the condition turns true. The upstream suite uses exactly this form ({ enabled: false, initialData }) to assert that caller options reach TanStack. Prefer enabled over passing a fabricated empty id, which would request /pets/undefined.",
+      "guidance": "Hooks must run in the same order on every render, so a query cannot be wrapped in an if. Pass { enabled: condition } in the TanStack options argument and keep the method/path literals at the call site; the cache entry stays defined but idle until the condition turns true. The upstream suite uses exactly this form ({ enabled: false, initialData }) to assert that caller options reach TanStack. Prefer enabled over passing an empty id, which would request /pets/ (or /pets/%7BpetId%7D for undefined). useSuspenseQuery has no enabled option.",
       "avoid": "if (petId) { const { data } = $api.useQuery(...); }",
       "prefer": "$api.useQuery(\"get\", \"/pets/{petId}\", { params: { path: { petId } } }, { enabled: Boolean(petId) })",
       "checklist": [
@@ -509,7 +508,7 @@
       "appliesTo": "useInfiniteQuery",
       "severity": "should",
       "when": "Paginating a list endpoint",
-      "guidance": "useInfiniteQuery(method, path, init, options, queryClient?) requires both the init object and the infinite-query options object as positional arguments; the implementation destructures options immediately, so the 4th argument is not optional at runtime. It removes pageParamName from the options (default \"cursor\"), injects it into the request's query params as pages advance - merged with whatever init.params.query already contains, starting from pageParam 0 - and forwards the rest of the options to TanStack. Always pass initialPageParam and getNextPageParam, and set pageParamName when the API's pagination parameter is named differently (limit, page, follow_cursor).",
+      "guidance": "useInfiniteQuery(method, path, init, options, queryClient?) requires both the init object and the infinite-query options object as positional arguments; the implementation destructures options immediately, so the 4th argument is not optional at runtime. It removes pageParamName from the options (default \"cursor\"), injects it into the request's query params as pages advance - merged with whatever init.params.query already contains, starting from initialPageParam - and forwards the rest of the options to TanStack. Always pass initialPageParam and getNextPageParam, and set pageParamName when the API's pagination parameter is named differently (offset, page, follow_cursor).",
       "avoid": "useInfiniteQuery(\"get\", \"/posts\", init) with the options object omitted",
       "prefer": "useInfiniteQuery(\"get\", \"/posts\", { params: { query: { limit: 10 } } }, { initialPageParam: 0, getNextPageParam: (last) => last.nextPage })",
       "checklist": [
@@ -517,7 +516,7 @@
         "initialPageParam and getNextPageParam are set explicitly",
         "pageParamName matches the API's pagination query parameter when it is not cursor"
       ],
-      "example": "const { data, fetchNextPage, hasNextPage } = $api.useInfiniteQuery(\n  \"get\",\n  \"/posts\",\n  { params: { query: { limit: 10 } } },   // merged with the injected cursor param\n  {\n    initialPageParam: 0,\n    getNextPageParam: (lastPage) => lastPage.nextPage,\n    pageParamName: \"cursor\",              // default; override for page/limit params\n  },\n);",
+      "example": "const { data, fetchNextPage, hasNextPage } = $api.useInfiniteQuery(\n  \"get\",\n  \"/posts\",\n  { params: { query: { limit: 10 } } },   // merged with the injected cursor param\n  {\n    initialPageParam: 0,\n    getNextPageParam: (lastPage) => lastPage.nextPage,\n    pageParamName: \"cursor\",              // default; override for page/offset params\n  },\n);",
       "exampleLang": "ts",
       "source": "https://openapi-ts.dev/openapi-react-query/use-infinite-query",
       "sources": [
@@ -541,8 +540,8 @@
         "retry is disabled for assertions on error states",
         "The cache is cleared between tests via queryClient.removeQueries()"
       ],
-      "example": "const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });\nconst wrapper = ({ children }: { children: ReactNode }) => (\n  <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>\n);\nrenderHook(() => $api.useQuery(\"get\", \"/pets\"), { wrapper });\nafterEach(() => queryClient.removeQueries());",
-      "exampleLang": "ts",
+      "example": "const createWrapper = () => {\n  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });\n  return ({ children }: { children: ReactNode }) => (\n    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>\n  );\n};\n\ntest(\"loads pets\", async () => {\n  const { result } = renderHook(() => $api.useQuery(\"get\", \"/pets\"), { wrapper: createWrapper() });\n  await waitFor(() => expect(result.current.isSuccess).toBe(true));\n});",
+      "exampleLang": "tsx",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L40-L50",
       "sources": [
         "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L63-L66",
@@ -580,7 +579,7 @@
       "appliesTo": "useMutation onSuccess handlers and manual cache updates",
       "severity": "avoid",
       "when": "Deciding how a mutation should refresh the UI",
-      "guidance": "Every cache entry is keyed per endpoint, so a blanket queryClient.invalidateQueries() refetches every mounted query and puts unrelated screens back into loading state; the per-endpoint keys exist so refreshes can be precise. When the mutation response already contains the updated record, seed the affected entry with setQueryData using a key read from queryOptions(...).queryKey, then invalidate only the list or detail prefixes that changed. Reserve a keyless invalidation for genuine global resets such as logout.",
+      "guidance": "Every cache entry is keyed per endpoint, so a blanket queryClient.invalidateQueries() refetches every mounted query and marks all other entries stale; the per-endpoint keys exist so refreshes can be precise. When the mutation response already contains the updated record, seed the affected entry with setQueryData using a key read from queryOptions(...).queryKey, then invalidate only the list or detail prefixes that changed. Reserve a keyless invalidation for genuine global changes. On logout use queryClient.clear() instead, because invalidation keeps the cached data.",
       "avoid": "onSuccess: () => queryClient.invalidateQueries() in every mutation, or setQueryData with a hand-built key",
       "prefer": "invalidate the one or two affected prefixes, or setQueryData on the generated queryKey",
       "checklist": [
@@ -724,7 +723,7 @@
       "appliesTo": "App-wide TanStack Query defaults",
       "severity": "should",
       "when": "Standardising caching and retry behaviour across the app",
-      "guidance": "The wrapper forwards TanStack Query options untouched - the caller's options object is spread last into the returned query options, into useInfiniteQuery's options and into useMutation's options - so per-call options always win over QueryClient defaults. Put shared policy (retry, staleTime, refetchOnWindowFocus) in new QueryClient({ defaultOptions }) once and keep only genuine per-query overrides at the call site. The upstream suite disables retries exactly this way (defaultOptions.queries.retry = false) so a mocked failure settles immediately.",
+      "guidance": "The wrapper forwards TanStack Query options untouched - the caller's options object is spread last into the returned query options, into useInfiniteQuery's options and into useMutation's options - and TanStack Query merges defaultOptions under them, so per-call options always win over QueryClient defaults. Put shared policy (retry, staleTime, refetchOnWindowFocus) in new QueryClient({ defaultOptions }) once and keep only genuine per-query overrides at the call site. The upstream suite disables retries exactly this way (defaultOptions.queries.retry = false) so a mocked failure settles immediately.",
       "avoid": "Repeating { retry: false } or { staleTime: 60_000 } on every $api.useQuery call",
       "prefer": "new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 60_000 } } })",
       "checklist": [
@@ -732,13 +731,14 @@
         "Per-call options are reserved for values that genuinely differ",
         "Tests disable retries through the same defaultOptions switch"
       ],
-      "example": "const queryClient = new QueryClient({\n  defaultOptions: { queries: { retry: false, staleTime: 60_000 } },\n});\n// a per-call override still wins, because the caller's options are spread last\n$api.useQuery(\"get\", \"/pets\", undefined, { staleTime: 0 });",
+      "example": "const queryClient = new QueryClient({\n  defaultOptions: { queries: { retry: false, staleTime: 60_000 } },\n});\n// a per-call override still wins, because TanStack merges defaults under per-call options\n$api.useQuery(\"get\", \"/pets\", undefined, { staleTime: 0 });",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L40-L46",
       "sources": [
         "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L218-L218",
         "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L254-L254",
-        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L273-L273"
+        "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L273-L273",
+        "https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/packages/query-core/src/queryClient.ts#L1104-L1109"
       ]
     },
     {

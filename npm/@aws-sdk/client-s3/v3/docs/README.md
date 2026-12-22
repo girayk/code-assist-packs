@@ -8,7 +8,7 @@
 | Upstream repo | `aws/aws-sdk-js-v3` (repository directory `clients/client-s3`) |
 | Pinned commit | `4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae` (annotated tag `v3.1194.0`) |
 | Published engines | `node >=20.0.0` |
-| Rules | 8 deterministic rules (3 blocking, 5 advisory) |
+| Rules | 8 deterministic rules (4 blocking, 4 advisory) |
 | Best practices | 41 entries across 7 topics |
 | Requires | `{}` (nothing) |
 
@@ -28,7 +28,7 @@ archived official AWS documentation.
 
 ## Deterministic rules
 
-3 blocking rules (allowed to fail a build) and 5 advisory rules (surfaced as suggestions).
+4 blocking rules (allowed to fail a build) and 4 advisory rules (surfaced as suggestions).
 
 | Rule | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ archived official AWS documentation.
 | `AWS-S3-002` | selector `instance` + `prohibit` | yes | `client.upload()`, `client.getSignedUrl()` and `client.getSignedUrlPromise()` do not exist on the v3 `S3Client` / `S3` classes; use `Upload` from `@aws-sdk/lib-storage` and `getSignedUrl` from `@aws-sdk/s3-request-presigner`. |
 | `AWS-S3-003` | selector `instance` + `prohibit` | yes | The v2 waiter method `client.waitFor()` does not exist on the v3 client; use the exported `waitUntilBucketExists` / `waitUntilBucketNotExists` / `waitUntilObjectExists` / `waitUntilObjectNotExists` functions. |
 | `AWS-S3-004` | selector `new` + `checks` (field `Bucket`) | yes | For 30 S3 commands that model `Bucket` as a required top-level member, `Bucket` must be a non-empty string; otherwise `S3RestXmlProtocol.serializeRequest` throws `No value provided for input HTTP label: Bucket.` (paired upstream integration test). |
-| `AWS-S3-005` | selector `new` + `checks` (field `Key`) | no (advisory) | For 20 object commands, `Key` is part of the required-member prefix and the `{Key+}` path label; pass a non-empty string. Advisory because the label throw itself lives in `@smithy/core/protocols`, outside the pinned repo. |
+| `AWS-S3-005` | selector `new` + `checks` (field `Key`) | yes | For 20 object commands, `Key` is part of the required-member prefix and the `{Key+}` path label; a missing key rejects. The label check in `@smithy/core/protocols` rejects before a request leaves; an empty string is sent. |
 | `AWS-S3-006` | selector `instance` + `requireAwait` (`send`) | no (advisory) | `client.send(command)` returns a Promise for the parsed output; an unawaited send discards the output and any `S3ServiceException` rejection. `destroy()` is synchronous in v3 and is deliberately not covered. |
 | `AWS-S3-007` | selector `new` + `checks` (v2 config keys `absent`) | no (advisory) | Twelve v2 client options (`s3ForcePathStyle`, `s3BucketEndpoint`, `s3UseArnRegion`, `maxRetries`, `signatureVersion`, `httpOptions`, `computeChecksums`, `sslEnabled`, `convertResponseTypes`, `correctClockSkew`, `hostPrefixEnabled`, `endpointDiscoveryEnabled`) are not part of the v3 `S3ClientConfig` and are silently never read. |
 | `AWS-S3-008` | selector `new` + `checks` (`absent` on `maxAttempts`/`retryMode` when `retryStrategy` is set) | no (advisory) | `retryStrategy` makes `maxAttempts` / `retryMode` ignored: passing them together configures values that never take effect. |

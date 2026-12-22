@@ -33,7 +33,7 @@ The React adapter re-exports the whole `@tanstack/form-core` surface plus `useSe
 | TQ-FORM-016 | The update-options object of `setFieldValue`/`pushFieldValue`/`removeFieldValue` only reads `dontUpdateMeta`, `dontValidate` and `dontRunListeners`. |
 | TQ-FORM-017 | `swapFieldValues`/`moveFieldValues` take a numeric index as their second index argument. |
 
-Only TQ-FORM-008 meets the blocking bar: it is a runtime throw with a paired upstream rejection test. The release has no `engines` field and no removed API backed by an explicit upstream statement for this line, so every other rule is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
+TQ-FORM-002, TQ-FORM-003, TQ-FORM-004 and TQ-FORM-008 block because the code throws every time. TQ-FORM-008 has an upstream rejection test; the other three were run with the published release. Every other rule is advisory. See [evidence.md](evidence.md) for the per-rule proof and [sdk-contracts.md](sdk-contracts.md) for the full contract inventory.
 
 ## Best practices (30 entries, 6 topics)
 

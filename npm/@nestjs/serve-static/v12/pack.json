@@ -52,9 +52,8 @@
         },
         "rule": {
           "id": "NEST-STATIC-001",
-          "advisory": true,
           "source": "https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/serve-static.module.ts#L45-L55",
-          "requirement": "ServeStaticModule.forRootAsync reads its options immediately and requires a non-nullish argument.",
+          "requirement": "ServeStaticModule.forRootAsync() reads its options immediately and throws a TypeError when they are null or undefined.",
           "fix": "Pass asynchronous module options such as a useFactory configuration."
         },
         "within": {

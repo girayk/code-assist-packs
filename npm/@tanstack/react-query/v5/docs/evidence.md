@@ -84,7 +84,7 @@ resolved statically; unresolved inputs must never produce a finding.
 | Cache and hook contracts | Resolve client receiver identity (`queryClient.invalidateQueries([...])` positional form), nested arrays of options and result members. Distinguish `skipToken` from executable query callbacks. |
 | `mutationFn` requirement | `mutationFn` is optional in `MutationOptions` and can come from `setMutationDefaults` or `defaultOptions.mutations`, so a "missing mutationFn" check is not zero-false-positive without resolving the client. The runtime rejects with `No mutationFn found`. |
 | `queryFn` returning `undefined` | The query errors with `<queryHash> data is undefined` (plus a console error), which requires following the returned value through user code. |
-| `select` throwing | A throwing `select` leaves `data` undefined while `isSuccess` stays true; detecting it requires analysing the selector body. |
+| `select` throwing | A throwing `select` puts that observer into the error state while the cached query stays successful; detecting it requires analysing the selector body. |
 | Suspense hooks and `skipToken` | The hook only logs `skipToken is not allowed for useSuspenseQuery`; identity comparison against the imported `skipToken` value is not expressible from a field test. |
 
 ## Post-audit adjustment

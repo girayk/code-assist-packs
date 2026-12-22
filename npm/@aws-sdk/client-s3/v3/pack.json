@@ -179,12 +179,11 @@
           "fields": [
             "Key"
           ],
-          "expect": "nonEmptyString",
+          "expect": "present",
           "rule": {
             "id": "AWS-S3-005",
-            "advisory": true,
             "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/src/schemas/schemas_0.ts#L2033-L2037",
-            "requirement": "Key is part of the required-member prefix of these object command input structures (GetObjectRequest$ declares required count 2 with members Bucket, Key) and is bound as the {Key+} HTTP label of the request path; omitting it cannot produce a valid request to S3.",
+            "requirement": "Every listed object command needs a Key. Without one, send() rejects with \"No value provided for input HTTP label: Key.\" before any request leaves.",
             "fix": "Pass the object key as a non-empty string: `new PutObjectCommand({ Bucket, Key: \"reports/2026/q1.csv\", Body })`. Key is used verbatim, so do not prefix it with a leading \"/\"."
           }
         }

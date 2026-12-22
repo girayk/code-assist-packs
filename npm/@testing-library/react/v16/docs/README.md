@@ -30,11 +30,11 @@ inventory.
 
 ## Deterministic rules
 
-15 rules: **3 blocking** (`TLR-005`, `TLR-006`, `TLR-007`) and **12 advisory**
-(`TLR-001` to `TLR-003`, the `TLR-004` manifest rule, `TLR-008`, and the seven
-new rules `TLR-009` to `TLR-015`). The three blocking rules are preserved
-byte-identically from the original pack: each is a runtime throw with a paired
-upstream rejection test. The seven new rules are advisory on purpose:
+15 rules: **6 blocking** (`TLR-002`, `TLR-003`, `TLR-005` to `TLR-008`) and
+**9 advisory** (`TLR-001`, the `TLR-004` manifest rule and `TLR-009` to
+`TLR-015`). `TLR-005` to `TLR-008` have an upstream rejection test; `TLR-002`
+and `TLR-003` were run with the published release and throw every time. The
+seven rules from `TLR-009` on are advisory on purpose:
 five of them (`TLR-009` to `TLR-013`) flag a discarded promise, which is legal
 JavaScript that only fails later, and two (`TLR-014`, `TLR-015`) flag option
 keys that the pinned source silently ignores rather than rejects.
@@ -42,13 +42,13 @@ keys that the pinned source silently ignores rather than rejects.
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
 | TLR-001 | call argumentContract (`present`) | advisory | `render()` mounts its first argument; without it there is nothing to query except what a `wrapper` option renders (no upstream test covers a missing element). |
-| TLR-002 | call argumentContract (`present`) | advisory | `renderHook()` requires the hook callback as its first argument. |
-| TLR-003 | call argumentContract (`present`) | advisory | `configure()` requires a configuration object or a callback that returns one. |
+| TLR-002 | call argumentContract (`present`) | blocking | `renderHook()` requires the hook callback as its first argument. |
+| TLR-003 | call argumentContract (`present`) | blocking | `configure()` requires a configuration object or a callback that returns one. |
 | TLR-004 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=18`. |
 | TLR-005 | call `checks` (`expect: absent`) | blocking | `render()` throws when the options object supplies `onUncaughtError` (`onUncaughtError is not supported. The \`render\` call will already throw on uncaught errors.`). |
 | TLR-006 | call `checks` (`expect: absent`) | blocking | `renderHook()` forwards its options to `render()`, so the same `onUncaughtError` throw applies. |
 | TLR-007 | call `checks` (`expect: falsy`, `when.dependencyRanges react-dom >=19.0.0`) | blocking | `render()` throws for a truthy `legacyRoot` on React 19, where `ReactDOM.render` no longer exists. |
-| TLR-008 | call `checks` (`expect: falsy`, `when.dependencyRanges react-dom >=19.0.0`) | advisory | `renderHook()` has the same truthy-`legacyRoot` React-19 throw. |
+| TLR-008 | call `checks` (`expect: falsy`, `when.dependencyRanges react-dom >=19.0.0`) | blocking | `renderHook()` has the same truthy-`legacyRoot` React-19 throw. |
 | TLR-009 | call requireAwait | advisory | `waitFor()` is re-exported from `@testing-library/dom` and returns a promise; a bare call statement discards the result and the rejection. |
 | TLR-010 | call requireAwait | advisory | `waitForElementToBeRemoved()` is re-exported and returns a promise; a bare call statement discards it. |
 | TLR-011 | call requireAwait | advisory | The 16 `findBy*` / `findAllBy*` queries on `screen` return promises; a bare statement discards them. |
@@ -77,7 +77,7 @@ Rule sources:
   [render.js L233-L239](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239);
   `TLR-008` cites
   [pure.js L333-L341](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341)
-  and stays advisory (it is a preserved rule; its paired React-19 test is at
+  and blocks (its paired React-19 test is at
   [renderHook.js L95-L113](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/renderHook.js#L95-L113)).
 - `TLR-009` to `TLR-012` cite the re-export block at
   [pure.js L369-L371](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371)

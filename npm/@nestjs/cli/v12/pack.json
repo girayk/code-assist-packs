@@ -33,9 +33,8 @@
       },
       "jsonRule": {
         "id": "NEST-CLI-001",
-        "advisory": true,
-        "source": "https://github.com/nestjs/nest-cli/blob/05f04311b3bf7ad5e0f5eb497eaf39d2bbeecf7c/lib/configuration/nest-configuration.loader.ts#L24-L56",
-        "requirement": "When the Nest CLI loads the default nest-cli.json, it parses nonempty content as strict JSON and reads properties from the result.",
+        "source": "https://github.com/nestjs/nest-cli/blob/05f04311b3bf7ad5e0f5eb497eaf39d2bbeecf7c/lib/configuration/nest-configuration.loader.ts#L39-L47",
+        "requirement": "The Nest CLI parses a nonempty nest-cli.json as strict JSON. A comment, a trailing comma, a byte order mark or the value null stops every command that loads the file.",
         "fix": "Fix the JSON syntax and use an object to represent the configuration, or leave the file empty to use defaults."
       }
     }

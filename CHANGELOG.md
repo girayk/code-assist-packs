@@ -17,6 +17,30 @@ These rules now only warn, because the code still runs with the pinned release.
 
 - `SUPERTEST-005` and `SUPERTEST-007` block: the call always throws a `TypeError`.
 - `TQ-FORM-008` blocks again and accepts an empty string.
+- 69 rules that only warned now block. Each failing call was run with the pinned release and throws, rejects or does not start every time. The closest working code still passes.
+  - `@aws-sdk/client-s3`: `AWS-S3-005`
+  - `@mikro-orm/core`: `MIKRO-003`, `MIKRO-004`, `MIKRO-006`, `MIKRO-008`, `MIKRO-010`
+  - `@nestjs/cli`: `NEST-CLI-001`
+  - `@nestjs/core`: `NEST-MOD-004`, `NEST-MOD-005`, `NEST-LIFE-001`, `NEST-DISCOVERY-001`, `NEST-LAZY-001`, `NEST-PIPE-003`, `NEST-CONTEXT-001`, `NEST-REFLECTOR-001`, `NEST-REFLECTOR-002`, `NEST-ASYNC-CONTEXT-001`, `NEST-ASYNC-CONTEXT-002`, `NEST-LOG-001`
+  - `@nestjs/serve-static`: `NEST-STATIC-001`
+  - `@nestjs/testing`: `NEST-TEST-002`
+  - `@tanstack/react-form`: `TQ-FORM-002`, `TQ-FORM-003`, `TQ-FORM-004`
+  - `@tanstack/react-router`: `TQ-ROUTER-003`, `TQ-ROUTER-005`, `TQ-ROUTER-018`, `TQ-ROUTER-020`
+  - `@tanstack/react-table`: `TQ-TABLE-013`
+  - `@testing-library/react`: `TLR-002`, `TLR-003`, `TLR-008`
+  - `@testing-library/user-event`: `TLUE-002`, `TLUE-003`, `TLUE-004`, `TLUE-006`, `TLUE-012`, `TLUE-013`, `TLUE-014`, `TLUE-016`, `TLUE-017`, `TLUE-021`, `TLUE-022`, `TLUE-023`, `TLUE-024`, `TLUE-025`, `TLUE-026`
+  - `cookie-parser`: `COOKIE-PARSER-001`, `COOKIE-PARSER-002`
+  - `i18next`: `I18NEXT-016`
+  - `nodemailer`: `NODEMAILER-011`
+  - `openapi-fetch`: `OPENAPI-FETCH-010`, `OPENAPI-FETCH-011`
+  - `openapi-react-query`: `OPENAPI-RQ-007`
+  - `pg-boss`: `PGBOSS-001`, `PGBOSS-007`
+  - `react`: `REACT-016`
+  - `tailwindcss`: `TAILWIND-001`, `TAILWIND-002`
+  - `vite`: `VITE-003`, `VITE-004`, `VITE-007`
+  - `vitest`: `VITEST-003`, `VITEST-004`, `VITEST-010`
+  - `zod`: `ZOD-021`, `ZOD-022`, `ZOD-029`, `ZOD-030`
+- The additional releases `@nestjs/core` 12.6.3 and `@mikro-orm/core` 7.2.13 list the promoted rules of their packs too.
 
 ### Added
 
@@ -30,8 +54,10 @@ These rules now only warn, because the code still runs with the pinned release.
 - `TLR-001` no longer warns about `render(null, { wrapper })`.
 - `NEST-OAS-006` no longer warns about an option that is switched off.
 - Wrong or imprecise requirement and fix texts: `COOKIE-PARSER-005`, `MIKRO-009`, `MIKRO-011`, `NEST-FILTER-001`, `NEST-GLOBAL-003`, `NEST-OAS-006`, `NEST-PIPE-001`, `NEST-ROUTE-002`, `NODEMAILER-004`, `NODEMAILER-007`, `RXJS-006`, `RXJS-007`, `SUPERTEST-006`, `SUPERTEST-007`, `TAILWIND-002`, `TAILWIND-005`, `TAILWIND-006`, `TLR-001`, `TLUE-008`, `TLUE-009`, `TLUE-010`, `VITE-001`, `VITE-002`, `VITE-REACT-007`, `VITEST-002`.
-- Best practices of the audited packs were run against the real packages. 323 texts changed: wrong defaults, option names, error messages, examples and links. 91 of them went from `must` to `should`, because the program still works without the advice. `AWS-S3-BP-019`, `MIKROORM-BP-027` and `NEST-BP-031` are now `must`: the upload fails, the program does not start, or one user gets the identity of another.
+- Best practices of the audited packs were run against the real packages. 567 texts changed: wrong defaults, option names, error messages, examples and links. 91 of them went from `must` to `should`, because the program still works without the advice. `AWS-S3-BP-019`, `MIKROORM-BP-027`, `NEST-BP-031`, `REACT-DOM-BP-002` and `RXJS-BP-008` are now `must`: the upload fails, the call throws, the program does not start, or one user gets the identity of another.
 - `NEST-BP-031` advised to keep the signed-in user in a durable provider. With a per-tenant context, every user of the tenant then got the identity of the first one. The advice is now the opposite.
+- The `@tanstack/react-query` documents said that a throwing `select` leaves the query successful. The observer goes into the error state.
+- The `i18next` pack cites the pinned release 27.2.12 instead of 27.2.15.
 
 ## v2026.12.19.6 - 2026-12-19
 

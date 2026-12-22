@@ -139,6 +139,54 @@
     "NEST-INT-002": {
       "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/application-config.ts#L100-L109",
       "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/application-config.spec.ts#L106-L137"
+    },
+    "NEST-MOD-004": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L173-L178",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L1106-L1115"
+    },
+    "NEST-MOD-005": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/scanner.ts#L179-L186",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/test/scanner.spec.ts#L1116-L1125"
+    },
+    "NEST-PIPE-003": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/pipes/parse-enum.pipe.ts#L43-L51",
+      "test": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/test/pipes/parse-enum.pipe.spec.ts#L58-L66"
+    },
+    "NEST-LIFE-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/nest-application-context.ts#L376-L380",
+      "contract": "https://docs.nestjs.com/fundamentals/lifecycle-events#application-shutdown"
+    },
+    "NEST-DISCOVERY-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/discovery/discovery-service.ts#L85-L158",
+      "contract": "https://docs.nestjs.com/fundamentals/discovery-service"
+    },
+    "NEST-LAZY-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/injector/lazy-module-loader/lazy-module-loader.ts#L27-L35",
+      "contract": "https://docs.nestjs.com/fundamentals/lazy-loading-modules#getting-started"
+    },
+    "NEST-CONTEXT-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/helpers/execution-context-host.ts#L38-L55",
+      "contract": "https://docs.nestjs.com/fundamentals/execution-context#arguments-host"
+    },
+    "NEST-REFLECTOR-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/services/reflector.service.ts#L263-L274",
+      "contract": "https://docs.nestjs.com/fundamentals/execution-context#reflection-and-metadata"
+    },
+    "NEST-REFLECTOR-002": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/core/services/reflector.service.ts#L119-L128",
+      "contract": "https://docs.nestjs.com/fundamentals/execution-context#reflection-and-metadata"
+    },
+    "NEST-ASYNC-CONTEXT-001": {
+      "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args",
+      "contract": "https://docs.nestjs.com/recipes/async-local-storage"
+    },
+    "NEST-ASYNC-CONTEXT-002": {
+      "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstorageexitcallback-args",
+      "contract": "https://docs.nestjs.com/recipes/async-local-storage"
+    },
+    "NEST-LOG-001": {
+      "source": "https://github.com/nestjs/nest/blob/v12.6.3/packages/common/services/logger.service.ts#L304-L309",
+      "contract": "https://docs.nestjs.com/techniques/logger"
     }
   }
 }

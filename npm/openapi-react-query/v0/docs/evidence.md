@@ -18,20 +18,21 @@ with the archive line printer against that commit.
 | `OPENAPI-RQ-004` (advisory, instance `useInfiniteQuery`) | [index.ts L227-L229](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L227-L229) | [index.test.tsx L911-L995](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L911-L995) (happy path always passes literals) | `useInfiniteQuery: (method, path, init, options, queryClient) => {...}`; argument 0 is the method, argument 1 the path, and the key is built through `queryOptions(method, path, init)` ([L229](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L229-L229)). |
 | `OPENAPI-RQ-005` (advisory, instance `useMutation`) | [index.ts L259-L260](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L259-L260) | [index.test.tsx L649-L673](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L649-L673) (two-argument happy path) | `useMutation: (method, path, options, queryClient) => useMutation({ mutationKey: [method, path], mutationFn, ...options }, queryClient)`; argument 0 is the method. |
 | `OPENAPI-RQ-006` (advisory, instance `queryOptions`) | [index.ts L211-L219](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219) | [index.test.tsx L81-L92](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L81-L92) | `queryOptions = (method, path, ...[init, options]) => ({ queryKey: init === undefined ? [method, path] : [method, path, init], queryFn, ...options })`; argument 0 is the method and becomes the first key element. |
-| `OPENAPI-RQ-007` (advisory, instance `useInfiniteQuery` argument 3) | [index.ts L228-L228](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L228-L228) | none asserts the throw | The body starts with `const { pageParamName = "cursor", ...restOptions } = options;`, and the declared parameters mark both `init` and `options` as required ([L121-L126](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L121-L126)). A call with only `(method, path, init)` throws `TypeError: Cannot read properties of undefined (reading 'pageParamName')` before TanStack Query runs. The selector requires a plain object in argument 3. |
+| `OPENAPI-RQ-007` (blocking, instance `useInfiniteQuery` argument 3) | [index.ts L228-L228](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L228-L228) | none asserts the throw | The body starts with `const { pageParamName = "cursor", ...restOptions } = options;`, and the declared parameters mark both `init` and `options` as required ([L121-L126](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L121-L126)). A call with only `(method, path, init)` throws `TypeError: Cannot read properties of undefined (reading 'pageParamName')` before TanStack Query runs. The selector requires a value other than null and undefined in argument 3. Reproduced with the published release. |
 | `OPENAPI-RQ-008` (advisory, instance `queryOptions` checks) | [index.ts L211-L219](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L211-L219), spread at [L218](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L218-L218) | none asserts the override | The returned object spreads `...options` **after** the generated `queryKey`/`queryFn`, so a caller-supplied `queryKey` or `queryFn` in argument 3 silently replaces them; the type `Omit<UseQueryOptions<...>, "queryKey" \| "queryFn">` ([L45-L53](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L45-L53)) only blocks it at compile time. An overridden key breaks the `[method, path, init]` destructure in `queryFn` ([L194-L197](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L194-L197)). |
 | `OPENAPI-RQ-009` (advisory, instance `useMutation` checks) | [index.ts L259-L276](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L259-L276), spread at [L273](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L273-L273) | none asserts the override | `useMutation` writes `mutationKey` and `mutationFn` first and then spreads `...options`, so a `mutationFn`/`mutationKey` in argument 2 replaces the wrapper's fetcher and key; again only the type `Omit<..., "mutationKey" \| "mutationFn">` ([L163-L166](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/src/index.ts#L163-L166)) prevents it at compile time. |
 
-### Why only one blocking rule
+### Which rules block
 
-`OPENAPI-RQ-001` is the pack's pre-existing rule and is preserved byte-identically
-from git HEAD; its condition is a *missing required argument* on the package's
-only factory, which is a hard error at runtime and has no valid neighbour.
+A rule blocks only when the code certainly fails with the pinned release. An
+upstream rejection test is cited when there is one; the other failures were run
+with the published package.
 
-Every new selector is `"advisory": true` on purpose. The blocking bar allows
-only a manifest `engines.node` rule, an officially removed symbol
-(`prohibit`), or a runtime throw with a **paired upstream rejection test**.
-This package has none of those:
+* `OPENAPI-RQ-001` blocks: the package's only factory needs the client.
+* `OPENAPI-RQ-007` blocks: `useInfiniteQuery()` throws a `TypeError` while
+  rendering without its options object.
+
+Notes on the evidence:
 
 * `engines` is not declared in `package.json`, so there is no manifest rule
   (see the deferred table below).
@@ -43,11 +44,10 @@ This package has none of those:
   [L458-L468](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L458-L468)) are compile-time expectations, not runtime
   rejections. `OPENAPI-RQ-007` is a genuine `TypeError` at runtime, but the
   upstream suite never calls `useInfiniteQuery` with fewer than four arguments
-  ([L911-L995](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L911-L995), [L1078-L1163](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L1078-L1163)), so it stays
-  advisory.
+  ([L911-L995](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L911-L995), [L1078-L1163](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-react-query/test/index.test.tsx#L1078-L1163)).
 * `OPENAPI-RQ-002`..`006` and `008`/`009` are argument-shape contracts whose
-  failure mode is a compile error, a lost type or a silent override - none is a
-  throw with an identical upstream rejection test.
+  failure mode is a compile error, a lost type or a silent override, so they are
+  advisory.
 
 ### Correction to the previous evidence file
 

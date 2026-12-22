@@ -7,24 +7,23 @@ This pack checks object-form configuration merges, required arguments on configu
 See the [release evidence and synthetic examples](evidence.md) and the
 [engine-independent contract inventory](sdk-contracts.md).
 
-## Deterministic rules (7: 3 blocking, 4 advisory)
+## Deterministic rules (7: 6 blocking, 1 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
 | VITE-001 | call `mergeConfig` argument 0 | yes | The base argument must not be a callback; resolve it first. Paired with the upstream test. |
 | VITE-002 | call `mergeConfig` argument 1 | yes | The overrides argument must not be a callback. Paired with the upstream test. |
-| VITE-003 | call `resolveConfig`/`resolveEnvPrefix` argument 0 | no | A configuration argument is expected. |
-| VITE-004 | call `loadEnv` argument 1 | no | The env directory (or `false`) must be passed. |
+| VITE-003 | call `resolveConfig`/`resolveEnvPrefix` argument 0 | yes | A configuration argument is expected. |
+| VITE-004 | call `loadEnv` argument 1 | yes | The env directory (or `false`) must be passed. |
 | VITE-005 | manifest `engines.node` | no | The consumer Node range must overlap `^20.19.0 || >=22.12.0`. |
 | VITE-006 | call `resolveEnvPrefix` field `envPrefix` | yes | An empty `envPrefix`, alone or inside an array, throws "could lead unexpected exposure of sensitive information". Paired with the upstream test. |
-| VITE-007 | call `loadEnv` argument 0 | no | `'local'` is rejected as a mode name; no upstream test asserts it. |
+| VITE-007 | call `loadEnv` argument 0 | yes | `'local'` is rejected as a mode name. |
 
-VITE-001, VITE-002 and VITE-006 are blocking. VITE-001 and VITE-002
-were already blocking in the original pack and are paired with the upstream
-`config.spec.ts` merge test; VITE-006 is a
-runtime throw with a paired upstream rejection test (`config.spec.ts` "throw
-error if envPrefix contains ''"). VITE-003, VITE-004, VITE-005 (a manifest engine
-check) and VITE-007 are advisory.
+All rules except VITE-005 block. VITE-001 and VITE-002 are paired with the
+upstream `config.spec.ts` merge test, and VITE-006 with the upstream rejection
+test `config.spec.ts` "throw error if envPrefix contains ''". VITE-003, VITE-004
+and VITE-007 were run with the published release and throw every time. VITE-005
+only compares declared version ranges, so it is advisory.
 
 ## Best practices (40 across 8 topics)
 

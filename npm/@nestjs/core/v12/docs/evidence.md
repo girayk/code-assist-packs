@@ -12,9 +12,10 @@ best-practice guidance (45 entries, 8 topics) and the three documents in this di
 Status legend:
 
 - **Test** — a paired upstream test (the `test` URL below) exercises the failure.
-- **Document (advisory)** — the rule is advisory: the selector only blocks on an explicit,
-  non-nullish misuse and never on a shape the engine cannot resolve; the evidence is the
-  documented runtime contract.
+- **Reproduced** — no upstream test asserts the failure. It was run with the published release
+  and fails every time.
+- **Document (advisory)** — the rule warns: the code runs, or fails only in some cases. The
+  evidence is the documented runtime contract.
 - **Manifest** — the rule is decided from package metadata rather than source syntax.
 
 ## Per-rule evidence (53 rules)
@@ -36,9 +37,9 @@ Status legend:
 | `NEST-MOD-009` | Module graph | Test | Exported tokens must identify local providers or imported modules. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/module.ts#L492-L508 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/injector/module.spec.ts#L581-L606 |
 | `NEST-CIRC-002` | Circular dependency | Test | Required factory inputs cannot depend on one another in a closed cycle. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235 | https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/circular-custom-providers.spec.ts#L56-L66 |
 | `NEST-CIRC-003` | Circular dependency | Test | Required factory inputs cannot depend on one another in a closed cycle. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/injector.ts#L226-L235 | https://github.com/nestjs/nest/blob/v12.7.2/integration/injector/e2e/circular-custom-providers.spec.ts#L68-L79 |
-| `NEST-LIFE-001` | Lifecycle / shutdown | Document (advisory) | Shutdown hook registration maps an explicit signal list and stringifies each supplied entry. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts | — |
-| `NEST-DISCOVERY-001` | Discovery | Document (advisory) | Discovery queries require an options object and a usable inclusion filter when filtering by module. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/discovery/discovery-service.ts#L85-L158 | — |
-| `NEST-LAZY-001` | Lazy loading | Document (advisory) | The lazy loader invokes its callback and scans the returned module definition. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/lazy-module-loader/lazy-module-loader.ts | — |
+| `NEST-LIFE-001` | Lifecycle / shutdown | Reproduced | Shutdown hook registration maps an explicit signal list and stringifies each supplied entry. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts | — |
+| `NEST-DISCOVERY-001` | Discovery | Reproduced | Discovery queries require an options object and a usable inclusion filter when filtering by module. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/discovery/discovery-service.ts#L85-L158 | — |
+| `NEST-LAZY-001` | Lazy loading | Reproduced | The lazy loader invokes its callback and scans the returned module definition. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/lazy-module-loader/lazy-module-loader.ts | — |
 | `NEST-DI-002` | DI resolution | Test | Static access cannot retrieve a request provider. A dependency module leaves the check open only when its inputs can reach the provider class. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L22-L35 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application-context.spec.ts#L762-L783 |
 | `NEST-DI-003` | DI resolution | Test | Static access cannot retrieve a transient provider. A dependency module leaves the check open only when its inputs can reach the provider class. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/abstract-instance-resolver.ts#L22-L35 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/nest-application-context.spec.ts#L785-L805 |
 | `NEST-CTRL-002` | Routing / controllers | Test | Registered HTTP controllers require path metadata. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/router/router-explorer.ts#L129-L139 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/router/router-explorer.spec.ts#L482-L497 |
@@ -64,15 +65,15 @@ Status legend:
 | `NEST-SERIALIZE-002` | Serialization | Document (advisory) | A truthy default schema must expose a callable ~standard.validate when the interceptor serializes a response with that schema. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/serializer/standard-schema-serializer.interceptor.ts | — |
 | `NEST-VALIDATE-002` | Validation | Document (advisory) | A truthy ValidationPipe exceptionFactory option must be callable when validation produces errors. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/validation.pipe.ts | — |
 | `NEST-SERIALIZE-001` | Serialization | Document (advisory) | An explicitly constructed ClassSerializerInterceptor needs a reflector to retrieve handler and controller options. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/serializer/class-serializer.interceptor.ts | — |
-| `NEST-CONTEXT-001` | Execution context | Document (advisory) | ExecutionContextHost.switchToHttp().getRequest() throws if the host was constructed with nullish arguments. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/execution-context-host.ts | — |
-| `NEST-REFLECTOR-001` | Reflection | Document (advisory) | Reflector.getAllAndOverride iterates its targets argument, which cannot be null or undefined. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts | — |
-| `NEST-REFLECTOR-002` | Reflection | Document (advisory) | Reflector.get reads KEY from its first argument, which cannot be null or undefined. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts | — |
-| `NEST-ASYNC-CONTEXT-001` | Async context | Document (advisory) | AsyncLocalStorage.run requires a callable callback as its second argument. | https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args | — |
-| `NEST-ASYNC-CONTEXT-002` | Async context | Document (advisory) | AsyncLocalStorage.exit requires a callable callback as its first argument. | https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstorageexitcallback-args | — |
+| `NEST-CONTEXT-001` | Execution context | Reproduced | ExecutionContextHost.switchToHttp().getRequest() throws if the host was constructed with nullish arguments. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/execution-context-host.ts | — |
+| `NEST-REFLECTOR-001` | Reflection | Reproduced | Reflector.getAllAndOverride iterates its targets argument, which cannot be null or undefined. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts | — |
+| `NEST-REFLECTOR-002` | Reflection | Reproduced | Reflector.get reads KEY from its first argument, which cannot be null or undefined. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts | — |
+| `NEST-ASYNC-CONTEXT-001` | Async context | Reproduced | AsyncLocalStorage.run requires a callable callback as its second argument. | https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args | — |
+| `NEST-ASYNC-CONTEXT-002` | Async context | Reproduced | AsyncLocalStorage.exit requires a callable callback as its first argument. | https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstorageexitcallback-args | — |
 | `NEST-GUARD-002` | Guards | Test | Each non-null global value must expose callable canActivate. Checked at the top level and in a function that the entry file always calls; an `instrument` option leaves it unknown. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L114-L123 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137 |
 | `NEST-PIPE-002` | Pipes | Test | Each non-null global value must expose callable transform. Checked as in `NEST-GUARD-002`. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L69-L78 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137 |
 | `NEST-INT-002` | Interceptors | Test | Each non-null global value must expose callable intercept. Checked as in `NEST-GUARD-002`. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/application-config.ts#L100-L109 | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/application-config.spec.ts#L106-L137 |
-| `NEST-LOG-001` | Logging | Document (advisory) | Logger.overrideLogger rejects instances of subclasses of Logger. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts | — |
+| `NEST-LOG-001` | Logging | Reproduced | Logger.overrideLogger rejects instances of subclasses of Logger. | https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts | — |
 | `NEST-NODE-001` | Manifest | Manifest (advisory) | The declared Node.js range has no overlap with this release of @nestjs/core. | https://github.com/nestjs/nest/blob/v12.7.2/packages/core/package.json | — |
 
 `metadataDecorators` in `pack.json` lists the [`@nestjs/common` decorators](https://github.com/nestjs/nest/tree/v12.7.2/packages/common/decorators) that only record metadata. `Bind`, `applyDecorators` and `mixin` are left out because they run other decorators or create a class.
@@ -92,7 +93,7 @@ code. Candidates marked "advisory" are still mentioned in the best practices.
 | Custom provider setting two bindings (`useClass` + `useFactory`) | needs cross-property reasoning over the object literal ("more than one of four keys") | spread and conditional binding patterns would be flagged although they are common and valid | sdk-contracts §1 (`InvalidProviderException`) and §3 (binding priority) |
 | Dynamic module result without a `module` property | the returned value is usually a variable or function call, not an object literal | an object-literal check would false-positive on every factory indirection | NEST-BP-010 |
 | `forRoutes()` / `exclude()` argument validation (`InvalidMiddlewareConfigurationException`) | distinguishing a `{ path, method }` object from a controller class requires evaluating the class decorators | the same call shape is valid for both forms | `NEST-MW-001` covers the `apply()` entry check; routes-mapper behaviour is in sdk-contracts §1 |
-| `enableShutdownHooks()` signal list entries | already expressed by `NEST-LIFE-001` | a stricter arity/shape rule would duplicate the existing check | `NEST-LIFE-001` (advisory) plus NEST-BP-036 |
+| `enableShutdownHooks()` signal list entries | already expressed by `NEST-LIFE-001` | a stricter arity/shape rule would duplicate the existing check | `NEST-LIFE-001` plus NEST-BP-036 |
 | Deprecated APIs that still work in v12 (`MetadataScanner.scanFromPrototype`, `InstanceWrapper.attachRootInquirer`, `ParseArrayOptions`, `MaxFileSizeValidatorOptions.message`) | no deprecation-severity selector kind; these symbols are present and functional at the pinned SHA | a prohibit rule would block working code | sdk-contracts §8 |
 | Stricter Node floor (`>= 20.19` / `22.12` for `require(esm)`) | the manifest field `engines.node` is `">= 20"`; a rule asserting `>= 20.19` would contradict the upstream manifest | no offline fact in the pack supports a stricter range | `NEST-NODE-001` (manifest) plus NEST-BP-043 |
 
@@ -114,11 +115,6 @@ can prove, or the failure mode is a valid program relying on runtime state.
   the pack's implicit-key scope rules rather than by a dedicated prohibition.
 - **`HttpExceptionOptions.errorCode` formatting**: additive v12 option; any string is a valid
   program, so no blocking rule is possible.
-- **`AsyncLocalStorage` callback semantics**: `NEST-ASYNC-CONTEXT-001` / `-002` stay advisory
-  because the argument-shape check is the most the engine can do (the cited contract is the
-  Node.js documentation, not Nest source).
-- **`Logger.overrideLogger` subclass rejection**: `NEST-LOG-001` stays advisory because the
-  check has to resolve the class hierarchy to know that the value extends `Logger`.
 - **Test-harness defaults** (`@nestjs/testing`): outside this pack's `@nestjs/core` scope;
   `@nestjs/testing` is neither a dependency nor a selector target here.
 

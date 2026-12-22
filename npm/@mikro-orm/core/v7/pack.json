@@ -75,10 +75,9 @@
           "expect": "present",
           "rule": {
             "id": "MIKRO-003",
-            "advisory": true,
             "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/entity/defineEntity.ts#L1561-L1574",
             "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/defineEntity.test.ts#L122-L144",
-            "requirement": "defineEntity() expects a properties map or a callback that returns one.",
+            "requirement": "defineEntity() reads the entries of properties and throws a TypeError when properties is missing.",
             "fix": "Supply a properties object or property builder callback in the entity definition."
           }
         }
@@ -98,10 +97,9 @@
         },
         "rule": {
           "id": "MIKRO-004",
-          "advisory": true,
           "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/RequestContext.ts#L21-L33",
           "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/RequestContext.test.ts#L23-L49",
-          "requirement": "RequestContext.create() expects a callback as its second argument.",
+          "requirement": "RequestContext.create() runs its second argument, so a value that is not a function throws a TypeError.",
           "fix": "Pass the work as a synchronous or asynchronous callback to RequestContext.create()."
         }
       }
@@ -135,10 +133,9 @@
         },
         "rule": {
           "id": "MIKRO-006",
-          "advisory": true,
           "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/metadata/EntitySchema.ts#L97-L116",
           "test": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/tests/EntitySchema.test.ts#L7-L34",
-          "requirement": "EntitySchema expects an entity metadata argument.",
+          "requirement": "new EntitySchema() reads its metadata argument and throws a TypeError without it.",
           "fix": "Pass an entity metadata object with the entity name or class."
         }
       }
@@ -174,10 +171,9 @@
           "expect": "present",
           "rule": {
             "id": "MIKRO-008",
-            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L559-L565",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L556-L560",
             "requirement": "The @mikro-orm/core MikroORM requires an explicit `driver` option; a config without it throws 'No driver specified, please fill in the `driver` option...'.",
-            "fix": "Pass driver (or import MikroORM/defineConfig from the driver package, e.g. @mikro-orm/postgresql) in the configuration.",
-            "advisory": true
+            "fix": "Pass driver (or import MikroORM/defineConfig from the driver package, e.g. @mikro-orm/postgresql) in the configuration."
           },
           "whenArg": {
             "argument": 0,
@@ -222,10 +218,9 @@
           "expect": "present",
           "rule": {
             "id": "MIKRO-010",
-            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L559-L565",
+            "source": "https://github.com/mikro-orm/mikro-orm/blob/7dcd1b2d820af61c60ef1932e942f5a921889c46/packages/core/src/utils/Configuration.ts#L556-L560",
             "requirement": "new MikroORM(options) from @mikro-orm/core validates the configuration immediately and throws 'No driver specified...' when the driver option is missing.",
-            "fix": "Pass driver in the constructor options, or construct MikroORM from the driver package that supplies its own driver.",
-            "advisory": true
+            "fix": "Pass driver in the constructor options, or construct MikroORM from the driver package that supplies its own driver."
           }
         },
         {

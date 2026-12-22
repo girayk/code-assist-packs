@@ -10,13 +10,13 @@ The [release evidence and synthetic examples](evidence.md) record the upstream l
 
 | Rule | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| COOKIE-PARSER-001 | `argumentContract` (present) | no | `JSONCookies()` enumerates the keys of its first argument, which throws for a missing object. |
-| COOKIE-PARSER-002 | `argumentContract` (present) | no | `signedCookies()` enumerates the keys of its first argument, which throws for a missing object. |
+| COOKIE-PARSER-001 | `argumentContract` (present) | yes | `JSONCookies()` enumerates the keys of its first argument, which throws for a missing object. |
+| COOKIE-PARSER-002 | `argumentContract` (present) | yes | `signedCookies()` enumerates the keys of its first argument, which throws for a missing object. |
 | COOKIE-PARSER-003 | manifest `engines.node` | no | Consumer Node range must overlap `>=0.8.0`. |
 | COOKIE-PARSER-004 | `argumentContract` (present) | no | `signedCookie(str, secret)` reports every signed cookie as invalid when the secret argument is missing. |
 | COOKIE-PARSER-005 | `argumentContract` (present) | no | `signedCookies(cookies, secret)` returns `false` for every signed cookie and deletes it from the input when the secret argument is missing. |
 
-No rule is blocking. `COOKIE-PARSER-003` only compares declared version ranges. `COOKIE-PARSER-001`, `COOKIE-PARSER-002`, `COOKIE-PARSER-004` and `COOKIE-PARSER-005` stay `advisory: true` because the upstream suite only ever calls those helpers with their full argument list.
+`COOKIE-PARSER-001` and `COOKIE-PARSER-002` block because the call throws every time without its first argument. `COOKIE-PARSER-003` only compares declared version ranges. `COOKIE-PARSER-004` and `COOKIE-PARSER-005` are advisory because the call runs and reports the signed cookies as invalid.
 
 ## Best practices
 

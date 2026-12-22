@@ -25,8 +25,8 @@ line against that checkout. The contracts the baseline rules assert are the same
 ## Status legend
 
 - **Paired** — a paired upstream test rejects the same argument condition as the rule.
-- **Hold** — the implementation forwards to a guard, but no upstream test pins the rejection; the rule
-  stays advisory.
+- **Blocking** — no upstream test pins the rejection; it was run with the published release and fails
+  every time.
 - **Document** — the API guard rejects the input; the source of the contract is the documented API
   reference and/or the guard code rather than a dedicated rejection test.
 - **Manifest** — decided from package metadata.
@@ -37,22 +37,20 @@ line against that checkout. The contracts the baseline rules assert are the same
 
 | Rule | Layer | Status | Evidence | Source | Test |
 | --- | --- | --- | --- | --- | --- |
-| `PGBOSS-001` | `new PgBoss(...)` argument 0 | Hold (advisory) | The constructor forwards to the configuration guard; an upstream integration test constructs and starts an instance from an options object. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/configTest.ts#L321-L326 |
+| `PGBOSS-001` | `new PgBoss(...)` argument 0 | Blocking | The constructor forwards to the configuration guard; an upstream integration test constructs and starts an instance from an options object. The assertion for a missing argument was run with the published release. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/configTest.ts#L321-L326|
 | `PGBOSS-002` | `boss.send(...)` argument 0 | **Paired** (blocking) | The positional and object overloads use the same slot; the upstream test asserts that calling `send` without arguments rejects. Guard: `boss requires all jobs to have a queue name`. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L12-L18 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/sendTest.ts#L7-L14 |
 | `PGBOSS-003` | `boss.work(...)` argument 0 | **Paired / Document** (blocking) | The API reference requires the name, and validation asserts the name before selecting the handler overload (`queue name is required`); the upstream test rejects a call without arguments. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/workTest.ts#L12-L18 |
 | `PGBOSS-004` | `boss.schedule(name, cron, …)` argument 1 | **Paired** (blocking) | The scheduler test asserts rejection for omitted, null, empty, blank and non-string expressions; the local check covers absence, empty strings and provable non-string values. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/scheduling.md#L151-L160 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/scheduleTest.ts#L879-L887 |
 | `PGBOSS-005` | `boss.insert(name, jobs)` argument 1 | **Document** (blocking) | The reference specifies an array and the implementation checks `Array.isArray(jobs)` with `jobs argument should be an array`; the upstream test asserts three jobs were inserted from an array. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L338-L344 | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/test/insertTest.ts#L38-L48 |
 | `PGBOSS-006` | `manifest` `engines.node` | **Manifest** (advisory) | The release manifest declares Node.js 22.12.0 or later; the check compares declared semver ranges. | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13 | — |
-| `PGBOSS-007` | `boss.send(name, data, …)` argument 1 | Advisory (paired test) — **new** | `checkSendArgs` asserts `typeof data !== 'function'` with the message `send() cannot accept a function as the payload. Did you intend to use work()?`. The rule uses the `notFunction` argument test with `allowMissing: true`, so the object overload `send({ name, data, options })` (no second argument) is never reported. | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L16-L23 |
+| `PGBOSS-007` | `boss.send(name, data, …)` argument 1 | Blocking (paired test) | `checkSendArgs` asserts `typeof data !== 'function'` with the message `send() cannot accept a function as the payload. Did you intend to use work()?`. The rule uses the `notFunction` argument test with `allowMissing: true`, so the object overload `send({ name, data, options })` (no second argument) is never reported. | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L16-L23 |
 | `PGBOSS-008` | `boss.send(name, data, options)` argument 2 | Advisory (paired test) — **new** | `checkSendArgs` asserts `typeof options === 'object'` with `options should be an object`; `null` and an omitted third argument are valid (normalized with `options = options || {}`), so the rule passes `allowMissing: true` and `allowNull: true`. A function literal in this position is a `Closure` value that the `plainObject` check treats as inactive, so the rule reports provable non-object literals (numbers, strings, booleans, arrays). | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L171-L179 | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/test/sendTest.ts#L25-L32 |
 
-### Why `PGBOSS-007` and `PGBOSS-008` stay advisory
+### Why `PGBOSS-008` stays advisory
 
-Both have a paired upstream rejection test (`test/sendTest.ts#L16-L23` and `#L25-L32`), but those tests
-assert `.rejects.toThrow()` without matching the message, and the guard messages live in
-`src/attorney.ts`. They are therefore recorded as advisory so no blocking finding rests on a test that
-does not pin the error text; promoting them later is a one-line change once a message-level assertion
-exists upstream.
+Both `send()` guards have an upstream rejection test (`test/sendTest.ts#L16-L23` and `#L25-L32`).
+`PGBOSS-007` blocks because a function payload rejects every time. `PGBOSS-008` stays advisory
+because its object check also reports `false`, `0`, an empty string and an array, and `send()` accepts them.
 
 ## Deliberate zero-false-positive omissions
 

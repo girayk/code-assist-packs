@@ -84,10 +84,9 @@
         },
         "rule": {
           "id": "TQ-ROUTER-003",
-          "advisory": true,
-          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/routing/code-based-routing.md#L452-L461",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/src/route.ts#L1748-L1750",
           "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/issue-5778-router-provider-context-preload.test.tsx#L45-L105",
-          "requirement": "A createRoute call should supply at most one truthy value among id and path.",
+          "requirement": "createRoute() throws \"Route cannot have both an 'id' and a 'path' option.\" when both are set.",
           "fix": "Keep path for a URL segment or keep id for a pathless layout."
         }
       }
@@ -133,10 +132,9 @@
           "expect": "present",
           "rule": {
             "id": "TQ-ROUTER-005",
-            "advisory": true,
-            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/RouterProvider.tsx#L61-L86",
+            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/RouterProvider.tsx#L27-L49",
             "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/route.test.tsx#L196-L205",
-            "requirement": "Router providers expect a router prop.",
+            "requirement": "RouterProvider and RouterContextProvider read router.options while rendering and throw a TypeError without a router.",
             "fix": "Pass the router instance to the provider."
           }
         }
@@ -465,12 +463,12 @@
           ],
           "expect": "function",
           "allowMissing": true,
+          "allowNull": true,
           "rule": {
             "id": "TQ-ROUTER-018",
-            "advisory": true,
-            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/RouterOptionsType.md#L24-L36",
+            "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/src/router.ts#L1461-L1463",
             "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/tests/public-preload-lane-contract.test.ts#L80-L84",
-            "requirement": "createRouter parseSearch and stringifySearch options must be functions.",
+            "requirement": "createRouter() calls parseSearch and stringifySearch while it reads the first location, so a value that is not a function throws a TypeError.",
             "fix": "Pass parseSearchWith(JSON.parse) and stringifySearchWith(JSON.stringify), or omit both options."
           }
         }
@@ -521,14 +519,13 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "nonNullish"
         },
         "rule": {
           "id": "TQ-ROUTER-020",
-          "advisory": true,
-          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/docs/router/api/router/useSearchHook.md#L8-L16",
+          "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/src/useParams.tsx#L97-L101",
           "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/link.test.tsx#L810-L810",
-          "requirement": "useSearch, useParams, useLoaderData and useLoaderDeps require an options object.",
+          "requirement": "useSearch(), useParams(), useLoaderData() and useLoaderDeps() read their options argument and throw a TypeError without it. The hooks of a route object take no required options.",
           "fix": "Call the hook with an options object, e.g. useSearch({ strict: false }); the route-scoped Route.useSearch() form needs no argument."
         }
       }
@@ -670,7 +667,7 @@
         "Pass parseSearch/stringifySearch as functions, e.g. parseSearchWith(JSON.parse)",
         "Review search.strict and trailingSlash before adding routes"
       ],
-      "example": "import { createRouter, parseSearchWith, stringifySearchWith } from '@tanstack/react-router'\nimport { routeTree } from './routeTree.gen'\n\nexport const router = createRouter({\n  routeTree,\n  defaultPreload: 'intent',\n  defaultPreloadDelay: 50,\n  defaultStaleTime: 30_000,\n  defaultStaleReloadMode: 'background',\n  parseSearch: parseSearchWith(JSON.parse),\n  stringifySearch: stringifySearchWith(JSON.stringify),\n  defaultNotFoundComponent: () => <p>Not found</p>,\n})",
+      "example": "import { createRouter, parseSearchWith, stringifySearchWith } from '@tanstack/react-router'\nimport { routeTree } from './routeTree.gen'\n\nexport const router = createRouter({\n  routeTree,\n  defaultPreload: 'intent',\n  defaultPreloadDelay: 50,\n  defaultStaleTime: 30_000,\n  defaultStaleReloadMode: 'background',\n  parseSearch: parseSearchWith(JSON.parse),\n  stringifySearch: stringifySearchWith(JSON.stringify, JSON.parse),\n  defaultNotFoundComponent: () => <p>Not found</p>,\n})",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/api/router/RouterOptionsType",
       "sources": [
@@ -857,7 +854,7 @@
         "Reset to page 1 when a filter changes",
         "Use { replace: true } for transient UI state such as pagination clicks"
       ],
-      "example": "<Link to=\"/posts\" search={(prev) => ({ ...prev, page: prev.page + 1 })}>\n  Next page\n</Link>\n\nconst navigate = useNavigate()\nexport const onFilter = (filter: string) =>\n  navigate({ to: '/posts', search: (prev) => ({ ...prev, filter, page: 1 }) })",
+      "example": "function PostsNav() {\n  const navigate = useNavigate({ from: '/posts' })\n  const onFilter = (filter: string) =>\n    navigate({ search: (prev) => ({ ...prev, filter, page: 1 }) })\n\n  return (\n    <>\n      <Link from=\"/posts\" to=\"/posts\" search={(prev) => ({ ...prev, page: prev.page + 1 })}>\n        Next page\n      </Link>\n      <input onChange={(e) => onFilter(e.target.value)} />\n    </>\n  )\n}",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/search-params",
       "sources": [
@@ -880,9 +877,9 @@
         "Use retainSearchParams(true) only when every param should be retained",
         "Use stripSearchParams(defaults) to drop default values from the URL",
         "Use stripSearchParams(true) only when the schema has no required params",
-        "Keep middleware arrays short and ordered (retain before strip when both are used)"
+        "Keep middleware arrays short and ordered (strip before retain when both handle the same key)"
       ],
-      "example": "import { createRootRoute, retainSearchParams, stripSearchParams } from '@tanstack/react-router'\n\nconst defaults = { page: 1 }\n\nexport const Route = createRootRoute({\n  validateSearch: (s: Record<string, unknown>) => ({ page: Number(s.page ?? defaults.page) }),\n  search: {\n    middlewares: [retainSearchParams(['page']), stripSearchParams(defaults)],\n  },\n})",
+      "example": "import { createRootRoute, retainSearchParams, stripSearchParams } from '@tanstack/react-router'\n\nconst defaults = { page: 1 }\n\nexport const Route = createRootRoute({\n  validateSearch: (s: Record<string, unknown>) => ({ page: Number(s.page ?? defaults.page) }),\n  search: {\n    middlewares: [stripSearchParams(defaults), retainSearchParams(['page'])],\n  },\n})",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/search-params",
       "sources": [
@@ -897,16 +894,16 @@
       "appliesTo": "Router options and custom search serialization",
       "severity": "should",
       "when": "Arrays, objects, dates or custom formats must appear in the query string",
-      "guidance": "By default TanStack Router JSON-parses each search value (defaultParseSearch/defaultStringifySearch). To change that, pass functions to createRouter: parseSearch and stringifySearch. The built-in helpers build those functions: parseSearchWith(parser) and stringifySearchWith(stringify, parser?). Both need the function argument - a missing or non-function value silently degrades to unparsed strings because each value conversion is wrapped in try/catch. Keep the pair symmetric so a URL round-trips.",
+      "guidance": "By default TanStack Router JSON-parses each search value (defaultParseSearch/defaultStringifySearch). To change that, pass functions to createRouter: parseSearch and stringifySearch. The built-in helpers build those functions: parseSearchWith(parser) and stringifySearchWith(stringify, parser?). Both need the function argument - a missing or non-function value silently degrades to unparsed strings because each value conversion is wrapped in try/catch. Keep the pair symmetric so a URL round-trips: without the second argument of stringifySearchWith a string such as \"123\" comes back as a number.",
       "avoid": "parseSearch: {} or parseSearch: 'JSON' on createRouter options",
-      "prefer": "parseSearch: parseSearchWith(JSON.parse), stringifySearch: stringifySearchWith(JSON.stringify)",
+      "prefer": "parseSearch: parseSearchWith(JSON.parse), stringifySearch: stringifySearchWith(JSON.stringify, JSON.parse)",
       "checklist": [
         "Pass functions, never objects or strings, to parseSearch/stringifySearch",
         "Build them with parseSearchWith and stringifySearchWith",
         "Keep parser and serializer symmetric so links round-trip",
         "Document the encoding for non-primitive values in the router module"
       ],
-      "example": "import {\n  createRouter,\n  parseSearchWith,\n  stringifySearchWith,\n} from '@tanstack/react-router'\n\nconst router = createRouter({\n  routeTree,\n  parseSearch: parseSearchWith(JSON.parse),\n  stringifySearch: stringifySearchWith(JSON.stringify),\n})",
+      "example": "import {\n  createRouter,\n  parseSearchWith,\n  stringifySearchWith,\n} from '@tanstack/react-router'\n\nconst router = createRouter({\n  routeTree,\n  parseSearch: parseSearchWith(JSON.parse),\n  stringifySearch: stringifySearchWith(JSON.stringify, JSON.parse),\n})",
       "exampleLang": "ts",
       "source": "https://tanstack.com/router/latest/docs/guide/custom-search-param-serialization",
       "sources": [
@@ -961,7 +958,7 @@
       "appliesTo": "Loader caching configuration",
       "severity": "should",
       "when": "Loader data re-fetches too often, or shows a spinner on every navigation",
-      "guidance": "Defaults: staleTime 0 (fresh data is immediately stale but revalidates in the background), preload data fresh for 30 seconds, and gcTime/preloadGcTime windows of 5 minutes. staleReloadMode defaults to 'background', so stale successful matches keep rendering while the loader revalidates. Raise route staleTime for data that tolerates staleness, use shouldReload for custom reload logic, and use gcTime when a cache entry must be dropped. Setting staleTime to Infinity or gcTime to 0 are documented opt-outs - choose them deliberately.",
+      "guidance": "Defaults: staleTime 0 (fresh data is immediately stale but revalidates in the background), preload data fresh for 30 seconds, and gcTime/preloadGcTime windows of 5 minutes. staleReloadMode defaults to 'background', so stale successful matches keep rendering while the loader revalidates. Raise route staleTime for data that tolerates staleness, use shouldReload for custom reload logic (its result replaces the staleTime check), and use gcTime when a cache entry must be dropped. Setting staleTime to Infinity or gcTime to 0 are documented opt-outs - choose them deliberately.",
       "avoid": "Setting gcTime: 0 on every route and calling router.invalidate() from a useEffect to fake freshness",
       "prefer": "Per-route staleTime and staleReloadMode: 'background' (or 'blocking' where a spinner is acceptable)",
       "checklist": [
@@ -971,7 +968,7 @@
         "Keep preloadStaleTime aligned with staleTime",
         "Reserve infinite staleTime and gcTime 0 for deliberate opt-outs"
       ],
-      "example": "export const Route = createFileRoute('/posts')({\n  loader: {\n    handler: () => fetchPosts(),\n    staleReloadMode: 'background',\n  },\n  staleTime: 30_000,\n  preloadStaleTime: 30_000,\n  gcTime: 5 * 60_000,\n  shouldReload: ({ cause }) => cause === 'enter',\n})",
+      "example": "export const Route = createFileRoute('/posts')({\n  loader: {\n    handler: () => fetchPosts(),\n    staleReloadMode: 'background',\n  },\n  staleTime: 30_000,\n  preloadStaleTime: 30_000,\n  gcTime: 5 * 60_000,\n})",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/data-loading"
     },
@@ -982,16 +979,16 @@
       "appliesTo": "Async loaders, especially ones shared with preloading",
       "severity": "should",
       "when": "A loader performs a cancellable fetch or expensive work",
-      "guidance": "A preload and the navigation that follows can share one in-flight loader invocation. The loader receives abortController whose signal is cancelled once the invocation is outdated and no consumer needs it, plus preload: true when the call is speculative. Pass the signal to fetch so abandoned work stops, and skip side effects (analytics, mutations, cache writes with user-visible effects) while preload is true.",
+      "guidance": "A preload and the navigation that follows can share one in-flight loader invocation. The loader receives abortController whose signal is cancelled once the invocation is outdated and no consumer needs it, plus preload: true when the call is speculative. Pass the signal to fetch so abandoned work stops. Keep side effects such as analytics and mutations out of the loader: a navigation that reuses preloaded data does not call it again, so code behind `if (!preload)` never runs for it. Use onEnter for work that belongs to a real navigation.",
       "avoid": "Starting side effects in a loader that also runs during preload, or ignoring the abort signal",
-      "prefer": "fetch(url, { signal: abortController.signal }) and `if (!preload) { track() }`",
+      "prefer": "fetch(url, { signal: abortController.signal }) and tracking in onEnter",
       "checklist": [
         "Forward abortController.signal to every fetch in the loader",
-        "Guard analytics and mutations behind !preload",
+        "Put analytics in onEnter, not behind !preload in the loader",
         "Do not store mutable module state from a preload call",
         "Let the loader stay idempotent so preload and navigation can share it"
       ],
-      "example": "export const Route = createFileRoute('/posts')({\n  loader: async ({ abortController, preload }) => {\n    const posts = await fetch('/api/posts', { signal: abortController.signal })\n      .then((r) => r.json())\n    if (!preload) {\n      // side effects only on a real navigation\n      trackPageView('/posts')\n    }\n    return posts\n  },\n})",
+      "example": "export const Route = createFileRoute('/posts')({\n  loader: ({ abortController }) =>\n    fetch('/api/posts', { signal: abortController.signal }).then((r) => r.json()),\n  // runs on a real navigation, also when it reuses preloaded data\n  onEnter: () => trackPageView('/posts'),\n})",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/data-loading"
     },
@@ -1004,14 +1001,14 @@
       "when": "The same server data is rendered by routes and non-route components",
       "guidance": "The router cache is intentionally a small stale-while-revalidate layer keyed on route dependencies, not a global store. When data must be shared across route boundaries, mutated, or refetched by other components, keep it in an external cache (for example TanStack Query) and have the loader read from or prime that cache; the router then mainly controls when the loader runs and how preloading behaves.",
       "avoid": "Rebuilding a global cache on top of router loader cache",
-      "prefer": "loaders that call the external cache's prefetch/ensureQueryData helper",
+      "prefer": "loaders that call the external cache's fetch helper (`queryClient.query` in TanStack Query; `ensureQueryData` is deprecated)",
       "checklist": [
         "Choose one owner for server state (external cache vs router cache)",
         "Have loaders call the external cache's prefetch helper",
         "Keep loaderDeps in sync with the cache key",
         "Leave router staleTime small when the external cache owns freshness"
       ],
-      "example": "export const Route = createFileRoute('/posts')({\n  loaderDeps: ({ search: { pageIndex } }) => ({ pageIndex }),\n  loader: ({ deps, context: { queryClient } }) =>\n    queryClient.ensureQueryData(postListQuery(deps.pageIndex)),\n})\n\nfunction Posts() {\n  const { pageIndex } = Route.useLoaderDeps()\n  const { data } = useQuery(postListQuery(pageIndex))\n  return <List items={data} />\n}",
+      "example": "export const Route = createFileRoute('/posts')({\n  loaderDeps: ({ search: { pageIndex } }) => ({ pageIndex }),\n  loader: ({ deps, context: { queryClient } }) =>\n    queryClient.query({ ...postListQuery(deps.pageIndex), staleTime: 'static' }),\n})\n\nfunction Posts() {\n  const { pageIndex } = Route.useLoaderDeps()\n  const { data } = useQuery(postListQuery(pageIndex))\n  return <List items={data} />\n}",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/external-data-loading",
       "sources": [
@@ -1046,7 +1043,7 @@
       "appliesTo": "Bundler-based file-based routing",
       "severity": "should",
       "when": "You want route chunks without maintaining .lazy.tsx files",
-      "guidance": "autoCodeSplitting performs the critical/non-critical split for you during bundling and is only available through a supported bundler plugin, not through the router CLI alone. Tune it with the plugin's defaultBehavior, splitBehavior and per-route codeSplitGroupings options; configuration order matters because later entries override earlier ones. Keep the default when you have no measured reason to change it.",
+      "guidance": "autoCodeSplitting performs the critical/non-critical split for you during bundling and is only available through a supported bundler plugin, not through the router CLI alone. Tune it with defaultBehavior and splitBehavior under the plugin's codeSplittingOptions, or with codeSplitGroupings in a route file. A route's codeSplitGroupings wins over splitBehavior, which wins over defaultBehavior. Keep the default when you have no measured reason to change it.",
       "avoid": "Hand-maintaining .lazy.tsx files for every route while autoCodeSplitting is also enabled",
       "prefer": "autoCodeSplitting: true and, when needed, a single codeSplitGroupings override",
       "checklist": [
@@ -1055,7 +1052,7 @@
         "Use codeSplitGroupings for the few routes that need different grouping",
         "Review the emitted chunks after changing split behaviour"
       ],
-      "example": "// vite.config.ts\nimport { tanstackRouter } from '@tanstack/router-plugin/vite'\n\nexport default defineConfig({\n  plugins: [\n    tanstackRouter({\n      target: 'react',\n      autoCodeSplitting: true,\n      codeSplitGroupings: {\n        // override grouping for one heavy route only\n        '/dashboard': [['component'], ['pendingComponent', 'errorComponent']],\n      },\n    }),\n    react(),\n  ],\n})",
+      "example": "// vite.config.ts\nimport { tanstackRouter } from '@tanstack/router-plugin/vite'\n\nexport default defineConfig({\n  plugins: [\n    tanstackRouter({\n      target: 'react',\n      autoCodeSplitting: true,\n      codeSplittingOptions: {\n        // override grouping for one heavy route only\n        splitBehavior: ({ routeId }) =>\n          routeId === '/dashboard'\n            ? [['component'], ['pendingComponent', 'errorComponent']]\n            : undefined,\n      },\n    }),\n    react(),\n  ],\n})",
       "exampleLang": "ts",
       "source": "https://tanstack.com/router/latest/docs/guide/automatic-code-splitting",
       "sources": [
@@ -1069,11 +1066,11 @@
       "appliesTo": "Components and hooks split away from their route file",
       "severity": "should",
       "when": "A code-split component needs useParams, useSearch, useLoaderData or useNavigate for a specific route",
-      "guidance": "When a component lives in its own chunk it should not import the route module (that would pull the critical route configuration into the lazy chunk). Call getRouteApi('/that/route') and use the returned API object's hooks - useParams, useSearch, useLoaderData, useLoaderDeps, useRouteContext, useMatch, useNavigate. The route id or full path must be a real route id, and the object is created per call site rather than globally.",
+      "guidance": "When a component lives in its own chunk it should not import the route module (that would pull the critical route configuration into the lazy chunk). Call getRouteApi('/that/route') and use the returned API object's hooks - useParams, useSearch, useLoaderData, useLoaderDeps, useRouteContext, useMatch, useNavigate. The argument must be the route id, which includes pathless layout segments (`/_layout/posts`, not `/posts`), and the object is created per call site rather than globally.",
       "avoid": "import { Route } from '../routes/posts' inside a shared or lazy component",
       "prefer": "const routeApi = getRouteApi('/posts') then routeApi.useSearch()",
       "checklist": [
-        "Pass the route's generated id or full path to getRouteApi",
+        "Pass the route's generated id to getRouteApi, not its URL path",
         "Use the returned hooks instead of importing the route module",
         "Keep the api object next to the component that uses it",
         "Do not pass an empty or invented route id"
@@ -1122,7 +1119,7 @@
       "prefer": "onMouseEnter → router.preloadRoute({ to, params, search })",
       "checklist": [
         "Call router.preloadRoute with the exact options the navigation will use",
-        "Handle the returned promise so failures are not unhandled",
+        "Check the status of the returned matches: a failing loader does not reject the promise",
         "Set preloadStaleTime / defaultPreloadStaleTime for your data",
         "Do not duplicate loader logic in the preload handler"
       ],
@@ -1208,17 +1205,17 @@
       "appliesTo": "Navigation menus and tabs",
       "severity": "should",
       "when": "Highlighting the current section in a nav",
-      "guidance": "Link marks itself with data-status=\"active\" and accepts activeProps/inactiveProps for extra props; style and class values are merged while any other prop overrides the original. Matching is prefix-based on the pathname by default, so a link to /blog is active on /blog/post/1 too. Use activeOptions={{ exact: true }} for home links, includeSearch: false to ignore search, includeHash: true to require the hash, and the children-as-function form to pass isActive down.",
+      "guidance": "Link marks itself with data-status=\"active\" and accepts activeProps/inactiveProps for extra props; style and class values are merged while any other prop overrides the original. Matching is prefix-based on the pathname by default, so a link to /blog is active on /blog/post/1 too. Use activeOptions={{ exact: true }} for section index links (a link to / matches only / anyway), includeSearch: false to ignore search, includeHash: true to require the hash, and the children-as-function form to pass isActive down.",
       "avoid": "Comparing useLocation().pathname with startsWith to compute an active class",
       "prefer": "<Link to=\"/\" activeOptions={{ exact: true }} activeProps={{ className: 'font-bold' }}>",
       "checklist": [
-        "Use activeProps/activeProps className or style instead of manual comparisons",
+        "Use activeProps/inactiveProps className or style instead of manual comparisons",
         "Add activeOptions={{ exact: true }} for root or index links",
         "Set includeSearch: false when search must not affect activeness",
         "Use the ({ isActive }) children form when a child component needs the flag",
         "Style with the data-status attribute when using plain CSS"
       ],
-      "example": "<Link to=\"/\" activeOptions={{ exact: true }} activeProps={{ style: { fontWeight: 'bold' } }}>\n  Home\n</Link>\n\n<Link\n  to=\"/posts\"\n  activeOptions={{ includeSearch: false }}\n  activeProps={{ className: 'text-blue-600', 'aria-current': 'page' } as any}\n>\n  Posts\n</Link>",
+      "example": "<Link to=\"/\" activeOptions={{ exact: true }} activeProps={{ style: { fontWeight: 'bold' } }}>\n  Home\n</Link>\n\n<Link\n  to=\"/posts\"\n  activeOptions={{ includeSearch: false }}\n  activeProps={{ className: 'text-blue-600' }}\n>\n  Posts\n</Link>",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/guide/navigation",
       "sources": [
@@ -1232,13 +1229,13 @@
       "appliesTo": "Forms and editors with unsaved changes",
       "severity": "should",
       "when": "Leaving a page would lose unsaved input",
-      "guidance": "useBlocker({ shouldBlockFn }) runs before route and history navigation; return true (or a promise of true) to block. The callback receives typed current and next locations so you can scope the guard (for example only block when leaving the edit route). Add enableBeforeUnload to also guard browser-unload, use disabled to turn the guard off without unmounting, and withResolver when you want to render a confirmation dialog from the hook's return value instead of window.confirm.",
+      "guidance": "useBlocker({ shouldBlockFn }) runs before route and history navigation; return true (or a promise of true) to block. The callback receives typed current and next locations so you can scope the guard (for example only block when leaving the edit route). enableBeforeUnload is true by default and also guards browser unload; pass a function or false to limit it. Use disabled to turn the guard off without unmounting, and withResolver when you want to render a confirmation dialog from the hook's return value instead of window.confirm.",
       "avoid": "Registering a global beforeunload listener that never blocks in-app navigation",
       "prefer": "useBlocker({ shouldBlockFn, enableBeforeUnload: true, disabled: !formIsDirty })",
       "checklist": [
         "Keep shouldBlockFn cheap and synchronous when possible",
         "Scope blocking to the route that owns the dirty state",
-        "Enable enableBeforeUnload when closing the tab must also be guarded",
+        "Limit enableBeforeUnload to the dirty state, because it is true by default",
         "Turn the blocker off with disabled when the form becomes clean",
         "Use withResolver for non-blocking confirmation UIs"
       ],
@@ -1303,16 +1300,16 @@
       "appliesTo": "Router options notFoundMode",
       "severity": "should",
       "when": "An unmatched URL should keep or discard the parent layout",
-      "guidance": "notFoundMode decides which not-found boundary is chosen when nothing matched. 'fuzzy' (the default) looks for the nearest route with a notFoundComponent so shared layouts keep rendering, while 'root' always uses the root route's boundary and replaces the whole page. Choose 'root' for apps whose 404 should be a full-page state, and 'fuzzy' when a sidebar or header must remain visible. In both cases set a real notFoundComponent rather than relying on the built-in placeholder.",
+      "guidance": "notFoundMode decides which not-found boundary is chosen when nothing matched. 'fuzzy' (the default) looks for the nearest route with a notFoundComponent so shared layouts keep rendering, while 'root' always uses the root route's notFoundComponent, which still renders inside the root component. Choose 'root' when a 404 should drop the nested layouts, and 'fuzzy' when their sidebar or header must remain visible. In both cases set a real notFoundComponent rather than relying on the built-in placeholder.",
       "avoid": "Mixing per-route notFoundComponent expectations without deciding notFoundMode first",
       "prefer": "One documented notFoundMode on createRouter that matches the desired 404 layout",
       "checklist": [
-        "Decide whether 404s keep the shell (fuzzy) or replace it (root)",
+        "Decide whether 404s keep the nested layouts (fuzzy) or only the root layout (root)",
         "Set notFoundMode on createRouter",
         "Give the chosen boundary level a real notFoundComponent",
         "Verify an unknown URL renders the intended layout"
       ],
-      "example": "export const router = createRouter({\n  routeTree,\n  // 'fuzzy' keeps the nearest layout that has a notFoundComponent\n  notFoundMode: 'fuzzy',\n  defaultNotFoundComponent: () => <FullPageNotFound />,\n})",
+      "example": "export const router = createRouter({\n  routeTree,\n  // 'fuzzy' keeps the nearest layout; the default component renders in its Outlet\n  notFoundMode: 'fuzzy',\n  defaultNotFoundComponent: () => <NotFound />,\n})",
       "exampleLang": "ts",
       "source": "https://tanstack.com/router/latest/docs/guide/not-found-errors"
     },
@@ -1346,17 +1343,17 @@
       "appliesTo": "Deeply nested routes and shared not-found UI",
       "severity": "info",
       "when": "A child route's missing record should render the parent's not-found UI, or a helper must throw immediately",
-      "guidance": "notFound(options) builds a NotFoundError object. By default it returns the object so you can `throw notFound()`; passing throw: true makes the call itself throw, which is handy in helpers with a non-void return type. Pass routeId (for example rootRouteId, exported by the router) to bypass the normal propagation and let that route - or its nearest valid ancestor boundary - handle the error. Forward partial loader data through data and read it as notFoundComponent's data prop.",
+      "guidance": "notFound(options) builds a NotFoundError object. By default it returns the object so you can `throw notFound()`; passing throw: true makes the call itself throw. Its declared return type stays NotFoundError, so use `throw notFound()` in helpers that return a value. Pass routeId (for example rootRouteId, exported by the router) to bypass the normal propagation and let that route - or its nearest valid ancestor boundary - handle the error. Forward partial loader data through data and read it as notFoundComponent's data prop.",
       "avoid": "Relying on a distant ancestor accidentally catching a 404 for a resource owned by a child route",
-      "prefer": "notFound({ routeId: rootRouteId }) for full-page 404s and notFound({ throw: true }) in helpers",
+      "prefer": "notFound({ routeId: rootRouteId }) for full-page 404s and `throw notFound()` in helpers that return a value",
       "checklist": [
         "Throw the object returned by notFound() in loaders and beforeLoad",
-        "Use notFound({ throw: true }) inside helpers that must not return",
+        "Use notFound({ throw: true }) only where the return type does not matter",
         "Pass routeId when a specific boundary should own the error",
         "Use rootRouteId to force the root boundary",
         "Forward partial data with notFound({ data }) and read it in notFoundComponent"
       ],
-      "example": "export const Route = createFileRoute('/posts/$postId')({\n  loader: async ({ params }) => {\n    const post = await getPost(params.postId)\n    if (!post) {\n      // bypass parent boundaries and render the root not-found page\n      throw notFound({ routeId: rootRouteId })\n    }\n    return { post }\n  },\n})\n\n// or make the call throw directly\nconst requirePost = (post: Post | null) => post ?? notFound({ throw: true })",
+      "example": "export const Route = createFileRoute('/posts/$postId')({\n  loader: async ({ params }) => {\n    const post = await getPost(params.postId)\n    if (!post) {\n      // bypass parent boundaries and render the root not-found page\n      throw notFound({ routeId: rootRouteId })\n    }\n    return { post }\n  },\n})\n\n// a helper that returns a value: throw, so that TypeScript narrows the type\nfunction requirePost(post: Post | null): Post {\n  if (!post) throw notFound()\n  return post\n}",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/router/latest/docs/api/router/notFoundFunction",
       "sources": [

@@ -74,10 +74,9 @@
         },
         "rule": {
           "id": "VITE-003",
-          "advisory": true,
           "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/config.ts#L1480-L1499",
           "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/config.spec.ts#L998-L1016",
-          "requirement": "Vite configuration resolution expects a configuration argument.",
+          "requirement": "resolveConfig() and resolveEnvPrefix() read their first argument and fail with a TypeError without it.",
           "fix": "Pass the configuration or an empty configuration object to use defaults."
         }
       }
@@ -96,10 +95,9 @@
         },
         "rule": {
           "id": "VITE-004",
-          "advisory": true,
           "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L13-L26",
           "test": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/__tests__/env.spec.ts#L7-L19",
-          "requirement": "Vite loadEnv() expects an env directory or false as its second argument.",
+          "requirement": "loadEnv() joins its second argument with the file names and throws a TypeError when it is missing. Pass a directory, or false to skip the files.",
           "fix": "Pass a directory to read env files or false to skip file discovery."
         }
       }
@@ -154,7 +152,6 @@
         },
         "rule": {
           "id": "VITE-007",
-          "advisory": true,
           "source": "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/env.ts#L29-L60",
           "requirement": "loadEnv() throws when the mode is 'local', because it conflicts with the .local postfix used for environment files.",
           "fix": "Use a mode other than 'local', for example loadEnv('development', process.cwd())."
@@ -234,7 +231,7 @@
       "title": "Use the JavaScript API for scripts instead of shelling out to the CLI",
       "appliesTo": "createServer, build, preview, resolveConfig, mergeConfig",
       "when": "A script needs to boot the dev server, run a build or inspect the resolved config",
-      "guidance": "Vite's JavaScript API exposes the same operations as the CLI: createServer() starts the dev server (call listen()), build() runs a production build, preview() serves the built output, and resolveConfig() returns the fully resolved configuration. All of them accept an inline config object as their only argument. Scripting through the API gets you resolved values and returned handles instead of parsed stdout.",
+      "guidance": "Vite's JavaScript API exposes the same operations as the CLI: createServer() starts the dev server (call listen()), build() runs a production build, preview() serves the built output, and resolveConfig() returns the fully resolved configuration. createServer(), build() and preview() take an optional inline config object; resolveConfig() also needs the command ('build' or 'serve'). Scripting through the API gets you resolved values and returned handles instead of parsed stdout.",
       "avoid": "spawn('vite build') from a Node script to get the built output",
       "prefer": "import { build } from 'vite'; await build()",
       "checklist": [
@@ -243,7 +240,7 @@
         "Call server.listen()/server.close() explicitly in tests"
       ],
       "exampleLang": "ts",
-      "example": "import { build, createServer, resolveConfig } from \"vite\"\n\nconst config = await resolveConfig({}, \"build\")\nawait build({ build: { sourcemap: true } })\n\nconst server = await createServer({ server: { port: 5199 } })\nawait server.listen()\n// ...\nawait server.close()",
+      "example": "// scripts/build.ts\nimport { build } from \"vite\"\n\nawait build({ build: { sourcemap: true } })\n\n// scripts/dev-server.ts, run as its own process: the first call sets NODE_ENV\nimport { createServer, resolveConfig } from \"vite\"\n\nconst config = await resolveConfig({}, \"serve\")\nconst server = await createServer({ server: { port: 5199 } })\nawait server.listen()\n// ...\nawait server.close()",
       "source": "https://vite.dev/guide/api-javascript.md",
       "sources": [
         "https://vite.dev/guide/build",
@@ -259,14 +256,14 @@
       "when": "A script calls build() and needs the individual errors",
       "guidance": "In Vite 8 build() throws a Rolldown BundleError instead of the raw error thrown by a plugin. The error is typed as Error & { errors?: RolldownError[] } and wraps the individual failures in an errors array, so a try/catch that only logs e.message loses the per-error codes. The migration guide's example iterates e.errors and reads error.code.",
       "avoid": "catch (e) { console.error(e.message) } — the per-plugin errors are inside e.errors",
-      "prefer": "catch (e) { for (const error of e.errors ?? []) console.error(error.code) }",
+      "prefer": "catch (e) { for (const error of e.errors ?? [e]) console.error(error.code ?? error.message) }",
       "checklist": [
         "Catch the error around await build()",
         "Iterate e.errors for individual Rolldown errors",
         "Log error.code so CI failures are greppable"
       ],
       "exampleLang": "ts",
-      "example": "try {\n  await build()\n} catch (e: any) {\n  if (e.errors) {\n    for (const error of e.errors) {\n      console.error(error.code, error.message)\n    }\n  }\n  process.exitCode = 1\n}",
+      "example": "try {\n  await build()\n} catch (e: any) {\n  if (e.errors) {\n    for (const error of e.errors) {\n      console.error(error.code, error.message)\n    }\n  } else {\n    console.error(e) // config errors have no errors array\n  }\n  process.exitCode = 1\n}",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/guide/api-javascript.md",
@@ -335,7 +332,7 @@
         "Keep the plugin array free of duplicates when merging configs"
       ],
       "exampleLang": "ts",
-      "example": "const plugin = {\n  name: \"build-only-marker\",\n  enforce: \"pre\",\n  apply: \"build\",\n  transform(code, id) {\n    return id.endsWith(\".special\") ? { code, map: null } : null\n  },\n}",
+      "example": "import type { Plugin } from \"vite\"\n\nconst plugin: Plugin = {\n  name: \"build-only-marker\",\n  enforce: \"pre\",\n  apply: \"build\",\n  transform(code, id) {\n    return id.endsWith(\".special\") ? { code, map: null } : null\n  },\n}",
       "source": "https://vite.dev/guide/api-plugin.md",
       "sources": [
         "https://vite.dev/guide/using-plugins",
@@ -381,7 +378,7 @@
         "Log the resolved config when debugging a plugin ordering problem"
       ],
       "exampleLang": "ts",
-      "example": "const plugin = {\n  name: \"log-config\",\n  configResolved(config) {\n    console.log(\"oxc options\", config.oxc)\n    console.log(\"build target\", config.build.target)\n  },\n}",
+      "example": "import type { Plugin } from \"vite\"\n\nconst plugin: Plugin = {\n  name: \"log-config\",\n  configResolved(config) {\n    console.log(\"oxc options\", config.oxc)\n    console.log(\"build target\", config.build.target)\n  },\n}",
       "source": "https://vite.dev/guide/api-plugin.md",
       "sources": [
         "https://vite.dev/guide/migration",
@@ -395,7 +392,7 @@
       "title": "Prefer the top-level input option over build.rolldownOptions.input",
       "appliesTo": "Multi-page and library builds",
       "when": "Declaring entry points",
-      "guidance": "The build options reference recommends setting the top-level `input` option instead of build.rolldownOptions.input, because the top-level option is used during development as well. build.rolldownOptions.input still overrides it for the build only, which makes dev and build diverge — the usual cause of 'works in dev, missing in the bundle'. Use rolldownOptions for options that genuinely only apply to the bundler.",
+      "guidance": "The build options reference recommends setting the top-level `input` option instead of build.rolldownOptions.input, because the top-level option is used during development as well. build.rolldownOptions.input still overrides it for the build only, so the two can diverge. The dev server serves any HTML page under the root, listed or not, so a page that is missing from the input works in dev and is absent from the bundle. Use rolldownOptions for options that genuinely only apply to the bundler.",
       "avoid": "A multi-page app declaring its entries only in build.rolldownOptions.input",
       "prefer": "input: { main: 'index.html', admin: 'admin/index.html' } at the top level",
       "checklist": [
@@ -511,16 +508,16 @@
       "title": "Remember the .env file precedence and that NODE_ENV and MODE are different things",
       "appliesTo": ".env files and modes",
       "when": "Adding a new environment file",
-      "guidance": "Vite loads .env, then .env.local, then .env.[mode], then .env.[mode].local, with more specific files winning. Mode is the value passed to vite --mode or the config's mode callback argument; it is not NODE_ENV, although vite build sets NODE_ENV=production when it was not set externally. A custom mode (--mode staging) loads .env.staging and leaves NODE_ENV alone unless you set it — a common source of dev-only code shipping to staging builds.",
-      "avoid": "--mode staging with code that branches on NODE_ENV === 'production'",
-      "prefer": "Branch on import.meta.env.MODE, or set NODE_ENV explicitly for the custom mode",
+      "guidance": "Vite loads .env, then .env.local, then .env.[mode], then .env.[mode].local, with more specific files winning. Mode is the value passed to vite --mode or the config's mode callback argument; it is not NODE_ENV, although vite build sets NODE_ENV=production when it was not set externally. A custom mode (--mode staging) loads .env.staging but does not change NODE_ENV: vite build --mode staging is still a production build, with import.meta.env.PROD true and dev-only code removed.",
+      "avoid": "Expecting --mode staging to change NODE_ENV or to turn import.meta.env.DEV on",
+      "prefer": "Branch on import.meta.env.MODE, and set NODE_ENV=development only when you want a development build",
       "checklist": [
         "Keep overrides in .env.[mode].local and out of git",
         "Branch on MODE for mode-specific behaviour",
-        "Set NODE_ENV explicitly when a custom mode needs production semantics"
+        "Set NODE_ENV=development explicitly when a custom mode needs a development build"
       ],
       "exampleLang": "bash",
-      "example": "# precedence, later wins\n# .env\n# .env.local\n# .env.staging\n# .env.staging.local\n\nvite build --mode staging\nNODE_ENV=production vite build --mode staging",
+      "example": "# precedence, later wins\n# .env\n# .env.local\n# .env.staging\n# .env.staging.local\n\nvite build --mode staging\nNODE_ENV=development vite build --mode staging  # development build",
       "source": "https://vite.dev/guide/env-and-mode",
       "sources": [
         "https://vite.dev/config/",
@@ -534,11 +531,11 @@
       "title": "Use the ?url, ?raw and ?inline query suffixes explicitly",
       "appliesTo": "Asset imports",
       "when": "Importing a file whose handling matters",
-      "guidance": "Vite's asset handling can be steered with explicit suffixes: ?url returns the resolved public URL, ?raw returns the file contents as a string, ?inline forces the asset to stay as a base64 data URL, and ?worker / ?sharedworker import a web worker. Without a suffix, small assets are inlined up to assetsInlineLimit and larger ones become hashed files, which is fine for images but surprising for files you need the URL of. Being explicit documents the intent and keeps the behaviour stable.",
+      "guidance": "Vite's asset handling can be steered with explicit suffixes: ?url returns the resolved public URL, ?raw returns the file contents as a string, ?inline forces a data URL (base64, or URL-encoded text for most SVG files), ?no-inline forces a separate file, and ?worker / ?sharedworker import a web worker. Without a suffix or with ?url, assets smaller than assetsInlineLimit are inlined and larger ones become hashed files, which is fine for images but surprising for files you need as a separate file. Being explicit documents the intent and keeps the behaviour stable.",
       "avoid": "import data from './data.bin' and hoping for a URL or a string",
       "prefer": "import url from './logo.png?url'; import text from './template.html?raw'",
       "checklist": [
-        "Use ?url when you need the emitted URL",
+        "Use ?no-inline when you need the URL of an emitted file",
         "Use ?raw for text that should be bundled as a string",
         "Use ?worker / ?sharedworker for worker imports"
       ],
@@ -557,7 +554,7 @@
       "title": "Put unprocessed files in public/ and reference them by absolute path",
       "appliesTo": "public directory",
       "when": "A file must keep its exact name and path",
-      "guidance": "Files in public/ are served at the root path and copied to the build output untouched — no hashing, no processing. That makes them right for robots.txt, favicon.ico and third-party verification files, and wrong for anything you want cache-busted. Reference them with an absolute path such as /favicon.ico, or with import.meta.env.BASE_URL when the base is not '/'; importing them keeps them in the asset pipeline and gives them a hashed name instead.",
+      "guidance": "Files in public/ are served at the root path and copied to the build output untouched — no hashing, no processing. That makes them right for robots.txt, favicon.ico and third-party verification files, and wrong for anything you want cache-busted. Reference them with an absolute path such as /favicon.ico, or with import.meta.env.BASE_URL when the base is not '/'; a file imported from src/ goes through the asset pipeline instead: it gets a hashed name, or becomes a data URL when it is smaller than build.assetsInlineLimit.",
       "avoid": "importing robots.txt from src/ just to get its URL",
       "prefer": "public/robots.txt referenced as /robots.txt (or `${import.meta.env.BASE_URL}robots.txt`)",
       "checklist": [
@@ -566,7 +563,7 @@
         "Move cache-busted assets into src/ and import them"
       ],
       "exampleLang": "ts",
-      "example": "// public/robots.txt -> served at /robots.txt, copied as-is\nconst robots = `${import.meta.env.BASE_URL}robots.txt`\n\n// hashed asset: import it instead\nimport logoUrl from \"./assets/logo.png?url\"",
+      "example": "// public/robots.txt -> served at /robots.txt, copied as-is\nconst robots = `${import.meta.env.BASE_URL}robots.txt`\n\n// processed asset: import it instead (hashed, or inlined when small)\nimport logoUrl from \"./assets/logo.png?url\"",
       "source": "https://vite.dev/guide/assets",
       "sources": [
         "https://vite.dev/guide/static-deploy",
@@ -578,9 +575,9 @@
       "topic": "assets-and-imports",
       "severity": "should",
       "title": "Use import.meta.glob for directory-driven imports",
-      "appliesTo": "import.meta.glob / import.meta.globEager",
+      "appliesTo": "import.meta.glob",
       "when": "A directory of modules must be registered without a list of import statements",
-      "guidance": "import.meta.glob('./dir/*.js') returns an object of lazy import functions keyed by path; add `{ eager: true }` to import everything up front, `{ import: 'default' }` to project a named export, and `{ query: '?raw' }` to combine it with asset suffixes. This is a build-time transform, so the patterns must be string literals — a computed pattern cannot be expanded.",
+      "guidance": "import.meta.glob('./dir/*.js') returns an object of lazy import functions keyed by path; add `{ eager: true }` to import everything up front, `{ import: 'default' }` to pick one export, and `{ query: '?raw' }` to combine it with asset suffixes. This is a build-time transform, so the patterns must be string literals — a computed pattern cannot be expanded.",
       "avoid": "A hand-maintained array of relative imports that drifts from the directory",
       "prefer": "const modules = import.meta.glob('./pages/*.tsx', { eager: true })",
       "checklist": [
@@ -625,16 +622,16 @@
       "title": "Register non-standard extensions with assetsInclude and tune assetsInlineLimit",
       "appliesTo": "assetsInclude, build.assetsInlineLimit",
       "when": "The project imports a file type Vite does not recognise, or icons are being inlined",
-      "guidance": "assetsInclude adds extensions to Vite's asset list so they are treated as assets rather than JS. build.assetsInlineLimit controls the inline threshold in bytes: under it, a file becomes a base64 data URL, above it an emitted hashed file. Inlining saves a request but bloats the JS/CSS bundle and cannot be cached separately, so raise the limit only for tiny assets and pass 0 to force every asset to a file.",
-      "avoid": "A missing import of a .glb/.wasm/.special file being parsed as JavaScript",
+      "guidance": "assetsInclude adds extensions to Vite's asset list so they are treated as assets rather than JS. build.assetsInlineLimit controls the inline threshold in bytes: under it, a file becomes a data URL, above it an emitted hashed file. Inlining saves a request but bloats the JS/CSS bundle and cannot be cached separately, so raise the limit only for tiny assets and pass 0 to force every asset to a file.",
+      "avoid": "Importing a .glb or another unknown file type without assetsInclude: Vite treats it as JavaScript and the build fails",
       "prefer": "assetsInclude: ['**/*.glb'] and an explicit build.assetsInlineLimit",
       "checklist": [
         "Add unrecognised extensions to assetsInclude",
         "Set assetsInlineLimit deliberately (0 forces files)",
-        "Use ?inline / ?url to override per import"
+        "Use ?inline / ?no-inline to override per import"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  assetsInclude: [\"**/*.glb\", \"**/*.wasm\"],\n  build: {\n    assetsInlineLimit: 4096,   // <= 4 KiB becomes a data URL\n    // assetsInlineLimit: 0,   // never inline\n  },\n})",
+      "example": "export default defineConfig({\n  assetsInclude: [\"**/*.glb\"],\n  build: {\n    assetsInlineLimit: 4096,   // smaller than 4 KiB becomes a data URL\n    // assetsInlineLimit: 0,   // never inline\n  },\n})",
       "source": "https://vite.dev/config/shared-options",
       "sources": [
         "https://vite.dev/config/build-options",
@@ -648,7 +645,7 @@
       "title": "Control SSR externalization with ssr.noExternal / ssr.external instead of bundling everything",
       "appliesTo": "ssr options",
       "when": "A server build pulls a dependency that must be bundled or must stay external",
-      "guidance": "During an SSR build Vite externalizes dependencies by default; ssr.noExternal forces a package through the bundler (needed when it ships untranspiled ESM/JSX or uses import.meta.env), and ssr.external re-externalizes something pulled in transitively. server.deps.inline (dev) and resolve conditions interact with this, so when a server-only error mentions import.meta.env or a non-JS syntax, the first thing to check is whether that dependency is being externalized.",
+      "guidance": "During an SSR build Vite externalizes dependencies by default; ssr.noExternal forces a package through the bundler (needed when it uses import.meta.env or ships code that Node.js cannot run), and ssr.external keeps a package external even when ssr.noExternal matches it. Resolve conditions interact with this, so when a server-only error mentions import.meta.env or a non-JS syntax, the first thing to check is whether that dependency is being externalized.",
       "avoid": "Adding every dependency to ssr.noExternal to silence an ESM error",
       "prefer": "ssr: { noExternal: ['@acme/ui'] } for the specific package that needs bundling",
       "checklist": [
@@ -671,21 +668,22 @@
       "title": "Use the Environment API for per-environment configuration instead of global ifs",
       "appliesTo": "environments option (Vite 6+, current in 8)",
       "when": "Client and server builds need different plugins, resolve conditions or define values",
-      "guidance": "Vite 6 introduced environments and the Environment API, refined through 7 and 8: shared plugins now run once per environment and receive a `this.environment` context, and options such as resolve or define can be scoped per environment. The changes pages (per-environment-apis, shared-plugins-during-build, this-environment-in-hooks) document the plugin migration. If a plugin branches on config.command to guess client vs SSR, it should read this.environment.name instead.",
+      "guidance": "Vite 6 introduced environments and the Environment API, refined through 7 and 8: shared plugins now run once per environment and receive a `this.environment` context, and options such as resolve or define can be scoped per environment. The changes pages (per-environment-apis, shared-plugins-during-build, this-environment-in-hooks) document the plugin migration. If a plugin branches on config.command to guess client vs SSR, it should read this.environment.config.consumer ('client' or 'server') instead, because environment names are free to choose.",
       "avoid": "A shared plugin that guesses client vs server from config.command",
-      "prefer": "function transform(code, id) { if (this.environment.name === 'ssr') ... }",
+      "prefer": "function transform(code, id) { if (this.environment.config.consumer === 'server') ... }",
       "checklist": [
         "Read this.environment in shared plugins",
         "Scope per-environment options under the environments key",
         "Review the per-environment API change pages when upgrading"
       ],
       "exampleLang": "ts",
-      "example": "const plugin = {\n  name: \"env-aware\",\n  transform(code, id) {\n    if (this.environment.name === \"ssr\") return null\n    return { code, map: null }\n  },\n}",
+      "example": "import type { Plugin } from \"vite\"\n\nconst plugin: Plugin = {\n  name: \"env-aware\",\n  transform(code, id) {\n    if (this.environment.config.consumer === \"server\") return null\n    return { code, map: null }\n  },\n}",
       "source": "https://vite.dev/guide/api-environment",
       "sources": [
         "https://vite.dev/guide/api-environment-plugins",
         "https://vite.dev/guide/api-environment-instances",
-        "https://vite.dev/changes/per-environment-apis"
+        "https://vite.dev/changes/per-environment-apis",
+        "https://vite.dev/changes/this-environment-in-hooks"
       ]
     },
     {
@@ -695,7 +693,7 @@
       "title": "Guard server-only code with import.meta.env.SSR, not a runtime window check",
       "appliesTo": "Universal code paths",
       "when": "The same module runs in the browser and on the server",
-      "guidance": "import.meta.env.SSR is statically true in the SSR build and false in the client build, so the dead branch is removed at transform time. A runtime `typeof window === 'undefined'` check leaves the server-only code in the client bundle — it will not run, but its imports and secrets are still shipped. The worker options and ssr options use the same philosophy: decide at build time.",
+      "guidance": "import.meta.env.SSR is statically true in the SSR build and false in the client build, so the dead branch is removed at build time. A runtime `typeof window === 'undefined'` check leaves the server-only code in the client bundle — it will not run, but its imports and secrets are still shipped.",
       "avoid": "if (typeof window === 'undefined') { import('./server-only-heavy') }",
       "prefer": "if (import.meta.env.SSR) { /* server-only */ }",
       "checklist": [
@@ -727,7 +725,7 @@
         "Externalize Node-only dependencies on non-Node targets"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  ssr: {\n    target: \"webworker\",\n    resolve: {\n      conditions: [\"worker\", \"browser\"],\n      externalConditions: [\"worker\", \"browser\"],\n    },\n  },\n})",
+      "example": "import { defaultClientConditions, defineConfig } from \"vite\"\n\nexport default defineConfig({\n  ssr: {\n    target: \"webworker\",\n    resolve: {\n      // the list replaces the defaults, so keep them\n      conditions: [\"worker\", ...defaultClientConditions],\n      externalConditions: [\"worker\", \"browser\"],\n    },\n  },\n})",
       "source": "https://vite.dev/config/ssr-options",
       "sources": [
         "https://vite.dev/guide/ssr",
@@ -741,16 +739,16 @@
       "title": "Let the dependency optimizer pre-bundle CJS and deep imports, and only exclude when necessary",
       "appliesTo": "optimizeDeps",
       "when": "Dev server reloads the page constantly or a dependency misbehaves in dev",
-      "guidance": "The dev-time optimizer converts CommonJS and deep-import-heavy dependencies into single ESM files; Vite 8's optimizer is powered by Rolldown. optimizeDeps.exclude keeps a dependency out (typical for a linked local package that is already ESM), optimizeDeps.include forces a deep import to be pre-bundled (needed for CJS deep paths not reachable from the entry), and optimizeDeps.esbuildOptions became optimizeDeps.rolldownOptions in Vite 8. A new dependency discovered while the dev server runs triggers a re-optimize and a reload — that is expected, not an error.",
-      "avoid": "optimizeDeps.exclude for a CommonJS dependency (the dev server will fail to resolve its named exports)",
-      "prefer": "optimizeDeps: { include: ['cjs-pkg/deep/path'], exclude: ['linked-esm-pkg'] }",
+      "guidance": "The dev-time optimizer converts CommonJS and deep-import-heavy dependencies into single ESM files; Vite 8's optimizer is powered by Rolldown. optimizeDeps.exclude keeps a dependency out (for a small dependency that is already ESM; linked local packages are not pre-bundled anyway), optimizeDeps.include forces a deep import to be pre-bundled (needed for CJS deep paths not reachable from the entry), and optimizeDeps.esbuildOptions became optimizeDeps.rolldownOptions in Vite 8. A new dependency discovered while the dev server runs triggers a re-optimize and a reload — that is expected, not an error.",
+      "avoid": "optimizeDeps.exclude for a CommonJS dependency (the browser gets the raw CommonJS file, which has no ES exports)",
+      "prefer": "optimizeDeps: { include: ['cjs-pkg/deep/path'], exclude: ['small-esm-pkg'] }",
       "checklist": [
         "Pre-bundle CJS dependencies instead of excluding them",
         "Add deep CJS paths to optimizeDeps.include",
         "Migrate optimizeDeps.esbuildOptions to optimizeDeps.rolldownOptions"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  optimizeDeps: {\n    include: [\"cjs-package/deep/path\"],\n    exclude: [\"@acme/linked-esm-package\"],\n  },\n})",
+      "example": "export default defineConfig({\n  optimizeDeps: {\n    include: [\"cjs-package/deep/path\"],\n    exclude: [\"@acme/small-esm-package\"],\n  },\n})",
       "source": "https://vite.dev/config/dep-optimization-options",
       "sources": [
         "https://vite.dev/guide/dep-pre-bundling",
@@ -811,7 +809,7 @@
       "title": "Know the new minifier defaults: Oxc for JS, Lightning CSS for CSS",
       "appliesTo": "build.minify / build.cssMinify",
       "when": "A build artifact behaves differently after upgrading to Vite 8",
-      "guidance": "JavaScript minification now uses Oxc and CSS minification uses Lightning CSS. Both can be switched back to esbuild with build.minify: 'esbuild' / build.cssMinify: 'esbuild', but esbuild is no longer a direct dependency — you must install it as a devDependency, and those options will be removed. Oxc's minifier makes slightly different assumptions than esbuild, and Lightning CSS does better syntax lowering at the cost of a slightly larger CSS bundle; both are expected, not regressions.",
+      "guidance": "JavaScript minification now uses Oxc and CSS minification uses Lightning CSS. Both can be switched back to esbuild with build.minify: 'esbuild' / build.cssMinify: 'esbuild', but esbuild is no longer a direct dependency — you must install it as a devDependency, and build.minify: 'esbuild' is deprecated and will be removed. Oxc's minifier makes slightly different assumptions than esbuild, and Lightning CSS does better syntax lowering at the cost of a slightly larger CSS bundle; both are expected, not regressions.",
       "avoid": "build.minify: 'esbuild' left in place without installing esbuild",
       "prefer": "Keep the defaults (Oxc + Lightning CSS), and bisect with build.minify: false when a minification bug is suspected",
       "checklist": [
@@ -820,7 +818,7 @@
         "Expect small CSS size changes from Lightning CSS"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  build: {\n    minify: \"oxc\",          // default in Vite 8 (was esbuild)\n    cssMinify: \"lightningcss\", // default in Vite 8 (was esbuild)\n    // minify: \"esbuild\",     // deprecated; requires esbuild devDependency\n  },\n})",
+      "example": "export default defineConfig({\n  build: {\n    minify: \"oxc\",          // default for client builds (was esbuild)\n    cssMinify: \"lightningcss\", // default in Vite 8 (was esbuild)\n    // minify: \"esbuild\",     // deprecated; requires esbuild devDependency\n  },\n})",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/config/build-options"
@@ -902,16 +900,16 @@
       "title": "Restrict the dev server's file-system access with server.fs.allow / server.fs.deny",
       "appliesTo": "server.fs",
       "when": "The dev server serves files outside the project root, or must not serve them",
-      "guidance": "server.fs.strict limits serving to the workspace root, server.fs.allow adds directories that may be served (needed for a linked package in a monorepo), and server.fs.deny is a glob list of files that must never be served, defaulting to sensitive files such as .env and certificates. If the dev server refuses a file from a linked package with a message about the file system boundary, add its directory to server.fs.allow rather than turning strict off.",
+      "guidance": "server.fs.strict limits serving to server.fs.allow, which defaults to the workspace root. Setting server.fs.allow replaces that default, so keep the root in the list. server.fs.deny is a glob list of files that must never be served, defaulting to sensitive files such as .env, .npmrc, .git and certificates; setting it replaces the whole default list. If the dev server refuses a file from a linked package with a message about the file system boundary, add its directory to server.fs.allow rather than turning strict off.",
       "avoid": "server: { fs: { strict: false } } to make a monorepo link work",
-      "prefer": "server: { fs: { allow: ['../shared'] } } and keep strict + deny defaults",
+      "prefer": "server: { fs: { allow: [searchForWorkspaceRoot(process.cwd()), '../shared'] } } and keep strict + deny defaults",
       "checklist": [
-        "Add linked monorepo directories to server.fs.allow",
-        "Keep server.fs.deny covering .env and certificate files",
+        "Add linked directories to server.fs.allow next to the workspace root",
+        "Keep the default server.fs.deny, or repeat its patterns when you extend it",
         "Never disable strict mode as a shortcut"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  server: {\n    fs: {\n      strict: true,\n      allow: [\"..\", \"../shared\"],\n      deny: [\".env\", \".env.*\", \"*.{crt,pem}\"],\n    },\n  },\n})",
+      "example": "import { defineConfig, searchForWorkspaceRoot } from \"vite\"\n\nexport default defineConfig({\n  server: {\n    fs: {\n      strict: true,\n      // replaces the default, so keep the workspace root\n      allow: [searchForWorkspaceRoot(process.cwd()), \"../shared\"],\n    },\n  },\n})",
       "source": "https://vite.dev/config/server-options",
       "sources": [
         "https://vite.dev/guide/troubleshooting",
@@ -971,7 +969,7 @@
       "title": "Use preview to validate the built output, with its own host and proxy settings",
       "appliesTo": "preview options",
       "when": "Checking a production build locally or in CI before deploying",
-      "guidance": "vite preview serves the contents of build.outDir with production-like behaviour, which is the fastest way to catch base-path and asset-URL mistakes: it honours `base`, so a wrong base shows up immediately. It is not a production server — it has its own preview.host, preview.port, preview.allowedHosts and preview.proxy options and is meant for local verification only.",
+      "guidance": "vite preview serves the contents of build.outDir with production-like behaviour, which is a quick way to catch asset URLs that ignore `base`: it serves the app under the configured base, so a hard-coded /robots.txt returns 404. It cannot show that the base differs from the deployment path. It is not a production server — it has its own preview.host, preview.port, preview.allowedHosts and preview.proxy options and is meant for local verification only.",
       "avoid": "Deploying with vite preview as the production server",
       "prefer": "vite build && vite preview, with preview.allowedHosts/proxy configured like the deployment",
       "checklist": [
@@ -980,7 +978,7 @@
         "Never ship vite preview as the production server"
       ],
       "exampleLang": "bash",
-      "example": "vite build\nvite preview --port 4173\n\n# preview honours `base`, so a wrong base path shows up here first",
+      "example": "vite build\nvite preview --port 4173\n\n# preview serves under `base`, so hard-coded absolute paths fail here first",
       "source": "https://vite.dev/config/preview-options",
       "sources": [
         "https://vite.dev/guide/build",
@@ -994,17 +992,17 @@
       "title": "Map every esbuild.* option onto its oxc.* equivalent before the alias is removed",
       "appliesTo": "Vite 7 -> 8 configuration migration",
       "when": "Upgrading a project that customises esbuild",
-      "guidance": "The migration guide publishes the exact conversion table: jsxInject -> oxc.jsxInject; include/exclude -> oxc.include/oxc.exclude; jsx 'preserve' -> oxc.jsx:'preserve'; jsx 'automatic' -> oxc.jsx:{ runtime:'automatic' } with jsxImportSource -> importSource; jsx 'transform' -> oxc.jsx:{ runtime:'classic' } with jsxFactory -> pragma and jsxFragment -> pragmaFrag; jsxDev -> development; jsxSideEffects -> pure; define -> oxc.define; banner/footer -> a custom plugin using the transform hook. esbuild.supported has no Oxc equivalent.",
+      "guidance": "The migration guide publishes the exact conversion table: jsxInject -> oxc.jsxInject; include/exclude -> oxc.include/oxc.exclude; jsx 'preserve' -> oxc.jsx:'preserve'; jsx 'automatic' -> oxc.jsx:{ runtime:'automatic' } with jsxImportSource -> importSource; jsx 'transform' -> oxc.jsx:{ runtime:'classic' } with jsxFactory -> pragma and jsxFragment -> pragmaFrag; jsxDev -> development; jsxSideEffects -> pure (inverted); define -> oxc.define, which 8.4.2 applies in dev only, so use the top-level define option; banner/footer -> a custom plugin using the transform hook. esbuild.supported has no Oxc equivalent.",
       "avoid": "Waiting for the deprecated esbuild option to be removed before migrating",
       "prefer": "Convert to oxc.* now and confirm via configResolved that config.oxc carries the values",
       "checklist": [
-        "Convert jsxInject / include / exclude / define to oxc.*",
+        "Convert jsxInject / include / exclude to oxc.* and define to the top-level define option",
         "Convert the jsx options using the documented mapping",
         "Replace esbuild.banner/footer with a transform-hook plugin",
-        "Drop esbuild.supported or find an Oxc equivalent"
+        "Drop esbuild.supported, Oxc has no equivalent"
       ],
       "exampleLang": "ts",
-      "example": "// esbuild.jsx:'automatic' + jsxImportSource -> oxc.jsx\noxc: {\n  jsx: { runtime: \"automatic\", importSource: \"react\" },\n  define: { __APP_VERSION__: JSON.stringify(process.env.APP_VERSION) },\n  include: [/\\.[jt]sx?$/],\n}",
+      "example": "// esbuild.jsx:'automatic' + jsxImportSource -> oxc.jsx\nexport default defineConfig({\n  oxc: {\n    jsx: { runtime: \"automatic\", importSource: \"react\" },\n  },\n  // esbuild.define -> top-level define\n  define: { __APP_VERSION__: JSON.stringify(process.env.APP_VERSION) },\n})",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/config/shared-options",
@@ -1071,8 +1069,8 @@
         "Fix Rolldown-specific issues while still on Vite 7 semantics",
         "Then switch to vite ^8.0.0 and re-run the suite"
       ],
-      "exampleLang": "json",
-      "example": "// stage 1\n{ \"devDependencies\": { \"vite\": \"npm:rolldown-vite@7.2.2\" } }\n\n// stage 2\n{ \"devDependencies\": { \"vite\": \"^8.0.0\" } }",
+      "exampleLang": "bash",
+      "example": "# stage 1\nnpm install -D vite@npm:rolldown-vite@7.3.1\n\n# stage 2\nnpm install -D \"vite@^8.0.0\"",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/guide/build",
@@ -1086,20 +1084,21 @@
       "title": "Remove options that Vite 8 deleted rather than silently relying on them",
       "appliesTo": "Removed options",
       "when": "The build prints unknown-option warnings or behaves differently",
-      "guidance": "Vite 8 removes several options outright: build.rollupOptions.watch.chokidar and the object form of build.rolldownOptions.output.manualChunks are gone, and the deprecated features listed in the 'Removed Deprecated Features' section of the migration guide no longer exist. Unknown keys are ignored by the config loader, so a removed option does not fail the build — it simply stops having any effect. Grep the config for the removed names as part of the upgrade.",
-      "avoid": "build: { rollupOptions: { watch: { chokidar: {...} } } } left in the config",
-      "prefer": "Delete the removed option and use the documented replacement",
+      "guidance": "Vite 8 removes several options outright: the object form of build.rolldownOptions.output.manualChunks is gone, build.rollupOptions.watch.chokidar is listed as removed, and the deprecated features listed in the 'Removed Deprecated Features' section of the migration guide no longer exist. The effect of a leftover differs. Object-form manualChunks fails the build with 'manualChunks is not a function'. watch.chokidar prints a warning, but 8.4.2 still applies it in watch builds and ignores the replacement watch.watcher. Keys that Vite does not know are ignored without a message. Grep the config for the removed names as part of the upgrade.",
+      "avoid": "build: { rollupOptions: { output: { manualChunks: { vendor: ['react'] } } } } left in the config",
+      "prefer": "Replace the removed option and check the result, for example output.codeSplitting instead of manualChunks",
       "checklist": [
         "Grep vite.config for chokidar and manualChunks",
         "Read the Removed Deprecated Features section of the migration guide",
         "Re-run the build and check for warnings"
       ],
       "exampleLang": "ts",
-      "example": "export default defineConfig({\n  build: {\n    rollupOptions: {\n      watch: {\n        // chokidar: {...}   // removed in Vite 8\n      },\n    },\n  },\n})",
+      "example": "export default defineConfig({\n  build: {\n    rolldownOptions: {\n      output: {\n        // manualChunks: { vendor: [\"react\"] }   // object form removed, the build fails\n        codeSplitting: { groups: [{ name: \"vendor\", test: /node_modules/ }] },\n      },\n    },\n  },\n})",
       "source": "https://vite.dev/guide/migration",
       "sources": [
         "https://vite.dev/config/build-options",
-        "https://vite.dev/config/"
+        "https://vite.dev/config/",
+        "https://github.com/vitejs/vite/blob/e6dcf986d63006cf31fdaa3dc31fdfa4237f11b6/packages/vite/src/node/build.ts#L882-L902"
       ]
     }
   ]

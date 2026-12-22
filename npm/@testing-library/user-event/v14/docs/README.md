@@ -32,43 +32,41 @@ inventory.
 
 ## Deterministic rules
 
-32 rules, all **advisory** (`TLUE-001` to `TLUE-026`, including the `TLUE-007`
-manifest rule, and the six added rules `TLUE-027` to `TLUE-032`). No rule
-blocks: the blocking bar allows a non-advisory rule only for an official
-removed-symbol `prohibit` or a runtime throw with a paired upstream rejection
-test, and a declared version range is neither. user-event 14 validates almost nothing by
-argument shape - its throws depend on element tag/type/state, prior interaction
-state or string parsing - and the v13 options it ignores are inert rather than
-throwing, so every new rule is advisory.
+32 rules: **15 blocking** (`TLUE-002`, `TLUE-003`, `TLUE-004`, `TLUE-006`,
+`TLUE-012`, `TLUE-013`, `TLUE-014`, `TLUE-016`, `TLUE-017` and `TLUE-021` to
+`TLUE-026`) and **17 advisory**. The blocking rules cover a missing argument
+that rejects every time with the published release. The advisory rules cover
+declared version ranges, calls that still run, discarded promises and v13
+options that v14 ignores.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
 | TLUE-001 | call argumentContract | advisory | Direct element APIs require the target element as argument 0. |
-| TLUE-002 | call argumentContract | advisory | `userEvent.type()` requires the text to type as argument 1. |
-| TLUE-003 | call argumentContract | advisory | `userEvent.keyboard()` requires keyboard text as argument 0. |
-| TLUE-004 | call argumentContract | advisory | `userEvent.pointer()` requires pointer input as argument 0. |
+| TLUE-002 | call argumentContract | blocking | `userEvent.type()` requires the text to type as argument 1. |
+| TLUE-003 | call argumentContract | blocking | `userEvent.keyboard()` requires keyboard text as argument 0. |
+| TLUE-004 | call argumentContract | blocking | `userEvent.pointer()` requires pointer input as argument 0. |
 | TLUE-005 | call argumentContract | advisory | `userEvent.upload()` requires a file or file array as argument 1. |
-| TLUE-006 | call argumentContract | advisory | `userEvent.selectOptions()`/`deselectOptions()` require the option value or element as argument 1. |
+| TLUE-006 | call argumentContract | blocking | `userEvent.selectOptions()`/`deselectOptions()` require the option value or element as argument 1. |
 | TLUE-007 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=12`. |
 | TLUE-008 | call requireAwait | advisory | Direct element APIs (`click`, `dblClick`, `tripleClick`, `hover`, `unhover`, `clear`, `upload`, `selectOptions`, `deselectOptions`) return a Promise. |
 | TLUE-009 | call requireAwait | advisory | Direct text, pointer, tab and clipboard APIs (`type`, `keyboard`, `pointer`, `tab`, `copy`, `cut`, `paste`) return a Promise. |
 | TLUE-010 | instance requireAwait | advisory | All 16 APIs of a `setup()` instance return a Promise. |
 | TLUE-011 | instance argumentContract | advisory | `click()` requires the target element as argument 0. |
-| TLUE-012 | instance argumentContract | advisory | `type()` requires the text to type as argument 1. |
-| TLUE-013 | instance argumentContract | advisory | `keyboard()` requires keyboard text as argument 0. |
-| TLUE-014 | instance argumentContract | advisory | `pointer()` requires pointer input as argument 0. |
+| TLUE-012 | instance argumentContract | blocking | `type()` requires the text to type as argument 1. |
+| TLUE-013 | instance argumentContract | blocking | `keyboard()` requires keyboard text as argument 0. |
+| TLUE-014 | instance argumentContract | blocking | `pointer()` requires pointer input as argument 0. |
 | TLUE-015 | instance argumentContract | advisory | `upload()` requires a file or file array as argument 1. |
-| TLUE-016 | instance argumentContract | advisory | `selectOptions()` requires the option value or element as argument 1. |
-| TLUE-017 | instance argumentContract | advisory | `deselectOptions()` requires the option value or element as argument 1. |
+| TLUE-016 | instance argumentContract | blocking | `selectOptions()` requires the option value or element as argument 1. |
+| TLUE-017 | instance argumentContract | blocking | `deselectOptions()` requires the option value or element as argument 1. |
 | TLUE-018 | instance argumentContract | advisory | `dblClick()` requires the target element as argument 0. |
 | TLUE-019 | instance argumentContract | advisory | `tripleClick()` requires the target element as argument 0. |
 | TLUE-020 | instance argumentContract | advisory | `hover()` requires the target element as argument 0. |
-| TLUE-021 | instance argumentContract | advisory | `unhover()` requires the target element as argument 0. |
-| TLUE-022 | instance argumentContract | advisory | `clear()` requires the target element as argument 0. |
-| TLUE-023 | instance argumentContract | advisory | `type()` requires the target element as argument 0. |
-| TLUE-024 | instance argumentContract | advisory | `upload()` requires the target element as argument 0. |
-| TLUE-025 | instance argumentContract | advisory | `selectOptions()` requires the target select element as argument 0. |
-| TLUE-026 | instance argumentContract | advisory | `deselectOptions()` requires the target select element as argument 0. |
+| TLUE-021 | instance argumentContract | blocking | `unhover()` requires the target element as argument 0. |
+| TLUE-022 | instance argumentContract | blocking | `clear()` requires the target element as argument 0. |
+| TLUE-023 | instance argumentContract | blocking | `type()` requires the target element as argument 0. |
+| TLUE-024 | instance argumentContract | blocking | `upload()` requires the target element as argument 0. |
+| TLUE-025 | instance argumentContract | blocking | `selectOptions()` requires the target select element as argument 0. |
+| TLUE-026 | instance argumentContract | blocking | `deselectOptions()` requires the target select element as argument 0. |
 | TLUE-027 | call checks `expect: absent` | advisory | `skipPointerEventsCheck` is a v13 option; `setup()` ignores it. Use `pointerEventsCheck: PointerEventsCheckLevel.Never` instead. |
 | TLUE-028 | call argumentContract | advisory | `setup()` takes an options object only: `setup(true)`/`setup('fast')`/`setup([])` are inert and `setup(null)` throws. `setup()` with no argument stays clean. |
 | TLUE-029 | instance checks `expect: absent` | advisory | `type(element, text, options)` honours only `skipClick`, `skipAutoClose`, `initialSelectionStart`, `initialSelectionEnd`; `delay` and other setup options in that object are ignored. |
@@ -143,7 +141,7 @@ entry.
   declaration and 25 selectors, the six appended selectors, and the 15 best
   practices.
 - `docs/README.md` - this overview.
-- `docs/evidence.md` - per-rule evidence ledger, why no rule is blocking,
+- `docs/evidence.md` - per-rule evidence ledger, which rules block,
   manual verification notes, engine gaps / deliberate omissions and
   best-practice coverage.
 - `docs/sdk-contracts.md` - 45 numbered contracts (throws, API shapes, type

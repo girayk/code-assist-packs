@@ -80,13 +80,12 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "nonNullish"
         },
         "rule": {
           "id": "NEST-TEST-002",
-          "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/testing/test.ts#L11-L16",
-          "requirement": "createTestingModule reads the keys of its module metadata immediately, so the metadata argument must be an object.",
+          "requirement": "createTestingModule() reads the keys of its metadata and throws a TypeError when it is null or undefined.",
           "fix": "Pass module metadata, for example { providers: [Service] } or {} for an empty module."
         }
       }

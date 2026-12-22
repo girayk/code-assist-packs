@@ -17,13 +17,13 @@ offline line printer.
 | Rule | Source (pinned blob) | Upstream test | Verified contract |
 | --- | --- | --- | --- |
 | `TLR-001` (advisory) | [pure.js L238-L251](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | none | Preserved. `render()` reads its first argument as the UI to mount and forwards it into the React root; no upstream test asserts an error for a missing element. |
-| `TLR-002` (advisory) | [pure.js L330-L331](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331) | none | Preserved. `renderHook()` calls its first argument as a callback inside its test component; nothing validates it. |
-| `TLR-003` (advisory) | [config.js L17-L24](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24) | none | Preserved. `configure()` calls its argument when it is a function and then destructures the result; no rejection test. |
+| `TLR-002` (blocking) | [pure.js L330-L331](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L331) | none | `renderHook()` calls its first argument as a callback inside its test component; nothing validates it. Reproduced with the published release. |
+| `TLR-003` (blocking) | [config.js L17-L24](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/config.js#L17-L24) | none | `configure()` calls its argument when it is a function and then destructures the result; no rejection test. Reproduced with the published release. |
 | `TLR-004` (manifest, advisory) | [package.json L8-L10](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/package.json#L8-L10) | n/a (published manifest) | Preserved. `engines.node` is `>=18`; the check compares declared semver ranges. |
 | `TLR-005` (blocking) | [pure.js L253-L257](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257) | [error-handlers.js L33-L50](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L33-L50) | Preserved. `if (onUncaughtError !== undefined) throw new Error('onUncaughtError is not supported. The \`render\` call will already throw on uncaught errors.')`; the test asserts the exact message and that the callback was called 0 times. |
 | `TLR-006` (blocking) | [pure.js L253-L257](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L253-L257), forwarding at [pure.js L330-L358](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L358) | [error-handlers.js L117-L134](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/error-handlers.js#L117-L134) | Preserved. `renderHook()` destructures `initialProps` and forwards the rest to `render()`, so the same throw fires; the test asserts the same message. |
 | `TLR-007` (blocking, `react-dom >=19`) | [pure.js L258-L266](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L258-L266) | [render.js L233-L239](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/render.js#L233-L239) | Preserved. The guard is `legacyRoot && typeof ReactDOM.render !== 'function'`; the React-19 test asserts the message with `toThrowErrorMatchingInlineSnapshot`. |
-| `TLR-008` (advisory, `react-dom >=19`) | [pure.js L333-L341](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341) | [renderHook.js L95-L113](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/renderHook.js#L95-L113) | Preserved as advisory. `renderHook()` duplicates the guard (`Error.captureStackTrace(error, renderHook)`); a paired React-19 test does exist, but the rule is preserved byte-identically and was not re-authored. |
+| `TLR-008` (blocking, `react-dom >=19`) | [pure.js L333-L341](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L333-L341) | [renderHook.js L95-L113](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/__tests__/renderHook.js#L95-L113) | `renderHook()` duplicates the guard (`Error.captureStackTrace(error, renderHook)`); the paired React-19 test asserts it. |
 | `TLR-009` (advisory) | [pure.js L369-L371](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | none (companion package) | New. `export * from '@testing-library/dom'` re-exports `waitFor`, which the archived cheatsheet lists as "(Promise)". A bare `waitFor(cb)` statement discards the resolved value and the timeout rejection. |
 | `TLR-010` (advisory) | [pure.js L369-L371](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | none (companion package) | New. Same re-export for `waitForElementToBeRemoved`, also documented as "(Promise)". |
 | `TLR-011` (advisory) | [pure.js L369-L371](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L369-L371) | none (companion package) | New. `screen` is `within(document.body)` (shown by the custom-render recipe in the archived setup page), so `screen.findBy*` / `screen.findAllBy*` resolve to `@testing-library/react#screen.<query>` and return promises ("Await? Yes" in the cheatsheet table). All 16 find* names are enumerated because the engine's member patterns cannot express a `findBy*` prefix. |
@@ -32,18 +32,19 @@ offline line printer.
 | `TLR-014` (advisory) | [pure.js L238-L251](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L238-L251) | none | New. The options parameter destructures exactly ten keys; `expect: "allowedKeys"` flags any other statically present key on a literal object and leaves spreads and variables as `unknown`. |
 | `TLR-015` (advisory) | [pure.js L330-L341](https://github.com/testing-library/react-testing-library/blob/20ce75f2907ca0e5c5a8ae595c0e9a4e368c7800/src/pure.js#L330-L341) | none | New. `renderHook()` destructures `initialProps` and forwards the rest to `render()`, so the allowlist is the same ten keys plus `initialProps`. |
 
-### Why only three blocking rules
+### Which rules block
 
-The blocking bar allows a rule without `"advisory": true` only when it is (a)
-an official removed symbol `prohibit`, or (b) a runtime throw with a paired
-upstream rejection test permalink.
+A rule blocks only when the code certainly fails with the pinned release. An
+upstream rejection test is cited when there is one; the other failures were run
+with the published package.
 
 * `TLR-004` only compares declared version ranges, so it is advisory.
-* `TLR-005`, `TLR-006` and `TLR-007` are preserved blocking rules: each is a
-  synchronous `throw` in `src/pure.js` with a paired upstream test asserting the
-  exact message and argument condition. They are grandfathered byte-identically
-  and were not re-authored.
-* Every new rule is advisory on purpose:
+* `TLR-005` to `TLR-008` block: each is a synchronous `throw` in `src/pure.js`
+  with a paired upstream test for the same condition.
+* `TLR-002` and `TLR-003` block: without the argument the call throws a
+  `TypeError` every time.
+* `TLR-001` is advisory: `render()` without an element mounts nothing and runs.
+* The other rules are advisory:
   * `TLR-009` to `TLR-013` (`requireAwait`) have no upstream test in this
     repository asserting the consequence of discarding the promise - the
     promise contract lives in the `@testing-library/dom` companion, whose
@@ -51,8 +52,6 @@ upstream rejection test permalink.
     is also legal JavaScript; only the later assertion fails.
   * `TLR-014` and `TLR-015` describe option keys that are *ignored*, not
     rejected. Ignored keys are inert code, so they cannot block.
-* `TLR-008` is a real React-19 throw with a paired test, but it is a preserved
-  rule and its `advisory` flag was kept exactly as recorded.
 
 ## 2. Manual verification notes
 

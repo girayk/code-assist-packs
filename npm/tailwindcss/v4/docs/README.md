@@ -7,23 +7,23 @@ This pack checks the required CSS argument of the JavaScript compiler entry poin
 See the [release evidence and synthetic examples](evidence.md) and the
 [engine-independent contract inventory](sdk-contracts.md).
 
-## Deterministic rules (6: 1 blocking, 5 advisory)
+## Deterministic rules (6: 3 blocking, 3 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| TAILWIND-001 | call `compile` from `tailwindcss` argument 0 | no | `compile(css, opts)` parses its first argument as CSS; the source must be present. |
-| TAILWIND-002 | call `__unstable__loadDesignSystem` argument 0 | no | Same contract for the design-system entry point. |
+| TAILWIND-001 | call `compile` from `tailwindcss` argument 0 | yes | `compile(css, opts)` parses its first argument as CSS; the source must be present. |
+| TAILWIND-002 | call `__unstable__loadDesignSystem` argument 0 | yes | Same contract for the design-system entry point. |
 | TAILWIND-003 | call the package default export | yes | Tailwind CSS 4 is not a PostCSS plugin: calling it throws and points at `@tailwindcss/postcss`. Paired with the upstream integration test. |
 | TAILWIND-004 | call `compile` argument 1 keys | no | `CompileOptions` is a closed set: `base`, `from`, `polyfills`, `loadModule`, `loadStylesheet`. Other keys are ignored. |
 | TAILWIND-005 | call `compile` option `loadModule` | no | Must be a function; another value throws a `TypeError` when a `@plugin`/`@config` rule needs it. When the option is omitted, `throwOnLoadModule` raises "No `loadModule` function provided to `compile`". |
 | TAILWIND-006 | call `compile` option `loadStylesheet` | no | Must be a function; another value throws a `TypeError` when an `@import` needs it. When the option is omitted, `throwOnLoadStylesheet` raises "No `loadStylesheet` function provided to `compile`". |
 
-TAILWIND-003 is the only blocking rule: the default export throws unconditionally
-and an upstream integration test asserts that message for ESM, CJS and string
-configurations. TAILWIND-001, 002, 004, 005 and 006 are advisory because the
-failure depends on the CSS text being compiled (a missing `loadModule` only
-throws when the stylesheet actually contains a `@plugin` or `@config` rule), and
-no upstream test asserts the exact rejection for those call sites.
+TAILWIND-003 blocks: the default export throws unconditionally and an upstream
+integration test asserts that message for ESM, CJS and string configurations.
+TAILWIND-001 and TAILWIND-002 block: without a CSS string the call rejects every
+time with the published release. TAILWIND-004, 005 and 006 are advisory because
+the failure depends on the CSS text being compiled (a missing `loadModule` only
+throws when the stylesheet actually contains a `@plugin` or `@config` rule).
 
 ## Best practices (35 across 7 topics)
 

@@ -23,23 +23,22 @@ deliberately out of scope here.
 
 ## Deterministic rules
 
-11 rules: 3 pre-existing (shipped before the advisory policy and preserved
-byte-identically, so they carry no `advisory` flag) and 8 advisory. Advisory
-rules are real, verified SDK contracts, but they never fail a build.
+11 rules: 5 blocking (`OPENAPI-FETCH-001` to `-003`, `-010` and `-011`) and 6
+advisory. The blocking rules cover calls that throw every time.
 
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
-| OPENAPI-FETCH-001 | call argumentContract (`wrapAsPathBasedClient`) | pre-existing (preserved) | `wrapAsPathBasedClient()` requires the client it should wrap; `new Proxy(undefined, ...)` throws otherwise. |
-| OPENAPI-FETCH-002 | call argumentContract (`createFinalURL`) | pre-existing (preserved) | `createFinalURL()` requires the options object that provides `baseUrl` and the serializers. |
-| OPENAPI-FETCH-003 | call argumentContract (`removeTrailingSlash`) | pre-existing (preserved) | `removeTrailingSlash()` requires a URL string; `url.endsWith()` throws otherwise. |
+| OPENAPI-FETCH-001 | call argumentContract (`wrapAsPathBasedClient`) | blocking | `wrapAsPathBasedClient()` requires the client it should wrap; `new Proxy(undefined, ...)` throws otherwise. |
+| OPENAPI-FETCH-002 | call argumentContract (`createFinalURL`) | blocking | `createFinalURL()` requires the options object that provides `baseUrl` and the serializers. |
+| OPENAPI-FETCH-003 | call argumentContract (`removeTrailingSlash`) | blocking | `removeTrailingSlash()` requires a URL string; `url.endsWith()` throws otherwise. |
 | OPENAPI-FETCH-004 | instance requireAwait (`GET`/`POST`/`PUT`/`PATCH`/`DELETE`/`HEAD`/`OPTIONS`/`TRACE`) | advisory | The request methods are async wrappers around `coreFetch` and resolve to `{ data, error, response }`; a discarded call (`api.GET('/pets');`) never observes the result. |
 | OPENAPI-FETCH-005 | call checks (`createClient` / `createPathBasedClient` options) | advisory | The `fetch` option must be a function; `coreFetch` calls it for every request and a non-function throws `TypeError` on the first one. |
 | OPENAPI-FETCH-006 | call checks (`createClient` options) | advisory | `bodySerializer` must be a function `(body, headers) => any`; it is called for every request that defines a body. |
 | OPENAPI-FETCH-007 | call checks (`createClient` options) | advisory | `querySerializer` must be a function or a `{ array, object, allowReserved }` options object; any other value is silently ignored by `createQuerySerializer()`. |
 | OPENAPI-FETCH-008 | call argumentContract (`createClient`, `createPathBasedClient`) | advisory | The single argument must be an options object; other values are spread into `{}` so `createClient('API_BASE_URL')` silently keeps `baseUrl: ""`. `createClient()` and `createClient(null)` are valid. |
 | OPENAPI-FETCH-009 | instance checks (`client.use`) | advisory | `use()` requires a middleware object with at least one of `onRequest`, `onResponse` or `onError`; anything else throws `Middleware must be an object with one of ...`. A bare `use()` is a valid no-op. |
-| OPENAPI-FETCH-010 | instance prohibit (`use`/`eject` on a path-based client) | advisory | A path-based client answers every property through the Proxy URL forwarder, so `use()`/`eject()` on `createPathBasedClient()`/`wrapAsPathBasedClient()` output throw at runtime; register middleware on the core client first. |
-| OPENAPI-FETCH-011 | call argumentContract (`serializePrimitiveParam`) | advisory | The value argument must be a primitive; an object throws `Deeply-nested arrays/objects aren't supported. Provide your own querySerializer()...`. |
+| OPENAPI-FETCH-010 | instance prohibit (`use`/`eject` on a path-based client) | blocking | A path-based client answers every property through the Proxy URL forwarder, so `use()`/`eject()` on `createPathBasedClient()`/`wrapAsPathBasedClient()` output throw at runtime; register middleware on the core client first. |
+| OPENAPI-FETCH-011 | call argumentContract (`serializePrimitiveParam`) | blocking | The value argument must be a primitive; an object throws `Deeply-nested arrays/objects aren't supported. Provide your own querySerializer()...`. |
 
 Rule sources:
 
@@ -48,10 +47,11 @@ Rule sources:
 - Rule 004 cites the returned method table ([index.js L281-L312](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L281-L312)); rules 005-008 cite the `createClient`
   option destructuring ([index.js L24-L37](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37)); rule 009 cites `use()` ([index.js L314-L324](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L314-L324));
   rule 010 cites the Proxy handler and `wrapAsPathBasedClient` ([index.js L374-L405](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L374-L405)); rule 011 cites `serializePrimitiveParam` ([index.js L422-L432](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L422-L432)).
-- No new rule carries a `test` permalink: the upstream suite contains no test
+- Rules 004 to 011 carry no `test` permalink: the upstream suite contains no test
   that asserts any of these throws (`Middleware must be`, `Deeply-nested`,
   `must return new Request` and `toThrow` all grep to zero hits in
-  `packages/openapi-fetch/test/`), so every new rule stays advisory.
+  `packages/openapi-fetch/test/`), so the blocking
+  failures were run with the published release.
 - `openapi-fetch@0.17.0` publishes no `engines` field, so this pack adds no
   manifest rule.
 

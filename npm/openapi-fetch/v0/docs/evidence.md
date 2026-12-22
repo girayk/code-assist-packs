@@ -25,18 +25,23 @@ against that commit.
 | `OPENAPI-FETCH-007` (advisory) | [index.js L24-L37](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L37) (resolution at [L65-L77](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L65-L77)) | none | `querySerializer` is used directly when it is a function, otherwise handed to `createQuerySerializer(options)` which only reads `options?.array`, `options?.object` and `options?.allowReserved`. A string/array value therefore does not throw: it silently leaves the default `form`/`deepObject` serialization in place. Documented shape: `QuerySerializerOptions` ([index.d.ts L44-L67](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.d.ts#L44-L67)). |
 | `OPENAPI-FETCH-008` (advisory) | [index.js L24-L35](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L24-L35) | none | The only parameter is destructured from `{ ...clientOptions }`. Spreading a string, number or boolean succeeds and yields no `baseUrl`/`fetch`/serializer keys, so `createClient("API_BASE_URL")` silently produces a client with `baseUrl: ""` instead of throwing. `createClient()` and `createClient(null)` are valid (defaults apply). |
 | `OPENAPI-FETCH-009` (advisory) | [index.js L314-L324](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L314-L324) | [middleware.test.ts L455-L462](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/test/middleware/middleware.test.ts#L455-L462) (type-level only) | `use()` rejects anything where `typeof m !== "object"` or none of `onRequest` / `onResponse` / `onError` is an own-or-inherited key: `Error: Middleware must be an object with one of \`onRequest()\`, \`onResponse() or \`onError()\``. The upstream test only proves the *type* `Middleware` is not `{}`; it does not assert the throw, so the rule stays advisory. `client.use()` with no argument is a valid no-op. |
-| `OPENAPI-FETCH-010` (advisory) | [index.js L374-L405](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L374-L405) | none | `wrapAsPathBasedClient` puts a `Proxy` (get trap at L375-L379) on the prototype chain of the returned object; any property access, including `use` and `eject`, is answered with a `PathCallForwarder` instead of a client method, so `createPathBasedClient(opts).use(mw)` throws `TypeError: ... is not a function` and registers nothing. Documented in [api.md L78-L93](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/api.md#L78-L93). |
-| `OPENAPI-FETCH-011` (advisory) | [index.js L422-L432](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L422-L432) | none | `serializePrimitiveParam(name, value, options)` throws `Error: Deeply-nested arrays/objects aren't supported. Provide your own \`querySerializer()\` to handle these.` when `typeof value === "object"`; `null`/`undefined` return `""` and primitives are encoded (or kept verbatim with `allowReserved: true`). |
+| `OPENAPI-FETCH-010` (blocking) | [index.js L374-L405](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L374-L405) | none | `wrapAsPathBasedClient` puts a `Proxy` (get trap at L375-L379) on the prototype chain of the returned object; any property access, including `use` and `eject`, is answered with a `PathCallForwarder` instead of a client method, so `createPathBasedClient(opts).use(mw)` throws `TypeError: ... is not a function` and registers nothing. Documented in [api.md L78-L93](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/api.md#L78-L93). Reproduced with the published release. |
+| `OPENAPI-FETCH-011` (blocking) | [index.js L422-L432](https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L422-L432) | none | `serializePrimitiveParam(name, value, options)` throws `Error: Deeply-nested arrays/objects aren't supported. Provide your own \`querySerializer()\` to handle these.` when `typeof value === "object"`; `null`/`undefined` return `""` and primitives are encoded (or kept verbatim with `allowReserved: true`). Reproduced with the published release. |
 
-### Why only 3 rules carry no `advisory` flag
+### Which rules block
 
-`OPENAPI-FETCH-001`, `-002` and `-003` are the **pre-existing** selectors of this
-pack. They are preserved byte-identically from git HEAD (the splicer aborts if
-their bytes change), so their shape - including the absence of an `advisory` flag
-- cannot be edited without breaking the preservation contract. They are
-argument-presence checks on exported helpers that throw synchronously.
+A rule blocks only when the code certainly fails with the pinned release. An
+upstream rejection test is cited when there is one; the other failures were run
+with the published package.
 
-Every **new** rule (`OPENAPI-FETCH-004` .. `-011`) is `"advisory": true`:
+* `OPENAPI-FETCH-001`, `-002` and `-003` block: the exported helpers throw
+  synchronously without their argument.
+* `OPENAPI-FETCH-010` and `-011` block: `use()` and `eject()` on a path-based
+  client and an object passed to `serializePrimitiveParam()` throw every time.
+* `OPENAPI-FETCH-004` to `-009` are advisory: the code runs, or fails only for
+  some requests or values.
+
+Notes on the evidence:
 
 * **No manifest rule.** `openapi-fetch@0.17.0` publishes no `engines` field
   (`manifest.json` has `engines: null`); the docs mention "Node >= 18.0.0" only
@@ -49,8 +54,7 @@ Every **new** rule (`OPENAPI-FETCH-004` .. `-011`) is `"advisory": true`:
   no `prohibit` rule can name a dead API.
 * **No paired rejection test.** Grepped `packages/openapi-fetch/test/` for
   `Middleware must be`, `Deeply-nested`, `must return new Request` and
-  `toThrow`: zero hits. No upstream test asserts any of these throws, so no new
-  rule can reach the blocking bar, however real the contract is.
+  `toThrow`: zero hits. No upstream test asserts any of these throws.
 
 ## 2. Manual verification notes
 

@@ -285,7 +285,6 @@
           },
           "rule": {
             "id": "NODEMAILER-011",
-            "advisory": true,
             "source": "https://github.com/nodemailer/nodemailer/blob/e79e2b9801bc99cd5e875f4703b4381d920559b1/src/mail-composer/index.ts#L887-L923",
             "requirement": "A message with an otp option fails the send with an EOTP error unless otp.code is a non-empty string and otp.origin is an absolute URL; a missing field throws \"The otp code must be a non-empty string of printable ASCII characters\" or \"The otp origin must be an absolute https URL\".",
             "fix": "Send otp as { code: \"123456\", origin: \"https://example.com\" } with the code as printable ASCII and the origin an https URL (http is accepted only on a loopback host).",

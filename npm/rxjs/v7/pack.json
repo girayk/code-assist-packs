@@ -302,7 +302,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "An observable is subscribed from several places or produced per consumer",
-      "guidance": "Most creation functions (of, from, ajax, interval, new Observable) are cold: each subscriber starts an independent execution, so two subscriptions issue two HTTP requests. Hot or multicast sources, in v7 built with share(), shareReplay(), connectable() or connect(), subscribe once and replay the shared execution to every subscriber. Decide deliberately: share() for a single shared request, shareReplay({ bufferSize, refCount }) for cached values, and keep cold sources where isolation is intended. Also remember that a shared source only starts when it has a subscriber.",
+      "guidance": "Most creation functions (of, from, ajax, interval, new Observable) are cold: each subscriber starts an independent execution, so two subscriptions issue two HTTP requests. Hot or multicast sources, in v7 built with share(), shareReplay() or connectable(), subscribe once and pass the same execution to every subscriber; connect() does this only inside its selector. Decide deliberately: share() for one request shared while it runs, shareReplay({ bufferSize, refCount }) for cached values, and keep cold sources where isolation is intended. Also remember that a share() source starts with its first subscriber and a connectable() source with connect().",
       "avoid": "Creating an ajax()/http Observable at module scope and subscribing to it from many components, or adding share() to hide duplicate side effects.",
       "prefer": "const shared$ = http$.pipe(shareReplay({ bufferSize: 1, refCount: true }))",
       "checklist": [
@@ -311,7 +311,7 @@
         "refCount/buffer behaviour understood",
         "Duplicate side effects covered by a test"
       ],
-      "example": "const users$ = ajax('/api/users').pipe(shareReplay({ bufferSize: 1, refCount: true }));\n// both subscribers share one HTTP request; the buffer resets when the last unsubscribes",
+      "example": "const users$ = ajax('/api/users').pipe(shareReplay({ bufferSize: 1, refCount: true }));\n// both subscribers share one HTTP request; the response stays cached once it has completed",
       "exampleLang": "ts",
       "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L68-L110",
       "sources": [
@@ -340,7 +340,7 @@
       "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/core-semantics.md#L13-L27",
       "sources": [
         "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/operators.md#L5-L15",
-        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/Operator.ts#L1-L9"
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/tap.ts#L83-L92"
       ]
     },
     {
@@ -387,7 +387,7 @@
       "exampleLang": "ts",
       "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L278-L281",
       "sources": [
-        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/index.ts#L137-L137"
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/finalize.ts#L5-L7"
       ]
     },
     {
@@ -395,9 +395,9 @@
       "topic": "subscriptions-and-leaks",
       "title": "Do not chain Subscription.add(): it returns void in v7",
       "appliesTo": "RxJS 7.x",
-      "severity": "should",
+      "severity": "must",
       "when": "Grouping subscriptions for a component, request or service",
-      "guidance": "In v7 Subscription.add() no longer returns the Subscription, so subscription.add(a).add(b) calls add() on undefined and throws. Add teardowns one at a time, or add the child subscriptions to a shared parent Subscription and unsubscribe the parent; add()/remove() now also accept plain functions as teardowns. Treat the parent subscription as the single disposer owned by the component.",
+      "guidance": "In v7 Subscription.add() no longer returns the Subscription, so subscription.add(a).add(b) calls add() on undefined and throws. Add teardowns one at a time, or add the child subscriptions to a shared parent Subscription and unsubscribe the parent; remove() now also accepts plain functions, as add() does. Treat the parent subscription as the single disposer owned by the component.",
       "avoid": "parent.add(a).add(b) and parent.add(a).add(b) chains copied from v6 examples.",
       "prefer": "const sub = new Subscription(); sub.add(a); sub.add(b); teardown = () => sub.unsubscribe();",
       "checklist": [
@@ -444,7 +444,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "A Subject or shared stream lives as long as a component, route or service",
-      "guidance": "A Subject stays subscribed to its observers until it is completed or errored, and every existing subscriber receives every subsequent value, so a long-lived Subject that is never completed retains its subscribers. Call complete() (or error()) when the owner ends, and never call next() after complete(). For shared streams, share() accepts ShareConfig: connector (which Subject to use), resetOnError, resetOnComplete and resetOnRefCountZero, which decide when the shared subscription is torn down. shareReplay is a thin wrapper over the configurable share in v7.",
+      "guidance": "A Subject keeps its observers until it completes or errors or they unsubscribe, and every existing subscriber receives every subsequent value, so a long-lived Subject that is never completed retains its subscribers. Call complete() (or error()) when the owner ends, and never call next() after complete(). For shared streams, share() accepts ShareConfig: connector (which Subject to use), resetOnError, resetOnComplete and resetOnRefCountZero, which decide when the shared subscription is torn down. shareReplay is a thin wrapper over the configurable share in v7.",
       "avoid": "Exposing a public Subject as an observable (callers can next() it), or leaving it uncompleted on teardown.",
       "prefer": "private readonly state$ = new BehaviorSubject(initial); readonly state = this.state$.asObservable(); and complete it in ngOnDestroy",
       "checklist": [
@@ -453,12 +453,12 @@
         "share() reset options explicitly chosen",
         "shareReplay buffer size and refCount reviewed"
       ],
-      "example": "private readonly destroy$ = new Subject<void>();\nreadonly destroy = this.destroy$.asObservable();\nngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }",
+      "example": "class SessionStore {\n  private readonly destroy$ = new Subject<void>();\n  readonly destroy = this.destroy$.asObservable();\n  ngOnDestroy(): void { this.destroy$.next(); this.destroy$.complete(); }\n}",
       "exampleLang": "ts",
       "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/share.ts#L8-L45",
       "sources": [
         "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/subject.md#L1-L68",
-        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L379-L382"
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/shareReplay.ts#L155-L173"
       ]
     },
     {
@@ -492,7 +492,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "Flattening streams that trigger I/O for every outer emission",
-      "guidance": "mergeMap(project, concurrent) limits how many inner Observables are subscribed at once; results of the remaining emissions are queued and subscribed as slots free up. This is the supported way to bound load without serialising everything through concatMap. For stateful accumulation across inner values, mergeScan has the same concurrency cap and no longer re-emits its accumulated state on completion in v7.",
+      "guidance": "mergeMap(project, concurrent) limits how many inner Observables are subscribed at once; the remaining emissions are queued and subscribed as slots free up. This is the supported way to bound load without serialising everything through concatMap. For stateful accumulation across inner values, mergeScan has the same concurrency cap and no longer re-emits its accumulated state on completion in v7.",
       "avoid": "mergeMap(loadDetail) over a large list with no cap, or hand-rolling a semaphore around subscribe().",
       "prefer": "ids$.pipe(mergeMap((id) => loadDetail(id), 5))",
       "checklist": [
@@ -505,7 +505,8 @@
       "exampleLang": "ts",
       "source": "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/src/internal/operators/mergeMap.ts#L70-L93",
       "sources": [
-        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L23-L28"
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/guide/higher-order-observables.md#L23-L28",
+        "https://github.com/ReactiveX/rxjs/blob/e5351d02e225e275ac0e497c7b66eaa5f0c88791/docs_app/content/6-to-7-change-summary.md#L295-L297"
       ]
     },
     {
@@ -538,7 +539,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "The result of one stream decides which stream to run next",
-      "guidance": "map() followed by a flattening operator (concatMap, mergeMap, switchMap, exhaustMap) keeps the whole composition in one pipeline where errors propagate to a single observer and cancellation reaches every inner subscription. Nesting subscribe() inside subscribe() creates independent lifecycles that are not tied to the outer subscription: errors thrown in the inner observer are not caught by the outer one, and unsubscribing the outer stream does not stop the inner. When inner values depend on outer values, return the inner Observable from a flattening operator.",
+      "guidance": "A flattening operator (concatMap, mergeMap, switchMap, exhaustMap) keeps the whole composition in one pipeline where errors propagate to a single observer and cancellation reaches every inner subscription. Nesting subscribe() inside subscribe() creates independent lifecycles that are not tied to the outer subscription: errors thrown in the inner observer are not caught by the outer one, and unsubscribing the outer stream does not stop the inner. When inner values depend on outer values, return the inner Observable from a flattening operator.",
       "avoid": "source$.subscribe((a) => other$(a).subscribe(...))",
       "prefer": "source$.pipe(switchMap((a) => other$(a))).subscribe(...)",
       "checklist": [
@@ -655,7 +656,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "Stacking multiple error handlers in one pipeline",
-      "guidance": "catchError only sees errors from the source it is piped after; once it returns a replacement Observable the original error is consumed for that stream. Placing catchError early handles only inner failures, while a catchError at the end of the pipeline handles the whole chain. Re-throw with throwError when the caller must see the failure, or return a domain value when the UI can degrade gracefully. Remember that after an error the subscription is finished: an error state emitted from catchError must come from the replacement Observable, not from the original source.",
+      "guidance": "catchError only sees errors from the source it is piped after; once it returns a replacement Observable the original error is consumed for that stream. Placing catchError early handles only failures of the operators before it, while a catchError at the end of the pipeline handles the whole chain. Re-throw with throwError when the caller must see the failure, or return a domain value when the UI can degrade gracefully. Remember that after an error the subscription is finished: an error state emitted from catchError must come from the replacement Observable, not from the original source.",
       "avoid": "A single catchError at the very end of a component pipeline that hides whether the failure came from a request, a transform or a downstream dependency.",
       "prefer": "Catch inner recoverable errors close to the I/O call and let unrecoverable ones propagate to one outer handler",
       "checklist": [
@@ -775,7 +776,7 @@
       "appliesTo": "RxJS 7.x",
       "severity": "should",
       "when": "Reviewing v6-era operator calls for the v7→v8 upgrade",
-      "guidance": "Several v6 signatures are deprecated and scheduled to break in v8: the scheduler argument of from, of, merge, concat, startWith, endWith and combineLatest (use scheduled() or compose with observeOn/subscribeOn instead), resultSelector arguments on flattening operators such as concatMap/mergeMap/switchMap/tap-like operators (use map afterwards), and variadic arguments to combineLatest/forkJoin (pass an array or an object). Time-related operators such as interval keep their scheduler parameter. Migrating now keeps a later major upgrade mechanical.",
+      "guidance": "Several v6 signatures are deprecated and scheduled to break in v8: the scheduler argument of from, of, merge, concat, startWith, endWith and combineLatest (use scheduled() or compose with observeOn/subscribeOn instead), resultSelector arguments on flattening operators such as concatMap/mergeMap/switchMap (use map afterwards), and variadic arguments to combineLatest/forkJoin (pass an array or an object). Time-related operators such as interval keep their scheduler parameter. Migrating now keeps a later major upgrade mechanical.",
       "avoid": "of(1, 2, 3, asyncScheduler), mergeMap(fn, (a, b) => a + b), and forkJoin(odd$, even$).",
       "prefer": "scheduled([1, 2, 3], asyncScheduler), mergeMap(fn) followed by map, and forkJoin({ odd: odd$, even: even$ })",
       "checklist": [

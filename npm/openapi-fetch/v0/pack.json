@@ -249,7 +249,6 @@
       ],
       "prohibit": {
         "id": "OPENAPI-FETCH-010",
-        "advisory": true,
         "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L374-L405",
         "requirement": "A path-based client resolves every property through the Proxy URL forwarder, so use() and eject() on the object returned by createPathBasedClient()/wrapAsPathBasedClient() are not the middleware API and fail at runtime.",
         "fix": "Register middleware on the core client and wrap it: const core = createClient({ baseUrl }); core.use(mw); const pathClient = wrapAsPathBasedClient(core)."
@@ -270,7 +269,6 @@
         },
         "rule": {
           "id": "OPENAPI-FETCH-011",
-          "advisory": true,
           "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L422-L432",
           "requirement": "serializePrimitiveParam() throws (Deeply-nested arrays/objects aren't supported) when the value is an object; only primitives and null/undefined are accepted.",
           "fix": "Pass a primitive value, or supply a custom querySerializer() to handle nested objects and arrays."
@@ -335,7 +333,7 @@
       "appliesTo": "Module, service worker or route-handler setup code",
       "severity": "should",
       "when": "Wiring the HTTP layer for a module, service or request handler.",
-      "guidance": "createClient(options) returns a plain object holding the base URL, the fetch/Request implementation, the serializers and the list of global middleware; nothing is memoised per call. Build it once in a dedicated module and import that instance so every request shares one baseUrl, one header set, one serializer configuration and one middleware list. createClient() with no argument is valid - it falls back to baseUrl '', globalThis.fetch, globalThis.Request and the JSON serializers - but in Node a relative URL then fails inside new Request(), so server code must pass baseUrl. Per-request differences belong in the second argument of the method (see OPENAPI-FETCH-BP-010), not in additional clients.",
+      "guidance": "createClient(options) returns a plain object whose methods share one base URL, fetch/Request implementation, set of serializers and list of global middleware; nothing is memoised per call. Build it once in a dedicated module and import that instance so every request shares one baseUrl, one header set, one serializer configuration and one middleware list. createClient() with no argument is valid - it falls back to baseUrl '', globalThis.fetch, globalThis.Request and the JSON serializers - but in Node a relative URL then fails inside new Request(), so server code must pass baseUrl. Per-request differences belong in the second argument of the method (see OPENAPI-FETCH-BP-010), not in additional clients.",
       "avoid": "Calling createClient inside a request handler or component render, or creating a second client just to add one header.",
       "prefer": "export const api = createClient<paths>({ baseUrl, headers }) from a single src/api/client.ts module.",
       "checklist": [
@@ -432,8 +430,8 @@
       "appliesTo": "Paths with template parameters, especially ids containing reserved characters",
       "severity": "should",
       "when": "Path parameters contain reserved characters, are arrays/objects, or the API uses a non-standard path format.",
-      "guidance": "defaultPathSerializer implements the OpenAPI 3.1 path templates: /users/{id} (simple), /users/{id*} (simple exploded), /users/{.id} (label) and /users/{;id} (matrix), with the matching array and object rules. Primitive values are percent-encoded with encodeURIComponent, so pass the raw value and never pre-encode it. If the backend uses a format the default cannot express - bracketed segments, slugified ids, values that must stay unencoded - register pathSerializer(pathname, pathParams) on the client or on a single request: it receives the full pathname plus the params.path object and returns the final pathname. A null or missing path parameter is left as the literal {name} placeholder, so a forgotten id shows up as a 404 instead of a silently wrong URL.",
-      "avoid": "encodeURIComponent(id) before params.path.path.id, or regex-patching the URL after the request is built.",
+      "guidance": "defaultPathSerializer implements the OpenAPI 3.1 path templates: /users/{id} (simple), /users/{id*} (simple exploded), /users/{.id} (label) and /users/{;id} (matrix), with the matching array and object rules. Primitive values are percent-encoded with encodeURIComponent, so pass the raw value and never pre-encode it. If the backend uses a format the default cannot express - bracketed segments, slugified ids, values that must stay unencoded - register pathSerializer(pathname, pathParams) on the client or on a single request: it receives the base URL plus the pathname and the params.path object, and returns the final URL without the query. A null or missing path parameter is left as the {name} placeholder (sent as %7Bname%7D), so a forgotten id usually shows up as a 4xx response.",
+      "avoid": "encodeURIComponent(id) in params.path.id, or regex-patching the URL after the request is built.",
       "prefer": "params: { path: { id } } with the raw id, plus a custom pathSerializer when the API demands another shape.",
       "checklist": [
         "Pass raw values; the serializer encodes them.",
@@ -457,7 +455,7 @@
       "appliesTo": "Query strings containing arrays, objects or reserved characters",
       "severity": "should",
       "when": "Query parameters are arrays or objects, or the backend does not use the default form/deepObject styles.",
-      "guidance": "Defaults: arrays use style form with explode true (?id=3&id=4) and objects use style deepObject with explode true (?id[role]=admin). Override them with the object form (array: { style: 'pipeDelimited', explode: false }, object: { style: 'form' }) on the client or on a single request; per-request options merge over the client object. allowReserved: true skips percent-encoding and can corrupt the query string - leave it off unless the server demands it. The built-in serializer handles only shallow arrays and one level of objects: a nested object or array value throws 'Deeply-nested arrays/objects aren't supported', so supply a querySerializer function for deep structures. A custom function receives the whole query object, is used verbatim, and must encode values itself.",
+      "guidance": "Defaults: arrays use style form with explode true (?id=3&id=4) and objects use style deepObject with explode true (?id[role]=admin). Override them with the object form (array: { style: 'pipeDelimited', explode: false }, object: { style: 'form', explode: true }) on the client or on a single request; per-request options merge over the client object. allowReserved: true skips percent-encoding and can corrupt the query string - leave it off unless the server demands it. The built-in serializer handles only shallow arrays and one level of objects: a nested object or array value throws 'Deeply-nested arrays/objects aren’t supported', or is sent as [object Object] when explode is false, so supply a querySerializer function for deep structures. A custom function receives the whole query object, is used verbatim, and must encode values itself.",
       "avoid": "Building a query string by hand and concatenating it onto the pathname, or turning on allowReserved to paper over a slash in a value.",
       "prefer": "querySerializer: { array: { style: 'pipeDelimited', explode: false } } globally, with a function serializer for nested params.",
       "checklist": [
@@ -466,7 +464,7 @@
         "Use a function querySerializer for nested objects and arrays.",
         "Percent-encode values yourself inside a custom function serializer."
       ],
-      "example": "const api = createClient<paths>({\n  baseUrl,\n  querySerializer: {\n    array: { style: 'pipeDelimited', explode: false }, // ?id=3|4|5\n    object: { style: 'deepObject', explode: true },    // ?id[role]=admin\n  },\n});\n\n// nested params need a function serializer:\nconst nested = createClient<paths>({\n  baseUrl,\n  querySerializer(queryParams) {\n    const search: string[] = [];\n    for (const [name, value] of Object.entries(queryParams)) {\n      search.push(`${encodeURIComponent(name)}=${encodeURIComponent(String(value))}`);\n    }\n    return search.join('&');\n  },\n});",
+      "example": "const api = createClient<paths>({\n  baseUrl,\n  querySerializer: {\n    array: { style: 'pipeDelimited', explode: false }, // ?id=3|4|5\n    object: { style: 'deepObject', explode: true },    // ?id[role]=admin\n  },\n});\n\n// nested params need a function serializer:\nconst nested = createClient<paths>({\n  baseUrl,\n  querySerializer(queryParams) {\n    const search: string[] = [];\n    for (const [name, value] of Object.entries(queryParams)) {\n      search.push(`${encodeURIComponent(name)}=${encodeURIComponent(typeof value === 'object' ? JSON.stringify(value) : String(value))}`);\n    }\n    return search.join('&');\n  },\n});",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/api.md#L83-L164",
       "sources": [
@@ -556,7 +554,7 @@
       "appliesTo": "Operations that declare error responses, or only a default response",
       "severity": "should",
       "when": "Reading fields off an error result.",
-      "guidance": "error is typed from the operation's non-2xx responses plus any default response, which counts as an error. When the spec lists several error statuses the type is the union of their bodies; when it declares none, error is effectively unknown and you must narrow it yourself. The runtime always reads the error body as text first and JSON-parses it when possible, so a gateway HTML page arrives as a string even if the schema promises an object. Discriminate on response.status before reading a field the schema only guarantees for one status.",
+      "guidance": "error is typed from the operation's non-2xx responses plus any default response, which counts as an error. When the spec lists several error statuses the type is the union of their bodies; when it declares none, error is typed as undefined although a failing call still returns a body, so assign it to unknown and narrow it yourself. The runtime always reads the error body as text first and JSON-parses it when possible, so a gateway HTML page arrives as a string even if the schema promises an object. Discriminate on response.status before reading a field the schema only guarantees for one status.",
       "avoid": "(error as ApiError).message on a union of error bodies, or assuming error is always an object.",
       "prefer": "A switch on response.status, or a typeof/'code' in error guard before reading error fields.",
       "checklist": [
@@ -565,7 +563,7 @@
         "Narrow the union with response.status or a discriminant before reading fields.",
         "Never assume error is an object - guard the type first."
       ],
-      "example": "if (error && typeof error === 'object' && 'code' in error) {\n  // the schema declares an error body for this status\n  log.warn('api_error', { code: error.code, status: response.status });\n}\n\nswitch (response.status) {\n  case 404:\n    return null;\n  case 401:\n    throw new UnauthorizedError();\n  default:\n    throw new Error(`unexpected status ${response.status}`);\n}",
+      "example": "if (response.ok) return data;\n\nif (error && typeof error === 'object' && 'code' in error) {\n  // the schema declares an error body for this status\n  log.warn('api_error', { code: error.code, status: response.status });\n}\n\nswitch (response.status) {\n  case 404:\n    return null;\n  case 401:\n    throw new UnauthorizedError();\n  default:\n    throw new Error(`unexpected status ${response.status}`);\n}",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.d.ts#L112-L122",
       "sources": [
@@ -582,7 +580,7 @@
       "when": "Logging or displaying an error value from a non-2xx response.",
       "guidance": "On a non-2xx response the client reads response.text() and tries JSON.parse; when parsing fails it returns the string unchanged. So error can be an object, a string, or an empty string for an empty body. Guard with typeof error === 'string' before logging or rendering it, and fall back to response.status and response.statusText for the user-facing message. The client skips body parsing entirely for 204 responses, HEAD responses and responses with Content-Length: 0 (without chunked transfer encoding), which resolve with error undefined.",
       "avoid": "Reading error.message directly off an unknown value, or assuming every error body is JSON.",
-      "prefer": "const message = typeof error === 'string' ? error : (error as { message?: string } | undefined)?.message ?? response.statusText;",
+      "prefer": "const message = typeof error === 'string' && error ? error : (error as { message?: string } | undefined)?.message ?? response.statusText;",
       "checklist": [
         "Guard typeof error === 'string' before field access.",
         "Fall back to response.status/statusText for the user-facing message.",
@@ -638,7 +636,7 @@
         "Handle data being undefined for 204, HEAD and empty 200 bodies.",
         "Read response.headers/response.status from the result when the body was parsed."
       ],
-      "example": "const csv = await api.GET('/export.csv', { parseAs: 'text' });\nif (csv.error) throw new Error('export failed');\nwriteFile(csv.data ?? '');\n\n// 204 No Content resolves with data: undefined\nconst { data, error, response } = await api.DELETE('/sessions/{id}', {\n  params: { path: { id } },\n});\nif (response.status !== 204) throw new Error(`unexpected ${response.status}`);",
+      "example": "const csv = await api.GET('/export.csv', { parseAs: 'text' });\nif (!csv.response.ok) throw new Error('export failed');\nawait writeFile('export.csv', csv.data ?? '');\n\n// 204 No Content resolves with data: undefined\nconst { data, error, response } = await api.DELETE('/sessions/{id}', {\n  params: { path: { id } },\n});\nif (response.status !== 204) throw new Error(`unexpected ${response.status}`);",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L238-L265",
       "sources": [
@@ -704,7 +702,7 @@
       "appliesTo": "Caching, dedupe, offline stubs or feature-flag overrides in middleware",
       "severity": "should",
       "when": "A call must be answered without hitting the network.",
-      "guidance": "Returning a Response from onRequest stops the pipeline: the request is never sent, later onRequest handlers are skipped and onResponse handlers are skipped too, while the cached Response is still parsed into data/error like any other response. Return a clone rather than an instance whose body was already consumed, because Response bodies are single-use. A Response returned from onError has a similar effect for transport failures: the call proceeds as successful. Each request carries a random id in the middleware arguments, which is the cheap way to correlate log lines for one call.",
+      "guidance": "Returning a Response from onRequest stops the pipeline: the request is never sent, later onRequest handlers are skipped and onResponse handlers are skipped too, while the cached Response is still parsed into data/error like any other response. Return a clone rather than an instance whose body was already consumed, because Response bodies are single-use. A Response returned from onError replaces a transport failure in the same way, but the onResponse handlers still run for it. Each request carries a random id in the middleware arguments, which is the cheap way to correlate log lines for one call.",
       "avoid": "Returning a cached Response after its body was read, or monkey-patching fetch to add caching.",
       "prefer": "onRequest({ request }) { const hit = cache.get(key(request)); if (hit) return hit.clone(); }",
       "checklist": [
@@ -713,7 +711,7 @@
         "Remember onResponse is skipped for short-circuited responses.",
         "Use the middleware id to correlate logs across handlers."
       ],
-      "example": "const cache = new Map<string, Response>();\nconst key = (request: Request) => `${request.method}:${request.url}`;\n\nconst cacheMiddleware: Middleware = {\n  onRequest({ request }) {\n    const cached = cache.get(key(request));\n    if (cached) return cached.clone(); // skips fetch and the remaining chain\n  },\n  onResponse({ request, response }) {\n    if (response.ok) cache.set(key(request), response.clone());\n  },\n};",
+      "example": "const cache = new Map<string, Response>();\nconst key = (request: Request) => `${request.method}:${request.url}`;\n\nconst cacheMiddleware: Middleware = {\n  onRequest({ request }) {\n    const cached = cache.get(key(request));\n    if (cached) return cached.clone(); // skips fetch and the remaining chain\n  },\n  onResponse({ request, response }) {\n    if (request.method === 'GET' && response.ok) cache.set(key(request), response.clone());\n  },\n};",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/middleware-auth.md#L65-L96",
       "sources": [
@@ -754,14 +752,14 @@
       "appliesTo": "Middleware and bodySerializer implementations",
       "severity": "should",
       "when": "A middleware or serializer inspects or copies a request or response body.",
-      "guidance": "Native Request and Response bodies are single-use. openapi-fetch deliberately does not clone them for you, so a middleware that calls await response.json() without response.clone() consumes the body and the client cannot parse it for the caller. Read with response.clone().json(), and construct a fresh new Response(body, init) or new Request(...) when you need to change headers or status. The same discipline applies to serializers: return a new FormData per call instead of a shared instance, and do not reuse a Request object across retries.",
+      "guidance": "Native Request and Response bodies are single-use. openapi-fetch deliberately does not clone them for you, so a middleware that calls await response.json() without response.clone() consumes the body and the client cannot parse it for the caller. Read with response.clone().json(), and construct a fresh new Response(body, init) when you need to change the headers or status of a response. Request headers can be set in place with request.headers.set(); use new Request(...) for other changes. The same discipline applies to serializers: return a new FormData per call instead of a shared instance, and do not reuse a Request object across retries.",
       "avoid": "await response.json() followed by return undefined in onResponse, leaving the caller with an unreadable body.",
       "prefer": "const peek = await response.clone().json(); // log it, then return undefined",
       "checklist": [
         "Always read middleware bodies through clone().",
         "Create a new Response when changing status or headers.",
         "Never share a Request or FormData instance between calls.",
-        "Check response.bodyUsed when debugging an empty parsed body."
+        "Check response.bodyUsed when a call rejects with a TypeError about the body."
       ],
       "example": "const loggingMiddleware: Middleware = {\n  async onResponse({ response, schemaPath }) {\n    if (!response.ok) {\n      const body = await response.clone().text(); // clone: keep the original readable\n      log.warn('http_error', { schemaPath, status: response.status, body });\n    }\n    return undefined; // leave the response untouched\n  },\n};",
       "exampleLang": "ts",
@@ -811,7 +809,7 @@
         "Assert URL, method, headers and parsed body of the captured Request.",
         "Cover the error branch by returning a 4xx/5xx Response from the spy."
       ],
-      "example": "const mockFetch = vi.fn(async () => Response.json({ id: 1, title: 'Hello' }));\nconst api = createClient<paths>({\n  baseUrl: 'https://my-site.com/api/v1',\n  fetch: mockFetch,\n});\n\nawait api.PUT('/tag', { body: { name: 'test' } });\n\nconst req: Request = mockFetch.mock.calls[0][0];\nexpect(new URL(req.url).pathname).toBe('/api/v1/tag');\nexpect(req.method).toBe('PUT');\nexpect(req.headers.get('content-type')).toBe('application/json');\nexpect(await req.json()).toEqual({ name: 'test' });",
+      "example": "const mockFetch = vi.fn(async (_request: Request) => Response.json({ id: 1, title: 'Hello' }));\nconst api = createClient<paths>({\n  baseUrl: 'https://my-site.com/api/v1',\n  fetch: mockFetch,\n});\n\nawait api.PUT('/tag', { body: { name: 'test' } });\n\nconst req: Request = mockFetch.mock.calls[0]![0];\nexpect(new URL(req.url).pathname).toBe('/api/v1/tag');\nexpect(req.method).toBe('PUT');\nexpect(req.headers.get('content-type')).toBe('application/json');\nexpect(await req.json()).toEqual({ name: 'test' });",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/testing.md#L9-L36",
       "sources": [
@@ -827,39 +825,40 @@
       "appliesTo": "Tests that need real status codes, headers and error bodies",
       "severity": "should",
       "when": "Testing components or handlers that consume HTTP responses.",
-      "guidance": "For response-side tests, intercept at the network layer with Mock Service Worker: setupServer() in Node, http.get(...) with HttpResponse.json(body, { status }) per test, and server.listen() before the client is created so MSW can install its fetch. The client, its serializers and its middleware stay in the test path, and you can exercise the data/error branches by returning 4xx and 5xx statuses. Make onUnhandledRequest throw so an unexpected URL fails loudly, reset handlers after each test, and remember that a 204 or HEAD response has no body to parse.",
+      "guidance": "For response-side tests, intercept at the network layer with Mock Service Worker: setupServer() in Node, http.get(...) with HttpResponse.json(body, { status }) per test, and server.listen() before the client is created so MSW can install its fetch. The client, its serializers and its middleware stay in the test path, and you can exercise the data/error branches by returning 4xx and 5xx statuses. Set onUnhandledFrame: 'error' (onUnhandledRequest: 'error' in MSW 2) so an unexpected URL rejects, reset handlers after each test, and remember that a 204 or HEAD response has no body to parse.",
       "avoid": "Replacing the client with a stub that returns { data: ... } literals; it never exercises status handling or parsing.",
       "prefer": "server.use(http.get(url, () => HttpResponse.json(data, { status: 200 }))) and assert on the real result envelope.",
       "checklist": [
         "Start the MSW server (server.listen) before creating the client.",
         "Define per-test handlers with http.* and HttpResponse.",
-        "Make onUnhandledRequest throw so unexpected calls are visible.",
+        "Set the unhandled option to 'error' so unexpected calls are visible.",
         "Reset handlers after each test and close the server when done."
       ],
-      "example": "const server = setupServer();\n\nbeforeAll(() => {\n  server.listen({\n    onUnhandledRequest: (request) => {\n      throw new Error(`No handler for ${request.method} ${request.url}`);\n    },\n  });\n});\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n\ntest('my API call', async () => {\n  server.use(http.get('https://my-site.com/api/v1/foo', () => HttpResponse.json({ ok: true })));\n  const api = createClient<paths>({ baseUrl: 'https://my-site.com' });\n  const { data, error } = await api.GET('/api/v1/foo');\n  expect(error).toBeUndefined();\n  expect(data).toEqual({ ok: true });\n});",
+      "example": "const server = setupServer();\n\nbeforeAll(() => server.listen({ onUnhandledFrame: 'error' })); // MSW 2: onUnhandledRequest\nafterEach(() => server.resetHandlers());\nafterAll(() => server.close());\n\ntest('my API call', async () => {\n  server.use(http.get('https://my-site.com/api/v1/foo', () => HttpResponse.json({ ok: true })));\n  const api = createClient<paths>({ baseUrl: 'https://my-site.com' });\n  const { data, error } = await api.GET('/api/v1/foo');\n  expect(error).toBeUndefined();\n  expect(data).toEqual({ ok: true });\n});",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/testing.md#L38-L90",
       "sources": [
-        "https://openapi-ts.dev/openapi-fetch/testing"
+        "https://openapi-ts.dev/openapi-fetch/testing",
+        "https://github.com/mswjs/msw/blob/e78b1ea0ae9bd9470b8ab859b5d50158fececb7b/src/core/shared-options.ts#L4-L17"
       ]
     },
     {
       "id": "OPENAPI-FETCH-BP-024",
       "topic": "serialization-and-testing",
-      "title": "Use the path-based client only when the path is chosen at runtime",
-      "appliesTo": "Code that selects an endpoint dynamically or prefers property-style access",
+      "title": "Use the path-based client for property-style calls, not for paths chosen at runtime",
+      "appliesTo": "Code that prefers property-style access or selects an endpoint dynamically",
       "severity": "should",
-      "when": "The endpoint path arrives as a runtime value, or you prefer client['/path'].GET() style calls.",
-      "guidance": "createPathBasedClient(options) is exactly wrapAsPathBasedClient(createClient(options)): it returns a client indexed by schema path, so client['/blogposts/{post_id}'].GET({ params: { path: { id } } }) stays fully typed even when the path itself is a runtime value. The cost is a Proxy lookup per path (memoised after the first access), a second object to configure, and no way to register middleware on it directly - attach middleware to the core client and wrap it. Prefer client.GET('/path', ...) for ordinary calls: it keeps the pathname in type errors and avoids the extra indirection.",
-      "avoid": "Indexing the normal client with client[somePath], or passing dynamic strings to client.GET with a cast.",
-      "prefer": "createPathBasedClient<paths>({ baseUrl }) only where the path is dynamic; wrapAsPathBasedClient(core) when middleware is required.",
+      "when": "You prefer client['/path'].GET() style calls, or the endpoint path arrives as a runtime value.",
+      "guidance": "createPathBasedClient(options) is exactly wrapAsPathBasedClient(createClient(options)): it returns a client indexed by schema path, so client['/blogposts/{post_id}'].GET({ params: { path: { post_id: id } } }) is fully typed. When the path is a variable with a union type, TypeScript rejects pathClient[path].GET(...) if the operations differ, while client.GET(path, ...) accepts the union. The cost is a Proxy lookup per path (memoised after the first access), a second object to configure, and no way to register middleware on it directly - attach middleware to the core client and wrap it. Prefer client.GET('/path', ...) for ordinary calls: it keeps the pathname in type errors and avoids the extra indirection.",
+      "avoid": "Indexing the normal client with client[somePath], or casting a dynamic path to call pathClient[path].GET().",
+      "prefer": "client.GET(path, ...) with path typed as a union of schema paths; createPathBasedClient<paths>({ baseUrl }) for property-style calls, wrapAsPathBasedClient(core) when middleware is required.",
       "checklist": [
-        "Keep the normal client.GET('/schema/path') form for statically known endpoints.",
-        "Reach for createPathBasedClient when the path is a runtime variable.",
+        "Keep the normal client.GET('/schema/path') form for statically known endpoints and path variables.",
+        "Reach for createPathBasedClient when you prefer property-style calls.",
         "Use wrapAsPathBasedClient(core) when middleware must apply.",
         "Remember path-based calls still take params.path for template parameters."
       ],
-      "example": "// dynamic endpoint selection: the path is a variable\nconst pathClient = createPathBasedClient<paths>({ baseUrl: 'https://myapi.dev/v1' });\n\nfunction call(path: '/blogposts/{post_id}' | '/users/{id}', id: string) {\n  return pathClient[path].GET({ params: { path: { post_id: id, id } } } as never);\n}\n\n// equivalent for middleware users:\nconst core = createClient<paths>({ baseUrl: 'https://myapi.dev/v1' });\ncore.use(authMiddleware);\nconst wrapped = wrapAsPathBasedClient(core);",
+      "example": "// property-style call with a literal path\nconst pathClient = createPathBasedClient<paths>({ baseUrl: 'https://myapi.dev/v1' });\nawait pathClient['/blogposts/{post_id}'].GET({ params: { path: { post_id: 'my-post' } } });\n\n// dynamic endpoint selection: client.GET accepts a union of paths\nconst core = createClient<paths>({ baseUrl: 'https://myapi.dev/v1' });\nfunction call(path: '/blogposts/{post_id}' | '/users/{id}', id: string) {\n  return core.GET(path, { params: { path: { post_id: id, id } } });\n}\n\n// middleware goes on the core client:\ncore.use(authMiddleware);\nconst wrapped = wrapAsPathBasedClient(core);",
       "exampleLang": "ts",
       "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/docs/openapi-fetch/api.md#L46-L82",
       "sources": [

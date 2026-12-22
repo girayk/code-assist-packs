@@ -29,18 +29,18 @@ was verified against that checkout. The v12 API surface the rules rely on (`crea
 
 ## What this pack verifies
 
-The pack carries 7 selectors and 8 rule IDs — 4 blocking (`PGBOSS-002` … `PGBOSS-005`) and 4
-advisory (`PGBOSS-001`, `PGBOSS-006`, `PGBOSS-007`, `PGBOSS-008`):
+The pack carries 7 selectors and 8 rule IDs — 6 blocking (`PGBOSS-001` … `PGBOSS-005`, `PGBOSS-007`) and 2
+advisory (`PGBOSS-006`, `PGBOSS-008`):
 
 | Rule | Layer | Status | What it catches | Source |
 | --- | --- | --- | --- | --- |
-| `PGBOSS-001` | `new PgBoss(...)` constructor | advisory | constructor called with no connection string / options object | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512 |
+| `PGBOSS-001` | `new PgBoss(...)` constructor | blocking | constructor called with no connection string / options object | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/attorney.ts#L506-L512 |
 | `PGBOSS-002` | `boss.send(...)` argument 0 | blocking, paired test | `send()` with no queue name / request object → `boss requires all jobs to have a queue name` | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L12-L18 |
 | `PGBOSS-003` | `boss.work(...)` argument 0 | blocking, paired test | `work()` with no queue name → `queue name is required` | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/workers.md#L11-L16 |
 | `PGBOSS-004` | `boss.schedule(name, cron)` argument 1 | blocking, paired test | a missing, empty or non-string recurrence expression | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/scheduling.md#L151-L160 |
 | `PGBOSS-005` | `boss.insert(name, jobs)` argument 1 | blocking, paired test | a non-array job batch → `jobs argument should be an array` | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/docs/api/jobs.md#L338-L344 |
 | `PGBOSS-006` | `manifest` `engines.node` | advisory, manifest | declared Node.js range with no overlap with `>=22.12.0` | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13 |
-| `PGBOSS-007` | `boss.send(name, payload)` argument 1 | advisory (new) | a function literal as the payload → `send() cannot accept a function as the payload. Did you intend to use work()?` | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 |
+| `PGBOSS-007` | `boss.send(name, payload)` argument 1 | blocking | a function literal as the payload → `send() cannot accept a function as the payload. Did you intend to use work()?` | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 |
 | `PGBOSS-008` | `boss.send(name, data, options)` argument 2 | advisory (new) | a provably non-object third argument → `options should be an object` | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L171-L179 |
 
 `PGBOSS-001` … `PGBOSS-006` (5 selectors plus the manifest declaration) are preserved byte-identically

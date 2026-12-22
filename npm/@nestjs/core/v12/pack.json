@@ -206,7 +206,6 @@
         "reject": "undefined",
         "rule": {
           "id": "NEST-MOD-004",
-          "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L177-L182",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1123-L1132",
           "requirement": "An active module cannot contain undefined in imports.",
@@ -218,7 +217,6 @@
         "reject": "null",
         "rule": {
           "id": "NEST-MOD-005",
-          "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/scanner.ts#L183-L190",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/test/scanner.spec.ts#L1133-L1142",
           "requirement": "An active module cannot contain null in imports.",
@@ -321,9 +319,8 @@
         },
         "rule": {
           "id": "NEST-LIFE-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts",
-          "requirement": "Shutdown hook registration maps an explicit signal list and stringifies each supplied entry.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/nest-application-context.ts#L376-L380",
+          "requirement": "enableShutdownHooks() throws a TypeError for a nonempty string, an object or a number instead of a list of signals, and for a list that contains null or undefined.",
           "fix": "Pass an array of signal names without null entries or omit the argument."
         }
       },
@@ -352,9 +349,8 @@
         },
         "rule": {
           "id": "NEST-DISCOVERY-001",
-          "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/discovery/discovery-service.ts#L85-L158",
-          "requirement": "Discovery queries require an options object and a usable inclusion filter when filtering by module.",
+          "requirement": "getProviders() and getControllers() throw a TypeError for null options and for an include filter that is not an array.",
           "fix": "Supply an options object with an array of module classes or omit the filter."
         }
       },
@@ -376,9 +372,8 @@
         },
         "rule": {
           "id": "NEST-LAZY-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/lazy-module-loader/lazy-module-loader.ts",
-          "requirement": "The lazy loader invokes its callback and scans the returned module definition.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/injector/lazy-module-loader/lazy-module-loader.ts#L31-L39",
+          "requirement": "load() rejects with a TypeError when its argument is not a callable loader or the loader returns no module.",
           "fix": "Pass a callback returning a module class or a dynamic module definition."
         }
       }
@@ -737,7 +732,6 @@
         },
         "rule": {
           "id": "NEST-PIPE-003",
-          "advisory": true,
           "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/pipes/parse-enum.pipe.ts#L43-L51",
           "test": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/test/pipes/parse-enum.pipe.spec.ts#L58-L66",
           "requirement": "ParseEnumPipe throws during construction if its enum argument is missing or falsy.",
@@ -1170,8 +1164,7 @@
         },
         "rule": {
           "id": "NEST-CONTEXT-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/execution-context-host.ts",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/helpers/execution-context-host.ts#L38-L55",
           "requirement": "ExecutionContextHost.switchToHttp().getRequest() throws if the host was constructed with nullish arguments.",
           "fix": "Pass the handler argument array as the first constructor argument."
         }
@@ -1234,9 +1227,8 @@
         },
         "rule": {
           "id": "NEST-REFLECTOR-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts",
-          "requirement": "Reflector.getAllAndOverride iterates its targets argument, which cannot be null or undefined.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L264-L275",
+          "requirement": "Reflector.getAllAndOverride() iterates its targets argument and throws a TypeError when it is null or undefined.",
           "fix": "Pass an array of metadata targets, such as the handler and controller."
         }
       },
@@ -1265,9 +1257,8 @@
         },
         "rule": {
           "id": "NEST-REFLECTOR-002",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts",
-          "requirement": "Reflector.get reads KEY from its first argument, which cannot be null or undefined.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/core/services/reflector.service.ts#L120-L129",
+          "requirement": "Reflector.get() reads KEY from its first argument and throws a TypeError when it is null or undefined.",
           "fix": "Pass a metadata key or a decorator created by Reflector.createDecorator."
         }
       },
@@ -1298,9 +1289,8 @@
         },
         "rule": {
           "id": "NEST-ASYNC-CONTEXT-001",
-          "advisory": true,
           "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstoragerunstore-callback-args",
-          "requirement": "AsyncLocalStorage.run requires a callable callback as its second argument.",
+          "requirement": "AsyncLocalStorage.run() calls its second argument, so a value that is not a function throws a TypeError.",
           "fix": "Pass the function that should run with the specified store."
         }
       },
@@ -1330,9 +1320,8 @@
         },
         "rule": {
           "id": "NEST-ASYNC-CONTEXT-002",
-          "advisory": true,
           "source": "https://nodejs.org/docs/latest-v22.x/api/async_context.html#asynclocalstorageexitcallback-args",
-          "requirement": "AsyncLocalStorage.exit requires a callable callback as its first argument.",
+          "requirement": "AsyncLocalStorage.exit() calls its first argument, so a value that is not a function throws a TypeError.",
           "fix": "Pass the function that should run outside the current store."
         }
       }
@@ -1525,9 +1514,8 @@
         },
         "rule": {
           "id": "NEST-LOG-001",
-          "advisory": true,
-          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts",
-          "requirement": "Logger.overrideLogger rejects instances of subclasses of Logger.",
+          "source": "https://github.com/nestjs/nest/blob/v12.7.2/packages/common/services/logger.service.ts#L304-L309",
+          "requirement": "Logger.overrideLogger() throws for an instance of a class that extends Logger.",
           "fix": "Extend ConsoleLogger or supply a logger implementation."
         }
       }

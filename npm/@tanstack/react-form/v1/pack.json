@@ -52,10 +52,9 @@
         },
         "rule": {
           "id": "TQ-FORM-002",
-          "advisory": true,
-          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L139-L170",
+          "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L167-L175",
           "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
-          "requirement": "useField requires a field options object.",
+          "requirement": "useField() reads form and name from its argument and throws a TypeError when the argument is not an options object.",
           "fix": "Pass one field options object with the form instance and the field name."
         }
       }
@@ -77,10 +76,9 @@
           "expect": "present",
           "rule": {
             "id": "TQ-FORM-003",
-            "advisory": true,
-            "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FieldApi.ts#L609-L640",
+            "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FieldApi.ts#L738-L741",
             "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
-            "requirement": "Field options require the form instance and the field name.",
+            "requirement": "useField() throws while rendering when form or name is missing.",
             "fix": "Set form to the owning form API and name to the field path."
           }
         }
@@ -102,10 +100,9 @@
           "expect": "present",
           "rule": {
             "id": "TQ-FORM-004",
-            "advisory": true,
             "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L645-L705",
             "test": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/tests/useField.test.tsx#L14-L50",
-            "requirement": "The Field component forwards its props to useField and needs form and name.",
+            "requirement": "The imported Field component passes its props to useField() and throws while rendering when form or name is missing. form.Field supplies form itself.",
             "fix": "Pass the form instance and the field name to Field, or use form.Field which binds the form."
           }
         }
@@ -520,7 +517,7 @@
       "appliesTo": "typed form definitions",
       "severity": "should",
       "when": "You declare defaultValues or share the form type between components.",
-      "guidance": "Let one interface describe the data, then hand it to `defaultValues` so `useForm` infers `TFormData`, and let every `name`, `validators` callback and `onSubmit` value flow from that. TanStack Form does deep key inference: with `defaultValues: { name: '', age: 0 }` the string `name=\"age\"` type-checks and a typo such as `name=\"phone\"` is a TypeScript error instead of a silent undefined field. Avoid `as never`/`as any` casts on `defaultValues`, which collapse `DeepKeys` to `string` and remove that protection. When the server payload differs from the input shape, type the schema input (for example `z.input<typeof schema>`) rather than asserting.",
+      "guidance": "Let one interface describe the data, then hand it to `defaultValues` so `useForm` infers `TFormData`, and let every `name`, `validators` callback and `onSubmit` value flow from that. TanStack Form does deep key inference: with `defaultValues: { name: '', age: 0 }` the string `name=\"age\"` type-checks and a typo such as `name=\"phone\"` is a TypeScript error instead of a silent undefined field. Avoid casts on `defaultValues`: `as any` accepts every field name, and `as never` accepts none. When the server payload differs from the input shape, type the schema input (for example `z.input<typeof schema>`) rather than asserting.",
       "avoid": "defaultValues: {} as never, or duplicating the Person interface next to each field component.",
       "prefer": "One exported interface, used as defaultValues and as the generic source for formOptions.",
       "checklist": [
@@ -614,8 +611,8 @@
       "appliesTo": "app-level form module shared across routes and features",
       "severity": "should",
       "when": "More than one screen builds forms with the same design-system components.",
-      "guidance": "Call `createFormHookContexts()` once at module scope to get `fieldContext`, `formContext`, `useFieldContext` and `useFormContext`, then call `createFormHook({ fieldContext, formContext, fieldComponents, formComponents })` once to get `useAppForm`, `withForm`, `withFieldGroup` and `extendForm`. All four keys are required; extra keys are ignored. Registering components here is what lets `<form.AppField>` render `<field.TextField />` with fully inferred types. Export the hook from a single module so every form shares the same contexts - a `useFieldContext` from a different `createFormHookContexts()` call resolves to a different context and throws outside a matching field component.",
-      "avoid": "Calling createFormHookContexts() inside a component, or mixing context objects from two calls.",
+      "guidance": "Call `createFormHookContexts()` once at module scope to get `fieldContext`, `formContext`, `useFieldContext` and `useFormContext`, then call `createFormHook({ fieldContext, formContext, fieldComponents, formComponents })` once to get `useAppForm`, `withForm`, `withFieldGroup` and `extendForm`. All four keys are required; extra keys are ignored. Registering components here is what lets `<form.AppField>` render `<field.TextField />` with fully inferred types. Export the hook from a single module so every form shares the same contexts. In 1.33.6 every `createFormHookContexts()` call returns the same two context objects, so a second call only adds confusion. `useFieldContext` throws outside a component rendered through `form.AppField`.",
+      "avoid": "Calling createFormHookContexts() inside a component, or again in every feature module.",
       "prefer": "One appForm module exporting contexts, useAppForm and the pre-bound components.",
       "checklist": [
         "Call createFormHookContexts() once at module scope",
@@ -628,7 +625,8 @@
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/form-composition",
       "sources": [
         "https://tanstack.com/form/latest/docs/framework/react/reference/functions/createFormHook",
-        "https://tanstack.com/form/latest/docs/framework/react/reference/functions/createFormHookContexts"
+        "https://tanstack.com/form/latest/docs/framework/react/reference/functions/createFormHookContexts",
+        "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/createFormHook.tsx#L27-L29"
       ]
     },
     {
@@ -638,7 +636,7 @@
       "appliesTo": "form.Field and form.AppField call sites",
       "severity": "should",
       "when": "You render a field with a children render function.",
-      "guidance": "`form.Field` and `form.AppField` take a `children` render prop that receives the field API. Passing it as a JSX attribute keeps the type flow intact and works with `<field.TextField />` composition. If your ESLint config enables `react/no-children-prop`, the documented fix is to allow functions: `\"react/no-children-prop\": [true, { \"allowFunctions\": true }]`. Alternatively put the render function between the tags (`<form.Field name=\"a\">{(field) => ...}</form.Field>`), which is equivalent. Do not pass a pre-rendered element as children and expect it to receive the field - only the function form gets the field API.",
+      "guidance": "`form.Field` and `form.AppField` take a `children` render prop that receives the field API. Passing it as a JSX attribute keeps the type flow intact and works with `<field.TextField />` composition. If your ESLint config enables `react/no-children-prop`, the documented fix is to allow functions: `\"react/no-children-prop\": [\"error\", { \"allowFunctions\": true }]` (the docs show `true` as the severity, which ESLint rejects). Alternatively put the render function between the tags (`<form.Field name=\"a\">{(field) => ...}</form.Field>`), which is equivalent at runtime, but the rule reports that form when `allowFunctions` is on. Do not pass a pre-rendered element as children and expect it to receive the field - only the function form gets the field API.",
       "avoid": "<form.Field name=\"a\"><input /></form.Field> - the element never receives field.state.",
       "prefer": "<form.Field name=\"a\" children={(field) => ...} /> with allowFunctions enabled in lint.",
       "checklist": [
@@ -647,7 +645,7 @@
         "Read state only from the callback argument",
         "Keep the render callback small; extract a component instead"
       ],
-      "example": "// .eslintrc.json / eslint.config.js\n{\n  \"rules\": {\n    \"react/no-children-prop\": [true, { \"allowFunctions\": true }]\n  }\n}\n\n// usage\n<form.Field\n  name=\"firstName\"\n  children={(field) => <TextField field={field} label=\"First name\" />}\n/>",
+      "example": "// .eslintrc.json / eslint.config.js\n{\n  \"rules\": {\n    \"react/no-children-prop\": [\"error\", { \"allowFunctions\": true }]\n  }\n}\n\n// usage\n<form.Field\n  name=\"firstName\"\n  children={(field) => <TextField field={field} label=\"First name\" />}\n/>",
       "exampleLang": "json",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/basic-concepts",
       "sources": [
@@ -661,7 +659,7 @@
       "appliesTo": "components registered in createFormHook fieldComponents",
       "severity": "should",
       "when": "You build a reusable <TextField /> rendered as <field.TextField />.",
-      "guidance": "A registered field component lives outside the `children` render prop, so it gets the field from `useFieldContext<TData>()` and must subscribe to the meta it displays. Read `useSelector(field.store, (state) => state.meta.errors)` (or `.meta.isValid`) rather than `field.state.meta.errors` directly, otherwise the error list is not re-rendered when validation runs. The context value is a static class instance whose properties are reactive, so providing it does not by itself cause re-renders. `useFieldContext` throws if the component is used outside a `fieldComponent` passed to `createFormHook`.",
+      "guidance": "A registered field component lives outside the `children` render prop, so it gets the field from `useFieldContext<TData>()`. The documented way to read the meta it displays is `useSelector(field.store, (state) => state.meta.errors)` (or `.meta.isValid`) rather than `field.state.meta.errors` directly. In 1.33.6 a direct read is up to date too, because `form.AppField` provides a new field object on each change of value or meta, which re-renders every component that reads the context; the docs do not promise that. `useFieldContext` throws if the component is used outside a `fieldComponent` passed to `createFormHook`.",
       "avoid": "const field = useFieldContext(); return <em>{field.state.meta.errors[0]}</em>",
       "prefer": "const errors = useSelector(field.store, (state) => state.meta.errors)",
       "checklist": [
@@ -675,7 +673,8 @@
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/form-composition",
       "sources": [
         "https://tanstack.com/form/latest/docs/framework/react/guides/reactivity",
-        "https://tanstack.com/form/latest/docs/framework/react/reference/functions/createFormHookContexts"
+        "https://tanstack.com/form/latest/docs/framework/react/reference/functions/createFormHookContexts",
+        "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/react-form/src/useField.tsx#L232-L295"
       ]
     },
     {
@@ -756,8 +755,8 @@
       "appliesTo": "validators that need structured error information",
       "severity": "info",
       "when": "Your UI needs more than a message, or you mix string and object errors.",
-      "guidance": "A validator can return anything; `meta.errors` and `meta.errorMap[key]` are typed from that return value. Returning `{ isOldEnough: false }` keeps per-error metadata (codes, severity, i18n keys) available to the component. With a Standard Schema validator the shape changes: `state.errorMap.onChange` is typed as `Record<string, StandardSchemaV1Issue[]>`, keyed by field name, so iterate the record and map `issue.message` instead of interpolating the object. Mixing shapes is legal but forces the consumer to narrow every time - pick one convention per form.",
-      "avoid": "Rendering errorMap.onChange directly in JSX for a schema validator - it is a record of issue arrays.",
+      "guidance": "A validator can return any truthy value as an error (`0`, `''`, `false` and `null` count as valid); `meta.errors` and `meta.errorMap[key]` are typed from that return value. Returning `{ isOldEnough: false }` keeps per-error metadata (codes, severity, i18n keys) available to the component. With a form-level Standard Schema validator the shape changes: `form.state.errorMap.onChange` is typed as `Record<string, StandardSchemaV1Issue[]>`, keyed by field name, so iterate the record and map `issue.message` instead of interpolating the object. On a field, `field.state.meta.errorMap.onChange` is a plain array of issues. Mixing shapes is legal but forces the consumer to narrow every time - pick one convention per form.",
+      "avoid": "Rendering errorMap.onChange directly in JSX for a form-level schema validator - it is a record of issue arrays.",
       "prefer": "Return a string or a documented object from function validators; iterate the record for schema issues.",
       "checklist": [
         "Keep one error shape per form",
@@ -775,20 +774,20 @@
     {
       "id": "TANSTACK-FORM-BP-014",
       "topic": "validation-and-schemas",
-      "title": "Render errors from meta and use disableErrorFlat for per-phase UI",
+      "title": "Render errors from meta and use errorMap for per-phase UI",
       "appliesTo": "field error presentation",
       "severity": "should",
       "when": "You display multiple validation sources on one field.",
-      "guidance": "By default all sources (`onChange`, `onBlur`, `onSubmit`, `onDynamic`) are flattened into `field.state.meta.errors`; join or take the first entry for a simple message. When different sources deserve different treatment (inline hint for onChange, banner for onSubmit), read `meta.errorMap.onChange`, `meta.errorMap.onBlur`, `meta.errorMap.onSubmit` directly, and add the field prop `disableErrorFlat` to preserve the source list. Always render from meta rather than from local state so resets and server errors clear correctly.",
+      "guidance": "By default all sources (`onChange`, `onBlur`, `onSubmit`, `onDynamic`) are flattened into `field.state.meta.errors`; join or take the first entry for a simple message. When different sources deserve different treatment (inline hint for onChange, banner for onSubmit), read `meta.errorMap.onChange`, `meta.errorMap.onBlur`, `meta.errorMap.onSubmit` directly; `errorMap` is always keyed by source. The field prop `disableErrorFlat` does not change it: it only keeps errors that are arrays, such as schema issues, nested in `meta.errors`. Always render from meta rather than from local state so resets and server errors clear correctly.",
       "avoid": "field.state.meta.errors.toString() in a banner, or keeping a copied errors array in state.",
       "prefer": "meta.errorMap[source] per phase; meta.errors for a single summary line.",
       "checklist": [
         "Read errors from field.state.meta",
         "Use errorMap[source] for phase-specific messages",
-        "Add disableErrorFlat when sources must stay separate",
+        "Add disableErrorFlat only to keep each issue array nested in meta.errors",
         "Never store errors in component state"
       ],
-      "example": "<form.Field\n  name=\"email\"\n  disableErrorFlat\n  validators={{\n    onChange: ({ value }) => (!value.includes('@') ? 'Invalid email format' : undefined),\n    onBlur: ({ value }) => (!value.endsWith('.com') ? 'Only .com domains allowed' : undefined),\n    onSubmit: ({ value }) => (value.length < 5 ? 'Email too short' : undefined),\n  }}\n  children={(field) => (\n    <>\n      {field.state.meta.errorMap.onChange && <span>{field.state.meta.errorMap.onChange}</span>}\n      {field.state.meta.errorMap.onSubmit && <em role=\"alert\">{field.state.meta.errorMap.onSubmit}</em>}\n    </>\n  )}\n/>",
+      "example": "<form.Field\n  name=\"email\"\n  validators={{\n    onChange: ({ value }) => (!value.includes('@') ? 'Invalid email format' : undefined),\n    onBlur: ({ value }) => (!value.endsWith('.com') ? 'Only .com domains allowed' : undefined),\n    onSubmit: ({ value }) => (value.length < 5 ? 'Email too short' : undefined),\n  }}\n  children={(field) => (\n    <>\n      {field.state.meta.errorMap.onChange && <span>{field.state.meta.errorMap.onChange}</span>}\n      {field.state.meta.errorMap.onSubmit && <em role=\"alert\">{field.state.meta.errorMap.onSubmit}</em>}\n    </>\n  )}\n/>",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/custom-errors",
       "sources": [
@@ -802,12 +801,12 @@
       "appliesTo": "submit controls and form-level error UI",
       "severity": "should",
       "when": "You need to disable or annotate the submit action.",
-      "guidance": "`form.state.canSubmit` is false while the form has validation errors, and stays true until the form has been touched, so it does not block the very first submit. Combine it with `isPristine` (`!canSubmit || isPristine`) when you want to block submissions until the user changes something. Subscribe with `<form.Subscribe selector={(s) => [s.canSubmit, s.isSubmitting] as const}>` so only the button re-renders. Prefer `aria-disabled` over `disabled` for accessibility, and keep the button clickable so invalid submissions still run validators and surface messages.",
+      "guidance": "`form.state.canSubmit` is false while the form has validation errors, and stays true until the form has been touched, so it does not block the very first submit. Combine it with `isPristine` (`!canSubmit || isPristine`) when you want to mark the form as not ready until the user changes something. Subscribe with `<form.Subscribe selector={(s) => [s.canSubmit, s.isSubmitting] as const}>` so only the button re-renders. Prefer `aria-disabled` over `disabled` for accessibility. It does not stop the click: a submit attempt on an invalid form calls `onSubmitInvalid`, and from the second attempt on it also re-runs the field validators, so messages surface.",
       "avoid": "Scanning fields yourself to compute validity, or replacing aria-disabled with a hard disabled button.",
       "prefer": "form.Subscribe on [canSubmit, isSubmitting]; aria-disabled for the accessible state.",
       "checklist": [
         "Read canSubmit from form state via Subscribe or useSelector",
-        "Combine with isPristine when the first submit must stay available",
+        "Combine with isPristine to mark an unchanged form as not ready",
         "Use aria-disabled for accessibility",
         "Let invalid submits run validators so errors appear"
       ],
@@ -845,16 +844,16 @@
       "appliesTo": "fields or forms with both sync and async validators",
       "severity": "should",
       "when": "You define both onBlur and onBlurAsync (or onChange and onChangeAsync) on the same field or form.",
-      "guidance": "The synchronous validator runs first; the asynchronous counterpart runs only if the sync one succeeded. Add `asyncAlways: true` to the form options or field options when the async check must run regardless of the sync result (for example an availability check whose message should replace the format error). Async results land in `meta.errorMap[source]` and `meta.isValidating` flips while the request is pending - use `isValidating` to render a spinner instead of a stale error.",
+      "guidance": "The synchronous validator runs first; for a field validator, and on submit, the asynchronous counterpart runs only if the sync one succeeded. A form-level async validator also runs on change and blur after its sync validator failed. `asyncAlways: true` in the form or field options runs the async check regardless of the sync result. Both results use the same `errorMap[source]` key, so the async result replaces the sync one: when the async check passes, the sync error is gone and the form submits the invalid value. With `asyncAlways`, repeat the sync rule in the async validator. `meta.isValidating` is true while the request is pending - use `isValidating` to render a spinner instead of a stale error.",
       "avoid": "Assuming both errors are reported at once, or ignoring isValidating when rendering errors.",
-      "prefer": "asyncAlways: true when the server verdict must win; isValidating for pending UI.",
+      "prefer": "asyncAlways: true only when the async validator repeats the sync rule; isValidating for pending UI.",
       "checklist": [
         "Keep the cheap rule in the sync key",
-        "Set asyncAlways: true if the async verdict must override the sync one",
+        "With asyncAlways: true, repeat the sync rule in the async validator",
         "Render a pending state from meta.isValidating",
         "Expect the async result in meta.errorMap[source]"
       ],
-      "example": "const form = useForm({\n  defaultValues: { age: 0 },\n  asyncAlways: true, // run onBlurAsync even when onBlur already failed\n  validators: {\n    onBlur: ({ value }) => (value < 13 ? 'You must be at least 13' : undefined),\n    onBlurAsync: async ({ value }) => {\n      const currentAge = await fetchCurrentAgeOnProfile()\n      return value < currentAge ? 'You can only increase the age' : undefined\n    },\n  },\n})",
+      "example": "const form = useForm({\n  defaultValues: { age: 0 },\n  validators: {\n    onBlur: ({ value }) => (value.age < 13 ? 'You must be at least 13' : undefined),\n    // on submit this runs only when onBlur passed\n    onBlurAsync: async ({ value }) => {\n      const currentAge = await fetchCurrentAgeOnProfile()\n      return value.age < currentAge ? 'You can only increase the age' : undefined\n    },\n  },\n})",
       "exampleLang": "ts",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/validation"
     },
@@ -865,7 +864,7 @@
       "appliesTo": "field and form listeners",
       "severity": "should",
       "when": "A listener performs logging, autosave or an API request.",
-      "guidance": "Listeners fire on `onChange`, `onBlur`, `onMount`, `onSubmit` and `onUnmount`, and field listeners also have `onGroupSubmit`. Field listeners receive the field's `{ value, fieldApi, formApi }`; form-level `onChange`/`onBlur` listeners receive `{ formApi, fieldApi }` for whichever field fired, while `onMount`/`onSubmit` receive `{ formApi }`. Add `onChangeDebounceMs` / `onBlurDebounceMs` when the listener hits an API, and use a listener to cascade state (`form.setFieldValue('province', '')` when the country changes) instead of writing the logic in three separate `onChange` handlers.",
+      "guidance": "Field listeners fire on `onChange`, `onBlur`, `onMount`, `onSubmit`, `onUnmount` and `onGroupSubmit` and receive `{ value, fieldApi }` (the form is `fieldApi.form`). Form-level `onChange`/`onBlur` listeners receive `{ formApi, fieldApi }` for whichever field fired, while `onMount`/`onSubmit` receive `formApi`. Add `onChangeDebounceMs` / `onBlurDebounceMs` when the listener hits an API, and use a listener to cascade state (`form.setFieldValue('province', '')` when the country changes) instead of writing the logic in three separate `onChange` handlers.",
       "avoid": "A form-level onChange listener calling handleSubmit() on every keystroke with no debounce.",
       "prefer": "listeners: { onChangeDebounceMs: 500, onChange: ({ fieldApi }) => ... }",
       "checklist": [
@@ -908,14 +907,14 @@
       "appliesTo": "forms seeded from an API",
       "severity": "should",
       "when": "Default values come from a fetch.",
-      "guidance": "`useForm` creates its FormApi once and takes `defaultValues` at that moment, so a value that arrives later does not backfill the form. Fetch first (TanStack Query's `useQuery`, or a server loader) and render the form only after the data is available, seeding `defaultValues` from the query result with fallbacks (`data?.firstName ?? ''`). This keeps the loading spinner explicit and preserves the type inference of `defaultValues`. If the data must arrive after mount, apply it explicitly with `form.reset(values)` or a listener rather than expecting the form to pick it up.",
+      "guidance": "`useForm` applies changed `defaultValues` on a later render only while the form is untouched, so data that arrives after the user started typing does not backfill the form. Fetch first (TanStack Query's `useQuery`, or a server loader) and render the form only after the data is available, seeding `defaultValues` from the query result with fallbacks (`data?.firstName ?? ''`). This keeps the loading spinner explicit and preserves the type inference of `defaultValues`. To load late data into a touched form, pass it through `defaultValues` and call `form.reset()` after that render.",
       "avoid": "useForm({ defaultValues: { name: '' } }) then setState after fetch and hoping the field updates.",
-      "prefer": "Fetch with useQuery, return early while isLoading, then build useForm from data.",
+      "prefer": "Fetch with useQuery, build defaultValues from data, and return the loading state while isLoading.",
       "checklist": [
-        "Fetch before calling useForm",
+        "Show the fields only after the data has arrived",
         "Render a loading state instead of an empty form",
         "Provide fallbacks for every field in defaultValues",
-        "Use form.reset(values) for data that arrives later"
+        "Call form.reset() once the new defaultValues are rendered to update a touched form"
       ],
       "example": "const { data, isLoading } = useQuery({\n  queryKey: ['person'],\n  queryFn: fetchPerson,\n})\n\nconst form = useForm({\n  defaultValues: {\n    firstName: data?.firstName ?? '',\n    lastName: data?.lastName ?? '',\n  },\n})\n\nif (isLoading) return <p>Loading...</p>\nreturn <PersonForm form={form} />",
       "exampleLang": "tsx",
@@ -1020,7 +1019,7 @@
       "appliesTo": "stepper and wizard forms",
       "severity": "info",
       "when": "A long form is split into steps that each need their own validation and submit.",
-      "guidance": "`<form.FormGroup name=\"step1\">` renders a sub-form for the object at that path. The group API has form-like methods (`handleSubmit`, `deleteField`, `insertFieldValue`, ...) and can declare `validators` and `listeners` of its own; a group's `onGroupSubmit` / `onGroupSubmitInvalid` fire when `group.handleSubmit()` runs, so you can advance a step without submitting the parent. The parent's `form.handleSubmit()` still validates the whole tree. Give each group a `name` that exists in `defaultValues`, and use `onSubmitMeta` per group when a step needs its own metadata.",
+      "guidance": "`<form.FormGroup name=\"step1\">` renders a sub-form for the object at that path. The group API has form-like methods (`handleSubmit`, `deleteField`, `insertFieldValue`, ...) and can declare `validators` and `listeners` of its own; a group's `onGroupSubmit` / `onGroupSubmitInvalid` fire when `group.handleSubmit()` runs, so you can advance a step without submitting the parent. The parent's `form.handleSubmit()` runs the form's own validators and those of the mounted fields, not the group's or those of unmounted steps, so give the parent form the full schema too. Give each group a `name` that exists in `defaultValues`, and use `onSubmitMeta` per group when a step needs its own metadata.",
       "avoid": "Building several independent forms and stitching their values together on the final step.",
       "prefer": "<form.FormGroup name=\"step1\" onGroupSubmit={...}> with group.handleSubmit().",
       "checklist": [
@@ -1029,7 +1028,7 @@
         "Submit the step with group.handleSubmit()",
         "Use onGroupSubmit / onGroupSubmitInvalid for step transitions"
       ],
-      "example": "const form = useForm({\n  defaultValues: {\n    step1: { name: '' },\n    step2: { age: 0 },\n  },\n})\n\n<>\n  {step === 0 ? (\n    <form.FormGroup\n      name=\"step1\"\n      onGroupSubmit={() => setStep(1)}\n      onGroupSubmitInvalid={() => setStep(0)}\n      children={(group) => (\n        <form.Field name=\"step1.name\" children={(field) => <>{/* ... */}</>} />\n      )}\n    />\n  ) : null}\n</>",
+      "example": "const form = useForm({\n  defaultValues: {\n    step1: { name: '' },\n    step2: { age: 0 },\n  },\n})\n\n<>\n  {step === 0 ? (\n    <form.FormGroup\n      name=\"step1\"\n      onGroupSubmit={() => setStep(1)}\n      onGroupSubmitInvalid={() => setStep(0)}\n      children={(group) => (\n        <>\n          <form.Field name=\"step1.name\" children={(field) => <>{/* ... */}</>} />\n          <button type=\"button\" onClick={() => group.handleSubmit()}>Next</button>\n        </>\n      )}\n    />\n  ) : null}\n</>",
       "exampleLang": "tsx",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/form-groups"
     },
@@ -1106,7 +1105,7 @@
       "appliesTo": "async submit validators and server responses",
       "severity": "should",
       "when": "A submit validator or onSubmit handler receives per-field errors from a server.",
-      "guidance": "A form-level validator (typically `onSubmitAsync`) may return `{ form: 'message', fields: { ... } }`; `fields` keys are field paths, including nested ones such as `'socials[0].url'`, and the messages appear on those fields' errors. `isGlobalFormValidationError(error)` narrows that shape when you handle the value yourself. Prefer returning the object from the validator over calling `setFieldMeta` in `onSubmit`, because the validator result participates in `canSubmit` and is cleared by the next validation run.",
+      "guidance": "A form-level validator (typically `onSubmitAsync`) may return `{ form: 'message', fields: { ... } }`; `fields` keys are field paths, including nested ones such as `'socials[0].url'`, and the messages appear on those fields' errors. `isGlobalFormValidationError(error)` narrows that shape when you handle the value yourself. Prefer returning the object from the validator over calling `setFieldMeta` in `onSubmit`, because then `onSubmit` does not run and the form is not marked as submitted. After `setFieldMeta` in `onSubmit`, `isSubmitSuccessful` is true, and an error under a key without a validator, such as `onServer`, stays when the user edits the field.",
       "avoid": "Throwing from onSubmitAsync for validation problems, or string-coercing the error map.",
       "prefer": "return { form: 'Invalid data', fields: { 'details.email': 'Required' } } from onSubmitAsync.",
       "checklist": [
@@ -1129,7 +1128,7 @@
       "appliesTo": "reset buttons inside a <form>",
       "severity": "should",
       "when": "You render a reset control for the form.",
-      "guidance": "`<button type=\"reset\">` triggers the browser's own reset, which restores the initial HTML values of inputs (notably `<select>`) behind the store's back. Either call `event.preventDefault()` in the click handler before `form.reset()`, or use `type=\"button\"`. `form.reset(values?, opts?)` resets values and field meta to the defaults; when you pass `values` it also replaces `defaultValues` unless you pass `{ keepDefaultValues: true }`. Reset the whole form with `form.reset()` and a single field with `form.resetField(name)`.",
+      "guidance": "`<button type=\"reset\">` triggers the browser's own reset, which restores the initial HTML values of inputs (notably `<select>`) behind the store's back. Either call `event.preventDefault()` in the click handler before `form.reset()`, or use `type=\"button\"`. `form.reset(values?, opts?)` resets values and field meta to the defaults; when you pass `values` it also replaces `defaultValues` unless you pass `{ keepDefaultValues: true }`. With `useForm` that replacement is lost: the next render of the component restores its own `defaultValues` and the values with them. Pass new defaults through the `defaultValues` option instead. Reset the whole form with `form.reset()` and a single field with `form.resetField(name)`.",
       "avoid": "<button type=\"reset\" onClick={() => form.reset()}> - the native reset still runs.",
       "prefer": "onClick={(event) => { event.preventDefault(); form.reset() }} or type=\"button\".",
       "checklist": [
@@ -1142,7 +1141,8 @@
       "exampleLang": "tsx",
       "source": "https://tanstack.com/form/latest/docs/framework/react/guides/basic-concepts",
       "sources": [
-        "https://tanstack.com/form/latest/docs/framework/react/guides/validation"
+        "https://tanstack.com/form/latest/docs/framework/react/guides/validation",
+        "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/packages/form-core/src/FormApi.ts#L1755-L1783"
       ]
     }
   ]

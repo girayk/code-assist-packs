@@ -275,7 +275,7 @@
         "Use compilationMode: 'annotation' when only `'use memo'` components should be compiled.",
         "Expect fatal compiler diagnostics to fail the build, not to be warnings."
       ],
-      "example": "npm install -D oxc-transform-react\n\n// vite.config.js\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\nexport default defineConfig({\n  plugins: [react({ compiler: { reportDiagnostics: true } })],\n})",
+      "example": "// npm install -D oxc-transform-react\n\n// vite.config.js\nimport { defineConfig } from 'vite'\nimport react from '@vitejs/plugin-react'\n\nexport default defineConfig({\n  plugins: [react({ compiler: { reportDiagnostics: true } })],\n})",
       "exampleLang": "js",
       "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L23-L31",
       "sources": [
@@ -298,7 +298,7 @@
         "Import reactCompilerPreset as a named export of @vitejs/plugin-react.",
         "Install @rolldown/plugin-babel, babel-plugin-react-compiler and @babel/core as devDependencies.",
         "Use target: '17' or '18' to get react-compiler-runtime instead of react/compiler-runtime.",
-        "Narrow the preset with myPreset.rolldown.filter.id.exclude for non-React folders."
+        "Narrow the preset with myPreset.rolldown.filter.id = { exclude: [...] } for non-React folders (filter.id is not set by default)."
       ],
       "example": "// vite.config.js\nimport babel from '@rolldown/plugin-babel'\nimport react, { reactCompilerPreset } from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nconst preset = reactCompilerPreset({ compilationMode: 'annotation' })\n// skip folders that never contain components\npreset.rolldown.filter.id = { exclude: ['src/legacy/**'] }\n\nexport default defineConfig({\n  plugins: [react(), babel({ presets: [preset] })],\n})",
       "exampleLang": "js",
@@ -388,7 +388,7 @@
       "appliesTo": "serve vs build, NODE_ENV, server.hmr, bundled dev and direct Rolldown runs",
       "severity": "should",
       "when": "Debugging missing HMR in dev, or wondering whether refresh code survives into a production bundle.",
-      "guidance": "`calculateSkipFastRefresh(isProduction, command, hmr)` returns true for `isProduction`, `command === 'build'` or `hmr === false`; `vite:react:config-post` recomputes it from `process.env.NODE_ENV`, the command and `userConfig.server?.hmr` and forces `oxc.jsx.refresh: false` when skipping. The first config hook sets `refresh = command === 'serve' && !opts.compiler`. `transformIndexHtml` injects the preamble only while `!skipFastRefresh` (and, for the refresh plugin, `!isBundledDev`; the full-bundle-mode plugin does the opposite). `vite:react-refresh` also adds `react`, `react-dom`, the jsx and jsx-dev runtimes to `optimizeDeps.include` and silences the React 19 \"use client\" warning through `silenceUseClientWarning`. Driven by Rolldown directly, the plugin only patches `options.transform.jsx` and emits no `import.meta.hot` code.",
+      "guidance": "`calculateSkipFastRefresh(isProduction, command, hmr)` returns true for `isProduction`, `command === 'build'` or `hmr === false`; `vite:react:config-post` recomputes it from `process.env.NODE_ENV`, the command and `userConfig.server?.hmr` and forces `oxc.jsx.refresh: false` when skipping. The first config hook sets `refresh = command === 'serve' && !opts.compiler`. `transformIndexHtml` injects the preamble only while `!skipFastRefresh` (and, for the refresh plugin, `!isBundledDev`; the full-bundle-mode plugin does the opposite). `vite:react-refresh` also adds `react`, `react-dom`, the jsx and jsx-dev runtimes to `optimizeDeps.include` and silences the bundler's \"use client\" directive warning through `silenceUseClientWarning`. Driven by Rolldown directly, the plugin only patches `options.transform.jsx` and emits no `import.meta.hot` code.",
       "avoid": "Looking for /@react-refresh or HMR code in a production build, or expecting HMR with server.hmr: false.",
       "prefer": "Test HMR under `vite dev` with server.hmr enabled and NODE_ENV unset (or development).",
       "checklist": [
@@ -397,7 +397,7 @@
         "react, react-dom and the jsx runtimes are pre-bundled through optimizeDeps.include.",
         "A direct Rolldown build produces no import.meta.hot code."
       ],
-      "example": "// vite dev with production env is a common trap:\n//   NODE_ENV=production vite dev   -> $RefreshSig$ is not defined (fixed in 6.0.4)\n// keep NODE_ENV unset, or run a real build:\n//   vite build   -> oxc.jsx.refresh is forced to false\n\n// vite.config.js\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [react()],\n  server: { hmr: true }, // hmr: false turns Fast Refresh off\n})",
+      "example": "// vite dev with production env is a common trap:\n//   NODE_ENV=production vite dev   -> no Fast Refresh (before 6.0.4: $RefreshSig$ is not defined)\n// keep NODE_ENV unset, or run a real build:\n//   vite build   -> oxc.jsx.refresh is forced to false\n\n// vite.config.js\nimport react from '@vitejs/plugin-react'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  plugins: [react()],\n  server: { hmr: true }, // hmr: false turns Fast Refresh off\n})",
       "exampleLang": "js",
       "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/src/index.ts#L107-L119",
       "sources": [
@@ -414,7 +414,7 @@
       "appliesTo": "React modules edited with HMR enabled",
       "severity": "should",
       "when": "A module exports components together with constants, helpers or types and is edited during development.",
-      "guidance": "Fast Refresh only preserves state when a module's exports stay component-shaped: when the export signature changes incompatibly the module is invalidated and the update propagates up. Plain constants may live next to a component - the plugin only invalidates the module when their value changes - but non-component exports (random values, HOCs that change identity, mixed object exports) break the refresh boundary and force a full reload. Enforce it mechanically with the react-refresh ESLint rule, the Oxlint `react/only-export-components` rule or the Biome `useComponentExportOnlyModules` rule and keep each file to one component family.",
+      "guidance": "Fast Refresh only preserves state when a module's exports stay component-shaped: when the export signature changes incompatibly the module is invalidated and the update propagates up. Primitive constants may live next to a component - the plugin only invalidates the module when their value changes - but other non-component exports (arrays, objects, random values) are compared by identity, so every edit invalidates the module and the update goes up to the importers, in the worst case as a full reload. Enforce it mechanically with the react-refresh ESLint rule, the Oxlint `react/only-export-components` rule or the Biome `useComponentExportOnlyModules` rule and keep each file to one component family.",
       "avoid": "Mixing mutable module-level objects, anonymous default exports or runtime-random values into a component module.",
       "prefer": "One component (or a compound component family) per file; constants only when their value is stable.",
       "checklist": [
@@ -423,7 +423,7 @@
         "Split shared helpers into their own module.",
         "If an incompatible export change appears, expect the module to be invalidated and HMR to propagate."
       ],
-      "example": "// good: `sizes` is a constant, only `Button` changes shape\nexport const sizes = ['sm', 'md', 'lg']\nexport function Button({ size = 'md' }) {\n  return <button data-size={size} />\n}\n\n// avoid: a new object identity on every edit invalidates the module\nexport const theme = { primary: Math.random() > 0.5 ? 'red' : 'blue' }",
+      "example": "// good: `defaultSize` is a primitive constant, only `Button` changes shape\nexport const defaultSize = 'md'\nexport function Button({ size = defaultSize }) {\n  return <button data-size={size} />\n}\n\n// avoid: a new object identity on every edit invalidates the module\nexport const theme = { primary: Math.random() > 0.5 ? 'red' : 'blue' }",
       "exampleLang": "jsx",
       "source": "https://github.com/vitejs/vite-plugin-react/blob/03aa88262b1f54e180b08880221e61fd2c8b2a82/packages/plugin-react/README.md#L198-L204",
       "sources": [

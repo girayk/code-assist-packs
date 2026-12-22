@@ -351,9 +351,8 @@
         },
         "rule": {
           "id": "REACT-016",
-          "advisory": true,
-          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react/src/ReactHooks.js#L87-L133",
-          "requirement": "React effect hooks expect a supplied setup callback.",
+          "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberCommitEffects.js#L173-L176",
+          "requirement": "React calls the first argument of an effect hook when the component mounts, so a value that is not a function throws a TypeError.",
           "fix": "Pass an effect setup function as the first argument."
         }
       }
@@ -575,16 +574,16 @@
       "appliesTo": "React 19 development builds",
       "severity": "should",
       "when": "Setting up the root render for a new app or library test harness",
-      "guidance": "Wrap the root in <StrictMode> so React development builds re-render components an extra time, re-run Effects an extra time, re-run ref callbacks an extra time, and check for deprecated API usage. These checks only exist in development and never affect production, and there is no way to opt out inside a StrictMode tree. Every warning is a real impurity or a missing cleanup: fix it rather than working around it. Because StrictMode double-invokes setup and cleanup, every Effect must undo its own setup.",
+      "guidance": "Wrap the root in <StrictMode> so React development builds re-render components an extra time, re-run Effects an extra time, re-run ref callbacks an extra time, and check for deprecated API usage. These checks only exist in development and never affect production, and there is no way to opt out inside a StrictMode tree. What breaks or warns under these checks is an impurity, a missing cleanup or a deprecated API: fix it rather than working around it. Because StrictMode runs an extra setup and cleanup cycle, an Effect that sets something up must undo it.",
       "avoid": "Removing <StrictMode> to silence a warning about double rendering or double Effects",
       "prefer": "<StrictMode> around the root plus Effect cleanup functions that mirror their setup",
       "checklist": [
         "root.render(<StrictMode><App /></StrictMode>) in development",
-        "Every Effect returns a cleanup that reverses its setup",
+        "Every Effect that sets something up returns a cleanup that reverses it",
         "Ref callbacks return a cleanup function instead of null handling",
         "Deprecation warnings surfaced by StrictMode are removed"
       ],
-      "example": "import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nconst root = createRoot(document.getElementById('root'));\nroot.render(\n  <StrictMode>\n    <App />\n  </StrictMode>\n);",
+      "example": "import { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\n\nconst root = createRoot(document.getElementById('root')!);\nroot.render(\n  <StrictMode>\n    <App />\n  </StrictMode>\n);",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/StrictMode.md"
     },
@@ -684,7 +683,7 @@
       "avoid": "const [fullName, setFullName] = useState('') updated from an Effect; storing both isSaving and isError",
       "prefer": "const fullName = firstName + ' ' + lastName; computed inline, plus one status enum instead of booleans",
       "checklist": [
-        "Every state value is required to remember something the user did",
+        "Every state value remembers something that cannot be computed from props or other state",
         "No state is recomputed from props or other state in an Effect",
         "Mutually exclusive conditions are one enum, not several booleans",
         "Duplicated items are referenced by id instead of copied",
@@ -709,7 +708,7 @@
         "No Effect clears or re-initialises state in response to a prop change",
         "Keys are stable ids from data, never generated during render"
       ],
-      "example": "// ✅ a new key remounts EditForm with empty state\n<>\n  {contacts.map((contact) => (\n    <EditForm key={contact.id} contact={contact} />\n  ))}\n</>\n\n// 🔴 Effect-driven reset: one extra render and easy to miss a field\nuseEffect(() => {\n  setDraft(contact.draft);\n}, [contact.id]);",
+      "example": "// ✅ a new key remounts EditForm with fresh state\n<EditForm key={selectedContact.id} contact={selectedContact} />\n\n// 🔴 Effect-driven reset: one extra render and easy to miss a field\nuseEffect(() => {\n  setDraft(contact.draft);\n}, [contact.id]);",
       "exampleLang": "tsx",
       "source": "https://react.dev/learn/preserving-and-resetting-state.md"
     },
@@ -749,7 +748,7 @@
         "Actions are named as what happened, not what to set",
         "Extracted reducers are tested directly"
       ],
-      "example": "function reducer(state, action) {\n  switch (action.type) {\n    case 'added':\n      return [...state, { id: action.id, title: '', done: false }];\n    case 'changed':\n      return state.map((t) => (t.id === action.task.id ? action.task : t));\n    case 'deleted':\n      return state.filter((t) => t.id !== action.id);\n    default:\n      throw Error('Unknown action: ' + action.type);\n  }\n}",
+      "example": "type Task = { id: number; title: string; done: boolean };\ntype Action =\n  | { type: 'added'; id: number }\n  | { type: 'changed'; task: Task }\n  | { type: 'deleted'; id: number };\n\nfunction reducer(state: Task[], action: Action): Task[] {\n  switch (action.type) {\n    case 'added':\n      return [...state, { id: action.id, title: '', done: false }];\n    case 'changed':\n      return state.map((t) => (t.id === action.task.id ? action.task : t));\n    case 'deleted':\n      return state.filter((t) => t.id !== action.id);\n    default:\n      throw Error('Unknown action');\n  }\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/learn/extracting-state-logic-into-a-reducer.md",
       "sources": [
@@ -763,7 +762,7 @@
       "appliesTo": "React 19",
       "severity": "info",
       "when": "Passing a value deep through the tree, or trying to stop re-renders",
-      "guidance": "Context passes a value to any depth without prop drilling; the provider compares the previous and next value with Object.is and re-renders every consumer when it differs. Wrapping the value in useMemo or the provider's children in a memoized subtree therefore matters mainly for the object identity you create. Note that `memo` does not stop children from receiving a fresh context value, and a context only works if the same object instance provides and reads it. `useContext()` in a component is not affected by a provider rendered in the same component: the provider must be above it.",
+      "guidance": "Context passes a value to any depth without prop drilling; the provider compares the previous and next value with Object.is and re-renders every consumer when it differs. A new object on every render therefore re-renders every consumer, and useMemo keeps its identity. Children that are passed in as props or wrapped in `memo` re-render only where they read the context. Note that `memo` does not stop children from receiving a fresh context value, and a context only works if the same object instance provides and reads it. `useContext()` in a component is not affected by a provider rendered in the same component: the provider must be above it.",
       "avoid": "A new object literal as every provider value, plus a memo() wrapper that is expected to block context updates",
       "prefer": "Stable provider values (useMemo or module constants) and providers rendered above the consumers",
       "checklist": [
@@ -875,11 +874,11 @@
       "appliesTo": "React 19",
       "severity": "should",
       "when": "An Effect's body immediately calls a state setter",
-      "guidance": "A synchronous setState in an Effect forces React to render once with the old state, run the Effect, and render again — a wasted render pass that can also flash the UI. Derive the value during render, use an initial state value, or reset the component with a key. When the state update is a reaction to an external event (like a promise or a socket) the update is not synchronous and is fine. Reading the previous render's value to avoid the extra pass is a hack: restructure instead.",
+      "guidance": "A synchronous setState in an Effect forces React to render once with the old state, run the Effect, and render again — a wasted render pass that can also flash the UI. Derive the value during render, use an initial state value, or reset the component with a key. When the state update is a reaction to an external event (like a promise or a socket) the update is not synchronous and is fine. So is storing a value measured from a ref in useLayoutEffect. Reading the previous render's value to avoid the extra pass is a hack: restructure instead.",
       "avoid": "useEffect(() => { setItems(data); }, [data]) and useEffect(() => { setLoading(true); ... })",
       "prefer": "Compute derived values in render and pass an initial value to useState",
       "checklist": [
-        "No setter called in the synchronous body of an Effect",
+        "No setter called in the synchronous body of an Effect, except to store a value measured from a ref",
         "Derived state is computed during render",
         "Initial values come from props, not from a mount Effect"
       ],
@@ -892,12 +891,12 @@
       "appliesTo": "React 19",
       "severity": "should",
       "when": "Positioning tooltips, measuring DOM nodes, or synchronously re-rendering before paint",
-      "guidance": "useLayoutEffect runs before the browser repaints, and code plus state updates scheduled from it block painting, so excessive use makes the app slow. Use it when the visual result depends on measuring the DOM and useEffect would cause a visible flicker. Otherwise prefer useEffect, which React may run after the browser paints. Server rendering never runs Effects, and both Effect kinds need a cleanup so StrictMode's extra setup+cleanup cycle does not leak.",
+      "guidance": "useLayoutEffect runs before the browser repaints, and code plus state updates scheduled from it block painting, so excessive use makes the app slow. Use it when the visual result depends on measuring the DOM and useEffect would cause a visible flicker. Otherwise prefer useEffect, which React may run after the browser paints. Server rendering never runs Effects, and an Effect of either kind that sets something up needs a cleanup so StrictMode's extra setup+cleanup cycle does not leak.",
       "avoid": "useLayoutEffect for data fetching, subscriptions or logging",
       "prefer": "useEffect by default; useLayoutEffect only for measurement-driven visual updates",
       "checklist": [
         "useLayoutEffect is used only for layout measurement or paint-order work",
-        "The Effect has a cleanup",
+        "An Effect that sets something up has a cleanup",
         "Server-rendered code does not depend on layout effects running"
       ],
       "source": "https://react.dev/reference/react/useLayoutEffect.md",
@@ -921,7 +920,7 @@
         "getServerSnapshot is provided when the component can be server-rendered",
         "No Suspense-based rendering driven directly by a store snapshot"
       ],
-      "example": "const subscribe = (onChange) => {\n  window.addEventListener('online', onChange);\n  window.addEventListener('offline', onChange);\n  return () => {\n    window.removeEventListener('online', onChange);\n    window.removeEventListener('offline', onChange);\n  };\n};\nconst getSnapshot = () => navigator.onLine;\nconst getServerSnapshot = () => true;\n\nfunction Status() {\n  const online = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n  return <p>{online ? 'Online' : 'Offline'}</p>;\n}",
+      "example": "const subscribe = (onChange: () => void) => {\n  window.addEventListener('online', onChange);\n  window.addEventListener('offline', onChange);\n  return () => {\n    window.removeEventListener('online', onChange);\n    window.removeEventListener('offline', onChange);\n  };\n};\nconst getSnapshot = () => navigator.onLine;\nconst getServerSnapshot = () => true;\n\nfunction Status() {\n  const online = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n  return <p>{online ? 'Online' : 'Offline'}</p>;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/useSyncExternalStore.md"
     },
@@ -1023,7 +1022,7 @@
       "checklist": [
         "Rows with their own state are separate components",
         "Filtered/sorted collections are derived, not stored",
-        "Handlers are passed by reference or wrapped in useCallback only when it changes dependencies"
+        "Handlers are wrapped in useCallback only when a memoized row or a Hook dependency needs a stable function"
       ],
       "source": "https://react.dev/learn/rendering-lists.md",
       "sources": [
@@ -1037,7 +1036,7 @@
       "appliesTo": "React 19",
       "severity": "should",
       "when": "Tempted to run code inside JSX braces or during a map to produce output",
-      "guidance": "JSX expressions are evaluated during render, may run twice in StrictMode, and must not mutate anything. Compute values before the return statement, or inside a small module-scope component, so the JSX stays declarative and each value is computed once per render. Use Fragments (`<>...</>`) for lists without a wrapper; remember that a shorthand Fragment cannot receive a key, so use `<Fragment key={...}>` when a wrapper-less list needs keys.",
+      "guidance": "JSX expressions are evaluated during render, may run twice in StrictMode, and must not mutate anything that existed before the render. Compute values before the return statement, or inside a small module-scope component, so the JSX stays declarative and each value is computed once per render. Use Fragments (`<>...</>`) for lists without a wrapper; remember that a shorthand Fragment cannot receive a key, so use `<Fragment key={...}>` when a wrapper-less list needs keys.",
       "avoid": "IIFEs with side effects inside JSX, or `<>` as the root of a keyed list item",
       "prefer": "Compute values above the return statement; use `<Fragment key={id}>` for wrapper-less keyed items",
       "checklist": [
@@ -1047,7 +1046,8 @@
       ],
       "source": "https://react.dev/reference/react/Fragment.md",
       "sources": [
-        "https://react.dev/learn/conditional-rendering.md"
+        "https://react.dev/learn/conditional-rendering.md",
+        "https://react.dev/learn/keeping-components-pure.md"
       ]
     },
     {
@@ -1089,7 +1089,7 @@
         "isPending disables the submit control",
         "Validation failures are returned as state instead of thrown"
       ],
-      "example": "import { useActionState } from 'react';\n\nasync function updateName(prevState, formData) {\n  const error = await saveName(String(formData.get('name')));\n  if (error) return { error, name: prevState.name };\n  return { error: null, name: String(formData.get('name')) };\n}\n\nfunction Profile() {\n  const [state, formAction, isPending] = useActionState(updateName, { error: null, name: '' });\n  return (\n    <form action={formAction}>\n      <input name=\"name\" defaultValue={state.name} />\n      <button disabled={isPending}>Save</button>\n    </form>\n  );\n}",
+      "example": "import { useActionState } from 'react';\n\ntype State = { error: string | null; name: string };\n\nasync function updateName(_previousState: State, formData: FormData): Promise<State> {\n  const name = String(formData.get('name'));\n  const error = await saveName(name);\n  return { error, name }; // the form resets, so keep the typed name\n}\n\nfunction Profile() {\n  const [state, formAction, isPending] = useActionState(updateName, { error: null, name: '' });\n  return (\n    <form action={formAction}>\n      <input name=\"name\" defaultValue={state.name} />\n      {state.error && <p>{state.error}</p>}\n      <button disabled={isPending}>Save</button>\n    </form>\n  );\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/useActionState.md"
     },
@@ -1119,16 +1119,16 @@
       "appliesTo": "React 19",
       "severity": "should",
       "when": "The UI should reflect a mutation immediately while the request is in flight",
-      "guidance": "`useOptimistic(value, reducer?)` returns the real value and a setter that is only meaningful for the duration of an Action. Call the setter inside the Action (a startTransition callback or a form action) immediately before awaiting the mutation; when the Action finishes, React rebases the optimistic state on top of the value you passed in. Calling the setter outside an Action logs a warning in development and the optimistic value briefly renders. If a `reducer` is supplied it must be pure, and it is only used while an Action is pending.",
+      "guidance": "`useOptimistic(value, reducer?)` returns the real value and a setter that is only meaningful for the duration of an Action. Call the setter inside the Action (a startTransition callback or a form action) immediately before awaiting the mutation; if the value you passed in changes while the Action runs, React applies the reducer to it again, and when the Action finishes React shows that value itself. Calling the setter outside an Action logs a warning in development and the optimistic value briefly renders. If a `reducer` is supplied it must be pure, and it is only used while an Action is pending.",
       "avoid": "setOptimistic(...) called in a plain click handler, or optimistic state persisted after the request fails",
-      "prefer": "startTransition(() => { setOptimistic(next); await mutate(next); }) or an optimistic value inside a form action",
+      "prefer": "startTransition(async () => { setOptimistic(next); await mutate(next); }) or an optimistic value inside a form action",
       "checklist": [
         "The optimistic setter is called only inside an Action",
         "The optimistic value is computed from the real value passed into the Hook",
         "Errors from the Action surface through an Error Boundary or returned state",
         "The reducer, if provided, is pure"
       ],
-      "example": "function MessageThread({ messages, sendMessage }) {\n  const [optimisticMessages, addOptimisticMessage] = useOptimistic(\n    messages,\n    (state, text) => [...state, { text, sending: true }]\n  );\n\n  async function formAction(formData) {\n    const text = String(formData.get('text'));\n    addOptimisticMessage(text);\n    await sendMessage(text);\n  }\n\n  return <form action={formAction}>{optimisticMessages.length} messages</form>;\n}",
+      "example": "type Message = { text: string; sending?: boolean };\n\nfunction MessageThread({ messages, sendMessage }: { messages: Message[]; sendMessage: (text: string) => Promise<void> }) {\n  const [optimisticMessages, addOptimisticMessage] = useOptimistic(\n    messages,\n    (state: Message[], text: string) => [...state, { text, sending: true }]\n  );\n\n  async function formAction(formData: FormData) {\n    const text = String(formData.get('text'));\n    addOptimisticMessage(text);\n    await sendMessage(text);\n  }\n\n  return (\n    <form action={formAction}>\n      {optimisticMessages.length} messages\n      <input name=\"text\" />\n    </form>\n  );\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/useOptimistic.md"
     },
@@ -1148,7 +1148,7 @@
         "isPending from useTransition drives the pending UI instead of manual booleans",
         "Transition actions are named action/submitAction by convention"
       ],
-      "example": "function SaveButton({ onSaved }) {\n  const [isPending, startTransition] = useTransition();\n\n  function handleClick() {\n    startTransition(async () => {\n      await saveProfile();\n      // updates after await need their own startTransition\n      startTransition(() => onSaved());\n    });\n  }\n\n  return <button disabled={isPending} onClick={handleClick}>Save</button>;\n}",
+      "example": "function SaveButton({ onSaved }: { onSaved: () => void }) {\n  const [isPending, startTransition] = useTransition();\n\n  function handleClick() {\n    startTransition(async () => {\n      await saveProfile();\n      // updates after await need their own startTransition\n      startTransition(() => onSaved());\n    });\n  }\n\n  return <button disabled={isPending} onClick={handleClick}>Save</button>;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/useTransition.md",
       "sources": [
@@ -1182,7 +1182,7 @@
       "appliesTo": "React 19",
       "severity": "info",
       "when": "A reusable component must let its parent start an update",
-      "guidance": "The Action prop pattern: a component accepts a prop named `action` (or ending in Action) and invokes it inside its own startTransition, awaiting the result so the parent's callback may be sync or async. State updates the parent makes inside that callback are then marked as Transitions, so a fast sequence of interactions never blocks the UI. Name callbacks passed into startTransition as `action` or `*Action` so the convention and lint rules stay clear.",
+      "guidance": "The Action prop pattern: a component accepts a prop named `action` (or ending in Action) and invokes it inside its own startTransition, awaiting the result so the parent's callback may be sync or async. State updates the parent makes inside that callback are then marked as Transitions, so a fast sequence of interactions never blocks the UI. Name callback props that you call inside startTransition `action` or `*Action`; this is the documented convention.",
       "avoid": "Calling a parent callback prop directly in onClick so its state update blocks the UI",
       "prefer": "`<TabButton action={() => setTab('posts')}>` with startTransition(async () => { await action(); }) inside",
       "checklist": [
@@ -1285,20 +1285,20 @@
     {
       "id": "REACT-BP-039",
       "topic": "server-components",
-      "title": "Memoize per-request work with cache and batch it with cacheSignal",
+      "title": "Memoize per-request work with cache and abort it with cacheSignal",
       "appliesTo": "React 19 Server Components",
       "severity": "should",
       "when": "Two Server Components request the same data in one request, or a component awaits several queries",
-      "guidance": "`cache(fn)` is for Server Components: call it outside any component to create a memoized version of a function, and repeated calls with the same arguments in the same server request reuse the result instead of re-fetching. This is per-request caching, not a cross-request cache, and it does not replace your framework's data cache. On the client, `cache` does not memoize across renders. `cacheSignal` reports when the cache for the current request is no longer needed, which lets you cancel work that nobody is waiting for.",
+      "guidance": "`cache(fn)` is for Server Components: call it outside any component to create a memoized version of a function, and repeated calls with the same arguments in the same server request reuse the result instead of re-fetching. This is per-request caching, not a cross-request cache, and it does not replace your framework's data cache. On the client, `cache` does not memoize at all. `cacheSignal` reports when the cache for the current request is no longer needed, which lets you cancel work that nobody is waiting for.",
       "avoid": "Calling cache() inside a component body, or expecting it to cache across requests",
       "prefer": "const getUser = cache(fetchUser) at module scope in a Server Component module",
       "checklist": [
         "cache() wrappers are created at module scope, never inside render",
-        "The function passed to cache is async and keyed by its arguments",
+        "Arguments are primitives or stable object references, because they are the cache key",
         "Request-scoped results are not assumed to persist across requests",
         "cacheSignal is used to abort abandoned work"
       ],
-      "example": "import { cache } from 'react';\nimport { db } from './db';\n\nexport const getUser = cache(async (id: string) => db.users.find(id));\n\n// both components share one query in the same request\nasync function Header({ id }) {\n  const user = await getUser(id);\n  return <h1>{user.name}</h1>;\n}",
+      "example": "import { cache } from 'react';\nimport { db } from './db';\n\nexport const getUser = cache(async (id: string) => db.users.find(id));\n\n// every component that calls getUser(id) in the same request shares one query\nasync function Header({ id }: { id: string }) {\n  const user = await getUser(id);\n  return <h1>{user.name}</h1>;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/cache.md",
       "sources": [
@@ -1344,11 +1344,11 @@
         "No new forwardRef wrapper is introduced",
         "Ref-holding elements are always rendered when the parent needs the ref"
       ],
-      "example": "// ✅ React 19: ref is a prop\nfunction Input({ ref, ...props }) {\n  return <input {...props} ref={ref} />;\n}\n\n// legacy: forwardRef is no longer necessary\nconst LegacyInput = forwardRef<HTMLInputElement, Props>(function Input(props, ref) {\n  return <input {...props} ref={ref} />;\n});",
+      "example": "// ✅ React 19: ref is a prop\nfunction Input({ ref, ...props }: ComponentProps<'input'>) {\n  return <input {...props} ref={ref} />;\n}\n\n// legacy: forwardRef is no longer necessary\nconst LegacyInput = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<'input'>>(function Input(props, ref) {\n  return <input {...props} ref={ref} />;\n});",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/forwardRef.md",
       "sources": [
-        "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L321-L321"
+        "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L268-L268"
       ]
     },
     {
@@ -1366,7 +1366,7 @@
         "No reliance on the legacy `node === null` detachment call",
         "Stable callbacks (useCallback or module scope) when the target must not churn"
       ],
-      "example": "function Chat({ id, setRef }) {\n  return (\n    <div\n      ref={(node) => {\n        setRef(node); // attach\n        return () => setRef(null); // React 19 cleanup\n      }}\n    >\n      {id}\n    </div>\n  );\n}",
+      "example": "function Chat({ id, setRef }: { id: string; setRef: (node: HTMLDivElement | null) => void }) {\n  const attach = useCallback((node: HTMLDivElement) => {\n    setRef(node); // attach\n    return () => setRef(null); // React 19 cleanup\n  }, [setRef]);\n\n  return <div ref={attach}>{id}</div>;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/components/common.md",
       "sources": [
@@ -1403,7 +1403,7 @@
       "appliesTo": "React 19",
       "severity": "info",
       "when": "A child must expose imperative methods instead of raw DOM",
-      "guidance": "`useImperativeHandle(ref, createHandle, deps?)` customises the value exposed on the ref: the parent gets exactly the methods you declare instead of the DOM node. Prefer props and state for anything that can be declarative; expose an imperative handle only for behaviour that cannot be expressed as props, such as focus, scroll or playback control. Keep the handle minimal and stable, and note that in React 19 the ref arrives as a normal prop, so the Hook is used with the component's own ref.",
+      "guidance": "`useImperativeHandle(ref, createHandle, deps?)` customises the value exposed on the ref: the parent gets exactly the methods you declare instead of the DOM node. Prefer props and state for anything that can be declarative; expose an imperative handle only for behaviour that cannot be expressed as props, such as focus, scroll or playback control. Keep the handle minimal and stable, and note that in React 19 the ref arrives as a normal prop, so pass that `ref` prop to the Hook.",
       "avoid": "Forwarding the raw DOM node and letting parents call arbitrary DOM methods",
       "prefer": "useImperativeHandle(ref, () => ({ focus, scrollIntoView }), []) with a small, documented surface",
       "checklist": [
@@ -1443,7 +1443,7 @@
       "appliesTo": "React 19",
       "severity": "info",
       "when": "Creating a ref inside a component",
-      "guidance": "`useRef(initialValue)` returns the same ref object on every render of a function component and requires an initial value; `createRef` creates a new object on each call, which suits class components. Using createRef inside a function component therefore gives a brand new ref on every render and loses the attached node. Both are listed among React's legacy APIs, but useRef is the supported Hook for function components.",
+      "guidance": "`useRef(initialValue)` returns the same ref object on every render of a function component, and its React 19 types require an initial value; `createRef` creates a new object on each call, which suits class components. Using createRef inside a function component therefore gives a brand new ref on every render: a value stored in it is lost, and code that kept an earlier ref, such as an Effect with an empty dependency list, reads null. createRef is listed among React's legacy APIs; useRef is the supported Hook for function components.",
       "avoid": "const inputRef = createRef(); inside a function component",
       "prefer": "const inputRef = useRef<HTMLInputElement>(null);",
       "checklist": [
@@ -1504,15 +1504,15 @@
       "appliesTo": "React 19",
       "severity": "should",
       "when": "A fast-changing value (typing) feeds an expensive list or chart",
-      "guidance": "`useDeferredValue(value, initialValue?)` renders the old value first, then re-renders in the background with the new one; the background render is interruptible and does not fire Effects until it commits. Pass primitive values or objects created outside render — a fresh object built during rendering defeats the comparison (Object.is) and causes extra background renders. The optional `initialValue` is used on the initial render; without it nothing is deferred on the first render because no previous value exists. It does not reduce network requests, and inside a Transition it just returns the new value.",
+      "guidance": "`useDeferredValue(value, initialValue?)` renders the old value first, then re-renders in the background with the new one; the background render is interruptible and does not fire Effects until it commits. Wrap the expensive child in `memo` and keep its other props stable, otherwise it also renders with the old value and blocks the input. Pass primitive values or objects created outside render — a fresh object built during rendering defeats the comparison (Object.is) and causes extra background renders. The optional `initialValue` is used on the initial render; without it nothing is deferred on the first render because no previous value exists. It does not reduce network requests, and inside a Transition it just returns the new value.",
       "avoid": "useDeferredValue(new Date()) or deferring a value that is recreated every render",
-      "prefer": "useDeferredValue(query) on a primitive, plus initialValue when the first render must show content",
+      "prefer": "useDeferredValue(query) on a primitive, read by a child wrapped in memo; initialValue only when the first render should be cheap",
       "checklist": [
         "The deferred value is a primitive or a stable object",
-        "The expensive subtree reads the deferred value, not the raw one",
-        "initialValue is supplied when the initial render must not show an empty state"
+        "The expensive subtree is wrapped in memo and reads the deferred value, not the raw one",
+        "initialValue is supplied only when the initial render should show a placeholder first"
       ],
-      "example": "function Search({ query, results }) {\n  const deferredQuery = useDeferredValue(query, '');\n  const stale = query !== deferredQuery;\n  return (\n    <>\n      <Results query={deferredQuery} results={results} style={{ opacity: stale ? 0.5 : 1 }} />\n    </>\n  );\n}",
+      "example": "// Results is wrapped in memo, so it skips the render with the old value\nfunction Search({ query, results }: { query: string; results: string[] }) {\n  const deferredQuery = useDeferredValue(query, '');\n  const stale = query !== deferredQuery;\n  return (\n    <div style={{ opacity: stale ? 0.5 : 1 }}>\n      <Results query={deferredQuery} results={results} />\n    </div>\n  );\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/useDeferredValue.md",
       "sources": [
@@ -1535,7 +1535,7 @@
         "An Error Boundary handles rejection",
         "No try/catch around the use() call"
       ],
-      "example": "// cached outside the component so the same Promise is reused\nlet cache: Promise<User> | null = null;\nfunction getUser() {\n  cache ??= fetchUser();\n  return cache;\n}\n\nfunction Profile() {\n  const user = use(getUser()); // suspends until resolved\n  return <h1>{user.name}</h1>;\n}\n\n// <ErrorBoundary><Suspense fallback={<Spinner />}><Profile /></Suspense></ErrorBoundary>",
+      "example": "// cached outside the component so the same Promise is reused (browser only: on a server all requests would share it)\nlet cache: Promise<User> | null = null;\nfunction getUser() {\n  cache ??= fetchUser();\n  return cache;\n}\n\nfunction Profile() {\n  const user = use(getUser()); // suspends until resolved\n  return <h1>{user.name}</h1>;\n}\n\n// <ErrorBoundary><Suspense fallback={<Spinner />}><Profile /></Suspense></ErrorBoundary>",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react/use.md",
       "sources": [
@@ -1646,7 +1646,7 @@
         "Legacy .Provider usages are migrated in touched files",
         "Providers are rendered above the components that read the context"
       ],
-      "example": "// ✅ React 19\n<ThemeContext value={theme}>\n  <Sidebar />\n</ThemeContext>\n\n// legacy form kept for older versions\n<ThemeContext.Provider value={theme}>\n  <Sidebar />\n</ThemeContext.Provider>",
+      "example": "// ✅ React 19\nconst page = (\n  <ThemeContext value={theme}>\n    <Sidebar />\n  </ThemeContext>\n);\n\n// legacy form kept for older versions\nconst legacyPage = (\n  <ThemeContext.Provider value={theme}>\n    <Sidebar />\n  </ThemeContext.Provider>\n);",
       "exampleLang": "tsx",
       "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/CHANGELOG.md#L321-L321",
       "sources": [
@@ -1707,7 +1707,7 @@
       "appliesTo": "React 19 upgrade with TypeScript",
       "severity": "should",
       "when": "Type-checking fails after upgrading to React 19",
-      "guidance": "React 19 removed several deprecated types: `ReactChild` (use `React.ReactElement | number | string`), `ReactFragment` (use `Iterable<React.ReactNode>`), `ReactNodeArray` (`ReadonlyArray<React.ReactNode>`), `ReactText` (`number | string`), `VoidFunctionComponent` and `VFC` (`FunctionComponent`/`FC`). `Requireable`, `ValidationMap`, `Validator` and `WeakValidationMap` moved to prop-types; `ClassicComponent`, `ClassicComponentClass`, `ComponentSpec`, `Mixin` and related legacy class types moved to create-react-class. Run the official codemod (`npx types-react-codemod@latest preset-19 ./src`) before fixing the rest by hand.",
+      "guidance": "React 19 removed several deprecated types: `ReactChild` (use `React.ReactElement | number | string`), `ReactFragment` (use `Iterable<React.ReactNode>`), `ReactNodeArray` (`ReadonlyArray<React.ReactNode>`), `ReactText` (`number | string`), `VoidFunctionComponent` and `VFC` (`FunctionComponent`/`FC`). `Requireable`, `ValidationMap`, `Validator` and `WeakValidationMap` moved to prop-types; `ComponentSpec`, `Mixin` and related legacy class types moved to create-react-class; `ClassicComponent` and `ClassicComponentClass` are still in @types/react but deprecated in favour of that package. Run the official codemod (`npx types-react-codemod@latest preset-19 ./src`) before fixing the rest by hand.",
       "avoid": "Keeping ReactChild/ReactFragment/ReactText/VFC in shared prop type definitions",
       "prefer": "React.ReactNode / Iterable<React.ReactNode> / number | string / FC, migrated with the preset-19 codemod",
       "checklist": [
@@ -1727,7 +1727,7 @@
       "appliesTo": "React 19 upgrade",
       "severity": "info",
       "when": "Comparing development renders before and after the upgrade",
-      "guidance": "In React 19, StrictMode reuses the memoized results from the first render during the second render, so `useMemo` and `useCallback` no longer recompute on the extra development render, and StrictMode now double-invokes ref callback functions on initial mount. Components must therefore tolerate an extra render and an extra ref attach/detach cycle: ref callbacks need cleanup functions, and Effects need cleanup that mirrors setup. Tests that counted renders or asserted single invocation of ref callbacks must be updated.",
+      "guidance": "In React 19, StrictMode reuses the memoized results from the first render during the second render, so `useMemo` and `useCallback` no longer recompute on the extra development render, and StrictMode now double-invokes ref callback functions on initial mount. Components must therefore tolerate an extra render and an extra ref attach/detach cycle: ref callbacks need cleanup functions, and Effects need cleanup that mirrors setup. The useMemo function itself still runs twice, both times in the first render. Tests that asserted single invocation of ref callbacks must be updated.",
       "avoid": "Tests asserting exact render counts or single ref-callback invocation under StrictMode",
       "prefer": "Tests asserting observable behaviour, with cleanup-returning ref callbacks and Effects",
       "checklist": [

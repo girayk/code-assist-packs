@@ -27,9 +27,8 @@
         },
         "rule": {
           "id": "TAILWIND-001",
-          "advisory": true,
           "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L827-L838",
-          "requirement": "compile() requires the CSS source to parse as its first argument.",
+          "requirement": "compile() parses its first argument and rejects with a TypeError without a CSS string.",
           "fix": "Pass the CSS text, for example compile('@import \"tailwindcss\";', options)."
         }
       }
@@ -49,9 +48,8 @@
         },
         "rule": {
           "id": "TAILWIND-002",
-          "advisory": true,
           "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L866-L869",
-          "requirement": "__unstable__loadDesignSystem() requires the CSS source to parse as its first argument.",
+          "requirement": "__unstable__loadDesignSystem() parses its first argument and rejects with a TypeError without a CSS string.",
           "fix": "Pass the CSS text, for example __unstable__loadDesignSystem('@theme { --color-brand: #f00; }'). CSS that uses @import also needs a loadStylesheet function in the second argument."
         }
       }
@@ -234,11 +232,11 @@
       "title": "Use CSS variables instead of theme() whenever a custom property will do",
       "appliesTo": "Custom CSS that reads theme values",
       "when": "A custom rule needs a design token",
-      "guidance": "v4 emits a CSS variable for every theme value, and the upgrade guide recommends using those variables instead of the theme() function whenever possible: theme(colors.red.500) becomes var(--color-red-500). Where theme() is still required — inside media queries, where custom properties cannot be used in the same way — use the CSS variable name rather than the old dot notation: theme(--breakpoint-xl) instead of theme(screens.xl).",
+      "guidance": "v4 has a CSS variable for every theme value and emits the ones you use, and the upgrade guide recommends using those variables instead of the theme() function whenever possible: theme(colors.red.500) becomes var(--color-red-500). Where theme() is still required — inside media queries, where custom properties cannot be used in the same way — use the CSS variable name rather than the old dot notation: theme(--breakpoint-xl) instead of theme(screens.xl).",
       "avoid": "background-color: theme(colors.red.500) in a normal declaration",
       "prefer": "background-color: var(--color-red-500)",
       "checklist": [
-        "Prefer var(--color-*), var(--spacing-*), var(--breakpoint-*) in declarations",
+        "Prefer var(--color-*), --spacing(n), var(--breakpoint-*) in declarations",
         "Use theme(--breakpoint-xl) style names inside media queries",
         "Keep dot-notation theme(colors.red.500) out of new code"
       ],
@@ -258,15 +256,15 @@
       "appliesTo": "JavaScript or TypeScript that needs token values",
       "when": "Animation libraries or charts need a theme value at runtime",
       "guidance": "v4 removed the resolveConfig export that v3 used to flatten a JavaScript config into an object. The replacement is the generated CSS variables: read them from the document root with getComputedStyle(document.documentElement).getPropertyValue('--shadow-xl'), or reference them directly in a library that accepts CSS variables, such as Motion's animate prop. This keeps one source of truth — the CSS — and shrinks the JS bundle.",
-      "avoid": "import { resolveConfig } from 'tailwindcss/defaultConfig' in v4",
+      "avoid": "import resolveConfig from 'tailwindcss/resolveConfig' in v4",
       "prefer": "getComputedStyle(document.documentElement).getPropertyValue('--shadow-xl')",
       "checklist": [
         "Delete resolveConfig-based token plumbing",
         "Read tokens from the generated custom properties",
         "Pass var(--token) strings straight to libraries that support them"
       ],
-      "exampleLang": "ts",
-      "example": "const styles = getComputedStyle(document.documentElement)\nconst shadow = styles.getPropertyValue(\"--shadow-xl\")\n\n// or hand the variable to a library that understands CSS variables\n<motion.div animate={{ backgroundColor: \"var(--color-blue-500)\" }} />",
+      "exampleLang": "tsx",
+      "example": "const styles = getComputedStyle(document.documentElement);\nconst shadow = styles.getPropertyValue(\"--shadow-xl\");\n\n// or hand the variable to a library that understands CSS variables\nconst box = <motion.div animate={{ backgroundColor: \"var(--color-blue-500)\" }} />;",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
         "https://tailwindcss.com/docs/theme"
@@ -325,7 +323,7 @@
       "title": "Configure a prefix with the prefix() argument on the import",
       "appliesTo": "Apps that must avoid class-name collisions",
       "when": "Adopting Tailwind alongside another CSS framework",
-      "guidance": "v4 configures a prefix inside the import itself: @import \"tailwindcss\" prefix(tw); then use classes as variants: tw:flex, tw:bg-red-500, tw:hover:bg-red-600. Theme variables are still authored and referenced without a prefix, while the generated custom properties gain it (--tw-color-avocado-100). The v3 config-file prefix option is gone.",
+      "guidance": "v4 configures a prefix inside the import itself: @import \"tailwindcss\" prefix(tw); then use classes as variants: tw:flex, tw:bg-red-500, tw:hover:bg-red-600. Theme variables are still defined without a prefix, while the generated custom properties gain it, so your own CSS reads var(--tw-color-avocado-100). A prefix in a JavaScript config only applies when the file is loaded with @config.",
       "avoid": "prefix: 'tw' in a JavaScript config file",
       "prefer": "@import \"tailwindcss\" prefix(tw); and tw: prefixed class names",
       "checklist": [
@@ -334,7 +332,7 @@
         "Author theme variables unprefixed"
       ],
       "exampleLang": "css",
-      "example": "@import \"tailwindcss\" prefix(tw);\n\n@theme {\n  --color-brand-500: oklch(0.62 0.19 259); /* generates --tw-color-brand-500 */\n}\n\n/* html: <div class=\"tw:flex tw:bg-brand-500 tw:hover:bg-brand-600\"> */",
+      "example": "@import \"tailwindcss\" prefix(tw);\n\n@theme {\n  --color-brand-500: oklch(0.62 0.19 259); /* generates --tw-color-brand-500 */\n}\n\n/* html: <div class=\"tw:flex tw:bg-brand-500 tw:hover:bg-brand-500/80\"> */",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
         "https://tailwindcss.com/docs/functions-and-directives"
@@ -370,7 +368,7 @@
       "title": "Set the source base path in monorepos with source() on the import",
       "appliesTo": "Monorepos whose build runs from the repository root",
       "when": "Tailwind scans from the wrong directory",
-      "guidance": "Tailwind uses the current working directory as the starting point when scanning for class names. In a monorepo where the build command runs from the root, that is the wrong tree. The source() function on the import sets the base path explicitly: @import \"tailwindcss\" source(\"../src\");. Combine it with @source for paths outside that base and source(none) when you want to register everything by hand.",
+      "guidance": "The CLI and the PostCSS plugin use the current working directory as the starting point when scanning for class names, the Vite plugin uses the Vite root. In a monorepo where the build command runs from the root, that is the wrong tree. The source() function on the import sets the base path explicitly: @import \"tailwindcss\" source(\"../src\");. Combine it with @source for paths outside that base and source(none) when you want to register everything by hand.",
       "avoid": "Relying on process.cwd() to be the package directory in a monorepo",
       "prefer": "@import \"tailwindcss\" source(\"../src\");",
       "checklist": [
@@ -392,7 +390,7 @@
       "title": "Name theme variables with the namespace prefixes Tailwind maps to utilities",
       "appliesTo": "@theme blocks",
       "when": "Adding a design token",
-      "guidance": "Every @theme variable must use a namespace Tailwind understands: --color-* generates color utilities, --font-* font-family utilities, --breakpoint-* responsive variants, --spacing-* spacing values, --text-* font sizes, --shadow-*, --radius-*, --animate-* and so on. A variable outside those namespaces is still emitted on :root but does not generate utilities. Check the documented namespace table before inventing a name.",
+      "guidance": "Every @theme variable must use a namespace Tailwind understands: --color-* generates color utilities, --font-* font-family utilities, --breakpoint-* responsive variants, --spacing-* spacing values, --text-* font sizes, --shadow-*, --radius-*, --animate-* and so on. A variable outside those namespaces is still emitted on :root once it is used, but does not generate utilities. Check the documented namespace table before inventing a name.",
       "avoid": "--brand-500: red inside @theme (no --color- namespace, so no bg-brand-500 utility)",
       "prefer": "--color-brand-500: oklch(…) inside @theme",
       "checklist": [
@@ -424,7 +422,7 @@
         "Only use --*: initial for a fully custom theme"
       ],
       "exampleLang": "css",
-      "example": "@theme {\n  /* extend: the default palette stays available */\n  --color-brand-500: oklch(0.62 0.19 259);\n}\n\n@theme {\n  /* full replacement of one namespace */\n  --color-*: initial;\n  --color-background: oklch(0.98 0 0);\n  --color-foreground: oklch(0.22 0 0);\n}",
+      "example": "@theme {\n  /* extend: the default palette stays available */\n  --color-brand-500: oklch(0.62 0.19 259);\n}\n\n@theme {\n  /* alternative: replace one namespace, which also removes the brand color above */\n  --color-*: initial;\n  --color-background: oklch(0.98 0 0);\n  --color-foreground: oklch(0.22 0 0);\n}",
       "source": "https://tailwindcss.com/docs/theme",
       "sources": [
         "https://tailwindcss.com/docs/functions-and-directives"
@@ -437,8 +435,8 @@
       "title": "Use @theme inline when a token references another variable",
       "appliesTo": "@theme blocks that alias other custom properties",
       "when": "A theme value is defined as var(--something-else)",
-      "guidance": "By default a @theme variable is itself a custom property, so a value that references another variable is resolved where it is used rather than where it is defined. The inline option inlines the resolved value into the generated utilities instead, which is what you want for aliases such as --color-surface: var(--color-gray-100) or for shared tokens that must keep the value of the current scope. Use it deliberately — inlining duplicates the value into every utility that uses it.",
-      "avoid": "Aliasing another custom property in a plain @theme block and expecting the alias to resolve at definition time",
+      "guidance": "By default a @theme variable is itself a custom property, so a value that references another variable is resolved where it is defined, on :root, rather than where it is used. The inline option puts the value itself into the generated utilities instead, which is what you want for aliases such as --color-surface: var(--color-gray-100) or for shared tokens that must keep the value of the current scope. Use it deliberately — inlining duplicates the value into every utility that uses it.",
+      "avoid": "Aliasing another custom property in a plain @theme block and expecting utilities to follow an override further down the tree",
       "prefer": "@theme inline { --color-surface: var(--color-gray-100); }",
       "checklist": [
         "Use @theme inline for alias tokens",
@@ -481,16 +479,16 @@
       "title": "Share a theme across projects with @theme in a separate stylesheet",
       "appliesTo": "Monorepos and design-system packages",
       "when": "Several apps must use the same tokens",
-      "guidance": "A @theme block is ordinary CSS, so it can live in its own file inside a shared package and be pulled in with a plain @import before (or with) the Tailwind import. External packages must be registered as sources with @source so their utility classes are detected, because node_modules is ignored by automatic detection. Subpath imports (#app.css) are also supported in @import, @reference, @plugin and @config when using the CLI, Vite or PostCSS.",
+      "guidance": "A @theme block is ordinary CSS, so it can live in its own file inside a shared package and be pulled in with a plain @import after the Tailwind import. External packages must be registered as sources with @source so their utility classes are detected, because node_modules is ignored by automatic detection. Subpath imports (#app.css) are also supported in @import, @reference, @plugin and @config when using the CLI, Vite or PostCSS.",
       "avoid": "Copy-pasting the same @theme block into every app",
-      "prefer": "@import \"@acme/design-tokens/theme.css\"; plus @source \"../node_modules/@acme/ui\";",
+      "prefer": "@import \"tailwindcss\"; @import \"@acme/design-tokens/theme.css\"; plus @source \"../node_modules/@acme/ui\";",
       "checklist": [
         "Keep one @theme stylesheet in a shared package",
         "Import it from each app's entry CSS",
         "Register the package's component paths with @source"
       ],
       "exampleLang": "css",
-      "example": "@import \"@acme/design-tokens/theme.css\";\n@import \"tailwindcss\";\n\n@source \"../node_modules/@acme/ui/dist\";",
+      "example": "@import \"tailwindcss\";\n@import \"@acme/design-tokens/theme.css\";\n\n@source \"../node_modules/@acme/ui/dist\";",
       "source": "https://tailwindcss.com/docs/theme",
       "sources": [
         "https://tailwindcss.com/docs/detecting-classes-in-source-files",
@@ -527,8 +525,8 @@
       "title": "Define reusable component classes with @utility rather than @layer components",
       "appliesTo": "Component-level classes such as .btn",
       "when": "A class collects several declarations",
-      "guidance": "The upgrade guide shows @layer components { .btn { … } } being replaced by @utility btn { … }. The practical difference is cascade ordering: @utility classes are sorted by property count, so a multi-property component utility loses to single-property Tailwind utilities and you can still override padding or radius with the standard classes. With @layer components the declaration order was fixed and overrides often needed !important.",
-      "avoid": "@layer components { .btn { … } } and !important overrides",
+      "guidance": "The upgrade guide shows @layer components { .btn { … } } being replaced by @utility btn { … }. The practical difference is that a class defined with @utility works with variants such as hover:btn, while a class in @layer components is plain CSS in v4 and gets none. @utility classes are sorted by property count, so a multi-property component utility loses to single-property Tailwind utilities and you can still override padding or radius with the standard classes.",
+      "avoid": "@layer components { .btn { … } } when you need hover:btn or lg:btn",
       "prefer": "@utility btn { border-radius: .5rem; padding: .5rem 1rem; }",
       "checklist": [
         "Convert @layer components blocks to @utility",
@@ -549,7 +547,7 @@
       "title": "Declare project-specific variants with @custom-variant",
       "appliesTo": "Custom selectors such as theme switches or data attributes",
       "when": "You need a variant Tailwind does not ship",
-      "guidance": "@custom-variant registers a new variant: @custom-variant theme-midnight (&:where([data-theme=\"midnight\"] *)); then theme-midnight:bg-black works like any built-in variant. The shorthand block form @custom-variant name { … } also exists for variants that wrap declarations. The same syntax is the documented way to override a built-in variant — most commonly dark (see the dark-mode guidance) or hover.",
+      "guidance": "@custom-variant registers a new variant: @custom-variant theme-midnight (&:where([data-theme=\"midnight\"] *)); then theme-midnight:bg-black works like any built-in variant. The block form @custom-variant name { … } also exists for variants that need nesting or an at-rule; it must contain @slot where the utility goes. The same syntax is the documented way to override a built-in variant — most commonly dark (see the dark-mode guidance) or hover.",
       "avoid": "Repeating long arbitrary variants such as [&:where([data-theme=midnight]_*)]:bg-black in templates",
       "prefer": "@custom-variant theme-midnight (&:where([data-theme=\"midnight\"] *));",
       "checklist": [
@@ -617,7 +615,7 @@
       "appliesTo": "Source scanning",
       "when": "Migrating the v3 content array",
       "guidance": "v4 scans the project automatically and no longer needs a content array. It skips files listed in .gitignore, everything in node_modules, binary files, CSS files and package-manager lock files. That means classes generated dynamically by a template string are still invisible to the scanner — the same limitation as v3, but now with no content list to widen. Use @source for files the scanner ignores and @source inline() for classes that exist nowhere in the source.",
-      "avoid": "A content: [...] array in tailwind.config.js that v4 ignores",
+      "avoid": "A content: [...] array in a tailwind.config.js that v4 does not load without @config",
       "prefer": "Delete the content array; add @source for ignored trees and @source inline() for dynamic classes",
       "checklist": [
         "Remove the content array from any legacy config",
@@ -751,13 +749,13 @@
       "title": "Define breakpoints as --breakpoint-* theme variables and use mobile-first ordering",
       "appliesTo": "Responsive design",
       "when": "Adding or changing breakpoints",
-      "guidance": "Responsive variants come from the --breakpoint-* namespace, so a custom breakpoint is a single @theme variable: --breakpoint-3xl: 120rem; produces the 3xl: variant. Variants are min-width unless you use a max-* or range form, so utilities are written mobile-first: base styles first, then larger breakpoints. Adding a breakpoint later is non-breaking for existing sizes only if you insert it at the right place in the scale.",
+      "guidance": "Responsive variants come from the --breakpoint-* namespace, so a custom breakpoint is a single @theme variable: --breakpoint-3xl: 120rem; produces the 3xl: variant. Variants are min-width unless you use a max-* or range form, so utilities are written mobile-first: base styles first, then larger breakpoints. Tailwind sorts breakpoints by value, whatever the order in @theme, but only when they all use the same unit, so keep to rem.",
       "avoid": "Overriding screens in a JavaScript config, or writing desktop-first overrides",
       "prefer": "--breakpoint-3xl: 120rem; in @theme, then 3xl: utilities",
       "checklist": [
         "Declare custom breakpoints in @theme with the --breakpoint- prefix",
         "Write base styles for the smallest viewport first",
-        "Check the generated order when adding a breakpoint mid-scale"
+        "Use rem for every breakpoint, like the defaults"
       ],
       "exampleLang": "css",
       "example": "@theme {\n  --breakpoint-3xl: 120rem;\n}\n\n/* <div class=\"grid grid-cols-1 md:grid-cols-2 3xl:grid-cols-4\"> */",
@@ -796,7 +794,7 @@
       "title": "Customize the container utility with @utility — the v3 container options are gone",
       "appliesTo": "container",
       "when": "Centering or padding the container utility",
-      "guidance": "The v3 container configuration options (center, padding, screens) do not exist in v4. The documented replacement is to extend the utility: @utility container { margin-inline: auto; padding-inline: 2rem; }. Because container is now an ordinary custom utility, variants and overrides behave like any other class, and you can add responsive padding with @variant inside the block.",
+      "guidance": "The v3 container configuration options (center, padding, screens) have no CSS-first counterpart in v4; they only still work in a config loaded with @config. The documented replacement is to extend the utility: @utility container { margin-inline: auto; padding-inline: 2rem; }. Because container is now an ordinary custom utility, variants and overrides behave like any other class, and you can add responsive padding with @variant inside the block.",
       "avoid": "theme.container = { center: true, padding: '2rem' } in a JavaScript config",
       "prefer": "@utility container { margin-inline: auto; padding-inline: 2rem; }",
       "checklist": [
@@ -929,17 +927,17 @@
       "title": "Run the upgrade tool, then review the diff by hand",
       "appliesTo": "npx @tailwindcss/upgrade",
       "when": "Starting a v3 to v4 migration",
-      "guidance": "The upgrade guide ships an automated upgrade tool that handles most of the mechanical changes: the @tailwind directives to the @import form, renamed and removed utilities, the important modifier position and the PostCSS/Vite wiring. The guide recommends it, but the changes it cannot make are the interesting ones: JavaScript config files need @config or a move into @theme, @layer utilities/components need @utility, and stacked variants need reversing. Treat the tool output as a first pass.",
+      "guidance": "The upgrade guide ships an automated upgrade tool that handles most of the mechanical changes: the @tailwind directives to the @import form, renamed and removed utilities, the important modifier position, the PostCSS wiring, @layer utilities/components to @utility, order-sensitive stacked variants and simple JavaScript config files to @theme. The guide recommends it, and also a careful review of the diff: a config with presets, unknown options or plugins it cannot read stays in JavaScript and is loaded with @config, and moving to the Vite plugin is up to you. Treat the tool output as a first pass.",
       "avoid": "Hand-editing thousands of utility renames when the tool exists",
-      "prefer": "Run the upgrade tool, commit its output separately, then fix @theme, @utility and variant stacking",
+      "prefer": "Run the upgrade tool, commit its output separately, then review the diff and fix what it left behind",
       "checklist": [
         "Run the upgrade tool on a clean branch",
         "Commit the mechanical changes separately from the manual ones",
-        "Convert @layer utilities/components to @utility",
-        "Move JavaScript-config theme values into @theme"
+        "Check whether the tool kept the JavaScript config through @config",
+        "Move JavaScript-config theme values it left behind into @theme"
       ],
       "exampleLang": "bash",
-      "example": "npx @tailwindcss/upgrade\n\n# then, manually:\n#  - @layer utilities / @layer components  ->  @utility\n#  - tailwind.config.js theme.extend      ->  @theme\n#  - first:*:pt-0                          ->  *:first:pt-0",
+      "example": "npx @tailwindcss/upgrade\n\n# then review:\n#  - @config left in the CSS: the JavaScript config could not be converted\n#  - class names built at runtime\n#  - PostCSS plugin or @tailwindcss/vite",
       "source": "https://tailwindcss.com/docs/upgrade-guide",
       "sources": [
         "https://tailwindcss.com/docs/functions-and-directives",

@@ -622,21 +622,22 @@
       "topic": "core",
       "title": "Keep react-dom on the same version as react and drop the removed legacy APIs",
       "appliesTo": "React 19 upgrade",
-      "severity": "should",
+      "severity": "must",
       "when": "Upgrading or pinning react and react-dom",
-      "guidance": "react-dom is only supported with the matching react version, and React 19 removed the legacy client, server and test-utility entry points: render, hydrate, unmountComponentAtNode and findDOMNode from 'react-dom'; renderToNodeStream and renderToStaticNodeStream from 'react-dom/server'; and the Simulate/helper exports from 'react-dom/test-utils'. Pin both packages to the same 19.x version and replace the removed calls with createRoot, hydrateRoot, root.unmount, refs, renderToPipeableStream and testing-library.",
+      "guidance": "react-dom only works with the exact same react version: react-dom/client throws 'Incompatible React versions' otherwise. React 19 removed the legacy client, server and test-utility entry points: render, hydrate, unmountComponentAtNode and findDOMNode from 'react-dom'; renderToNodeStream and renderToStaticNodeStream from 'react-dom/server'; and the Simulate/helper exports from 'react-dom/test-utils'. Pin both packages to the same 19.x version and replace the removed calls with createRoot, hydrateRoot, root.unmount, refs, renderToPipeableStream and testing-library.",
       "avoid": "react@19 with react-dom@18, or calling legacy render/hydrate/test-utils helpers",
       "prefer": "Matching 19.x versions plus createRoot/hydrateRoot, refs and modern testing tools",
       "checklist": [
-        "react and react-dom declare the same major/minor version",
+        "react and react-dom resolve to the exact same version",
         "No import of removed react-dom exports (render, hydrate, unmountComponentAtNode, findDOMNode)",
         "No renderToNodeStream/renderToStaticNodeStream usage",
         "act is imported from react, not react-dom/test-utils"
       ],
-      "example": "// package.json\n{\n\t\"dependencies\": {\n\t\t\"react\": \"19.3.1\",\n\t\t\"react-dom\": \"19.3.1\"\n\t}\n}\n\n// before: import { render } from 'react-dom'; render(<App />, el);\nimport { createRoot } from 'react-dom/client';\nconst root = createRoot(el);\nroot.render(<App />);\n// later: root.unmount();",
+      "example": "// package.json: \"react\": \"19.3.1\", \"react-dom\": \"19.3.1\"\n\n// before: import { render } from 'react-dom'; render(<App />, el);\nimport { createRoot } from 'react-dom/client';\nconst root = createRoot(el);\nroot.render(<App />);\n// later: root.unmount();",
       "exampleLang": "tsx",
-      "source": "https://react.dev/reference/react-dom/browser.md",
+      "source": "https://react.dev/blog/2024/04/25/react-19-upgrade-guide.md",
       "sources": [
+        "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ensureCorrectIsomorphicReactVersion.js#L13-L24",
         "https://react.dev/reference/react-dom/client.md",
         "https://react.dev/reference/react-dom/server.md"
       ]
@@ -677,7 +678,7 @@
         "Node reads happen after mount (effect/event), not during render",
         "Cleanup nulls out listeners attached to the node"
       ],
-      "example": "import { useEffect, useRef } from 'react';\n\nfunction VideoPlayer({ src }) {\n\tconst ref = useRef(null);\n\n\tuseEffect(() => {\n\t\tconst player = new Player(ref.current);\n\t\treturn () => player.destroy();\n\t}, []);\n\n\treturn <video ref={ref} src={src} />;\n}",
+      "example": "import { useEffect, useRef } from 'react';\n\nfunction VideoPlayer({ src }) {\n\tconst ref = useRef(null);\n\n\tuseEffect(() => {\n\t\tif (!ref.current) return;\n\t\tconst player = new Player(ref.current);\n\t\treturn () => player.destroy();\n\t}, []);\n\n\treturn <video ref={ref} src={src} />;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/learn/manipulating-the-dom-with-refs.md",
       "sources": [
@@ -737,7 +738,7 @@
       "appliesTo": "createRoot and hydrateRoot options",
       "severity": "should",
       "when": "Wiring application error reporting",
-      "guidance": "The root options replace the legacy global console behaviour: onUncaughtError fires for errors no boundary caught, onCaughtError fires when an error boundary handles an error, and onRecoverableError fires when React recovers automatically (including hydration mismatches, with the original error available as error.cause). Pass all three to your telemetry instead of overriding console.error globally.",
+      "guidance": "The root options replace the legacy global console behaviour: onUncaughtError fires for errors no boundary caught, onCaughtError fires when an error boundary handles an error, and onRecoverableError fires when React recovers automatically (including hydration mismatches; when the error wraps another one, that is error.cause). Pass all three to your telemetry instead of overriding console.error globally.",
       "avoid": "Only patching console.error to detect React errors",
       "prefer": "Root options forwarding error and errorInfo.componentStack to telemetry",
       "checklist": [
@@ -757,7 +758,7 @@
       "appliesTo": "Server-rendered React trees",
       "severity": "should",
       "when": "A component renders values that differ between server and client",
-      "guidance": "A hydration mismatch forces React to discard server HTML for that subtree. Typical causes are Date.now(), Math.random(), locale-dependent formatting, reading window/localStorage during render, and invalid HTML nesting. Compute such values in effects, pass them from the server, or render a stable placeholder; keep suppressHydrationWarning only for leaf text whose divergence is intentional (for example a timestamp).",
+      "guidance": "A text or element mismatch makes React discard the server HTML up to the closest Suspense boundary, or of the whole root; an attribute mismatch is not corrected. Typical causes are Date.now(), Math.random(), locale-dependent formatting, reading window/localStorage during render, and invalid HTML nesting. Compute such values in effects, pass them from the server, or render a stable placeholder; keep suppressHydrationWarning only for leaf text whose divergence is intentional (for example a timestamp).",
       "avoid": "suppressHydrationWarning on a whole wrapper or random values rendered during render",
       "prefer": "Render deterministic markup on both sides; move client-only values into effects",
       "checklist": [
@@ -766,7 +767,7 @@
         "Tables/lists render valid HTML nesting (tbody/tr, keyed li)",
         "suppressHydrationWarning is limited to intentional leaf text"
       ],
-      "example": "import { useEffect, useState } from 'react';\n\nfunction Clock() {\n\tconst [now, setNow] = useState(null); // same on server and client\n\n\tuseEffect(() => {\n\t\tsetNow(new Date().toLocaleTimeString());\n\t\tconst id = setInterval(() => setNow(new Date().toLocaleTimeString()), 1000);\n\t\treturn () => clearInterval(id);\n\t}, []);\n\n\treturn <time suppressHydrationWarning>{now ?? '--:--:--'}</time>;\n}",
+      "example": "import { useEffect, useState } from 'react';\n\nfunction Clock() {\n\tconst [now, setNow] = useState(null); // same on server and client\n\n\tuseEffect(() => {\n\t\tsetNow(new Date().toLocaleTimeString());\n\t\tconst id = setInterval(() => setNow(new Date().toLocaleTimeString()), 1000);\n\t\treturn () => clearInterval(id);\n\t}, []);\n\n\treturn <time>{now ?? '--:--:--'}</time>;\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/client/hydrateRoot.md"
     },
@@ -777,7 +778,7 @@
       "appliesTo": "root.unmount and container lifecycles",
       "severity": "should",
       "when": "A widget, route or test tears down a React root",
-      "guidance": "root.unmount() destroys the tree, runs effect cleanups and detaches React from the container. Calling render or unmount on an already unmounted root throws, and creating another root on a container that still has a mounted root leaves two roots competing for the same DOM. Unmount first, then reuse or remove the container.",
+      "guidance": "root.unmount() destroys the tree, runs effect cleanups and detaches React from the container. Calling render on an unmounted root throws, and creating another root on a container that still has a mounted root leaves two roots competing for the same DOM. Unmount first, then reuse or remove the container.",
       "avoid": "Re-creating a root on the same container while the previous root is still mounted",
       "prefer": "Keep the root, call root.unmount() in teardown, then create a new root if needed",
       "checklist": [
@@ -790,7 +791,8 @@
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/client/createRoot.md",
       "sources": [
-        "https://react.dev/reference/react-dom/client.md"
+        "https://react.dev/reference/react-dom/client.md",
+        "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/client/ReactDOMRoot.js#L107-L169"
       ]
     },
     {
@@ -852,7 +854,7 @@
         "Focus moves into the dialog on open and returns to the trigger on close",
         "Escape closes the dialog and background scroll is locked"
       ],
-      "example": "<div role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modal-title\">\n\t<h2 id=\"modal-title\">Delete project</h2>\n\t<p>This cannot be undone.</p>\n\t<button onClick={onConfirm}>Delete</button>\n\t<button onClick={onCancel}>Cancel</button>\n</div>",
+      "example": "import { useEffect, useRef } from 'react';\nimport { createPortal } from 'react-dom';\n\nfunction ConfirmDialog({ onConfirm, onCancel }) {\n\tconst ref = useRef(null);\n\n\tuseEffect(() => {\n\t\tconst trigger = document.activeElement as HTMLElement | null;\n\t\tref.current?.focus(); // focus moves in\n\t\treturn () => trigger?.focus(); // and back to the trigger\n\t}, []);\n\n\treturn createPortal(\n\t\t<div\n\t\t\tref={ref}\n\t\t\ttabIndex={-1}\n\t\t\trole=\"dialog\"\n\t\t\taria-modal=\"true\"\n\t\t\taria-labelledby=\"modal-title\"\n\t\t\tonKeyDown={(event) => event.key === 'Escape' && onCancel()}\n\t\t>\n\t\t\t<h2 id=\"modal-title\">Delete project</h2>\n\t\t\t<p>This cannot be undone.</p>\n\t\t\t<button onClick={onConfirm}>Delete</button>\n\t\t\t<button onClick={onCancel}>Cancel</button>\n\t\t</div>,\n\t\tdocument.body\n\t);\n}",
       "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/createPortal.md",
       "sources": [
@@ -910,7 +912,7 @@
       "appliesTo": "React 19 form actions",
       "severity": "should",
       "when": "A form submits data to an async function instead of a URL",
-      "guidance": "Passing an async function to <form action> makes React submit the FormData through a transition: React resets uncontrolled fields on success, keeps them on error, and surfaces the returned value. Wrap the form in useActionState (from react) to render pending state, returned errors and the latest result. Read the FormData inside the action rather than from an onSubmit handler.",
+      "guidance": "Passing an async function to <form action> makes React submit the FormData through a transition: React resets uncontrolled fields when the action finishes, also when it returns an error value, and a thrown error goes to the nearest error boundary. The returned value is only available through useActionState (from react), which also gives the pending state. Read the FormData inside the action rather than from an onSubmit handler.",
       "avoid": "Submitting through fetch in onSubmit while also declaring an action prop",
       "prefer": "<form action={formAction}> with useActionState to render pending/error state",
       "checklist": [
@@ -930,18 +932,21 @@
       "appliesTo": "requestFormReset from react-dom",
       "severity": "should",
       "when": "An uncontrolled form must clear after an action or transition completes",
-      "guidance": "requestFormReset(form) requests that the DOM form be reset once the current action or transition finishes, which is what React's own form actions do automatically. Call it inside the same transition that saves the data so the fields clear only when the submission succeeds, and pass the actual form element (typically from the event target or a ref).",
+      "guidance": "requestFormReset(form) requests that the DOM form be reset once the current action or transition finishes, which is what React's own form actions do automatically. Call it after the save, wrapped in startTransition again because an await ends the transition scope, so the fields clear only when the submission succeeds, and pass the actual form element (typically from the event target or a ref).",
       "avoid": "form.reset() synchronously before the request finishes, wiping data the user may still need",
-      "prefer": "requestFormReset(form) inside the transition after the mutation is confirmed",
+      "prefer": "startTransition(() => requestFormReset(form)) after the awaited mutation succeeded",
       "checklist": [
         "The form element passed to requestFormReset is the real DOM node",
-        "The call happens inside the saving transition",
+        "The call after an await is wrapped in its own startTransition",
         "Controlled fields are reset through state, not by this API",
         "Failure paths leave the user's input in place"
       ],
-      "example": "import { startTransition } from 'react';\nimport { requestFormReset } from 'react-dom';\n\nfunction onSubmit(event) {\n\tevent.preventDefault();\n\tconst form = event.currentTarget;\n\tconst formData = new FormData(form);\n\tstartTransition(async () => {\n\t\thandleReset(form);\n\t\tawait save(formData);\n\t\trequestFormReset(form);\n\t});\n}",
+      "example": "import { startTransition } from 'react';\nimport { requestFormReset } from 'react-dom';\n\nfunction onSubmit(event) {\n\tevent.preventDefault();\n\tconst form = event.currentTarget;\n\tconst formData = new FormData(form);\n\tstartTransition(async () => {\n\t\tawait save(formData);\n\t\tstartTransition(() => requestFormReset(form)); // the await ended the outer transition\n\t});\n}",
       "exampleLang": "tsx",
-      "source": "https://react.dev/reference/react-dom/requestFormReset.md"
+      "source": "https://react.dev/reference/react-dom/requestFormReset.md",
+      "sources": [
+        "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-reconciler/src/ReactFiberHooks.js#L3380-L3395"
+      ]
     },
     {
       "id": "REACT-DOM-BP-017",
@@ -950,7 +955,7 @@
       "appliesTo": "<input>, <textarea>, <select>",
       "severity": "should",
       "when": "Building a form with React 19 DOM components",
-      "guidance": "Pass either value + onChange (controlled) or defaultValue (uncontrolled) per field, never both, and never switch between the two on re-render. React DOM supports new props such as defaultValue on <select> and formAction on buttons/inputs; use them instead of imperative DOM manipulation. To reset a subtree's state deliberately, change its key.",
+      "guidance": "Pass either value + onChange (controlled) or defaultValue (uncontrolled) per field, never both, and never switch between the two on re-render. React DOM supports defaultValue on <select> and, since React 19, functions in formAction on buttons/inputs; use them instead of imperative DOM manipulation. To reset a subtree's state deliberately, change its key.",
       "avoid": "Passing both value and defaultValue, or toggling controlled/uncontrolled",
       "prefer": "Controlled fields with value+onChange, or uncontrolled fields with defaultValue and FormData",
       "checklist": [
@@ -974,14 +979,14 @@
       "appliesTo": "Forms with several submit targets",
       "severity": "should",
       "when": "One form has multiple submit buttons (save draft, publish, delete)",
-      "guidance": "Give each button its own formAction (with the same form data) instead of branching on a hidden input or a click handler. The chosen action runs as the form's action, receives the FormData and can return its own result or redirect. Combined with useFormStatus in the button component, each button can show its own pending label while the others are disabled.",
+      "guidance": "Give each button its own formAction (with the same form data) instead of branching on a hidden input or a click handler. The chosen action runs as the form's action, and receives the FormData; its return value is only available through useActionState. Combined with useFormStatus in the button component, each button can show its own pending label while the others are disabled.",
       "avoid": "Encoding the clicked button into a hidden input via onClick and branching inside one action",
       "prefer": "<button formAction={publish}> and <button formAction={draft}> on the same form",
       "checklist": [
         "Each submit intent has its own action function",
         "Buttons use formAction instead of hidden inputs",
         "Pending state disables all submit buttons",
-        "Each action returns its own result shape"
+        "Each action that returns a result has its own useActionState"
       ],
       "example": "<form action={saveDraft}>\n\t<input name=\"title\" defaultValue=\"Untitled\" />\n\t<button type=\"submit\">Save draft</button>\n\t<button formAction={publish}>Publish</button>\n</form>",
       "exampleLang": "tsx",
@@ -997,9 +1002,9 @@
       "appliesTo": "preload, preloadModule from react-dom",
       "severity": "should",
       "when": "A page needs a stylesheet, font, script, image or ES module as early as possible",
-      "guidance": "preload(href, options) tells React DOM to emit a <link rel=\"preload\"> for a resource into the document head, deduplicated across the tree and included in the server HTML. options.as is required and must describe the resource (style, font, script, image). For ES modules use preloadModule(href), which emits an as=script modulepreload-style hint.",
+      "guidance": "preload(href, options) tells React DOM to emit a <link rel=\"preload\"> for a resource into the document head, deduplicated across the tree and included in the server HTML. options.as is required and must describe the resource (style, font, script, image). For ES modules use preloadModule(href), which emits a <link rel=\"modulepreload\">.",
       "avoid": "Hand-writing duplicate <link rel=preload> tags in index.html or in components",
-      "prefer": "preload(href, { as: 'style', crossOrigin: 'anonymous' }) inside the component that needs it",
+      "prefer": "preload(href, { as: 'style' }) inside the component that needs it",
       "checklist": [
         "Every preload call passes an options object with as",
         "Font preloads also set crossOrigin",
@@ -1020,7 +1025,7 @@
       "appliesTo": "preconnect, prefetchDNS from react-dom",
       "severity": "should",
       "when": "The app will request fonts, scripts or APIs from another origin",
-      "guidance": "preconnect(origin, options) asks the browser to warm up the connection (DNS, TCP, TLS) to an origin you will use soon; prefetchDNS(origin) only resolves DNS and is enough for origins behind a CDN where the handshake would be wasted. Call them from a top-level component or the server entry so the hints land in the head before the first resource request; the options object only carries crossOrigin.",
+      "guidance": "preconnect(origin, options) asks the browser to warm up the connection (DNS, TCP, TLS) to an origin you will use soon; prefetchDNS(origin) only resolves DNS and is the cheaper choice for many origins you may not need. Call them while a top-level component renders so the hints land in the head before the first resource request (on the server a call outside rendering is ignored); the options object only carries crossOrigin.",
       "avoid": "Adding preconnect hints to every origin 'just in case'",
       "prefer": "preconnect for origins with immediate requests, prefetchDNS for origins used later",
       "checklist": [
@@ -1043,7 +1048,7 @@
       "appliesTo": "preinit, preinitModule from react-dom",
       "severity": "should",
       "when": "A resource must be fetched and executed or applied before it is needed",
-      "guidance": "preinit loads a stylesheet or script and inserts it into the document so it takes effect immediately; options.as must be 'style' or 'script'. preinitModule does the same for an ES module and requires as: 'script' when supplied. Use preinit when the resource must run/applied now, and preload when you only want the fetch to start.",
+      "guidance": "preinit loads a stylesheet or script and inserts it into the document: a stylesheet applies right away, a script runs when it has downloaded; options.as must be 'style' or 'script'. preinitModule does the same for an ES module and requires as: 'script' when supplied. Use preinit when the resource must run/applied now, and preload when you only want the fetch to start.",
       "avoid": "preinit(href, { as: 'font' }) or preinitModule without as: 'script'",
       "prefer": "preinit('/app.css', { as: 'style' }) and preinitModule('/app.js')",
       "checklist": [
@@ -1090,7 +1095,7 @@
       "appliesTo": "react-dom/server streaming APIs",
       "severity": "should",
       "when": "The server can send HTML progressively while Suspense boundaries resolve",
-      "guidance": "renderToPipeableStream(children, options) returns { pipe, abort } for Node.js writable streams; renderToReadableStream(children, options) returns a Promise<ReadableStream> and awaits onAllReady before resolving in environments without Node streams. Choose the one that matches the runtime (Node vs edge/worker) and wrap slow subtrees in Suspense so the shell can be flushed first.",
+      "guidance": "renderToPipeableStream(children, options) returns { pipe, abort } for Node.js writable streams; renderToReadableStream(children, options) returns a Promise<ReadableStream> that resolves when the shell is ready; await stream.allReady for the whole document. Choose the one that matches the runtime (Node vs edge/worker) and wrap slow subtrees in Suspense so the shell can be flushed first.",
       "avoid": "Waiting for the whole tree with renderToString when a Suspense boundary could stream",
       "prefer": "renderToPipeableStream on Node, renderToReadableStream on edge/worker runtimes",
       "checklist": [
@@ -1133,7 +1138,7 @@
       "appliesTo": "react-dom/server synchronous renderers",
       "severity": "should",
       "when": "Generating HTML for emails, static documents or non-hydrated fragments",
-      "guidance": "renderToStaticMarkup renders to a string without React's hydration markers; renderToString adds the markers needed by hydrateRoot but still blocks until the whole tree resolves. Neither streams. Use them for content that will never be hydrated, and reserve the streaming APIs for pages that hydrate.",
+      "guidance": "renderToStaticMarkup renders to a string without React's hydration markers; renderToString adds the markers needed by hydrateRoot. Neither streams or waits for data: a suspended component is replaced by its Suspense fallback. Use them for content that will never be hydrated, and reserve the streaming APIs for pages that hydrate.",
       "avoid": "renderToString for a page with hydrateRoot when Suspense could stream the content",
       "prefer": "renderToStaticMarkup for static HTML; streaming APIs for hydrated pages",
       "checklist": [
@@ -1176,21 +1181,22 @@
       "appliesTo": "react-dom/static APIs and resume",
       "severity": "info",
       "when": "Building static HTML that can later be resumed or hydrated",
-      "guidance": "react-dom/static exposes prerender (Web Streams) and prerenderToNodeStream (Node) which produce a static HTML prelude plus a postponed state, without running client-side code. The resume APIs from react-dom/server (resume, resumeToPipeableStream) and resumeAndPrerender from react-dom/static continue rendering a postponed tree when data becomes available, so a static shell can be served immediately and completed later.",
+      "guidance": "react-dom/static exposes prerender (Web Streams) and prerenderToNodeStream (Node) which produce a static HTML prelude plus a postponed state (null unless the render was aborted through signal), without running client-side code. The resume APIs from react-dom/server (resume for Web Streams, resumeToPipeableStream for Node) and resumeAndPrerender from react-dom/static continue rendering a postponed tree when data becomes available, so a static shell can be served immediately and completed later.",
       "avoid": "Using the static APIs for dynamic pages that need request data",
       "prefer": "prerender for static shells, resume/resumeAndPrerender when postponed work completes",
       "checklist": [
         "Static shells use prerender or prerenderToNodeStream",
         "postponed state is persisted for later resume when needed",
-        "resume/resumeToPipeableStream are used on the Node runtime",
+        "resumeToPipeableStream is used on the Node runtime, resume on Web Streams runtimes",
         "Hydration uses the same tree that was prerendered"
       ],
-      "example": "import { prerenderToNodeStream } from 'react-dom/static';\nimport { resume } from 'react-dom/server';\n\nconst { prelude, postponed } = await prerenderToNodeStream(<Page />);\n// ...later, when the postponed data is available\nconst resumed = await resume(<Page />, postponed);",
-      "exampleLang": "ts",
+      "example": "import { prerenderToNodeStream } from 'react-dom/static';\nimport { resumeToPipeableStream } from 'react-dom/server';\n\nconst controller = new AbortController();\nsetTimeout(() => controller.abort(), 5000); // what is still pending then is postponed\nconst { prelude, postponed } = await prerenderToNodeStream(<Page />, { signal: controller.signal });\n// ...later, when the postponed data is available\nif (postponed) {\n\tconst { pipe } = await resumeToPipeableStream(<Page />, postponed);\n\tpipe(res);\n}",
+      "exampleLang": "tsx",
       "source": "https://react.dev/reference/react-dom/static/prerender.md",
       "sources": [
         "https://react.dev/reference/react-dom/static/prerenderToNodeStream.md",
-        "https://react.dev/reference/react-dom/server/resume.md"
+        "https://react.dev/reference/react-dom/server/resume.md",
+        "https://react.dev/reference/react-dom/server/resumeToPipeableStream.md"
       ]
     }
   ]

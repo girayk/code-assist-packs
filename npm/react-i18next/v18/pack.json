@@ -277,20 +277,20 @@
       "appliesTo": "JSX in components",
       "severity": "should",
       "when": "A translated message contains a link, emphasis or another element, versus a string with no tags.",
-      "guidance": "t() returns a string, so markup inside it would have to be injected as HTML. <Trans> parses its translation into React nodes instead: numbered tags like <0>...</0> are taken from the components array by index, named tags from a components map, and basic HTML nodes stay real elements, with transSupportBasicHtmlNodes defaulting to true and transKeepBasicHtmlNodesFor to ['br', 'strong', 'i', 'p'] (src/defaults.js L7-L10). renderNodes builds those nodes from the parsed string and never returns raw HTML (src/TransWithoutContext.js L147-L162), and interpolated values are escaped before parsing, so a value cannot become a tag (CHANGELOG.md L21). The README before/after shows the split: plain text becomes {t('simpleContent')}, while the sentence with a bold name and a link becomes one <Trans i18nKey='userMessagesUnread'> with object children {{name}} and a <Link> element (README.md L55-L77).",
+      "guidance": "t() returns a string, so markup inside it would have to be injected as HTML. <Trans> parses its translation into React nodes instead: numbered tags like <0>...</0> are taken by index from the components array or from the children, named tags from a components map, and basic HTML nodes stay real elements, with transSupportBasicHtmlNodes defaulting to true and transKeepBasicHtmlNodesFor to ['br', 'strong', 'i', 'p'] (src/defaults.js L7-L10). renderNodes builds those nodes from the parsed string and never returns raw HTML (src/TransWithoutContext.js L147-L166), and interpolated values are escaped before parsing, so a value cannot become a tag (CHANGELOG.md L21). The README before/after shows the split: plain text becomes {t('simpleContent')}, while the sentence with a bold name and a link becomes one <Trans i18nKey='userMessagesUnread'> with object children {{name}} and a <Link> element (README.md L55-L77).",
       "avoid": "dangerouslySetInnerHTML for a translated sentence, or splitting one sentence into several t() calls to place a link.",
       "prefer": "t() for tag-free strings; <Trans i18nKey components> for a sentence with elements.",
       "checklist": [
         "Any translation containing an element is rendered with <Trans>, not dangerouslySetInnerHTML.",
         "A tag-free string uses t() and is not wrapped in <Trans>.",
-        "Elements in the children of <Trans> are mapped to the translation through components (array or name map)."
+        "Elements are mapped to the translation by their index in the children of <Trans>, or through components (array or name map)."
       ],
-      "example": "// plain string: t()\n<p>{t('welcome')}</p>\n\n// sentence with elements: Trans\n<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread\n  messages. <Link to=\"/msgs\">Go to messages</Link>.\n</Trans>\n\n// the translation is parsed into nodes, never injected as HTML:\n// en: { \"userMessagesUnread_one\": \"Hello <strong>{{name}}</strong>, you have {{count}} unread message. <5>Go to messages</5>.\" }",
+      "example": "// plain string: t()\n<p>{t('welcome')}</p>\n\n// sentence with elements: Trans\n// in TypeScript, {{ name }} inside <strong> needs allowObjectInHTMLChildren and react-i18next/augment-react\n<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread\n  messages. <Link to=\"/msgs\">Go to messages</Link>.\n</Trans>\n\n// the translation is parsed into nodes, never injected as HTML:\n// en: { \"userMessagesUnread_one\": \"Hello <1>{{name}}</1>, you have {{count}} unread message. <5>Go to messages</5>.\" }",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/README.md#L55-L77",
       "sources": [
         "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/defaults.js#L7-L10",
-        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L147-L162",
+        "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L147-L166",
         "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/CHANGELOG.md#L21-L21"
       ]
     },
@@ -325,7 +325,7 @@
       "appliesTo": "useTranslation, withTranslation, Translation",
       "severity": "should",
       "when": "A namespace is large and many keys of one component share a path such as 'pages.settings.account'.",
-      "guidance": "useTranslation(ns, { keyPrefix }) passes the prefix to i18n.getFixedT(language, ns, keyPrefix, { scopeNs: namespaces }) (src/useTranslation.js L180-L185), so the component writes t('title') instead of t('pages.settings.account.title'). keyPrefix accepts a string or a selector function such as $ => $.pages.settings.account (index.d.ts L243-L248). A selector is compared by the key it resolves to with keyFromSelector, not by the function identity, so an inline arrow does not produce a new t on every render (src/useTranslation.js L155-L160). withTranslation(ns, { keyPrefix }) forwards the same option to the hook (src/withTranslation.js L5-L9), and both paths are covered upstream (test/withTranslation.keyPrefix.spec.jsx L25-L35).",
+      "guidance": "useTranslation(ns, { keyPrefix }) passes the prefix to i18n.getFixedT(language, ns, keyPrefix, { scopeNs: namespaces }) (src/useTranslation.js L180-L185), so the component writes t('title') instead of t('pages.settings.account.title'). keyPrefix accepts a string or a selector function such as $ => $.pages.settings.account (index.d.ts L243-L248); the types take the function only with enableSelector in CustomTypeOptions. A selector is compared by the key it resolves to with keyFromSelector, not by the function identity, so an inline arrow does not produce a new t on every render (src/useTranslation.js L155-L160). withTranslation(ns, { keyPrefix }) forwards the same option to the hook (src/withTranslation.js L5-L9), and both paths are covered upstream (test/withTranslation.keyPrefix.spec.jsx L25-L35).",
       "avoid": "Repeating long dotted paths in every t() call of one component.",
       "prefer": "const [t] = useTranslation('settings', { keyPrefix: 'pages.settings.account' }); then t('title').",
       "checklist": [
@@ -333,7 +333,7 @@
         "A selector keyPrefix is typed as a function so TypeScript can narrow the keys.",
         "Keys passed to t() are relative to the prefix, without the prefixed segments."
       ],
-      "example": "import { useTranslation } from 'react-i18next';\n\nexport function AccountTitle() {\n  const [t] = useTranslation('settings', { keyPrefix: 'pages.settings.account' });\n  // resolves pages.settings.account.title, and pages.settings.account.plan.pro\n  return <h1>{t('title')} {t('plan.pro')}</h1>;\n}\n\n// selector form: the prefix comes from the typed resources\nexport function AccountSelector() {\n  const [t] = useTranslation('settings', { keyPrefix: ($) => $.pages.settings.account });\n  return <h2>{t('title')}</h2>;\n}",
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function AccountTitle() {\n  const [t] = useTranslation('settings', { keyPrefix: 'pages.settings.account' });\n  // resolves pages.settings.account.title, and pages.settings.account.plan.pro\n  return <h1>{t('title')} {t('plan.pro')}</h1>;\n}\n\n// selector form, with enableSelector in CustomTypeOptions: prefix and keys are selectors\nexport function AccountSelector() {\n  const [t] = useTranslation('settings', { keyPrefix: ($) => $.pages.settings.account });\n  return <h2>{t(($) => $.title)}</h2>;\n}",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L180-L185",
       "sources": [
@@ -355,9 +355,9 @@
       "checklist": [
         "Every namespace the component reads appears in its ns argument or in I18nextProvider's defaultNS.",
         "A namespace list built in render keeps the same members in the same order, so t is not rebuilt.",
-        "Components that read a second namespace declare it instead of passing ns per t() call."
+        "Components that read a second namespace declare it; without nsMode: 'fallback' its keys still need the ns: prefix or { ns }."
       ],
-      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Checkout() {\n  // both namespaces are loaded (and suspended on) before ready becomes true\n  const { t, ready } = useTranslation(['common', 'checkout'], { nsMode: 'fallback' });\n  if (!ready) return null;\n  return <p>{t('title')}</p>; // looks up common, then checkout\n}\n\n// one namespace as a string is the short form of a one-element list\nconst [t] = useTranslation('checkout');",
+      "example": "import { useTranslation } from 'react-i18next';\n\nexport function Checkout() {\n  // both namespaces are loaded (and suspended on) before ready becomes true\n  const { t, ready } = useTranslation(['common', 'checkout'], { nsMode: 'fallback' });\n  if (!ready) return null;\n  return <p>{t('title')}</p>; // looks up common, then checkout\n}\n\n// one namespace as a string is the short form of a one-element list:\n// const [t] = useTranslation('checkout');",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/useTranslation.js#L129-L134",
       "sources": [
@@ -373,7 +373,7 @@
       "appliesTo": "Trans, TransWithoutContext, react.transDefaultProps",
       "severity": "avoid",
       "when": "Upgrading a Trans call site or a Trans snapshot from react-i18next 17 to 18.",
-      "guidance": "Since 18.0.0 Trans decodes HTML entities after parsing, in text nodes and in attribute values, with react.unescape (default unescape in src/unescape.js), whatever interpolation.escapeValue says. The shouldUnescape prop and react.transDefaultProps.shouldUnescape are ignored, and in development react-i18next logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now. Remove it from your Trans props and transDefaultProps.' (src/TransWithoutContext.js L524-L534). The behaviour change is visible: with escapeValue: true a value Tom & Jerry used to render as Tom &amp; Jerry and a date 17/12/2025 as 17&#x2F;12&#x2F;2025; both now render as written, and entities written in the translation (&amp;, &lt;, &nbsp;) are decoded too (CHANGELOG.md L21). Snapshot tests that contain such entities need updating.",
+      "guidance": "Since 18.0.0 Trans decodes HTML entities after parsing, in text nodes and in attribute values, with react.unescape (default unescape in src/unescape.js), whatever interpolation.escapeValue says. The shouldUnescape prop and react.transDefaultProps.shouldUnescape are ignored, and in development with debug: true react-i18next logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now. Remove it from your Trans props and transDefaultProps.' (src/TransWithoutContext.js L524-L534). The behaviour change is visible: with escapeValue: true a value Tom & Jerry used to render as Tom &amp; Jerry and a date 17/12/2025 as 17&#x2F;12&#x2F;2025; both now render as written, and entities written in the translation (&amp;, &lt;, &nbsp;) are decoded too (CHANGELOG.md L21). Snapshot tests that contain such entities need updating.",
       "avoid": "Keeping shouldUnescape on <Trans> or in react.transDefaultProps after the upgrade.",
       "prefer": "Delete the prop and the option; Trans already decodes entities and renders values as text.",
       "checklist": [
@@ -381,7 +381,7 @@
         "react.transDefaultProps in the i18next init options has no shouldUnescape key.",
         "Snapshots with entities in Trans output are regenerated after the upgrade."
       ],
-      "example": "// before: the prop is ignored and logs DEPRECATED_OPTION in development\n<Trans i18nKey=\"written\" shouldUnescape />\n\n// after\n<Trans i18nKey=\"written\" />\n\n// and in the init options\nawait i18n.init({\n  react: {\n    transDefaultProps: {\n      // shouldUnescape: true,  <- remove\n      tOptions: { context: 'menu' },\n      values: { product: 'i18next' },\n    },\n  },\n});",
+      "example": "// before: the prop is ignored and logs DEPRECATED_OPTION in development with debug: true\n<Trans i18nKey=\"written\" shouldUnescape />\n\n// after\n<Trans i18nKey=\"written\" />\n\n// and in the init options\nawait i18n.init({\n  react: {\n    transDefaultProps: {\n      // shouldUnescape: true,  <- remove\n      tOptions: { context: 'menu' },\n      values: { product: 'i18next' },\n    },\n  },\n});",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
       "sources": [
@@ -420,7 +420,7 @@
       "appliesTo": "<Trans> children, values, defaults, i18nKey",
       "severity": "should",
       "when": "A Trans element carries interpolated variables, a fallback text or an extractable key.",
-      "guidance": "Without i18nKey the key is derived from the children: nodesToString turns the children into the string that is both the key and the default value, so `<Trans>Welcome {{name}}</Trans>` gets the key 'Welcome {{name}}' (src/TransWithoutContext.js L544-L556). Variables in children must be object children: getValuesFromChildren collects every non-element object child into the values of the call (L40-L52), while a bare expression like {number} is a number and logs TRANS_INVALID_VAR ('Passed in a variable like {number} - pass variables for interpolation as full objects like {{number}}.', L136-L141). An object child with more than one key (and no format) logs TRANS_INVALID_OBJ. defaults, then tOptions.defaultValue, then the children text are used as the default value in that order, and an i18nKey array falls back to its last entry like t() does (L544-L556).",
+      "guidance": "Without i18nKey the key is derived from the children: nodesToString turns the children into the string that is both the key and the default value, so `<Trans>Welcome {{name}}</Trans>` gets the key 'Welcome {{name}}' (src/TransWithoutContext.js L544-L556). Variables in children must be object children: getValuesFromChildren collects every non-element object child into the values of the call (L40-L52), while a bare expression like {number} is dropped from the text and, with debug: true, logs TRANS_INVALID_VAR ('Passed in a variable like {number} - pass variables for interpolation as full objects like {{number}}.', L136-L141). An object child with more than one key besides format logs TRANS_INVALID_OBJ in the same way. defaults, then tOptions.defaultValue, then the children text are used as the default value in that order, and an i18nKey array falls back to its last entry like t() does (L544-L556).",
       "avoid": "<Trans>Hello {name}</Trans> and keys derived from copy that translators are expected to edit.",
       "prefer": "An explicit i18nKey next to the markup, with {{ name }} object children or values={{ name }}.",
       "checklist": [
@@ -428,7 +428,7 @@
         "Components that are translated with an extractor pass an explicit i18nKey.",
         "defaults or tOptions.defaultValue supply the fallback text when there is no i18nKey children text."
       ],
-      "example": "<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread messages.\n</Trans>\n\n// wrong: a bare expression is not a variable placeholder\n// <Trans i18nKey=\"k\">You have {count} messages</Trans>   -> warning TRANS_INVALID_VAR\n\n// with no i18nKey the children text becomes the key and the default value\n<Trans>Welcome {{ name }}</Trans>\n// key 'Welcome {{name}}', default 'Welcome {{name}}'\n\n// explicit fallback\n<Trans i18nKey=\"card.title\" defaults=\"Your card\" />",
+      "example": "// in TypeScript, {{ name }} inside <strong> needs allowObjectInHTMLChildren and react-i18next/augment-react\n<Trans i18nKey=\"userMessagesUnread\" count={count}>\n  Hello <strong title={t('nameTitle')}>{{ name }}</strong>, you have {{ count }} unread messages.\n</Trans>\n\n// wrong: a bare expression is not a variable placeholder\n// <Trans i18nKey=\"k\">You have {count} messages</Trans>   -> the number is dropped, TRANS_INVALID_VAR with debug: true\n\n// with no i18nKey the children text becomes the key and the default value\n<Trans>Welcome {{ name }}</Trans>\n// key 'Welcome {{name}}', default 'Welcome {{name}}'\n\n// explicit fallback\n<Trans i18nKey=\"card.title\" defaults=\"Your card\" />",
       "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L544-L556",
       "sources": [
@@ -469,8 +469,8 @@
       "appliesTo": "Components calling useTranslation (and withTranslation, Translation) while namespaces load",
       "severity": "should",
       "when": "useSuspense is at its default true and a namespace in the hook's list is not in the store yet.",
-      "guidance": "useSuspense defaults to true (src/defaults.js L12) and can be set per hook or per instance with react: { useSuspense: false } (index.d.ts L203-L207). While a namespace of the hook is missing, useTranslation starts the load, checks the store again for backends that answered synchronously, and throws the loading promise; React then renders the nearest <Suspense> fallback (src/useTranslation.js L204-L216, L263-L272). In development the hook also logs SUSPENDED_WHILE_LOADING: 'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options.' There is no suspension when no backend is configured, or when the load failed and no fallback language is left to try (test/useTranslation.ready.spec.jsx L60-L114), and a namespace that already sits in the store never suspends.",
-      "avoid": "Rendering a hook below no <Suspense> boundary with an async backend, which surfaces to the nearest error boundary.",
+      "guidance": "useSuspense defaults to true (src/defaults.js L12) and can be set per hook or per instance with react: { useSuspense: false } (index.d.ts L203-L207). While a namespace of the hook is missing, useTranslation starts the load, checks the store again for backends that answered synchronously, and throws the loading promise; React then renders the nearest <Suspense> fallback (src/useTranslation.js L204-L216, L263-L272). In development with debug: true the hook also logs SUSPENDED_WHILE_LOADING: 'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options.' There is no suspension when no backend is configured, or when the load failed and no fallback language is left to try (test/useTranslation.ready.spec.jsx L60-L114), and a namespace that already sits in the store never suspends.",
+      "avoid": "Rendering a hook below no <Suspense> boundary with an async backend: a first render leaves the whole root empty until the load ends, and renderToString throws.",
       "prefer": "One <Suspense fallback={...}> above the tree, or useSuspense: false plus the ready flag.",
       "checklist": [
         "Every component that may suspend has a <Suspense> boundary above it.",
@@ -591,7 +591,7 @@
       "appliesTo": "TypeScript projects that put {{ var }} object children inside HTML elements",
       "severity": "info",
       "when": "CustomTypeOptions sets allowObjectInHTMLChildren: true and Trans children mix objects with elements.",
-      "guidance": "18.0.0 moved the HTMLAttributes['children'] augmentation out of the default install: default installs no longer change React's DOM types. With allowObjectInHTMLChildren: true, add import 'react-i18next/augment-react'; next to the CustomTypeOptions declaration. The subpath is published as ./augment-react (package.json L77-L83) and its declarations widen HTMLAttributes<T>['children'] with ReactI18NextChildren | Iterable<ReactI18NextChildren> only while TypeOptions['allowObjectInHTMLChildren'] extends true; otherwise it repeats React's own type (augment-react.d.ts L12-L27). Without the import, an object child inside an element fails type-checking ('This JSX tag's children prop expects a single child...'). Because @types/react does not allow HTMLAttributes to be redeclared, the current types need skipLibCheck: true in tsconfig.json (CHANGELOG.md L27).",
+      "guidance": "18.0.0 moved the HTMLAttributes['children'] augmentation out of the default install: default installs no longer change React's DOM types. With allowObjectInHTMLChildren: true, add import 'react-i18next/augment-react'; next to the CustomTypeOptions declaration. The subpath is published as ./augment-react (package.json L77-L83) and its declarations widen HTMLAttributes<T>['children'] with ReactI18NextChildren | Iterable<ReactI18NextChildren> only while TypeOptions['allowObjectInHTMLChildren'] extends true; otherwise it repeats React's own type (augment-react.d.ts L12-L27). Without the import, an object child inside an element fails type-checking (TS2353, 'Object literal may only specify known properties'). Because @types/react does not allow HTMLAttributes to be redeclared, the current types need skipLibCheck: true in tsconfig.json (CHANGELOG.md L27).",
       "avoid": "Relying on an implicit global augmentation, or adding the import without allowObjectInHTMLChildren.",
       "prefer": "import 'react-i18next/augment-react' in the .d.ts that declares CustomTypeOptions, plus skipLibCheck: true.",
       "checklist": [
@@ -599,8 +599,8 @@
         "allowObjectInHTMLChildren is true in that CustomTypeOptions, or the import is removed.",
         "tsconfig.json sets skipLibCheck: true."
       ],
-      "example": "// src/i18next.d.ts\nimport 'react-i18next';\nimport 'react-i18next/augment-react';\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'translation';\n    allowObjectInHTMLChildren: true; // lets <strong>{{ name }}</strong> type-check\n    resources: { translation: typeof translation };\n  }\n}\n\n// tsconfig.json\n// { \"compilerOptions\": { \"skipLibCheck\": true } }\n\n// usage that needs the augmentation\n<Trans i18nKey=\"userMessagesUnread\">Hello <strong>{{ name }}</strong></Trans>;",
-      "exampleLang": "ts",
+      "example": "// src/i18next.d.ts\nimport 'react-i18next';\nimport 'react-i18next/augment-react';\nimport type translation from './locales/en/translation.json'; // needs resolveJsonModule\n\ndeclare module 'i18next' {\n  interface CustomTypeOptions {\n    defaultNS: 'translation';\n    allowObjectInHTMLChildren: true; // lets <strong>{{ name }}</strong> type-check\n    resources: { translation: typeof translation };\n  }\n}\n\n// tsconfig.json\n// { \"compilerOptions\": { \"skipLibCheck\": true } }\n\n// usage that needs the augmentation\n<Trans i18nKey=\"userMessagesUnread\">Hello <strong>{{ name }}</strong></Trans>;",
+      "exampleLang": "tsx",
       "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/augment-react.d.ts#L1-L27",
       "sources": [
         "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/package.json#L77-L83",
