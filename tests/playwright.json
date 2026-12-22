@@ -1,0 +1,386 @@
+[
+  {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": true,
+    "name": "accessibility tree in a function",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  console.log(await (page as any).accessibility.snapshot());",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": true,
+    "name": "accessibility tree of a page from a context",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright/test';",
+        "export class Shop {",
+        "  async open(url: string, state: any) {",
+        "    const browser = await chromium.launch();",
+        "    const context = await browser.newContext();",
+        "    const page = await context.newPage();",
+        "    await page.goto(url);",
+        "    await (page as any).accessibility.snapshot({ root: state });",
+        "    await browser.close();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": false,
+    "name": "optional access to the removed property",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  console.log(await (page as any).accessibility?.snapshot());",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": false,
+    "name": "the aria snapshot that replaces it",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  console.log(await page.locator('body').ariaSnapshot());",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-003",
+    "blocks": true,
+    "name": "the old visibility option",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('section', { visibility: 'hidden' } as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-003",
+    "blocks": false,
+    "name": "a false value is ignored",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('section', { visibility: false } as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-003",
+    "blocks": false,
+    "name": "state is the new name",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('#spinner', { state: 'hidden' });",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": true,
+    "name": "unknown state",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('section', { state: 'present' } as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": true,
+    "name": "boolean state",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright/test';",
+        "export class Shop {",
+        "  async open(url: string, state: any) {",
+        "    const browser = await chromium.launch();",
+        "    const context = await browser.newContext();",
+        "    const page = await context.newPage();",
+        "    await page.goto(url);",
+        "    await page.waitForSelector('section', { state: true } as any);",
+        "    await browser.close();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": false,
+    "name": "undefined state uses the default",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('section', { state: undefined, timeout: 1000 });",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": false,
+    "name": "a text instead of the options is ignored",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForSelector('section', 'visible' as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": false,
+    "name": "state from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright/test';",
+        "export class Shop {",
+        "  async open(url: string, state: any) {",
+        "    const browser = await chromium.launch();",
+        "    const context = await browser.newContext();",
+        "    const page = await context.newPage();",
+        "    await page.goto(url);",
+        "    await page.waitForSelector('section', { state });",
+        "    await browser.close();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": true,
+    "name": "networkidle2 of Puppeteer",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url, { waitUntil: 'networkidle2' } as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": true,
+    "name": "list of events",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright/test';",
+        "export class Shop {",
+        "  async open(url: string, state: any) {",
+        "    const browser = await chromium.launch();",
+        "    const context = await browser.newContext();",
+        "    const page = await context.newPage();",
+        "    await page.goto(url, { waitUntil: ['load', 'networkidle0'] } as any);",
+        "    await browser.close();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": false,
+    "name": "networkidle0 is an accepted alias",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url, { waitUntil: 'networkidle0' } as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": false,
+    "name": "a text instead of the options is ignored",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url, 'networkidle' as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": false,
+    "name": "undefined uses the default",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url, { waitUntil: undefined, timeout: 5000 });",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": true,
+    "name": "state of the document API",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForLoadState('complete' as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": true,
+    "name": "options as first argument",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright/test';",
+        "export class Shop {",
+        "  async open(url: string, state: any) {",
+        "    const browser = await chromium.launch();",
+        "    const context = await browser.newContext();",
+        "    const page = await context.newPage();",
+        "    await page.goto(url);",
+        "    await page.waitForLoadState({ timeout: 5000 } as any);",
+        "    await browser.close();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": false,
+    "name": "no argument",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForLoadState();",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": false,
+    "name": "undefined and options",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForLoadState(undefined, { timeout: 5000 });",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": false,
+    "name": "networkidle0 is an accepted alias",
+    "files": {
+      "src/a.ts": [
+        "import { chromium } from 'playwright';",
+        "export async function run(url: string) {",
+        "  const browser = await chromium.launch();",
+        "  const page = await browser.newPage();",
+        "  await page.goto(url);",
+        "  await page.waitForLoadState('networkidle0' as any);",
+        "  await browser.close();",
+        "}"
+      ]
+    }
+  }
+]

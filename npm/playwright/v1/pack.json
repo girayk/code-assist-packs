@@ -81,7 +81,7 @@
       "prohibit": {
         "id": "PLAYWRIGHT-002",
         "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/release-notes-js.md#L1252-L1254",
-        "requirement": "`page.accessibility` was removed in Playwright 1.48: there is no `accessibility` member on Page in packages/playwright-core/types/types.d.ts or in the Page client class, so `page.accessibility.snapshot()` throws `TypeError: Cannot read properties of undefined (reading 'snapshot')` at runtime",
+        "requirement": "`page.accessibility` was removed in Playwright 1.57: there is no `accessibility` member on Page in packages/playwright-core/types/types.d.ts or in the Page client class, so `page.accessibility.snapshot()` throws `TypeError: Cannot read properties of undefined (reading 'snapshot')` at runtime",
         "fix": "Drop page.accessibility and use @axe-core/playwright (https://playwright.dev/docs/accessibility-testing) for audits; for structural checks use page.locator() or expect(page).toMatchAriaSnapshot()"
       }
     },
@@ -139,7 +139,7 @@
             "id": "PLAYWRIGHT-003",
             "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/server/frames.ts#L839-L840",
             "test": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/tests/page/page-wait-for-selector-2.spec.ts#L175-L180",
-            "requirement": "waitForSelector rejects the pre-1.16 `visibility` option: a truthy options.visibility throws `options.visibility is not supported, did you mean options.state?` (also checked client-side in packages/playwright-core/src/client/frame.ts#L235-L236)",
+            "requirement": "waitForSelector rejects the `visibility` option from before version 1.0: a truthy options.visibility throws `options.visibility is not supported, did you mean options.state?` (also checked client-side in packages/playwright-core/src/client/frame.ts#L235-L236)",
             "fix": "Replace `{ visibility: 'visible' | 'hidden' }` with `{ state: 'visible' | 'hidden' }`, or better use locator.waitFor({ state }) / the web-first expect(locator).toBeVisible()"
           }
         },
@@ -156,6 +156,7 @@
             "hidden"
           ],
           "allowMissing": true,
+          "objectOnly": true,
           "rule": {
             "id": "PLAYWRIGHT-004",
             "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/server/frames.ts#L843-L845",
@@ -220,12 +221,13 @@
             "commit"
           ],
           "allowMissing": true,
+          "objectOnly": true,
           "rule": {
             "id": "PLAYWRIGHT-005",
             "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/client/frame.ts#L536-L541",
             "test": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/tests/page/page-goto.spec.ts#L474-L479",
             "requirement": "page.goto validates options.waitUntil through verifyLoadState: anything other than load|domcontentloaded|networkidle|commit throws `waitUntil: expected one of (load|domcontentloaded|networkidle|commit)` (the legacy alias 'networkidle0' is mapped to 'networkidle' and does not throw)",
-            "fix": "Use waitUntil: 'load' | 'domcontentloaded' | 'networkidle' | 'commit'. Do not pass Playwright's old 'networkidle0'/'networkidle2' Puppeteer names unless you are calling goto directly"
+            "fix": "Use waitUntil: 'load' | 'domcontentloaded' | 'networkidle' | 'commit'. Of the Puppeteer names only 'networkidle0' is accepted; 'networkidle2' and a list such as ['load'] throw"
           }
         }
       ]
@@ -287,7 +289,7 @@
           "id": "PLAYWRIGHT-006",
           "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/client/frame.ts#L181-L182",
           "test": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/tests/page/page-wait-for-load-state.spec.ts#L47-L52",
-          "requirement": "page.waitForLoadState(state) validates its first argument with verifyLoadState and throws `state: expected one of (load|domcontentloaded|networkidle|commit)` for any other string ('networkidle0' is mapped to 'networkidle' and does not throw)",
+          "requirement": "page.waitForLoadState(state) validates its first argument with verifyLoadState and throws `state: expected one of (load|domcontentloaded|networkidle|commit)` for every other value, also for null and for an options object as first argument such as waitForLoadState({ timeout: 5000 }) ('networkidle0' is mapped to 'networkidle' and does not throw)",
           "fix": "Call page.waitForLoadState() with no argument, or pass 'load' | 'domcontentloaded' | 'networkidle' | 'commit'"
         }
       }
@@ -318,7 +320,7 @@
             "id": "PLAYWRIGHT-007",
             "advisory": true,
             "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/release-notes-js.md#L1182-L1182",
-            "requirement": "`devtools` was removed from BrowserType.launch() options in Playwright 1.42 (release notes: \"Option `devtools` from BrowserType.launch has been removed\") and is absent from LaunchOptions in packages/playwright-core/types/types.d.ts, so it is silently ignored",
+            "requirement": "`devtools` was removed from BrowserType.launch() options in Playwright 1.58 (release notes: \"Option `devtools` from BrowserType.launch has been removed\") and is absent from LaunchOptions in packages/playwright-core/types/types.d.ts, so it is silently ignored",
             "fix": "Delete `devtools: true` and pass args: ['--auto-open-devtools-for-tabs'] to chromium.launch() when you really need DevTools open"
           }
         }
@@ -355,7 +357,7 @@
         "id": "PLAYWRIGHT-008",
         "advisory": true,
         "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/types/types.d.ts#L17748-L17748",
-        "requirement": "chromium/firefox/webkit .launch(), .launchPersistentContext(), .connect() and .connectOverCDP() all return a Promise (types.d.ts `launch(options?): Promise<Browser>`); calling them without await leaves an unhandled promise and an undefined browser handle",
+        "requirement": "chromium/firefox/webkit .launch(), .launchPersistentContext(), .connect() and .connectOverCDP() all return a Promise (types.d.ts `launch(options?): Promise<Browser>`); calling them without await gives a promise and not a browser, a failed launch is an unhandled rejection, and a browser without a handle keeps the Node.js process running",
         "fix": "Always `await` launch/connect calls (or return/void the promise explicitly) before using the returned Browser or BrowserContext"
       }
     },
@@ -417,7 +419,7 @@
       "appliesTo": "Any file that imports playwright 1.66.1",
       "severity": "must",
       "when": "Writing library automation code or Playwright Test specs against the `playwright` package",
-      "guidance": "The `playwright` package has exactly two public entry points: `.` (index.mjs re-exports all of playwright-core: chromium, firefox, webkit, devices, request, selectors, errors) and `./test` (test.mjs re-exports chromium/firefox/webkit/devices/request plus test, expect, defineConfig, mergeTests, mergeExpects). Import browser automation symbols from 'playwright' and test-runner symbols from 'playwright/test'. Documentation samples are written against '@playwright/test', which is a different package that re-exports the same runtime; importing '@playwright/test' from a project that only depends on 'playwright' fails module resolution. Never import from 'playwright/lib/runner' or other internal subpaths in application code.",
+      "guidance": "The `playwright` package has two entry points for application code: `.` (index.mjs re-exports all of playwright-core: chromium, firefox, webkit, devices, request, selectors, errors) and `./test` (test.mjs re-exports chromium/firefox/webkit/devices/request plus test, expect, defineConfig, mergeTests, mergeExpects). Import browser automation symbols from 'playwright' and test-runner symbols from 'playwright/test'. Documentation samples are written against '@playwright/test', which is a different package that re-exports the same runtime; importing '@playwright/test' from a project that only depends on 'playwright' fails module resolution. Never import from 'playwright/lib/runner' or other internal subpaths in application code.",
       "avoid": "import { test, expect } from '@playwright/test' in a project whose only dependency is playwright",
       "prefer": "import { chromium } from 'playwright'; import { test, expect, defineConfig } from 'playwright/test'",
       "checklist": [
@@ -440,9 +442,9 @@
       "topic": "core",
       "title": "Launch one Browser per run and create a fresh BrowserContext for every unit of work",
       "appliesTo": "Library-mode automation, scripts and scrapers",
-      "severity": "must",
+      "severity": "should",
       "when": "Reusing a browser across multiple pages, users or test cases",
-      "guidance": "A Browser is expensive to start and cheap to reuse; a BrowserContext is cheap and owns all mutable state: cookies, localStorage, IndexedDB, permissions, extra HTTP headers, route handlers and clock emulation. Create one context per user/session/test and call browser.newContext() (not browser.newPage()) so state never leaks between units. Contexts are fully isolated from each other even inside one browser process, and closing a context releases its pages. In Playwright Test the `context` and `page` fixtures already give you a per-test context, so do not call browser.newContext() inside a test that uses the `page` fixture.",
+      "guidance": "A Browser is expensive to start and cheap to reuse; a BrowserContext is cheap and owns all mutable state: cookies, localStorage, IndexedDB, permissions, extra HTTP headers, route handlers and clock emulation. Create one context per user/session/test with browser.newContext(), so state never leaks between units. browser.newPage() also creates its own context, but only for that one page: a second page in it throws 'Please use browser.newContext()'. Contexts are fully isolated from each other even inside one browser process, and closing a context releases its pages. In Playwright Test the `context` and `page` fixtures already give you a per-test context, so call browser.newContext() inside a test only when it needs a second user or session.",
       "avoid": "Sharing one page or context across unrelated scenarios and clearing cookies by hand",
       "prefer": "const context = await browser.newContext(); const page = await context.newPage(); ... await context.close();",
       "checklist": [
@@ -466,7 +468,7 @@
       "appliesTo": "Library-mode scripts, CLI tools and test hooks",
       "severity": "should",
       "when": "Creating a browser or context in code that can throw or exit early",
-      "guidance": "browser.close(), context.close() and page.close() are async and return promises; unawaited closes let the process exit with orphaned browser processes and truncated traces. Launch the browser outside the try block, close contexts in a finally, and close the browser in an outer finally so a failed navigation never leaks a browser. Playwright Test already does this for its built-in browser/context/page fixtures, so prefer fixtures over manual try/finally inside tests. Never call browser.close() while a route handler or download is still in flight if you expect the artifact to be flushed; close contexts first, then the browser.",
+      "guidance": "browser.close(), context.close() and page.close() are async and return promises. A browser that is never closed keeps the Node.js process running. HAR files and videos are written when the context closes: with only browser.close() the HAR file is missing and the video is empty. Launch the browser outside the try block, close contexts in a finally, and close the browser in an outer finally so a failed navigation never leaks a browser. Playwright Test already does this for its built-in browser/context/page fixtures, so prefer fixtures over manual try/finally inside tests. Never call browser.close() while a route handler or download is still in flight if you expect the artifact to be flushed; close contexts first, then the browser.",
       "avoid": "chrome = await chromium.launch() without a finally block, or browser.close() without await",
       "prefer": "try { ... } finally { await context.close(); await browser.close(); }",
       "checklist": [
@@ -480,7 +482,8 @@
       "source": "https://playwright.dev/docs/library",
       "sources": [
         "https://playwright.dev/docs/api/class-browsercontext",
-        "https://playwright.dev/docs/browser-contexts"
+        "https://playwright.dev/docs/browser-contexts",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/api/class-browser.md#L184-L185"
       ]
     },
     {
@@ -490,14 +493,14 @@
       "appliesTo": "package.json dependencies, CI bootstrap scripts",
       "severity": "must",
       "when": "Setting up a project that automates browsers with playwright 1.66.1",
-      "guidance": "The `playwright` package already ships the test runner at the 'playwright/test' subpath, so adding '@playwright/test' as well creates two copies of the runner; Playwright documents that `npx playwright test` stops working when both packages are installed. Pick `playwright` (browser API plus the test runner) or `@playwright/test`, never both. Since v1.38 the `playwright` package no longer downloads browser binaries during npm install, so CI must run `npx playwright install --with-deps chromium` (or the browsers you actually target) before `npx playwright test`. Pin the exact version so `playwright` and its `playwright-core` dependency stay in lockstep.",
-      "avoid": "\"dependencies\": { \"playwright\": \"1.66.1\", \"@playwright/test\": \"1.66.1\" }",
+      "guidance": "The `playwright` package already ships the test runner at the 'playwright/test' subpath, so '@playwright/test' adds nothing. With equal versions both names load the same runner; with different versions `npx playwright test` stops with 'Requiring @playwright/test second time'. Pick `playwright` (browser API plus the test runner) or `@playwright/test`, never both. Since v1.38 the `playwright` package no longer downloads browser binaries during npm install, so CI must run `npx playwright install --with-deps chromium` (or the browsers you actually target) before `npx playwright test`. Pin the exact version so `playwright` and its `playwright-core` dependency stay in lockstep.",
+      "avoid": "\"dependencies\": { \"playwright\": \"1.66.1\", \"@playwright/test\": \"1.65.0\" }",
       "prefer": "npm i -D playwright@1.66.1 && npx playwright install --with-deps chromium",
       "checklist": [
         "List exactly one of playwright or @playwright/test in package.json",
         "Run npx playwright install --with-deps <browser> in CI before the tests",
         "Pin an exact playwright version and commit the lockfile",
-        "Run npx playwright test (not a locally invented CLI path) so the runner resolves your subpath imports"
+        "Run the tests with npx playwright test"
       ],
       "example": "# install one package and the browsers it needs\nnpm i -D playwright@1.66.1\nnpx playwright install --with-deps chromium\n\n# run the suite\nnpx playwright test",
       "exampleLang": "bash",
@@ -515,7 +518,7 @@
       "appliesTo": "package.json engines and CI Node.js matrix",
       "severity": "should",
       "when": "Choosing the Node.js runtime for a project on playwright 1.66.1",
-      "guidance": "playwright 1.66.1 declares engines.node \">=20\" in packages/playwright/package.json, so npm accepts Node.js 20, but the 1.66 release notes state that Playwright no longer tests on Node.js 20 and list Node.js 22, 24 and 26 as supported. Pin CI to an LTS line that the release actually exercises (22 or 24) and declare the same range in your package.json engines.node so contributors get a fast npm warning instead of a runtime surprise. The Docker image for 1.66 ships Node.js 26. Track the release notes on every upgrade because the tested Node.js floor moves faster than the engines field.",
+      "guidance": "playwright 1.66.1 declares engines.node \">=20\" in packages/playwright/package.json, so npm accepts Node.js 20, but since 1.65 the release notes state that Playwright no longer tests on Node.js 20 and name Node.js 22, 24 and 26. Pin CI to an LTS line that the release actually exercises (22 or 24) and declare the same range in your package.json engines.node so contributors get a fast npm warning instead of a runtime surprise. The Docker image for 1.66 ships Node.js 26. Track the release notes on every upgrade because the tested Node.js floor moves faster than the engines field.",
       "avoid": "\"engines\": { \"node\": \">=20\" } while CI runs Node.js 20 with no upgrade plan",
       "prefer": "\"engines\": { \"node\": \">=22\" } with CI on Node.js 22 or 24 LTS",
       "checklist": [
@@ -562,7 +565,7 @@
       "topic": "locators-and-auto-waiting",
       "title": "Select elements with user-facing locators: getByRole, getByLabel, getByPlaceholder, getByText, getByTestId",
       "appliesTo": "All page/locator queries written against playwright or playwright/test",
-      "severity": "must",
+      "severity": "should",
       "when": "Writing any new element query or migrating a CSS/XPath selector",
       "guidance": "Playwright locators describe what the user sees, and role-based locators are computed from the accessibility tree so they fail when the UI becomes inaccessible. Prefer page.getByRole(role, { name, exact }) with an accessible name, then getByLabel for form fields, getByPlaceholder, getByText and getByAltText, and fall back to getByTestId only when no user-facing anchor exists. Every one of these shares the same auto-waiting and strict-mode semantics as page.locator(), so switching costs nothing. Avoid long CSS chains and nth-child selectors: they break on unrelated markup changes and hide real accessibility bugs.",
       "avoid": "page.locator('div > form > button.btn-primary:nth-child(2)').click()",
@@ -609,14 +612,14 @@
       "topic": "locators-and-auto-waiting",
       "title": "Rely on auto-waiting and actionability checks instead of sleep or manual waitForSelector",
       "appliesTo": "Every action and navigation in playwright and playwright/test",
-      "severity": "must",
+      "severity": "should",
       "when": "Tempted to add waitForTimeout, a polling loop, or an explicit waitForSelector before an action",
-      "guidance": "Each action on a Locator (click, fill, press, check, selectOption, textContent and friends) runs actionability checks first: the element is attached, visible, stable (not animating), receives events and is enabled. That means the wait is built into the action and disappears once the UI is ready, unlike a fixed sleep which either wastes time or flakes. page.waitForTimeout() is debugging-only per the API docs. When you must wait for a state change without acting, wait on a condition: expect(locator).toBeVisible(), locator.waitFor({ state: 'detached' }), page.waitForURL() or page.waitForResponse(). The same auto-wait rules apply to page.click()/page.fill(), but the Locator API makes the target explicit and strict.",
+      "guidance": "Actions on a Locator wait for the checks that they need. click, check and dblclick wait until the element is visible, stable (not animating), receives events and is enabled; fill waits for visible, enabled and editable; selectOption for visible and enabled. press and textContent only wait until the element exists. That means the wait is built into the action and disappears once the UI is ready, unlike a fixed sleep which either wastes time or flakes. page.waitForTimeout() is debugging-only per the API docs. When you must wait for a state change without acting, wait on a condition: expect(locator).toBeVisible(), locator.waitFor({ state: 'detached' }), page.waitForURL() or page.waitForResponse(). The same auto-wait rules apply to page.click()/page.fill(), but the Locator API makes the target explicit and strict.",
       "avoid": "await page.click('#submit'); await page.waitForTimeout(2000);",
       "prefer": "await page.getByRole('button', { name: 'Submit' }).click(); await expect(page.getByText('Saved')).toBeVisible();",
       "checklist": [
         "Delete waitForTimeout calls and replace them with an assertion or locator.waitFor",
-        "Let click/fill/check wait for attached, visible, stable, receives-events and enabled",
+        "Let click, check and fill do their own waiting; before press or textContent assert visibility when it matters",
         "Use page.waitForURL or waitForResponse for navigation and network barriers",
         "If a step still needs a wait, wait on observable state, never on elapsed time"
       ],
@@ -625,7 +628,8 @@
       "source": "https://playwright.dev/docs/actionability",
       "sources": [
         "https://playwright.dev/docs/locators",
-        "https://playwright.dev/docs/api/class-locator"
+        "https://playwright.dev/docs/api/class-locator",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/actionability.md#L21-L34"
       ]
     },
     {
@@ -681,7 +685,7 @@
       "topic": "assertions-and-web-first",
       "title": "Assert with web-first locator assertions that auto-retry, never with manual polling",
       "appliesTo": "Specs written with expect from playwright/test",
-      "severity": "must",
+      "severity": "should",
       "when": "Checking text, visibility, counts, values or attributes of the page",
       "guidance": "expect(locator) returns LocatorAssertions whose methods (toBeVisible, toBeHidden, toBeEnabled, toBeChecked, toBeEmpty, toContainText, toHaveText, toHaveValue, toHaveCount, toHaveAttribute, toHaveClass, toHaveCSS, toHaveJSProperty, toHaveScreenshot, toMatchAriaSnapshot) re-run the locator and the assertion until it passes or the expect timeout (5s by default) expires. expect(page) gives the same treatment to toHaveURL, toHaveTitle and toHaveScreenshot. This removes the classic race where a manual isVisible() check runs one tick before the UI settles. Never wrap a web-first assertion in expect.poll or a retry loop, and never compare against a value read once via textContent(); pass the expected value to the matcher.",
       "avoid": "expect(await page.locator('#title').textContent()).toBe('Dashboard');",
@@ -730,13 +734,13 @@
       "appliesTo": "Assertions on API responses, database rows or custom async predicates",
       "severity": "should",
       "when": "The value under test is not produced by a locator and is not ready immediately",
-      "guidance": "expect.poll(async () => ...) re-runs the callback until the matcher passes or the timeout expires, which makes it the right tool for API or database side effects where no locator exists. expect(async () => { ...multiple assertions... }).toPass({ timeout, intervals }) retries a whole block of assertions, useful when a condition is only consistent after a moment (eventual consistency of a list). Both default to the expect timeout and both accept a per-call timeout, so you never need a sleep. Do not use them to paper over DOM assertions: expect(locator).toHaveText already retries natively and gives better error messages.",
+      "guidance": "expect.poll(async () => ...) re-runs the callback until the matcher passes or the timeout expires, which makes it the right tool for API or database side effects where no locator exists. expect(async () => { ...multiple assertions... }).toPass({ timeout, intervals }) retries a whole block of assertions, useful when a condition is only consistent after a moment (eventual consistency of a list). expect.poll uses the expect timeout (5s by default). toPass has no timeout of its own and ignores the expect timeout: without { timeout } it retries until the test times out. Do not use them to paper over DOM assertions: expect(locator).toHaveText already retries natively and gives better error messages.",
       "avoid": "for (let i = 0; i < 10; i++) { if (await isReady()) break; await page.waitForTimeout(500); }",
       "prefer": "await expect.poll(() => api.status(orderId)).toBe('paid');",
       "checklist": [
         "Wrap a synchronous or async value producer in expect.poll and use a normal matcher",
         "Use toPass for multi-step assertions that must all hold at the same moment",
-        "Pass { timeout, intervals } when the default 5s expect timeout is too short",
+        "Pass { timeout } to every toPass call, and to expect.poll when the default 5s is too short",
         "Keep DOM checks on expect(locator) rather than polling textContent()"
       ],
       "example": "import { test, expect } from 'playwright/test';\n\ntest('order is eventually paid', async ({ page, request }) => {\n  await page.goto('/orders/1042');\n  await page.getByRole('button', { name: 'Pay now' }).click();\n\n  await expect.poll(async () => {\n    const res = await request.get('/api/orders/1042');\n    return (await res.json()).status;\n  }, { timeout: 15_000 }).toBe('paid');\n\n  await expect(async () => {\n    await expect(page.getByTestId('status')).toHaveText('Paid');\n    await expect(page.getByTestId('badge')).toHaveClass(/success/);\n  }).toPass({ timeout: 10_000 });\n});",
@@ -744,7 +748,8 @@
       "source": "https://playwright.dev/docs/test-assertions",
       "sources": [
         "https://playwright.dev/docs/api/class-playwrightassertions",
-        "https://playwright.dev/docs/api-testing"
+        "https://playwright.dev/docs/api-testing",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/test-assertions-js.md#L281"
       ]
     },
     {
@@ -778,13 +783,13 @@
       "appliesTo": "Component, page-structure and accessibility-oriented assertions",
       "severity": "should",
       "when": "You want to lock down a region's structure or role tree",
-      "guidance": "expect(locator).toMatchAriaSnapshot() compares the aria tree of a region against an inline YAML snapshot (or a file passed as a string) and retries like every web-first assertion, so it is stable against class names and wrapper divs. Use locator.ariaSnapshot() to print the current tree while authoring, run with --update-snapshots to refresh, and keep the snapshot scoped to a meaningful container (a form, a table, a navigation) rather than the whole page. Aria snapshots cover role, accessible name and hierarchy, which also catches missing labels that a text assertion would miss. Remember that text the browser does not render (for example inside a closed details element) is not part of accessible names in 1.66.",
+      "guidance": "expect(locator).toMatchAriaSnapshot() compares the aria tree of a region against an inline YAML snapshot (or a stored file with { name: 'nav.aria.yml' }) and retries like every web-first assertion, so it is stable against class names and wrapper divs. Use locator.ariaSnapshot() to print the current tree while authoring, run with --update-snapshots to refresh (inline snapshots are not edited in place: Playwright writes test-results/rebaselines.patch for git apply), and keep the snapshot scoped to a meaningful container (a form, a table, a navigation) rather than the whole page. Aria snapshots cover role, accessible name and hierarchy, which also catches missing labels that a text assertion would miss. Remember that text the browser does not render (for example inside a closed details element) is not part of accessible names in 1.66.",
       "avoid": "await expect(page.locator('body')).toHaveScreenshot() for structural changes",
       "prefer": "await expect(page.getByRole('navigation')).toMatchAriaSnapshot(`- link \"Home\"`);",
       "checklist": [
         "Scope toMatchAriaSnapshot to a container, not the whole body",
         "Generate the expected YAML from locator.ariaSnapshot() output",
-        "Update intentionally with npx playwright test --update-snapshots and review the diff",
+        "Update with npx playwright test --update-snapshots, review test-results/rebaselines.patch and apply it with git apply",
         "Keep screenshot assertions for visual regressions and aria snapshots for structure"
       ],
       "example": "import { test, expect } from 'playwright/test';\n\ntest('header navigation structure', async ({ page }) => {\n  await page.goto('/');\n  console.log(await page.getByRole('banner').ariaSnapshot());\n  await expect(page.getByRole('banner')).toMatchAriaSnapshot(`\n    - navigation:\n      - link \"Products\"\n      - link \"Pricing\"\n      - button \"Sign in\"\n  `);\n});",
@@ -792,7 +797,8 @@
       "source": "https://playwright.dev/docs/aria-snapshots",
       "sources": [
         "https://playwright.dev/docs/api/class-locatorassertions",
-        "https://playwright.dev/docs/api/class-snapshotassertions"
+        "https://playwright.dev/docs/api/class-snapshotassertions",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/aria-snapshots.md#L395-L402"
       ]
     },
     {
@@ -802,7 +808,7 @@
       "appliesTo": "tests/fixtures.ts and any suite with repeated setup",
       "severity": "should",
       "when": "Several specs need the same page object, seeded data or authenticated context",
-      "guidance": "test.extend({ ... }) defines new fixtures with typed dependencies and teardown: the fixture function receives ({ page, request }, use) and everything after `await use(value)` is teardown, which runs even when the test fails. The second type parameter selects worker scope: [factory, { scope: 'worker' }] runs once per worker process and is right for expensive, shared resources such as a browser context or an app server, while test-scoped fixtures run per test and give full isolation. Export the extended `test` (and re-export expect) from a single helpers file and import it everywhere, so specs never build setup ad hoc. Teardown ordering is the reverse of creation, so put dependent resources together in one file.",
+      "guidance": "test.extend({ ... }) defines new fixtures with typed dependencies and teardown: the fixture function receives ({ page, request }, use) and everything after `await use(value)` is teardown, which runs even when the test fails. [factory, { scope: 'worker' }] runs once per worker process and is right for expensive, shared resources such as an account, an app server or a database connection; its type goes into the second type parameter. A worker fixture can only use worker fixtures such as playwright or browser: with page, request or baseURL the whole run stops with 'worker fixture \"x\" cannot depend on a test fixture \"request\"'. In contrast, test-scoped fixtures run per test and give full isolation. Export the extended `test` (and re-export expect) from a single helpers file and import it everywhere, so specs never build setup ad hoc. Teardown ordering is the reverse of creation, so put dependent resources together in one file.",
       "avoid": "test.beforeEach(async ({ page }) => { ... }) duplicating login or seeding in every spec file",
       "prefer": "export const test = base.extend<{ seededProject: Project }>({ seededProject: async ({ request }, use) => { ... } });",
       "checklist": [
@@ -811,7 +817,7 @@
         "Do teardown after `await use(value)` so it runs on failure too",
         "Type the fixtures with test.extend<TestFixtures, WorkerFixtures>({...})"
       ],
-      "example": "// tests/fixtures.ts\nimport { test as base, expect } from 'playwright/test';\n\ntype Fixtures = { seededOrder: string };\ntype WorkerFixtures = { apiToken: string };\n\nexport const test = base.extend<Fixtures, WorkerFixtures>({\n  apiToken: [async ({ request }, use) => {\n    const res = await request.post('/api/test-token');\n    await use((await res.json()).token);\n  }, { scope: 'worker' }],\n  seededOrder: async ({ request, apiToken }, use) => {\n    const res = await request.post('/api/orders', { headers: { 'x-token': apiToken } });\n    const { id } = await res.json();\n    await use(id);\n    await request.delete(`/api/orders/${id}`, { headers: { 'x-token': apiToken } });\n  },\n});\n\nexport { expect };",
+      "example": "// tests/fixtures.ts\nimport { test as base, expect } from 'playwright/test';\n\ntype Fixtures = { seededOrder: string };\ntype WorkerFixtures = { apiToken: string };\n\nexport const test = base.extend<Fixtures, WorkerFixtures>({\n  // worker fixtures can only use worker fixtures, so no page, request or baseURL here\n  apiToken: [async ({ playwright }, use) => {\n    const api = await playwright.request.newContext({ baseURL: process.env.BASE_URL ?? 'http://localhost:3000' });\n    const res = await api.post('/api/test-token');\n    await use((await res.json()).token);\n    await api.dispose();\n  }, { scope: 'worker' }],\n  seededOrder: async ({ request, apiToken }, use) => {\n    const res = await request.post('/api/orders', { headers: { 'x-token': apiToken } });\n    const { id } = await res.json();\n    await use(id);\n    await request.delete(`/api/orders/${id}`, { headers: { 'x-token': apiToken } });\n  },\n});\n\nexport { expect };",
       "exampleLang": "ts",
       "source": "https://playwright.dev/docs/test-fixtures",
       "sources": [
@@ -826,8 +832,8 @@
       "appliesTo": "Logging, metrics, seeding and cleanup helpers",
       "severity": "should",
       "when": "Every test in a suite must perform a side effect or cleanup",
-      "guidance": "Adding { auto: true } makes a fixture run for every test that requests the extended `test`, without listing it in the test signature. That is the clean way to install a per-test log collector, fail on console errors, or seed and roll back database state. Because the fixture still receives `use`, teardown runs even when the test throws, which is exactly what a forgotten afterEach does not guarantee. Prefer an auto fixture over a top-level afterEach for cleanup that must be paired with setup. Keep auto fixtures cheap: they run for every test including ones only checking a pure function.",
-      "avoid": "test.afterEach(async ({ page }) => { /* cleanup that is skipped when the test crashes early */ })",
+      "guidance": "Adding { auto: true } makes a fixture run for every test that requests the extended `test`, without listing it in the test signature. That is the clean way to install a per-test log collector, fail on console errors, or seed and roll back database state. The code after `await use()` runs even when the test throws or times out. An afterEach hook does that too, but it must be repeated in every spec file, while an auto fixture keeps setup and cleanup in one place. Keep auto fixtures cheap: they run for every test including ones only checking a pure function.",
+      "avoid": "test.afterEach(async ({ page }) => { /* the same cleanup copied into every spec file and forgotten in the next one */ })",
       "prefer": "consoleGuard: [async ({ page }, use) => { ... await use(); ... }, { auto: true }]",
       "checklist": [
         "Define the setup/teardown pair inside one fixture function around await use()",
@@ -849,7 +855,7 @@
       "appliesTo": "Specs that need a custom page/context, viewport, locale or storageState",
       "severity": "should",
       "when": "You need every test in a file (or suite) to run with different browser context options",
-      "guidance": "Built-in fixtures (browser, context, page, request, storageState, baseURL) can be overridden by declaring the same name in test.extend, which is how you wrap page with instrumentation or replace storageState per worker. For plain options use test.use({ viewport: { width: 390, height: 844 }, locale: 'de-DE', timezoneId: 'Europe/Berlin' }) at file or describe level; test.use only accepts test-scoped options and must be called at the top of a file or inside test.describe, never inside a test body. Create your own option fixtures with [defaultValue, { option: true }] so they can be set through test.use or projects.use.",
+      "guidance": "Built-in fixtures (browser, context, page, request, storageState, baseURL) can be overridden by declaring the same name in test.extend, which is how you wrap page with instrumentation or replace storageState per worker. For plain options use test.use({ viewport: { width: 390, height: 844 }, locale: 'de-DE', timezoneId: 'Europe/Berlin' }) at file or describe level; test.use must be called at file level or inside test.describe, never inside a test body; options that need a new worker, such as browserName or launchOptions, are only allowed at file level. A baseURL with a path needs a slash at the end and page.goto('./'), because page.goto('/') opens the root of the host. Create your own option fixtures with [defaultValue, { option: true }] so they can be set through test.use or projects.use.",
       "avoid": "Running browser.newContext({ viewport: ... }) inside a test that already has the page fixture",
       "prefer": "test.use({ viewport: { width: 390, height: 844 }, locale: 'de-DE' });",
       "checklist": [
@@ -858,7 +864,7 @@
         "Declare custom option fixtures with [defaultValue, { option: true }]",
         "Never call test.use inside a test body"
       ],
-      "example": "import { test, expect } from 'playwright/test';\n\ntest.use({ viewport: { width: 390, height: 844 }, locale: 'de-DE', timezoneId: 'Europe/Berlin' });\n\ntest('mobile layout stacks the nav', async ({ page }) => {\n  await page.goto('/');\n  await expect(page.getByRole('navigation')).toHaveCSS('flex-direction', 'column');\n});\n\ntest.describe('admin', () => {\n  test.use({ baseURL: 'http://localhost:3000/admin' });\n  test('shows the admin home', async ({ page }) => {\n    await page.goto('/');\n  });\n});",
+      "example": "import { test, expect } from 'playwright/test';\n\ntest.use({ viewport: { width: 390, height: 844 }, locale: 'de-DE', timezoneId: 'Europe/Berlin' });\n\ntest('mobile layout stacks the nav', async ({ page }) => {\n  await page.goto('/');\n  await expect(page.getByRole('navigation')).toHaveCSS('flex-direction', 'column');\n});\n\ntest.describe('admin', () => {\n  test.use({ baseURL: 'http://localhost:3000/admin/' });\n  test('shows the admin home', async ({ page }) => {\n    await page.goto('./'); // '/' would open http://localhost:3000/\n    await expect(page).toHaveURL(/\\/admin\\/$/);\n  });\n});",
       "exampleLang": "ts",
       "source": "https://playwright.dev/docs/test-use-options",
       "sources": [
@@ -873,16 +879,16 @@
       "appliesTo": "Parallel suites that write to a shared database, file system or account",
       "severity": "should",
       "when": "Tests create records, write files or touch a resource that cannot be concurrent",
-      "guidance": "Playwright runs test files (and tests with fullyParallel) in separate worker processes, so global variables are not shared, but backend data and files on disk are. Build unique identifiers from testInfo.testId or testInfo.parallelIndex and keep per-test artifacts under testInfo.outputPath(...) instead of a fixed temp path. For resources that refuse concurrency (a global account setting, a singleton service) declare named locks: test('...', { lock: 'user-settings' }, fn) or test.describe.configure({ lock: 'user-settings' }); Playwright acquires them across files, workers and projects before the test starts. The built-in lock '-exclusive-' runs a test in complete isolation and is meant for performance measurements or service restarts.",
+      "guidance": "Playwright runs test files (and tests with fullyParallel) in separate worker processes, so global variables are not shared, but backend data and files on disk are. Build unique identifiers from testInfo.testId plus a random part: testId is the same in every retry and every run, so alone it collides with records that an earlier attempt left. testInfo.parallelIndex is reused too; use it to pick an account from a pool. Keep per-test artifacts under testInfo.outputPath(...) instead of a fixed temp path. For resources that refuse concurrency (a global account setting, a singleton service) declare named locks: test('...', { lock: 'user-settings' }, fn) or test.describe.configure({ lock: 'user-settings' }); Playwright acquires them across files, workers and projects before the test starts. The built-in lock '-exclusive-' runs a test in complete isolation and is meant for performance measurements or service restarts.",
       "avoid": "const email = 'test@example.com' reused by every test in a parallel suite",
-      "prefer": "const email = `user-${testInfo.testId}@example.com`; await test.step('seed', ...)",
+      "prefer": "const email = `user-${testInfo.testId}-${randomUUID()}@example.com`",
       "checklist": [
-        "Generate unique record identifiers from testInfo.testId",
+        "Generate unique record identifiers from testInfo.testId plus randomUUID()",
         "Write artifacts to testInfo.outputPath(...) rather than a fixed path",
         "Declare { lock: 'name' } for tests that must not overlap",
         "Use { lock: '-exclusive-' } only for tests that cannot tolerate any concurrency"
       ],
-      "example": "import { test, expect } from 'playwright/test';\n\ntest('creates an order', async ({ page, request }, testInfo) => {\n  const orderId = `order-${testInfo.testId}`;\n  await request.post('/api/orders', { data: { id: orderId } });\n  await page.goto(`/orders/${orderId}`);\n  await expect(page.getByRole('heading', { name: orderId })).toBeVisible();\n});\n\ntest('updates global user settings', { lock: 'user-settings' }, async ({ page }) => {\n  await page.goto('/settings');\n  await page.getByLabel('Theme').selectOption('dark');\n});",
+      "example": "import { randomUUID } from 'node:crypto';\nimport { test, expect } from 'playwright/test';\n\ntest('creates an order', async ({ page, request }, testInfo) => {\n  const orderId = `order-${testInfo.testId}-${randomUUID()}`; // testId alone repeats on every retry and run\n  const created = await request.post('/api/orders', { data: { id: orderId } });\n  await expect(created).toBeOK();\n  await page.goto(`/orders/${orderId}`);\n  await expect(page.getByRole('heading', { name: orderId })).toBeVisible();\n});\n\ntest('updates global user settings', { lock: 'user-settings' }, async ({ page }) => {\n  await page.goto('/settings');\n  await page.getByLabel('Theme').selectOption('dark');\n});",
       "exampleLang": "ts",
       "source": "https://playwright.dev/docs/test-parallel",
       "sources": [
@@ -904,7 +910,7 @@
         "Fold dependent steps into one test with test.step() instead of several tests",
         "Move shared preconditions into fixtures or a setup project with dependencies",
         "Only use test.describe.configure({ mode: 'serial' }) when order is unavoidable",
-        "Remember a failed test kills its worker, so later tests in the file re-run from scratch"
+        "Remember that a failed test ends its worker: later tests in the file run in a new worker and beforeAll runs again"
       ],
       "example": "import { test, expect } from 'playwright/test';\n\ntest('checkout journey', async ({ page }) => {\n  await test.step('add to cart', async () => {\n    await page.goto('/products/42');\n    await page.getByRole('button', { name: 'Add to cart' }).click();\n  });\n  await test.step('pay', async () => {\n    await page.goto('/checkout');\n    await page.getByRole('button', { name: 'Pay' }).click();\n    await expect(page.getByTestId('order-status')).toHaveText('Paid');\n  });\n});",
       "exampleLang": "ts",
@@ -919,23 +925,24 @@
       "topic": "auth-and-storage-state",
       "title": "Authenticate once in a setup project and reuse storageState through project dependencies",
       "appliesTo": "Suites where the server keeps no per-session state that must be created per test",
-      "severity": "must",
+      "severity": "should",
       "when": "Tests need a logged-in user and the backend does not mutate that account",
-      "guidance": "The documented recommended flow for stateless server auth is: a dedicated `setup` project (testMatch on *.setup.ts) logs in once with a real browser, saves the state with await page.context().storageState({ path: authFile }), and every test project declares dependencies: ['setup'] plus use.storageState = 'playwright/.auth/user.json'. Playwright then runs the setup project first and every test starts already authenticated, with cookies and localStorage restored. Keep the auth file out of version control and delete it before the setup run so stale tokens cannot mask a broken login. Because the state is a snapshot, tests must not rely on it being refreshed mid-run.",
+      "guidance": "The documented recommended flow for stateless server auth is: a dedicated `setup` project (testMatch on *.setup.ts) logs in once with a real browser, saves the state with await page.context().storageState({ path: authFile }), and every test project declares dependencies: ['setup'] plus use.storageState = 'playwright/.auth/user.json'. Playwright then runs the setup project first and every test starts already authenticated, with cookies and localStorage restored. Keep the auth file out of version control. When the setup project fails, the dependent projects do not run, so an old file cannot hide a broken login there. With --no-deps and in UI mode the setup does not run and an old file is used until you delete it. Because the state is a snapshot, tests must not rely on it being refreshed mid-run.",
       "avoid": "A beforeEach that fills the login form in every single test",
       "prefer": "projects: [{ name: 'setup', testMatch: /.*\\.setup\\.ts/ }, { name: 'chromium', use: { storageState }, dependencies: ['setup'] }]",
       "checklist": [
         "Add a setup project that logs in and writes context.storageState({ path }) to a gitignored file",
         "Declare dependencies: ['setup'] on each test project",
         "Point use.storageState at the saved file in the test projects",
-        "Delete the saved file before the run so a broken login cannot pass silently"
+        "Delete the saved file when it expires if you run with --no-deps or in UI mode"
       ],
       "example": "// auth.setup.ts\nimport { test as setup, expect } from 'playwright/test';\n\nconst authFile = 'playwright/.auth/user.json';\n\nsetup('authenticate', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('Email').fill(process.env.E2E_USER!);\n  await page.getByLabel('Password').fill(process.env.E2E_PASSWORD!);\n  await page.getByRole('button', { name: 'Sign in' }).click();\n  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();\n  await page.context().storageState({ path: authFile });\n});",
       "exampleLang": "ts",
       "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/auth.md#L79-L110",
       "sources": [
         "https://playwright.dev/docs/auth",
-        "https://playwright.dev/docs/test-projects"
+        "https://playwright.dev/docs/test-projects",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/auth.md#L126-L133"
       ]
     },
     {
@@ -969,7 +976,7 @@
       "appliesTo": "Suites whose tests mutate server-side state for the signed-in user",
       "severity": "should",
       "when": "Several workers would otherwise share one account and overwrite each other",
-      "guidance": "When tests change server-side state, the docs recommend one account per parallel worker: override the built-in storageState fixture with a worker-scoped fixture that signs in using testInfo.parallelIndex to pick a distinct account (user0, user1, ...) and writes that worker's state file. The standard version of this recipe overrides storageState to return workerStorageState and declares workerStorageState as [async ({ browser }, use) => {...}, { scope: 'worker' }], so the login happens once per worker process and every test in the worker reuses it. Size the account pool to workers, which in CI is capped by the workers option.",
+      "guidance": "When tests change server-side state, the docs recommend one account per parallel worker: override the built-in storageState fixture with a worker-scoped fixture that signs in using testInfo.parallelIndex to pick a distinct account (user0, user1, ...) and writes that worker's state file. The standard version of this recipe overrides storageState to return workerStorageState and declares workerStorageState as [async ({ browser }, use) => {...}, { scope: 'worker' }], so the login happens once per worker process and every test in the worker reuses it. Wait for the signed-in page before storageState(): click() returns before the login response has set the cookies. Size the account pool to workers, which in CI is capped by the workers option.",
       "avoid": "One shared QA account used by every parallel worker and test",
       "prefer": "workerStorageState: [async ({ browser }, use) => { const id = test.info().parallelIndex; ... }, { scope: 'worker' }]",
       "checklist": [
@@ -978,7 +985,7 @@
         "Write each worker's state to a distinct file under the project output directory",
         "Override the built-in storageState fixture to return the worker-scoped value"
       ],
-      "example": "// tests/fixtures.ts\nimport { test as base } from 'playwright/test';\nimport fs from 'node:fs';\nimport path from 'node:path';\n\nexport const test = base.extend<{}, { workerStorageState: string }>({\n  storageState: ({ workerStorageState }, use) => use(workerStorageState),\n  workerStorageState: [async ({ browser }, use) => {\n    const id = test.info().parallelIndex;\n    const fileName = path.resolve(test.info().project.outputDir, `.auth/${id}.json`);\n    if (fs.existsSync(fileName)) return use(fileName);\n    const page = await browser.newPage({ storageState: undefined });\n    await page.goto('http://localhost:3000/login');\n    await page.getByLabel('Email').fill(`user${id}@example.com`);\n    await page.getByLabel('Password').fill(process.env.E2E_PASSWORD!);\n    await page.getByRole('button', { name: 'Sign in' }).click();\n    await page.context().storageState({ path: fileName });\n    await page.close();\n    await use(fileName);\n  }, { scope: 'worker' }],\n});",
+      "example": "// tests/fixtures.ts\nimport { test as base } from 'playwright/test';\nimport fs from 'node:fs';\nimport path from 'node:path';\n\nexport const test = base.extend<{}, { workerStorageState: string }>({\n  storageState: ({ workerStorageState }, use) => use(workerStorageState),\n  workerStorageState: [async ({ browser }, use) => {\n    const id = test.info().parallelIndex;\n    const fileName = path.resolve(test.info().project.outputDir, `.auth/${id}.json`);\n    if (fs.existsSync(fileName)) return use(fileName);\n    const page = await browser.newPage({ storageState: undefined });\n    await page.goto('http://localhost:3000/login');\n    await page.getByLabel('Email').fill(`user${id}@example.com`);\n    await page.getByLabel('Password').fill(process.env.E2E_PASSWORD!);\n    await page.getByRole('button', { name: 'Sign in' }).click();\n    await page.getByRole('button', { name: 'Sign out' }).waitFor(); // the cookies are set now\n    await page.context().storageState({ path: fileName });\n    await page.close();\n    await use(fileName);\n  }, { scope: 'worker' }],\n});",
       "exampleLang": "ts",
       "source": "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/auth.md#L157-L170",
       "sources": [
@@ -993,9 +1000,9 @@
       "appliesTo": "Suites with a JSON login endpoint",
       "severity": "should",
       "when": "The app exposes an API login that sets the same cookies as the UI",
-      "guidance": "Instead of filling the login form, POST credentials with an APIRequestContext (the `request` fixture in tests, or playwright.request.newContext() in library code) and then save the state with await request.storageState({ path }) inside the setup project. That keeps the auth setup fast and independent of the login page markup, so a redesign of the form does not break authentication for the whole suite. Request contexts and browser contexts share the storageState JSON format, so the file produced by request.storageState({ path }) can be fed straight into use.storageState. Keep a single UI login test that verifies the form itself.",
+      "guidance": "Instead of filling the login form, POST credentials with an APIRequestContext (the `request` fixture in tests, or playwright.request.newContext() in library code) and then save the state with await request.storageState({ path }) inside the setup project. A 401 does not reject the call, so check res.ok() or pass failOnStatusCode: true before you save. That keeps the auth setup fast and independent of the login page markup, so a redesign of the form does not break authentication for the whole suite. Request contexts and browser contexts share the storageState JSON format, so the file produced by request.storageState({ path }) can be fed straight into use.storageState. Keep a single UI login test that verifies the form itself.",
       "avoid": "Every test's beforeEach navigating to /login and typing credentials",
-      "prefer": "const context = await request.newContext(); await context.post('/login', { form: {...} }); await context.storageState({ path });",
+      "prefer": "const context = await request.newContext({ baseURL }); await context.post('/api/login', { form: {...}, failOnStatusCode: true }); await context.storageState({ path });",
       "checklist": [
         "Use request.newContext() or the request fixture to POST the credentials",
         "Save the resulting cookies with apiRequestContext.storageState({ path })",
@@ -1017,21 +1024,22 @@
       "appliesTo": "Repositories, CI artifacts and test reports",
       "severity": "must",
       "when": "Saving, committing or attaching storageState JSON",
-      "guidance": "A storageState file contains live session cookies and tokens: anyone who reads it can impersonate the user, and Playwright attaches files from test output to the HTML report and CI artifacts. Add the auth directory (for example playwright/.auth/) to .gitignore, generate it at run time from environment secrets, and never print the file or a cookie header in logs or error messages. When a test genuinely needs a signed-out browser, request it explicitly with browser.newPage({ storageState: undefined }) or context.addCookies([]) style resets rather than assuming the state is empty. Rotate the accounts used by CI on a schedule so a leaked artifact expires.",
+      "guidance": "A storageState file contains live session cookies and tokens: anyone who reads it can impersonate the user. A recorded trace contains the request cookies too, so treat uploaded traces and HTML reports in the same way. Add the auth directory (for example playwright/.auth/) to .gitignore, generate it at run time from environment secrets, and never print the file or a cookie header in logs or error messages. When a test needs a signed-out browser, use test.use({ storageState: { cookies: [], origins: [] } }), or browser.newPage({ storageState: undefined }) for one page. test.use({ storageState: undefined }) and context.addCookies([]) change nothing: the test stays signed in. Rotate the accounts used by CI on a schedule so a leaked artifact expires.",
       "avoid": "Committing playwright/.auth/user.json to git or attaching it to a report",
       "prefer": "gitignore playwright/.auth/ and generate the file from CI secrets in the setup project",
       "checklist": [
         "Add the auth output directory to .gitignore",
         "Create the state from environment-injected credentials in the setup project only",
         "Never log cookies or the storageState payload",
-        "Start signed-out contexts explicitly with { storageState: undefined }"
+        "Start signed-out tests with test.use({ storageState: { cookies: [], origins: [] } }), not with undefined"
       ],
       "example": "# .gitignore\nplaywright/.auth/\ntest-results/\nplaywright-report/\n\n# CI: credentials come from secrets, state is regenerated every run\nrm -rf playwright/.auth\nnpx playwright test --project=setup",
       "exampleLang": "bash",
       "source": "https://playwright.dev/docs/auth",
       "sources": [
         "https://playwright.dev/docs/best-practices",
-        "https://playwright.dev/docs/api/class-browser"
+        "https://playwright.dev/docs/api/class-browser",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/auth.md#L689-L695"
       ]
     },
     {
@@ -1065,7 +1073,7 @@
       "appliesTo": "Suites that install several route handlers on the same page or context",
       "severity": "should",
       "when": "Multiple handlers can match the same request, or a mock should apply to one test only",
-      "guidance": "Playwright matches routes in the opposite order to their registration, so the most recently registered matching handler runs first and can override earlier ones; that is how a per-test page.route can override a context-level fallback. When a handler decides it is not responsible, call await route.fallback() instead of route.continue() so the next matching handler still runs (continue sends the request straight to the network). Route handlers stay active for the life of the page or context, so a mock registered in a beforeEach leaks into later tests unless you pair it with page.unroute(...) or scope it to a fresh context. Clean up in a finally when you register inside a long-lived page.",
+      "guidance": "Playwright matches routes in the opposite order to their registration, so the most recently registered matching handler runs first and can override earlier ones; that is how a per-test page.route can override a context-level fallback. When a handler decides it is not responsible, call await route.fallback() instead of route.continue() so the next matching handler still runs (continue sends the request straight to the network). Route handlers stay active for the life of the page or context. In Playwright Test every test gets a new page and context, so a mock from a beforeEach does not leak into later tests. Call page.unroute(...) only for a page that several tests share or that lives long in library code.",
       "avoid": "Registering overlapping routes in one test and assuming the first one wins",
       "prefer": "await route.fallback(); // let the next matching handler decide",
       "checklist": [
@@ -1109,20 +1117,20 @@
     {
       "id": "PLAYWRIGHT-BP-030",
       "topic": "network-and-mocking",
-      "title": "Assert on real network effects with waitForResponse, toBeOK and toHaveURL instead of sleep",
+      "title": "Assert on real network effects with waitForResponse, response.ok() and toHaveURL instead of sleep",
       "appliesTo": "Specs verifying that a UI action produced the right request or navigation",
       "severity": "should",
       "when": "A click triggers an XHR or navigation and you need to assert on the result",
-      "guidance": "Start waiting before the action: const responsePromise = page.waitForResponse('**/api/orders'); then click, then await responsePromise, so the listener cannot miss a fast reply. Assert the outcome rather than the timing: expect(response).toBeOK() for a 2xx status, expect(response).toBeTruthy() / response.json() for the payload, and expect(page).toHaveURL(/\\/orders\\/\\d+/) for the navigation. For UI-visible results prefer web-first locator assertions, which already retry. Nothing here needs a timeout parameter beyond the default, and replacing the waits with page.waitForTimeout() would reintroduce flakiness.",
+      "guidance": "Start waiting before the action: const responsePromise = page.waitForResponse('**/api/orders'); then click, then await responsePromise, so the listener cannot miss a fast reply. Assert the outcome rather than the timing: expect(response.ok()).toBe(true) for a 2xx status, response.json() for the payload, and expect(page).toHaveURL(/\\/orders\\/\\d+/) for the navigation. toBeOK() is only for an APIResponse of the request fixture; with a page response it throws 'toBeOK can be only used with APIResponse object'. For UI-visible results prefer web-first locator assertions, which already retry. Nothing here needs a timeout parameter beyond the default, and replacing the waits with page.waitForTimeout() would reintroduce flakiness.",
       "avoid": "await page.click('#pay'); await page.waitForTimeout(1500); expect(response.status()).toBe(200);",
-      "prefer": "const r = page.waitForResponse('**/api/orders'); await btn.click(); await expect(await r).toBeOK();",
+      "prefer": "const r = page.waitForResponse('**/api/orders'); await btn.click(); expect((await r).ok()).toBe(true);",
       "checklist": [
         "Create the waitForResponse promise before triggering the request",
-        "Use expect(response).toBeOK() for status and response.json() for payload",
+        "Use expect(response.ok()).toBe(true) for the status and response.json() for the payload",
         "Assert navigation with expect(page).toHaveURL(/pattern/)",
         "Delete sleeps that only existed to let the request finish"
       ],
-      "example": "import { test, expect } from 'playwright/test';\n\ntest('submitting the order posts to the API', async ({ page }) => {\n  await page.goto('/checkout');\n  const created = page.waitForResponse('**/api/orders');\n  await page.getByRole('button', { name: 'Place order' }).click();\n  const response = await created;\n  expect(response.request().method()).toBe('POST');\n  await expect(response).toBeOK();\n  await expect(page).toHaveURL(/\\/orders\\/\\d+$/);\n  await expect(page.getByTestId('order-status')).toHaveText('Confirmed');\n});",
+      "example": "import { test, expect } from 'playwright/test';\n\ntest('submitting the order posts to the API', async ({ page }) => {\n  await page.goto('/checkout');\n  const created = page.waitForResponse('**/api/orders');\n  await page.getByRole('button', { name: 'Place order' }).click();\n  const response = await created;\n  expect(response.request().method()).toBe('POST');\n  expect(response.ok()).toBe(true);\n  await expect(page).toHaveURL(/\\/orders\\/\\d+$/);\n  await expect(page.getByTestId('order-status')).toHaveText('Confirmed');\n});",
       "exampleLang": "ts",
       "source": "https://playwright.dev/docs/network",
       "sources": [
@@ -1137,14 +1145,14 @@
       "appliesTo": "Offline-friendly suites, demos and slow upstream APIs",
       "severity": "should",
       "when": "You want deterministic network fixtures without hand-writing every mock",
-      "guidance": "page.routeFromHAR(har, { notFound, update }) and browserContext.routeFromHAR(...) serve recorded traffic: notFound defaults to 'abort', so pass 'fallback' to let unmatched requests reach the network, and update: true to record instead of replay (the HAR is written when the context closes). Record with --update-snapshots style discipline: record once against a stable environment, review the diff, and commit the HAR next to the spec. Context-level setup such as baseURL, extraHTTPHeaders, httpCredentials and cookies belongs on the context (or in use in the config), never duplicated per page. Large HAR files slow down startup, so scope them per feature and prefer explicit route mocks for a handful of endpoints.",
+      "guidance": "page.routeFromHAR(har, { notFound, update }) and browserContext.routeFromHAR(...) serve recorded traffic: notFound defaults to 'abort', so pass 'fallback' to let unmatched requests reach the network, and update: true to record instead of replay (the HAR is written when the context closes). Record once against a stable environment with a test account, and pass url to record only the API calls. The HAR file keeps the Authorization, Cookie and Set-Cookie headers, so remove them before you commit it next to the spec. Context-level setup such as baseURL, extraHTTPHeaders, httpCredentials and cookies belongs on the context (or in use in the config), never duplicated per page. Large HAR files slow down startup, so scope them per feature and prefer explicit route mocks for a handful of endpoints.",
       "avoid": "Hand-copying response bodies for 40 endpoints into inline route handlers",
       "prefer": "await page.routeFromHAR('tests/hars/checkout.har', { notFound: 'fallback' });",
       "checklist": [
         "Record the HAR against a stable environment with { update: true }",
         "Replay with notFound: 'fallback' so unrelated requests still hit the network",
         "Keep baseURL, httpCredentials and extraHTTPHeaders on the context or in use",
-        "Commit small, feature-scoped HAR files and review them in code review"
+        "Remove Authorization, Cookie and Set-Cookie headers from a HAR file before you commit it, and keep the files small"
       ],
       "example": "import { test, expect } from 'playwright/test';\n\ntest.use({ extraHTTPHeaders: { 'x-test-run': 'true' } });\n\ntest('checkout replays recorded pricing calls', async ({ page }) => {\n  await page.routeFromHAR('tests/hars/checkout.har', { notFound: 'fallback' });\n  await page.goto('/checkout');\n  await expect(page.getByTestId('total')).toHaveText('$108.00');\n});",
       "exampleLang": "ts",
@@ -1170,7 +1178,7 @@
         "Upload each shard's blob report as a CI artifact",
         "Merge with npx playwright merge-reports --reporter=html in a final job"
       ],
-      "example": "// CI job (one per shard)\nnpx playwright test --shard=${{ matrix.shard }}/4 --reporter=blob\n\n// final job after uploading blob-report/ from every shard\nnpx playwright merge-reports --reporter=html ./all-blob-reports",
+      "example": "# CI job (one per shard)\nnpx playwright test --shard=${{ matrix.shard }}/4 --reporter=blob\n\n# final job after uploading blob-report/ from every shard\nnpx playwright merge-reports --reporter=html ./all-blob-reports",
       "exampleLang": "bash",
       "source": "https://playwright.dev/docs/test-sharding",
       "sources": [
@@ -1185,7 +1193,7 @@
       "appliesTo": "playwright.config.ts and CI command line",
       "severity": "should",
       "when": "Running Playwright Test in a container or shared CI runner",
-      "guidance": "Playwright runs test files in parallel worker processes, and each worker starts its own browser, so unbounded workers on a 2-core CI container cause timeouts and memory pressure. Set workers: process.env.CI ? 2 : undefined in the config or pass --workers=N, and enable fullyParallel only when your tests are truly independent (it makes tests inside one file run in parallel in separate workers, so shared module state breaks). Use forbidOnly: !!process.env.CI so a stray test.only cannot silently green a pipeline, and npx playwright test --forbid-only locally before pushing. Workers are always shut down after a test failure, so a flaky test also costs re-runs.",
+      "guidance": "Playwright runs test files in parallel worker processes, and each worker starts its own browser. The default is half of the logical CPU cores that Node.js reports, which in a container can be the cores of the host; too many workers cause timeouts and memory pressure. The Playwright CI guide recommends 1 worker for stability. Set workers: process.env.CI ? 2 : undefined in the config or pass --workers=N, and enable fullyParallel only when your tests are truly independent (it makes tests inside one file run in parallel in separate workers, so shared module state breaks). Use forbidOnly: !!process.env.CI so a stray test.only cannot silently green a pipeline, and npx playwright test --forbid-only locally before pushing. Workers are always shut down after a test failure, so a flaky test also costs re-runs.",
       "avoid": "expecting the default worker count to scale on a small CI container and seeing random timeouts",
       "prefer": "workers: process.env.CI ? 2 : undefined, fullyParallel: true, forbidOnly: !!process.env.CI",
       "checklist": [
@@ -1199,7 +1207,9 @@
       "source": "https://playwright.dev/docs/ci",
       "sources": [
         "https://playwright.dev/docs/test-parallel",
-        "https://playwright.dev/docs/test-cli"
+        "https://playwright.dev/docs/test-cli",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/ci.md#L51-L58",
+        "https://github.com/microsoft/playwright/blob/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/docs/src/test-api/class-testconfig.md#L860"
       ]
     },
     {
@@ -1233,7 +1243,7 @@
       "appliesTo": "CI pipelines and the HTML report",
       "severity": "should",
       "when": "A test fails on CI and you need to see the DOM, network and console timeline",
-      "guidance": "Set use.trace to 'off' (default), 'on-first-retry', 'retain-on-failure' or 'on-all-retries'; 'on-first-retry' is the usual CI choice because it captures the retry attempt that reproduces the flake, while 'retain-on-failure' keeps the first failing run. The HTML reporter (reporter: [['html', { open: 'never' }]] plus outputFolder) embeds the trace, and CI should upload playwright-report/ and test-results/ as artifacts so failures are inspectable after the job. Open a downloaded trace with npx playwright show-trace path/to/trace.zip. Traces record DOM snapshots, network, console and source by default; turn off sources or snapshots only if the artifact size becomes a problem.",
+      "guidance": "Set use.trace to 'off' (default), 'on-first-retry', 'retain-on-failure' or 'on-all-retries'; 'on-first-retry' is the usual CI choice because it captures the retry attempt that reproduces the flake, while 'retain-on-failure' keeps the trace of every failed run and 'retain-on-first-failure' only that of the first run. A trace contains request cookies and tokens, so limit who can download the artifacts. The HTML reporter (reporter: [['html', { open: 'never' }]] plus outputFolder) embeds the trace, and CI should upload playwright-report/ and test-results/ as artifacts so failures are inspectable after the job. Open a downloaded trace with npx playwright show-trace path/to/trace.zip. Traces record DOM snapshots, network, console and source by default; turn off sources or snapshots only if the artifact size becomes a problem.",
       "avoid": "trace: 'on' everywhere and no artifact upload, so the report is lost with the runner",
       "prefer": "use: { trace: 'on-first-retry' } plus an upload-artifact step for playwright-report/",
       "checklist": [
@@ -1257,7 +1267,7 @@
       "appliesTo": "playwright.config.ts projects and the CI command line",
       "severity": "should",
       "when": "The suite must cover several browsers, viewports or locales",
-      "guidance": "Projects let one spec file run under several configurations: each project has a name, use options (browserName, devices[...], baseURL, storageState, viewport) and can declare dependencies on other projects such as a setup project. Run one project with npx playwright test --project=chromium, or only the projects that changed. Devices come from the devices export with ready-made viewport, userAgent and isMobile settings, so spread devices['Pixel 7'] instead of hand-writing options. Keep the default project list short (chromium in PRs, full matrix nightly) to control cost, because every project multiplies the test count and worker demand.",
+      "guidance": "Projects let one spec file run under several configurations: each project has a name, use options (browserName, devices[...], baseURL, storageState, viewport) and can declare dependencies on other projects such as a setup project. Run one project with npx playwright test --project=chromium; the projects that it depends on run too. Devices come from the devices export with ready-made viewport, userAgent and isMobile settings, so spread devices['Pixel 7'] instead of hand-writing options. Keep the default project list short (chromium in PRs, full matrix nightly) to control cost, because every project multiplies the test count and worker demand.",
       "avoid": "Four near-identical config files per browser",
       "prefer": "projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }, { name: 'mobile', use: { ...devices['Pixel 7'] } }]",
       "checklist": [
@@ -1329,11 +1339,11 @@
       "appliesTo": "Local debugging and flake triage",
       "severity": "should",
       "when": "A test fails locally or only intermittently",
-      "guidance": "npx playwright test --debug opens the Playwright Inspector and is shorthand for PWDEBUG=1 with --timeout=0 --max-failures=1 --headed --workers=1; npx playwright test --ui opens UI mode with a time-travel trace and watch mode; --headed shows the browser. Calling await page.pause() in code stops execution when the inspector is active, and page.pause() requires headed mode. To reproduce a flake, run the spec repeatedly with --repeat-each=20 (optionally with --workers=4) and then --last-failed to re-run only the failures. Use --grep to focus a single test and --only-changed to run specs touched by uncommitted edits.",
+      "guidance": "npx playwright test <file> --debug opens the Playwright Inspector and is shorthand for PWDEBUG=1 with --timeout=0 --max-failures=1 --headed --workers=1; npx playwright test --ui opens UI mode with a time-travel trace and watch mode; --headed shows the browser. Put the file before --debug: the flag takes an optional mode, so --debug tests/a.spec.ts fails with 'Allowed choices are inspector, cli'. Calling await page.pause() in code stops execution when the inspector is active, and page.pause() requires headed mode; in headless mode it returns at once. To reproduce a flake, run the spec repeatedly with --repeat-each=20 (optionally with --workers=4) and then --last-failed to re-run only the failures. Use --grep to focus a single test and --only-changed to run specs touched by uncommitted edits.",
       "avoid": "Adding console.log everywhere and running the whole suite to reproduce a flake",
-      "prefer": "npx playwright test --debug tests/checkout.spec.ts -g 'places an order'",
+      "prefer": "npx playwright test tests/checkout.spec.ts -g 'places an order' --debug",
       "checklist": [
-        "Reproduce with npx playwright test --debug <file> -g '<test name>'",
+        "Reproduce with npx playwright test <file> -g '<test name>' --debug",
         "Drop await page.pause() into the failing spot to inspect in headed mode",
         "Loop with --repeat-each=20 to measure flakiness before and after a fix",
         "Re-run failures only with --last-failed, or use --ui for time travel"
@@ -1353,7 +1363,7 @@
       "appliesTo": "Suites that time out on CI or have genuinely slow flows",
       "severity": "should",
       "when": "A test exceeds the default timeout or you need to raise a specific budget",
-      "guidance": "Playwright Test enforces a 30-second timeout per test by default, covering the test body, fixture setup and beforeEach hooks, while auto-retrying assertions have their own 5-second expect timeout. Raise the budget deliberately: test.slow() triples the default for one test, test.setTimeout(ms) sets an explicit one, test.describe.configure({ timeout }) applies to a group, and --timeout=ms overrides everything for a run. beforeAll/afterAll hooks have their own timeout equal to the test timeout by default and can be adjusted with testInfo.setTimeout inside the hook. Decompose genuinely slow flows or move them to a dedicated project instead of raising the global timeout for the entire suite.",
+      "guidance": "Playwright Test enforces a 30-second timeout per test by default, covering the test body, fixture setup and beforeEach hooks, while auto-retrying assertions have their own 5-second expect timeout. Raise the budget deliberately: test.slow() triples the default for one test, test.setTimeout(ms) sets an explicit one, test.describe.configure({ timeout }) applies to a group, and --timeout=ms replaces the config value for a run (test.setTimeout and describe.configure still win). beforeAll/afterAll hooks have their own timeout equal to the test timeout by default and can be adjusted with testInfo.setTimeout inside the hook. Decompose genuinely slow flows or move them to a dedicated project instead of raising the global timeout for the entire suite.",
       "avoid": "timeout: 120_000 globally because two upload tests are slow",
       "prefer": "test.slow() or test.setTimeout(90_000) on the specific slow test",
       "checklist": [
@@ -1377,7 +1387,7 @@
       "appliesTo": "Countdowns, debounce, token expiry, animations driven by Date/timers",
       "severity": "should",
       "when": "A test depends on time passing, dates or timers",
-      "guidance": "page.clock.install() replaces Date, setTimeout, setInterval, requestAnimationFrame and performance.now in the page with a controlled clock; call it before page.goto so the app boots under fake time. From there clock.setFixedTime() freezes Date.now() (timers still run), clock.setSystemTime() jumps the clock, clock.pauseAt() pauses time at a given instant, clock.fastForward(ticks) moves the clock forward firing due timers once, and clock.runFor(ticks) runs every timer in between. Resume with clock.resume(). This turns a 30-second countdown test into a millisecond test and removes the sleep-induced flakiness. Install the clock per page or context, and remember it only affects the page, not timers in Node.",
+      "guidance": "page.clock.install() replaces Date, setTimeout, setInterval, requestAnimationFrame and performance.now in the page with a controlled clock; call it before page.goto so the app boots under fake time. From there clock.setFixedTime() freezes Date.now() (timers still run), clock.setSystemTime() jumps the clock, clock.pauseAt() pauses time at a given instant, clock.fastForward(ticks) moves the clock forward and fires due timers at most once, so a setInterval counter moves one step, and clock.runFor(ticks) runs every timer in between. After install() the clock goes on with real time, so do not assert an exact second; stop it with pauseAt(). Resume with clock.resume(). This turns a 30-second countdown test into a millisecond test and removes the sleep-induced flakiness. Install the clock per page or context, and remember it only affects the page, not timers in Node.",
       "avoid": "await page.waitForTimeout(30_000) to let a countdown expire",
       "prefer": "await page.clock.install(); await page.goto('/'); await page.clock.fastForward('00:30');",
       "checklist": [
@@ -1386,7 +1396,7 @@
         "Use pauseAt plus resume when the app must start at a specific instant",
         "Assert the resulting UI with normal web-first assertions"
       ],
-      "example": "import { test, expect } from 'playwright/test';\n\ntest('code expires after 60 seconds', async ({ page }) => {\n  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });\n  await page.goto('/verify');\n  await expect(page.getByTestId('countdown')).toHaveText('60');\n  await page.clock.fastForward('00:30');\n  await expect(page.getByTestId('countdown')).toHaveText('30');\n  await page.clock.fastForward('00:31');\n  await expect(page.getByRole('button', { name: 'Resend code' })).toBeEnabled();\n});",
+      "example": "import { test, expect } from 'playwright/test';\n\ntest('code expires after 60 seconds', async ({ page }) => {\n  await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });\n  await page.goto('/verify');\n  const resend = page.getByRole('button', { name: 'Resend code' });\n  await expect(resend).toBeDisabled();\n  await page.clock.runFor('01:01'); // fires every timer of these 61 seconds\n  await expect(resend).toBeEnabled();\n});",
       "exampleLang": "ts",
       "source": "https://playwright.dev/docs/clock",
       "sources": [

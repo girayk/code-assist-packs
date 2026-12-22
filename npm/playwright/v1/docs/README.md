@@ -4,7 +4,7 @@ Pinned package: `playwright@1.66.1` (`npm`), upstream repo `microsoft/playwright
 at commit `4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd`.
 
 The `playwright` package is the browser-automation entry point published by
-Microsoft. It ships two public entry points: `.` (the whole `playwright-core`
+Microsoft. It has two entry points for application code: `.` (the whole `playwright-core`
 browser API — `chromium`, `firefox`, `webkit`, `devices`, `request`, `selectors`,
 `errors`) and `./test` (the Playwright Test runner: `test`, `expect`,
 `defineConfig`, `mergeTests`, `mergeExpects`, plus the browser types). Every
@@ -21,13 +21,13 @@ automation or Playwright Test suites against `playwright` 1.66.1.
 | ID | Kind | Blocking? | Contract |
 | --- | --- | --- | --- |
 | PLAYWRIGHT-001 | manifest `engines.node` | no (advisory) | Published `engines.node` is `>=20`; the consumer `package.json` range must overlap a Node.js version the package supports. Note: 1.66 no longer *tests* Node.js 20 (use 22/24/26). |
-| PLAYWRIGHT-002 | `instance` prohibit (`page.accessibility.*`) | yes (removed symbol) | `page.accessibility` was removed in 1.48 and is absent from the public types and the Page client, so `page.accessibility.snapshot()` throws a `TypeError` at runtime. |
-| PLAYWRIGHT-003 | `instance` checks (`waitForSelector` options) | yes (paired rejection test) | A truthy `options.visibility` throws `options.visibility is not supported, did you mean options.state?`. |
-| PLAYWRIGHT-004 | `instance` checks (`waitForSelector` options) | yes (paired rejection test) | `options.state` must be `attached`/`detached`/`visible`/`hidden`, otherwise `state: expected one of (attached|detached|visible|hidden)` is thrown. |
-| PLAYWRIGHT-005 | `instance` checks (`goto` options) | yes (paired rejection test) | `goto(url, { waitUntil })` must be `load`/`domcontentloaded`/`networkidle`/`commit` (`networkidle0` is accepted as a legacy alias and mapped to `networkidle`). |
-| PLAYWRIGHT-006 | `instance` argumentContract (`waitForLoadState(state)`) | yes (paired rejection test) | The first argument of `waitForLoadState` is validated by `verifyLoadState`: anything other than `load`/`domcontentloaded`/`networkidle`/`commit` throws `state: expected one of (load|domcontentloaded|networkidle|commit)`. |
-| PLAYWRIGHT-007 | `call` checks (`chromium/firefox/webkit.launch`) | no (advisory) | The `devtools` launch option was removed in 1.42 and is silently ignored; use `args: ['--auto-open-devtools-for-tabs']`. |
-| PLAYWRIGHT-008 | `call` requireAwait (launch/connect family) | no (advisory) | `chromium.launch()`, `.launchPersistentContext()`, `.connect()`, `.connectOverCDP()` return promises; dropping the `await` yields an unhandled promise. |
+| PLAYWRIGHT-002 | `instance` prohibit (`page.accessibility.*`) | yes (removed symbol, reproduced) | `page.accessibility` was removed in 1.57 and is absent from the public types and the Page client, so `page.accessibility.snapshot()` throws a `TypeError` at runtime. |
+| PLAYWRIGHT-003 | `instance` checks (`waitForSelector` options) | yes (reproduced, paired rejection test) | A truthy `options.visibility` throws `options.visibility is not supported, did you mean options.state?`. |
+| PLAYWRIGHT-004 | `instance` checks (`waitForSelector` options) | yes (reproduced, paired rejection test) | `options.state` must be `attached`/`detached`/`visible`/`hidden`, otherwise `state: expected one of (attached|detached|visible|hidden)` is thrown. A text, number or boolean instead of the options object is ignored by Playwright and not reported. |
+| PLAYWRIGHT-005 | `instance` checks (`goto` options) | yes (reproduced, paired rejection test) | `goto(url, { waitUntil })` must be `load`/`domcontentloaded`/`networkidle`/`commit` (`networkidle0` is accepted as a legacy alias and mapped to `networkidle`). A text, number or boolean instead of the options object is ignored by Playwright and not reported. |
+| PLAYWRIGHT-006 | `instance` argumentContract (`waitForLoadState(state)`) | yes (reproduced, paired rejection test) | The first argument of `waitForLoadState` is validated by `verifyLoadState`: anything other than `load`/`domcontentloaded`/`networkidle`/`commit` throws `state: expected one of (load|domcontentloaded|networkidle|commit)`. |
+| PLAYWRIGHT-007 | `call` checks (`chromium/firefox/webkit.launch`) | no (advisory) | The `devtools` launch option was removed in 1.58 and is silently ignored; use `args: ['--auto-open-devtools-for-tabs']`. |
+| PLAYWRIGHT-008 | `call` requireAwait (launch/connect family) | no (advisory) | `chromium.launch()`, `.launchPersistentContext()`, `.connect()`, `.connectOverCDP()` return promises; dropping the `await` gives a promise instead of a browser, and nobody can close the browser that starts. |
 | PLAYWRIGHT-009 | `instance` requireAwait (browser/context lifecycle) | no (advisory) | `browser.close()`, `browser.newContext()`, `browser.newPage()`, `context.newPage()`, `context.close()` are asynchronous and must be awaited. |
 
 Blocking rules are either a verified removed symbol (`PLAYWRIGHT-002`) or a
