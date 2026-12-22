@@ -4,37 +4,33 @@ Deterministic checks, production-grade best practices, and an engine-independent
 SDK/API contract inventory for `react-hook-form`, pinned to **react-hook-form
 7.93.0** (upstream `react-hook-form/react-hook-form` commit
 `8caeef907b70da5d7ab3444c77db41b3be2f9454`, resolved from the annotated tag
-`v7.93.0`). New rules and best practices added in this enrichment were verified
-against the 7.94.0 archive (`v7.94.0`, commit
-`236477d0660dc03c99f8f194a0c3399dce7fe229`); each new rule carries
-`evidenceVersion: "7.94.0"`. The pack `version`, `requires`, `evidence`,
-`manifest` and the `RHF-001..004` rules are unchanged from the original pack.
+`v7.93.0`). Every rule and best practice was checked against this release. A rule
+blocks only when every reported value makes the installed release throw.
 
-The original four rules check the `Controller` render prop, the props object
-required by `useController` and `useFieldArray`, and the declared Node.js engine
-range. The enrichment appends option, JSX and field-path checks for `useForm`
-options and for `name` on `Controller`/`useFieldArray`/`useController`, plus 27
-best practices across six topics. See [evidence.md](evidence.md) for the rule
+The rules check the `Controller` render prop, the props object required by
+`useController` and `useFieldArray`, the declared Node.js engine range, `useForm`
+options and `name` on `Controller`/`useFieldArray`/`useController`. The pack also
+has 27 best practices across six topics. See [evidence.md](evidence.md) for the rule
 ledger, the smoke-test matrix and the engine-gap list, and
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (12: 0 blocking, 12 advisory)
+## Deterministic rules (12: 5 blocking, 7 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
-| RHF-001 | JSX `<Controller>` `render` prop | no | `Controller` needs a `render` prop that returns the controlled element. |
-| RHF-002 | call `useController` argument 0 | no | `useController()` requires a props object. |
-| RHF-003 | call `useFieldArray` argument 0 | no | `useFieldArray()` requires a props object. |
+| RHF-001 | JSX `<Controller>` `render` prop | yes | `Controller` needs a `render` function that returns the controlled element. |
+| RHF-002 | call `useController` argument 0 | yes | `useController()` requires a props object. |
+| RHF-003 | call `useFieldArray` argument 0 | yes | `useFieldArray()` requires a props object. |
 | RHF-004 | manifest `engines.node` | no | Consumer Node.js range must overlap `>=18.0.0`. |
 | RHF-005 | call `useForm` option `mode` | no | Must be `onSubmit`, `onBlur`, `onChange`, `onTouched` or `all`. |
 | RHF-006 | call `useForm` option `reValidateMode` | no | Must be `onChange`, `onBlur` or `onSubmit`. |
 | RHF-007 | call `useForm` option `criteriaMode` | no | Must be `firstError` or `all`. |
 | RHF-008 | call `useForm` options keys | no | Only documented `UseFormProps` keys are read; unknown options are ignored. |
 | RHF-009 | call `useForm` boolean options | no | `disabled`, `shouldFocusError`, `shouldUnregister`, `shouldUseNativeValidation`, `progressive` must be booleans. |
-| RHF-010 | JSX `<Controller>` `name` prop | no | `<Controller>` requires a non-empty `name`. |
+| RHF-010 | JSX `<Controller>` `name` prop | yes | `<Controller>` requires a string `name`. |
 | RHF-011 | call `useFieldArray` `name` field | no | `useFieldArray({ name })` requires a non-empty array path. |
-| RHF-012 | call `useController` `name` field | no | `useController({ name })` requires a non-empty field path. |
+| RHF-012 | call `useController` `name` field | yes | `useController({ name })` requires a string field path. |
 
 The complete, engine-independent inventory of 42 catalogued rows (`useForm`,
 form registration, `Controller`/`useController`, `useFieldArray`, `useWatch`,
@@ -55,8 +51,8 @@ a `checklist` and a short `example`.
 | registration-and-controller | 5 | `register` rules and typed paths, `Controller` render prop, `useController` wrappers, `FormProvider`/`useFormContext`, accessibility. |
 | validation-and-schemas | 5 | Resolver as single source of truth (`zodResolver`/`valibotResolver`), schema-level refinement and context, `criteriaMode`, `trigger`, async validation. |
 | field-arrays-and-watch | 4 | `useFieldArray` with `field.id` keys, array defaults and error paths, `useWatch` scoping, `useFormState` subscriptions. |
-| state-reset-and-errors | 4 | `reset`/`resetField`, `setError`/`clearErrors`, exact error paths, `resetOptions`. |
-| performance-and-typescript | 4 | Isolated `formState` subscriptions, memoised provider trees, typed generics and `UseFormReturn`, stable defaults/rules/resolver. |
+| state-reset-and-errors | 4 | `reset`/`resetField`, `setError`/`clearErrors`, exact error paths, options that keep state during `reset`. |
+| performance-and-typescript | 4 | Isolated `formState` subscriptions, no `formState` reads beside `FormProvider`, typed generics and `UseFormReturn`, changing data through `values`/`reset`/`key`. |
 
 ## Scope boundaries
 

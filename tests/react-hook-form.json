@@ -1,0 +1,318 @@
+[
+  {
+    "rule": "RHF-001",
+    "blocks": true,
+    "name": "no render prop",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name=\"email\" control={control} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-001",
+    "blocks": true,
+    "name": "render function as children",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name=\"email\" control={control}>{({ field }) => <input {...field} />}</Controller>",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-001",
+    "blocks": false,
+    "name": "render function",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name=\"email\" control={control} render={({ field }) => <input {...field} />} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-001",
+    "blocks": false,
+    "name": "render that returns null",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name=\"email\" control={control} render={() => null} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-001",
+    "blocks": false,
+    "name": "render from props",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, type Control, type ControllerProps } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "type Props = { control: Control<Values>; render: ControllerProps<Values, 'email'>['render'] };",
+        "",
+        "export const EmailField = ({ control, render }: Props) => <Controller name=\"email\" control={control} render={render} />;"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-002",
+    "blocks": true,
+    "name": "no argument",
+    "files": {
+      "src/a.tsx": [
+        "import { useController } from 'react-hook-form';",
+        "",
+        "export function EmailField() {",
+        "  const { field } = useController();",
+        "  return <input {...field} />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-002",
+    "blocks": false,
+    "name": "name inside a FormProvider",
+    "files": {
+      "src/a.tsx": [
+        "import { useController } from 'react-hook-form';",
+        "",
+        "export function EmailField() {",
+        "  const { field } = useController({ name: 'email', defaultValue: '' });",
+        "  return <input {...field} />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-002",
+    "blocks": false,
+    "name": "forwarded props",
+    "files": {
+      "src/a.ts": [
+        "import { useController, type UseControllerProps } from 'react-hook-form';",
+        "",
+        "export const useField = (props: UseControllerProps) => useController(props);"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-003",
+    "blocks": true,
+    "name": "no argument",
+    "files": {
+      "src/a.ts": [
+        "import { useFieldArray } from 'react-hook-form';",
+        "",
+        "export function useItems() {",
+        "  const { fields, append } = useFieldArray();",
+        "  return { fields, append };",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-003",
+    "blocks": false,
+    "name": "name inside a FormProvider",
+    "files": {
+      "src/a.ts": [
+        "import { useFieldArray } from 'react-hook-form';",
+        "",
+        "export function useItems() {",
+        "  const { fields, append } = useFieldArray({ name: 'items' });",
+        "  return { fields, append };",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-003",
+    "blocks": false,
+    "name": "forwarded props",
+    "files": {
+      "src/a.ts": [
+        "import { useFieldArray, type UseFieldArrayProps } from 'react-hook-form';",
+        "",
+        "export const useRows = (props: UseFieldArrayProps) => useFieldArray(props);"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-010",
+    "blocks": true,
+    "name": "no name",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller control={control} render={({ field }) => <input {...field} />} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-010",
+    "blocks": false,
+    "name": "field name",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name=\"email\" control={control} render={({ field }) => <input {...field} />} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-010",
+    "blocks": false,
+    "name": "empty name runs",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, useForm } from 'react-hook-form';",
+        "",
+        "type Values = { email: string };",
+        "",
+        "export function EmailForm() {",
+        "  const { control, handleSubmit } = useForm<Values>({ defaultValues: { email: '' } });",
+        "  return (",
+        "    <form onSubmit={handleSubmit(() => {})}>",
+        "      <Controller name={'' as 'email'} control={control} render={({ field }) => <input {...field} />} />",
+        "    </form>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-010",
+    "blocks": false,
+    "name": "name from a template",
+    "files": {
+      "src/a.tsx": [
+        "import { Controller, type Control } from 'react-hook-form';",
+        "",
+        "type Values = { items: { name: string }[] };",
+        "",
+        "export const NameCell = ({ control, index }: { control: Control<Values>; index: number }) => (",
+        "  <Controller name={`items.${index}.name`} control={control} render={({ field }) => <input {...field} />} />",
+        ");"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-012",
+    "blocks": true,
+    "name": "no name",
+    "files": {
+      "src/a.tsx": [
+        "import { useController, type Control } from 'react-hook-form';",
+        "",
+        "export function EmailField({ control }: { control: Control }) {",
+        "  const { field } = useController({ control });",
+        "  return <input {...field} />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-012",
+    "blocks": false,
+    "name": "field name",
+    "files": {
+      "src/a.tsx": [
+        "import { useController, type Control } from 'react-hook-form';",
+        "",
+        "export function EmailField({ control }: { control: Control }) {",
+        "  const { field } = useController({ name: 'email', control, defaultValue: '' });",
+        "  return <input {...field} />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-012",
+    "blocks": false,
+    "name": "empty name runs",
+    "files": {
+      "src/a.ts": [
+        "import { useController, type Control } from 'react-hook-form';",
+        "",
+        "export const useField = (control: Control) => useController({ name: '', control });"
+      ]
+    }
+  },
+  {
+    "rule": "RHF-012",
+    "blocks": false,
+    "name": "name from a parameter",
+    "files": {
+      "src/a.ts": [
+        "import { useController, type Control } from 'react-hook-form';",
+        "",
+        "export const useField = (control: Control, name: string) => useController({ name, control });"
+      ]
+    }
+  }
+]
