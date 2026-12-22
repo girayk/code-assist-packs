@@ -22,7 +22,14 @@
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/unit/connection-parameters/creation-tests.js#L376-L378",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L54",
     "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L26-L28",
-    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L52-L77"
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L52-L77",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L772-L777",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/integration/client/error-handling-tests.js#L57-L75",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L190-L194",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L81-L94",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L488-L494",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L369-L380",
+    "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L53-L63"
   ],
   "selectors": [
     {
@@ -397,6 +404,99 @@
           "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L431-L439",
           "requirement": "A function passed as the first argument to pool.query() is not supported; the call rejects with 'Passing a function as the first parameter to pool.query is not supported'.",
           "fix": "Pass the SQL text and put the callback last: pool.query('SELECT 1', (err, res) => {}) instead of pool.query((err, res) => {})."
+        }
+      }
+    },
+    {
+      "feature": "clientUseAfterEnd",
+      "kind": "instance",
+      "from": "pg",
+      "names": [
+        "Client"
+      ],
+      "members": [
+        "end",
+        "query"
+      ],
+      "lifecycle": {
+        "terminal": [
+          "end"
+        ],
+        "forbidAfter": {
+          "members": [
+            "query"
+          ],
+          "rule": {
+            "id": "PG-020",
+            "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/lib/client.js#L772-L777",
+            "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg/test/integration/client/error-handling-tests.js#L57-L75",
+            "requirement": "A pg Client cannot be used after client.end(); the query rejects with \"Client was closed and is not queryable\".",
+            "fix": "Move client.end() after the last query, or create and connect a new Client."
+          }
+        }
+      }
+    },
+    {
+      "feature": "poolUseAfterEnd",
+      "kind": "instance",
+      "from": "pg",
+      "names": [
+        "Pool"
+      ],
+      "members": [
+        "end",
+        "query",
+        "connect"
+      ],
+      "lifecycle": {
+        "terminal": [
+          "end"
+        ],
+        "forbidDuplicate": {
+          "id": "PG-022",
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L488-L494",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L81-L94",
+          "requirement": "pool.end() may be called once; a second call rejects with \"Called end on pool more than once\".",
+          "fix": "Keep a single pool.end() in the shutdown path."
+        },
+        "forbidAfter": {
+          "members": [
+            "query",
+            "connect"
+          ],
+          "rule": {
+            "id": "PG-021",
+            "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L190-L194",
+            "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L81-L94",
+            "requirement": "A pool cannot be used after pool.end(); query() and connect() reject with \"Cannot use a pool after calling end on the pool\".",
+            "fix": "Call pool.end() once at shutdown, after the last query."
+          }
+        }
+      }
+    },
+    {
+      "feature": "poolClientDoubleRelease",
+      "kind": "instance",
+      "from": "pg",
+      "names": [
+        "Pool"
+      ],
+      "members": [
+        "release"
+      ],
+      "fluent": [
+        "connect"
+      ],
+      "lifecycle": {
+        "terminal": [
+          "release"
+        ],
+        "forbidDuplicate": {
+          "id": "PG-023",
+          "source": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/index.js#L369-L380",
+          "test": "https://github.com/brianc/node-postgres/blob/0980cefebe0ae461da8883703be049fe13ca96cf/packages/pg-pool/test/error-handling.js#L53-L63",
+          "requirement": "A client checked out with pool.connect() must be released exactly once; a second release() throws.",
+          "fix": "Release the client in one place, for example a single finally block."
         }
       }
     }
