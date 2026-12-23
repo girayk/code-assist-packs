@@ -5,6 +5,15 @@
   "dependency": "elysia",
   "version": "1.4.33",
   "requires": {},
+  "aliases": [
+    {
+      "from": "elysia/utils",
+      "to": "elysia",
+      "names": {
+        "sse": "sse"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/index.ts#L196-L196",
     "https://github.com/elysiajs/elysia/blob/e3e1697659c4cd8a0559bdea91acb8da0987834b/src/utils.ts#L1271-L1276",

@@ -30,6 +30,24 @@
       }
     }
   ],
+  "entities": [
+    {
+      "call": {
+        "from": "@mikro-orm/postgresql",
+        "name": "defineEntity"
+      },
+      "nameField": "name",
+      "fieldsField": "properties"
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/postgresql",
+        "name": "EntitySchema"
+      },
+      "nameField": "name",
+      "fieldsField": "properties"
+    }
+  ],
   "entityTypes": [
     {
       "from": "@mikro-orm/postgresql",

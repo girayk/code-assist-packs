@@ -5,6 +5,30 @@
   "dependency": "mysql2",
   "version": "3.27.0",
   "requires": {},
+  "aliases": [
+    {
+      "from": "mysql2",
+      "to": "mysql2",
+      "names": {
+        "connect": "createConnection"
+      }
+    },
+    {
+      "from": "mysql2",
+      "to": "mysql2/promise",
+      "names": {
+        "createConnectionPromise": "createConnection",
+        "createPoolPromise": "createPool"
+      }
+    },
+    {
+      "from": "mysql2/promise",
+      "to": "mysql2/promise",
+      "names": {
+        "PromiseConnection": "Connection"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/package.json#L56-L58",
     "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212",

@@ -312,10 +312,78 @@
           "layout": "layout",
           "fallback": "fallback",
           "reserved": "children",
+          "builds": {
+            "tokens": [
+              "next",
+              "build"
+            ],
+            "flags": [
+              "--webpack",
+              "--turbopack",
+              "--turbo"
+            ],
+            "failures": [
+              {
+                "version": "16.3.5",
+                "mode": "default",
+                "conflict": "names"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--turbopack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "default",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--webpack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--turbopack",
+                "conflict": "names"
+              },
+              {
+                "version": "15.5.26",
+                "mode": "default",
+                "conflict": "nested"
+              },
+              {
+                "version": "15.5.26",
+                "mode": "default",
+                "conflict": "rest"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "nested"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "rest"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--webpack",
+                "conflict": "rest"
+              }
+            ]
+          },
           "groupRule": {
             "id": "NEXT-GROUP-001",
             "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31",
-            "requirement": "Different groups cannot publish the same static page URL.",
+            "requirement": "Different groups cannot publish the same page URL.",
             "fix": "Change one public path or keep a single page."
           },
           "slotRule": {

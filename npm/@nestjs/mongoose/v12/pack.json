@@ -14,6 +14,15 @@
     "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/common/mongoose.decorators.ts",
     "https://github.com/nestjs/mongoose/blob/4a5d99a9b068ec7e7d37550414783af246b21917/lib/common/mongoose.utils.ts"
   ],
+  "entities": [
+    {
+      "call": {
+        "from": "@nestjs/mongoose",
+        "name": "Schema"
+      },
+      "decorator": true
+    }
+  ],
   "selectors": [
     {
       "feature": "mongooseRegistration",

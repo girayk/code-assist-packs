@@ -114,6 +114,8 @@ These rules now only warn, because the code still runs with the pinned release.
 
 ### Added
 
+- `aliases` lists other module paths and names of the exports that the rules check, for `@anthropic-ai/sdk`, `@nestjs/core`, `@nestjs/platform-fastify`, `ai`, `date-fns`, `drizzle-orm`, `elysia`, `helmet`, `jose`, `mongoose`, `mysql2`, `openai`, `rxjs` and `zod`. Each pair was compared in the pinned package and is the same value at run time. Needs the new engine.
+- `frameworkMethods` lists the methods that NestJS calls by name (`@nestjs/core`, `@nestjs/cqrs`), `repositoryBases` the repository classes of `typeorm`, and `entities` the entities of `typeorm`, `@mikro-orm/core`, `@mikro-orm/postgresql`, `@nestjs/mongoose` and `@nestjs/sequelize`. These names were part of the engine before. Needs the new engine.
 - `pg` and `sequelize` describe their raw SQL calls for the policy `rawSql`. `typeorm` covers the entity manager, repositories, query runners and `sql` templates, `mysql2` the created pools and connections, `@prisma/client` transactions, `Prisma.raw` and `Prisma.sql`, and `@mikro-orm/postgresql` the entity manager of `transactional()`. The names were checked in the pinned packages.
 - The raw SQL calls of MikroORM also include the entity manager of a `MikroORM` instance (`orm.em.execute()`), the driver and `repository.getEntityManager()`. `drizzle-orm` adds `sql.raw()` and text for the database itself, such as `db.execute("…")` and `db.run("…")`.
 - More verified releases: `@aws-sdk/client-s3` 3.1189.0 and `@nestjs/testing` 12.6.3. `MIKRO-012` to `MIKRO-015` are verified for `@mikro-orm/core` 7.2.13. On `@nestjs/core` 12.6.3, `NEST-CTRL-003` and `NEST-MW-001` no longer report anything, because that release starts with these values.
@@ -133,7 +135,9 @@ These rules now only warn, because the code still runs with the pinned release.
 - `AWS-S3-006`: `client.send(command, callback)` is the callback form and gives no warning.
 - `TQ-ROUTER-019`: `unsafeRelative` is an option of a route mask.
 - `SUPERTEST-004`, `DRIZZLE-012`: a step on a stored request or query changes it, so `const req = request(app).post("/"); req.attach(…); await req` gives no warning.
-- `NEXT-GROUP-001`: a page beside a page in a route group of the same folder builds and is not reported, for example `app/page.tsx` with `app/(group)/page.tsx`. Needs the new engine.
+- `NEXT-GROUP-001` follows what `next build` does with the installed release and bundler. `app/page.tsx` beside `app/(group)/page.tsx` builds on most releases and is reported only for webpack on 15.5.26 and 16.3.5. Equal paths with a parameter, such as `(a)/[id]` and `(b)/[id]`, are reported too. Needs the new engine (`builds`).
+- `ELYSIA-003`, `I18NEXT-016`, `NEST-CONTEXT-001` and `NEST-UPLOAD-001` missed common forms: a secret held in a constant, a function as the event name, and other import paths of the same export. The new engine and `aliases` find them.
+- `TAILWIND-001`: the text says that the call rejects when the first argument is missing. An object such as `{ css }` does not reject and was never reported.
 - The entity types of `@mikro-orm/core`, `@mikro-orm/postgresql`, `drizzle-orm` and `typeorm` are described in the packs (`entityTypes`) and no longer in the engine.
 - The evidence of `@nestjs/axios`, `@nestjs/core`, `@nestjs/cqrs`, `@nestjs/passport`, `@nestjs/platform-fastify`, `@nestjs/serve-static`, `@nestjs/terminus`, `@nestjs/testing` and `next` states for every rule whether it blocks or warns.
 - Cases for advisory rules (`warns` in `tests/`): `AWS-S3-006`, `NEST-CACHE-001`, `NEST-CQRS-001`, `NEST-CQRS-002`, `NEST-MONGOOSE-002`, `NEST-MS-001`, `NEST-MS-002`, `NEST-QUEUE-001`, `NEST-QUEUE-002`, `NEST-QUEUE-004`, `NEST-SEQUELIZE-003`, `NEST-TYPEORM-003`, `NEXT-EXPORT-API`, `NEXT-FETCH-001`, `NEXT-FILE-002`, `NEXT-LAYOUT-001`, `NEXT-LOADING-001`, `NEXT-MIG-001`, `NEXT-SCRIPT-001`, `PG-023`, `TQ-ROUTER-019`.

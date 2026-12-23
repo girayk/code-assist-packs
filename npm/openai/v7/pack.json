@@ -5,6 +5,32 @@
   "dependency": "openai",
   "version": "7.79.0",
   "requires": {},
+  "aliases": [
+    {
+      "from": "openai/client",
+      "to": "openai",
+      "names": {
+        "OpenAI": "OpenAI"
+      }
+    },
+    {
+      "from": "openai/index",
+      "to": "openai",
+      "names": {
+        "default": "default",
+        "OpenAI": "OpenAI",
+        "AzureOpenAI": "AzureOpenAI",
+        "toStreamingFile": "toStreamingFile"
+      }
+    },
+    {
+      "from": "openai/uploads",
+      "to": "openai",
+      "names": {
+        "toStreamingFile": "toStreamingFile"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/package.json#L19-L21",
     "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/azure.ts#L115-L118",

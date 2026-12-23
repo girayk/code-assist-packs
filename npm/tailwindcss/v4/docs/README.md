@@ -20,8 +20,9 @@ See the [release evidence and synthetic examples](evidence.md) and the
 
 TAILWIND-003 blocks: the default export throws unconditionally and an upstream
 integration test asserts that message for ESM, CJS and string configurations.
-TAILWIND-001 and TAILWIND-002 block: without a CSS string the call rejects every
-time with the published release. TAILWIND-004, 005 and 006 are advisory because
+TAILWIND-001 and TAILWIND-002 block: without the first argument the call rejects
+every time with the published release. `compile({ css })` does not reject, so it is
+not reported. TAILWIND-004, 005 and 006 are advisory because
 the failure depends on the CSS text being compiled (a missing `loadModule` only
 throws when the stylesheet actually contains a `@plugin` or `@config` rule).
 

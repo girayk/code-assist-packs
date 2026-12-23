@@ -5,6 +5,15 @@
   "dependency": "@nestjs/platform-fastify",
   "version": "12.7.2",
   "requires": {},
+  "aliases": [
+    {
+      "from": "@nestjs/platform-fastify",
+      "to": "@nestjs/platform-fastify/multipart",
+      "names": {
+        "MultipartModule": "MultipartModule"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L554-L560",
     "https://github.com/nestjs/nest/blob/v12.7.2/packages/platform-fastify/adapters/fastify-adapter.ts#L1224-L1248"

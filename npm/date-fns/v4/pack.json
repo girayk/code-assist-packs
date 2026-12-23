@@ -5,6 +5,85 @@
   "dependency": "date-fns",
   "version": "4.4.0",
   "requires": {},
+  "aliases": [
+    {
+      "from": "date-fns",
+      "to": "date-fns",
+      "names": {
+        "formatDate": "format"
+      }
+    },
+    {
+      "from": "date-fns/addDays",
+      "to": "date-fns/addDays",
+      "names": {
+        "default": "addDays"
+      }
+    },
+    {
+      "from": "date-fns/eachDayOfInterval",
+      "to": "date-fns",
+      "names": {
+        "eachDayOfInterval": "eachDayOfInterval",
+        "default": "eachDayOfInterval"
+      }
+    },
+    {
+      "from": "date-fns/format",
+      "to": "date-fns/format",
+      "names": {
+        "formatDate": "format",
+        "default": "format"
+      }
+    },
+    {
+      "from": "date-fns/formatDistanceToNow",
+      "to": "date-fns",
+      "names": {
+        "formatDistanceToNow": "formatDistanceToNow",
+        "default": "formatDistanceToNow"
+      }
+    },
+    {
+      "from": "date-fns/interval",
+      "to": "date-fns",
+      "names": {
+        "interval": "interval",
+        "default": "interval"
+      }
+    },
+    {
+      "from": "date-fns/intervalToDuration",
+      "to": "date-fns",
+      "names": {
+        "intervalToDuration": "intervalToDuration",
+        "default": "intervalToDuration"
+      }
+    },
+    {
+      "from": "date-fns/isMatch",
+      "to": "date-fns",
+      "names": {
+        "isMatch": "isMatch",
+        "default": "isMatch"
+      }
+    },
+    {
+      "from": "date-fns/parse",
+      "to": "date-fns",
+      "names": {
+        "parse": "parse",
+        "default": "parse"
+      }
+    },
+    {
+      "from": "date-fns/parseISO",
+      "to": "date-fns/parseISO",
+      "names": {
+        "default": "parseISO"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/package.json#L15-L26",
     "https://github.com/date-fns/date-fns/blob/cd53d2538cfa318404eff7ade6449b49bf34562e/pkgs/core/CHANGELOG.md#L281-L285",

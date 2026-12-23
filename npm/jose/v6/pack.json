@@ -5,6 +5,50 @@
   "dependency": "jose",
   "version": "6.3.1",
   "requires": {},
+  "aliases": [
+    {
+      "from": "jose/jwt/decode",
+      "to": "jose",
+      "names": {
+        "decodeJwt": "decodeJwt"
+      }
+    },
+    {
+      "from": "jose/key/export",
+      "to": "jose",
+      "names": {
+        "exportJWK": "exportJWK",
+        "exportSPKI": "exportSPKI",
+        "exportPKCS8": "exportPKCS8"
+      }
+    },
+    {
+      "from": "jose/key/generate/keypair",
+      "to": "jose",
+      "names": {
+        "generateKeyPair": "generateKeyPair"
+      }
+    },
+    {
+      "from": "jose/key/generate/secret",
+      "to": "jose",
+      "names": {
+        "generateSecret": "generateSecret"
+      }
+    },
+    {
+      "from": "jose/key/import",
+      "to": "jose",
+      "names": {
+        "importJWK": "importJWK",
+        "importSPKI": "importSPKI",
+        "importPKCS8": "importPKCS8",
+        "importX509": "importX509",
+        "importRawPublic": "importRawPublic",
+        "importRawSeed": "importRawSeed"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/package.json#L110-L132",
     "https://github.com/panva/jose/blob/c7c6a996b2eb16f4c9a0ee51ebc50509a25f00eb/src/lib/validate.ts#L6-L10",

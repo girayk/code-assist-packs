@@ -373,6 +373,29 @@
       }
     }
   ],
+  "entities": [
+    {
+      "call": {
+        "from": "typeorm",
+        "name": "Entity"
+      },
+      "decorator": true
+    },
+    {
+      "call": {
+        "from": "typeorm",
+        "name": "ChildEntity"
+      },
+      "decorator": true
+    },
+    {
+      "call": {
+        "from": "typeorm",
+        "name": "ViewEntity"
+      },
+      "decorator": true
+    }
+  ],
   "entityTypes": [
     {
       "from": "typeorm",
@@ -390,6 +413,11 @@
         "Repository",
         "TreeRepository",
         "QueryRunner"
+      ],
+      "repositoryBases": [
+        "Repository",
+        "TreeRepository",
+        "MongoRepository"
       ],
       "chains": [
         "manager",

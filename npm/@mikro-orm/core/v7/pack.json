@@ -500,6 +500,20 @@
       },
       "nameField": "name",
       "fieldsField": "properties"
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/decorators/legacy",
+        "name": "Entity"
+      },
+      "decorator": true
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/decorators/es",
+        "name": "Entity"
+      },
+      "decorator": true
     }
   ],
   "entityTypes": [
