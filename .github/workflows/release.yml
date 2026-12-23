@@ -34,7 +34,11 @@ jobs:
             ASSETS+=(index.json.sig)
           fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
+            # An engine that is already installed takes the latest release and can
+            # reject new pack keys. Mark a release as latest by hand (see
+            # docs/RELEASING.md in the code-assist repository).
             gh release create "$TAG" "${ASSETS[@]}" \
+              --latest=false \
               --title "$TAG" \
               --notes "Pack release $TAG. Verify index.json against index.json.sha256 or Ed25519 index.json.sig."
           fi

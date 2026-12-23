@@ -482,6 +482,70 @@
     }
   },
   {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "catch-all pages with two parameter names",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/(shop)/[...path]/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(blog)/[...slug]/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "optional catch-all below a page of another group",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/(shop)/docs/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(blog)/docs/[[...slug]]/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": false,
+    "name": "catch-all below a page of another group",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/(shop)/docs/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(blog)/docs/[...slug]/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": false,
+    "name": "catch-all beside a page of another group",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/(shop)/docs/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(blog)/[...slug]/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ]
+    }
+  },
+  {
     "rule": "NEXT-SLOT-001",
     "blocks": true,
     "name": "slot does not cover a sibling route",
@@ -1903,6 +1967,143 @@
     }
   },
   {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useState through the default import in a server page",
+    "files": {
+      "app/page.tsx": [
+        "import React from 'react';",
+        "export default function Page() {",
+        "  const [open] = React.useState(false);",
+        "  return <p>{String(open)}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useState in a loading file",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ],
+      "app/loading.tsx": [
+        "import { useState } from 'react';",
+        "export default function Loading() {",
+        "  const [step] = useState(0);",
+        "  return <p>{step}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useRouter in a not-found file",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ],
+      "app/not-found.tsx": [
+        "import { useRouter } from 'next/navigation';",
+        "export default function NotFound() {",
+        "  const router = useRouter();",
+        "  return <button onClick={() => router.back()}>Back</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useEffect in a template",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ],
+      "app/template.tsx": [
+        "import { useEffect } from 'react';",
+        "export default function Template({ children }) {",
+        "  useEffect(() => {}, []);",
+        "  return <div>{children}</div>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "createContext in a route file",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ],
+      "app/api/route.ts": [
+        "import { createContext } from 'react';",
+        "export const Theme = createContext('light');",
+        "export function GET() {",
+        "  return new Response('ok');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useState in a component of the page without use client",
+    "files": {
+      "app/page.tsx": [
+        "import { Counter } from '../components/counter';",
+        "export default function Page() {",
+        "  return <main><Counter /></main>;",
+        "}"
+      ],
+      "components/counter.tsx": [
+        "import { useState } from 'react';",
+        "export function Counter() {",
+        "  const [count, setCount] = useState(0);",
+        "  return <button onClick={() => setCount(count + 1)}>{count}</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "useState behind two client components",
+    "files": {
+      "app/page.tsx": [
+        "import { Shell } from '../components/shell';",
+        "export default function Page() {",
+        "  return <Shell />;",
+        "}"
+      ],
+      "components/shell.tsx": [
+        "'use client';",
+        "import { Counter } from './counter';",
+        "export function Shell() {",
+        "  return <Counter />;",
+        "}"
+      ],
+      "components/counter.tsx": [
+        "import { useState } from 'react';",
+        "export function Counter() {",
+        "  const [count] = useState(0);",
+        "  return <p>{count}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
     "rule": "NEXT-BUILD-001",
     "blocks": true,
     "name": "webpack config with the default build",
@@ -2374,6 +2575,46 @@
         "  const res = await fetch('https://example.com/a', { next: { revalidate: 60 } });",
         "  return <p>{res.status}</p>;",
         "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-001",
+    "blocks": false,
+    "name": "error helper in a folder without a page",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/lib/error.ts": [
+        "export default class AppError extends Error {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-001",
+    "blocks": true,
+    "name": "error file above a page",
+    "files": {
+      "app/shop/error.tsx": [
+        "export default function E() { return <p>e</p>; }"
+      ],
+      "app/shop/item/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "hook module named loading in a folder without a page",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/hooks/loading.ts": [
+        "import { useState } from 'react';",
+        "export const useLoading = () => useState(false);"
       ]
     }
   }
