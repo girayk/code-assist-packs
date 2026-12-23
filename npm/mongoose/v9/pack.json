@@ -5,6 +5,15 @@
   "dependency": "mongoose",
   "version": "9.13.6",
   "requires": {},
+  "aliases": [
+    {
+      "from": "mongoose",
+      "to": "mongoose",
+      "names": {
+        "mongoose": "default"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/package.json#L121-L123",
     "https://github.com/Automattic/mongoose/blob/afe43c422f9fd707ebeb02faf25b989c9d7ef02f/docs/migrating_to_7.md#L52-L54",

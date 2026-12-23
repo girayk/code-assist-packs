@@ -5,6 +5,15 @@
   "dependency": "helmet",
   "version": "9.0.0",
   "requires": {},
+  "aliases": [
+    {
+      "from": "helmet",
+      "to": "helmet",
+      "names": {
+        "permittedCrossDomainPolicies": "xPermittedCrossDomainPolicies"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/package.json#L31-L33",
     "https://github.com/helmetjs/helmet/blob/53ad221cd2c9e888b44ce5bc550c3b208fa02bed/index.ts#L352-L358",

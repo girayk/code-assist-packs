@@ -7,6 +7,35 @@
   "requires": {
     "@nestjs/common": "12.7.2"
   },
+  "aliases": [
+    {
+      "from": "@nestjs/core/helpers/execution-context-host",
+      "to": "@nestjs/core/internal",
+      "names": {
+        "ExecutionContextHost": "ExecutionContextHost"
+      }
+    },
+    {
+      "from": "@nestjs/core/helpers/execution-context-host.js",
+      "to": "@nestjs/core/internal",
+      "names": {
+        "ExecutionContextHost": "ExecutionContextHost"
+      }
+    }
+  ],
+  "frameworkMethods": [
+    "onModuleInit",
+    "onModuleDestroy",
+    "onApplicationBootstrap",
+    "onApplicationShutdown",
+    "beforeApplicationShutdown",
+    "configure",
+    "use",
+    "canActivate",
+    "intercept",
+    "transform",
+    "catch"
+  ],
   "scope": {
     "decorator": {
       "name": "Module",

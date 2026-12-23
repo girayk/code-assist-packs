@@ -4,10 +4,10 @@ Pinned release: `@nestjs/serve-static` `12.1.1` (commit `e54128c`).
 
 ## Rules
 
-| Rule | Upstream source | Counterexample |
-| --- | --- | --- |
-| `NEST-STATIC-001` | [serve-static.module.ts](https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/serve-static.module.ts#L45-L55) | `forRootAsync()` reads `options.imports` of `undefined`. |
-| `NEST-STATIC-002` | [express.loader.ts](https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/loaders/express.loader.ts#L45-L64) | `forRoot({ transformIndexHtml: 'no' })` calls a string for the SPA fallback. |
+| Rule | Decision | Upstream source | Counterexample |
+| --- | --- | --- | --- |
+| `NEST-STATIC-001` | Reproduced (blocking) | [serve-static.module.ts](https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/serve-static.module.ts#L45-L55) | `forRootAsync()` reads `options.imports` of `undefined`. |
+| `NEST-STATIC-002` | Document (advisory) | [express.loader.ts](https://github.com/nestjs/serve-static/blob/e54128c564de4f7e318312222338409dfbd0b7aa/lib/loaders/express.loader.ts#L45-L64) | `forRoot({ transformIndexHtml: 'no' })` calls a string for the SPA fallback. |
 
 ## Deferred
 

@@ -66,7 +66,7 @@ at that tag. The 16.5.3 commit SHA is never used as a rule source. See
 | Rule | Status | Evidence |
 | --- | --- | --- |
 | NEXT-REVALIDATE-001 | advisory · call contract on `revalidateTag` argument 1 (`next/cache`) | https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/server/web/spec-extension/revalidate.ts (signature `revalidateTag(tag: string, profile: string \| CacheLifeConfig)`; the single-argument branch logs the deprecation warning) · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/server/web/spec-extension/revalidate.ts#L41-L45 · https://nextjs.org/docs/app/guides/upgrading/version-16 ("now requires a second argument … the single-argument form is deprecated and will produce a TypeScript error") |
-| NEXT-ROUTER-001 | Reproduced · prohibited call (`useRouter` from `next/router`) in App Router page and layout files | https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/client/router.ts#L144-L153 (`throw new Error('NextRouter was not mounted. …')`) · https://nextjs.org/docs/app/api-reference/functions/use-router |
+| NEXT-ROUTER-001 | Reproduced (blocking) · prohibited call (`useRouter` from `next/router`) in App Router page and layout files | https://github.com/vercel/next.js/blob/v16.5.2/errors/next-router-not-mounted.mdx · https://github.com/vercel/next.js/blob/975316f40fa35190800c810527eeeeba42f09310/packages/next/src/client/router.ts#L144-L153 (`throw new Error('NextRouter was not mounted. …')`) · https://nextjs.org/docs/app/api-reference/functions/use-router |
 
 `revalidateTag` with any second argument (a profile string, a `{ expire }`
 object, or a variable) is accepted, and `next/compat/router` is a different
@@ -80,17 +80,17 @@ Every rule except NEXT-MIG-001 (a version range) was run with next 16.5.2. The
 38 blocking rules are reproduced: the build, the server start or every request
 fails. These rules are advisory because the reported code can still run:
 
-| Rule | Result with next 16.5.2 |
-| --- | --- |
-| NEXT-IMAGE-001 | build exits 0 and the page answers 200; only `next dev` throws `is missing required "width" property` |
-| NEXT-REVALIDATE-001 | the one-argument call expires the tag and logs a deprecation; TypeScript reports TS2554 |
-| NEXT-EXPORT-API | build exits 0 with a warning and leaves the API route out |
-| NEXT-SCRIPT-001 | the script is written into the page |
-| NEXT-FETCH-001 | the request is not cached; `next dev` prints a warning |
-| NEXT-LAYOUT-001 | the page is served and hydrates; only `next dev` shows an overlay |
-| NEXT-FILE-002 | the global error page renders in start and dev |
-| NEXT-LOADING-001 | fails in a server page, runs when page and loading file are Client Components |
-| NEXT-MIG-001 | version range |
+| Rule | Decision | Result with next 16.5.2 |
+| --- | --- | --- |
+| NEXT-IMAGE-001 | Advisory | build exits 0 and the page answers 200; only `next dev` throws `is missing required "width" property` |
+| NEXT-REVALIDATE-001 | Advisory | the one-argument call expires the tag and logs a deprecation; TypeScript reports TS2554 |
+| NEXT-EXPORT-API | Advisory | build exits 0 with a warning and leaves the API route out |
+| NEXT-SCRIPT-001 | Advisory | the script is written into the page |
+| NEXT-FETCH-001 | Advisory | the request is not cached; `next dev` prints a warning |
+| NEXT-LAYOUT-001 | Advisory | the page is served and hydrates; only `next dev` shows an overlay |
+| NEXT-FILE-002 | Advisory | the global error page renders in start and dev |
+| NEXT-LOADING-001 | Advisory | fails in a server page, runs when page and loading file are Client Components |
+| NEXT-MIG-001 | Advisory | version range |
 
 ## Deferred contract candidates
 

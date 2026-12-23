@@ -409,6 +409,79 @@
     }
   },
   {
+    "rule": "NEXT-GROUP-001",
+    "blocks": false,
+    "name": "page in a group below the page of the same path",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(shop)/page.tsx": [
+        "export default function Page() { return <p>b</p>; }"
+      ],
+      "app/about/page.tsx": [
+        "export default function Page() { return <p>c</p>; }"
+      ],
+      "app/about/(a)/(b)/page.tsx": [
+        "export default function Page() { return <p>d</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "page and a group beside its folder",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/about/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(shop)/about/page.tsx": [
+        "export default function Page() { return <p>b</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "two groups below one page",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/(shop)/page.tsx": [
+        "export default function Page() { return <p>b</p>; }"
+      ],
+      "app/(blog)/page.tsx": [
+        "export default function Page() { return <p>c</p>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-GROUP-001",
+    "blocks": true,
+    "name": "index page of two groups",
+    "files": {
+      "app/layout.tsx": [
+        "export default function L({ children }) { return <html><body>{children}</body></html>; }"
+      ],
+      "app/(shop)/page.tsx": [
+        "export default function Page() { return <p>b</p>; }"
+      ],
+      "app/(blog)/page.tsx": [
+        "export default function Page() { return <p>c</p>; }"
+      ]
+    }
+  },
+  {
     "rule": "NEXT-SLOT-001",
     "blocks": true,
     "name": "slot does not cover a sibling route",
@@ -985,6 +1058,46 @@
         "'use server';",
         "const withLog = (run: () => Promise<void>) => () => run();",
         "export const save = withLog(async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": true,
+    "name": "plain function in a separate export",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "function save() {",
+        "  return 1;",
+        "}",
+        "export { save };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": false,
+    "name": "function in parentheses with a type",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "type Action = (form: FormData) => void;",
+        "export const save = ((form: FormData) => {",
+        "  console.log(form.get('q'));",
+        "}) satisfies Action;"
       ]
     }
   },
@@ -1678,6 +1791,118 @@
     }
   },
   {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useState in a server page",
+    "files": {
+      "app/page.tsx": [
+        "import { useState } from 'react';",
+        "export default function Page() {",
+        "  const [open] = useState(false);",
+        "  return <p>{String(open)}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "createContext in a server layout",
+    "files": {
+      "app/layout.tsx": [
+        "import { createContext } from 'react';",
+        "export const Theme = createContext('light');",
+        "export default function Layout({ children }) {",
+        "  return <html><body>{children}</body></html>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useRouter from next/navigation in a server page",
+    "files": {
+      "app/items/page.tsx": [
+        "import { useRouter } from 'next/navigation';",
+        "export default function Page() {",
+        "  const router = useRouter();",
+        "  return <button onClick={() => router.refresh()}>Reload</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useFormStatus in a helper of a server page",
+    "files": {
+      "app/page.tsx": [
+        "import { useFormStatus } from 'react-dom';",
+        "function Submit() {",
+        "  return <button disabled={useFormStatus().pending}>Send</button>;",
+        "}",
+        "export default function Page() {",
+        "  return <form><Submit /></form>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "hooks and helpers that a server page can use",
+    "files": {
+      "app/page.tsx": [
+        "import { Suspense, cache, useId, useMemo } from 'react';",
+        "import { notFound } from 'next/navigation';",
+        "const load = cache(async () => 1);",
+        "export default function Page() {",
+        "  const id = useId();",
+        "  const text = useMemo(() => id, [id]);",
+        "  if (!text) notFound();",
+        "  void load();",
+        "  return <Suspense><p>{text}</p></Suspense>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "only the type of a client export",
+    "files": {
+      "app/page.tsx": [
+        "import type { Component } from 'react';",
+        "export type Props = { of: Component };",
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "the hook in a client component of the page",
+    "files": {
+      "app/page.tsx": [
+        "import Counter from './counter';",
+        "export default function Page() {",
+        "  return <Counter />;",
+        "}"
+      ],
+      "app/counter.tsx": [
+        "'use client';",
+        "import { useState } from 'react';",
+        "export default function Counter() {",
+        "  const [n, set] = useState(0);",
+        "  return <button onClick={() => set(n + 1)}>{n}</button>;",
+        "}"
+      ]
+    }
+  },
+  {
     "rule": "NEXT-BUILD-001",
     "blocks": true,
     "name": "webpack config with the default build",
@@ -1739,6 +1964,416 @@
       ],
       "next.config.js": [
         "module.exports = { experimental: { testProxy: true } };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-MIG-001",
+    "warns": true,
+    "name": "TypeScript 5.0",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "package.json": [
+        "{\"name\": \"case\", \"dependencies\": {\"next\": \"16.5.2\", \"react\": \"19.3.1\", \"react-dom\": \"19.3.1\", \"typescript\": \"5.0.4\"}}"
+      ],
+      "package-lock.json": [
+        "{\"lockfileVersion\": 3, \"packages\": {\"\": {\"dependencies\": {\"next\": \"16.5.2\", \"react\": \"19.3.1\", \"react-dom\": \"19.3.1\", \"typescript\": \"5.0.4\"}}, \"node_modules/next\": {\"version\": \"16.5.2\"}, \"node_modules/react\": {\"version\": \"19.3.1\"}, \"node_modules/react-dom\": {\"version\": \"19.3.1\"}, \"node_modules/typescript\": {\"version\": \"5.0.4\"}}}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-MIG-001",
+    "warns": false,
+    "name": "TypeScript 5.9",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "package.json": [
+        "{\"name\": \"case\", \"dependencies\": {\"next\": \"16.5.2\", \"react\": \"19.3.1\", \"react-dom\": \"19.3.1\", \"typescript\": \"5.9.3\"}}"
+      ],
+      "package-lock.json": [
+        "{\"lockfileVersion\": 3, \"packages\": {\"\": {\"dependencies\": {\"next\": \"16.5.2\", \"react\": \"19.3.1\", \"react-dom\": \"19.3.1\", \"typescript\": \"5.9.3\"}}, \"node_modules/next\": {\"version\": \"16.5.2\"}, \"node_modules/react\": {\"version\": \"19.3.1\"}, \"node_modules/react-dom\": {\"version\": \"19.3.1\"}, \"node_modules/typescript\": {\"version\": \"5.9.3\"}}}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-API",
+    "warns": true,
+    "name": "static output with an API route",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "pages/api/hello.ts": [
+        "export default function handler(req: any, res: any) {",
+        "  res.json({ ok: true });",
+        "}"
+      ],
+      "next.config.mjs": [
+        "export default { output: 'export' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-EXPORT-API",
+    "warns": false,
+    "name": "server output with an API route",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "pages/api/hello.ts": [
+        "export default function handler(req: any, res: any) {",
+        "  res.json({ ok: true });",
+        "}"
+      ],
+      "next.config.mjs": [
+        "export default { output: 'standalone' };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LOADING-001",
+    "warns": true,
+    "name": "loading exports a number",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "app/loading.tsx": [
+        "export default 42;"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LOADING-001",
+    "warns": false,
+    "name": "loading exports a component",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "app/loading.tsx": [
+        "export default function Loading() {",
+        "  return <p>Loading</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-002",
+    "warns": true,
+    "name": "global error without html and body",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "app/global-error.tsx": [
+        "'use client';",
+        "",
+        "export default function GlobalError() {",
+        "  return <p>Failed</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FILE-002",
+    "warns": false,
+    "name": "global error with html and body",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ],
+      "app/global-error.tsx": [
+        "'use client';",
+        "",
+        "export default function GlobalError() {",
+        "  return (",
+        "    <html>",
+        "      <body>Failed</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LAYOUT-001",
+    "warns": true,
+    "name": "root layout without html and body",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return <main>{children}</main>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LAYOUT-001",
+    "warns": false,
+    "name": "root layout with html and body",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LAYOUT-001",
+    "warns": false,
+    "name": "children in a fragment can bring the document",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return <>{children}</>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-LAYOUT-001",
+    "warns": false,
+    "name": "a component can bring the document",
+    "files": {
+      "app/layout.tsx": [
+        "import { Shell } from '@acme/shell';",
+        "",
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return <Shell>{children}</Shell>;",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SCRIPT-001",
+    "warns": true,
+    "name": "early script in a page",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "import Script from 'next/script';",
+        "",
+        "export default function Page() {",
+        "  return <Script src=\"/a.js\" strategy=\"beforeInteractive\" />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SCRIPT-001",
+    "warns": false,
+    "name": "early script in the root layout",
+    "files": {
+      "app/layout.tsx": [
+        "import Script from 'next/script';",
+        "",
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "      <Script src=\"/a.js\" strategy=\"beforeInteractive\" />",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default function Page() {",
+        "  return <p>Hello</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-SCRIPT-001",
+    "warns": false,
+    "name": "late script in a page",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "import Script from 'next/script';",
+        "",
+        "export default function Page() {",
+        "  return <Script src=\"/a.js\" strategy=\"lazyOnload\" />;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FETCH-001",
+    "warns": true,
+    "name": "no-store with revalidate",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default async function Page() {",
+        "  const res = await fetch('https://example.com/a', { cache: 'no-store', next: { revalidate: 60 } });",
+        "  return <p>{res.status}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-FETCH-001",
+    "warns": false,
+    "name": "revalidate only",
+    "files": {
+      "app/layout.tsx": [
+        "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+        "  return (",
+        "    <html>",
+        "      <body>{children}</body>",
+        "    </html>",
+        "  );",
+        "}"
+      ],
+      "app/page.tsx": [
+        "export default async function Page() {",
+        "  const res = await fetch('https://example.com/a', { next: { revalidate: 60 } });",
+        "  return <p>{res.status}</p>;",
+        "}"
       ]
     }
   }

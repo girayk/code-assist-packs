@@ -207,7 +207,8 @@
         "source": "https://github.com/aws/aws-sdk-js-v3/blob/4b5fe0f13db3f04d6fb8f042c0e32ba7ba21d5ae/clients/client-s3/README.md#L68-L83",
         "requirement": "client.send(command) returns a Promise for the parsed command output; the client README consumes it with await (or .then) and wraps it in try/catch. An unawaited send discards both the parsed output and any S3ServiceException it rejects with.",
         "fix": "Await the call and handle rejection: `try { const out = await client.send(new GetObjectCommand({ Bucket, Key })); } catch (e) { /* S3ServiceException */ }`."
-      }
+      },
+      "requireAwaitUnlessCallback": true
     },
     {
       "feature": "s3ClientV2ConfigKeys",

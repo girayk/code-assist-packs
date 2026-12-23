@@ -5,6 +5,23 @@
   "dependency": "@anthropic-ai/sdk",
   "version": "1.23.0",
   "requires": {},
+  "aliases": [
+    {
+      "from": "@anthropic-ai/sdk/client",
+      "to": "@anthropic-ai/sdk",
+      "names": {
+        "Anthropic": "Anthropic"
+      }
+    },
+    {
+      "from": "@anthropic-ai/sdk/index",
+      "to": "@anthropic-ai/sdk",
+      "names": {
+        "default": "default",
+        "Anthropic": "Anthropic"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1084-L1099",
     "https://github.com/anthropics/anthropic-sdk-typescript/blob/bd0947d98665dabee7932e46e961d84e5fd3ece0/src/client.ts#L1106-L1112",

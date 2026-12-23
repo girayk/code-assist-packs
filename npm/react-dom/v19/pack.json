@@ -491,7 +491,7 @@
           "id": "REACT-DOM-023",
           "advisory": true,
           "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L154-L177",
-          "requirement": "The preloadModule options argument must be an object when it is supplied; React warns for other values that are not undefined.",
+          "requirement": "The preloadModule options argument must be an object when it is supplied; React warns in development for any other value except undefined and null.",
           "fix": "Pass an options object such as { as: 'script' }, or omit the argument."
         }
       }
@@ -508,7 +508,7 @@
           "id": "REACT-DOM-024",
           "advisory": true,
           "source": "https://github.com/react/react/blob/61aa00df822d0eb76d0362eb8b6fdd3527693efe/packages/react-dom/src/shared/ReactDOMFloat.js#L268-L290",
-          "requirement": "The preinitModule options argument must be an object when it is supplied; React warns for other values that are not undefined.",
+          "requirement": "The preinitModule options argument must be an object when it is supplied; React warns in development for any other value except undefined and null.",
           "fix": "Pass an options object such as { as: 'script' }, or omit the argument."
         }
       }

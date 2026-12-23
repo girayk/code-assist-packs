@@ -30,6 +30,44 @@
       }
     }
   ],
+  "entities": [
+    {
+      "call": {
+        "from": "@mikro-orm/postgresql",
+        "name": "defineEntity"
+      },
+      "nameField": "name",
+      "fieldsField": "properties"
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/postgresql",
+        "name": "EntitySchema"
+      },
+      "nameField": "name",
+      "fieldsField": "properties"
+    }
+  ],
+  "entityTypes": [
+    {
+      "from": "@mikro-orm/postgresql",
+      "names": [
+        "Loaded",
+        "Ref",
+        "Reference",
+        "Rel",
+        "Opt",
+        "InferEntity"
+      ]
+    },
+    {
+      "from": "@mikro-orm/postgresql",
+      "names": [
+        "Collection"
+      ],
+      "list": true
+    }
+  ],
   "rawSql": [
     {
       "from": "@mikro-orm/postgresql",

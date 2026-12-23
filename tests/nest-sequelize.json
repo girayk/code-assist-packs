@@ -128,5 +128,138 @@
         "export const t = (getModelToken as any)('Cat' as any);"
       ]
     }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-003",
+    "warns": true,
+    "name": "registered in another module that does not export it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SequelizeModule } from '@nestjs/sequelize';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/sequelize';",
+        "import { Mail } from './mail';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel(Mail) private readonly source: any) {}",
+        "}"
+      ],
+      "src/mail.ts": [
+        "export class Mail {}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SequelizeModule } from '@nestjs/sequelize';",
+        "import { Mail } from './mail';",
+        "",
+        "@Module({ imports: [SequelizeModule.forFeature([Mail])] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-003",
+    "warns": false,
+    "name": "registered in another module that exports it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SequelizeModule } from '@nestjs/sequelize';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/sequelize';",
+        "import { Mail } from './mail';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel(Mail) private readonly source: any) {}",
+        "}"
+      ],
+      "src/mail.ts": [
+        "export class Mail {}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SequelizeModule } from '@nestjs/sequelize';",
+        "import { Mail } from './mail';",
+        "",
+        "@Module({ imports: [SequelizeModule.forFeature([Mail])], exports: [SequelizeModule] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-SEQUELIZE-003",
+    "warns": false,
+    "name": "registered in the same module",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SequelizeModule } from '@nestjs/sequelize';",
+        "import { MailService } from './mail.service';",
+        "import { Mail } from './mail';",
+        "",
+        "@Module({ imports: [SequelizeModule.forFeature([Mail])], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/sequelize';",
+        "import { Mail } from './mail';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel(Mail) private readonly source: any) {}",
+        "}"
+      ],
+      "src/mail.ts": [
+        "export class Mail {}"
+      ]
+    }
   }
 ]

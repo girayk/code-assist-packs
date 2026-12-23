@@ -74,5 +74,120 @@
         "await bootstrap();"
       ]
     }
+  },
+  {
+    "rule": "NEST-CACHE-001",
+    "warns": true,
+    "name": "answers through @Res()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "import { CatsController } from './cats.controller';",
+        "",
+        "@Module({ imports: [CacheModule.register()], controllers: [CatsController] })",
+        "export class AppModule {}"
+      ],
+      "src/cats.controller.ts": [
+        "import { Controller, Get, Res, UseInterceptors } from '@nestjs/common';",
+        "import { CacheInterceptor } from '@nestjs/cache-manager';",
+        "",
+        "@Controller('cats')",
+        "export class CatsController {",
+        "  @Get()",
+        "  @UseInterceptors(CacheInterceptor)",
+        "  list(@Res() res: any) {",
+        "    res.json([]);",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CACHE-001",
+    "warns": false,
+    "name": "returns the value",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "import { CatsController } from './cats.controller';",
+        "",
+        "@Module({ imports: [CacheModule.register()], controllers: [CatsController] })",
+        "export class AppModule {}"
+      ],
+      "src/cats.controller.ts": [
+        "import { Controller, Get, Res, UseInterceptors } from '@nestjs/common';",
+        "import { CacheInterceptor } from '@nestjs/cache-manager';",
+        "",
+        "@Controller('cats')",
+        "export class CatsController {",
+        "  @Get()",
+        "  @UseInterceptors(CacheInterceptor)",
+        "  list() {",
+        "    return [];",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CACHE-001",
+    "warns": false,
+    "name": "@Res() with passthrough",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CacheModule } from '@nestjs/cache-manager';",
+        "import { CatsController } from './cats.controller';",
+        "",
+        "@Module({ imports: [CacheModule.register()], controllers: [CatsController] })",
+        "export class AppModule {}"
+      ],
+      "src/cats.controller.ts": [
+        "import { Controller, Get, Res, UseInterceptors } from '@nestjs/common';",
+        "import { CacheInterceptor } from '@nestjs/cache-manager';",
+        "",
+        "@Controller('cats')",
+        "export class CatsController {",
+        "  @Get()",
+        "  @UseInterceptors(CacheInterceptor)",
+        "  list(@Res({ passthrough: true }) res: any) {",
+        "    res.header('x-total', '0');",
+        "    return [];",
+        "  }",
+        "}"
+      ]
+    }
   }
 ]

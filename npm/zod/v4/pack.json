@@ -5,6 +5,22 @@
   "dependency": "zod",
   "version": "4.6.7",
   "requires": {},
+  "aliases": [
+    {
+      "from": "zod",
+      "to": "zod",
+      "names": {
+        "_function": "function"
+      }
+    },
+    {
+      "from": "zod/v4",
+      "to": "zod/v4",
+      "names": {
+        "_function": "function"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/package.json#L58-L95",
     "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/index.ts#L1-L7",

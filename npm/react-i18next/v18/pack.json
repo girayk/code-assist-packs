@@ -64,7 +64,7 @@
             "advisory": true,
             "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
             "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2024-L2036",
-            "requirement": "Trans decodes HTML entities in its output (text and attribute values) unconditionally since 18.0.0, so the shouldUnescape prop is ignored. In development the component logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now.'",
+            "requirement": "Trans decodes HTML entities in its output (text and attribute values) unconditionally since 18.0.0, so the shouldUnescape prop is ignored. In development, and only when i18next runs with debug: true, the component logs DEPRECATED_OPTION once per instance: 'Trans: shouldUnescape is ignored, Trans always decodes HTML entities now.'",
             "fix": "Remove shouldUnescape from the Trans props; entities in the translation and in escaped values are already decoded, and interpolated values render as text, never as markup."
           }
         }
@@ -90,7 +90,7 @@
             "advisory": true,
             "source": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/src/TransWithoutContext.js#L524-L534",
             "test": "https://github.com/i18next/react-i18next/blob/def28df2de356b218131e7618d7b30b0fbae389f/test/trans.render.spec.jsx#L2038-L2049",
-            "requirement": "react.transDefaultProps.shouldUnescape is the global form of the removed shouldUnescape switch: Trans reads it from the instance's react options on every render, logs DEPRECATED_OPTION, and the value never changes the output.",
+            "requirement": "react.transDefaultProps.shouldUnescape is the global form of the removed shouldUnescape switch: Trans reads it from the instance's react options on every render and the value never changes the output. In development with debug: true it logs DEPRECATED_OPTION.",
             "fix": "Drop shouldUnescape from react.transDefaultProps in the i18next init options and from setDefaults(), keeping tOptions, values and components."
           }
         }

@@ -18,7 +18,7 @@ engine-independent contract inventory.
 | SVELTE-001 | manifest `engines.node` | no | Consumer Node range must overlap `>=18`. |
 | SVELTE-002 | call `walk` from `svelte/compiler` | yes | `walk` was removed from `svelte/compiler` in v5; the stub always throws. Install `estree-walker` and import `walk` from it. |
 | SVELTE-003 | call `createEventDispatcher` from `svelte` | no | Deprecated in v5; components should accept callback props. |
-| SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; works in legacy mode, throws `lifecycle_legacy_only` in runes mode. |
+| SVELTE-004 | call `beforeUpdate`/`afterUpdate` from `svelte` | no | Deprecated in v5; works in legacy mode. In runes mode the import by name does not compile (`runes_mode_invalid_import`). |
 | SVELTE-005 | call `render` from `svelte/server` option `csp` | yes | `csp.hash` and `csp.nonce` that are both truthy throw `invalid_csp`; an empty nonce does not. |
 | SVELTE-006 | call `mount` options `target`, `anchor`, `renderer` | no | `mount(component, { target })` needs a DOM target; reported when all three are missing. |
 | SVELTE-007 | call `hydrate` options `target` | no | `hydrate(component, { target })` reads `options.target` and throws a `TypeError` without it. |

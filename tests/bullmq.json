@@ -230,6 +230,18 @@
     }
   },
   {
+    "rule": "BULLMQ-007",
+    "blocks": false,
+    "name": "options that are no object",
+    "files": {
+      "src/a.ts": [
+        "import { Queue } from 'bullmq';",
+        "const queue = new Queue('mails', { connection: { host: 'localhost' } });",
+        "export const send = (id: string) => queue.add('send', { id }, 7 as any);"
+      ]
+    }
+  },
+  {
     "rule": "BULLMQ-009",
     "blocks": true,
     "name": "getRepeatableJobs was removed",

@@ -28,7 +28,7 @@
         "rule": {
           "id": "TAILWIND-001",
           "source": "https://github.com/tailwindlabs/tailwindcss/blob/9b2c925c19aae46ff4f9cf54a2fa6d2dbac7fa19/packages/tailwindcss/src/index.ts#L827-L838",
-          "requirement": "compile() parses its first argument and rejects with a TypeError without a CSS string.",
+          "requirement": "compile() parses its first argument and rejects with a TypeError when it is missing.",
           "fix": "Pass the CSS text, for example compile('@import \"tailwindcss\";', options)."
         }
       }

@@ -5,6 +5,15 @@
   "dependency": "ai",
   "version": "7.1.15",
   "requires": {},
+  "aliases": [
+    {
+      "from": "ai/ui",
+      "to": "ai",
+      "names": {
+        "validateUIMessages": "validateUIMessages"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/package.json#L91-L93",
     "https://github.com/vercel/ai/blob/2c0eaadde765c073535dfe668dbcea3e1dc56c0c/packages/ai/src/index.ts#L41-L75",

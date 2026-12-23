@@ -5,6 +5,148 @@
   "dependency": "drizzle-orm",
   "version": "0.45.4",
   "requires": {},
+  "aliases": [
+    {
+      "from": "drizzle-orm/d1/driver",
+      "to": "drizzle-orm/d1",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/durable-sqlite/driver",
+      "to": "drizzle-orm/durable-sqlite",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/mysql-core/columns",
+      "to": "drizzle-orm/mysql-core",
+      "names": {
+        "mysqlEnum": "mysqlEnum"
+      }
+    },
+    {
+      "from": "drizzle-orm/mysql-core/columns/enum",
+      "to": "drizzle-orm/mysql-core",
+      "names": {
+        "mysqlEnum": "mysqlEnum"
+      }
+    },
+    {
+      "from": "drizzle-orm/mysql-core/table",
+      "to": "drizzle-orm/mysql-core",
+      "names": {
+        "mysqlTable": "mysqlTable"
+      }
+    },
+    {
+      "from": "drizzle-orm/mysql-proxy/driver",
+      "to": "drizzle-orm/mysql-proxy",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/node-postgres/driver",
+      "to": "drizzle-orm/node-postgres",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/op-sqlite/driver",
+      "to": "drizzle-orm/op-sqlite",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/pg-core/table",
+      "to": "drizzle-orm/pg-core",
+      "names": {
+        "pgTable": "pgTable"
+      }
+    },
+    {
+      "from": "drizzle-orm/pg-proxy/driver",
+      "to": "drizzle-orm/pg-proxy",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/relations",
+      "to": "drizzle-orm",
+      "names": {
+        "relations": "relations"
+      }
+    },
+    {
+      "from": "drizzle-orm/singlestore-core/columns",
+      "to": "drizzle-orm/singlestore-core",
+      "names": {
+        "singlestoreEnum": "singlestoreEnum"
+      }
+    },
+    {
+      "from": "drizzle-orm/singlestore-core/columns/enum",
+      "to": "drizzle-orm/singlestore-core",
+      "names": {
+        "singlestoreEnum": "singlestoreEnum"
+      }
+    },
+    {
+      "from": "drizzle-orm/singlestore-proxy/driver",
+      "to": "drizzle-orm/singlestore-proxy",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/sql",
+      "to": "drizzle-orm",
+      "names": {
+        "sql": "sql"
+      }
+    },
+    {
+      "from": "drizzle-orm/sql-js/driver",
+      "to": "drizzle-orm/sql-js",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/sql/sql",
+      "to": "drizzle-orm",
+      "names": {
+        "sql": "sql"
+      }
+    },
+    {
+      "from": "drizzle-orm/sqlite-core/table",
+      "to": "drizzle-orm/sqlite-core",
+      "names": {
+        "sqliteTable": "sqliteTable"
+      }
+    },
+    {
+      "from": "drizzle-orm/sqlite-proxy/driver",
+      "to": "drizzle-orm/sqlite-proxy",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    },
+    {
+      "from": "drizzle-orm/xata-http/driver",
+      "to": "drizzle-orm/xata-http",
+      "names": {
+        "drizzle": "drizzle"
+      }
+    }
+  ],
   "evidence": [
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/pg-core/table.ts#L96-L106",
     "https://github.com/drizzle-team/drizzle-orm/blob/eab8bedbb65d5429c54e612ddbd88aa23091d398/drizzle-orm/src/mysql-core/table.ts#L88-L98",
@@ -511,6 +653,7 @@
         "onConflictDoUpdate",
         "onDuplicateKeyUpdate"
       ],
+      "mutable": true,
       "requireAwait": {
         "id": "DRIZZLE-012",
         "advisory": true,
@@ -1042,6 +1185,35 @@
         "requirement": "Relational query builders (db.query.<table>.findMany()/findFirst()) return a QueryPromise that only executes when awaited, returned or consumed; a bare statement never reaches the database.",
         "fix": "Await the relational query, for example await db.query.users.findMany({ with: { posts: true } })."
       }
+    }
+  ],
+  "entities": [
+    {
+      "call": {
+        "from": "drizzle-orm/pg-core",
+        "name": "pgTable"
+      }
+    },
+    {
+      "call": {
+        "from": "drizzle-orm/mysql-core",
+        "name": "mysqlTable"
+      }
+    },
+    {
+      "call": {
+        "from": "drizzle-orm/sqlite-core",
+        "name": "sqliteTable"
+      }
+    }
+  ],
+  "entityTypes": [
+    {
+      "from": "drizzle-orm",
+      "names": [
+        "InferSelectModel",
+        "InferInsertModel"
+      ]
     }
   ],
   "rawSql": [

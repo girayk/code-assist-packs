@@ -312,10 +312,78 @@
           "layout": "layout",
           "fallback": "fallback",
           "reserved": "children",
+          "builds": {
+            "tokens": [
+              "next",
+              "build"
+            ],
+            "flags": [
+              "--webpack",
+              "--turbopack",
+              "--turbo"
+            ],
+            "failures": [
+              {
+                "version": "16.3.5",
+                "mode": "default",
+                "conflict": "names"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--turbopack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "default",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--webpack",
+                "conflict": "names"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--turbopack",
+                "conflict": "names"
+              },
+              {
+                "version": "15.5.26",
+                "mode": "default",
+                "conflict": "nested"
+              },
+              {
+                "version": "15.5.26",
+                "mode": "default",
+                "conflict": "rest"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "nested"
+              },
+              {
+                "version": "16.3.5",
+                "mode": "--webpack",
+                "conflict": "rest"
+              },
+              {
+                "version": "16.5.2",
+                "mode": "--webpack",
+                "conflict": "rest"
+              }
+            ]
+          },
           "groupRule": {
             "id": "NEXT-GROUP-001",
             "source": "https://github.com/vercel/next.js/blob/v16.5.2/docs/01-app/03-api-reference/03-file-conventions/route-groups.mdx#L31",
-            "requirement": "Different groups cannot publish the same static page URL.",
+            "requirement": "Different groups cannot publish the same page URL.",
             "fix": "Change one public path or keep a single page."
           },
           "slotRule": {
@@ -630,6 +698,7 @@
           "directive": "use server",
           "expect": "asyncExports",
           "inline": false,
+          "exportList": ">=16.0.0",
           "rule": {
             "id": "NEXT-ACTION-001",
             "requirement": "Only async functions may be exported at runtime from a use server module.",
@@ -1124,11 +1193,44 @@
           "from": "react",
           "name": "useEffect"
         },
+        "imports": [
+          { "from": "react", "name": "Component" },
+          { "from": "react", "name": "createContext" },
+          { "from": "react", "name": "createFactory" },
+          { "from": "react", "name": "PureComponent" },
+          { "from": "react", "name": "useActionState" },
+          { "from": "react", "name": "useDeferredValue" },
+          { "from": "react", "name": "useEffect" },
+          { "from": "react", "name": "useImperativeHandle" },
+          { "from": "react", "name": "useInsertionEffect" },
+          { "from": "react", "name": "useLayoutEffect" },
+          { "from": "react", "name": "useOptimistic" },
+          { "from": "react", "name": "useReducer" },
+          { "from": "react", "name": "useRef" },
+          { "from": "react", "name": "useState" },
+          { "from": "react", "name": "useSyncExternalStore" },
+          { "from": "react", "name": "useTransition" },
+          { "from": "react", "name": "experimental_useOptimistic" },
+          { "from": "react-dom", "name": "flushSync" },
+          { "from": "react-dom", "name": "unstable_batchedUpdates" },
+          { "from": "react-dom", "name": "useFormState" },
+          { "from": "react-dom", "name": "useFormStatus" },
+          { "from": "next/link", "name": "useLinkStatus" },
+          { "from": "next/navigation", "name": "ServerInsertedHTMLContext" },
+          { "from": "next/navigation", "name": "unstable_isUnrecognizedActionError" },
+          { "from": "next/navigation", "name": "useParams" },
+          { "from": "next/navigation", "name": "usePathname" },
+          { "from": "next/navigation", "name": "useRouter" },
+          { "from": "next/navigation", "name": "useSearchParams" },
+          { "from": "next/navigation", "name": "useSelectedLayoutSegment" },
+          { "from": "next/navigation", "name": "useSelectedLayoutSegments" },
+          { "from": "next/navigation", "name": "useServerInsertedHTML" }
+        ],
         "rule": {
           "id": "NEXT-RSC-001",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23",
-          "requirement": "Client effects cannot run in Server Components.",
-          "fix": "Move the effect to a Client Component and mark its boundary with use client."
+          "requirement": "Client hooks and other client-only exports of react, react-dom, next/navigation and next/link cannot be imported in a Server Component.",
+          "fix": "Move the code that uses it to a Client Component and mark its boundary with use client."
         }
       },
       "conflict": {

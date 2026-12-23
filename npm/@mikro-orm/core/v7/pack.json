@@ -500,6 +500,40 @@
       },
       "nameField": "name",
       "fieldsField": "properties"
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/decorators/legacy",
+        "name": "Entity"
+      },
+      "decorator": true
+    },
+    {
+      "call": {
+        "from": "@mikro-orm/decorators/es",
+        "name": "Entity"
+      },
+      "decorator": true
+    }
+  ],
+  "entityTypes": [
+    {
+      "from": "@mikro-orm/core",
+      "names": [
+        "Loaded",
+        "Ref",
+        "Reference",
+        "Rel",
+        "Opt",
+        "InferEntity"
+      ]
+    },
+    {
+      "from": "@mikro-orm/core",
+      "names": [
+        "Collection"
+      ],
+      "list": true
     }
   ],
   "rawSql": [

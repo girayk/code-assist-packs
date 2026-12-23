@@ -582,5 +582,45 @@
         "export const size = search.query('parcels');"
       ]
     }
+  },
+  {
+    "rule": "PG-023",
+    "warns": true,
+    "name": "released twice",
+    "files": {
+      "src/db.ts": [
+        "import { Pool } from 'pg';",
+        "",
+        "const pool = new Pool();",
+        "",
+        "export async function load() {",
+        "  const client = await pool.connect();",
+        "  await client.query('SELECT 1');",
+        "  client.release();",
+        "  client.release();",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PG-023",
+    "warns": false,
+    "name": "released once in finally",
+    "files": {
+      "src/db.ts": [
+        "import { Pool } from 'pg';",
+        "",
+        "const pool = new Pool();",
+        "",
+        "export async function load() {",
+        "  const client = await pool.connect();",
+        "  try {",
+        "    return await client.query('SELECT 1');",
+        "  } finally {",
+        "    client.release();",
+        "  }",
+        "}"
+      ]
+    }
   }
 ]
