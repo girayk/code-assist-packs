@@ -37,7 +37,7 @@ by OPENAI-007), `src/resources/files.ts#L51-L58` (`files.create` multipart path
 for OPENAI-008), `src/internal/query-request-options.ts#L5-L72` (request-option
 key lists and the two guards behind OPENAI-010/011).
 
-### Why OPENAI-001, OPENAI-003, OPENAI-007 and OPENAI-012 are advisory
+### Why OPENAI-001, OPENAI-003 and OPENAI-007 are advisory
 
 - OPENAI-001 (`engines.node`): a declared range is not a failure of the code.
 - OPENAI-003 (`httpAgent`): the option is not read at all in 7.79.0, so the code
@@ -45,9 +45,6 @@ key lists and the two guards behind OPENAI-010/011).
   would overstate the contract.
 - OPENAI-007 (un-awaited webhook check): every delivery with a valid signature
   still works. It is a security problem, not a certain failure.
-- OPENAI-012 (`client.beta.chat`): the call always throws, but the rule also reports
-  code that checks `client.beta.chat` first and works. It can block when the engine
-  recognizes a check of the parent namespace.
 
 ### Documented false negatives (deliberate)
 
@@ -144,9 +141,6 @@ smoke probes against the shipped pack). Details and permalinks are in
     (`src/resources/models.ts#L17-L38`).
 13. `provider` / `x509Transport` option conflicts — multi-field guards
     (`src/client.ts#L578-L590`, `#L612-L614`).
-14. A check of the parent namespace, for example
-    `if (client.beta.chat) client.beta.chat.completions.parse(...)` — only a check of
-    the full member is seen, so OPENAI-012 still reports the guarded call.
 
 ### Verified contracts delivered as best practices only (no expressible rejection)
 

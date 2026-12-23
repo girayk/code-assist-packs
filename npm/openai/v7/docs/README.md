@@ -13,7 +13,7 @@ cites official OpenAI repository documentation or source at the same commit (a
 [sdk-contracts.md](sdk-contracts.md) for the full engine-independent contract
 inventory.
 
-## Deterministic rules (13: 9 blocking, 4 advisory)
+## Deterministic rules (13: 10 blocking, 3 advisory)
 
 | ID | Kind | Blocking | Contract |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ inventory.
 | OPENAI-009 | `toStreamingFile(data, name)` | yes | The file name argument must be a non-empty string. |
 | OPENAI-010 | instance `*.list(query)` | yes | Declared query fields and request options such as `headers` must be separate arguments. |
 | OPENAI-011 | instance `responses.retrieve(id, query)` / `beta.responses.retrieve` and the list methods that take an id first | yes | Query fields (`stream`, `include`, `starting_after`, `betas`, `after`, `limit`) and `headers` must be separate arguments. |
-| OPENAI-012 | instance `beta.chat.*` | no (advisory) | `client.beta.chat` was removed and is `undefined`, so the call throws `TypeError`; use `client.chat.completions.*`. Advisory because a check of `client.beta.chat` before the call is not recognized yet. |
+| OPENAI-012 | instance `beta.chat.*` | yes | `client.beta.chat` was removed and is `undefined`, so the call throws `TypeError`; use `client.chat.completions.*`. |
 | OPENAI-013 | instance `chat.completions.runFunctions` | yes | Removed, the call throws `TypeError`; use `client.chat.completions.runTools()`. |
 
 The full engine-independent set of 70 SDK/API contracts — including the ones the

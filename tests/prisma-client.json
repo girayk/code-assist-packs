@@ -704,5 +704,168 @@
         "export const prisma = new PrismaClient({ adapter, omit: {} });"
       ]
     }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": true,
+    "name": "generated client without options",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './generated/prisma/client';",
+        "export const prisma = new PrismaClient();"
+      ],
+      "src/generated/prisma/client.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "import * as $Class from \"./internal/class\"",
+        "export * as $Enums from \"./enums\"",
+        "export const PrismaClient = $Class.getPrismaClientClass()",
+        "export type PrismaClient = $Class.PrismaClient",
+        "export { Prisma } from \"./internal/prismaNamespace\""
+      ],
+      "src/generated/prisma/enums.ts": [
+        "export {}"
+      ],
+      "src/generated/prisma/internal/class.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "export interface PrismaClient { $connect(): Promise<void> }",
+        "export function getPrismaClientClass(): new (options: unknown) => PrismaClient { return runtime.getPrismaClient({} as never) as never }"
+      ],
+      "src/generated/prisma/internal/prismaNamespace.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "export const sql = runtime.sqltag",
+        "export const raw = runtime.raw",
+        "export const join = runtime.join"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "generated client with an adapter",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './generated/prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter });"
+      ],
+      "src/generated/prisma/client.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "import * as $Class from \"./internal/class\"",
+        "export * as $Enums from \"./enums\"",
+        "export const PrismaClient = $Class.getPrismaClientClass()",
+        "export type PrismaClient = $Class.PrismaClient",
+        "export { Prisma } from \"./internal/prismaNamespace\""
+      ],
+      "src/generated/prisma/enums.ts": [
+        "export {}"
+      ],
+      "src/generated/prisma/internal/class.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "export interface PrismaClient { $connect(): Promise<void> }",
+        "export function getPrismaClientClass(): new (options: unknown) => PrismaClient { return runtime.getPrismaClient({} as never) as never }"
+      ],
+      "src/generated/prisma/internal/prismaNamespace.ts": [
+        "import * as runtime from \"@prisma/client/runtime/client\"",
+        "export const sql = runtime.sqltag",
+        "export const raw = runtime.raw",
+        "export const join = runtime.join"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": true,
+    "name": "ignored folder of the generated client without options",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './generated/prisma/client';",
+        "export const prisma = new PrismaClient();"
+      ],
+      "prisma/schema.prisma": [
+        "generator client {",
+        "  provider = \"prisma-client\"",
+        "  output   = \"../src/generated/prisma\"",
+        "}",
+        "",
+        "datasource db {",
+        "  provider = \"postgresql\"",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "ignored folder of the generated client with an adapter",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './generated/prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "export const prisma = new PrismaClient({ adapter });"
+      ],
+      "prisma/schema.prisma": [
+        "generator client {",
+        "  provider = \"prisma-client\"",
+        "  output   = \"../src/generated/prisma\"",
+        "}",
+        "",
+        "datasource db {",
+        "  provider = \"postgresql\"",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-001",
+    "blocks": true,
+    "name": "ignored folder of the generated client, transaction without input",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './generated/prisma/client';",
+        "import { PrismaPg } from '@prisma/adapter-pg';",
+        "const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });",
+        "const prisma = new PrismaClient({ adapter });",
+        "export async function run() {",
+        "  // @ts-expect-error the input is missing",
+        "  await prisma.$transaction();",
+        "}"
+      ],
+      "prisma/schema.prisma": [
+        "generator client {",
+        "  provider = \"prisma-client\"",
+        "  output   = \"../src/generated/prisma\"",
+        "}",
+        "",
+        "datasource db {",
+        "  provider = \"postgresql\"",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "PRISMA-011",
+    "blocks": false,
+    "name": "own class with the same name",
+    "files": {
+      "src/db.ts": [
+        "import { PrismaClient } from './fake/client';",
+        "export const prisma = new PrismaClient();"
+      ],
+      "prisma/schema.prisma": [
+        "generator client {",
+        "  provider = \"prisma-client\"",
+        "  output   = \"../src/generated/prisma\"",
+        "}",
+        "",
+        "datasource db {",
+        "  provider = \"postgresql\"",
+        "}"
+      ],
+      "src/fake/client.ts": [
+        "export class PrismaClient {}"
+      ]
+    }
   }
 ]

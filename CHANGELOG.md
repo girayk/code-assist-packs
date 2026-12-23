@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`.
 
 ### Changed: no longer blocking
 
@@ -72,7 +72,7 @@ These rules now only warn, because the code still runs with the pinned release.
   - `@nestjs/sequelize`: `NEST-SEQUELIZE-002`, `NEST-SEQUELIZE-001`
   - `@nestjs/throttler`: `NEST-THROTTLE-002`
   - `@nestjs/typeorm`: `NEST-TYPEORM-001`, `NEST-TYPEORM-002`
-- 137 rules of other packs block after the same check:
+- 139 rules of other packs block after the same check:
   - `@apollo/server`: `APOLLO-008`, `APOLLO-026`
   - `@prisma/client`: `PRISMA-001`, `PRISMA-002`, `PRISMA-003`, `PRISMA-007`, `PRISMA-008`, `PRISMA-012`, `PRISMA-013`, `PRISMA-018`, `PRISMA-019`
   - `@reduxjs/toolkit`: `RTK-008`, `RTK-013`
@@ -95,12 +95,12 @@ These rules now only warn, because the code still runs with the pinned release.
   - `next`: `NEXT-CONFIG-003`
   - `next-auth`: `NEXTAUTH-002`, `NEXTAUTH-003`, `NEXTAUTH-007`
   - `nuxt`: `NUXT-004`, `NUXT-005`
-  - `openai`: `OPENAI-005`, `OPENAI-013`
+  - `openai`: `OPENAI-005`, `OPENAI-012`, `OPENAI-013`
   - `passport`: `PASSPORT-003`
   - `pg`: `PG-007`, `PG-008`, `PG-010`, `PG-019`
   - `pino`: `PINO-011`
   - `react-hook-form`: `RHF-001`, `RHF-002`, `RHF-003`, `RHF-010`, `RHF-012`
-  - `react-router`: `REACT-ROUTER-007`
+  - `react-router`: `REACT-ROUTER-006`, `REACT-ROUTER-007`
   - `redis`: `REDIS-006`, `REDIS-007`, `REDIS-008`
   - `resend`: `RESEND-006`
   - `sequelize`: `SEQUELIZE-010`
@@ -124,6 +124,10 @@ These rules now only warn, because the code still runs with the pinned release.
 ### Fixed
 
 - These blocking rules did not fire on the form that applications write. With the new engine they do: `BETTER-AUTH-007`, `ELYSIA-005`, `HONO-016`, `I18NEXT-003`, `I18NEXT-004`, `MIKRO-014`, `MIKRO-015`, `NEST-DI-002`, `NEST-DI-003`, `NEST-FILTER-001`, `NEST-GLOBAL-001`, `NEST-GUARD-002`, `NEST-INT-002`, `NEST-OAS-002`, `NEST-PIPE-001`, `NEST-PIPE-002`, `NEST-TEST-001`, `TRPC-002`, `TRPC-003`. `VITE-006` now covers a list with an empty item in `resolveEnvPrefix`, but still does not read `vite.config.ts`.
+- `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` name the files that the engine does not read, so that a clean result says it.
+- `index.json` is no longer in the repository. The release has the signed one.
+- The `@prisma/client` rules find the client that `prisma generate` writes into the project, also when Git ignores that folder. This is the default of Prisma 7. Before, the rules only saw an import from `@prisma/client`.
+- `SOCKETIO-002` and `SOCKETIO-007` also follow `io.sockets.on("connection")` and no longer take the raw connection of `io.engine` or received data for a socket.
 - `PINO-004` to `PINO-006` also find the named import `import { pino } from "pino"`.
 - `MIKRO-012` and `MIKRO-013` also follow `em.fork()` and the driver packages.
 - `MIKRO-012` to `MIKRO-015` also check an `EntityManager` that NestJS injects into a constructor. `NEST-REFLECTOR-001`, `NEST-REFLECTOR-002` and the `instance` rules of the other packs check injected objects too, such as `NEST-JWT-001`, `NEST-JWT-004`, `NEST-HEALTH-002` and `NEST-HEALTH-003`. `@nestjs/core` declares this once.

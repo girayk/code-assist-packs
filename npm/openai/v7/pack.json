@@ -412,7 +412,6 @@
       ],
       "prohibit": {
         "id": "OPENAI-012",
-        "advisory": true,
         "source": "https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L452-L476",
         "requirement": "The client.beta.chat namespace was removed, so client.beta.chat is undefined and client.beta.chat.completions.* throws TypeError: Cannot read properties of undefined (reading 'completions'); the methods now live on client.chat.completions.",
         "fix": "Call client.chat.completions.parse/create/stream/runTools instead of client.beta.chat.completions.*, and import parsed types from openai/resources/chat/completions."

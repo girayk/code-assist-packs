@@ -4,7 +4,7 @@ The [pack](../pack.json) pins **react-router 8.5.5** at its npm provenance commi
 
 ## Deterministic checks (14 rules)
 
-**Blocking (5)**
+**Blocking (6)**
 
 | Rule | Contract |
 | --- | --- |
@@ -12,14 +12,14 @@ The [pack](../pack.json) pins **react-router 8.5.5** at its npm provenance commi
 | REACT-ROUTER-003 | `defer()` was removed from `react-router`; return raw promises and render them with `<Await>` inside `<Suspense>`. |
 | REACT-ROUTER-004 | `react-router-dom` was removed in v8; import `RouterProvider` and `HydratedRouter` from `react-router/dom` and everything else from `react-router`. Not checked when `package.json` declares `react-router-dom`, because version 7 still installs and works next to version 8. |
 | REACT-ROUTER-005 | `createBrowserRouter` / `createHashRouter` / `createMemoryRouter` throw without a non-empty routes array (upstream `createRouter` invariant). |
+| REACT-ROUTER-006 | `createStaticHandler` throws without a non-empty routes array. |
 | REACT-ROUTER-007 | `createStaticRouter(routes, context)` reads `context._match` and throws without a `StaticHandlerContext`. |
 
-**Advisory (9)**
+**Advisory (8)**
 
 | Rule | Contract |
 | --- | --- |
 | REACT-ROUTER-001 | Consumer `engines.node` must overlap the published `>=22.22.0` range. |
-| REACT-ROUTER-006 | `createStaticHandler` throws without a non-empty routes array. Advisory until the engine sees a list that another call fills. |
 | REACT-ROUTER-008 | `redirect` / `redirectDocument` / `replace` need a destination string; other values throw. An empty string redirects to the current URL, without end from a loader. |
 | REACT-ROUTER-009 | `data(value, init)` uses only a numeric status or a `ResponseInit` object as `init`; `null` means no init, other values are ignored. |
 | REACT-ROUTER-010 | `<RouterProvider>` and `<StaticRouterProvider>` require the `router` prop, from `react-router` and `react-router/dom`. |

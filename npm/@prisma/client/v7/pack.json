@@ -31,6 +31,23 @@
     "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L175-L234",
     "https://github.com/prisma/orm/blob/97ea359250335c1a174504c9b2b7e5fe030ab937/packages/client/src/__tests__/validatePrismaClientOptions.test.ts#L270-L313"
   ],
+  "generated": [
+    {
+      "name": "PrismaClient",
+      "factory": {
+        "from": [
+          "@prisma/client/runtime/client",
+          "@prisma/client/runtime/wasm-compiler-edge"
+        ],
+        "name": "getPrismaClient"
+      },
+      "output": {
+        "document": "schema.prisma",
+        "field": "output",
+        "modules": ["client", "index"]
+      }
+    }
+  ],
   "selectors": [
     {
       "feature": "transactionInput",

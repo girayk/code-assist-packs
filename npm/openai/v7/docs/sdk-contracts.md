@@ -134,7 +134,6 @@ as best practices or documented here rather than as deterministic rules.
 | 11 | `parseAs` combined with a plain-text format update | Depends on scanning `input` for a `configuration_update` item. | https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/lib/ResponsesParser.ts#L140-L142 |
 | 12 | `models.list({ limit })` silently drops query fields | Would need an "argument 0 contains only request-option keys" rule; `allowedKeys` cannot enumerate `RequestOptions`. Deliberately not shipped even as an advisory. | https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/resources/models.ts#L17-L38 |
 | 13 | `provider` and `x509Transport` option conflicts | `provider` conflicts with six alternative options and `x509Transport` requires a companion workload identity; a single rule id can guard one field pair per check. | https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L578-L590 · https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/src/client.ts#L612-L614 |
-| 14 | A check of the parent namespace of a removed member | `if (client.beta.chat) client.beta.chat.completions.parse(...)` never runs the call, but only a check of the full member is recognized. OPENAI-012 reports the guarded call. | https://github.com/openai/openai-node/blob/a4bb9e2f1ce4f078cd607d6eacd3f525520b7a61/MIGRATION.md#L452-L476 |
 
 ### Verified contracts delivered as best practices only
 

@@ -288,5 +288,45 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "REACT-ROUTER-006",
+    "blocks": true,
+    "name": "static handler with an empty list",
+    "files": {
+      "src/server.ts": [
+        "import { createStaticHandler } from 'react-router';",
+        "export const handler = createStaticHandler([]);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-006",
+    "blocks": false,
+    "name": "static handler with a route",
+    "files": {
+      "src/server.ts": [
+        "import { createStaticHandler } from 'react-router';",
+        "export const handler = createStaticHandler([{ path: '/' }]);"
+      ]
+    }
+  },
+  {
+    "rule": "REACT-ROUTER-006",
+    "blocks": false,
+    "name": "static handler with a list that another call fills",
+    "files": {
+      "src/server.ts": [
+        "import { createStaticHandler, type RouteObject } from 'react-router';",
+        "import { addRoutes } from './routes';",
+        "const routes: RouteObject[] = [];",
+        "addRoutes(routes);",
+        "export const handler = createStaticHandler(routes);"
+      ],
+      "src/routes.ts": [
+        "import type { RouteObject } from 'react-router';",
+        "export function addRoutes(list: RouteObject[]) { list.push({ path: '/' }); }"
+      ]
+    }
   }
 ]

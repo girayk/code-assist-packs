@@ -458,5 +458,73 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": true,
+    "name": "reserved name to a socket of io.sockets",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.sockets.on(\"connection\", (socket) => {",
+        "  socket.emit(\"disconnect\");",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": false,
+    "name": "raw connection of the engine",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.engine.on(\"connection\", (socket) => {",
+        "  socket.emit(\"disconnect\");",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-002",
+    "blocks": false,
+    "name": "data that a socket receives",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.on(\"open\", (channel) => {",
+        "    channel.emit(\"disconnect\");",
+        "  });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "SOCKETIO-007",
+    "blocks": false,
+    "name": "binary method of received data",
+    "files": {
+      "src/a.ts": [
+        "import { Server } from 'socket.io';",
+        "import { createServer } from 'node:http';",
+        "export const httpServer = createServer();",
+        "export const io = new Server(httpServer);",
+        "io.on(\"connection\", (socket) => {",
+        "  socket.on(\"frame\", (frame) => {",
+        "    frame.binary(true);",
+        "  });",
+        "});"
+      ]
+    }
   }
 ]

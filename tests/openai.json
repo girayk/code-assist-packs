@@ -476,5 +476,66 @@
         "    .finalContent();"
       ]
     }
+  },
+  {
+    "rule": "OPENAI-012",
+    "blocks": true,
+    "name": "removed beta.chat namespace",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run() {",
+        "  // @ts-expect-error the namespace was removed",
+        "  return await client.beta.chat.completions.parse({ model: 'gpt-6-luna', messages: [{ role: 'user', content: 'Hello' }] });",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-012",
+    "blocks": false,
+    "name": "parse on chat.completions",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () =>",
+        "  client.chat.completions.parse({ model: 'gpt-6-luna', messages: [{ role: 'user', content: 'Hello' }] });"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-012",
+    "blocks": false,
+    "name": "another beta namespace",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export const run = () => client.beta.chatkit.threads.list();"
+      ]
+    }
+  },
+  {
+    "rule": "OPENAI-012",
+    "blocks": false,
+    "name": "checked parent namespace",
+    "files": {
+      "src/a.ts": [
+        "import OpenAI from 'openai';",
+        "const client = new OpenAI();",
+        "export async function run(body: any) {",
+        "  const beta = client.beta as any;",
+        "  if (beta.chat) return await beta.chat.completions.parse(body);",
+        "  return await client.chat.completions.parse(body);",
+        "}",
+        "export async function direct(body: any) {",
+        "  // @ts-ignore older releases have the namespace",
+        "  if (client.beta.chat) return await client.beta.chat.completions.parse(body);",
+        "  return await client.chat.completions.parse(body);",
+        "}"
+      ]
+    }
   }
 ]
