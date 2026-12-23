@@ -169,6 +169,17 @@
     }
   },
   {
+    "rule": "VITE-006",
+    "blocks": false,
+    "name": "options that are no object",
+    "files": {
+      "src/a.ts": [
+        "import { resolveEnvPrefix } from 'vite';",
+        "export const prefix = () => resolveEnvPrefix('a' as any);"
+      ]
+    }
+  },
+  {
     "rule": "VITE-002",
     "blocks": true,
     "name": "callback overrides",

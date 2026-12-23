@@ -195,7 +195,8 @@
       "argumentContract": {
         "argument": 0,
         "test": {
-          "kind": "plainObject"
+          "kind": "anyOf",
+          "tests": [{ "kind": "plainObject" }, { "kind": "array" }]
         },
         "rule": {
           "id": "TQ-ROUTER-008",

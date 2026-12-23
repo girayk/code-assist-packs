@@ -184,6 +184,17 @@
     }
   },
   {
+    "rule": "TQ-ROUTER-008",
+    "blocks": false,
+    "name": "a list as options",
+    "files": {
+      "src/a.ts": [
+        "import { redirect } from '@tanstack/react-router';",
+        "export function guard() { return redirect([] as any); }"
+      ]
+    }
+  },
+  {
     "rule": "TQ-ROUTER-010",
     "blocks": true,
     "name": "no options",

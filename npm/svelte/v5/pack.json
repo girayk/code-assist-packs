@@ -64,7 +64,7 @@
         "id": "SVELTE-004",
         "advisory": true,
         "source": "https://github.com/sveltejs/svelte/blob/9aa1a82c3c3264611b8fa366ebd593a0d113cb93/packages/svelte/src/index-client.js#L196-L233",
-        "requirement": "beforeUpdate and afterUpdate are deprecated in Svelte 5 and work only in legacy mode; in a runes-mode component they throw lifecycle_legacy_only.",
+        "requirement": "beforeUpdate and afterUpdate are deprecated in Svelte 5 and work only in legacy mode; in a runes-mode component importing them by name is the compile error runes_mode_invalid_import, and a call through a namespace import or a helper module throws lifecycle_legacy_only.",
         "fix": "Use $effect or $effect.pre for reactive side effects, or $derived for values derived from state."
       }
     },
@@ -574,7 +574,7 @@
       "appliesTo": "Legacy update hooks",
       "severity": "should",
       "when": "A component calls beforeUpdate or afterUpdate",
-      "guidance": "Both hooks are deprecated in Svelte 5 and work only in legacy-mode components: in a runes-mode component the import is a compile error, and a call through a helper module throws lifecycle_legacy_only. The replacement depends on intent: reading state before the DOM updates is $effect.pre; reacting after the DOM is updated is $effect; computing a value from state is $derived. Before reaching for untrack in $effect.pre, check whether the same logic can be a $derived. An effect runs again only for state that it reads, so read the value that should trigger it.",
+      "guidance": "Both hooks are deprecated in Svelte 5 and work only in legacy-mode components: in a runes-mode component the import by name is a compile error, and a call through a namespace import or a helper module throws lifecycle_legacy_only. The replacement depends on intent: reading state before the DOM updates is $effect.pre; reacting after the DOM is updated is $effect; computing a value from state is $derived. Before reaching for untrack in $effect.pre, check whether the same logic can be a $derived. An effect runs again only for state that it reads, so read the value that should trigger it.",
       "avoid": "beforeUpdate or afterUpdate in a component that uses runes, or an $effect that only computes a value",
       "prefer": "$effect.pre for pre-DOM work, $effect for post-DOM work, $derived for computed values",
       "checklist": [

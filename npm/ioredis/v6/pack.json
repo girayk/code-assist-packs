@@ -463,7 +463,7 @@
             "id": "IOREDIS-016",
             "advisory": true,
             "source": "https://github.com/redis/ioredis/blob/e41374b52a2c86973ec4ce1c2e81672392eb815e/lib/redis/event_handler.ts#L403-L406",
-            "requirement": "On every reconnect the handler checks typeof retryStrategy === \"function\"; a number, string or object is not callable, so the client logs \"retryStrategy is not a function\" and closes instead of reconnecting.",
+            "requirement": "On every reconnect the handler checks typeof retryStrategy === \"function\"; a number, string or object is not callable, so the client closes instead of reconnecting. It reports nothing: \"retryStrategy is not a function\" is written only with DEBUG=ioredis:*.",
             "fix": "Pass a function such as retryStrategy: (times) => Math.min(times * 50, 2000), or null to disable reconnection explicitly."
           }
         }

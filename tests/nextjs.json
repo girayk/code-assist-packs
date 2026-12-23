@@ -1062,6 +1062,46 @@
     }
   },
   {
+    "rule": "NEXT-ACTION-001",
+    "blocks": true,
+    "name": "plain function in a separate export",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "function save() {",
+        "  return 1;",
+        "}",
+        "export { save };"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-ACTION-001",
+    "blocks": false,
+    "name": "function in parentheses with a type",
+    "files": {
+      "app/page.tsx": [
+        "import { save } from './actions';",
+        "export default function Page() {",
+        "  return <form action={save as any}><button>Save</button></form>;",
+        "}"
+      ],
+      "app/actions.ts": [
+        "'use server';",
+        "type Action = (form: FormData) => void;",
+        "export const save = ((form: FormData) => {",
+        "  console.log(form.get('q'));",
+        "}) satisfies Action;"
+      ]
+    }
+  },
+  {
     "rule": "NEXT-CACHE-001",
     "blocks": true,
     "name": "sync use cache function",
@@ -1746,6 +1786,118 @@
         "export default function Page() {",
         "  useEffect(() => {}, []);",
         "  return <p>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useState in a server page",
+    "files": {
+      "app/page.tsx": [
+        "import { useState } from 'react';",
+        "export default function Page() {",
+        "  const [open] = useState(false);",
+        "  return <p>{String(open)}</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "createContext in a server layout",
+    "files": {
+      "app/layout.tsx": [
+        "import { createContext } from 'react';",
+        "export const Theme = createContext('light');",
+        "export default function Layout({ children }) {",
+        "  return <html><body>{children}</body></html>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useRouter from next/navigation in a server page",
+    "files": {
+      "app/items/page.tsx": [
+        "import { useRouter } from 'next/navigation';",
+        "export default function Page() {",
+        "  const router = useRouter();",
+        "  return <button onClick={() => router.refresh()}>Reload</button>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "useFormStatus in a helper of a server page",
+    "files": {
+      "app/page.tsx": [
+        "import { useFormStatus } from 'react-dom';",
+        "function Submit() {",
+        "  return <button disabled={useFormStatus().pending}>Send</button>;",
+        "}",
+        "export default function Page() {",
+        "  return <form><Submit /></form>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "hooks and helpers that a server page can use",
+    "files": {
+      "app/page.tsx": [
+        "import { Suspense, cache, useId, useMemo } from 'react';",
+        "import { notFound } from 'next/navigation';",
+        "const load = cache(async () => 1);",
+        "export default function Page() {",
+        "  const id = useId();",
+        "  const text = useMemo(() => id, [id]);",
+        "  if (!text) notFound();",
+        "  void load();",
+        "  return <Suspense><p>{text}</p></Suspense>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "only the type of a client export",
+    "files": {
+      "app/page.tsx": [
+        "import type { Component } from 'react';",
+        "export type Props = { of: Component };",
+        "export default function Page() {",
+        "  return <p>Home</p>;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "the hook in a client component of the page",
+    "files": {
+      "app/page.tsx": [
+        "import Counter from './counter';",
+        "export default function Page() {",
+        "  return <Counter />;",
+        "}"
+      ],
+      "app/counter.tsx": [
+        "'use client';",
+        "import { useState } from 'react';",
+        "export default function Counter() {",
+        "  const [n, set] = useState(0);",
+        "  return <button onClick={() => set(n + 1)}>{n}</button>;",
         "}"
       ]
     }

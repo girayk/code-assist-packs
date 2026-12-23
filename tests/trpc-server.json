@@ -160,6 +160,18 @@
   {
     "rule": "TRPC-008",
     "blocks": false,
+    "name": "options that are no object",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "export const t = [initTRPC.create(null as any), initTRPC.create('a' as any)];"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-008",
+    "blocks": false,
     "name": "transformer object",
     "files": {
       "src/a.ts": [
@@ -194,6 +206,18 @@
         "",
         "type Context = { userId?: string };",
         "export const t = initTRPC.context<Context>().create({ transformer: undefined });"
+      ]
+    }
+  },
+  {
+    "rule": "TRPC-009",
+    "blocks": false,
+    "name": "options that are no object after context()",
+    "files": {
+      "src/a.ts": [
+        "import { initTRPC } from '@trpc/server';",
+        "",
+        "export const t = initTRPC.context<object>().create(7 as any);"
       ]
     }
   },

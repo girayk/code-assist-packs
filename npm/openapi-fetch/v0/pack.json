@@ -229,7 +229,7 @@
             "id": "OPENAPI-FETCH-009",
             "advisory": true,
             "source": "https://github.com/openapi-ts/openapi-typescript/blob/5709d33a5977c4908b9e331f01cd0f9e181b1c37/packages/openapi-fetch/src/index.js#L314-L324",
-            "requirement": "client.use() requires a middleware object with at least one of onRequest, onResponse or onError; anything else makes use() throw (Middleware must be an object with one of onRequest(), onResponse() or onError()).",
+            "requirement": "client.use() requires a middleware object with at least one of onRequest, onResponse or onError; any other value that is not falsy makes use() throw (Middleware must be an object with one of onRequest(), onResponse() or onError()).",
             "fix": "Register an object with a handler: api.use({ onRequest({ request }) { return request; } })."
           }
         }
