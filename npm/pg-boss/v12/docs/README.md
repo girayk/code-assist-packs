@@ -29,7 +29,7 @@ was verified against that checkout. The v12 API surface the rules rely on (`crea
 
 ## What this pack verifies
 
-The pack carries 7 selectors and 8 rule IDs — 6 blocking (`PGBOSS-001` … `PGBOSS-005`, `PGBOSS-007`) and 2
+The pack carries 8 selectors and 9 rule IDs — 7 blocking (`PGBOSS-001` … `PGBOSS-005`, `PGBOSS-007`, `PGBOSS-009`) and 2
 advisory (`PGBOSS-006`, `PGBOSS-008`):
 
 | Rule | Layer | Status | What it catches | Source |
@@ -42,6 +42,7 @@ advisory (`PGBOSS-006`, `PGBOSS-008`):
 | `PGBOSS-006` | `manifest` `engines.node` | advisory, manifest | declared Node.js range with no overlap with `>=22.12.0` | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/package.json#L1-L13 |
 | `PGBOSS-007` | `boss.send(name, payload)` argument 1 | blocking | a function literal as the payload → `send() cannot accept a function as the payload. Did you intend to use work()?` | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L149-L157 |
 | `PGBOSS-008` | `boss.send(name, data, options)` argument 2 | advisory (new) | a provably non-object third argument → `options should be an object` | https://github.com/timgit/pg-boss/blob/4e8931d6a43221e22f6436853fbd048dd66723a4/src/attorney.ts#L171-L179 |
+| `PGBOSS-009` | `new X()` of the default import | blocking | `import PgBoss from 'pg-boss'`: the package has only the named export | https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L73-L101 |
 
 `PGBOSS-001` … `PGBOSS-006` (5 selectors plus the manifest declaration) are preserved byte-identically
 from the baseline pack; `PGBOSS-007` and `PGBOSS-008` are appended as new selectors after them.

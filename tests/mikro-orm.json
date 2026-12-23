@@ -292,5 +292,75 @@
         "export async function add() { await em.persist(em.create(Book, { title: 'a', notes: 'b' })).flush(); }"
       ]
     }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { Entity, PrimaryKey, Property } from '@mikro-orm/core';",
+        "@Entity({ tableName: 'notes' })",
+        "export class Note { @PrimaryKey() id!: number; @Property({ type: 'text' }) text!: string; }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import * as orm from '@mikro-orm/core';",
+        "@orm.Entity()",
+        "export class Note {}"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { Entity } from '@mikro-orm/postgresql';",
+        "@Entity()",
+        "export class Note {}"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { Transactional } from '@mikro-orm/core';",
+        "export class Notes { @Transactional() async save() {} }"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { Entity, PrimaryKey } from '@mikro-orm/decorators/legacy';",
+        "import { MikroORM } from '@mikro-orm/core';",
+        "@Entity()",
+        "export class Note { @PrimaryKey() id!: number; }",
+        "export const orm = MikroORM;"
+      ]
+    }
+  },
+  {
+    "rule": "MIKRO-016",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { Entity } from './entity';",
+        "@Entity()",
+        "export class Note {}"
+      ],
+      "src/entity.ts": [
+        "export const Entity = () => () => {};"
+      ]
+    }
   }
 ]

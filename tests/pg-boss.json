@@ -157,5 +157,58 @@
         "export async function fill() { await boss.insert('mail', [...rows, { data: {} }]); await boss.insert('mail', rows.map((r) => r)); }"
       ]
     }
+  },
+  {
+    "rule": "PGBOSS-009",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import PgBoss from 'pg-boss';",
+        "export const boss = new PgBoss('postgres://localhost/app');"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-009",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import Boss from 'pg-boss';",
+        "export class Queue { private readonly boss = new Boss({ connectionString: process.env.DATABASE_URL }); }"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-009",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { PgBoss } from 'pg-boss';",
+        "export const boss = new PgBoss('postgres://localhost/app');"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-009",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import PgBoss from './boss';",
+        "export const boss = new PgBoss();"
+      ],
+      "src/boss.ts": [
+        "export default class Boss {}"
+      ]
+    }
+  },
+  {
+    "rule": "PGBOSS-009",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import type PgBoss from 'pg-boss';",
+        "export let boss: PgBoss | undefined;"
+      ]
+    }
   }
 ]

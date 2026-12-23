@@ -1264,7 +1264,10 @@
         "z.string",
         "string",
         "default.string",
-        "z.ZodString"
+        "z.ZodString",
+        "z.coerce.string",
+        "coerce.string",
+        "default.coerce.string"
       ],
       "members": [
         "ip",
@@ -1275,7 +1278,33 @@
         "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/schemas.ts#L497-L506",
         "requirement": "Zod 4 dropped the combined string format methods ip() and cidr(); use ipv4()/ipv6() and cidrv4()/cidrv6() instead.",
         "fix": "Call .ipv4()/.ipv6()/.cidrv4()/.cidrv6() on the string schema, or the top-level z.ipv4()/z.ipv6()/z.cidrv4()/z.cidrv6() factories, and combine them with z.union() when both families are acceptable."
-      }
+      },
+      "fluent": [
+        "min",
+        "max",
+        "length",
+        "nonempty",
+        "regex",
+        "includes",
+        "startsWith",
+        "endsWith",
+        "lowercase",
+        "uppercase",
+        "trim",
+        "normalize",
+        "toLowerCase",
+        "toUpperCase",
+        "slugify",
+        "describe",
+        "meta",
+        "refine",
+        "superRefine",
+        "check",
+        "overwrite",
+        "brand",
+        "register",
+        "clone"
+      ]
     },
     {
       "feature": "removedErrorParams",
@@ -1347,6 +1376,81 @@
         "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/docs/content/v4/changelog.mdx#L461-L467",
         "requirement": "Zod 4 removed the .nonstrict() and .deepPartial() object methods: nonstrict() was a deprecated alias for strip(), deepPartial() moved to the top-level z.deepPartial().",
         "fix": "Use z.object(A.shape) to convert a strict object to a stripping one, and z.deepPartial(A) for a deep-partial copy."
+      },
+      "fluent": [
+        "strict",
+        "loose",
+        "passthrough",
+        "strip",
+        "catchall",
+        "safeExtend",
+        "extend",
+        "required",
+        "refine",
+        "superRefine",
+        "check",
+        "overwrite",
+        "describe",
+        "meta",
+        "brand",
+        "register",
+        "clone"
+      ]
+    },
+    {
+      "feature": "refinedObjectSelection",
+      "kind": "instance",
+      "from": [
+        "zod",
+        "zod/v4"
+      ],
+      "names": [
+        "z.object",
+        "object",
+        "default.object",
+        "z.strictObject",
+        "strictObject",
+        "default.strictObject",
+        "z.looseObject",
+        "looseObject",
+        "default.looseObject"
+      ],
+      "members": [
+        "pick",
+        "omit",
+        "partial",
+        "exactPartial",
+        "merge"
+      ],
+      "fluent": [
+        "strict",
+        "loose",
+        "passthrough",
+        "strip",
+        "catchall",
+        "safeExtend",
+        "extend",
+        "required",
+        "refine",
+        "superRefine",
+        "check",
+        "overwrite",
+        "describe",
+        "meta",
+        "brand",
+        "register",
+        "clone"
+      ],
+      "fluentIncludes": [
+        "refine",
+        "superRefine"
+      ],
+      "prohibit": {
+        "id": "ZOD-058",
+        "source": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/core/util.ts#L754-L761",
+        "test": "https://github.com/colinhacks/zod/blob/b500a2ee95134f81d74da7911d7378dd2853d042/packages/zod/src/v4/classic/tests/pickomit.test.ts#L182-L195",
+        "requirement": "pick(), omit(), partial(), exactPartial() and merge() throw on an object schema that has a refinement.",
+        "fix": "Keep the plain object schema in its own constant, call pick(), omit() or partial() on it, and add the refinement to the result."
       }
     }
   ],

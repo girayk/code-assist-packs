@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, and `zod` one that knows `fluentIncludes`.
 
 ### Changed: no longer blocking
 
@@ -117,6 +117,9 @@ These rules now only warn, because the code still runs with the pinned release.
 - `pg` and `sequelize` describe their raw SQL calls for the policy `rawSql`. `typeorm` covers the entity manager, repositories, query runners and `sql` templates, `mysql2` the created pools and connections, `@prisma/client` transactions, `Prisma.raw` and `Prisma.sql`, and `@mikro-orm/postgresql` the entity manager of `transactional()`. The names were checked in the pinned packages.
 - More verified releases: `@aws-sdk/client-s3` 3.1189.0 and `@nestjs/testing` 12.6.3. `MIKRO-012` to `MIKRO-015` are verified for `@mikro-orm/core` 7.2.13. On `@nestjs/core` 12.6.3, `NEST-CTRL-003` and `NEST-MW-001` no longer report anything, because that release starts with these values.
 - `tests/`: failing and working code for the blocking rules of the audited packs, including every rule that starts to block in this release. The engine runs them with `npm run test:catalog`.
+- `zod`: `ZOD-058` blocks `pick()`, `omit()`, `partial()`, `exactPartial()` and `merge()` on an object schema with a refinement. It needs an engine that knows `fluentIncludes`.
+- `@mikro-orm/core`: `MIKRO-016` blocks decorators imported from the core or a driver package. MikroORM 7 has them only in `@mikro-orm/decorators`.
+- `pg-boss`: `PGBOSS-009` blocks `new` on the default import, which the package does not have.
 - `pg`: `PG-020` to `PG-022` block calls on a client or pool that was already ended. `PG-023` warns about a second `release()`.
 - `bullmq`: `BULLMQ-016` and `BULLMQ-017` check the pairs of failure flags that `BULLMQ-006` no longer covers alone.
 - `@reduxjs/toolkit`: `RTK-016` warns about an API without `baseQuery`, which `RTK-013` no longer covers. It works when every endpoint has a `queryFn`.
@@ -132,6 +135,7 @@ These rules now only warn, because the code still runs with the pinned release.
 - `PINO-004` to `PINO-006` also find the named import `import { pino } from "pino"`.
 - `MIKRO-012` and `MIKRO-013` also follow `em.fork()` and the driver packages.
 - `MIKRO-012` to `MIKRO-015` also check an `EntityManager` that NestJS injects into a constructor. `NEST-REFLECTOR-001`, `NEST-REFLECTOR-002` and the `instance` rules of the other packs check injected objects too, such as `NEST-JWT-001`, `NEST-JWT-004`, `NEST-HEALTH-002` and `NEST-HEALTH-003`. `@nestjs/core` declares this once.
+- `ZOD-055` and `ZOD-057` also follow a chain such as `z.string().trim().ip()`, and `ZOD-055` follows `z.coerce.string()`.
 - `ZOD-043` to `ZOD-048` and `ZOD-051` to `ZOD-054` also follow `import { z } from "zod"` and the default import.
 - `NEST-CONFIG-002`, `NEST-CONFIG-004`, `NEST-CONFIG-005`, `NEST-JWT-002`, `NEST-JWT-003`, `NEST-JWT-005`, `NEST-MONGOOSE-001`, `NEST-MONGOOSE-003`, `NEST-MONGOOSE-004`, `NEST-PASSPORT-002`, `NEST-QUEUE-005`, `NEST-QUEUE-006` and `NEST-TYPEORM-005` also check the call inside `@Module({ imports })`.
 - `NEST-QUEUE-006`, `NEST-MONGOOSE-004`, `NEST-CONFIG-005`, `NEST-GQL-005` and `NEST-GQL-006` no longer report values that still run.

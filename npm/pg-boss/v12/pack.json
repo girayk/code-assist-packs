@@ -14,6 +14,18 @@
   ],
   "selectors": [
     {
+      "feature": "removedDefaultExport",
+      "kind": "new",
+      "from": "pg-boss",
+      "names": ["default"],
+      "prohibit": {
+        "id": "PGBOSS-009",
+        "source": "https://github.com/timgit/pg-boss/blob/1867b043fde7cf79c5cadd24a955e3478a391b89/src/index.ts#L73-L101",
+        "requirement": "pg-boss 12 has no default export. The import fails, or the imported value is not a constructor.",
+        "fix": "Use the named export: import { PgBoss } from 'pg-boss'."
+      }
+    },
+    {
       "feature": "constructorOptions",
       "kind": "new",
       "from": "pg-boss",

@@ -918,5 +918,207 @@
         "export const P = User.deepPartial();"
       ]
     }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = (z.string().trim() as any).ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.string().trim().min(2).ip({ message: 'no' });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.object({ list: z.array(z.string().trim().cidr()) });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const text = z.string().max(40);",
+        "export const S = text.toLowerCase().ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.coerce.string().ip();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.string().trim().ipv4();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-055",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.string().trim().pipe(other()).ip();",
+        "declare function other(): any;"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "const Range = Base.refine((x) => x.to > x.from, 'wrong order');",
+        "export const Start = Range.pick({ from: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.strict().superRefine(() => {}).describe('range').omit({ to: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.strictObject({ a: z.string() }).refine(() => true).partial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import * as z from 'zod';",
+        "export const S = z.object({ a: z.string() }).refine(() => true).safeExtend({ b: z.string() }).pick({ b: true });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.refine(() => true).merge(z.object({ c: z.string() }));"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": true,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod/v4';",
+        "export const S = z.object({ a: z.string() }).refine(() => true).exactPartial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.pick({ from: true }).refine(() => true);"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.refine(() => true).required();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.refine(() => true).extend({ c: z.string() });"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "export const S = z.object({ a: z.string().refine(() => true) }).partial();"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "const Range = Base.refine(() => true);",
+        "export const S = [Range, Base.partial()];"
+      ]
+    }
+  },
+  {
+    "rule": "ZOD-058",
+    "blocks": false,
+    "files": {
+      "src/a.ts": [
+        "import { z } from 'zod';",
+        "const Base = z.object({ from: z.string(), to: z.string() });",
+        "export const S = Base.describe('x').meta({}).omit({ to: true });"
+      ]
+    }
   }
 ]

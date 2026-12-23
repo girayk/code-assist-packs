@@ -28,6 +28,7 @@ New deterministic rules (identical across both the `zod` and `zod/v4` entry poin
 | ZOD-055 | `z.string()` has no `ip()` or `cidr()` method in Zod 4; use `ipv4()`/`ipv6()` and `cidrv4()`/`cidrv6()` (or the top-level factories). |
 | ZOD-056 | Schema factories must not be given the dropped Zod 3 params `errorMap`, `invalid_type_error` or `required_error`; use `error`. |
 | ZOD-057 | Object schemas have no `.nonstrict()` or `.deepPartial()` method in Zod 4; use `z.object(A.shape)` and `z.deepPartial(A)`. |
+| ZOD-058 | `pick()`, `omit()`, `partial()`, `exactPartial()` and `merge()` throw on an object schema with `refine()` or `superRefine()`. Select from the plain object and refine the result. |
 
 See the [SDK and API contract inventory](sdk-contracts.md) for the full list of v4 contracts, option
 conflicts, removed APIs and the contracts deferred because of current engine gaps.
