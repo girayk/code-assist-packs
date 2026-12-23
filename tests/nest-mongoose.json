@@ -353,5 +353,123 @@
         "export const s = (DefinitionsFactory as any).createForClass(class {} as any);"
       ]
     }
+  },
+  {
+    "rule": "NEST-MONGOOSE-002",
+    "warns": true,
+    "name": "registered in another module that does not export it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/mongoose';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel('Mail') private readonly source: any) {}",
+        "}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "",
+        "@Module({ imports: [MongooseModule.forFeature([{ name: 'Mail', schema: {} as any }])] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-002",
+    "warns": false,
+    "name": "registered in another module that exports it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/mongoose';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel('Mail') private readonly source: any) {}",
+        "}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "",
+        "@Module({ imports: [MongooseModule.forFeature([{ name: 'Mail', schema: {} as any }])], exports: [MongooseModule] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MONGOOSE-002",
+    "warns": false,
+    "name": "registered in the same module",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { MongooseModule } from '@nestjs/mongoose';",
+        "import { MailService } from './mail.service';",
+        "",
+        "@Module({ imports: [MongooseModule.forFeature([{ name: 'Mail', schema: {} as any }])], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectModel } from '@nestjs/mongoose';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectModel('Mail') private readonly source: any) {}",
+        "}"
+      ]
+    }
   }
 ]

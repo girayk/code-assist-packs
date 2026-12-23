@@ -113,5 +113,172 @@
         "export const d = getGrpcPackageDefinition({ package: 'p', packageDefinition: null, protoPath: 'a.proto' } as any, loader);"
       ]
     }
+  },
+  {
+    "rule": "NEST-MS-001",
+    "warns": true,
+    "name": "handler in providers",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { Transport } from '@nestjs/microservices';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createMicroservice(AppModule, { transport: Transport.TCP });",
+        "  await app.listen();",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SumHandler } from './sum';",
+        "",
+        "@Module({ imports: [], providers: [SumHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/sum.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { MessagePattern } from '@nestjs/microservices';",
+        "",
+        "@Injectable()",
+        "export class SumHandler {",
+        "  @MessagePattern('sum')",
+        "  sum(data: number[]) {",
+        "    return data.length;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MS-001",
+    "warns": false,
+    "name": "handler in controllers",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { Transport } from '@nestjs/microservices';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createMicroservice(AppModule, { transport: Transport.TCP });",
+        "  await app.listen();",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SumHandler } from './sum';",
+        "",
+        "@Module({ imports: [], controllers: [SumHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/sum.ts": [
+        "import { Controller } from '@nestjs/common';",
+        "import { MessagePattern } from '@nestjs/microservices';",
+        "",
+        "@Controller()",
+        "export class SumHandler {",
+        "  @MessagePattern('sum')",
+        "  sum(data: number[]) {",
+        "    return data.length;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MS-002",
+    "warns": true,
+    "name": "filter returns a plain value",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { Transport } from '@nestjs/microservices';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createMicroservice(AppModule, { transport: Transport.TCP });",
+        "  await app.listen();",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SumHandler } from './sum';",
+        "",
+        "@Module({ imports: [], controllers: [SumHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/sum.ts": [
+        "import { Catch, Controller, UseFilters } from '@nestjs/common';",
+        "import type { RpcExceptionFilter } from '@nestjs/common';",
+        "import { MessagePattern } from '@nestjs/microservices';",
+        "",
+        "@Catch()",
+        "export class AllFilter implements RpcExceptionFilter {",
+        "  catch(exception: any): any {",
+        "    return { message: 'failed' };",
+        "  }",
+        "}",
+        "",
+        "@Controller()",
+        "export class SumHandler {",
+        "  @UseFilters(AllFilter)",
+        "  @MessagePattern('sum')",
+        "  sum(data: number[]) {",
+        "    return data.length;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-MS-002",
+    "warns": false,
+    "name": "filter returns throwError()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { Transport } from '@nestjs/microservices';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.createMicroservice(AppModule, { transport: Transport.TCP });",
+        "  await app.listen();",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { SumHandler } from './sum';",
+        "",
+        "@Module({ imports: [], controllers: [SumHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/sum.ts": [
+        "import { Catch, Controller, UseFilters } from '@nestjs/common';",
+        "import type { RpcExceptionFilter } from '@nestjs/common';",
+        "import { MessagePattern } from '@nestjs/microservices';",
+        "import { throwError } from 'rxjs';",
+        "",
+        "@Catch()",
+        "export class AllFilter implements RpcExceptionFilter {",
+        "  catch(exception: any): any {",
+        "    return throwError(() => exception);",
+        "  }",
+        "}",
+        "",
+        "@Controller()",
+        "export class SumHandler {",
+        "  @UseFilters(AllFilter)",
+        "  @MessagePattern('sum')",
+        "  sum(data: number[]) {",
+        "    return data.length;",
+        "  }",
+        "}"
+      ]
+    }
   }
 ]

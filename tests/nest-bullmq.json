@@ -69,5 +69,259 @@
         "await bootstrap();"
       ]
     }
+  },
+  {
+    "rule": "NEST-QUEUE-001",
+    "warns": true,
+    "name": "class without WorkerHost",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailWorker } from './mail.worker';",
+        "",
+        "@Module({ imports: [BullModule.forRoot({ connection: { host: 'localhost' } }), BullModule.registerQueue({ name: 'mail' })], providers: [MailWorker] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.worker.ts": [
+        "import { Processor } from '@nestjs/bullmq';",
+        "",
+        "@Processor('mail')",
+        "export class MailWorker {",
+        "  async process() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-001",
+    "warns": false,
+    "name": "class extends WorkerHost",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailWorker } from './mail.worker';",
+        "",
+        "@Module({ imports: [BullModule.forRoot({ connection: { host: 'localhost' } }), BullModule.registerQueue({ name: 'mail' })], providers: [MailWorker] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.worker.ts": [
+        "import { Processor, WorkerHost } from '@nestjs/bullmq';",
+        "",
+        "@Processor('mail')",
+        "export class MailWorker extends WorkerHost {",
+        "  async process() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-002",
+    "warns": true,
+    "name": "class without QueueEventsHost",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailWorker } from './mail.worker';",
+        "",
+        "@Module({ imports: [BullModule.forRoot({ connection: { host: 'localhost' } }), BullModule.registerQueue({ name: 'mail' })], providers: [MailWorker] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.worker.ts": [
+        "import { QueueEventsListener } from '@nestjs/bullmq';",
+        "",
+        "@QueueEventsListener('mail')",
+        "export class MailWorker {",
+        "  onCompleted() {}",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-002",
+    "warns": false,
+    "name": "class extends QueueEventsHost",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailWorker } from './mail.worker';",
+        "",
+        "@Module({ imports: [BullModule.forRoot({ connection: { host: 'localhost' } }), BullModule.registerQueue({ name: 'mail' })], providers: [MailWorker] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.worker.ts": [
+        "import { QueueEventsListener, QueueEventsHost } from '@nestjs/bullmq';",
+        "",
+        "@QueueEventsListener('mail')",
+        "export class MailWorker extends QueueEventsHost {",
+        "  onCompleted() {}",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-004",
+    "warns": true,
+    "name": "registered in another module that does not export it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectQueue } from '@nestjs/bullmq';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectQueue('mail') private readonly source: any) {}",
+        "}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "",
+        "@Module({ imports: [BullModule.registerQueue({ name: 'mail' })] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-004",
+    "warns": false,
+    "name": "registered in another module that exports it",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailService } from './mail.service';",
+        "import { DataModule } from './data.module';",
+        "",
+        "@Module({ imports: [DataModule], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectQueue } from '@nestjs/bullmq';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectQueue('mail') private readonly source: any) {}",
+        "}"
+      ],
+      "src/data.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "",
+        "@Module({ imports: [BullModule.registerQueue({ name: 'mail' })], exports: [BullModule] })",
+        "export class DataModule {}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-QUEUE-004",
+    "warns": false,
+    "name": "registered in the same module",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule } from '@nestjs/bullmq';",
+        "import { MailService } from './mail.service';",
+        "",
+        "@Module({ imports: [BullModule.registerQueue({ name: 'mail' })], providers: [MailService] })",
+        "export class AppModule {}"
+      ],
+      "src/mail.service.ts": [
+        "import { Injectable } from '@nestjs/common';",
+        "import { InjectQueue } from '@nestjs/bullmq';",
+        "",
+        "@Injectable()",
+        "export class MailService {",
+        "  constructor(@InjectQueue('mail') private readonly source: any) {}",
+        "}"
+      ]
+    }
   }
 ]

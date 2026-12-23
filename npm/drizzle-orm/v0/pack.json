@@ -511,6 +511,7 @@
         "onConflictDoUpdate",
         "onDuplicateKeyUpdate"
       ],
+      "mutable": true,
       "requireAwait": {
         "id": "DRIZZLE-012",
         "advisory": true,
@@ -1042,6 +1043,15 @@
         "requirement": "Relational query builders (db.query.<table>.findMany()/findFirst()) return a QueryPromise that only executes when awaited, returned or consumed; a bare statement never reaches the database.",
         "fix": "Await the relational query, for example await db.query.users.findMany({ with: { posts: true } })."
       }
+    }
+  ],
+  "entityTypes": [
+    {
+      "from": "drizzle-orm",
+      "names": [
+        "InferSelectModel",
+        "InferInsertModel"
+      ]
     }
   ],
   "rawSql": [

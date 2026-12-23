@@ -160,5 +160,153 @@
         "export const r = bus.execute();"
       ]
     }
+  },
+  {
+    "rule": "NEST-CQRS-001",
+    "warns": true,
+    "name": "handler with run()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CqrsModule } from '@nestjs/cqrs';",
+        "import { FindHandler } from './find.handler';",
+        "",
+        "@Module({ imports: [CqrsModule.forRoot()], providers: [FindHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/find.handler.ts": [
+        "import { CommandHandler } from '@nestjs/cqrs';",
+        "",
+        "export class Find {}",
+        "",
+        "@CommandHandler(Find)",
+        "export class FindHandler {",
+        "  async run() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-001",
+    "warns": false,
+    "name": "handler with execute()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CqrsModule } from '@nestjs/cqrs';",
+        "import { FindHandler } from './find.handler';",
+        "",
+        "@Module({ imports: [CqrsModule.forRoot()], providers: [FindHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/find.handler.ts": [
+        "import { CommandHandler } from '@nestjs/cqrs';",
+        "",
+        "export class Find {}",
+        "",
+        "@CommandHandler(Find)",
+        "export class FindHandler {",
+        "  async execute() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-002",
+    "warns": true,
+    "name": "handler with run()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CqrsModule } from '@nestjs/cqrs';",
+        "import { FindHandler } from './find.handler';",
+        "",
+        "@Module({ imports: [CqrsModule.forRoot()], providers: [FindHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/find.handler.ts": [
+        "import { QueryHandler } from '@nestjs/cqrs';",
+        "",
+        "export class Find {}",
+        "",
+        "@QueryHandler(Find)",
+        "export class FindHandler {",
+        "  async run() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "NEST-CQRS-002",
+    "warns": false,
+    "name": "handler with execute()",
+    "files": {
+      "src/main.ts": [
+        "import { NestFactory } from '@nestjs/core';",
+        "import { AppModule } from './app.module';",
+        "",
+        "async function bootstrap() {",
+        "  const app = await NestFactory.create(AppModule);",
+        "  await app.listen(3000);",
+        "}",
+        "void bootstrap();"
+      ],
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { CqrsModule } from '@nestjs/cqrs';",
+        "import { FindHandler } from './find.handler';",
+        "",
+        "@Module({ imports: [CqrsModule.forRoot()], providers: [FindHandler] })",
+        "export class AppModule {}"
+      ],
+      "src/find.handler.ts": [
+        "import { QueryHandler } from '@nestjs/cqrs';",
+        "",
+        "export class Find {}",
+        "",
+        "@QueryHandler(Find)",
+        "export class FindHandler {",
+        "  async execute() {",
+        "    return 1;",
+        "  }",
+        "}"
+      ]
+    }
   }
 ]

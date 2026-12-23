@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, `zod` one that knows `fluentIncludes`, `playwright` one that knows `fixtures`, and `@clerk/nextjs` one that knows `plainPromise`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, `zod` one that knows `fluentIncludes`, `playwright` one that knows `fixtures`, and `@clerk/nextjs` one that knows `plainPromise`. `@mikro-orm/core`, `@mikro-orm/postgresql`, `drizzle-orm` and `typeorm` need an engine that knows `entityTypes`, and `drizzle-orm` and `supertest` one that knows `mutable`.
 
 ### Changed: no longer blocking
 
@@ -130,6 +130,13 @@ These rules now only warn, because the code still runs with the pinned release.
 
 ### Fixed
 
+- `AWS-S3-006`: `client.send(command, callback)` is the callback form and gives no warning.
+- `TQ-ROUTER-019`: `unsafeRelative` is an option of a route mask.
+- `SUPERTEST-004`, `DRIZZLE-012`: a step on a stored request or query changes it, so `const req = request(app).post("/"); req.attach(…); await req` gives no warning.
+- `NEXT-GROUP-001`: a page beside a page in a route group of the same folder builds and is not reported, for example `app/page.tsx` with `app/(group)/page.tsx`. Needs the new engine.
+- The entity types of `@mikro-orm/core`, `@mikro-orm/postgresql`, `drizzle-orm` and `typeorm` are described in the packs (`entityTypes`) and no longer in the engine.
+- The evidence of `@nestjs/axios`, `@nestjs/core`, `@nestjs/cqrs`, `@nestjs/passport`, `@nestjs/platform-fastify`, `@nestjs/serve-static`, `@nestjs/terminus`, `@nestjs/testing` and `next` states for every rule whether it blocks or warns.
+- Cases for advisory rules (`warns` in `tests/`): `AWS-S3-006`, `NEST-CACHE-001`, `NEST-CQRS-001`, `NEST-CQRS-002`, `NEST-MONGOOSE-002`, `NEST-MS-001`, `NEST-MS-002`, `NEST-QUEUE-001`, `NEST-QUEUE-002`, `NEST-QUEUE-004`, `NEST-SEQUELIZE-003`, `NEST-TYPEORM-003`, `NEXT-EXPORT-API`, `NEXT-FETCH-001`, `NEXT-FILE-002`, `NEXT-LAYOUT-001`, `NEXT-LOADING-001`, `NEXT-MIG-001`, `NEXT-SCRIPT-001`, `PG-023`, `TQ-ROUTER-019`.
 - These blocking rules did not fire on the form that applications write. With the new engine they do: `BETTER-AUTH-007`, `ELYSIA-005`, `HONO-016`, `I18NEXT-003`, `I18NEXT-004`, `MIKRO-014`, `MIKRO-015`, `NEST-DI-002`, `NEST-DI-003`, `NEST-FILTER-001`, `NEST-GLOBAL-001`, `NEST-GUARD-002`, `NEST-INT-002`, `NEST-OAS-002`, `NEST-PIPE-001`, `NEST-PIPE-002`, `NEST-TEST-001`, `TRPC-002`, `TRPC-003`. `VITE-006` now covers a list with an empty item in `resolveEnvPrefix`, but still does not read `vite.config.ts`.
 - `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` name the files that the engine does not read, so that a clean result says it.
 - `index.json` is no longer in the repository. The release has the signed one.

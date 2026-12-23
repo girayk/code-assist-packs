@@ -30,6 +30,26 @@
       }
     }
   ],
+  "entityTypes": [
+    {
+      "from": "@mikro-orm/postgresql",
+      "names": [
+        "Loaded",
+        "Ref",
+        "Reference",
+        "Rel",
+        "Opt",
+        "InferEntity"
+      ]
+    },
+    {
+      "from": "@mikro-orm/postgresql",
+      "names": [
+        "Collection"
+      ],
+      "list": true
+    }
+  ],
   "rawSql": [
     {
       "from": "@mikro-orm/postgresql",

@@ -110,5 +110,58 @@
         "export const command = () => new GetObjectCommand({ Bucket, Key: \"a\" });"
       ]
     }
+  },
+  {
+    "rule": "AWS-S3-006",
+    "warns": true,
+    "name": "result ignored",
+    "files": {
+      "src/s3.ts": [
+        "import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';",
+        "",
+        "const client = new S3Client({});",
+        "const command = new GetObjectCommand({ Bucket: 'files', Key: 'a.txt' });",
+        "",
+        "export function load() {",
+        "  client.send(command);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-006",
+    "warns": false,
+    "name": "awaited",
+    "files": {
+      "src/s3.ts": [
+        "import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';",
+        "",
+        "const client = new S3Client({});",
+        "const command = new GetObjectCommand({ Bucket: 'files', Key: 'a.txt' });",
+        "",
+        "export async function load() {",
+        "  return await client.send(command);",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "AWS-S3-006",
+    "warns": false,
+    "name": "callback form",
+    "files": {
+      "src/s3.ts": [
+        "import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';",
+        "",
+        "const client = new S3Client({});",
+        "const command = new GetObjectCommand({ Bucket: 'files', Key: 'a.txt' });",
+        "",
+        "export function load() {",
+        "  client.send(command, (error: unknown, output: unknown) => {",
+        "    console.log(error ?? output);",
+        "  });",
+        "}"
+      ]
+    }
   }
 ]

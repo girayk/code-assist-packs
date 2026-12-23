@@ -244,5 +244,37 @@
         "export function guard() { throw redirect(); }"
       ]
     }
+  },
+  {
+    "rule": "TQ-ROUTER-019",
+    "warns": true,
+    "name": "navigation option in the mask",
+    "files": {
+      "src/mask.ts": [
+        "import { createRouteMask } from '@tanstack/react-router';",
+        "import { routeTree } from './routeTree';",
+        "",
+        "export const mask = createRouteMask({ routeTree, from: '/photos/$id/modal', to: '/photos/$id', params: true, replace: true });"
+      ],
+      "src/routeTree.ts": [
+        "export const routeTree: any = {};"
+      ]
+    }
+  },
+  {
+    "rule": "TQ-ROUTER-019",
+    "warns": false,
+    "name": "unsafeRelative",
+    "files": {
+      "src/mask.ts": [
+        "import { createRouteMask } from '@tanstack/react-router';",
+        "import { routeTree } from './routeTree';",
+        "",
+        "export const mask = createRouteMask({ routeTree, from: '/photos/$id/modal', to: '/photos/$id', params: true, unsafeRelative: 'path' });"
+      ],
+      "src/routeTree.ts": [
+        "export const routeTree: any = {};"
+      ]
+    }
   }
 ]

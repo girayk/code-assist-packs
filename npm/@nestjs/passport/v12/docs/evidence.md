@@ -4,10 +4,10 @@ Pinned release: `@nestjs/passport` `12.0.2` (commit `4740e76`).
 
 ## Rules
 
-| Rule | Upstream source | Counterexample |
-| --- | --- | --- |
-| `NEST-PASSPORT-001` | [passport.strategy.ts](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport/passport.strategy.ts#L64-L80) | `PassportStrategy()` has no strategy to extend. |
-| `NEST-PASSPORT-002` | [passport.module.ts](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport.module.ts#L22-L29) | `PassportModule.registerAsync()` reads `options.imports` of `undefined`. |
+| Rule | Decision | Upstream source | Counterexample |
+| --- | --- | --- | --- |
+| `NEST-PASSPORT-001` | Reproduced (blocking) | [passport.strategy.ts](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport/passport.strategy.ts#L64-L80) | `PassportStrategy()` has no strategy to extend. |
+| `NEST-PASSPORT-002` | Reproduced (blocking) | [passport.module.ts](https://github.com/nestjs/passport/blob/6f1682366e3a1bf10016ebd2f15a8e512138bed3/lib/passport.module.ts#L22-L29) | `PassportModule.registerAsync()` reads `options.imports` of `undefined`. |
 
 Both rules block: the call throws a `TypeError`, reproduced with the pinned release.
 

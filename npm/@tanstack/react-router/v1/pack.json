@@ -492,6 +492,7 @@
             "search",
             "hash",
             "state",
+            "unsafeRelative",
             "unmaskOnReload"
           ],
           "expect": "allowedKeys",
@@ -500,7 +501,7 @@
             "advisory": true,
             "source": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/router-core/src/route.ts#L1589-L1598",
             "test": "https://github.com/TanStack/router/blob/b8fbe03407df72f2c951a40b66255a47ff70635a/packages/react-router/tests/link.test.tsx#L4087-L4091",
-            "requirement": "A route mask may only use routeTree, from, to, params, search, hash, state and unmaskOnReload.",
+            "requirement": "A route mask may only use routeTree, from, to, params, search, hash, state, unsafeRelative and unmaskOnReload.",
             "fix": "Move navigation-only options such as preload or replace out of the mask and onto the Link or navigate call."
           }
         }
