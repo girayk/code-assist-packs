@@ -115,6 +115,7 @@ These rules now only warn, because the code still runs with the pinned release.
 ### Added
 
 - `pg` and `sequelize` describe their raw SQL calls for the policy `rawSql`. `typeorm` covers the entity manager, repositories, query runners and `sql` templates, `mysql2` the created pools and connections, `@prisma/client` transactions, `Prisma.raw` and `Prisma.sql`, and `@mikro-orm/postgresql` the entity manager of `transactional()`. The names were checked in the pinned packages.
+- The raw SQL calls of MikroORM also include the entity manager of a `MikroORM` instance (`orm.em.execute()`), the driver and `repository.getEntityManager()`. `drizzle-orm` adds `sql.raw()` and text for the database itself, such as `db.execute("…")` and `db.run("…")`.
 - More verified releases: `@aws-sdk/client-s3` 3.1189.0 and `@nestjs/testing` 12.6.3. `MIKRO-012` to `MIKRO-015` are verified for `@mikro-orm/core` 7.2.13. On `@nestjs/core` 12.6.3, `NEST-CTRL-003` and `NEST-MW-001` no longer report anything, because that release starts with these values.
 - `tests/`: failing and working code for the blocking rules of the audited packs, including every rule that starts to block in this release. The engine runs them with `npm run test:catalog`.
 - `zod`: `ZOD-058` blocks `pick()`, `omit()`, `partial()`, `exactPartial()` and `merge()` on an object schema with a refinement. It needs an engine that knows `fluentIncludes`.

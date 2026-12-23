@@ -362,5 +362,35 @@
         "export const Entity = () => () => {};"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the entity manager of the MikroORM instance",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import type { SqlEntityManager } from '@mikro-orm/postgresql';",
+        "export class ReportService {",
+        "  constructor(private readonly orm: MikroORM) {}",
+        "  total() {",
+        "    const em = this.orm.em as SqlEntityManager;",
+        "    return em.execute('select count(*) from parcels');",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a find of the MikroORM instance",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { MikroORM } from '@mikro-orm/core';",
+        "import { Parcel } from './parcel';",
+        "export const all = (orm: MikroORM) => orm.em.fork().find(Parcel, {});"
+      ]
+    }
   }
 ]

@@ -509,7 +509,11 @@
         "EntityManager",
         "SqlEntityManager",
         "Connection",
-        "AbstractSqlConnection"
+        "AbstractSqlConnection",
+        "MikroORM",
+        "MikroORM.init",
+        "EntityRepository",
+        "SqlEntityRepository"
       ],
       "repositoryBases": [
         "EntityRepository",
@@ -522,7 +526,10 @@
         "getConnection",
         "getKnex",
         "fork",
-        "transactional"
+        "transactional",
+        "em",
+        "getDriver",
+        "getEntityManager"
       ],
       "methods": [
         "execute",

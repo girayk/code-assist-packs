@@ -39,5 +39,61 @@
         "  em.transactional((tx) => tx.find(Parcel, { weight: { $gt: 20 } }));"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the entity manager of the injected MikroORM instance",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { MikroORM } from '@mikro-orm/postgresql';",
+        "export class ReportService {",
+        "  constructor(private readonly orm: MikroORM) {}",
+        "  total() {",
+        "    return this.orm.em.execute('select count(*) from parcels');",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the entity manager of a script",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { MikroORM } from '@mikro-orm/postgresql';",
+        "import config from './mikro-orm.config';",
+        "const orm = await MikroORM.init(config);",
+        "const { em } = orm;",
+        "await em.fork().execute('delete from parcels');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the driver",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import type { EntityManager } from '@mikro-orm/postgresql';",
+        "export const total = (em: EntityManager) => em.getDriver().execute('select count(*) from parcels');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a schema update and a find of the instance",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import type { MikroORM } from '@mikro-orm/postgresql';",
+        "import { Parcel } from './parcel';",
+        "export async function reset(orm: MikroORM) {",
+        "  await orm.schema.update();",
+        "  return orm.em.fork().find(Parcel, {});",
+        "}"
+      ]
+    }
   }
 ]

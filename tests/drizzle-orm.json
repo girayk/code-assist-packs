@@ -560,5 +560,59 @@
         "export const users = mysqlTable('users', { role: mysqlEnum('role', ['admin', 'user']) });"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "text for the database",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { drizzle } from 'drizzle-orm/node-postgres';",
+        "const db = drizzle(process.env.DATABASE_URL!);",
+        "export const clean = () => db.execute('delete from parcels');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "sql.raw in a transaction",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';",
+        "export const clean = (db: PostgresJsDatabase, table: string) =>",
+        "  db.transaction(async (tx) => {",
+        "    await tx.execute(sql.raw('truncate ' + table));",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "text for a SQLite database",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { drizzle } from 'drizzle-orm/better-sqlite3';",
+        "const db = drizzle('app.db');",
+        "db.run('delete from parcels');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the query builder",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { eq } from 'drizzle-orm';",
+        "import { drizzle } from 'drizzle-orm/better-sqlite3';",
+        "import { parcels } from './schema';",
+        "const db = drizzle('app.db');",
+        "export const open = () => db.select().from(parcels).where(eq(parcels.open, true)).all();",
+        "export const close = (id: number) => db.update(parcels).set({ open: false }).where(eq(parcels.id, id)).run();"
+      ]
+    }
   }
 ]

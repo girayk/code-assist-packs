@@ -33,10 +33,10 @@
   "rawSql": [
     {
       "from": "@mikro-orm/postgresql",
-      "receivers": ["EntityManager", "PostgreSqlEntityManager", "SqlEntityManager", "PostgreSqlConnection", "Connection", "AbstractSqlConnection"],
+      "receivers": ["EntityManager", "PostgreSqlEntityManager", "SqlEntityManager", "PostgreSqlConnection", "Connection", "AbstractSqlConnection", "MikroORM", "MikroORM.init", "EntityRepository", "SqlEntityRepository"],
       "repositoryBases": ["EntityRepository", "SqlEntityRepository"],
       "repositoryProps": ["em"],
-      "chains": ["getConnection", "getKnex", "fork", "transactional"],
+      "chains": ["getConnection", "getKnex", "fork", "transactional", "em", "getDriver", "getEntityManager"],
       "methods": ["execute", "raw"],
       "calls": ["raw", "sql.raw"],
       "templates": ["raw", "sql"]
