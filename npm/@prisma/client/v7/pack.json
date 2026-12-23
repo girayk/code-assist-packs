@@ -44,7 +44,10 @@
       "output": {
         "document": "schema.prisma",
         "field": "output",
-        "modules": ["client", "index"]
+        "modules": [
+          "client",
+          "index"
+        ]
       }
     }
   ],
@@ -509,7 +512,8 @@
     {
       "from": "@prisma/client",
       "receivers": [
-        "PrismaClient"
+        "PrismaClient",
+        "TransactionClient"
       ],
       "methods": [
         "$queryRaw",
@@ -519,7 +523,15 @@
       ],
       "templates": [
         "$queryRaw",
-        "$executeRaw"
+        "$executeRaw",
+        "Prisma.sql"
+      ],
+      "chains": [
+        "$transaction",
+        "$extends"
+      ],
+      "calls": [
+        "Prisma.raw"
       ]
     }
   ],

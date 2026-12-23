@@ -1,0 +1,43 @@
+[
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the entity manager of a transaction",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import type { EntityManager } from '@mikro-orm/postgresql';",
+        "export const clean = (em: EntityManager) =>",
+        "  em.transactional(async (tx) => {",
+        "    await tx.execute('delete from parcels');",
+        "  });"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the connection behind another name",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import type { EntityManager } from '@mikro-orm/postgresql';",
+        "export async function total(em: EntityManager) {",
+        "  const connection = em.fork().getConnection();",
+        "  return connection['execute']('select count(*) from parcels');",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a find with a filter object",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import type { EntityManager } from '@mikro-orm/postgresql';",
+        "import { Parcel } from './parcel';",
+        "export const heavy = (em: EntityManager) =>",
+        "  em.transactional((tx) => tx.find(Parcel, { weight: { $gt: 20 } }));"
+      ]
+    }
+  }
+]

@@ -517,5 +517,48 @@
         "export const ds = new DataSource(options());"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "the manager of a transaction",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { DataSource } from 'typeorm';",
+        "export class ReportService {",
+        "  constructor(private readonly db: DataSource) {}",
+        "  clean() {",
+        "    return this.db.transaction('SERIALIZABLE', async (tx) => tx.query('delete from parcels'));",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a query runner and a repository subclass",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { Repository } from 'typeorm';",
+        "export class ParcelStore extends Repository<object> {",
+        "  total() {",
+        "    return this.query('select count(*) from parcels');",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a find with a filter object",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { DataSource } from 'typeorm';",
+        "import { Parcel } from './parcel';",
+        "export const heavy = (db: DataSource) => db.getRepository(Parcel).find({ where: { heavy: true } });"
+      ]
+    }
   }
 ]

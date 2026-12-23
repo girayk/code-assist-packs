@@ -867,5 +867,41 @@
         "export class PrismaClient {}"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a transaction client",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "const db = new PrismaClient();",
+        "export const clean = () => db.$transaction(async (tx) => tx.$executeRawUnsafe('delete from parcels'));"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a typed transaction client and a raw fragment",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { Prisma } from '@prisma/client';",
+        "export const total = (tx: Prisma.TransactionClient) => tx.$queryRaw`select count(*) from parcels`;",
+        "export const order = Prisma.raw('weight desc');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a find in a transaction",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { PrismaClient } from '@prisma/client';",
+        "const db = new PrismaClient();",
+        "export const heavy = () => db.$transaction(async (tx) => tx.parcel.findMany({ where: { weight: { gt: 20 } } }));"
+      ]
+    }
   }
 ]

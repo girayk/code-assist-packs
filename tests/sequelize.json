@@ -216,5 +216,42 @@
         "export const load = () => (sequelize as any).import('./models/user');"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a literal in a filter",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { Sequelize, literal } from 'sequelize';",
+        "import { Parcel } from './parcel';",
+        "export const db = new Sequelize('sqlite::memory:');",
+        "export const heavy = () => Parcel.findAll({ where: literal('weight > 20') });"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a query of the instance",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import { Sequelize } from 'sequelize';",
+        "const db = new Sequelize('sqlite::memory:');",
+        "export const total = () => db.query('select count(*) from parcels');"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a filter object",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { Op } from 'sequelize';",
+        "import { Parcel } from './parcel';",
+        "export const heavy = () => Parcel.findAll({ where: { weight: { [Op.gt]: 20 } } });"
+      ]
+    }
   }
 ]

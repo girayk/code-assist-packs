@@ -108,5 +108,34 @@
         "export const pool = mysql.createPool({ maxPreparedStatements: 1 });"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a connection of a created pool",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool({ host: 'localhost' });",
+        "export async function total() {",
+        "  const connection = await pool.getConnection();",
+        "  const [rows] = await connection.query('select count(*) from parcels');",
+        "  connection.release();",
+        "  return rows;",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "only the end of the pool",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool({ host: 'localhost' });",
+        "export const close = () => pool.end();"
+      ]
+    }
   }
 ]

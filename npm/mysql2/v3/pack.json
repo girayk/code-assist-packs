@@ -225,22 +225,36 @@
       "from": "mysql2",
       "receivers": [
         "Connection",
-        "Pool"
+        "Pool",
+        "PoolConnection",
+        "createConnection",
+        "createPool"
       ],
       "methods": [
         "query",
         "execute"
+      ],
+      "chains": [
+        "getConnection",
+        "promise"
       ]
     },
     {
       "from": "mysql2/promise",
       "receivers": [
         "Connection",
-        "Pool"
+        "Pool",
+        "PoolConnection",
+        "createConnection",
+        "createPool"
       ],
       "methods": [
         "query",
         "execute"
+      ],
+      "chains": [
+        "getConnection",
+        "promise"
       ]
     }
   ],

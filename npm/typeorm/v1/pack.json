@@ -377,22 +377,25 @@
     {
       "from": "typeorm",
       "receivers": [
-        "DataSource"
-      ],
-      "methods": [
-        "query"
-      ]
-    },
-    {
-      "from": "typeorm",
-      "receivers": [
-        "DataSource"
+        "DataSource",
+        "EntityManager",
+        "Repository",
+        "TreeRepository",
+        "QueryRunner"
       ],
       "chains": [
-        "createQueryRunner"
+        "manager",
+        "createQueryRunner",
+        "getRepository",
+        "getTreeRepository",
+        "withRepository",
+        "transaction"
       ],
       "methods": [
         "query"
+      ],
+      "templates": [
+        "sql"
       ]
     }
   ],

@@ -550,5 +550,37 @@
         "await b.end();"
       ]
     }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a pool, a client of the pool and a default import",
+    "blocks": true,
+    "files": {
+      "src/report.service.ts": [
+        "import pg from 'pg';",
+        "const pool = new pg.Pool();",
+        "export async function total() {",
+        "  const client = await pool.connect();",
+        "  try {",
+        "    return (await client.query('select count(*) from parcels')).rows;",
+        "  } finally {",
+        "    client.release();",
+        "  }",
+        "}"
+      ]
+    }
+  },
+  {
+    "rule": "POLICY-RAW-SQL-001",
+    "name": "a query method of another object",
+    "blocks": false,
+    "files": {
+      "src/report.service.ts": [
+        "import { Pool } from 'pg';",
+        "export const pool = new Pool();",
+        "const search = { query: (text: string) => text.length };",
+        "export const size = search.query('parcels');"
+      ]
+    }
   }
 ]

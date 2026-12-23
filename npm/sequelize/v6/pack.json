@@ -1005,5 +1005,21 @@
         "https://github.com/sequelize/sequelize/blob/cb7f99ad05de56137672ab95586359ff6ceba004/src/sequelize.js#L282-L287"
       ]
     }
+  ],
+  "rawSql": [
+    {
+      "from": "sequelize",
+      "receivers": [
+        "Sequelize"
+      ],
+      "methods": [
+        "query",
+        "literal"
+      ],
+      "calls": [
+        "literal",
+        "Sequelize.literal"
+      ]
+    }
   ]
 }

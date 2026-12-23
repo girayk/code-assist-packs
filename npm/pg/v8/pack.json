@@ -1244,5 +1244,21 @@
         "https://node-postgres.com/features/queries"
       ]
     }
+  ],
+  "rawSql": [
+    {
+      "from": "pg",
+      "receivers": [
+        "Client",
+        "Pool",
+        "PoolClient"
+      ],
+      "chains": [
+        "connect"
+      ],
+      "methods": [
+        "query"
+      ]
+    }
   ]
 }
