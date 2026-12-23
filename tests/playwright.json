@@ -71,6 +71,36 @@
     }
   },
   {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": true,
+    "name": "accessibility tree of the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test, expect } from 'playwright/test';",
+        "test.describe('shop', () => {",
+        "  test('is readable', async ({ page }) => {",
+        "    await page.goto('about:blank');",
+        "    expect(await (page as any).accessibility.snapshot()).toBeTruthy();",
+        "  });",
+        "});"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-002",
+    "blocks": false,
+    "name": "page of a fixture that the project replaces",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test as base } from 'playwright/test';",
+        "const test = base.extend<any>({ page: async ({}, use: any) => use({ accessibility: { snapshot: () => 1 } }) });",
+        "test('is readable', async ({ page }) => {",
+        "  await page.accessibility.snapshot();",
+        "});"
+      ]
+    }
+  },
+  {
     "rule": "PLAYWRIGHT-003",
     "blocks": true,
     "name": "the old visibility option",
@@ -118,6 +148,19 @@
         "  await page.waitForSelector('#spinner', { state: 'hidden' });",
         "  await browser.close();",
         "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-003",
+    "blocks": true,
+    "name": "visibility option on the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test } from 'playwright/test';",
+        "test('opens', async ({ page }) => {",
+        "  await page.waitForSelector('.menu', { visibility: 'visible' } as any);",
+        "});"
       ]
     }
   },
@@ -213,6 +256,19 @@
     }
   },
   {
+    "rule": "PLAYWRIGHT-004",
+    "blocks": true,
+    "name": "wrong state on the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test } from 'playwright/test';",
+        "test('opens', async ({ page }) => {",
+        "  await page.waitForSelector('.menu', { state: 'open' } as any);",
+        "});"
+      ]
+    }
+  },
+  {
     "rule": "PLAYWRIGHT-005",
     "blocks": true,
     "name": "networkidle2 of Puppeteer",
@@ -292,6 +348,33 @@
         "  await page.goto(url, { waitUntil: undefined, timeout: 5000 });",
         "  await browser.close();",
         "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": true,
+    "name": "Puppeteer name in a hook with the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test } from 'playwright/test';",
+        "test.beforeEach(async ({ page }) => {",
+        "  await page.goto('about:blank', { waitUntil: 'networkidle2' } as any);",
+        "});",
+        "test('opens', async () => {});"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-005",
+    "blocks": false,
+    "name": "known name on the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test } from 'playwright/test';",
+        "test('opens', async ({ page }) => {",
+        "  await page.goto('about:blank', { waitUntil: 'networkidle' });",
+        "});"
       ]
     }
   },
@@ -380,6 +463,19 @@
         "  await page.waitForLoadState('networkidle0' as any);",
         "  await browser.close();",
         "}"
+      ]
+    }
+  },
+  {
+    "rule": "PLAYWRIGHT-006",
+    "blocks": true,
+    "name": "options as the load state of the page fixture",
+    "files": {
+      "e2e/a.spec.ts": [
+        "import { test } from 'playwright/test';",
+        "test('opens', async ({ page }) => {",
+        "  await page.waitForLoadState({ timeout: 5000 } as any);",
+        "});"
       ]
     }
   }

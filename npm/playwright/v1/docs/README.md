@@ -30,6 +30,11 @@ automation or Playwright Test suites against `playwright` 1.66.1.
 | PLAYWRIGHT-008 | `call` requireAwait (launch/connect family) | no (advisory) | `chromium.launch()`, `.launchPersistentContext()`, `.connect()`, `.connectOverCDP()` return promises; dropping the `await` gives a promise instead of a browser, and nobody can close the browser that starts. |
 | PLAYWRIGHT-009 | `instance` requireAwait (browser/context lifecycle) | no (advisory) | `browser.close()`, `browser.newContext()`, `browser.newPage()`, `context.newPage()`, `context.close()` are asynchronous and must be awaited. |
 
+`PLAYWRIGHT-002` to `PLAYWRIGHT-006` check pages that the code opens itself and the
+`page` that `test`, `test.only`, `test.beforeEach` and `test.afterEach` of
+`playwright/test` pass to a test. A `test` made with `test.extend()` is not followed,
+because the project can replace the page there.
+
 Blocking rules are either a verified removed symbol (`PLAYWRIGHT-002`) or a
 runtime throw with an upstream rejection test
 (`PLAYWRIGHT-003` … `PLAYWRIGHT-006`). Everything else is `advisory: true`.

@@ -101,7 +101,8 @@
         "test": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/__tests__/clerkMiddleware.test.ts#L96-L112",
         "requirement": "auth() is async in the App Router; reading userId or isAuthenticated off the un-awaited promise yields undefined.",
         "fix": "await auth() before destructuring, for example `const { isAuthenticated, userId } = await auth()`."
-      }
+      },
+      "plainPromise": true
     },
     {
       "feature": "authProtectAwait",
@@ -132,7 +133,8 @@
         "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/clerkClient.ts#L13-L36",
         "requirement": "clerkClient is an async factory; without await the result is a Promise and .users/.organizations/.sessions are undefined.",
         "fix": "Resolve the client first: `const client = await clerkClient(); await client.users.getUser(userId)`."
-      }
+      },
+      "plainPromise": true
     },
     {
       "feature": "currentUserAwait",
@@ -147,7 +149,8 @@
         "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/app-router/server/currentUser.ts#L33-L46",
         "requirement": "currentUser() is an async helper that calls the Backend API; without await the result is a Promise and not a User.",
         "fix": "`const user = await currentUser()` and null-check the result."
-      }
+      },
+      "plainPromise": true
     },
     {
       "feature": "verifyWebhookAwait",
@@ -163,7 +166,8 @@
         "test": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/__tests__/webhooks.test.ts#L48-L58",
         "requirement": "verifyWebhook() returns a promise that rejects when the Svix signature does not verify; an un-awaited call skips the verification entirely.",
         "fix": "`const evt = await verifyWebhook(req)` inside try/catch and return 400 when it throws."
-      }
+      },
+      "plainPromise": true
     },
     {
       "feature": "browserSdkInNext",

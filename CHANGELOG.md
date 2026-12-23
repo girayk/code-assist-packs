@@ -4,7 +4,7 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ## [Unreleased]
 
-Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, and `zod` one that knows `fluentIncludes`.
+Needs a newer engine than `0.1.0-pre.17`. That version rejects the changed packs of `@nestjs/core`, `@nestjs/testing`, `@prisma/client`, `@reduxjs/toolkit`, `@sveltejs/kit`, `@tanstack/react-form`, `@trpc/server`, `date-fns`, `drizzle-orm`, `express`, `fastify`, `hono`, `i18next`, `jose`, `nodemailer`, `pg` and `react-hook-form`. `@nestjs/core` also needs an engine that knows `scope.lookup.constructs`, and `@prisma/client` one that knows `generated`. `vue`, `nuxt`, `svelte`, `@sveltejs/kit` and `astro` need one that knows `unreadExtensions`, `zod` one that knows `fluentIncludes`, `playwright` one that knows `fixtures`, and `@clerk/nextjs` one that knows `plainPromise`.
 
 ### Changed: no longer blocking
 
@@ -118,6 +118,8 @@ These rules now only warn, because the code still runs with the pinned release.
 - More verified releases: `@aws-sdk/client-s3` 3.1189.0 and `@nestjs/testing` 12.6.3. `MIKRO-012` to `MIKRO-015` are verified for `@mikro-orm/core` 7.2.13. On `@nestjs/core` 12.6.3, `NEST-CTRL-003` and `NEST-MW-001` no longer report anything, because that release starts with these values.
 - `tests/`: failing and working code for the blocking rules of the audited packs, including every rule that starts to block in this release. The engine runs them with `npm run test:catalog`.
 - `zod`: `ZOD-058` blocks `pick()`, `omit()`, `partial()`, `exactPartial()` and `merge()` on an object schema with a refinement. It needs an engine that knows `fluentIncludes`.
+- `playwright`: `PLAYWRIGHT-002` to `PLAYWRIGHT-006` also check the `page` that a test of `playwright/test` receives. They need an engine that knows `fixtures`.
+- `@clerk/nextjs`: `CLERK-NEXT-006` and `CLERK-NEXT-008` to `CLERK-NEXT-010` also warn when code reads the promise, as in `const { userId } = auth()`. They need an engine that knows `plainPromise`.
 - `@mikro-orm/core`: `MIKRO-016` blocks decorators imported from the core or a driver package. MikroORM 7 has them only in `@mikro-orm/decorators`.
 - `pg-boss`: `PGBOSS-009` blocks `new` on the default import, which the package does not have.
 - `pg`: `PG-020` to `PG-022` block calls on a client or pool that was already ended. `PG-023` warns about a second `release()`.

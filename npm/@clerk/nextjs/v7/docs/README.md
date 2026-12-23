@@ -28,7 +28,7 @@ inventory (50 rows).
 | CLERK-NEXT-003 | call `authMiddleware` / `withClerkMiddleware` | yes | `authMiddleware()` was removed in 6.0.0; `withClerkMiddleware()` is gone since v5. Use `clerkMiddleware()`. |
 | CLERK-NEXT-004 | jsx `<SignedIn>` / `<SignedOut>` / `<Protect>` | yes | Removed in Clerk Core 3 (7.0.0); the remaining stubs throw when rendered. Use `<Show when={…}>`. |
 | CLERK-NEXT-005 | call `createRouteMatcher` | no | Deprecated since 7.5.14; warns and steers to resource-based checks. |
-| CLERK-NEXT-006 | call `auth` (un-awaited) | no | `auth()` is async; the bare-statement form discards the promise. |
+| CLERK-NEXT-006 | call `auth` (un-awaited) | no | `auth()` is async; a bare statement discards the promise, and `const { userId } = auth()` reads the promise. |
 | CLERK-NEXT-007 | call `auth.protect` (un-awaited) | no | `auth.protect()` is async; an un-awaited call never redirects or 404s/401s. |
 | CLERK-NEXT-008 | call `clerkClient` (un-awaited) | no | `clerkClient` is an async factory; `.users` on the promise is `undefined`. |
 | CLERK-NEXT-009 | call `currentUser` (un-awaited) | no | `currentUser()` is async and hits the Backend API. |
