@@ -1262,7 +1262,10 @@
           { "from": "next/navigation", "name": "useServerInsertedHTML" }
         ],
         "defaults": ["react", "react-dom"],
-        "dropped": ["createContext", "useEffect", "useLayoutEffect"],
+        "dropped": {
+          "default": ["createContext", "useEffect", "useLayoutEffect"],
+          "namespace": ["createContext"]
+        },
         "noReturn": [
           { "from": "next/navigation", "name": "notFound" },
           { "from": "next/navigation", "name": "redirect" },
