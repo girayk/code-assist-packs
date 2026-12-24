@@ -7,6 +7,20 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 ### Added
 - `reports/`: the results of these packs on public GitHub projects, with one page and one list of checks per project ([format](reports/FORMAT.md)).
 
+### Fixed
+We read 657 of the 5,644 warnings of the reports in the code of the projects. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
+- A rule no longer warns before the release that introduced the change (`since`): `BETTER-AUTH-001`, `BETTER-AUTH-002`, `BETTER-AUTH-006`, `CLERK-NEXT-005`, `ELYSIA-006`, `GRAPHQL-016`, `RXJS-011`, `TQ-FORM-014`, `VITE-REACT-005`. `NEXT-REVALIDATE-001` does not apply to Next.js 15.
+- `ELYSIA-006` named the wrong release: `as('plugin')` works up to 1.2.25.
+- The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases and not statements without parameters: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`.
+- `NEST-QUEUE-004` reads every queue of `registerQueue(a, b)`.
+- `I18NEXT-007` and `I18NEXT-015` accept `init({ resources })` without `await`.
+- `TQ-QUERY-008` no longer checks `infiniteQueryOptions()`.
+- With the new engine, `SUPERTEST-004` accepts a stored request that `.end()` sends, and `MYSQL2-007` a release in `.then()`.
+
+### Removed
+- `DRIZZLE-019` (`update()` or `delete()` without `.where()`): all 25 places that we read change the whole table on purpose.
+- `I18NEXT-008` (`changeLanguage()` without `await`): all 3 warnings were wrong. The call does not show whether anything is loaded.
+
 ## v2026.12.24 - 2026-12-24
 
 Needs `code-assist` 0.1.0-pre.20 or later. Older versions reject 20 of these packs: `@anthropic-ai/sdk`, `@mikro-orm/core`, `@mikro-orm/postgresql`, `@nestjs/core`, `@nestjs/cqrs`, `@nestjs/platform-fastify`, `ai`, `date-fns`, `drizzle-orm`, `elysia`, `helmet`, `jose`, `mongoose`, `mysql2`, `next`, `openai`, `rxjs`, `supertest`, `typeorm` and `zod`. This release is therefore not marked as latest on GitHub, and older versions keep getting `v2026.12.19.6`. Update the plugin first.
