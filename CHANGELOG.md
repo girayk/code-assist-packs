@@ -6,9 +6,10 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 
 ### Added
 - `reports/`: the results of these packs on public GitHub projects, with one page and one list of checks per project ([format](reports/FORMAT.md)).
+- `reports/rules.md`: a verdict for every rule, with the findings and the known mistakes behind it. `reports/new-projects.md`: the first scan of 270 repositories that the work on the rules did not use. `reports/steps.md`: every correction with its figures.
 
 ### Fixed
-All 5,644 warnings of the reports now have a verdict: 3,860 right, 1,700 wrong, 84 unclear. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
+All 5,644 warnings of the reports now have a verdict: 3,860 right, 1,699 wrong, 85 unclear. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
 - A rule no longer warns before the release that introduced the change (`since`): `BETTER-AUTH-001`, `BETTER-AUTH-002`, `BETTER-AUTH-006`, `CLERK-NEXT-005`, `ELYSIA-006`, `GRAPHQL-016`, `RXJS-011`, `TQ-FORM-014`, `VITE-REACT-005`. `NEXT-REVALIDATE-001` does not apply to Next.js 15.
 - `ELYSIA-006` named the wrong release: `as('plugin')` works up to 1.2.25.
 - The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases, not statements without parameters and not texts that the program fixes: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`. `DRIZZLE-008` leaves the argument of `check()` alone, because a table definition takes no parameters.
