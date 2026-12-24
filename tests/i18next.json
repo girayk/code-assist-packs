@@ -263,5 +263,32 @@
         "i18next.addResources(...a as any);"
       ]
     }
+  },
+  {
+    "rule": "I18NEXT-007",
+    "warns": false,
+    "name": "bundled resources",
+    "files": {
+      "src/i18n.ts": [
+        "import i18next from 'i18next';",
+        "import en from './en';",
+        "i18next.init({ lng: 'en', resources: { en: { translation: en } } });",
+        "export default i18next;"
+      ]
+    }
+  },
+  {
+    "rule": "I18NEXT-015",
+    "warns": false,
+    "name": "an instance with bundled resources",
+    "files": {
+      "src/i18n.ts": [
+        "import { createInstance } from 'i18next';",
+        "import en from './en';",
+        "const instance = createInstance();",
+        "instance.init({ lng: 'en', resources: { en: { translation: en } } });",
+        "export default instance;"
+      ]
+    }
   }
 ]

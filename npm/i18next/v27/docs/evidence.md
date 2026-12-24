@@ -20,7 +20,6 @@ root, so every line range below is a file in that tree.
 | `I18NEXT-004` (blocking) | [ResourceStore.js L95-L96](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/ResourceStore.js#L95-L96) | [resourceStore.test.js L89-L89](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/resourceStore.test.js#L89-L89) | `addResources()` runs the guard on language and namespace. The check requires argument 1 to be a string, so the removed dotted form `addResources('en.translation', {...})` is reported. |
 | `I18NEXT-006` (manifest, advisory) | [package.json L59-L61](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/package.json#L59-L61) | n/a (published manifest) | Preserved. The check compares declared semver ranges. |
 | `I18NEXT-007` (advisory) | [i18next.js L297-L304](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L297-L304), signature [L119-L124](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L119-L124) | [i18next.promises.test.js L7-L10](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L7-L10) | `init()` builds a deferred with `defer()`, resolves it in `finish()` and ends with `return deferred`; the test asserts `init()` resolves to a function. The typed form is `init(options?, callback?): Promise<TFunction>` ([index.d.ts L329-L330](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/index.d.ts#L329-L330)). |
-| `I18NEXT-008` (advisory) | [i18next.js L520-L534](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534) (deferred created at [L461](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L461)) | [i18next.promises.test.js L12-L17](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L12-L17) | `changeLanguage()` returns its deferred; the test asserts it resolves to a function. |
 | `I18NEXT-009` (advisory) | [i18next.js L666-L687](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L666-L687) | [i18next.promises.test.js L26-L31](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L26-L31) | `loadNamespaces()` returns its deferred (or `Promise.resolve()` before `init()`). Note: the upstream `loadNamespaces()` block actually awaits `loadLanguages('common')` from the same expectation (an upstream typo); it asserts the promise contract either way. |
 | `I18NEXT-010` (advisory) | [i18next.js L689-L722](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L689-L722) | [i18next.promises.test.js L19-L24](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L19-L24) | `loadLanguages()` returns its deferred, or `Promise.resolve()` when every code is already preloaded. |
 | `I18NEXT-011` (advisory) | [i18next.js L338-L367](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L338-L367) | [i18next.promises.test.js L33-L38](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L33-L38), awaited instance use in [i18next.reloadResources.test.js L20-L25](https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.reloadResources.test.js#L20-L25) | `reloadResources()` returns its deferred; `backendConnector.reload()` settles it. |
@@ -124,10 +123,15 @@ deterministic rules:
    `this`, but `kind: "call"` cannot follow a return value, so only the plain
    `i18next.init(...)` form is matched. `instance` selectors do follow the
    chain (`fluent: ["use"]`, `I18NEXT-015`).
-3. **`loadResources()` returns `void`** (`src/i18next.js` L306-L336,
+3. **`changeLanguage()` without `await`.** The call returns a promise, but it is
+   finished at once when the resources are bundled, and the call does not show
+   whether they are (run with 27.2.9). All three warnings that a former rule gave
+   in public projects were wrong, so there is no rule. Advice is in
+   `sdk-contracts.md` and the best practices.
+4. **`loadResources()` returns `void`** (`src/i18next.js` L306-L336,
    `index.d.ts` L332). A `requireAwait` rule would be wrong; the callback is
    the only completion signal.
-4. **`getResource('en.translation.key')`** - the read method has no
+5. **`getResource('en.translation.key')`** - the read method has no
    separate-argument guard (`ResourceStore.js` L53-L80), so the removed dotted
    form is not rejected; it just returns `undefined`. A `nonEmptyString` rule on
    argument 0 would fire on valid two-string calls. Documented as contract row

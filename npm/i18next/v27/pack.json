@@ -110,24 +110,6 @@
       }
     },
     {
-      "feature": "changeLanguageAwait",
-      "kind": "call",
-      "from": "i18next",
-      "names": [
-        "default.changeLanguage",
-        "changeLanguage"
-      ],
-      "requireAwaitUnlessCallback": true,
-      "requireAwait": {
-        "id": "I18NEXT-008",
-        "advisory": true,
-        "source": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/src/i18next.js#L520-L534",
-        "test": "https://github.com/i18next/i18next/blob/96e7ba53cee455b3a0f77ba6bdbaf34b7fe9a0c8/test/runtime/i18next.promises.test.js#L12-L17",
-        "requirement": "i18next.changeLanguage() returns a promise that settles once the new language's bundles are loaded.",
-        "fix": "Await changeLanguage(), or pass the callback as its second argument, before reading translations."
-      }
-    },
-    {
       "feature": "loadNamespacesAwait",
       "kind": "call",
       "from": "i18next",
@@ -273,7 +255,6 @@
       ],
       "members": [
         "init",
-        "changeLanguage",
         "loadNamespaces",
         "loadLanguages",
         "reloadResources"

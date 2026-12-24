@@ -31,8 +31,8 @@ inventory.
 
 ## Deterministic rules
 
-15 rules: **5 blocking** (`I18NEXT-001` to `I18NEXT-004` and `I18NEXT-016`) and
-**10 advisory**. The blocking rules cover calls that throw every time. The
+14 rules: **5 blocking** (`I18NEXT-001` to `I18NEXT-004` and `I18NEXT-016`) and
+**9 advisory**. The blocking rules cover calls that throw every time. The
 manifest rule is advisory because it only compares declared version ranges. The
 other advisory rules catch a discarded promise or an option that v27 ignores.
 
@@ -43,15 +43,14 @@ other advisory rules catch a discarded promise or an option that v27 ignores.
 | I18NEXT-003 | call argumentContract | blocking | `addResourceBundle()` requires language and namespace as separate strings; a namespace that is missing or not a string throws a `TypeError`, as in `addResourceBundle('en.translation', {...})`. |
 | I18NEXT-004 | call argumentContract | blocking | `addResources()` requires language and namespace as separate strings; a namespace that is missing or not a string throws a `TypeError`, as in `addResources('en.translation', {...})`. |
 | I18NEXT-006 | manifest `engines.node` | advisory | Consumer Node.js engine range must overlap the published `engines.node` range `>=22`. |
-| I18NEXT-007 | call requireAwait | advisory | `i18next.init()` returns a promise that settles when the resources are loaded; a bare call discards it. The callback form `init(options, callback)` is exempt. |
-| I18NEXT-008 | call requireAwait | advisory | `i18next.changeLanguage()` returns a promise; a bare call discards it (the callback form is exempt). |
+| I18NEXT-007 | call requireAwait | advisory | `i18next.init()` returns a promise that settles when the resources are loaded; a bare call discards it. The callback form `init(options, callback)` is exempt, and so is `init({ resources })`: with bundled resources the call is finished when it returns. |
 | I18NEXT-009 | call requireAwait | advisory | `i18next.loadNamespaces()` returns a promise; a bare call discards it (the callback form is exempt). |
 | I18NEXT-010 | call requireAwait | advisory | `i18next.loadLanguages()` returns a promise; a bare call discards it (the callback form is exempt). |
 | I18NEXT-011 | call requireAwait | advisory | `i18next.reloadResources()` returns a promise; a bare call discards it (the callback form is exempt). |
 | I18NEXT-012 | call checks `expect: absent` | advisory | `compatibilityJSON`, `initImmediate` and `showSupportNotice` are removed in v27 (the last two in v26) and are silently ignored in the `init()` options object. |
 | I18NEXT-013 | call checks `expect: absent` | advisory | `interpolation.prefixEscaped`, `suffixEscaped`, `nestingPrefixEscaped` and `nestingSuffixEscaped` were removed in v27 and are ignored; pass the literal delimiters as `prefix`/`suffix`/`nestingPrefix`/`nestingSuffix`. |
 | I18NEXT-014 | call checks `expect: absent` | advisory | `init()` always installs the Formatter and overwrites `options.interpolation.format`, so a `format` function passed to `init()` never runs. |
-| I18NEXT-015 | instance requireAwait | advisory | Instances from `createInstance()` have the same promise-returning `init`, `changeLanguage`, `loadNamespaces`, `loadLanguages` and `reloadResources`; chained `instance.use(mod)` is followed. |
+| I18NEXT-015 | instance requireAwait | advisory | Instances from `createInstance()` have the same promise-returning `init`, `loadNamespaces`, `loadLanguages` and `reloadResources`; chained `instance.use(mod)` is followed. |
 | I18NEXT-016 | call argumentContract | blocking | `i18next.on(event, listener)` splits the event name with `events.split(' ')`, so a missing or non-string event throws a `TypeError`. |
 
 Rule sources:
