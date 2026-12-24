@@ -2617,5 +2617,60 @@
         "export const useLoading = () => useState(false);"
       ]
     }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "context in the module of a sitemap",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/sitemap.ts": [
+        "import { createContext } from 'react';",
+        "export const Count = createContext(0);",
+        "export default function sitemap() { return []; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": true,
+    "name": "hook in a numbered icon file",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/shop/icon2.tsx": [
+        "import { useState } from 'react';",
+        "export default function Icon() { const [a] = useState(0); return <i>{a}</i>; }"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "hook module named robots in a folder",
+    "files": {
+      "app/page.tsx": [
+        "export default function Page() { return <p>a</p>; }"
+      ],
+      "app/lib/robots.ts": [
+        "import { useState } from 'react';",
+        "export const useRobots = () => useState(false);"
+      ]
+    }
+  },
+  {
+    "rule": "NEXT-RSC-001",
+    "blocks": false,
+    "name": "hook after a call that never returns",
+    "files": {
+      "app/page.tsx": [
+        "import * as React from 'react';",
+        "import { notFound } from 'next/navigation';",
+        "export default function Page() { notFound(); const [a] = React.useState(0); return <p>{a}</p>; }"
+      ]
+    }
   }
 ]
