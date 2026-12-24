@@ -248,7 +248,8 @@
         "member": "$queryRawUnsafe",
         "argument": 0,
         "test": {
-          "kind": "noInterpolatedString"
+          "kind": "noInterpolatedString",
+          "sqlValues": true
         },
         "rule": {
           "id": "PRISMA-009",
@@ -273,7 +274,8 @@
         "member": "$executeRawUnsafe",
         "argument": 0,
         "test": {
-          "kind": "noInterpolatedString"
+          "kind": "noInterpolatedString",
+          "sqlValues": true
         },
         "rule": {
           "id": "PRISMA-010",

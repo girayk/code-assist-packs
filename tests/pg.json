@@ -622,5 +622,30 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "PG-006",
+    "warns": false,
+    "name": "a table name of a test database",
+    "files": {
+      "src/db.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "export const create = (name: string) => pool.query(`CREATE DATABASE \"${name}\"`);",
+        "export const clear = (table: string) => pool.query(`DELETE FROM ${table}`);"
+      ]
+    }
+  },
+  {
+    "rule": "PG-006",
+    "warns": true,
+    "name": "a payload inside quotes",
+    "files": {
+      "src/db.ts": [
+        "import { Pool } from 'pg';",
+        "const pool = new Pool();",
+        "export const tell = (data: unknown) => pool.query(`NOTIFY events, '${JSON.stringify(data)}'`);"
+      ]
+    }
   }
 ]

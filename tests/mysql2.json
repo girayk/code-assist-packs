@@ -137,5 +137,17 @@
         "export const close = () => pool.end();"
       ]
     }
+  },
+  {
+    "rule": "MYSQL2-007",
+    "warns": false,
+    "name": "released in the callback of then",
+    "files": {
+      "src/db.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool('mysql://localhost/a');",
+        "export const ping = () => { pool.getConnection().then((connection) => { connection.release(); }); };"
+      ]
+    }
   }
 ]
