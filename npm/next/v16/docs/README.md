@@ -38,7 +38,7 @@ a checklist, and — on 51 of them — a short code example.
 
 | ID | requirement |
 | --- | --- |
-| NEXT-REVALIDATE-001 (advisory) | `revalidateTag` from `next/cache` takes a cacheLife profile as its second argument; the single-argument form still works, but it is deprecated and is a TypeScript error. |
+| NEXT-REVALIDATE-001 (advisory) | `revalidateTag` from `next/cache` takes a cacheLife profile as its second argument; the single-argument form still works, but it is deprecated and is a TypeScript error. Not in 15.x, where `revalidateTag(tag)` is the only form. |
 | NEXT-ROUTER-001 | `useRouter` imported from `next/router` throws `NextRouter was not mounted` in an App Router page or layout (only page and layout files under `app/` are checked, because a `pages/` route can use a component from `app/`); use `next/navigation` instead. |
 
 The engine-independent contract inventory lives in [sdk-contracts.md](sdk-contracts.md)
