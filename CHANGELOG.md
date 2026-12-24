@@ -8,17 +8,19 @@ Changes of the packs, by release. Each release is a dated tag with a signed `ind
 - `reports/`: the results of these packs on public GitHub projects, with one page and one list of checks per project ([format](reports/FORMAT.md)).
 
 ### Fixed
-We read 657 of the 5,644 warnings of the reports in the code of the projects. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
+All 5,644 warnings of the reports now have a verdict: 3,860 right, 1,700 wrong, 84 unclear. These rules gave wrong warnings and are corrected. They need the first engine after 0.1.0-pre.20.
 - A rule no longer warns before the release that introduced the change (`since`): `BETTER-AUTH-001`, `BETTER-AUTH-002`, `BETTER-AUTH-006`, `CLERK-NEXT-005`, `ELYSIA-006`, `GRAPHQL-016`, `RXJS-011`, `TQ-FORM-014`, `VITE-REACT-005`. `NEXT-REVALIDATE-001` does not apply to Next.js 15.
 - `ELYSIA-006` named the wrong release: `as('plugin')` works up to 1.2.25.
-- The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases and not statements without parameters: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`.
+- The rules for SQL texts only report values (`sqlValues`), not the names of tables, columns or databases not statements without parameters and not texts that the program fixes: `DRIZZLE-008`, `KYSELY-003`, `MYSQL2-004`, `MYSQL2-005`, `PG-006`, `PRISMA-009`, `PRISMA-010`, `SEQUELIZE-002`, `SEQUELIZE-006`, `TYPEORM-011`, `TYPEORM-012`. `DRIZZLE-008` leaves the argument of `check()` alone, because a table definition takes no parameters.
+- `ZOD-001` and `ZOD-004` do not apply to JavaScript from zod 4.4.0 on: `z.record()` with one argument runs again, and only the types reject it.
+- `MYSQL2-002` also reports an SSL profile name that does not exist. Only `'Amazon RDS'` exists; every other text throws `Unknown SSL profile`.
 - `NEST-QUEUE-004` reads every queue of `registerQueue(a, b)`.
 - `I18NEXT-007` and `I18NEXT-015` accept `init({ resources })` without `await`.
 - `TQ-QUERY-008` no longer checks `infiniteQueryOptions()`.
 - With the new engine, `SUPERTEST-004` accepts a stored request that `.end()` sends, and `MYSQL2-007` a release in `.then()`.
 
 ### Removed
-- `DRIZZLE-019` (`update()` or `delete()` without `.where()`): all 25 places that we read change the whole table on purpose.
+- `DRIZZLE-019` (`update()` or `delete()` without `.where()`): all 122 warnings were wrong. The code changes the whole table on purpose, for example in test setup, seeds and clean-up.
 - `I18NEXT-008` (`changeLanguage()` without `await`): all 3 warnings were wrong. The call does not show whether anything is loaded.
 
 ## v2026.12.24 - 2026-12-24
