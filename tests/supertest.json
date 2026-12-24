@@ -107,5 +107,20 @@
         "it('is up', async () => { await request(app).get(path(1)).expect(200); });"
       ]
     }
+  },
+  {
+    "rule": "SUPERTEST-004",
+    "warns": false,
+    "name": "a stored request that end() sends",
+    "files": {
+      "test/helper.ts": [
+        "import supertest from 'supertest';",
+        "export function download(app: any, token: string, done: any) {",
+        "  const request = supertest(app).get('/file');",
+        "  request.set('Authorization', `bearer ${token}`);",
+        "  request.buffer().end(done);",
+        "}"
+      ]
+    }
   }
 ]
