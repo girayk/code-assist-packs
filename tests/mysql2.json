@@ -185,5 +185,38 @@
         "export const ping = () => { pool.getConnection().then((connection) => { connection.ping(); }); };"
       ]
     }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": true,
+    "name": "a profile name that does not exist",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ host: 'db.example.com', ssl: 'require' as any });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": false,
+    "name": "the profile of Amazon RDS",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ host: 'db.example.com', ssl: 'Amazon RDS' });"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-002",
+    "blocks": false,
+    "name": "a profile name from the environment",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "export const pool = mysql.createPool({ host: 'db.example.com', ssl: process.env.DB_SSL as any });"
+      ]
+    }
   }
 ]

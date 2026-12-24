@@ -63,12 +63,12 @@
           "anyOf": [
             "plainObject",
             "array",
-            "nonEmptyString",
             "oneOf"
           ],
           "values": [
             false,
-            0
+            0,
+            "Amazon RDS"
           ],
           "allowMissing": true,
           "allowNull": true,
@@ -76,7 +76,7 @@
           "rule": {
             "id": "MYSQL2-002",
             "source": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/lib/connection_config.js#L204-L212",
-            "requirement": "The ssl option must be an object, the profile name 'Amazon RDS', or false; createConnection() and createPool() throw \"SSL profile must be an object, instead it's a <type>\" for true, a non-zero number or a function.",
+            "requirement": "The ssl option must be an object, the profile name 'Amazon RDS', or false; createConnection() and createPool() throw \"SSL profile must be an object, instead it's a <type>\" for true, a non-zero number or a function, and \"Unknown SSL profile '<name>'\" for any other string.",
             "fix": "Pass an object such as { ca, verifyIdentity: true }, or omit the option.",
             "test": "https://github.com/sidorares/node-mysql2/blob/be78792dd66536256d6eaf40c95cea1a6845d4ff/test/unit/connection/test-connection_config.test.mts#L7-L20"
           }
