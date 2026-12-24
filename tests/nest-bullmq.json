@@ -337,5 +337,28 @@
         "export class AppModule {}"
       ]
     }
+  },
+  {
+    "rule": "NEST-QUEUE-004",
+    "warns": false,
+    "name": "exported by the dynamic form of a module that another module exports",
+    "files": {
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule, InjectQueue } from '@nestjs/bullmq';",
+        "@Module({})",
+        "class QueueModule {",
+        "  static async register() {",
+        "    const queue = BullModule.registerQueue({ name: 'mail' });",
+        "    return { module: QueueModule, imports: [queue], exports: [queue] };",
+        "  }",
+        "}",
+        "@Module({ imports: [QueueModule.register()], exports: [QueueModule] })",
+        "class SharedModule {}",
+        "class Mailer { constructor(@InjectQueue('mail') readonly queue: unknown) {} }",
+        "@Module({ imports: [SharedModule], providers: [Mailer] })",
+        "export class AppModule {}"
+      ]
+    }
   }
 ]
