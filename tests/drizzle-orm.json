@@ -637,5 +637,31 @@
         "export const find = (id: string) => sql.raw(`SELECT * FROM users WHERE id = '${id}'`);"
       ]
     }
+  },
+  {
+    "rule": "DRIZZLE-008",
+    "warns": false,
+    "name": "a list in a CHECK constraint",
+    "files": {
+      "src/a.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "import { check, pgTable, text } from 'drizzle-orm/pg-core';",
+        "import { roles } from 'elsewhere';",
+        "export const t = pgTable('t', { role: text('role') }, () => [",
+        "  check('t_role', sql.raw(`role IN (${roles.map((r: string) => `'${r}'`).join(', ')})`)),",
+        "]);"
+      ]
+    }
+  },
+  {
+    "rule": "DRIZZLE-008",
+    "warns": true,
+    "name": "the ids of a number list",
+    "files": {
+      "src/a.ts": [
+        "import { sql } from 'drizzle-orm';",
+        "export const ids = (list: number[]) => sql.raw(`ARRAY[${list.join(',')}]::int[]`);"
+      ]
+    }
   }
 ]

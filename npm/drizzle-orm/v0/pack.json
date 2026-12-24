@@ -423,6 +423,12 @@
       ],
       "argumentContract": {
         "argument": 0,
+        "notInside": [
+          { "from": "drizzle-orm/pg-core", "name": "check" },
+          { "from": "drizzle-orm/mysql-core", "name": "check" },
+          { "from": "drizzle-orm/sqlite-core", "name": "check" },
+          { "from": "drizzle-orm/gel-core", "name": "check" }
+        ],
         "test": {
           "kind": "noInterpolatedString",
           "sqlValues": true

@@ -147,5 +147,17 @@
         "export const useAll = () => useInfiniteQuery({ ...options(), initialPageParam: 0, getNextPageParam: () => null } as any);"
       ]
     }
+  },
+  {
+    "rule": "TQ-QUERY-008",
+    "warns": true,
+    "name": "useInfiniteQuery without getNextPageParam",
+    "files": {
+      "src/a.tsx": [
+        "import { useInfiniteQuery } from '@tanstack/react-query';",
+        "export const useList = (load: any) =>",
+        "  useInfiniteQuery({ queryKey: ['a'], queryFn: load, initialPageParam: 0 } as any);"
+      ]
+    }
   }
 ]

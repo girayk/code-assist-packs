@@ -122,5 +122,22 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "SUPERTEST-004",
+    "warns": true,
+    "name": "a request that nothing sends",
+    "files": {
+      "src/a.test.ts": [
+        "import request from 'supertest';",
+        "import { app } from './app';",
+        "it('loads', async () => {",
+        "  request(app).get('/a').expect(200);",
+        "});"
+      ],
+      "src/app.ts": [
+        "export const app: any = () => undefined;"
+      ]
+    }
   }
 ]

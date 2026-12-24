@@ -149,5 +149,41 @@
         "export const ping = () => { pool.getConnection().then((connection) => { connection.release(); }); };"
       ]
     }
+  },
+  {
+    "rule": "MYSQL2-004",
+    "warns": true,
+    "name": "a quoted value in CREATE USER, which query() fills in itself",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool({});",
+        "export const add = (name: string) => pool.query(`CREATE USER '${name}'@'%'`);"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-004",
+    "warns": false,
+    "name": "the name of a database in CREATE DATABASE",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool({});",
+        "export const add = (name: string) => pool.query(`CREATE DATABASE \\`${name}\\``);"
+      ]
+    }
+  },
+  {
+    "rule": "MYSQL2-007",
+    "warns": true,
+    "name": "a connection that is not released in then()",
+    "files": {
+      "src/a.ts": [
+        "import mysql from 'mysql2/promise';",
+        "const pool = mysql.createPool('mysql://localhost/a');",
+        "export const ping = () => { pool.getConnection().then((connection) => { connection.ping(); }); };"
+      ]
+    }
   }
 ]
