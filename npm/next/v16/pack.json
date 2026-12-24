@@ -271,8 +271,14 @@
           "loading": "loading",
           "not-found": "not-found",
           "default": "fallback",
-          "template": "template"
+          "template": "template",
+          "sitemap": "metadata",
+          "icon": "metadataImage",
+          "apple-icon": "metadataImage",
+          "opengraph-image": "metadataImage",
+          "twitter-image": "metadataImage"
         },
+        "numbered": ["metadataImage"],
         "group": [
           "(",
           ")"
@@ -306,6 +312,12 @@
             "fix": "Count public parent segments and choose a shallower marker.",
             "test": "https://github.com/vercel/next.js/blob/v16.5.2/packages/next/src/shared/lib/router/utils/interception-routes.test.ts#L67-L79"
           }
+        },
+        "support": {
+          "page": "page",
+          "roles": ["layout", "template", "loading", "errorBoundary", "not-found", "fallback"],
+          "rootStems": ["global-error"],
+          "rootNeedsPage": ["15.5.26"]
         },
         "branches": {
           "page": "page",
@@ -377,7 +389,19 @@
                 "version": "16.5.2",
                 "mode": "--webpack",
                 "conflict": "rest"
-              }
+              },
+              { "version": "16.3.5", "mode": "default", "conflict": "restNames" },
+              { "version": "16.3.5", "mode": "default", "conflict": "optional" },
+              { "version": "16.3.5", "mode": "--webpack", "conflict": "restNames" },
+              { "version": "16.3.5", "mode": "--webpack", "conflict": "optional" },
+              { "version": "16.3.5", "mode": "--turbopack", "conflict": "restNames" },
+              { "version": "16.3.5", "mode": "--turbopack", "conflict": "optional" },
+              { "version": "16.5.2", "mode": "default", "conflict": "restNames" },
+              { "version": "16.5.2", "mode": "default", "conflict": "optional" },
+              { "version": "16.5.2", "mode": "--webpack", "conflict": "restNames" },
+              { "version": "16.5.2", "mode": "--webpack", "conflict": "optional" },
+              { "version": "16.5.2", "mode": "--turbopack", "conflict": "restNames" },
+              { "version": "16.5.2", "mode": "--turbopack", "conflict": "optional" }
             ]
           },
           "groupRule": {
@@ -463,6 +487,17 @@
           "proxy": "proxy",
           "middleware": "middleware",
           "instrumentation": "instrumentation"
+        }
+      },
+      {
+        "roots": [
+          "app",
+          "src/app"
+        ],
+        "rootOnly": true,
+        "roles": {
+          "robots": "metadata",
+          "manifest": "metadata"
         }
       }
     ],
@@ -1226,6 +1261,26 @@
           { "from": "next/navigation", "name": "useSelectedLayoutSegments" },
           { "from": "next/navigation", "name": "useServerInsertedHTML" }
         ],
+        "defaults": ["react", "react-dom"],
+        "dropped": {
+          "default": ["createContext", "useEffect", "useLayoutEffect"],
+          "namespace": ["createContext"]
+        },
+        "noReturn": [
+          { "from": "next/navigation", "name": "notFound" },
+          { "from": "next/navigation", "name": "redirect" },
+          { "from": "next/navigation", "name": "permanentRedirect" },
+          { "from": "next/navigation", "name": "forbidden" },
+          { "from": "next/navigation", "name": "unauthorized" }
+        ],
+        "reach": {
+          "roles": [
+            "page", "layout", "loading", "not-found", "template", "routeHandler",
+            "proxy", "middleware", "instrumentation", "metadata",
+            "metadataImage"
+          ],
+          "stop": ["use client"]
+        },
         "rule": {
           "id": "NEXT-RSC-001",
           "source": "https://github.com/vercel/next.js/blob/v16.5.2/errors/react-client-hook-in-server-component.mdx#L5-L23",
