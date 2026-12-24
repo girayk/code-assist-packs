@@ -24,7 +24,7 @@ registration or serialisation time in Elysia 1.4.33.
 | ELYSIA-003 | **Blocking** | `signCookie(value, secret)` throws `TypeError('Secret key must be provided')` when `secret` is `null` or `undefined`. |
 | ELYSIA-004 | Advisory | `new Elysia({ cookie: { sign: [...] } })` without a usable `cookie.secrets` throws `cookie secret must be defined` / `cookie secret can't be an empty string` when a route that uses cookies is compiled. An app without such a route works, and with `aot: false` the cookie is sent without a signature. |
 | ELYSIA-005 | **Blocking** (prohibit) | The removed `onResponse` lifecycle hook: Elysia 1.1 renamed it to `onAfterResponse` and the instance no longer defines `onResponse`, so `app.onResponse(...)` is a `TypeError`. Verified absent from `src/`. |
-| ELYSIA-006 | Advisory | `as('plugin')` was removed in 1.2; `as()` only handles `'scoped'` (also the default without an argument) and silently treats every other value as `'global'`. |
+| ELYSIA-006 | Advisory | `as('plugin')` was removed in 1.3; `as()` only handles `'scoped'` (also the default without an argument) and silently treats every other value as `'global'`. |
 | ELYSIA-007 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, excludeRoot: true })` throws `Can't set both rootOnly and excludeRoot`. |
 | ELYSIA-008 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, onlyFirst: 'object' })` throws `Can't set both rootOnly and onlyFirst`. |
 | ELYSIA-009 | **Blocking** | `replaceSchemaType(schema, { rootOnly: true, untilObjectFound: true })` throws `Can't set both rootOnly and untilObjectFound`. |

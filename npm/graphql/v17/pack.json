@@ -355,7 +355,8 @@
             "advisory": true,
             "source": "https://github.com/graphql/graphql-js/blob/a58e1fb9c38e3483ee7ac9380e11cd1715ebe5e6/src/language/parser.ts#L103-L107",
             "requirement": "`maxTokens` is a deprecated alias of the `maxLexicalTokens` parser option (removed in v18); when both are set `maxLexicalTokens` wins, so the alias is dead weight.",
-            "fix": "Rename `maxTokens` to `maxLexicalTokens` in the parse options object (the same option is accepted by graphql(), graphqlSync() and buildSchema())."
+            "fix": "Rename `maxTokens` to `maxLexicalTokens` in the parse options object (the same option is accepted by graphql(), graphqlSync() and buildSchema()).",
+            "since": "17.1.0"
           }
         }
       ]

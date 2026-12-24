@@ -84,7 +84,8 @@
         "source": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/routeMatcher.ts#L26-L42",
         "test": "https://github.com/clerk/javascript/blob/985ed9be05fb3d105bce9fd33563139ee0a60328/packages/nextjs/src/server/__tests__/routeMatcher.test.ts#L19-L26",
         "requirement": "createRouteMatcher() is deprecated since 7.5.14: it emits a deprecation warning and middleware-based path matching can diverge from how Next.js routes requests.",
-        "fix": "Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data."
+        "fix": "Move the auth check into each page, layout, Route Handler or Server Action that accesses protected data.",
+        "since": "7.5.14"
       }
     },
     {

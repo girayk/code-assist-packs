@@ -373,7 +373,8 @@
         "advisory": true,
         "source": "https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/docs/framework/react/guides/reactivity.md#L31-L31",
         "requirement": "useStore is a deprecated alias re-exported from @tanstack/react-store; the React guide tells you to replace it with useSelector.",
-        "fix": "Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector)."
+        "fix": "Import useSelector instead: useSelector(form.store, selector) or useSelector(field.store, selector).",
+        "since": "1.33.0"
       }
     },
     {
