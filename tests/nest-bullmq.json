@@ -323,5 +323,19 @@
         "}"
       ]
     }
+  },
+  {
+    "rule": "NEST-QUEUE-004",
+    "warns": false,
+    "name": "the second queue of one call",
+    "files": {
+      "src/app.module.ts": [
+        "import { Module } from '@nestjs/common';",
+        "import { BullModule, InjectQueue } from '@nestjs/bullmq';",
+        "class Mailer { constructor(@InjectQueue('mail') readonly queue: unknown) {} }",
+        "@Module({ imports: [BullModule.registerQueue({ name: 'audio' }, { name: 'mail' })], providers: [Mailer] })",
+        "export class AppModule {}"
+      ]
+    }
   }
 ]
